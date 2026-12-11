@@ -96,4 +96,70 @@ class TimelineReducer {
     }
     return items.fold<int>(0, (max, item) => item.seq > max ? item.seq : max);
   }
+
+  /// 流式增量追加助手正文（若同 [itemId] 已存在则原地拼接文本，避免闪烁重建）。
+  static List<TimelineItem> appendAssistantDelta(
+    List<TimelineItem> current, {
+    required int seq,
+    required String itemId,
+    required String delta,
+  }) {
+    if (delta.isEmpty) {
+      return current;
+    }
+    final existingIdx = current.indexWhere(
+      (item) => item is AssistantMarkdownItem && item.id == itemId,
+    );
+    if (existingIdx >= 0) {
+      final prev = current[existingIdx] as AssistantMarkdownItem;
+      final updated = AssistantMarkdownItem(
+        seq: seq > prev.seq ? seq : prev.seq,
+        id: prev.id,
+        markdown: '${prev.markdown}$delta',
+        codeTitle: prev.codeTitle,
+        codeSnippet: prev.codeSnippet,
+      );
+      final list = List<TimelineItem>.from(current);
+      list[existingIdx] = updated;
+      return List<TimelineItem>.unmodifiable(list);
+    }
+    return merge(current, <TimelineItem>[
+      AssistantMarkdownItem(seq: seq, id: itemId, markdown: delta),
+    ]);
+  }
+
+  /// 流式记录或更新工具调用过程轨。
+  static List<TimelineItem> upsertProcessStep(
+    List<TimelineItem> current, {
+    required int seq,
+    required String groupId,
+    required String stepDescription,
+  }) {
+    final existingIdx = current.indexWhere(
+      (item) => item is ProcessTraceGroupItem && item.id == groupId,
+    );
+    if (existingIdx >= 0) {
+      final prev = current[existingIdx] as ProcessTraceGroupItem;
+      final steps = prev.steps.contains(stepDescription)
+          ? prev.steps
+          : <String>[...prev.steps, stepDescription];
+      final updated = ProcessTraceGroupItem(
+        seq: seq > prev.seq ? seq : prev.seq,
+        id: prev.id,
+        summary: '已执行 ${steps.length} 步工具操作',
+        steps: steps,
+      );
+      final list = List<TimelineItem>.from(current);
+      list[existingIdx] = updated;
+      return List<TimelineItem>.unmodifiable(list);
+    }
+    return merge(current, <TimelineItem>[
+      ProcessTraceGroupItem(
+        seq: seq,
+        id: groupId,
+        summary: '正在执行 1 步工具操作',
+        steps: <String>[stepDescription],
+      ),
+    ]);
+  }
 }

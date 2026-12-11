@@ -1,0 +1,2342 @@
+// This is a generated file - do not edit.
+//
+// Generated from verdor/core/v1/project.proto.
+
+// @dart = 3.3
+
+// ignore_for_file: annotate_overrides, camel_case_types, comment_references
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: curly_braces_in_flow_control_structures
+// ignore_for_file: deprecated_member_use_from_same_package, library_prefixes
+// ignore_for_file: non_constant_identifier_names, prefer_relative_imports
+
+import 'dart:core' as $core;
+
+import 'package:fixnum/fixnum.dart' as $fixnum;
+import 'package:protobuf/protobuf.dart' as $pb;
+
+import 'project.pbenum.dart';
+
+export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
+
+export 'project.pbenum.dart';
+
+class RegisteredRepo extends $pb.GeneratedMessage {
+  factory RegisteredRepo({
+    $core.String? repoId,
+    $core.String? displayName,
+    $core.String? originRootPath,
+    $core.String? description,
+    $core.Iterable<$core.String>? tags,
+    $fixnum.Int64? createdUnixMs,
+    $fixnum.Int64? updatedUnixMs,
+  }) {
+    final result = RegisteredRepo._();
+    if (repoId != null) result.repoId = repoId;
+    if (displayName != null) result.displayName = displayName;
+    if (originRootPath != null) result.originRootPath = originRootPath;
+    if (description != null) result.description = description;
+    if (tags != null) result.tags.addAll(tags);
+    if (createdUnixMs != null) result.createdUnixMs = createdUnixMs;
+    if (updatedUnixMs != null) result.updatedUnixMs = updatedUnixMs;
+    return result;
+  }
+
+  RegisteredRepo._();
+
+  factory RegisteredRepo.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RegisteredRepo()..mergeFromBuffer(data, registry);
+  factory RegisteredRepo.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RegisteredRepo()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RegisteredRepo',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RegisteredRepo.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'repoId')
+    ..aOS(2, _omitFieldNames ? '' : 'displayName')
+    ..aOS(3, _omitFieldNames ? '' : 'originRootPath')
+    ..aOS(4, _omitFieldNames ? '' : 'description')
+    ..pPS(5, _omitFieldNames ? '' : 'tags')
+    ..aInt64(6, _omitFieldNames ? '' : 'createdUnixMs')
+    ..aInt64(7, _omitFieldNames ? '' : 'updatedUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RegisteredRepo clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RegisteredRepo copyWith(void Function(RegisteredRepo) updates) =>
+      super.copyWith((message) => updates(message as RegisteredRepo))
+          as RegisteredRepo;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RegisteredRepo() / RegisteredRepo.new instead')
+  static RegisteredRepo create() => RegisteredRepo._();
+  static $pb.GeneratedMessage $_createMessage() => RegisteredRepo._();
+  @$core.override
+  RegisteredRepo createEmptyInstance() => RegisteredRepo._();
+  @$core.pragma('dart2js:noInline')
+  static RegisteredRepo getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<RegisteredRepo>(
+          RegisteredRepo.$_createMessage);
+  static RegisteredRepo? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get repoId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set repoId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRepoId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRepoId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get displayName => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set displayName($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasDisplayName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearDisplayName() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get originRootPath => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set originRootPath($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasOriginRootPath() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearOriginRootPath() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get description => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set description($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasDescription() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearDescription() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $pb.PbList<$core.String> get tags => $_getList(4);
+
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get createdUnixMs => $_getI64(5);
+  @$pb.TagNumber(6)
+  set createdUnixMs($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasCreatedUnixMs() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearCreatedUnixMs() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get updatedUnixMs => $_getI64(6);
+  @$pb.TagNumber(7)
+  set updatedUnixMs($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasUpdatedUnixMs() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearUpdatedUnixMs() => $_clearField(7);
+}
+
+class ProjectMount extends $pb.GeneratedMessage {
+  factory ProjectMount({
+    $core.String? mountId,
+    $core.String? repoId,
+    $core.String? mountAlias,
+    $core.String? originRootPath,
+    $core.String? activeTargetPath,
+    $core.String? activeWorktreeBranch,
+    $core.String? status,
+    $core.bool? isWorktree,
+    $core.int? sortOrder,
+  }) {
+    final result = ProjectMount._();
+    if (mountId != null) result.mountId = mountId;
+    if (repoId != null) result.repoId = repoId;
+    if (mountAlias != null) result.mountAlias = mountAlias;
+    if (originRootPath != null) result.originRootPath = originRootPath;
+    if (activeTargetPath != null) result.activeTargetPath = activeTargetPath;
+    if (activeWorktreeBranch != null)
+      result.activeWorktreeBranch = activeWorktreeBranch;
+    if (status != null) result.status = status;
+    if (isWorktree != null) result.isWorktree = isWorktree;
+    if (sortOrder != null) result.sortOrder = sortOrder;
+    return result;
+  }
+
+  ProjectMount._();
+
+  factory ProjectMount.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ProjectMount()..mergeFromBuffer(data, registry);
+  factory ProjectMount.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ProjectMount()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ProjectMount',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ProjectMount.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'mountId')
+    ..aOS(2, _omitFieldNames ? '' : 'repoId')
+    ..aOS(3, _omitFieldNames ? '' : 'mountAlias')
+    ..aOS(4, _omitFieldNames ? '' : 'originRootPath')
+    ..aOS(5, _omitFieldNames ? '' : 'activeTargetPath')
+    ..aOS(6, _omitFieldNames ? '' : 'activeWorktreeBranch')
+    ..aOS(7, _omitFieldNames ? '' : 'status')
+    ..aOB(8, _omitFieldNames ? '' : 'isWorktree')
+    ..aI(9, _omitFieldNames ? '' : 'sortOrder')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ProjectMount clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ProjectMount copyWith(void Function(ProjectMount) updates) =>
+      super.copyWith((message) => updates(message as ProjectMount))
+          as ProjectMount;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ProjectMount() / ProjectMount.new instead')
+  static ProjectMount create() => ProjectMount._();
+  static $pb.GeneratedMessage $_createMessage() => ProjectMount._();
+  @$core.override
+  ProjectMount createEmptyInstance() => ProjectMount._();
+  @$core.pragma('dart2js:noInline')
+  static ProjectMount getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ProjectMount>(
+          ProjectMount.$_createMessage);
+  static ProjectMount? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get mountId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set mountId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMountId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMountId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get repoId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set repoId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRepoId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRepoId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get mountAlias => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set mountAlias($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasMountAlias() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearMountAlias() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get originRootPath => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set originRootPath($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasOriginRootPath() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearOriginRootPath() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get activeTargetPath => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set activeTargetPath($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasActiveTargetPath() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearActiveTargetPath() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get activeWorktreeBranch => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set activeWorktreeBranch($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasActiveWorktreeBranch() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearActiveWorktreeBranch() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get status => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set status($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasStatus() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearStatus() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.bool get isWorktree => $_getBF(7);
+  @$pb.TagNumber(8)
+  set isWorktree($core.bool value) => $_setBool(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasIsWorktree() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearIsWorktree() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.int get sortOrder => $_getIZ(8);
+  @$pb.TagNumber(9)
+  set sortOrder($core.int value) => $_setSignedInt32(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasSortOrder() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearSortOrder() => $_clearField(9);
+}
+
+class ProjectSummary extends $pb.GeneratedMessage {
+  factory ProjectSummary({
+    $core.String? projectId,
+    $core.String? projectHash,
+    $core.String? displayName,
+    $core.String? layoutMode,
+    $core.String? projectionDir,
+    $core.Iterable<ProjectMount>? mounts,
+    $fixnum.Int64? createdUnixMs,
+    $fixnum.Int64? updatedUnixMs,
+  }) {
+    final result = ProjectSummary._();
+    if (projectId != null) result.projectId = projectId;
+    if (projectHash != null) result.projectHash = projectHash;
+    if (displayName != null) result.displayName = displayName;
+    if (layoutMode != null) result.layoutMode = layoutMode;
+    if (projectionDir != null) result.projectionDir = projectionDir;
+    if (mounts != null) result.mounts.addAll(mounts);
+    if (createdUnixMs != null) result.createdUnixMs = createdUnixMs;
+    if (updatedUnixMs != null) result.updatedUnixMs = updatedUnixMs;
+    return result;
+  }
+
+  ProjectSummary._();
+
+  factory ProjectSummary.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ProjectSummary()..mergeFromBuffer(data, registry);
+  factory ProjectSummary.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ProjectSummary()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ProjectSummary',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ProjectSummary.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'projectId')
+    ..aOS(2, _omitFieldNames ? '' : 'projectHash')
+    ..aOS(3, _omitFieldNames ? '' : 'displayName')
+    ..aOS(4, _omitFieldNames ? '' : 'layoutMode')
+    ..aOS(5, _omitFieldNames ? '' : 'projectionDir')
+    ..pPM<ProjectMount>(6, _omitFieldNames ? '' : 'mounts',
+        subBuilder: ProjectMount.$_createMessage)
+    ..aInt64(7, _omitFieldNames ? '' : 'createdUnixMs')
+    ..aInt64(8, _omitFieldNames ? '' : 'updatedUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ProjectSummary clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ProjectSummary copyWith(void Function(ProjectSummary) updates) =>
+      super.copyWith((message) => updates(message as ProjectSummary))
+          as ProjectSummary;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ProjectSummary() / ProjectSummary.new instead')
+  static ProjectSummary create() => ProjectSummary._();
+  static $pb.GeneratedMessage $_createMessage() => ProjectSummary._();
+  @$core.override
+  ProjectSummary createEmptyInstance() => ProjectSummary._();
+  @$core.pragma('dart2js:noInline')
+  static ProjectSummary getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ProjectSummary>(
+          ProjectSummary.$_createMessage);
+  static ProjectSummary? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get projectId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set projectId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProjectId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProjectId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get projectHash => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set projectHash($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasProjectHash() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearProjectHash() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get displayName => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set displayName($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasDisplayName() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearDisplayName() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get layoutMode => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set layoutMode($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasLayoutMode() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearLayoutMode() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get projectionDir => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set projectionDir($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasProjectionDir() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearProjectionDir() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $pb.PbList<ProjectMount> get mounts => $_getList(5);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get createdUnixMs => $_getI64(6);
+  @$pb.TagNumber(7)
+  set createdUnixMs($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasCreatedUnixMs() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearCreatedUnixMs() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $fixnum.Int64 get updatedUnixMs => $_getI64(7);
+  @$pb.TagNumber(8)
+  set updatedUnixMs($fixnum.Int64 value) => $_setInt64(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasUpdatedUnixMs() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearUpdatedUnixMs() => $_clearField(8);
+}
+
+class RegisterRepoRequest extends $pb.GeneratedMessage {
+  factory RegisterRepoRequest({
+    $core.String? originRootPath,
+    $core.String? displayName,
+    $core.String? description,
+    $core.Iterable<$core.String>? tags,
+  }) {
+    final result = RegisterRepoRequest._();
+    if (originRootPath != null) result.originRootPath = originRootPath;
+    if (displayName != null) result.displayName = displayName;
+    if (description != null) result.description = description;
+    if (tags != null) result.tags.addAll(tags);
+    return result;
+  }
+
+  RegisterRepoRequest._();
+
+  factory RegisterRepoRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RegisterRepoRequest()..mergeFromBuffer(data, registry);
+  factory RegisterRepoRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RegisterRepoRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RegisterRepoRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RegisterRepoRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'originRootPath')
+    ..aOS(2, _omitFieldNames ? '' : 'displayName')
+    ..aOS(3, _omitFieldNames ? '' : 'description')
+    ..pPS(4, _omitFieldNames ? '' : 'tags')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RegisterRepoRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RegisterRepoRequest copyWith(void Function(RegisterRepoRequest) updates) =>
+      super.copyWith((message) => updates(message as RegisterRepoRequest))
+          as RegisterRepoRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use RegisterRepoRequest() / RegisterRepoRequest.new instead')
+  static RegisterRepoRequest create() => RegisterRepoRequest._();
+  static $pb.GeneratedMessage $_createMessage() => RegisterRepoRequest._();
+  @$core.override
+  RegisterRepoRequest createEmptyInstance() => RegisterRepoRequest._();
+  @$core.pragma('dart2js:noInline')
+  static RegisterRepoRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RegisterRepoRequest>(
+          RegisterRepoRequest.$_createMessage);
+  static RegisterRepoRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get originRootPath => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set originRootPath($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOriginRootPath() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOriginRootPath() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get displayName => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set displayName($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasDisplayName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearDisplayName() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get description => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set description($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasDescription() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearDescription() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $pb.PbList<$core.String> get tags => $_getList(3);
+}
+
+class RegisterRepoResponse extends $pb.GeneratedMessage {
+  factory RegisterRepoResponse({
+    RegisteredRepo? repo,
+  }) {
+    final result = RegisterRepoResponse._();
+    if (repo != null) result.repo = repo;
+    return result;
+  }
+
+  RegisterRepoResponse._();
+
+  factory RegisterRepoResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RegisterRepoResponse()..mergeFromBuffer(data, registry);
+  factory RegisterRepoResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RegisterRepoResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RegisterRepoResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RegisterRepoResponse.$_createMessage)
+    ..aOM<RegisteredRepo>(1, _omitFieldNames ? '' : 'repo',
+        subBuilder: RegisteredRepo.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RegisterRepoResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RegisterRepoResponse copyWith(void Function(RegisterRepoResponse) updates) =>
+      super.copyWith((message) => updates(message as RegisterRepoResponse))
+          as RegisterRepoResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RegisterRepoResponse() / RegisterRepoResponse.new instead')
+  static RegisterRepoResponse create() => RegisterRepoResponse._();
+  static $pb.GeneratedMessage $_createMessage() => RegisterRepoResponse._();
+  @$core.override
+  RegisterRepoResponse createEmptyInstance() => RegisterRepoResponse._();
+  @$core.pragma('dart2js:noInline')
+  static RegisterRepoResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RegisterRepoResponse>(
+          RegisterRepoResponse.$_createMessage);
+  static RegisterRepoResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  RegisteredRepo get repo => $_getN(0);
+  @$pb.TagNumber(1)
+  set repo(RegisteredRepo value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRepo() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRepo() => $_clearField(1);
+  @$pb.TagNumber(1)
+  RegisteredRepo ensureRepo() => $_ensure(0);
+}
+
+class ListRegisteredReposRequest extends $pb.GeneratedMessage {
+  factory ListRegisteredReposRequest({
+    $core.String? query,
+  }) {
+    final result = ListRegisteredReposRequest._();
+    if (query != null) result.query = query;
+    return result;
+  }
+
+  ListRegisteredReposRequest._();
+
+  factory ListRegisteredReposRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListRegisteredReposRequest()..mergeFromBuffer(data, registry);
+  factory ListRegisteredReposRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListRegisteredReposRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListRegisteredReposRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ListRegisteredReposRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'query')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListRegisteredReposRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListRegisteredReposRequest copyWith(
+          void Function(ListRegisteredReposRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as ListRegisteredReposRequest))
+          as ListRegisteredReposRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListRegisteredReposRequest() / ListRegisteredReposRequest.new instead')
+  static ListRegisteredReposRequest create() => ListRegisteredReposRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ListRegisteredReposRequest._();
+  @$core.override
+  ListRegisteredReposRequest createEmptyInstance() =>
+      ListRegisteredReposRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ListRegisteredReposRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListRegisteredReposRequest>(
+          ListRegisteredReposRequest.$_createMessage);
+  static ListRegisteredReposRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get query => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set query($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasQuery() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearQuery() => $_clearField(1);
+}
+
+class ListRegisteredReposResponse extends $pb.GeneratedMessage {
+  factory ListRegisteredReposResponse({
+    $core.Iterable<RegisteredRepo>? repos,
+  }) {
+    final result = ListRegisteredReposResponse._();
+    if (repos != null) result.repos.addAll(repos);
+    return result;
+  }
+
+  ListRegisteredReposResponse._();
+
+  factory ListRegisteredReposResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListRegisteredReposResponse()..mergeFromBuffer(data, registry);
+  factory ListRegisteredReposResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListRegisteredReposResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListRegisteredReposResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ListRegisteredReposResponse.$_createMessage)
+    ..pPM<RegisteredRepo>(1, _omitFieldNames ? '' : 'repos',
+        subBuilder: RegisteredRepo.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListRegisteredReposResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListRegisteredReposResponse copyWith(
+          void Function(ListRegisteredReposResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as ListRegisteredReposResponse))
+          as ListRegisteredReposResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListRegisteredReposResponse() / ListRegisteredReposResponse.new instead')
+  static ListRegisteredReposResponse create() =>
+      ListRegisteredReposResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ListRegisteredReposResponse._();
+  @$core.override
+  ListRegisteredReposResponse createEmptyInstance() =>
+      ListRegisteredReposResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ListRegisteredReposResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListRegisteredReposResponse>(
+          ListRegisteredReposResponse.$_createMessage);
+  static ListRegisteredReposResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<RegisteredRepo> get repos => $_getList(0);
+}
+
+class UpdateRegisteredRepoRequest extends $pb.GeneratedMessage {
+  factory UpdateRegisteredRepoRequest({
+    $core.String? repoId,
+    $core.String? displayName,
+    $core.String? originRootPath,
+    $core.String? description,
+    $core.Iterable<$core.String>? tags,
+    $core.bool? updateTags,
+  }) {
+    final result = UpdateRegisteredRepoRequest._();
+    if (repoId != null) result.repoId = repoId;
+    if (displayName != null) result.displayName = displayName;
+    if (originRootPath != null) result.originRootPath = originRootPath;
+    if (description != null) result.description = description;
+    if (tags != null) result.tags.addAll(tags);
+    if (updateTags != null) result.updateTags = updateTags;
+    return result;
+  }
+
+  UpdateRegisteredRepoRequest._();
+
+  factory UpdateRegisteredRepoRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UpdateRegisteredRepoRequest()..mergeFromBuffer(data, registry);
+  factory UpdateRegisteredRepoRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UpdateRegisteredRepoRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'UpdateRegisteredRepoRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: UpdateRegisteredRepoRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'repoId')
+    ..aOS(2, _omitFieldNames ? '' : 'displayName')
+    ..aOS(3, _omitFieldNames ? '' : 'originRootPath')
+    ..aOS(4, _omitFieldNames ? '' : 'description')
+    ..pPS(5, _omitFieldNames ? '' : 'tags')
+    ..aOB(6, _omitFieldNames ? '' : 'updateTags')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UpdateRegisteredRepoRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UpdateRegisteredRepoRequest copyWith(
+          void Function(UpdateRegisteredRepoRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as UpdateRegisteredRepoRequest))
+          as UpdateRegisteredRepoRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UpdateRegisteredRepoRequest() / UpdateRegisteredRepoRequest.new instead')
+  static UpdateRegisteredRepoRequest create() =>
+      UpdateRegisteredRepoRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      UpdateRegisteredRepoRequest._();
+  @$core.override
+  UpdateRegisteredRepoRequest createEmptyInstance() =>
+      UpdateRegisteredRepoRequest._();
+  @$core.pragma('dart2js:noInline')
+  static UpdateRegisteredRepoRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<UpdateRegisteredRepoRequest>(
+          UpdateRegisteredRepoRequest.$_createMessage);
+  static UpdateRegisteredRepoRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get repoId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set repoId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRepoId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRepoId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get displayName => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set displayName($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasDisplayName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearDisplayName() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get originRootPath => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set originRootPath($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasOriginRootPath() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearOriginRootPath() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get description => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set description($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasDescription() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearDescription() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $pb.PbList<$core.String> get tags => $_getList(4);
+
+  @$pb.TagNumber(6)
+  $core.bool get updateTags => $_getBF(5);
+  @$pb.TagNumber(6)
+  set updateTags($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasUpdateTags() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearUpdateTags() => $_clearField(6);
+}
+
+class UpdateRegisteredRepoResponse extends $pb.GeneratedMessage {
+  factory UpdateRegisteredRepoResponse({
+    RegisteredRepo? repo,
+  }) {
+    final result = UpdateRegisteredRepoResponse._();
+    if (repo != null) result.repo = repo;
+    return result;
+  }
+
+  UpdateRegisteredRepoResponse._();
+
+  factory UpdateRegisteredRepoResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UpdateRegisteredRepoResponse()..mergeFromBuffer(data, registry);
+  factory UpdateRegisteredRepoResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UpdateRegisteredRepoResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'UpdateRegisteredRepoResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: UpdateRegisteredRepoResponse.$_createMessage)
+    ..aOM<RegisteredRepo>(1, _omitFieldNames ? '' : 'repo',
+        subBuilder: RegisteredRepo.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UpdateRegisteredRepoResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UpdateRegisteredRepoResponse copyWith(
+          void Function(UpdateRegisteredRepoResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as UpdateRegisteredRepoResponse))
+          as UpdateRegisteredRepoResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UpdateRegisteredRepoResponse() / UpdateRegisteredRepoResponse.new instead')
+  static UpdateRegisteredRepoResponse create() =>
+      UpdateRegisteredRepoResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      UpdateRegisteredRepoResponse._();
+  @$core.override
+  UpdateRegisteredRepoResponse createEmptyInstance() =>
+      UpdateRegisteredRepoResponse._();
+  @$core.pragma('dart2js:noInline')
+  static UpdateRegisteredRepoResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<UpdateRegisteredRepoResponse>(
+          UpdateRegisteredRepoResponse.$_createMessage);
+  static UpdateRegisteredRepoResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  RegisteredRepo get repo => $_getN(0);
+  @$pb.TagNumber(1)
+  set repo(RegisteredRepo value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRepo() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRepo() => $_clearField(1);
+  @$pb.TagNumber(1)
+  RegisteredRepo ensureRepo() => $_ensure(0);
+}
+
+class UnregisterRepoRequest extends $pb.GeneratedMessage {
+  factory UnregisterRepoRequest({
+    $core.String? repoId,
+  }) {
+    final result = UnregisterRepoRequest._();
+    if (repoId != null) result.repoId = repoId;
+    return result;
+  }
+
+  UnregisterRepoRequest._();
+
+  factory UnregisterRepoRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UnregisterRepoRequest()..mergeFromBuffer(data, registry);
+  factory UnregisterRepoRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UnregisterRepoRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'UnregisterRepoRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: UnregisterRepoRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'repoId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UnregisterRepoRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UnregisterRepoRequest copyWith(
+          void Function(UnregisterRepoRequest) updates) =>
+      super.copyWith((message) => updates(message as UnregisterRepoRequest))
+          as UnregisterRepoRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UnregisterRepoRequest() / UnregisterRepoRequest.new instead')
+  static UnregisterRepoRequest create() => UnregisterRepoRequest._();
+  static $pb.GeneratedMessage $_createMessage() => UnregisterRepoRequest._();
+  @$core.override
+  UnregisterRepoRequest createEmptyInstance() => UnregisterRepoRequest._();
+  @$core.pragma('dart2js:noInline')
+  static UnregisterRepoRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<UnregisterRepoRequest>(
+          UnregisterRepoRequest.$_createMessage);
+  static UnregisterRepoRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get repoId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set repoId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRepoId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRepoId() => $_clearField(1);
+}
+
+class UnregisterRepoResponse extends $pb.GeneratedMessage {
+  factory UnregisterRepoResponse({
+    $core.bool? removed,
+  }) {
+    final result = UnregisterRepoResponse._();
+    if (removed != null) result.removed = removed;
+    return result;
+  }
+
+  UnregisterRepoResponse._();
+
+  factory UnregisterRepoResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UnregisterRepoResponse()..mergeFromBuffer(data, registry);
+  factory UnregisterRepoResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UnregisterRepoResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'UnregisterRepoResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: UnregisterRepoResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'removed')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UnregisterRepoResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UnregisterRepoResponse copyWith(
+          void Function(UnregisterRepoResponse) updates) =>
+      super.copyWith((message) => updates(message as UnregisterRepoResponse))
+          as UnregisterRepoResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UnregisterRepoResponse() / UnregisterRepoResponse.new instead')
+  static UnregisterRepoResponse create() => UnregisterRepoResponse._();
+  static $pb.GeneratedMessage $_createMessage() => UnregisterRepoResponse._();
+  @$core.override
+  UnregisterRepoResponse createEmptyInstance() => UnregisterRepoResponse._();
+  @$core.pragma('dart2js:noInline')
+  static UnregisterRepoResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<UnregisterRepoResponse>(
+          UnregisterRepoResponse.$_createMessage);
+  static UnregisterRepoResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get removed => $_getBF(0);
+  @$pb.TagNumber(1)
+  set removed($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRemoved() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRemoved() => $_clearField(1);
+}
+
+class CreateProjectRequest extends $pb.GeneratedMessage {
+  factory CreateProjectRequest({
+    $core.String? displayName,
+    $core.Iterable<$core.String>? initialRepoIds,
+  }) {
+    final result = CreateProjectRequest._();
+    if (displayName != null) result.displayName = displayName;
+    if (initialRepoIds != null) result.initialRepoIds.addAll(initialRepoIds);
+    return result;
+  }
+
+  CreateProjectRequest._();
+
+  factory CreateProjectRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CreateProjectRequest()..mergeFromBuffer(data, registry);
+  factory CreateProjectRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CreateProjectRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CreateProjectRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: CreateProjectRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'displayName')
+    ..pPS(2, _omitFieldNames ? '' : 'initialRepoIds')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CreateProjectRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CreateProjectRequest copyWith(void Function(CreateProjectRequest) updates) =>
+      super.copyWith((message) => updates(message as CreateProjectRequest))
+          as CreateProjectRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CreateProjectRequest() / CreateProjectRequest.new instead')
+  static CreateProjectRequest create() => CreateProjectRequest._();
+  static $pb.GeneratedMessage $_createMessage() => CreateProjectRequest._();
+  @$core.override
+  CreateProjectRequest createEmptyInstance() => CreateProjectRequest._();
+  @$core.pragma('dart2js:noInline')
+  static CreateProjectRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CreateProjectRequest>(
+          CreateProjectRequest.$_createMessage);
+  static CreateProjectRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get displayName => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set displayName($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasDisplayName() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearDisplayName() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<$core.String> get initialRepoIds => $_getList(1);
+}
+
+class CreateProjectResponse extends $pb.GeneratedMessage {
+  factory CreateProjectResponse({
+    ProjectSummary? project,
+  }) {
+    final result = CreateProjectResponse._();
+    if (project != null) result.project = project;
+    return result;
+  }
+
+  CreateProjectResponse._();
+
+  factory CreateProjectResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CreateProjectResponse()..mergeFromBuffer(data, registry);
+  factory CreateProjectResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CreateProjectResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CreateProjectResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: CreateProjectResponse.$_createMessage)
+    ..aOM<ProjectSummary>(1, _omitFieldNames ? '' : 'project',
+        subBuilder: ProjectSummary.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CreateProjectResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CreateProjectResponse copyWith(
+          void Function(CreateProjectResponse) updates) =>
+      super.copyWith((message) => updates(message as CreateProjectResponse))
+          as CreateProjectResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CreateProjectResponse() / CreateProjectResponse.new instead')
+  static CreateProjectResponse create() => CreateProjectResponse._();
+  static $pb.GeneratedMessage $_createMessage() => CreateProjectResponse._();
+  @$core.override
+  CreateProjectResponse createEmptyInstance() => CreateProjectResponse._();
+  @$core.pragma('dart2js:noInline')
+  static CreateProjectResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CreateProjectResponse>(
+          CreateProjectResponse.$_createMessage);
+  static CreateProjectResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  ProjectSummary get project => $_getN(0);
+  @$pb.TagNumber(1)
+  set project(ProjectSummary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProject() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProject() => $_clearField(1);
+  @$pb.TagNumber(1)
+  ProjectSummary ensureProject() => $_ensure(0);
+}
+
+class ListProjectsRequest extends $pb.GeneratedMessage {
+  factory ListProjectsRequest({
+    $core.bool? includeArchived,
+    $core.int? limit,
+    $core.int? offset,
+  }) {
+    final result = ListProjectsRequest._();
+    if (includeArchived != null) result.includeArchived = includeArchived;
+    if (limit != null) result.limit = limit;
+    if (offset != null) result.offset = offset;
+    return result;
+  }
+
+  ListProjectsRequest._();
+
+  factory ListProjectsRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListProjectsRequest()..mergeFromBuffer(data, registry);
+  factory ListProjectsRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListProjectsRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListProjectsRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ListProjectsRequest.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'includeArchived')
+    ..aI(2, _omitFieldNames ? '' : 'limit', fieldType: $pb.PbFieldType.OU3)
+    ..aI(3, _omitFieldNames ? '' : 'offset', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListProjectsRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListProjectsRequest copyWith(void Function(ListProjectsRequest) updates) =>
+      super.copyWith((message) => updates(message as ListProjectsRequest))
+          as ListProjectsRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use ListProjectsRequest() / ListProjectsRequest.new instead')
+  static ListProjectsRequest create() => ListProjectsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ListProjectsRequest._();
+  @$core.override
+  ListProjectsRequest createEmptyInstance() => ListProjectsRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ListProjectsRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListProjectsRequest>(
+          ListProjectsRequest.$_createMessage);
+  static ListProjectsRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get includeArchived => $_getBF(0);
+  @$pb.TagNumber(1)
+  set includeArchived($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasIncludeArchived() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearIncludeArchived() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get limit => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set limit($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLimit() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLimit() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get offset => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set offset($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasOffset() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearOffset() => $_clearField(3);
+}
+
+class ListProjectsResponse extends $pb.GeneratedMessage {
+  factory ListProjectsResponse({
+    $core.Iterable<ProjectSummary>? projects,
+    $core.int? total,
+  }) {
+    final result = ListProjectsResponse._();
+    if (projects != null) result.projects.addAll(projects);
+    if (total != null) result.total = total;
+    return result;
+  }
+
+  ListProjectsResponse._();
+
+  factory ListProjectsResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListProjectsResponse()..mergeFromBuffer(data, registry);
+  factory ListProjectsResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListProjectsResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListProjectsResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ListProjectsResponse.$_createMessage)
+    ..pPM<ProjectSummary>(1, _omitFieldNames ? '' : 'projects',
+        subBuilder: ProjectSummary.$_createMessage)
+    ..aI(2, _omitFieldNames ? '' : 'total', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListProjectsResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListProjectsResponse copyWith(void Function(ListProjectsResponse) updates) =>
+      super.copyWith((message) => updates(message as ListProjectsResponse))
+          as ListProjectsResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListProjectsResponse() / ListProjectsResponse.new instead')
+  static ListProjectsResponse create() => ListProjectsResponse._();
+  static $pb.GeneratedMessage $_createMessage() => ListProjectsResponse._();
+  @$core.override
+  ListProjectsResponse createEmptyInstance() => ListProjectsResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ListProjectsResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListProjectsResponse>(
+          ListProjectsResponse.$_createMessage);
+  static ListProjectsResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<ProjectSummary> get projects => $_getList(0);
+
+  @$pb.TagNumber(2)
+  $core.int get total => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set total($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTotal() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTotal() => $_clearField(2);
+}
+
+class GetProjectRequest extends $pb.GeneratedMessage {
+  factory GetProjectRequest({
+    $core.String? projectId,
+  }) {
+    final result = GetProjectRequest._();
+    if (projectId != null) result.projectId = projectId;
+    return result;
+  }
+
+  GetProjectRequest._();
+
+  factory GetProjectRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetProjectRequest()..mergeFromBuffer(data, registry);
+  factory GetProjectRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetProjectRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetProjectRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetProjectRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'projectId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetProjectRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetProjectRequest copyWith(void Function(GetProjectRequest) updates) =>
+      super.copyWith((message) => updates(message as GetProjectRequest))
+          as GetProjectRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GetProjectRequest() / GetProjectRequest.new instead')
+  static GetProjectRequest create() => GetProjectRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetProjectRequest._();
+  @$core.override
+  GetProjectRequest createEmptyInstance() => GetProjectRequest._();
+  @$core.pragma('dart2js:noInline')
+  static GetProjectRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GetProjectRequest>(
+          GetProjectRequest.$_createMessage);
+  static GetProjectRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get projectId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set projectId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProjectId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProjectId() => $_clearField(1);
+}
+
+class GetProjectResponse extends $pb.GeneratedMessage {
+  factory GetProjectResponse({
+    ProjectSummary? project,
+  }) {
+    final result = GetProjectResponse._();
+    if (project != null) result.project = project;
+    return result;
+  }
+
+  GetProjectResponse._();
+
+  factory GetProjectResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetProjectResponse()..mergeFromBuffer(data, registry);
+  factory GetProjectResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetProjectResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetProjectResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetProjectResponse.$_createMessage)
+    ..aOM<ProjectSummary>(1, _omitFieldNames ? '' : 'project',
+        subBuilder: ProjectSummary.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetProjectResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetProjectResponse copyWith(void Function(GetProjectResponse) updates) =>
+      super.copyWith((message) => updates(message as GetProjectResponse))
+          as GetProjectResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GetProjectResponse() / GetProjectResponse.new instead')
+  static GetProjectResponse create() => GetProjectResponse._();
+  static $pb.GeneratedMessage $_createMessage() => GetProjectResponse._();
+  @$core.override
+  GetProjectResponse createEmptyInstance() => GetProjectResponse._();
+  @$core.pragma('dart2js:noInline')
+  static GetProjectResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetProjectResponse>(
+          GetProjectResponse.$_createMessage);
+  static GetProjectResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  ProjectSummary get project => $_getN(0);
+  @$pb.TagNumber(1)
+  set project(ProjectSummary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProject() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProject() => $_clearField(1);
+  @$pb.TagNumber(1)
+  ProjectSummary ensureProject() => $_ensure(0);
+}
+
+class DeleteProjectRequest extends $pb.GeneratedMessage {
+  factory DeleteProjectRequest({
+    $core.String? projectId,
+    $core.bool? archiveOnly,
+  }) {
+    final result = DeleteProjectRequest._();
+    if (projectId != null) result.projectId = projectId;
+    if (archiveOnly != null) result.archiveOnly = archiveOnly;
+    return result;
+  }
+
+  DeleteProjectRequest._();
+
+  factory DeleteProjectRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DeleteProjectRequest()..mergeFromBuffer(data, registry);
+  factory DeleteProjectRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DeleteProjectRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DeleteProjectRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DeleteProjectRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'projectId')
+    ..aOB(2, _omitFieldNames ? '' : 'archiveOnly')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteProjectRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteProjectRequest copyWith(void Function(DeleteProjectRequest) updates) =>
+      super.copyWith((message) => updates(message as DeleteProjectRequest))
+          as DeleteProjectRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DeleteProjectRequest() / DeleteProjectRequest.new instead')
+  static DeleteProjectRequest create() => DeleteProjectRequest._();
+  static $pb.GeneratedMessage $_createMessage() => DeleteProjectRequest._();
+  @$core.override
+  DeleteProjectRequest createEmptyInstance() => DeleteProjectRequest._();
+  @$core.pragma('dart2js:noInline')
+  static DeleteProjectRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DeleteProjectRequest>(
+          DeleteProjectRequest.$_createMessage);
+  static DeleteProjectRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get projectId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set projectId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProjectId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProjectId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get archiveOnly => $_getBF(1);
+  @$pb.TagNumber(2)
+  set archiveOnly($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasArchiveOnly() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearArchiveOnly() => $_clearField(2);
+}
+
+class DeleteProjectResponse extends $pb.GeneratedMessage {
+  factory DeleteProjectResponse({
+    $core.bool? deleted,
+  }) {
+    final result = DeleteProjectResponse._();
+    if (deleted != null) result.deleted = deleted;
+    return result;
+  }
+
+  DeleteProjectResponse._();
+
+  factory DeleteProjectResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DeleteProjectResponse()..mergeFromBuffer(data, registry);
+  factory DeleteProjectResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DeleteProjectResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DeleteProjectResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DeleteProjectResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'deleted')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteProjectResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteProjectResponse copyWith(
+          void Function(DeleteProjectResponse) updates) =>
+      super.copyWith((message) => updates(message as DeleteProjectResponse))
+          as DeleteProjectResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DeleteProjectResponse() / DeleteProjectResponse.new instead')
+  static DeleteProjectResponse create() => DeleteProjectResponse._();
+  static $pb.GeneratedMessage $_createMessage() => DeleteProjectResponse._();
+  @$core.override
+  DeleteProjectResponse createEmptyInstance() => DeleteProjectResponse._();
+  @$core.pragma('dart2js:noInline')
+  static DeleteProjectResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DeleteProjectResponse>(
+          DeleteProjectResponse.$_createMessage);
+  static DeleteProjectResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get deleted => $_getBF(0);
+  @$pb.TagNumber(1)
+  set deleted($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasDeleted() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearDeleted() => $_clearField(1);
+}
+
+class AttachProjectMountRequest extends $pb.GeneratedMessage {
+  factory AttachProjectMountRequest({
+    $core.String? projectId,
+    $core.String? repoId,
+    $core.String? mountAlias,
+    $core.String? worktreePath,
+    $core.String? worktreeBranch,
+  }) {
+    final result = AttachProjectMountRequest._();
+    if (projectId != null) result.projectId = projectId;
+    if (repoId != null) result.repoId = repoId;
+    if (mountAlias != null) result.mountAlias = mountAlias;
+    if (worktreePath != null) result.worktreePath = worktreePath;
+    if (worktreeBranch != null) result.worktreeBranch = worktreeBranch;
+    return result;
+  }
+
+  AttachProjectMountRequest._();
+
+  factory AttachProjectMountRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AttachProjectMountRequest()..mergeFromBuffer(data, registry);
+  factory AttachProjectMountRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AttachProjectMountRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AttachProjectMountRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: AttachProjectMountRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'projectId')
+    ..aOS(2, _omitFieldNames ? '' : 'repoId')
+    ..aOS(3, _omitFieldNames ? '' : 'mountAlias')
+    ..aOS(4, _omitFieldNames ? '' : 'worktreePath')
+    ..aOS(5, _omitFieldNames ? '' : 'worktreeBranch')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AttachProjectMountRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AttachProjectMountRequest copyWith(
+          void Function(AttachProjectMountRequest) updates) =>
+      super.copyWith((message) => updates(message as AttachProjectMountRequest))
+          as AttachProjectMountRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AttachProjectMountRequest() / AttachProjectMountRequest.new instead')
+  static AttachProjectMountRequest create() => AttachProjectMountRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AttachProjectMountRequest._();
+  @$core.override
+  AttachProjectMountRequest createEmptyInstance() =>
+      AttachProjectMountRequest._();
+  @$core.pragma('dart2js:noInline')
+  static AttachProjectMountRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AttachProjectMountRequest>(
+          AttachProjectMountRequest.$_createMessage);
+  static AttachProjectMountRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get projectId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set projectId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProjectId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProjectId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get repoId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set repoId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRepoId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRepoId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get mountAlias => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set mountAlias($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasMountAlias() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearMountAlias() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get worktreePath => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set worktreePath($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasWorktreePath() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearWorktreePath() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get worktreeBranch => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set worktreeBranch($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasWorktreeBranch() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearWorktreeBranch() => $_clearField(5);
+}
+
+class AttachProjectMountResponse extends $pb.GeneratedMessage {
+  factory AttachProjectMountResponse({
+    ProjectSummary? project,
+    ProjectMount? mount,
+  }) {
+    final result = AttachProjectMountResponse._();
+    if (project != null) result.project = project;
+    if (mount != null) result.mount = mount;
+    return result;
+  }
+
+  AttachProjectMountResponse._();
+
+  factory AttachProjectMountResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AttachProjectMountResponse()..mergeFromBuffer(data, registry);
+  factory AttachProjectMountResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AttachProjectMountResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AttachProjectMountResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: AttachProjectMountResponse.$_createMessage)
+    ..aOM<ProjectSummary>(1, _omitFieldNames ? '' : 'project',
+        subBuilder: ProjectSummary.$_createMessage)
+    ..aOM<ProjectMount>(2, _omitFieldNames ? '' : 'mount',
+        subBuilder: ProjectMount.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AttachProjectMountResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AttachProjectMountResponse copyWith(
+          void Function(AttachProjectMountResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as AttachProjectMountResponse))
+          as AttachProjectMountResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AttachProjectMountResponse() / AttachProjectMountResponse.new instead')
+  static AttachProjectMountResponse create() => AttachProjectMountResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AttachProjectMountResponse._();
+  @$core.override
+  AttachProjectMountResponse createEmptyInstance() =>
+      AttachProjectMountResponse._();
+  @$core.pragma('dart2js:noInline')
+  static AttachProjectMountResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AttachProjectMountResponse>(
+          AttachProjectMountResponse.$_createMessage);
+  static AttachProjectMountResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  ProjectSummary get project => $_getN(0);
+  @$pb.TagNumber(1)
+  set project(ProjectSummary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProject() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProject() => $_clearField(1);
+  @$pb.TagNumber(1)
+  ProjectSummary ensureProject() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  ProjectMount get mount => $_getN(1);
+  @$pb.TagNumber(2)
+  set mount(ProjectMount value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasMount() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearMount() => $_clearField(2);
+  @$pb.TagNumber(2)
+  ProjectMount ensureMount() => $_ensure(1);
+}
+
+class DetachProjectMountRequest extends $pb.GeneratedMessage {
+  factory DetachProjectMountRequest({
+    $core.String? projectId,
+    $core.String? mountId,
+    $core.bool? force,
+  }) {
+    final result = DetachProjectMountRequest._();
+    if (projectId != null) result.projectId = projectId;
+    if (mountId != null) result.mountId = mountId;
+    if (force != null) result.force = force;
+    return result;
+  }
+
+  DetachProjectMountRequest._();
+
+  factory DetachProjectMountRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DetachProjectMountRequest()..mergeFromBuffer(data, registry);
+  factory DetachProjectMountRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DetachProjectMountRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DetachProjectMountRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DetachProjectMountRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'projectId')
+    ..aOS(2, _omitFieldNames ? '' : 'mountId')
+    ..aOB(3, _omitFieldNames ? '' : 'force')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DetachProjectMountRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DetachProjectMountRequest copyWith(
+          void Function(DetachProjectMountRequest) updates) =>
+      super.copyWith((message) => updates(message as DetachProjectMountRequest))
+          as DetachProjectMountRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DetachProjectMountRequest() / DetachProjectMountRequest.new instead')
+  static DetachProjectMountRequest create() => DetachProjectMountRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      DetachProjectMountRequest._();
+  @$core.override
+  DetachProjectMountRequest createEmptyInstance() =>
+      DetachProjectMountRequest._();
+  @$core.pragma('dart2js:noInline')
+  static DetachProjectMountRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DetachProjectMountRequest>(
+          DetachProjectMountRequest.$_createMessage);
+  static DetachProjectMountRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get projectId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set projectId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProjectId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProjectId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get mountId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set mountId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasMountId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearMountId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.bool get force => $_getBF(2);
+  @$pb.TagNumber(3)
+  set force($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasForce() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearForce() => $_clearField(3);
+}
+
+class DetachProjectMountResponse extends $pb.GeneratedMessage {
+  factory DetachProjectMountResponse({
+    ProjectSummary? project,
+  }) {
+    final result = DetachProjectMountResponse._();
+    if (project != null) result.project = project;
+    return result;
+  }
+
+  DetachProjectMountResponse._();
+
+  factory DetachProjectMountResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DetachProjectMountResponse()..mergeFromBuffer(data, registry);
+  factory DetachProjectMountResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DetachProjectMountResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DetachProjectMountResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DetachProjectMountResponse.$_createMessage)
+    ..aOM<ProjectSummary>(1, _omitFieldNames ? '' : 'project',
+        subBuilder: ProjectSummary.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DetachProjectMountResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DetachProjectMountResponse copyWith(
+          void Function(DetachProjectMountResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as DetachProjectMountResponse))
+          as DetachProjectMountResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DetachProjectMountResponse() / DetachProjectMountResponse.new instead')
+  static DetachProjectMountResponse create() => DetachProjectMountResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      DetachProjectMountResponse._();
+  @$core.override
+  DetachProjectMountResponse createEmptyInstance() =>
+      DetachProjectMountResponse._();
+  @$core.pragma('dart2js:noInline')
+  static DetachProjectMountResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DetachProjectMountResponse>(
+          DetachProjectMountResponse.$_createMessage);
+  static DetachProjectMountResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  ProjectSummary get project => $_getN(0);
+  @$pb.TagNumber(1)
+  set project(ProjectSummary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProject() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProject() => $_clearField(1);
+  @$pb.TagNumber(1)
+  ProjectSummary ensureProject() => $_ensure(0);
+}
+
+class SwitchMountWorktreeRequest extends $pb.GeneratedMessage {
+  factory SwitchMountWorktreeRequest({
+    $core.String? projectId,
+    $core.String? mountId,
+    $core.String? targetWorktreePath,
+    $core.String? createBranch,
+    $core.String? baseRef,
+    $core.bool? resetToOrigin,
+    $core.bool? force,
+  }) {
+    final result = SwitchMountWorktreeRequest._();
+    if (projectId != null) result.projectId = projectId;
+    if (mountId != null) result.mountId = mountId;
+    if (targetWorktreePath != null)
+      result.targetWorktreePath = targetWorktreePath;
+    if (createBranch != null) result.createBranch = createBranch;
+    if (baseRef != null) result.baseRef = baseRef;
+    if (resetToOrigin != null) result.resetToOrigin = resetToOrigin;
+    if (force != null) result.force = force;
+    return result;
+  }
+
+  SwitchMountWorktreeRequest._();
+
+  factory SwitchMountWorktreeRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SwitchMountWorktreeRequest()..mergeFromBuffer(data, registry);
+  factory SwitchMountWorktreeRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SwitchMountWorktreeRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SwitchMountWorktreeRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SwitchMountWorktreeRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'projectId')
+    ..aOS(2, _omitFieldNames ? '' : 'mountId')
+    ..aOS(3, _omitFieldNames ? '' : 'targetWorktreePath')
+    ..aOS(4, _omitFieldNames ? '' : 'createBranch')
+    ..aOS(5, _omitFieldNames ? '' : 'baseRef')
+    ..aOB(6, _omitFieldNames ? '' : 'resetToOrigin')
+    ..aOB(7, _omitFieldNames ? '' : 'force')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SwitchMountWorktreeRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SwitchMountWorktreeRequest copyWith(
+          void Function(SwitchMountWorktreeRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as SwitchMountWorktreeRequest))
+          as SwitchMountWorktreeRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SwitchMountWorktreeRequest() / SwitchMountWorktreeRequest.new instead')
+  static SwitchMountWorktreeRequest create() => SwitchMountWorktreeRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SwitchMountWorktreeRequest._();
+  @$core.override
+  SwitchMountWorktreeRequest createEmptyInstance() =>
+      SwitchMountWorktreeRequest._();
+  @$core.pragma('dart2js:noInline')
+  static SwitchMountWorktreeRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SwitchMountWorktreeRequest>(
+          SwitchMountWorktreeRequest.$_createMessage);
+  static SwitchMountWorktreeRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get projectId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set projectId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProjectId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProjectId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get mountId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set mountId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasMountId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearMountId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get targetWorktreePath => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set targetWorktreePath($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTargetWorktreePath() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTargetWorktreePath() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get createBranch => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set createBranch($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasCreateBranch() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearCreateBranch() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get baseRef => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set baseRef($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasBaseRef() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearBaseRef() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get resetToOrigin => $_getBF(5);
+  @$pb.TagNumber(6)
+  set resetToOrigin($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasResetToOrigin() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearResetToOrigin() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.bool get force => $_getBF(6);
+  @$pb.TagNumber(7)
+  set force($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasForce() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearForce() => $_clearField(7);
+}
+
+class SwitchMountWorktreeResponse extends $pb.GeneratedMessage {
+  factory SwitchMountWorktreeResponse({
+    ProjectSummary? project,
+    ProjectMount? mount,
+  }) {
+    final result = SwitchMountWorktreeResponse._();
+    if (project != null) result.project = project;
+    if (mount != null) result.mount = mount;
+    return result;
+  }
+
+  SwitchMountWorktreeResponse._();
+
+  factory SwitchMountWorktreeResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SwitchMountWorktreeResponse()..mergeFromBuffer(data, registry);
+  factory SwitchMountWorktreeResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SwitchMountWorktreeResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SwitchMountWorktreeResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SwitchMountWorktreeResponse.$_createMessage)
+    ..aOM<ProjectSummary>(1, _omitFieldNames ? '' : 'project',
+        subBuilder: ProjectSummary.$_createMessage)
+    ..aOM<ProjectMount>(2, _omitFieldNames ? '' : 'mount',
+        subBuilder: ProjectMount.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SwitchMountWorktreeResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SwitchMountWorktreeResponse copyWith(
+          void Function(SwitchMountWorktreeResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as SwitchMountWorktreeResponse))
+          as SwitchMountWorktreeResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SwitchMountWorktreeResponse() / SwitchMountWorktreeResponse.new instead')
+  static SwitchMountWorktreeResponse create() =>
+      SwitchMountWorktreeResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SwitchMountWorktreeResponse._();
+  @$core.override
+  SwitchMountWorktreeResponse createEmptyInstance() =>
+      SwitchMountWorktreeResponse._();
+  @$core.pragma('dart2js:noInline')
+  static SwitchMountWorktreeResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SwitchMountWorktreeResponse>(
+          SwitchMountWorktreeResponse.$_createMessage);
+  static SwitchMountWorktreeResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  ProjectSummary get project => $_getN(0);
+  @$pb.TagNumber(1)
+  set project(ProjectSummary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProject() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProject() => $_clearField(1);
+  @$pb.TagNumber(1)
+  ProjectSummary ensureProject() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  ProjectMount get mount => $_getN(1);
+  @$pb.TagNumber(2)
+  set mount(ProjectMount value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasMount() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearMount() => $_clearField(2);
+  @$pb.TagNumber(2)
+  ProjectMount ensureMount() => $_ensure(1);
+}
+
+class TranslateProjectPathsRequest extends $pb.GeneratedMessage {
+  factory TranslateProjectPathsRequest({
+    $core.String? projectId,
+    PathTranslateDirection? direction,
+    $core.Iterable<$core.String>? paths,
+    $fixnum.Int64? atUnixMs,
+  }) {
+    final result = TranslateProjectPathsRequest._();
+    if (projectId != null) result.projectId = projectId;
+    if (direction != null) result.direction = direction;
+    if (paths != null) result.paths.addAll(paths);
+    if (atUnixMs != null) result.atUnixMs = atUnixMs;
+    return result;
+  }
+
+  TranslateProjectPathsRequest._();
+
+  factory TranslateProjectPathsRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TranslateProjectPathsRequest()..mergeFromBuffer(data, registry);
+  factory TranslateProjectPathsRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TranslateProjectPathsRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'TranslateProjectPathsRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: TranslateProjectPathsRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'projectId')
+    ..aE<PathTranslateDirection>(2, _omitFieldNames ? '' : 'direction',
+        enumValues: PathTranslateDirection.values)
+    ..pPS(3, _omitFieldNames ? '' : 'paths')
+    ..aInt64(4, _omitFieldNames ? '' : 'atUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TranslateProjectPathsRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TranslateProjectPathsRequest copyWith(
+          void Function(TranslateProjectPathsRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as TranslateProjectPathsRequest))
+          as TranslateProjectPathsRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use TranslateProjectPathsRequest() / TranslateProjectPathsRequest.new instead')
+  static TranslateProjectPathsRequest create() =>
+      TranslateProjectPathsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      TranslateProjectPathsRequest._();
+  @$core.override
+  TranslateProjectPathsRequest createEmptyInstance() =>
+      TranslateProjectPathsRequest._();
+  @$core.pragma('dart2js:noInline')
+  static TranslateProjectPathsRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<TranslateProjectPathsRequest>(
+          TranslateProjectPathsRequest.$_createMessage);
+  static TranslateProjectPathsRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get projectId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set projectId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProjectId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProjectId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  PathTranslateDirection get direction => $_getN(1);
+  @$pb.TagNumber(2)
+  set direction(PathTranslateDirection value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasDirection() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearDirection() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $pb.PbList<$core.String> get paths => $_getList(2);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get atUnixMs => $_getI64(3);
+  @$pb.TagNumber(4)
+  set atUnixMs($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAtUnixMs() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAtUnixMs() => $_clearField(4);
+}
+
+class TranslatedPathEntry extends $pb.GeneratedMessage {
+  factory TranslatedPathEntry({
+    $core.String? inputPath,
+    $core.String? translatedPath,
+    $core.String? mountId,
+    $core.String? mountAlias,
+    $core.bool? matched,
+  }) {
+    final result = TranslatedPathEntry._();
+    if (inputPath != null) result.inputPath = inputPath;
+    if (translatedPath != null) result.translatedPath = translatedPath;
+    if (mountId != null) result.mountId = mountId;
+    if (mountAlias != null) result.mountAlias = mountAlias;
+    if (matched != null) result.matched = matched;
+    return result;
+  }
+
+  TranslatedPathEntry._();
+
+  factory TranslatedPathEntry.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TranslatedPathEntry()..mergeFromBuffer(data, registry);
+  factory TranslatedPathEntry.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TranslatedPathEntry()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'TranslatedPathEntry',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: TranslatedPathEntry.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'inputPath')
+    ..aOS(2, _omitFieldNames ? '' : 'translatedPath')
+    ..aOS(3, _omitFieldNames ? '' : 'mountId')
+    ..aOS(4, _omitFieldNames ? '' : 'mountAlias')
+    ..aOB(5, _omitFieldNames ? '' : 'matched')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TranslatedPathEntry clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TranslatedPathEntry copyWith(void Function(TranslatedPathEntry) updates) =>
+      super.copyWith((message) => updates(message as TranslatedPathEntry))
+          as TranslatedPathEntry;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use TranslatedPathEntry() / TranslatedPathEntry.new instead')
+  static TranslatedPathEntry create() => TranslatedPathEntry._();
+  static $pb.GeneratedMessage $_createMessage() => TranslatedPathEntry._();
+  @$core.override
+  TranslatedPathEntry createEmptyInstance() => TranslatedPathEntry._();
+  @$core.pragma('dart2js:noInline')
+  static TranslatedPathEntry getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<TranslatedPathEntry>(
+          TranslatedPathEntry.$_createMessage);
+  static TranslatedPathEntry? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get inputPath => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set inputPath($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasInputPath() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearInputPath() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get translatedPath => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set translatedPath($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTranslatedPath() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTranslatedPath() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get mountId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set mountId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasMountId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearMountId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get mountAlias => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set mountAlias($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasMountAlias() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearMountAlias() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get matched => $_getBF(4);
+  @$pb.TagNumber(5)
+  set matched($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasMatched() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearMatched() => $_clearField(5);
+}
+
+class TranslateProjectPathsResponse extends $pb.GeneratedMessage {
+  factory TranslateProjectPathsResponse({
+    $core.Iterable<TranslatedPathEntry>? entries,
+  }) {
+    final result = TranslateProjectPathsResponse._();
+    if (entries != null) result.entries.addAll(entries);
+    return result;
+  }
+
+  TranslateProjectPathsResponse._();
+
+  factory TranslateProjectPathsResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TranslateProjectPathsResponse()..mergeFromBuffer(data, registry);
+  factory TranslateProjectPathsResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TranslateProjectPathsResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'TranslateProjectPathsResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: TranslateProjectPathsResponse.$_createMessage)
+    ..pPM<TranslatedPathEntry>(1, _omitFieldNames ? '' : 'entries',
+        subBuilder: TranslatedPathEntry.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TranslateProjectPathsResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TranslateProjectPathsResponse copyWith(
+          void Function(TranslateProjectPathsResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as TranslateProjectPathsResponse))
+          as TranslateProjectPathsResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use TranslateProjectPathsResponse() / TranslateProjectPathsResponse.new instead')
+  static TranslateProjectPathsResponse create() =>
+      TranslateProjectPathsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      TranslateProjectPathsResponse._();
+  @$core.override
+  TranslateProjectPathsResponse createEmptyInstance() =>
+      TranslateProjectPathsResponse._();
+  @$core.pragma('dart2js:noInline')
+  static TranslateProjectPathsResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<TranslateProjectPathsResponse>(
+          TranslateProjectPathsResponse.$_createMessage);
+  static TranslateProjectPathsResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<TranslatedPathEntry> get entries => $_getList(0);
+}
+
+const $core.bool _omitFieldNames =
+    $core.bool.fromEnvironment('protobuf.omit_field_names');
+const $core.bool _omitMessageNames =
+    $core.bool.fromEnvironment('protobuf.omit_message_names');

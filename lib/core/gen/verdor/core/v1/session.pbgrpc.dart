@@ -1,0 +1,592 @@
+// This is a generated file - do not edit.
+//
+// Generated from verdor/core/v1/session.proto.
+
+// @dart = 3.3
+
+// ignore_for_file: annotate_overrides, camel_case_types, comment_references
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: curly_braces_in_flow_control_structures
+// ignore_for_file: deprecated_member_use_from_same_package, library_prefixes
+// ignore_for_file: non_constant_identifier_names, prefer_relative_imports
+
+import 'dart:async' as $async;
+import 'dart:core' as $core;
+
+import 'package:grpc/service_api.dart' as $grpc;
+import 'package:protobuf/protobuf.dart' as $pb;
+
+import 'session.pb.dart' as $0;
+
+export 'session.pb.dart';
+
+/// SessionService manages session lifecycle, snapshot hydration, event streaming and commands.
+@$pb.GrpcServiceName('verdor.core.v1.SessionService')
+class SessionServiceClient extends $grpc.Client {
+  /// The hostname for this service.
+  static const $core.String defaultHost = '';
+
+  /// OAuth scopes needed for the client.
+  static const $core.List<$core.String> oauthScopes = [
+    '',
+  ];
+
+  SessionServiceClient(super.channel, {super.options, super.interceptors});
+
+  /// buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+  $grpc.ResponseFuture<$0.CreateSessionResponse> createSession(
+    $0.CreateSessionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$createSession, request, options: options);
+  }
+
+  /// buf:lint:ignore RPC_REQUEST_RESPONSE_UNIQUE
+  /// buf:lint:ignore RPC_REQUEST_STANDARD_NAME
+  /// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+  $grpc.ResponseStream<$0.CreateSessionStreamFrame> createSessionStream(
+    $0.CreateSessionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createStreamingCall(
+        _$createSessionStream, $async.Stream.fromIterable([request]),
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ListSessionsResponse> listSessions(
+    $0.ListSessionsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listSessions, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.GetSessionSnapshotResponse> getSessionSnapshot(
+    $0.GetSessionSnapshotRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getSessionSnapshot, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ListSessionMessagesResponse> listSessionMessages(
+    $0.ListSessionMessagesRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listSessionMessages, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.DeleteSessionResponse> deleteSession(
+    $0.DeleteSessionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$deleteSession, request, options: options);
+  }
+
+  /// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+  $grpc.ResponseStream<$0.SessionServerFrame> watchSession(
+    $0.WatchSessionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createStreamingCall(
+        _$watchSession, $async.Stream.fromIterable([request]),
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.SendSessionCommandResponse> sendSessionCommand(
+    $0.SendSessionCommandRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$sendSessionCommand, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.UpdateSessionMetadataResponse> updateSessionMetadata(
+    $0.UpdateSessionMetadataRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$updateSessionMetadata, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ListTagDefinitionsResponse> listTagDefinitions(
+    $0.ListTagDefinitionsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listTagDefinitions, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.UpsertTagDefinitionResponse> upsertTagDefinition(
+    $0.UpsertTagDefinitionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$upsertTagDefinition, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.DeleteTagDefinitionResponse> deleteTagDefinition(
+    $0.DeleteTagDefinitionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$deleteTagDefinition, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ListSessionForkPointsResponse> listSessionForkPoints(
+    $0.ListSessionForkPointsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listSessionForkPoints, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ForkSessionResponse> forkSession(
+    $0.ForkSessionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$forkSession, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.RollbackSessionResponse> rollbackSession(
+    $0.RollbackSessionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$rollbackSession, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.RedoSessionResponse> redoSession(
+    $0.RedoSessionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$redoSession, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ListTurnCheckpointsResponse> listTurnCheckpoints(
+    $0.ListTurnCheckpointsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listTurnCheckpoints, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.GetTurnCheckpointDiffResponse> getTurnCheckpointDiff(
+    $0.GetTurnCheckpointDiffRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getTurnCheckpointDiff, request, options: options);
+  }
+
+  // method descriptors
+
+  static final _$createSession =
+      $grpc.ClientMethod<$0.CreateSessionRequest, $0.CreateSessionResponse>(
+          '/verdor.core.v1.SessionService/CreateSession',
+          ($0.CreateSessionRequest value) => value.writeToBuffer(),
+          $0.CreateSessionResponse.fromBuffer);
+  static final _$createSessionStream =
+      $grpc.ClientMethod<$0.CreateSessionRequest, $0.CreateSessionStreamFrame>(
+          '/verdor.core.v1.SessionService/CreateSessionStream',
+          ($0.CreateSessionRequest value) => value.writeToBuffer(),
+          $0.CreateSessionStreamFrame.fromBuffer);
+  static final _$listSessions =
+      $grpc.ClientMethod<$0.ListSessionsRequest, $0.ListSessionsResponse>(
+          '/verdor.core.v1.SessionService/ListSessions',
+          ($0.ListSessionsRequest value) => value.writeToBuffer(),
+          $0.ListSessionsResponse.fromBuffer);
+  static final _$getSessionSnapshot = $grpc.ClientMethod<
+          $0.GetSessionSnapshotRequest, $0.GetSessionSnapshotResponse>(
+      '/verdor.core.v1.SessionService/GetSessionSnapshot',
+      ($0.GetSessionSnapshotRequest value) => value.writeToBuffer(),
+      $0.GetSessionSnapshotResponse.fromBuffer);
+  static final _$listSessionMessages = $grpc.ClientMethod<
+          $0.ListSessionMessagesRequest, $0.ListSessionMessagesResponse>(
+      '/verdor.core.v1.SessionService/ListSessionMessages',
+      ($0.ListSessionMessagesRequest value) => value.writeToBuffer(),
+      $0.ListSessionMessagesResponse.fromBuffer);
+  static final _$deleteSession =
+      $grpc.ClientMethod<$0.DeleteSessionRequest, $0.DeleteSessionResponse>(
+          '/verdor.core.v1.SessionService/DeleteSession',
+          ($0.DeleteSessionRequest value) => value.writeToBuffer(),
+          $0.DeleteSessionResponse.fromBuffer);
+  static final _$watchSession =
+      $grpc.ClientMethod<$0.WatchSessionRequest, $0.SessionServerFrame>(
+          '/verdor.core.v1.SessionService/WatchSession',
+          ($0.WatchSessionRequest value) => value.writeToBuffer(),
+          $0.SessionServerFrame.fromBuffer);
+  static final _$sendSessionCommand = $grpc.ClientMethod<
+          $0.SendSessionCommandRequest, $0.SendSessionCommandResponse>(
+      '/verdor.core.v1.SessionService/SendSessionCommand',
+      ($0.SendSessionCommandRequest value) => value.writeToBuffer(),
+      $0.SendSessionCommandResponse.fromBuffer);
+  static final _$updateSessionMetadata = $grpc.ClientMethod<
+          $0.UpdateSessionMetadataRequest, $0.UpdateSessionMetadataResponse>(
+      '/verdor.core.v1.SessionService/UpdateSessionMetadata',
+      ($0.UpdateSessionMetadataRequest value) => value.writeToBuffer(),
+      $0.UpdateSessionMetadataResponse.fromBuffer);
+  static final _$listTagDefinitions = $grpc.ClientMethod<
+          $0.ListTagDefinitionsRequest, $0.ListTagDefinitionsResponse>(
+      '/verdor.core.v1.SessionService/ListTagDefinitions',
+      ($0.ListTagDefinitionsRequest value) => value.writeToBuffer(),
+      $0.ListTagDefinitionsResponse.fromBuffer);
+  static final _$upsertTagDefinition = $grpc.ClientMethod<
+          $0.UpsertTagDefinitionRequest, $0.UpsertTagDefinitionResponse>(
+      '/verdor.core.v1.SessionService/UpsertTagDefinition',
+      ($0.UpsertTagDefinitionRequest value) => value.writeToBuffer(),
+      $0.UpsertTagDefinitionResponse.fromBuffer);
+  static final _$deleteTagDefinition = $grpc.ClientMethod<
+          $0.DeleteTagDefinitionRequest, $0.DeleteTagDefinitionResponse>(
+      '/verdor.core.v1.SessionService/DeleteTagDefinition',
+      ($0.DeleteTagDefinitionRequest value) => value.writeToBuffer(),
+      $0.DeleteTagDefinitionResponse.fromBuffer);
+  static final _$listSessionForkPoints = $grpc.ClientMethod<
+          $0.ListSessionForkPointsRequest, $0.ListSessionForkPointsResponse>(
+      '/verdor.core.v1.SessionService/ListSessionForkPoints',
+      ($0.ListSessionForkPointsRequest value) => value.writeToBuffer(),
+      $0.ListSessionForkPointsResponse.fromBuffer);
+  static final _$forkSession =
+      $grpc.ClientMethod<$0.ForkSessionRequest, $0.ForkSessionResponse>(
+          '/verdor.core.v1.SessionService/ForkSession',
+          ($0.ForkSessionRequest value) => value.writeToBuffer(),
+          $0.ForkSessionResponse.fromBuffer);
+  static final _$rollbackSession =
+      $grpc.ClientMethod<$0.RollbackSessionRequest, $0.RollbackSessionResponse>(
+          '/verdor.core.v1.SessionService/RollbackSession',
+          ($0.RollbackSessionRequest value) => value.writeToBuffer(),
+          $0.RollbackSessionResponse.fromBuffer);
+  static final _$redoSession =
+      $grpc.ClientMethod<$0.RedoSessionRequest, $0.RedoSessionResponse>(
+          '/verdor.core.v1.SessionService/RedoSession',
+          ($0.RedoSessionRequest value) => value.writeToBuffer(),
+          $0.RedoSessionResponse.fromBuffer);
+  static final _$listTurnCheckpoints = $grpc.ClientMethod<
+          $0.ListTurnCheckpointsRequest, $0.ListTurnCheckpointsResponse>(
+      '/verdor.core.v1.SessionService/ListTurnCheckpoints',
+      ($0.ListTurnCheckpointsRequest value) => value.writeToBuffer(),
+      $0.ListTurnCheckpointsResponse.fromBuffer);
+  static final _$getTurnCheckpointDiff = $grpc.ClientMethod<
+          $0.GetTurnCheckpointDiffRequest, $0.GetTurnCheckpointDiffResponse>(
+      '/verdor.core.v1.SessionService/GetTurnCheckpointDiff',
+      ($0.GetTurnCheckpointDiffRequest value) => value.writeToBuffer(),
+      $0.GetTurnCheckpointDiffResponse.fromBuffer);
+}
+
+@$pb.GrpcServiceName('verdor.core.v1.SessionService')
+abstract class SessionServiceBase extends $grpc.Service {
+  $core.String get $name => 'verdor.core.v1.SessionService';
+
+  SessionServiceBase() {
+    $addMethod(
+        $grpc.ServiceMethod<$0.CreateSessionRequest, $0.CreateSessionResponse>(
+            'CreateSession',
+            createSession_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.CreateSessionRequest.fromBuffer(value),
+            ($0.CreateSessionResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.CreateSessionRequest,
+            $0.CreateSessionStreamFrame>(
+        'CreateSessionStream',
+        createSessionStream_Pre,
+        false,
+        true,
+        ($core.List<$core.int> value) =>
+            $0.CreateSessionRequest.fromBuffer(value),
+        ($0.CreateSessionStreamFrame value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.ListSessionsRequest, $0.ListSessionsResponse>(
+            'ListSessions',
+            listSessions_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.ListSessionsRequest.fromBuffer(value),
+            ($0.ListSessionsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GetSessionSnapshotRequest,
+            $0.GetSessionSnapshotResponse>(
+        'GetSessionSnapshot',
+        getSessionSnapshot_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.GetSessionSnapshotRequest.fromBuffer(value),
+        ($0.GetSessionSnapshotResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ListSessionMessagesRequest,
+            $0.ListSessionMessagesResponse>(
+        'ListSessionMessages',
+        listSessionMessages_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ListSessionMessagesRequest.fromBuffer(value),
+        ($0.ListSessionMessagesResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.DeleteSessionRequest, $0.DeleteSessionResponse>(
+            'DeleteSession',
+            deleteSession_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.DeleteSessionRequest.fromBuffer(value),
+            ($0.DeleteSessionResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.WatchSessionRequest, $0.SessionServerFrame>(
+            'WatchSession',
+            watchSession_Pre,
+            false,
+            true,
+            ($core.List<$core.int> value) =>
+                $0.WatchSessionRequest.fromBuffer(value),
+            ($0.SessionServerFrame value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SendSessionCommandRequest,
+            $0.SendSessionCommandResponse>(
+        'SendSessionCommand',
+        sendSessionCommand_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.SendSessionCommandRequest.fromBuffer(value),
+        ($0.SendSessionCommandResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.UpdateSessionMetadataRequest,
+            $0.UpdateSessionMetadataResponse>(
+        'UpdateSessionMetadata',
+        updateSessionMetadata_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.UpdateSessionMetadataRequest.fromBuffer(value),
+        ($0.UpdateSessionMetadataResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ListTagDefinitionsRequest,
+            $0.ListTagDefinitionsResponse>(
+        'ListTagDefinitions',
+        listTagDefinitions_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ListTagDefinitionsRequest.fromBuffer(value),
+        ($0.ListTagDefinitionsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.UpsertTagDefinitionRequest,
+            $0.UpsertTagDefinitionResponse>(
+        'UpsertTagDefinition',
+        upsertTagDefinition_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.UpsertTagDefinitionRequest.fromBuffer(value),
+        ($0.UpsertTagDefinitionResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.DeleteTagDefinitionRequest,
+            $0.DeleteTagDefinitionResponse>(
+        'DeleteTagDefinition',
+        deleteTagDefinition_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.DeleteTagDefinitionRequest.fromBuffer(value),
+        ($0.DeleteTagDefinitionResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ListSessionForkPointsRequest,
+            $0.ListSessionForkPointsResponse>(
+        'ListSessionForkPoints',
+        listSessionForkPoints_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ListSessionForkPointsRequest.fromBuffer(value),
+        ($0.ListSessionForkPointsResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.ForkSessionRequest, $0.ForkSessionResponse>(
+            'ForkSession',
+            forkSession_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.ForkSessionRequest.fromBuffer(value),
+            ($0.ForkSessionResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.RollbackSessionRequest,
+            $0.RollbackSessionResponse>(
+        'RollbackSession',
+        rollbackSession_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.RollbackSessionRequest.fromBuffer(value),
+        ($0.RollbackSessionResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.RedoSessionRequest, $0.RedoSessionResponse>(
+            'RedoSession',
+            redoSession_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.RedoSessionRequest.fromBuffer(value),
+            ($0.RedoSessionResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ListTurnCheckpointsRequest,
+            $0.ListTurnCheckpointsResponse>(
+        'ListTurnCheckpoints',
+        listTurnCheckpoints_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ListTurnCheckpointsRequest.fromBuffer(value),
+        ($0.ListTurnCheckpointsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GetTurnCheckpointDiffRequest,
+            $0.GetTurnCheckpointDiffResponse>(
+        'GetTurnCheckpointDiff',
+        getTurnCheckpointDiff_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.GetTurnCheckpointDiffRequest.fromBuffer(value),
+        ($0.GetTurnCheckpointDiffResponse value) => value.writeToBuffer()));
+  }
+
+  $async.Future<$0.CreateSessionResponse> createSession_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.CreateSessionRequest> $request) async {
+    return createSession($call, await $request);
+  }
+
+  $async.Future<$0.CreateSessionResponse> createSession(
+      $grpc.ServiceCall call, $0.CreateSessionRequest request);
+
+  $async.Stream<$0.CreateSessionStreamFrame> createSessionStream_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.CreateSessionRequest> $request) async* {
+    yield* createSessionStream($call, await $request);
+  }
+
+  $async.Stream<$0.CreateSessionStreamFrame> createSessionStream(
+      $grpc.ServiceCall call, $0.CreateSessionRequest request);
+
+  $async.Future<$0.ListSessionsResponse> listSessions_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ListSessionsRequest> $request) async {
+    return listSessions($call, await $request);
+  }
+
+  $async.Future<$0.ListSessionsResponse> listSessions(
+      $grpc.ServiceCall call, $0.ListSessionsRequest request);
+
+  $async.Future<$0.GetSessionSnapshotResponse> getSessionSnapshot_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.GetSessionSnapshotRequest> $request) async {
+    return getSessionSnapshot($call, await $request);
+  }
+
+  $async.Future<$0.GetSessionSnapshotResponse> getSessionSnapshot(
+      $grpc.ServiceCall call, $0.GetSessionSnapshotRequest request);
+
+  $async.Future<$0.ListSessionMessagesResponse> listSessionMessages_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ListSessionMessagesRequest> $request) async {
+    return listSessionMessages($call, await $request);
+  }
+
+  $async.Future<$0.ListSessionMessagesResponse> listSessionMessages(
+      $grpc.ServiceCall call, $0.ListSessionMessagesRequest request);
+
+  $async.Future<$0.DeleteSessionResponse> deleteSession_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.DeleteSessionRequest> $request) async {
+    return deleteSession($call, await $request);
+  }
+
+  $async.Future<$0.DeleteSessionResponse> deleteSession(
+      $grpc.ServiceCall call, $0.DeleteSessionRequest request);
+
+  $async.Stream<$0.SessionServerFrame> watchSession_Pre($grpc.ServiceCall $call,
+      $async.Future<$0.WatchSessionRequest> $request) async* {
+    yield* watchSession($call, await $request);
+  }
+
+  $async.Stream<$0.SessionServerFrame> watchSession(
+      $grpc.ServiceCall call, $0.WatchSessionRequest request);
+
+  $async.Future<$0.SendSessionCommandResponse> sendSessionCommand_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.SendSessionCommandRequest> $request) async {
+    return sendSessionCommand($call, await $request);
+  }
+
+  $async.Future<$0.SendSessionCommandResponse> sendSessionCommand(
+      $grpc.ServiceCall call, $0.SendSessionCommandRequest request);
+
+  $async.Future<$0.UpdateSessionMetadataResponse> updateSessionMetadata_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.UpdateSessionMetadataRequest> $request) async {
+    return updateSessionMetadata($call, await $request);
+  }
+
+  $async.Future<$0.UpdateSessionMetadataResponse> updateSessionMetadata(
+      $grpc.ServiceCall call, $0.UpdateSessionMetadataRequest request);
+
+  $async.Future<$0.ListTagDefinitionsResponse> listTagDefinitions_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ListTagDefinitionsRequest> $request) async {
+    return listTagDefinitions($call, await $request);
+  }
+
+  $async.Future<$0.ListTagDefinitionsResponse> listTagDefinitions(
+      $grpc.ServiceCall call, $0.ListTagDefinitionsRequest request);
+
+  $async.Future<$0.UpsertTagDefinitionResponse> upsertTagDefinition_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.UpsertTagDefinitionRequest> $request) async {
+    return upsertTagDefinition($call, await $request);
+  }
+
+  $async.Future<$0.UpsertTagDefinitionResponse> upsertTagDefinition(
+      $grpc.ServiceCall call, $0.UpsertTagDefinitionRequest request);
+
+  $async.Future<$0.DeleteTagDefinitionResponse> deleteTagDefinition_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.DeleteTagDefinitionRequest> $request) async {
+    return deleteTagDefinition($call, await $request);
+  }
+
+  $async.Future<$0.DeleteTagDefinitionResponse> deleteTagDefinition(
+      $grpc.ServiceCall call, $0.DeleteTagDefinitionRequest request);
+
+  $async.Future<$0.ListSessionForkPointsResponse> listSessionForkPoints_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ListSessionForkPointsRequest> $request) async {
+    return listSessionForkPoints($call, await $request);
+  }
+
+  $async.Future<$0.ListSessionForkPointsResponse> listSessionForkPoints(
+      $grpc.ServiceCall call, $0.ListSessionForkPointsRequest request);
+
+  $async.Future<$0.ForkSessionResponse> forkSession_Pre($grpc.ServiceCall $call,
+      $async.Future<$0.ForkSessionRequest> $request) async {
+    return forkSession($call, await $request);
+  }
+
+  $async.Future<$0.ForkSessionResponse> forkSession(
+      $grpc.ServiceCall call, $0.ForkSessionRequest request);
+
+  $async.Future<$0.RollbackSessionResponse> rollbackSession_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.RollbackSessionRequest> $request) async {
+    return rollbackSession($call, await $request);
+  }
+
+  $async.Future<$0.RollbackSessionResponse> rollbackSession(
+      $grpc.ServiceCall call, $0.RollbackSessionRequest request);
+
+  $async.Future<$0.RedoSessionResponse> redoSession_Pre($grpc.ServiceCall $call,
+      $async.Future<$0.RedoSessionRequest> $request) async {
+    return redoSession($call, await $request);
+  }
+
+  $async.Future<$0.RedoSessionResponse> redoSession(
+      $grpc.ServiceCall call, $0.RedoSessionRequest request);
+
+  $async.Future<$0.ListTurnCheckpointsResponse> listTurnCheckpoints_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ListTurnCheckpointsRequest> $request) async {
+    return listTurnCheckpoints($call, await $request);
+  }
+
+  $async.Future<$0.ListTurnCheckpointsResponse> listTurnCheckpoints(
+      $grpc.ServiceCall call, $0.ListTurnCheckpointsRequest request);
+
+  $async.Future<$0.GetTurnCheckpointDiffResponse> getTurnCheckpointDiff_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.GetTurnCheckpointDiffRequest> $request) async {
+    return getTurnCheckpointDiff($call, await $request);
+  }
+
+  $async.Future<$0.GetTurnCheckpointDiffResponse> getTurnCheckpointDiff(
+      $grpc.ServiceCall call, $0.GetTurnCheckpointDiffRequest request);
+}

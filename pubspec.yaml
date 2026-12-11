@@ -10,12 +10,8 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # Flutter 3.50 独立拆分原生 UI 包（仅允许 lib/ui/shell/ 与 lib/ui/theme/ 引入）
-  material_ui:
-    git:
-      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
-      ref: oh-3.47.7-dev
-      path: packages/material_ui
+  # Flutter 3.50 UI 拆分基座：彻底移除 MD3 (material_ui)；iOS 保留 cupertino_ui，
+  # 鸿蒙 (HarmonyOS NEXT) 与跨端渲染统一使用 Flutter 内置 widgets.dart 原生组件构建
   cupertino_ui:
     git:
       url: https://gitcode.com/CPF-Flutter/flutter_packages.git
@@ -28,9 +24,14 @@ dependencies:
   go_router: ^17.0.0
 
   # 全套 Protobuf RPC 与自定义传输适配（verdor.core.v1 / verdor.hub.v1）
-  grpc: ^4.1.0
-  protobuf: ^4.1.0
-  http2: ^2.3.1
+  grpc: ^5.2.1
+  protobuf: ^6.1.0
+  fixnum: ^1.1.1
+  http2: ^3.2.0
+
+  # 零知识密码学原语（纯 Dart X25519 / ChaCha20-Poly1305 / SHA-256 / HKDF，供 Noise NK 与 TLS 指纹校验）
+  cryptography: ^2.7.0
+  crypto: ^3.0.8
 
   # 多色矢量资产与纯 Dart 终端渲染
   flutter_svg: ^2.2.0
@@ -43,6 +44,5 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
 flutter:
-  uses-material-design: true
   assets:
     - assets/icons/

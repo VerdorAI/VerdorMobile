@@ -26,9 +26,9 @@ class NativeTokens {
     required this.accent,
     required this.accentSoft,
     required this.accentText,
-    required this.md3PillBg,
-    required this.md3PillFg,
-    required this.md3BarBg,
+    required this.androidPillBg,
+    required this.androidPillFg,
+    required this.barSurface,
     required this.amber,
     required this.amberSoft,
     required this.amberText,
@@ -86,14 +86,14 @@ class NativeTokens {
   /// 高对比竹青文字色。
   final Color accentText;
 
-  /// Android MD3 导航栏选中药丸背景色。
-  final Color md3PillBg;
+  /// Android 策略底栏选中药丸背景色。
+  final Color androidPillBg;
 
-  /// Android MD3 导航栏选中图标文字色。
-  final Color md3PillFg;
+  /// Android 策略底栏选中图标文字色。
+  final Color androidPillFg;
 
-  /// Android MD3 贴边底栏背景色。
-  final Color md3BarBg;
+  /// 贴边底栏（HarmonyOS `Tabs` / Android 策略底栏）表面底色。
+  final Color barSurface;
 
   /// 待审批提醒暖琥珀色。
   final Color amber;
@@ -142,9 +142,9 @@ class NativeTokens {
     accent: Color(0xFF1E5641),
     accentSoft: Color(0x1A1E5641),
     accentText: Color(0xFF174634),
-    md3PillBg: Color(0xFFD8EBE2),
-    md3PillFg: Color(0xFF164533),
-    md3BarBg: Color(0xFFF6F8F7),
+    androidPillBg: Color(0xFFD8EBE2),
+    androidPillFg: Color(0xFF164533),
+    barSurface: Color(0xFFF6F8F7),
     amber: Color(0xFFB4690E),
     amberSoft: Color(0xFFFDF5E9),
     amberText: Color(0xFF8E5209),
@@ -174,9 +174,9 @@ class NativeTokens {
     accent: Color(0xFF4A9976),
     accentSoft: Color(0x294A9976),
     accentText: Color(0xFF6CC49B),
-    md3PillBg: Color(0x384A9976),
-    md3PillFg: Color(0xFF87D9B3),
-    md3BarBg: Color(0xFF12141A),
+    androidPillBg: Color(0x384A9976),
+    androidPillFg: Color(0xFF87D9B3),
+    barSurface: Color(0xFF12141A),
     amber: Color(0xFFD99B43),
     amberSoft: Color(0x21D99B43),
     amberText: Color(0xFFE8B568),
@@ -192,4 +192,7 @@ class NativeTokens {
   /// 按当前明暗亮度返回对应令牌集。
   static NativeTokens ofBrightness(Brightness brightness) =>
       brightness == Brightness.dark ? dark : light;
+
+  /// 错误或高危提示柔和底色（复用删除差异底色保持克制视觉）。
+  Color get dangerSoft => diffDelBg;
 }

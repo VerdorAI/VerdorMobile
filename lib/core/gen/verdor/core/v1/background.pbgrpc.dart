@@ -1,0 +1,169 @@
+// This is a generated file - do not edit.
+//
+// Generated from verdor/core/v1/background.proto.
+
+// @dart = 3.3
+
+// ignore_for_file: annotate_overrides, camel_case_types, comment_references
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: curly_braces_in_flow_control_structures
+// ignore_for_file: deprecated_member_use_from_same_package, library_prefixes
+// ignore_for_file: non_constant_identifier_names, prefer_relative_imports
+
+import 'dart:async' as $async;
+import 'dart:core' as $core;
+
+import 'package:grpc/service_api.dart' as $grpc;
+import 'package:protobuf/protobuf.dart' as $pb;
+
+import 'background.pb.dart' as $0;
+
+export 'background.pb.dart';
+
+/// BackgroundService manages workspace user interactive PTYs and session-scoped background tasks.
+@$pb.GrpcServiceName('verdor.core.v1.BackgroundService')
+class BackgroundServiceClient extends $grpc.Client {
+  /// The hostname for this service.
+  static const $core.String defaultHost = '';
+
+  /// OAuth scopes needed for the client.
+  static const $core.List<$core.String> oauthScopes = [
+    '',
+  ];
+
+  BackgroundServiceClient(super.channel, {super.options, super.interceptors});
+
+  $grpc.ResponseFuture<$0.CreateUserTerminalResponse> createUserTerminal(
+    $0.CreateUserTerminalRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$createUserTerminal, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ListBackgroundTasksResponse> listBackgroundTasks(
+    $0.ListBackgroundTasksRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listBackgroundTasks, request, options: options);
+  }
+
+  /// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+  $grpc.ResponseStream<$0.BackgroundServerFrame> watchBackground(
+    $0.WatchBackgroundRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createStreamingCall(
+        _$watchBackground, $async.Stream.fromIterable([request]),
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ControlBackgroundResponse> controlBackground(
+    $0.ControlBackgroundRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$controlBackground, request, options: options);
+  }
+
+  // method descriptors
+
+  static final _$createUserTerminal = $grpc.ClientMethod<
+          $0.CreateUserTerminalRequest, $0.CreateUserTerminalResponse>(
+      '/verdor.core.v1.BackgroundService/CreateUserTerminal',
+      ($0.CreateUserTerminalRequest value) => value.writeToBuffer(),
+      $0.CreateUserTerminalResponse.fromBuffer);
+  static final _$listBackgroundTasks = $grpc.ClientMethod<
+          $0.ListBackgroundTasksRequest, $0.ListBackgroundTasksResponse>(
+      '/verdor.core.v1.BackgroundService/ListBackgroundTasks',
+      ($0.ListBackgroundTasksRequest value) => value.writeToBuffer(),
+      $0.ListBackgroundTasksResponse.fromBuffer);
+  static final _$watchBackground =
+      $grpc.ClientMethod<$0.WatchBackgroundRequest, $0.BackgroundServerFrame>(
+          '/verdor.core.v1.BackgroundService/WatchBackground',
+          ($0.WatchBackgroundRequest value) => value.writeToBuffer(),
+          $0.BackgroundServerFrame.fromBuffer);
+  static final _$controlBackground = $grpc.ClientMethod<
+          $0.ControlBackgroundRequest, $0.ControlBackgroundResponse>(
+      '/verdor.core.v1.BackgroundService/ControlBackground',
+      ($0.ControlBackgroundRequest value) => value.writeToBuffer(),
+      $0.ControlBackgroundResponse.fromBuffer);
+}
+
+@$pb.GrpcServiceName('verdor.core.v1.BackgroundService')
+abstract class BackgroundServiceBase extends $grpc.Service {
+  $core.String get $name => 'verdor.core.v1.BackgroundService';
+
+  BackgroundServiceBase() {
+    $addMethod($grpc.ServiceMethod<$0.CreateUserTerminalRequest,
+            $0.CreateUserTerminalResponse>(
+        'CreateUserTerminal',
+        createUserTerminal_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.CreateUserTerminalRequest.fromBuffer(value),
+        ($0.CreateUserTerminalResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ListBackgroundTasksRequest,
+            $0.ListBackgroundTasksResponse>(
+        'ListBackgroundTasks',
+        listBackgroundTasks_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ListBackgroundTasksRequest.fromBuffer(value),
+        ($0.ListBackgroundTasksResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.WatchBackgroundRequest,
+            $0.BackgroundServerFrame>(
+        'WatchBackground',
+        watchBackground_Pre,
+        false,
+        true,
+        ($core.List<$core.int> value) =>
+            $0.WatchBackgroundRequest.fromBuffer(value),
+        ($0.BackgroundServerFrame value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ControlBackgroundRequest,
+            $0.ControlBackgroundResponse>(
+        'ControlBackground',
+        controlBackground_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ControlBackgroundRequest.fromBuffer(value),
+        ($0.ControlBackgroundResponse value) => value.writeToBuffer()));
+  }
+
+  $async.Future<$0.CreateUserTerminalResponse> createUserTerminal_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.CreateUserTerminalRequest> $request) async {
+    return createUserTerminal($call, await $request);
+  }
+
+  $async.Future<$0.CreateUserTerminalResponse> createUserTerminal(
+      $grpc.ServiceCall call, $0.CreateUserTerminalRequest request);
+
+  $async.Future<$0.ListBackgroundTasksResponse> listBackgroundTasks_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ListBackgroundTasksRequest> $request) async {
+    return listBackgroundTasks($call, await $request);
+  }
+
+  $async.Future<$0.ListBackgroundTasksResponse> listBackgroundTasks(
+      $grpc.ServiceCall call, $0.ListBackgroundTasksRequest request);
+
+  $async.Stream<$0.BackgroundServerFrame> watchBackground_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.WatchBackgroundRequest> $request) async* {
+    yield* watchBackground($call, await $request);
+  }
+
+  $async.Stream<$0.BackgroundServerFrame> watchBackground(
+      $grpc.ServiceCall call, $0.WatchBackgroundRequest request);
+
+  $async.Future<$0.ControlBackgroundResponse> controlBackground_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ControlBackgroundRequest> $request) async {
+    return controlBackground($call, await $request);
+  }
+
+  $async.Future<$0.ControlBackgroundResponse> controlBackground(
+      $grpc.ServiceCall call, $0.ControlBackgroundRequest request);
+}

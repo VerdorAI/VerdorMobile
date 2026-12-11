@@ -1,0 +1,464 @@
+/// 跨端统一流式 Markdown 与代码块渲染器（纯 `widgets.dart`，零 WebView）。
+///
+/// 依据 `design/0018` 与 `design/0023`：
+/// - 正文无气泡直接流淌于画布，提供清晰层级标题、列表、加粗与行内代码/文件芯片；
+/// - 围栏代码块内置语言标题栏与「复制 / 已复制」即时剪贴板反馈；
+/// - 表格支持移动端流畅横向滚动，杜绝窄屏挤压换行错乱。
+library;
+
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:verdor_mobile/ui/theme/native_tokens.dart';
+
+/// 无气泡流式 Markdown 内容渲染组件。
+class MarkdownRenderer extends StatelessWidget {
+  /// 构造 Markdown 渲染器。
+  const MarkdownRenderer({
+    super.key,
+    required this.tokens,
+    required this.markdown,
+  });
+
+  /// 当前主题令牌。
+  final NativeTokens tokens;
+
+  /// 待渲染的 Markdown 文本。
+  final String markdown;
+
+  @override
+  Widget build(BuildContext context) {
+    final blocks = _parseBlocks(markdown);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: blocks.map((block) => _buildBlock(block)).toList(growable: false),
+    );
+  }
+
+  Widget _buildBlock(_MdBlock block) {
+    final t = tokens;
+    return switch (block) {
+      _HeadingBlock(:final level, :final text) => Padding(
+        padding: const EdgeInsets.only(top: 10, bottom: 6),
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: level == 1 ? 18 : (level == 2 ? 16 : 15),
+            fontWeight: FontWeight.w700,
+            height: 1.4,
+            color: t.textPrimary,
+          ),
+        ),
+      ),
+      _ParagraphBlock(:final text) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Text.rich(
+          TextSpan(children: _buildInlineSpans(text, t)),
+          style: TextStyle(
+            fontSize: 15,
+            height: 1.65,
+            color: t.textPrimary,
+          ),
+        ),
+      ),
+      _BulletBlock(:final items) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: items
+              .map(
+                (item) => Padding(
+                  padding: const EdgeInsets.only(bottom: 5),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8, right: 8),
+                        child: Container(
+                          width: 4.5,
+                          height: 4.5,
+                          decoration: BoxDecoration(
+                            color: t.textTertiary,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: Text.rich(
+                          TextSpan(children: _buildInlineSpans(item, t)),
+                          style: TextStyle(
+                            fontSize: 14.5,
+                            height: 1.6,
+                            color: t.textPrimary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+              .toList(growable: false),
+        ),
+      ),
+      _CodeBlock(:final language, :final code) => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: _CopyableCodeBlock(
+          tokens: t,
+          language: language,
+          code: code,
+        ),
+      ),
+      _TableBlock(:final headers, :final rows) => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Container(
+            decoration: BoxDecoration(
+              color: t.surface,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            padding: const EdgeInsets.all(10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Row(
+                  children: headers
+                      .map(
+                        (h) => SizedBox(
+                          width: 118,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 5,
+                            ),
+                            child: Text(
+                              h,
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                                color: t.textSecondary,
+                              ),
+                            ),
+                          ),
+                        ),
+                      )
+                      .toList(growable: false),
+                ),
+                Container(
+                  height: 1,
+                  width: headers.length * 118.0,
+                  color: t.hairline,
+                ),
+                ...rows.map(
+                  (r) => Row(
+                    children: r
+                        .map(
+                          (cell) => SizedBox(
+                            width: 118,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 6,
+                              ),
+                              child: Text(
+                                cell,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: t.textPrimary,
+                                ),
+                              ),
+                            ),
+                          ),
+                        )
+                        .toList(growable: false),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    };
+  }
+
+  List<InlineSpan> _buildInlineSpans(String text, NativeTokens t) {
+    final spans = <InlineSpan>[];
+    final pattern = RegExp(r'(`[^`]+`|\*\*[^*]+\*\*)');
+    var cursor = 0;
+
+    for (final match in pattern.allMatches(text)) {
+      if (match.start > cursor) {
+        spans.add(TextSpan(text: text.substring(cursor, match.start)));
+      }
+      final token = match.group(0)!;
+      if (token.startsWith('`')) {
+        final inner = token.substring(1, token.length - 1);
+        spans.add(
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 2),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+              decoration: BoxDecoration(
+                color: t.surface,
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Text(
+                inner,
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontFamily: 'monospace',
+                  color: t.accentText,
+                ),
+              ),
+            ),
+          ),
+        );
+      } else if (token.startsWith('**')) {
+        spans.add(
+          TextSpan(
+            text: token.substring(2, token.length - 2),
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+        );
+      }
+      cursor = match.end;
+    }
+
+    if (cursor < text.length) {
+      spans.add(TextSpan(text: text.substring(cursor)));
+    }
+    return spans;
+  }
+
+  static List<_MdBlock> _parseBlocks(String raw) {
+    final lines = raw.split('\n');
+    final blocks = <_MdBlock>[];
+    var i = 0;
+
+    while (i < lines.length) {
+      final line = lines[i];
+      final trimmed = line.trim();
+      if (trimmed.isEmpty) {
+        i++;
+        continue;
+      }
+
+      if (trimmed.startsWith('```')) {
+        final lang = trimmed.substring(3).trim();
+        final codeBuf = StringBuffer();
+        i++;
+        while (i < lines.length && !lines[i].trim().startsWith('```')) {
+          if (codeBuf.isNotEmpty) {
+            codeBuf.writeln();
+          }
+          codeBuf.write(lines[i]);
+          i++;
+        }
+        if (i < lines.length) {
+          i++;
+        }
+        blocks.add(
+          _CodeBlock(
+            language: lang.isEmpty ? 'code' : lang,
+            code: codeBuf.toString(),
+          ),
+        );
+        continue;
+      }
+
+      if (trimmed.startsWith('#')) {
+        final match = RegExp(r'^(#{1,3})\s+(.*)$').firstMatch(trimmed);
+        if (match != null) {
+          blocks.add(
+            _HeadingBlock(
+              level: match.group(1)!.length,
+              text: match.group(2)!.trim(),
+            ),
+          );
+          i++;
+          continue;
+        }
+      }
+
+      if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+        final items = <String>[];
+        while (i < lines.length) {
+          final cur = lines[i].trim();
+          if (cur.startsWith('- ') || cur.startsWith('* ')) {
+            items.add(cur.substring(2).trim());
+            i++;
+          } else {
+            break;
+          }
+        }
+        blocks.add(_BulletBlock(items));
+        continue;
+      }
+
+      if (trimmed.startsWith('|') &&
+          i + 1 < lines.length &&
+          lines[i + 1].trim().contains('---')) {
+        final headers = _splitTableRow(trimmed);
+        i += 2;
+        final rows = <List<String>>[];
+        while (i < lines.length && lines[i].trim().startsWith('|')) {
+          rows.add(_splitTableRow(lines[i].trim()));
+          i++;
+        }
+        blocks.add(_TableBlock(headers: headers, rows: rows));
+        continue;
+      }
+
+      final paraBuf = StringBuffer(trimmed);
+      i++;
+      while (i < lines.length) {
+        final next = lines[i].trim();
+        if (next.isEmpty ||
+            next.startsWith('#') ||
+            next.startsWith('```') ||
+            next.startsWith('- ') ||
+            next.startsWith('* ') ||
+            next.startsWith('|')) {
+          break;
+        }
+        paraBuf.write(' $next');
+        i++;
+      }
+      blocks.add(_ParagraphBlock(paraBuf.toString()));
+    }
+
+    return blocks;
+  }
+
+  static List<String> _splitTableRow(String line) {
+    final trimmed = line.replaceAll(RegExp(r'^\||\|$'), '');
+    return trimmed.split('|').map((c) => c.trim()).toList(growable: false);
+  }
+}
+
+// ============================================================================
+// 私有块模型与可复制代码块组件
+// ============================================================================
+
+sealed class _MdBlock {
+  const _MdBlock();
+}
+
+final class _HeadingBlock extends _MdBlock {
+  const _HeadingBlock({required this.level, required this.text});
+  final int level;
+  final String text;
+}
+
+final class _ParagraphBlock extends _MdBlock {
+  const _ParagraphBlock(this.text);
+  final String text;
+}
+
+final class _BulletBlock extends _MdBlock {
+  const _BulletBlock(this.items);
+  final List<String> items;
+}
+
+final class _CodeBlock extends _MdBlock {
+  const _CodeBlock({required this.language, required this.code});
+  final String language;
+  final String code;
+}
+
+final class _TableBlock extends _MdBlock {
+  const _TableBlock({required this.headers, required this.rows});
+  final List<String> headers;
+  final List<List<String>> rows;
+}
+
+class _CopyableCodeBlock extends StatefulWidget {
+  const _CopyableCodeBlock({
+    required this.tokens,
+    required this.language,
+    required this.code,
+  });
+
+  final NativeTokens tokens;
+  final String language;
+  final String code;
+
+  @override
+  State<_CopyableCodeBlock> createState() => _CopyableCodeBlockState();
+}
+
+class _CopyableCodeBlockState extends State<_CopyableCodeBlock> {
+  bool _copied = false;
+
+  Future<void> _copy() async {
+    await Clipboard.setData(ClipboardData(text: widget.code));
+    if (!mounted) {
+      return;
+    }
+    setState(() => _copied = true);
+    await Future<void>.delayed(const Duration(milliseconds: 1400));
+    if (mounted) {
+      setState(() => _copied = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = widget.tokens;
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: t.codeBg,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: t.hairline)),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Text(
+                  widget.language,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontFamily: 'monospace',
+                    color: t.textSecondary,
+                  ),
+                ),
+                GestureDetector(
+                  onTap: _copy,
+                  child: Text(
+                    _copied ? '已复制' : '复制',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: _copied ? t.accentText : t.textSecondary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.all(13),
+            child: Text(
+              widget.code,
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.6,
+                fontFamily: 'monospace',
+                color: t.textPrimary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

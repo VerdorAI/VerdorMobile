@@ -2,15 +2,17 @@
 ///
 /// 依据 `design/0018` 与 `.stitch/designs/0018/` 定稿原型：
 /// 顶栏仅保留 3 枚轻盈悬浮控件（`←` 返回含待批微点 / 项目与引擎胶囊 / 工作区圆钮），
-/// 中部由纯 `widgets` 共享渲染器流式呈现，底部保留悬空药丸输入舱。
+/// 中部全量对接真实时间线、待决审批与三模态回退，底部保留悬空药丸输入舱。
 library;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:verdor_mobile/domain/approval/approval_models.dart';
 import 'package:verdor_mobile/domain/timeline/timeline_models.dart';
 import 'package:verdor_mobile/features/inspector/workspace_sheet.dart';
 import 'package:verdor_mobile/features/workspace_state.dart';
-import 'package:verdor_mobile/ui/renderers/elicitation_renderer.dart';
+import 'package:verdor_mobile/ui/renderers/approval_card_renderer.dart';
+import 'package:verdor_mobile/ui/renderers/markdown_renderer.dart';
 import 'package:verdor_mobile/ui/renderers/process_trace_renderer.dart';
 import 'package:verdor_mobile/ui/renderers/rollback_selector_renderer.dart';
 import 'package:verdor_mobile/ui/shell/adaptive_shell.dart';
@@ -24,6 +26,7 @@ class ChatScreen extends ConsumerStatefulWidget {
     required this.sessionId,
     required this.tokens,
     required this.onBack,
+    this.showBackButton = true,
   });
 
   /// 当前会话唯一标识。
@@ -35,6 +38,9 @@ class ChatScreen extends ConsumerStatefulWidget {
   /// 返回根 3-Tab 回调。
   final VoidCallback onBack;
 
+  /// 是否显示左上角返回按钮（宽屏双栏右侧常驻时设为 `false`）。
+  final bool showBackButton;
+
   @override
   ConsumerState<ChatScreen> createState() => _ChatScreenState();
 }
@@ -42,6 +48,25 @@ class ChatScreen extends ConsumerStatefulWidget {
 class _ChatScreenState extends ConsumerState<ChatScreen> {
   final TextEditingController _controller = TextEditingController();
   final FocusNode _focusNode = FocusNode();
+  bool _showRollbackPanel = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) {
+        return;
+      }
+      final state = ref.read(mobileWorkspaceProvider);
+      if (widget.sessionId.isNotEmpty &&
+          widget.sessionId != 'new' &&
+          state.activeSessionId != widget.sessionId) {
+        ref
+            .read(mobileWorkspaceProvider.notifier)
+            .selectSession(widget.sessionId);
+      }
+    });
+  }
 
   @override
   void dispose() {
@@ -63,16 +88,29 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     if (text.isEmpty) {
       return;
     }
-    ref.read(mobileWorkspaceProvider.notifier).sendUserMessage(text);
     _controller.clear();
+    ref.read(mobileWorkspaceProvider.notifier).sendUserMessage(text);
   }
 
   @override
   Widget build(BuildContext context) {
     final t = widget.tokens;
     final state = ref.watch(mobileWorkspaceProvider);
+    final notifier = ref.read(mobileWorkspaceProvider.notifier);
     final topInset = MediaQuery.paddingOf(context).top;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
+
+    final sessionTitle = state.activeSession?.title ?? '新对话';
+    final projectTitle = state.activeSession?.projectName ??
+        (state.activeDevice?.displayName ?? '未连接');
+    final deviceLabel = state.activeDevice?.displayName ?? '未连接电脑';
+    final sessionApprovals = state.approvals
+        .where(
+          (a) =>
+              a.sessionId == state.activeSessionId &&
+              a.state == ApprovalDecisionState.pending,
+        )
+        .toList(growable: false);
 
     return ColoredBox(
       color: t.canvas,
@@ -88,46 +126,121 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             children: <Widget>[
               Center(
                 child: Text(
-                  '重构支付回调与重试策略 · ${state.activeDevice.displayName}',
+                  '$sessionTitle · $deviceLabel',
                   style: TextStyle(fontSize: 12, color: t.textTertiary),
                 ),
               ),
-              const SizedBox(height: 18),
-              ...state.timeline.map((item) => _buildTimelineItem(t, item)),
-              const SizedBox(height: 12),
-              GestureDetector(
-                onTap: _openWorkspace,
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 13,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: t.surface,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      '查看 ${state.changedFiles.length} 处文件变更  +42 -12',
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w500,
-                        color: t.textPrimary,
+              if (state.lastRecoveryBanner != null) ...<Widget>[
+                const SizedBox(height: 10),
+                Center(
+                  child: GestureDetector(
+                    onTap: notifier.dismissRecoveryBanner,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: t.surface,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        state.lastRecoveryBanner!,
+                        style: TextStyle(fontSize: 11.5, color: t.accentText),
                       ),
                     ),
                   ),
                 ),
+              ],
+              const SizedBox(height: 18),
+
+              if (state.timeline.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 36),
+                  child: Center(
+                    child: Text(
+                      state.connectionStatus == DeviceConnectionStatus.connected
+                          ? '在下方输入问题，指令将实时发送至「$deviceLabel」执行。'
+                          : '请先连接远端电脑后再开始对话。',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 13.5, color: t.textSecondary),
+                    ),
+                  ),
+                )
+              else
+                ...state.timeline.map((item) => _buildTimelineItem(t, item)),
+
+              if (state.activeTurnRunning)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Text(
+                    '正在思考与执行...',
+                    style: TextStyle(fontSize: 12.5, color: t.accentText),
+                  ),
+                ),
+
+              ...sessionApprovals.map(
+                (item) => Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: ApprovalCardRenderer(
+                    tokens: t,
+                    approval: item,
+                    onDecide: (allow) =>
+                        notifier.decideApproval(item.approvalId, allow: allow),
+                  ),
+                ),
               ),
-              const SizedBox(height: 16),
-              ElicitationCardRenderer(
-                tokens: t,
-                question: '本次需要打包哪些平台？',
-                options: const <String>['iOS', 'Android', '鸿蒙', '仅校验'],
-                initialSelected: const <String>['iOS', '鸿蒙'],
-              ),
-              const SizedBox(height: 14),
-              RollbackSelectorRenderer(tokens: t),
+
+              if (state.changedFiles.isNotEmpty) ...<Widget>[
+                const SizedBox(height: 8),
+                GestureDetector(
+                  onTap: _openWorkspace,
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 13,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: t.surface,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        '查看 ${state.changedFiles.length} 处文件变更',
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w500,
+                          color: t.textPrimary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+
+              if (state.timeline.isNotEmpty) ...<Widget>[
+                const SizedBox(height: 10),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: GestureDetector(
+                    onTap: () => setState(
+                      () => _showRollbackPanel = !_showRollbackPanel,
+                    ),
+                    child: Text(
+                      _showRollbackPanel ? '收起回退选项 ▲' : '回退这一轮对话 / 文件 ›',
+                      style: TextStyle(fontSize: 12, color: t.textTertiary),
+                    ),
+                  ),
+                ),
+                if (_showRollbackPanel) ...<Widget>[
+                  const SizedBox(height: 10),
+                  RollbackSelectorRenderer(
+                    tokens: t,
+                    onConfirm: (mode) => notifier.rollbackSession(mode),
+                  ),
+                ],
+              ],
             ],
           ),
 
@@ -152,12 +265,15 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
-                  _FloatingCircleButton(
-                    tokens: t,
-                    label: '←',
-                    showBadgeDot: state.pendingApprovalCount > 0,
-                    onTap: widget.onBack,
-                  ),
+                  if (widget.showBackButton)
+                    _FloatingCircleButton(
+                      tokens: t,
+                      label: '←',
+                      showBadgeDot: state.pendingApprovalCount > 0,
+                      onTap: widget.onBack,
+                    )
+                  else
+                    const SizedBox(width: 38),
                   Container(
                     height: 38,
                     padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -173,13 +289,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                           width: 6.5,
                           height: 6.5,
                           decoration: BoxDecoration(
-                            color: t.accent,
+                            color: state.connectionStatus ==
+                                    DeviceConnectionStatus.connected
+                                ? t.accent
+                                : t.textTertiary,
                             shape: BoxShape.circle,
                           ),
                         ),
                         const SizedBox(width: 7),
                         Text(
-                          '幽篁后端',
+                          projectTitle,
                           style: TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w600,
@@ -220,50 +339,74 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               child: Row(
                 children: <Widget>[
                   Expanded(
-                    child: Container(
-                      height: 44,
-                      padding: const EdgeInsets.only(left: 16, right: 6),
-                      decoration: BoxDecoration(
-                        color: t.surface,
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: t.glassBorder),
-                      ),
-                      child: Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: EditableText(
-                              controller: _controller,
-                              focusNode: _focusNode,
-                              style: TextStyle(
-                                fontSize: 14.5,
-                                color: t.textPrimary,
+                    child: GestureDetector(
+                      onTap: () => _focusNode.requestFocus(),
+                      child: Container(
+                        height: 44,
+                        padding: const EdgeInsets.only(left: 16, right: 6),
+                        decoration: BoxDecoration(
+                          color: t.surface,
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(color: t.glassBorder),
+                        ),
+                        child: Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: Stack(
+                                alignment: Alignment.centerLeft,
+                                children: <Widget>[
+                                  ValueListenableBuilder<TextEditingValue>(
+                                    valueListenable: _controller,
+                                    builder: (_, val, _) {
+                                      if (val.text.isNotEmpty) {
+                                        return const SizedBox.shrink();
+                                      }
+                                      return Text(
+                                        '向「$deviceLabel」发送消息...',
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: t.textTertiary,
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                  EditableText(
+                                    controller: _controller,
+                                    focusNode: _focusNode,
+                                    style: TextStyle(
+                                      fontSize: 14.5,
+                                      color: t.textPrimary,
+                                    ),
+                                    cursorColor: t.accent,
+                                    backgroundCursorColor: t.surfaceStrong,
+                                    onSubmitted: (_) => _submitDraft(),
+                                  ),
+                                ],
                               ),
-                              cursorColor: t.accent,
-                              backgroundCursorColor: t.surfaceStrong,
-                              onSubmitted: (_) => _submitDraft(),
                             ),
-                          ),
-                          GestureDetector(
-                            onTap: _submitDraft,
-                            child: Container(
-                              width: 32,
-                              height: 32,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: t.primaryActionBg,
-                                shape: BoxShape.circle,
-                              ),
-                              child: Text(
-                                '↑',
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w700,
-                                  color: t.primaryActionFg,
+                            GestureDetector(
+                              onTap: _submitDraft,
+                              child: Container(
+                                width: 32,
+                                height: 32,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: t.primaryActionBg,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Text(
+                                  state.isSendingPrompt ? '·' : '↑',
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w700,
+                                    color: t.primaryActionFg,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -309,66 +452,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       ) =>
         Padding(
           padding: const EdgeInsets.only(bottom: 14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                markdown,
-                style: TextStyle(
-                  fontSize: 15,
-                  height: 1.65,
-                  color: t.textPrimary,
-                ),
-              ),
-              if (codeSnippet != null) ...<Widget>[
-                const SizedBox(height: 12),
-                Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: t.codeBg,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      if (codeTitle != null)
-                        Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 13,
-                            vertical: 8,
-                          ),
-                          decoration: BoxDecoration(
-                            border: Border(
-                              bottom: BorderSide(color: t.hairline),
-                            ),
-                          ),
-                          child: Text(
-                            codeTitle,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontFamily: 'monospace',
-                              color: t.textSecondary,
-                            ),
-                          ),
-                        ),
-                      Padding(
-                        padding: const EdgeInsets.all(13),
-                        child: Text(
-                          codeSnippet,
-                          style: TextStyle(
-                            fontSize: 12,
-                            height: 1.6,
-                            fontFamily: 'monospace',
-                            color: t.textPrimary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ],
+          child: MarkdownRenderer(
+            tokens: t,
+            markdown: codeSnippet == null
+                ? markdown
+                : '$markdown\n\n```${codeTitle ?? 'code'}\n$codeSnippet\n```',
           ),
         ),
     };

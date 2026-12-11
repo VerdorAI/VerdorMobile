@@ -1,4 +1,4 @@
-/// 首页 Tab 2「待办」视图：跨设备一键审批流与后台实况进度中枢。
+/// 首页 Tab 2「待办」视图：真实跨设备一键审批流与后台实况进度中枢。
 library;
 
 import 'package:flutter/widgets.dart';
@@ -59,18 +59,31 @@ class TodoScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 10),
-        ...state.approvals.map(
-          (item) => Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: ApprovalCardRenderer(
-              tokens: t,
-              approval: item,
-              onDecide: (allow) =>
-                  notifier.decideApproval(item.approvalId, allow: allow),
+        if (state.approvals.isEmpty)
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: t.surface,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Text(
+              '当前没有待你审批的高风险指令。',
+              style: TextStyle(fontSize: 13.5, color: t.textSecondary),
+            ),
+          )
+        else
+          ...state.approvals.map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: ApprovalCardRenderer(
+                tokens: t,
+                approval: item,
+                onDecide: (allow) =>
+                    notifier.decideApproval(item.approvalId, allow: allow),
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 14),
         Text(
           '后台进行中',
           style: TextStyle(
@@ -80,12 +93,25 @@ class TodoScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 10),
-        ...state.liveCards.map(
-          (card) => Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: SduiCardRenderer(tokens: t, card: card),
+        if (state.liveCards.isEmpty)
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: t.surface,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Text(
+              '暂无后台运行中的任务，打开对话工作区可随时启动远程终端或巡检实况。',
+              style: TextStyle(fontSize: 13.5, color: t.textSecondary),
+            ),
+          )
+        else
+          ...state.liveCards.map(
+            (card) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: SduiCardRenderer(tokens: t, card: card),
+            ),
           ),
-        ),
       ],
     );
   }

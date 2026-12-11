@@ -14,6 +14,7 @@ class SessionSummary {
     required this.projectName,
     required this.branchName,
     required this.deviceId,
+    this.workspaceRoot = '',
     required this.title,
     required this.subtitle,
     required this.timeLabel,
@@ -32,6 +33,9 @@ class SessionSummary {
 
   /// 所属远端设备标识。
   final String deviceId;
+
+  /// 工作区根路径（供 Diff、文件列表与终端操作）。
+  final String workspaceRoot;
 
   /// 会话标题。
   final String title;

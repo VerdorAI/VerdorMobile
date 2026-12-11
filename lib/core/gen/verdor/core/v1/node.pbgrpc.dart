@@ -1,0 +1,354 @@
+// This is a generated file - do not edit.
+//
+// Generated from verdor/core/v1/node.proto.
+
+// @dart = 3.3
+
+// ignore_for_file: annotate_overrides, camel_case_types, comment_references
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: curly_braces_in_flow_control_structures
+// ignore_for_file: deprecated_member_use_from_same_package, library_prefixes
+// ignore_for_file: non_constant_identifier_names, prefer_relative_imports
+
+import 'dart:async' as $async;
+import 'dart:core' as $core;
+
+import 'package:grpc/service_api.dart' as $grpc;
+import 'package:protobuf/protobuf.dart' as $pb;
+
+import 'node.pb.dart' as $0;
+
+export 'node.pb.dart';
+
+/// NodeService exposes daemon identity handshake and runtime harness discovery.
+@$pb.GrpcServiceName('verdor.core.v1.NodeService')
+class NodeServiceClient extends $grpc.Client {
+  /// The hostname for this service.
+  static const $core.String defaultHost = '';
+
+  /// OAuth scopes needed for the client.
+  static const $core.List<$core.String> oauthScopes = [
+    '',
+  ];
+
+  NodeServiceClient(super.channel, {super.options, super.interceptors});
+
+  $grpc.ResponseFuture<$0.HandshakeResponse> handshake(
+    $0.HandshakeRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$handshake, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ListHarnessesResponse> listHarnesses(
+    $0.ListHarnessesRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listHarnesses, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.WarmupHarnessResponse> warmupHarness(
+    $0.WarmupHarnessRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$warmupHarness, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.CheckDaemonUpdateResponse> checkDaemonUpdate(
+    $0.CheckDaemonUpdateRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$checkDaemonUpdate, request, options: options);
+  }
+
+  $grpc.ResponseStream<$0.UpdateDaemonResponse> updateDaemon(
+    $0.UpdateDaemonRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createStreamingCall(
+        _$updateDaemon, $async.Stream.fromIterable([request]),
+        options: options);
+  }
+
+  $grpc.ResponseStream<$0.StartHarnessAuthResponse> startHarnessAuth(
+    $0.StartHarnessAuthRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createStreamingCall(
+        _$startHarnessAuth, $async.Stream.fromIterable([request]),
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.LogoutHarnessResponse> logoutHarness(
+    $0.LogoutHarnessRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$logoutHarness, request, options: options);
+  }
+
+  $grpc.ResponseStream<$0.InstallHarnessResponse> installHarness(
+    $0.InstallHarnessRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createStreamingCall(
+        _$installHarness, $async.Stream.fromIterable([request]),
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.UninstallHarnessResponse> uninstallHarness(
+    $0.UninstallHarnessRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$uninstallHarness, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.CheckHarnessCatalogUpdatesResponse>
+      checkHarnessCatalogUpdates(
+    $0.CheckHarnessCatalogUpdatesRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$checkHarnessCatalogUpdates, request,
+        options: options);
+  }
+
+  // method descriptors
+
+  static final _$handshake =
+      $grpc.ClientMethod<$0.HandshakeRequest, $0.HandshakeResponse>(
+          '/verdor.core.v1.NodeService/Handshake',
+          ($0.HandshakeRequest value) => value.writeToBuffer(),
+          $0.HandshakeResponse.fromBuffer);
+  static final _$listHarnesses =
+      $grpc.ClientMethod<$0.ListHarnessesRequest, $0.ListHarnessesResponse>(
+          '/verdor.core.v1.NodeService/ListHarnesses',
+          ($0.ListHarnessesRequest value) => value.writeToBuffer(),
+          $0.ListHarnessesResponse.fromBuffer);
+  static final _$warmupHarness =
+      $grpc.ClientMethod<$0.WarmupHarnessRequest, $0.WarmupHarnessResponse>(
+          '/verdor.core.v1.NodeService/WarmupHarness',
+          ($0.WarmupHarnessRequest value) => value.writeToBuffer(),
+          $0.WarmupHarnessResponse.fromBuffer);
+  static final _$checkDaemonUpdate = $grpc.ClientMethod<
+          $0.CheckDaemonUpdateRequest, $0.CheckDaemonUpdateResponse>(
+      '/verdor.core.v1.NodeService/CheckDaemonUpdate',
+      ($0.CheckDaemonUpdateRequest value) => value.writeToBuffer(),
+      $0.CheckDaemonUpdateResponse.fromBuffer);
+  static final _$updateDaemon =
+      $grpc.ClientMethod<$0.UpdateDaemonRequest, $0.UpdateDaemonResponse>(
+          '/verdor.core.v1.NodeService/UpdateDaemon',
+          ($0.UpdateDaemonRequest value) => value.writeToBuffer(),
+          $0.UpdateDaemonResponse.fromBuffer);
+  static final _$startHarnessAuth = $grpc.ClientMethod<
+          $0.StartHarnessAuthRequest, $0.StartHarnessAuthResponse>(
+      '/verdor.core.v1.NodeService/StartHarnessAuth',
+      ($0.StartHarnessAuthRequest value) => value.writeToBuffer(),
+      $0.StartHarnessAuthResponse.fromBuffer);
+  static final _$logoutHarness =
+      $grpc.ClientMethod<$0.LogoutHarnessRequest, $0.LogoutHarnessResponse>(
+          '/verdor.core.v1.NodeService/LogoutHarness',
+          ($0.LogoutHarnessRequest value) => value.writeToBuffer(),
+          $0.LogoutHarnessResponse.fromBuffer);
+  static final _$installHarness =
+      $grpc.ClientMethod<$0.InstallHarnessRequest, $0.InstallHarnessResponse>(
+          '/verdor.core.v1.NodeService/InstallHarness',
+          ($0.InstallHarnessRequest value) => value.writeToBuffer(),
+          $0.InstallHarnessResponse.fromBuffer);
+  static final _$uninstallHarness = $grpc.ClientMethod<
+          $0.UninstallHarnessRequest, $0.UninstallHarnessResponse>(
+      '/verdor.core.v1.NodeService/UninstallHarness',
+      ($0.UninstallHarnessRequest value) => value.writeToBuffer(),
+      $0.UninstallHarnessResponse.fromBuffer);
+  static final _$checkHarnessCatalogUpdates = $grpc.ClientMethod<
+          $0.CheckHarnessCatalogUpdatesRequest,
+          $0.CheckHarnessCatalogUpdatesResponse>(
+      '/verdor.core.v1.NodeService/CheckHarnessCatalogUpdates',
+      ($0.CheckHarnessCatalogUpdatesRequest value) => value.writeToBuffer(),
+      $0.CheckHarnessCatalogUpdatesResponse.fromBuffer);
+}
+
+@$pb.GrpcServiceName('verdor.core.v1.NodeService')
+abstract class NodeServiceBase extends $grpc.Service {
+  $core.String get $name => 'verdor.core.v1.NodeService';
+
+  NodeServiceBase() {
+    $addMethod($grpc.ServiceMethod<$0.HandshakeRequest, $0.HandshakeResponse>(
+        'Handshake',
+        handshake_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) => $0.HandshakeRequest.fromBuffer(value),
+        ($0.HandshakeResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.ListHarnessesRequest, $0.ListHarnessesResponse>(
+            'ListHarnesses',
+            listHarnesses_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.ListHarnessesRequest.fromBuffer(value),
+            ($0.ListHarnessesResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.WarmupHarnessRequest, $0.WarmupHarnessResponse>(
+            'WarmupHarness',
+            warmupHarness_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.WarmupHarnessRequest.fromBuffer(value),
+            ($0.WarmupHarnessResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.CheckDaemonUpdateRequest,
+            $0.CheckDaemonUpdateResponse>(
+        'CheckDaemonUpdate',
+        checkDaemonUpdate_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.CheckDaemonUpdateRequest.fromBuffer(value),
+        ($0.CheckDaemonUpdateResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.UpdateDaemonRequest, $0.UpdateDaemonResponse>(
+            'UpdateDaemon',
+            updateDaemon_Pre,
+            false,
+            true,
+            ($core.List<$core.int> value) =>
+                $0.UpdateDaemonRequest.fromBuffer(value),
+            ($0.UpdateDaemonResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.StartHarnessAuthRequest,
+            $0.StartHarnessAuthResponse>(
+        'StartHarnessAuth',
+        startHarnessAuth_Pre,
+        false,
+        true,
+        ($core.List<$core.int> value) =>
+            $0.StartHarnessAuthRequest.fromBuffer(value),
+        ($0.StartHarnessAuthResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.LogoutHarnessRequest, $0.LogoutHarnessResponse>(
+            'LogoutHarness',
+            logoutHarness_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.LogoutHarnessRequest.fromBuffer(value),
+            ($0.LogoutHarnessResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.InstallHarnessRequest,
+            $0.InstallHarnessResponse>(
+        'InstallHarness',
+        installHarness_Pre,
+        false,
+        true,
+        ($core.List<$core.int> value) =>
+            $0.InstallHarnessRequest.fromBuffer(value),
+        ($0.InstallHarnessResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.UninstallHarnessRequest,
+            $0.UninstallHarnessResponse>(
+        'UninstallHarness',
+        uninstallHarness_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.UninstallHarnessRequest.fromBuffer(value),
+        ($0.UninstallHarnessResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.CheckHarnessCatalogUpdatesRequest,
+            $0.CheckHarnessCatalogUpdatesResponse>(
+        'CheckHarnessCatalogUpdates',
+        checkHarnessCatalogUpdates_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.CheckHarnessCatalogUpdatesRequest.fromBuffer(value),
+        ($0.CheckHarnessCatalogUpdatesResponse value) =>
+            value.writeToBuffer()));
+  }
+
+  $async.Future<$0.HandshakeResponse> handshake_Pre($grpc.ServiceCall $call,
+      $async.Future<$0.HandshakeRequest> $request) async {
+    return handshake($call, await $request);
+  }
+
+  $async.Future<$0.HandshakeResponse> handshake(
+      $grpc.ServiceCall call, $0.HandshakeRequest request);
+
+  $async.Future<$0.ListHarnessesResponse> listHarnesses_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ListHarnessesRequest> $request) async {
+    return listHarnesses($call, await $request);
+  }
+
+  $async.Future<$0.ListHarnessesResponse> listHarnesses(
+      $grpc.ServiceCall call, $0.ListHarnessesRequest request);
+
+  $async.Future<$0.WarmupHarnessResponse> warmupHarness_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.WarmupHarnessRequest> $request) async {
+    return warmupHarness($call, await $request);
+  }
+
+  $async.Future<$0.WarmupHarnessResponse> warmupHarness(
+      $grpc.ServiceCall call, $0.WarmupHarnessRequest request);
+
+  $async.Future<$0.CheckDaemonUpdateResponse> checkDaemonUpdate_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.CheckDaemonUpdateRequest> $request) async {
+    return checkDaemonUpdate($call, await $request);
+  }
+
+  $async.Future<$0.CheckDaemonUpdateResponse> checkDaemonUpdate(
+      $grpc.ServiceCall call, $0.CheckDaemonUpdateRequest request);
+
+  $async.Stream<$0.UpdateDaemonResponse> updateDaemon_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.UpdateDaemonRequest> $request) async* {
+    yield* updateDaemon($call, await $request);
+  }
+
+  $async.Stream<$0.UpdateDaemonResponse> updateDaemon(
+      $grpc.ServiceCall call, $0.UpdateDaemonRequest request);
+
+  $async.Stream<$0.StartHarnessAuthResponse> startHarnessAuth_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.StartHarnessAuthRequest> $request) async* {
+    yield* startHarnessAuth($call, await $request);
+  }
+
+  $async.Stream<$0.StartHarnessAuthResponse> startHarnessAuth(
+      $grpc.ServiceCall call, $0.StartHarnessAuthRequest request);
+
+  $async.Future<$0.LogoutHarnessResponse> logoutHarness_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.LogoutHarnessRequest> $request) async {
+    return logoutHarness($call, await $request);
+  }
+
+  $async.Future<$0.LogoutHarnessResponse> logoutHarness(
+      $grpc.ServiceCall call, $0.LogoutHarnessRequest request);
+
+  $async.Stream<$0.InstallHarnessResponse> installHarness_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.InstallHarnessRequest> $request) async* {
+    yield* installHarness($call, await $request);
+  }
+
+  $async.Stream<$0.InstallHarnessResponse> installHarness(
+      $grpc.ServiceCall call, $0.InstallHarnessRequest request);
+
+  $async.Future<$0.UninstallHarnessResponse> uninstallHarness_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.UninstallHarnessRequest> $request) async {
+    return uninstallHarness($call, await $request);
+  }
+
+  $async.Future<$0.UninstallHarnessResponse> uninstallHarness(
+      $grpc.ServiceCall call, $0.UninstallHarnessRequest request);
+
+  $async.Future<$0.CheckHarnessCatalogUpdatesResponse>
+      checkHarnessCatalogUpdates_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.CheckHarnessCatalogUpdatesRequest> $request) async {
+    return checkHarnessCatalogUpdates($call, await $request);
+  }
+
+  $async.Future<$0.CheckHarnessCatalogUpdatesResponse>
+      checkHarnessCatalogUpdates(
+          $grpc.ServiceCall call, $0.CheckHarnessCatalogUpdatesRequest request);
+}

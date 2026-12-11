@@ -58,6 +58,18 @@ abstract interface class PushPort {
   Stream<String> get onTokenRefresh;
 }
 
+/// 外部浏览器唤起与 OAuth2 深链回调端口。
+abstract interface class SystemLinkPort {
+  /// 使用系统默认浏览器打开指定 [url]（仅允许 `http://` / `https://`）。
+  Future<bool> openExternalUrl(String url);
+
+  /// 读取冷启动阶段收到的首个深度链接（如 `verdor://oauth/callback?...`）。
+  Future<String?> getInitialDeepLink();
+
+  /// 运行期间实时收到的深度链接流。
+  Stream<String> get onDeepLink;
+}
+
 // ============================================================================
 // 内部默认内存桩实现（供离线开发与单测装配，严禁用于生产持久化）
 // ============================================================================

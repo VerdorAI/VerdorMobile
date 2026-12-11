@@ -31,6 +31,8 @@ class EndpointProfile {
     required this.pinnedFingerprintHex,
     this.latencyMs,
     this.projectCount = 0,
+    this.online = true,
+    this.osArch = '',
   });
 
   /// 远端设备唯一标识。
@@ -53,6 +55,40 @@ class EndpointProfile {
 
   /// 该设备上可见的项目数量。
   final int projectCount;
+
+  /// 设备当前是否在线（中继节点由 Hub 实时下发）。
+  final bool online;
+
+  /// 宿主机系统与架构（如 `darwin/arm64`）。
+  final String osArch;
+
+  /// 序列化为 JSON（仅用于持久化直连设备档案）。
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'daemonId': daemonId,
+    'displayName': displayName,
+    'routeMode': routeMode.name,
+    'endpoint': endpoint,
+    'pinnedFingerprintHex': pinnedFingerprintHex,
+    'projectCount': projectCount,
+    'osArch': osArch,
+  };
+
+  /// 从 JSON 还原设备档案。
+  factory EndpointProfile.fromJson(Map<String, dynamic> json) {
+    final modeName = json['routeMode'] as String?;
+    return EndpointProfile(
+      daemonId: (json['daemonId'] as String? ?? '').trim(),
+      displayName: (json['displayName'] as String? ?? '我的电脑').trim(),
+      routeMode: modeName == ConnectionRouteMode.hubZkRelay.name
+          ? ConnectionRouteMode.hubZkRelay
+          : ConnectionRouteMode.directTls,
+      endpoint: (json['endpoint'] as String? ?? '').trim(),
+      pinnedFingerprintHex:
+          (json['pinnedFingerprintHex'] as String? ?? '').trim(),
+      projectCount: (json['projectCount'] as num?)?.toInt() ?? 0,
+      osArch: (json['osArch'] as String? ?? '').trim(),
+    );
+  }
 }
 
 /// 端到端加密隧道单条逻辑双向字节流抽象。
@@ -114,6 +150,9 @@ class TofuTrustStore {
         kind: VerdorErrorKind.trustPinMismatch,
         userMessage: '该设备的安全指纹与之前记录不一致，已自动拦截连接。请核对设备指纹后重新信任。',
         detail: 'daemon=$daemonId expected=$existing observed=$observed',
+        daemonId: daemonId,
+        expectedFingerprint: existing,
+        observedFingerprint: observed,
       );
     }
     return false;

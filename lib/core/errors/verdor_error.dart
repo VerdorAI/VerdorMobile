@@ -33,6 +33,9 @@ class VerdorError implements Exception {
     required this.kind,
     required this.userMessage,
     this.detail,
+    this.daemonId,
+    this.expectedFingerprint,
+    this.observedFingerprint,
   });
 
   /// 错误分类。
@@ -43,6 +46,15 @@ class VerdorError implements Exception {
 
   /// 仅用于诊断日志的技术详情，默认不直接展示于主界面。
   final String? detail;
+
+  /// 当涉及特定设备安全校验（如 TOFU 变更）时的目标设备 ID。
+  final String? daemonId;
+
+  /// 原本地已钉扎的指纹。
+  final String? expectedFingerprint;
+
+  /// 本次远端返回的新指纹。
+  final String? observedFingerprint;
 
   @override
   String toString() => 'VerdorError($kind): $userMessage';
