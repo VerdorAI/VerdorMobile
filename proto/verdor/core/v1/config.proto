@@ -1,0 +1,396 @@
+syntax = "proto3";
+
+package verdor.core.v1;
+
+import "verdor/core/v1/common.proto";
+
+option go_package = "github.com/VerdorAI/VerdorDaemon/gen/verdor/core/v1;corev1";
+
+// ConfigService manages non-secret settings, model catalog, redacted auth status, MCP and diagnostics.
+service ConfigService {
+  rpc GetConfigSummary(GetConfigSummaryRequest) returns (GetConfigSummaryResponse);
+  rpc UpdateSettings(UpdateSettingsRequest) returns (UpdateSettingsResponse);
+  rpc UpsertModelProvider(UpsertModelProviderRequest) returns (UpsertModelProviderResponse);
+  rpc SetProviderAuth(SetProviderAuthRequest) returns (SetProviderAuthResponse);
+  rpc DeleteProviderAuth(DeleteProviderAuthRequest) returns (DeleteProviderAuthResponse);
+  rpc TestProviderConnection(TestProviderConnectionRequest) returns (TestProviderConnectionResponse);
+  rpc ListMcpServers(ListMcpServersRequest) returns (ListMcpServersResponse);
+  rpc UpdateHarnessConfig(UpdateHarnessConfigRequest) returns (UpdateHarnessConfigResponse);
+  rpc GetIdentity(GetIdentityRequest) returns (GetIdentityResponse);
+  rpc GetDiagnostics(GetDiagnosticsRequest) returns (GetDiagnosticsResponse);
+  rpc ResolveModelMetadata(ResolveModelMetadataRequest) returns (ResolveModelMetadataResponse);
+  rpc DeleteModelProvider(DeleteModelProviderRequest) returns (DeleteModelProviderResponse);
+  rpc FetchProviderModels(FetchProviderModelsRequest) returns (FetchProviderModelsResponse);
+  rpc ListProviderPresets(ListProviderPresetsRequest) returns (ListProviderPresetsResponse);
+  rpc SetHubRelayConfig(SetHubRelayConfigRequest) returns (SetHubRelayConfigResponse);
+  rpc GetHubRelayStatus(GetHubRelayStatusRequest) returns (GetHubRelayStatusResponse);
+  rpc UpsertCustomAcpProvider(UpsertCustomAcpProviderRequest) returns (UpsertCustomAcpProviderResponse);
+  rpc DeleteCustomAcpProvider(DeleteCustomAcpProviderRequest) returns (DeleteCustomAcpProviderResponse);
+}
+
+message ModelCostConfig {
+  double input = 1;
+  double output = 2;
+  double cache_read = 3;
+  double cache_write = 4;
+}
+
+message ModelDefinition {
+  string id = 1;
+  string name = 2;
+  bool reasoning = 3;
+  repeated string input = 4;
+  uint64 context_window = 5;
+  uint64 max_tokens = 6;
+  ModelCostConfig cost = 7;
+  string api = 8;
+  string base_url = 9;
+  repeated string output = 10;
+  bool attachment = 11;
+  bool tool_call = 12;
+  bool structured_output = 13;
+  repeated string reasoning_efforts = 14;
+  uint64 input_limit = 15;
+  string status = 16;
+  string canonical_id = 17;
+}
+
+message ModelMetadataQuery {
+  string provider_id = 1;
+  string model_id = 2;
+}
+
+message ResolvedModelMetadata {
+  string query_provider_id = 1;
+  string query_model_id = 2;
+  bool matched = 3;
+  string matched_provider = 4;
+  ModelDefinition model = 5;
+}
+
+message ResolveModelMetadataRequest {
+  repeated ModelMetadataQuery queries = 1;
+  bool refresh_catalog = 2;
+}
+
+message ResolveModelMetadataResponse {
+  repeated ResolvedModelMetadata results = 1;
+  int64 catalog_updated_unix_ms = 2;
+  uint32 catalog_model_count = 3;
+  string catalog_source = 4;
+}
+
+// ModelProviderSummary never exposes plaintext secrets or tokens.
+message ModelProviderSummary {
+  string provider_id = 1;
+  string base_url = 2;
+  string api = 3;
+  bool auth_configured = 4;
+  string auth_type = 5;
+  int64 auth_expires_unix_ms = 6;
+  repeated ModelDefinition models = 7;
+  string display_name = 8;
+  string preset_id = 9;
+  bool auth_optional = 10;
+  string auth_hint = 11;
+  repeated string custom_header_keys = 12;
+}
+
+// BambooCapabilitiesConfig controls platform built-in high-level AI capabilities powered by Bamboo.
+message BambooCapabilitiesConfig {
+  bool enabled = 1;
+  string provider_id = 2;
+  string model_id = 3;
+  string thinking_level = 4;
+  map<string, bool> features = 5;
+}
+
+message HarnessConfigSummary {
+  HarnessKind kind = 1;
+  bool enabled = 2;
+  string binary_path = 3;
+  string default_permission_mode = 4;
+  bool inject_verdor_api = 5;
+  map<string, string> options = 6;
+  HarnessIsolationMode isolation_mode = 7;
+  string provider_id = 8;
+}
+
+// CustomAcpProviderSummary exposes non-secret metadata for a user-configured custom ACP provider.
+message CustomAcpProviderSummary {
+  string provider_id = 1;
+  string slug = 2;
+  string display_name = 3;
+  string command = 4;
+  repeated string args = 5;
+  repeated string env_keys = 6;
+  bool allow_multiplexing = 7;
+  bool enabled = 8;
+}
+
+message GetConfigSummaryRequest {}
+
+// GetConfigSummaryResponse strictly redacts all credentials and secrets.
+message GetConfigSummaryResponse {
+  string default_provider = 1;
+  string default_model = 2;
+  string default_thinking_level = 3;
+  string direct_listen_addr = 4;
+  bool direct_enabled = 5;
+  string direct_cert_sha256 = 6;
+  bool direct_auth_configured = 7;
+  string hub_endpoint = 8;
+  bool hub_auth_configured = 9;
+  string socket_path = 10;
+  repeated ModelProviderSummary providers = 11;
+  repeated HarnessConfigSummary harnesses = 12;
+  InstructionSnapshotMeta global_instruction = 13;
+  BambooCapabilitiesConfig bamboo_capabilities = 14;
+  string update_channel = 15;
+  bool allow_remote_update = 16;
+  uint32 max_rollback_checkpoints = 17;
+  bool allow_browser_internal_cookies = 18;
+  repeated CustomAcpProviderSummary custom_acp_providers = 19;
+}
+
+message UpdateSettingsRequest {
+  optional string default_provider = 1;
+  optional string default_model = 2;
+  optional string default_thinking_level = 3;
+  optional string direct_listen_addr = 4;
+  optional bool direct_enabled = 5;
+  optional string hub_endpoint = 6;
+  optional string socket_path = 7;
+  BambooCapabilitiesConfig bamboo_capabilities = 8;
+  optional string update_channel = 9;
+  optional uint32 max_rollback_checkpoints = 10;
+  optional bool allow_browser_internal_cookies = 11;
+}
+
+message UpdateSettingsResponse {
+  GetConfigSummaryResponse summary = 1;
+}
+
+message UpsertModelProviderRequest {
+  string provider_id = 1;
+  string base_url = 2;
+  string api = 3;
+  map<string, string> headers = 4;
+  repeated ModelDefinition models = 5;
+  string display_name = 6;
+  string preset_id = 7;
+  bool auth_optional = 8;
+}
+
+message UpsertModelProviderResponse {
+  ModelProviderSummary provider = 1;
+}
+
+message ApiKeyAuthInput {
+  string api_key = 1;
+}
+
+message OAuthAuthInput {
+  string access_token = 1;
+  string refresh_token = 2;
+  int64 expires_unix_ms = 3;
+  map<string, string> extra = 4;
+}
+
+message SetProviderAuthRequest {
+  string provider_id = 1;
+  oneof auth {
+    ApiKeyAuthInput api_key = 10;
+    OAuthAuthInput oauth = 11;
+  }
+}
+
+message SetProviderAuthResponse {
+  string provider_id = 1;
+  bool auth_configured = 2;
+  string auth_type = 3;
+  int64 auth_expires_unix_ms = 4;
+  string auth_hint = 5;
+}
+
+message DeleteProviderAuthRequest {
+  string provider_id = 1;
+}
+
+message DeleteProviderAuthResponse {
+  bool deleted = 1;
+}
+
+message DeleteModelProviderRequest {
+  string provider_id = 1;
+  bool delete_auth = 2;
+}
+
+message DeleteModelProviderResponse {
+  bool deleted = 1;
+  bool auth_deleted = 2;
+  bool cleared_default_chat_model = 3;
+  bool cleared_capability_model = 4;
+}
+
+message TestProviderConnectionRequest {
+  string provider_id = 1;
+  string model_id = 2;
+  string base_url = 3;
+  string api = 4;
+  map<string, string> headers = 5;
+  string ephemeral_api_key = 6;
+  bool auth_optional = 7;
+}
+
+message TestProviderConnectionResponse {
+  bool ok = 1;
+  int64 latency_ms = 2;
+  string message = 3;
+}
+
+message FetchProviderModelsRequest {
+  string provider_id = 1;
+  string base_url = 2;
+  string api = 3;
+  map<string, string> headers = 4;
+  string ephemeral_api_key = 5;
+  bool auth_optional = 6;
+}
+
+message FetchProviderModelsResponse {
+  bool ok = 1;
+  bool supports_model_listing = 2;
+  string message = 3;
+  repeated ModelDefinition models = 4;
+}
+
+message ProviderPreset {
+  string preset_id = 1;
+  string display_name = 2;
+  string default_api = 3;
+  repeated string supported_apis = 4;
+  string default_base_url = 5;
+  string suggested_env_var = 6;
+  bool auth_optional = 7;
+  bool supports_model_listing = 8;
+}
+
+message ListProviderPresetsRequest {}
+
+message ListProviderPresetsResponse {
+  repeated ProviderPreset presets = 1;
+}
+
+message McpServerSummary {
+  string name = 1;
+  string transport = 2;
+  string target = 3;
+  bool connected = 4;
+  uint32 tool_count = 5;
+  string last_error = 6;
+}
+
+message ListMcpServersRequest {}
+
+message ListMcpServersResponse {
+  repeated McpServerSummary servers = 1;
+}
+
+message UpdateHarnessConfigRequest {
+  HarnessKind kind = 1;
+  optional bool enabled = 2;
+  optional string binary_path = 3;
+  optional string default_permission_mode = 4;
+  optional bool inject_verdor_api = 5;
+  map<string, string> options = 6;
+  optional HarnessIsolationMode isolation_mode = 7;
+  string provider_id = 8;
+}
+
+message UpdateHarnessConfigResponse {
+  HarnessConfigSummary harness = 1;
+}
+
+message UpsertCustomAcpProviderRequest {
+  string slug = 1;
+  string display_name = 2;
+  string command = 3;
+  repeated string args = 4;
+  map<string, string> env = 5;
+  repeated string unset_env_keys = 6;
+  bool allow_multiplexing = 7;
+  bool enabled = 8;
+}
+
+message UpsertCustomAcpProviderResponse {
+  CustomAcpProviderSummary provider = 1;
+}
+
+message DeleteCustomAcpProviderRequest {
+  string provider_id = 1;
+}
+
+message DeleteCustomAcpProviderResponse {
+  bool deleted = 1;
+}
+
+message GetIdentityRequest {}
+
+message GetIdentityResponse {
+  string daemon_id = 1;
+  string host_hash = 2;
+  string hostname = 3;
+  string static_public_key_hex = 4;
+  string static_public_key_fingerprint = 5;
+  string direct_cert_sha256 = 6;
+}
+
+message DiagnosticCheck {
+  string name = 1;
+  string status = 2;
+  string message = 3;
+}
+
+message GetDiagnosticsRequest {}
+
+message GetDiagnosticsResponse {
+  string daemon_dir = 1;
+  string socket_path = 2;
+  string database_path = 3;
+  bool database_ok = 4;
+  InstructionSource instruction_source = 5;
+  string instruction_path = 6;
+  string instruction_error = 7;
+  repeated DiagnosticCheck checks = 8;
+}
+
+message HubRelayEndpointStatus {
+  string hub_endpoint = 1;
+  bool configured = 2;
+  string state = 3;
+  string last_reason = 4;
+  string token_prefix = 5;
+}
+
+message SetHubRelayConfigRequest {
+  string hub_endpoint = 1;
+  string relay_token = 2;
+  bool clear = 3;
+  string replace_hub_endpoint = 4;
+}
+
+message SetHubRelayConfigResponse {
+  GetHubRelayStatusResponse status = 1;
+}
+
+message GetHubRelayStatusRequest {}
+
+message GetHubRelayStatusResponse {
+  bool configured = 1;
+  string hub_endpoint = 2;
+  string state = 3;
+  string last_reason = 4;
+  string token_prefix = 5;
+  repeated HubRelayEndpointStatus hubs = 6;
+}

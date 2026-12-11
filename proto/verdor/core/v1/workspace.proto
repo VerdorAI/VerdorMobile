@@ -1,0 +1,273 @@
+syntax = "proto3";
+
+package verdor.core.v1;
+
+import "verdor/core/v1/common.proto";
+
+option go_package = "github.com/VerdorAI/VerdorDaemon/gen/verdor/core/v1;corev1";
+
+// WorkspaceService provides workspace file completion, direct filesystem/Git access, worktree management, skills and commands.
+service WorkspaceService {
+  rpc CompleteMention(CompleteMentionRequest) returns (CompleteMentionResponse);
+  rpc GetGitStatus(GetGitStatusRequest) returns (GetGitStatusResponse);
+  rpc ListWorktrees(ListWorktreesRequest) returns (ListWorktreesResponse);
+  rpc CreateWorktree(CreateWorktreeRequest) returns (CreateWorktreeResponse);
+  rpc RemoveWorktree(RemoveWorktreeRequest) returns (RemoveWorktreeResponse);
+  rpc ListSkills(ListSkillsRequest) returns (ListSkillsResponse);
+  rpc UpdateSessionSkills(UpdateSessionSkillsRequest) returns (UpdateSessionSkillsResponse);
+  rpc ListCommands(ListCommandsRequest) returns (ListCommandsResponse);
+  rpc GetFileDiff(GetFileDiffRequest) returns (GetFileDiffResponse);
+  rpc StageWorkspaceFiles(StageWorkspaceFilesRequest) returns (StageWorkspaceFilesResponse);
+  rpc DiscardWorkspaceFiles(DiscardWorkspaceFilesRequest) returns (DiscardWorkspaceFilesResponse);
+  rpc CommitWorkspaceChanges(CommitWorkspaceChangesRequest) returns (CommitWorkspaceChangesResponse);
+  rpc ListDirectory(ListDirectoryRequest) returns (ListDirectoryResponse);
+  rpc ReadWorkspaceFile(ReadWorkspaceFileRequest) returns (ReadWorkspaceFileResponse);
+  rpc ReadExternalFile(ReadExternalFileRequest) returns (ReadExternalFileResponse);
+  rpc WatchWorkspaceDirs(WatchWorkspaceDirsRequest) returns (WatchWorkspaceDirsResponse);
+}
+
+message MentionCandidate {
+  string path = 1;
+  string kind = 2;
+  string label = 3;
+  double score = 4;
+}
+
+message CompleteMentionRequest {
+  string workspace_root = 1;
+  string query = 2;
+  uint32 limit = 3;
+}
+
+message CompleteMentionResponse {
+  repeated MentionCandidate candidates = 1;
+}
+
+message GitFileChange {
+  string path = 1;
+  string status = 2;
+  bool staged = 3;
+  string old_path = 4;
+  uint32 additions = 5;
+  uint32 deletions = 6;
+  bool has_stats = 7;
+  bool is_binary = 8;
+  uint32 staged_additions = 9;
+  uint32 staged_deletions = 10;
+  bool has_staged_stats = 11;
+  bool staged_is_binary = 12;
+}
+
+message GetGitStatusRequest {
+  string workspace_root = 1;
+}
+
+message GetGitStatusResponse {
+  bool is_git_repo = 1;
+  string branch = 2;
+  string head_commit = 3;
+  bool dirty = 4;
+  int32 ahead = 5;
+  int32 behind = 6;
+  repeated GitFileChange changes = 7;
+}
+
+message WorktreeInfo {
+  string path = 1;
+  string branch = 2;
+  string head_commit = 3;
+  bool is_main = 4;
+  bool is_detached = 5;
+  bool dirty = 6;
+}
+
+message ListWorktreesRequest {
+  string workspace_root = 1;
+}
+
+message ListWorktreesResponse {
+  repeated WorktreeInfo worktrees = 1;
+}
+
+message CreateWorktreeRequest {
+  string workspace_root = 1;
+  string branch = 2;
+  string base_ref = 3;
+  string path = 4;
+}
+
+message CreateWorktreeResponse {
+  WorktreeInfo worktree = 1;
+}
+
+message RemoveWorktreeRequest {
+  string workspace_root = 1;
+  string worktree_path = 2;
+  bool force = 3;
+}
+
+message RemoveWorktreeResponse {
+  bool removed = 1;
+}
+
+message SkillInfo {
+  string name = 1;
+  string description = 2;
+  string scope = 3;
+  string path = 4;
+  bool enabled = 5;
+  bool has_references = 6;
+}
+
+message ListSkillsRequest {
+  string workspace_root = 1;
+  string session_id = 2;
+  string project_id = 3;
+}
+
+message ListSkillsResponse {
+  repeated SkillInfo skills = 1;
+}
+
+message UpdateSessionSkillsRequest {
+  string session_id = 1;
+  repeated string enabled_skill_names = 2;
+  repeated string disabled_skill_names = 3;
+}
+
+message UpdateSessionSkillsResponse {
+  repeated SkillInfo active_skills = 1;
+}
+
+message ListCommandsRequest {
+  string session_id = 1;
+}
+
+message ListCommandsResponse {
+  repeated SlashCommandInfo commands = 1;
+}
+
+// -----------------------------------------------------------------------------
+// Direct Git Diff & Write Operations (design/0009)
+// -----------------------------------------------------------------------------
+
+message GetFileDiffRequest {
+  string workspace_root = 1;
+  string relative_path = 2;
+  bool staged = 3;
+  uint32 context_lines = 4;
+  uint32 max_bytes = 5;
+}
+
+message GetFileDiffResponse {
+  string unified_diff = 1;
+  uint32 additions = 2;
+  uint32 deletions = 3;
+  uint32 hunk_count = 4;
+  bool is_binary = 5;
+  bool truncated = 6;
+}
+
+message StageWorkspaceFilesRequest {
+  string workspace_root = 1;
+  repeated string paths = 2;
+  bool unstage = 3;
+}
+
+message StageWorkspaceFilesResponse {
+  GetGitStatusResponse status = 1;
+}
+
+message DiscardWorkspaceFilesRequest {
+  string workspace_root = 1;
+  repeated string paths = 2;
+}
+
+message DiscardWorkspaceFilesResponse {
+  GetGitStatusResponse status = 1;
+}
+
+message CommitWorkspaceChangesRequest {
+  string workspace_root = 1;
+  string message = 2;
+  bool amend = 3;
+}
+
+message CommitWorkspaceChangesResponse {
+  string commit_hash = 1;
+  GetGitStatusResponse status = 2;
+}
+
+// -----------------------------------------------------------------------------
+// Direct Workspace Filesystem & Directory Watch (design/0010)
+// -----------------------------------------------------------------------------
+
+message DirectoryEntry {
+  string name = 1;
+  string path = 2;
+  bool is_dir = 3;
+  uint64 size_bytes = 4;
+  int64 mod_time_unix_ms = 5;
+  bool is_ignored = 6;
+  string git_status = 7;
+}
+
+message ListDirectoryRequest {
+  string workspace_root = 1;
+  string relative_dir = 2;
+  bool include_ignored = 3;
+}
+
+message ListDirectoryResponse {
+  repeated DirectoryEntry entries = 1;
+  bool truncated = 2;
+}
+
+message ReadWorkspaceFileRequest {
+  string workspace_root = 1;
+  string relative_path = 2;
+  uint32 offset_bytes = 3;
+  uint32 max_bytes = 4;
+  bool allow_binary_image = 5;
+}
+
+message ReadWorkspaceFileResponse {
+  string text_content = 1;
+  bytes binary_data = 2;
+  bool truncated = 3;
+  bool is_binary = 4;
+  string detected_mime = 5;
+  uint64 total_bytes = 6;
+  string sha256 = 7;
+}
+
+message ReadExternalFileRequest {
+  string path = 1;
+  uint32 offset_bytes = 2;
+  uint32 max_bytes = 3;
+  bool allow_binary_image = 4;
+}
+
+message ReadExternalFileResponse {
+  string text_content = 1;
+  bytes binary_data = 2;
+  bool truncated = 3;
+  bool is_binary = 4;
+  string detected_mime = 5;
+  uint64 total_bytes = 6;
+  string sha256 = 7;
+  string resolved_path = 8;
+}
+
+message WatchWorkspaceDirsRequest {
+  string workspace_root = 1;
+  repeated string relative_dirs = 2;
+  bool include_git_dir = 3;
+}
+
+message WatchWorkspaceDirsResponse {
+  uint32 watched_count = 1;
+  bool truncated = 2;
+  // Canonical root used by WorkspaceFsChangedNotice and workspace-scoped tasks.
+  string workspace_root = 3;
+}

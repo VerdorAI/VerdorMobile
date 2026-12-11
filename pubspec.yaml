@@ -1,0 +1,48 @@
+name: verdor_mobile
+description: "Verdor (幽篁) 移动三端客户端（iOS / Android / HarmonyOS NEXT）—— 原生壳层 × 跨端共享交互渲染器。"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Flutter 3.50 独立拆分原生 UI 包（仅允许 lib/ui/shell/ 与 lib/ui/theme/ 引入）
+  material_ui:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: oh-3.47.7-dev
+      path: packages/material_ui
+  cupertino_ui:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: oh-3.47.7-dev
+      path: packages/cupertino_ui
+  cupertino_icons: ^1.0.8
+
+  # 状态管理与声明式路由（spec/0013 已锁定唯一主力）
+  flutter_riverpod: ^3.0.3
+  go_router: ^17.0.0
+
+  # 全套 Protobuf RPC 与自定义传输适配（verdor.core.v1 / verdor.hub.v1）
+  grpc: ^4.1.0
+  protobuf: ^4.1.0
+  http2: ^2.3.1
+
+  # 多色矢量资产与纯 Dart 终端渲染
+  flutter_svg: ^2.2.0
+  xterm: ^4.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  test: ^1.26.0
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icons/
