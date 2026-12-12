@@ -295,6 +295,7 @@ const ProjectSummary$json = {
     },
     {'1': 'created_unix_ms', '3': 7, '4': 1, '5': 3, '10': 'createdUnixMs'},
     {'1': 'updated_unix_ms', '3': 8, '4': 1, '5': 3, '10': 'updatedUnixMs'},
+    {'1': 'archived_unix_ms', '3': 9, '4': 1, '5': 3, '10': 'archivedUnixMs'},
   ],
 };
 
@@ -305,7 +306,8 @@ final $typed_data.Uint8List projectSummaryDescriptor = $convert.base64Decode(
     'YXlOYW1lEh8KC2xheW91dF9tb2RlGAQgASgJUgpsYXlvdXRNb2RlEiUKDnByb2plY3Rpb25fZG'
     'lyGAUgASgJUg1wcm9qZWN0aW9uRGlyEjQKBm1vdW50cxgGIAMoCzIcLnZlcmRvci5jb3JlLnYx'
     'LlByb2plY3RNb3VudFIGbW91bnRzEiYKD2NyZWF0ZWRfdW5peF9tcxgHIAEoA1INY3JlYXRlZF'
-    'VuaXhNcxImCg91cGRhdGVkX3VuaXhfbXMYCCABKANSDXVwZGF0ZWRVbml4TXM=');
+    'VuaXhNcxImCg91cGRhdGVkX3VuaXhfbXMYCCABKANSDXVwZGF0ZWRVbml4TXMSKAoQYXJjaGl2'
+    'ZWRfdW5peF9tcxgJIAEoA1IOYXJjaGl2ZWRVbml4TXM=');
 
 @$core.Deprecated('Use registerRepoRequestDescriptor instead')
 const RegisterRepoRequest$json = {
@@ -641,6 +643,41 @@ const GetProjectResponse$json = {
 final $typed_data.Uint8List getProjectResponseDescriptor = $convert.base64Decode(
     'ChJHZXRQcm9qZWN0UmVzcG9uc2USOAoHcHJvamVjdBgBIAEoCzIeLnZlcmRvci5jb3JlLnYxLl'
     'Byb2plY3RTdW1tYXJ5Ugdwcm9qZWN0');
+
+@$core.Deprecated('Use unarchiveProjectRequestDescriptor instead')
+const UnarchiveProjectRequest$json = {
+  '1': 'UnarchiveProjectRequest',
+  '2': [
+    {'1': 'project_id', '3': 1, '4': 1, '5': 9, '10': 'projectId'},
+  ],
+};
+
+/// Descriptor for `UnarchiveProjectRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List unarchiveProjectRequestDescriptor =
+    $convert.base64Decode(
+        'ChdVbmFyY2hpdmVQcm9qZWN0UmVxdWVzdBIdCgpwcm9qZWN0X2lkGAEgASgJUglwcm9qZWN0SW'
+        'Q=');
+
+@$core.Deprecated('Use unarchiveProjectResponseDescriptor instead')
+const UnarchiveProjectResponse$json = {
+  '1': 'UnarchiveProjectResponse',
+  '2': [
+    {
+      '1': 'project',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ProjectSummary',
+      '10': 'project'
+    },
+  ],
+};
+
+/// Descriptor for `UnarchiveProjectResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List unarchiveProjectResponseDescriptor =
+    $convert.base64Decode(
+        'ChhVbmFyY2hpdmVQcm9qZWN0UmVzcG9uc2USOAoHcHJvamVjdBgBIAEoCzIeLnZlcmRvci5jb3'
+        'JlLnYxLlByb2plY3RTdW1tYXJ5Ugdwcm9qZWN0');
 
 @$core.Deprecated('Use deleteProjectRequestDescriptor instead')
 const DeleteProjectRequest$json = {

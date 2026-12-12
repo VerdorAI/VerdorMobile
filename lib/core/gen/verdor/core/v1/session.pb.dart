@@ -1255,6 +1255,9 @@ class SessionSummary extends $pb.GeneratedMessage {
     $core.bool? pinned,
     $core.String? forkedFromSessionId,
     $core.int? redoCount,
+    $fixnum.Int64? archivedUnixMs,
+    $core.bool? hasArchiveSnapshot,
+    ArchiveWorktreeState? archiveWorktreeState,
     $core.String? providerId,
   }) {
     final result = SessionSummary._();
@@ -1293,6 +1296,11 @@ class SessionSummary extends $pb.GeneratedMessage {
     if (forkedFromSessionId != null)
       result.forkedFromSessionId = forkedFromSessionId;
     if (redoCount != null) result.redoCount = redoCount;
+    if (archivedUnixMs != null) result.archivedUnixMs = archivedUnixMs;
+    if (hasArchiveSnapshot != null)
+      result.hasArchiveSnapshot = hasArchiveSnapshot;
+    if (archiveWorktreeState != null)
+      result.archiveWorktreeState = archiveWorktreeState;
     if (providerId != null) result.providerId = providerId;
     return result;
   }
@@ -1357,6 +1365,11 @@ class SessionSummary extends $pb.GeneratedMessage {
     ..aOB(30, _omitFieldNames ? '' : 'pinned')
     ..aOS(31, _omitFieldNames ? '' : 'forkedFromSessionId')
     ..aI(32, _omitFieldNames ? '' : 'redoCount', fieldType: $pb.PbFieldType.OU3)
+    ..aInt64(33, _omitFieldNames ? '' : 'archivedUnixMs')
+    ..aOB(34, _omitFieldNames ? '' : 'hasArchiveSnapshot')
+    ..aE<ArchiveWorktreeState>(
+        35, _omitFieldNames ? '' : 'archiveWorktreeState',
+        enumValues: ArchiveWorktreeState.values)
     ..aOS(36, _omitFieldNames ? '' : 'providerId')
     ..hasRequiredFields = false;
 
@@ -1658,12 +1671,39 @@ class SessionSummary extends $pb.GeneratedMessage {
   @$pb.TagNumber(32)
   void clearRedoCount() => $_clearField(32);
 
+  @$pb.TagNumber(33)
+  $fixnum.Int64 get archivedUnixMs => $_getI64(32);
+  @$pb.TagNumber(33)
+  set archivedUnixMs($fixnum.Int64 value) => $_setInt64(32, value);
+  @$pb.TagNumber(33)
+  $core.bool hasArchivedUnixMs() => $_has(32);
+  @$pb.TagNumber(33)
+  void clearArchivedUnixMs() => $_clearField(33);
+
+  @$pb.TagNumber(34)
+  $core.bool get hasArchiveSnapshot => $_getBF(33);
+  @$pb.TagNumber(34)
+  set hasArchiveSnapshot($core.bool value) => $_setBool(33, value);
+  @$pb.TagNumber(34)
+  $core.bool hasHasArchiveSnapshot() => $_has(33);
+  @$pb.TagNumber(34)
+  void clearHasArchiveSnapshot() => $_clearField(34);
+
+  @$pb.TagNumber(35)
+  ArchiveWorktreeState get archiveWorktreeState => $_getN(34);
+  @$pb.TagNumber(35)
+  set archiveWorktreeState(ArchiveWorktreeState value) => $_setField(35, value);
+  @$pb.TagNumber(35)
+  $core.bool hasArchiveWorktreeState() => $_has(34);
+  @$pb.TagNumber(35)
+  void clearArchiveWorktreeState() => $_clearField(35);
+
   @$pb.TagNumber(36)
-  $core.String get providerId => $_getSZ(32);
+  $core.String get providerId => $_getSZ(35);
   @$pb.TagNumber(36)
-  set providerId($core.String value) => $_setString(32, value);
+  set providerId($core.String value) => $_setString(35, value);
   @$pb.TagNumber(36)
-  $core.bool hasProviderId() => $_has(32);
+  $core.bool hasProviderId() => $_has(35);
   @$pb.TagNumber(36)
   void clearProviderId() => $_clearField(36);
 }
@@ -2346,6 +2386,8 @@ class ListSessionsRequest extends $pb.GeneratedMessage {
     $core.String? projectId,
     $core.String? parentSessionId,
     $core.bool? includeSubsessions,
+    SessionArchiveFilter? archiveFilter,
+    $core.String? query,
   }) {
     final result = ListSessionsRequest._();
     if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
@@ -2355,6 +2397,8 @@ class ListSessionsRequest extends $pb.GeneratedMessage {
     if (parentSessionId != null) result.parentSessionId = parentSessionId;
     if (includeSubsessions != null)
       result.includeSubsessions = includeSubsessions;
+    if (archiveFilter != null) result.archiveFilter = archiveFilter;
+    if (query != null) result.query = query;
     return result;
   }
 
@@ -2377,6 +2421,9 @@ class ListSessionsRequest extends $pb.GeneratedMessage {
     ..aOS(4, _omitFieldNames ? '' : 'projectId')
     ..aOS(5, _omitFieldNames ? '' : 'parentSessionId')
     ..aOB(6, _omitFieldNames ? '' : 'includeSubsessions')
+    ..aE<SessionArchiveFilter>(7, _omitFieldNames ? '' : 'archiveFilter',
+        enumValues: SessionArchiveFilter.values)
+    ..aOS(8, _omitFieldNames ? '' : 'query')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2455,16 +2502,36 @@ class ListSessionsRequest extends $pb.GeneratedMessage {
   $core.bool hasIncludeSubsessions() => $_has(5);
   @$pb.TagNumber(6)
   void clearIncludeSubsessions() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  SessionArchiveFilter get archiveFilter => $_getN(6);
+  @$pb.TagNumber(7)
+  set archiveFilter(SessionArchiveFilter value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasArchiveFilter() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearArchiveFilter() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get query => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set query($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasQuery() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearQuery() => $_clearField(8);
 }
 
 class ListSessionsResponse extends $pb.GeneratedMessage {
   factory ListSessionsResponse({
     $core.Iterable<SessionSummary>? sessions,
     $core.int? total,
+    $core.bool? archiveSupported,
   }) {
     final result = ListSessionsResponse._();
     if (sessions != null) result.sessions.addAll(sessions);
     if (total != null) result.total = total;
+    if (archiveSupported != null) result.archiveSupported = archiveSupported;
     return result;
   }
 
@@ -2484,6 +2551,7 @@ class ListSessionsResponse extends $pb.GeneratedMessage {
     ..pPM<SessionSummary>(1, _omitFieldNames ? '' : 'sessions',
         subBuilder: SessionSummary.$_createMessage)
     ..aI(2, _omitFieldNames ? '' : 'total', fieldType: $pb.PbFieldType.OU3)
+    ..aOB(3, _omitFieldNames ? '' : 'archiveSupported')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2520,6 +2588,15 @@ class ListSessionsResponse extends $pb.GeneratedMessage {
   $core.bool hasTotal() => $_has(1);
   @$pb.TagNumber(2)
   void clearTotal() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.bool get archiveSupported => $_getBF(2);
+  @$pb.TagNumber(3)
+  set archiveSupported($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasArchiveSupported() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearArchiveSupported() => $_clearField(3);
 }
 
 class GetSessionSnapshotRequest extends $pb.GeneratedMessage {
@@ -3248,11 +3325,20 @@ class DeleteSessionResponse extends $pb.GeneratedMessage {
     $core.bool? deleted,
     $core.bool? worktreeRemoved,
     $core.int? killedTaskCount,
+    ExternalPurgeStatus? externalPurgeStatus,
+    $core.int? purgedExternalCount,
+    $core.int? queuedExternalCount,
   }) {
     final result = DeleteSessionResponse._();
     if (deleted != null) result.deleted = deleted;
     if (worktreeRemoved != null) result.worktreeRemoved = worktreeRemoved;
     if (killedTaskCount != null) result.killedTaskCount = killedTaskCount;
+    if (externalPurgeStatus != null)
+      result.externalPurgeStatus = externalPurgeStatus;
+    if (purgedExternalCount != null)
+      result.purgedExternalCount = purgedExternalCount;
+    if (queuedExternalCount != null)
+      result.queuedExternalCount = queuedExternalCount;
     return result;
   }
 
@@ -3272,6 +3358,12 @@ class DeleteSessionResponse extends $pb.GeneratedMessage {
     ..aOB(1, _omitFieldNames ? '' : 'deleted')
     ..aOB(2, _omitFieldNames ? '' : 'worktreeRemoved')
     ..aI(3, _omitFieldNames ? '' : 'killedTaskCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aE<ExternalPurgeStatus>(4, _omitFieldNames ? '' : 'externalPurgeStatus',
+        enumValues: ExternalPurgeStatus.values)
+    ..aI(5, _omitFieldNames ? '' : 'purgedExternalCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(6, _omitFieldNames ? '' : 'queuedExternalCount',
         fieldType: $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
@@ -3325,6 +3417,33 @@ class DeleteSessionResponse extends $pb.GeneratedMessage {
   $core.bool hasKilledTaskCount() => $_has(2);
   @$pb.TagNumber(3)
   void clearKilledTaskCount() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  ExternalPurgeStatus get externalPurgeStatus => $_getN(3);
+  @$pb.TagNumber(4)
+  set externalPurgeStatus(ExternalPurgeStatus value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasExternalPurgeStatus() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearExternalPurgeStatus() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get purgedExternalCount => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set purgedExternalCount($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasPurgedExternalCount() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearPurgedExternalCount() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get queuedExternalCount => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set queuedExternalCount($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasQueuedExternalCount() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearQueuedExternalCount() => $_clearField(6);
 }
 
 class WatchSessionRequest extends $pb.GeneratedMessage {
@@ -10266,6 +10385,1360 @@ class GetTurnCheckpointDiffResponse extends $pb.GeneratedMessage {
   $core.bool hasNewContent() => $_has(4);
   @$pb.TagNumber(5)
   void clearNewContent() => $_clearField(5);
+}
+
+class ArchiveGitFileStat extends $pb.GeneratedMessage {
+  factory ArchiveGitFileStat({
+    $core.String? path,
+    $core.String? oldPath,
+    $core.String? status,
+    $core.bool? staged,
+    $core.int? additions,
+    $core.int? deletions,
+    $core.bool? isBinary,
+  }) {
+    final result = ArchiveGitFileStat._();
+    if (path != null) result.path = path;
+    if (oldPath != null) result.oldPath = oldPath;
+    if (status != null) result.status = status;
+    if (staged != null) result.staged = staged;
+    if (additions != null) result.additions = additions;
+    if (deletions != null) result.deletions = deletions;
+    if (isBinary != null) result.isBinary = isBinary;
+    return result;
+  }
+
+  ArchiveGitFileStat._();
+
+  factory ArchiveGitFileStat.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ArchiveGitFileStat()..mergeFromBuffer(data, registry);
+  factory ArchiveGitFileStat.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ArchiveGitFileStat()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ArchiveGitFileStat',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ArchiveGitFileStat.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'path')
+    ..aOS(2, _omitFieldNames ? '' : 'oldPath')
+    ..aOS(3, _omitFieldNames ? '' : 'status')
+    ..aOB(4, _omitFieldNames ? '' : 'staged')
+    ..aI(5, _omitFieldNames ? '' : 'additions', fieldType: $pb.PbFieldType.OU3)
+    ..aI(6, _omitFieldNames ? '' : 'deletions', fieldType: $pb.PbFieldType.OU3)
+    ..aOB(7, _omitFieldNames ? '' : 'isBinary')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ArchiveGitFileStat clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ArchiveGitFileStat copyWith(void Function(ArchiveGitFileStat) updates) =>
+      super.copyWith((message) => updates(message as ArchiveGitFileStat))
+          as ArchiveGitFileStat;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ArchiveGitFileStat() / ArchiveGitFileStat.new instead')
+  static ArchiveGitFileStat create() => ArchiveGitFileStat._();
+  static $pb.GeneratedMessage $_createMessage() => ArchiveGitFileStat._();
+  @$core.override
+  ArchiveGitFileStat createEmptyInstance() => ArchiveGitFileStat._();
+  @$core.pragma('dart2js:noInline')
+  static ArchiveGitFileStat getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ArchiveGitFileStat>(
+          ArchiveGitFileStat.$_createMessage);
+  static ArchiveGitFileStat? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get path => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set path($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPath() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPath() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get oldPath => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set oldPath($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasOldPath() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearOldPath() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get status => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set status($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasStatus() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearStatus() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get staged => $_getBF(3);
+  @$pb.TagNumber(4)
+  set staged($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasStaged() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearStaged() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get additions => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set additions($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasAdditions() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearAdditions() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get deletions => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set deletions($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasDeletions() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearDeletions() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.bool get isBinary => $_getBF(6);
+  @$pb.TagNumber(7)
+  set isBinary($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasIsBinary() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearIsBinary() => $_clearField(7);
+}
+
+class ArchiveGitMountSnapshot extends $pb.GeneratedMessage {
+  factory ArchiveGitMountSnapshot({
+    $core.String? mountKey,
+    $core.String? repoId,
+    $core.String? mountAlias,
+    $core.String? originRootPath,
+    $core.String? capturedTargetPath,
+    $core.bool? isWorktree,
+    $core.String? mainBranch,
+    $core.String? mainHeadCommit,
+    $core.String? mergeBaseCommit,
+    $core.String? worktreeBranch,
+    $core.String? headCommit,
+    $core.String? headCommitSubject,
+    $core.int? aheadCount,
+    $core.int? behindCount,
+    $core.bool? wasDirty,
+    $core.String? pinnedHeadRef,
+    $core.String? pinnedWorktreeRef,
+    $core.bool? hasCommittedPatch,
+    $core.bool? hasUncommittedPatch,
+    $fixnum.Int64? patchBundleBytes,
+    $core.Iterable<ArchiveGitFileStat>? changedFiles,
+    $core.Iterable<$core.String>? skippedLargeFiles,
+    ArchiveWorktreeState? currentWorktreeState,
+  }) {
+    final result = ArchiveGitMountSnapshot._();
+    if (mountKey != null) result.mountKey = mountKey;
+    if (repoId != null) result.repoId = repoId;
+    if (mountAlias != null) result.mountAlias = mountAlias;
+    if (originRootPath != null) result.originRootPath = originRootPath;
+    if (capturedTargetPath != null)
+      result.capturedTargetPath = capturedTargetPath;
+    if (isWorktree != null) result.isWorktree = isWorktree;
+    if (mainBranch != null) result.mainBranch = mainBranch;
+    if (mainHeadCommit != null) result.mainHeadCommit = mainHeadCommit;
+    if (mergeBaseCommit != null) result.mergeBaseCommit = mergeBaseCommit;
+    if (worktreeBranch != null) result.worktreeBranch = worktreeBranch;
+    if (headCommit != null) result.headCommit = headCommit;
+    if (headCommitSubject != null) result.headCommitSubject = headCommitSubject;
+    if (aheadCount != null) result.aheadCount = aheadCount;
+    if (behindCount != null) result.behindCount = behindCount;
+    if (wasDirty != null) result.wasDirty = wasDirty;
+    if (pinnedHeadRef != null) result.pinnedHeadRef = pinnedHeadRef;
+    if (pinnedWorktreeRef != null) result.pinnedWorktreeRef = pinnedWorktreeRef;
+    if (hasCommittedPatch != null) result.hasCommittedPatch = hasCommittedPatch;
+    if (hasUncommittedPatch != null)
+      result.hasUncommittedPatch = hasUncommittedPatch;
+    if (patchBundleBytes != null) result.patchBundleBytes = patchBundleBytes;
+    if (changedFiles != null) result.changedFiles.addAll(changedFiles);
+    if (skippedLargeFiles != null)
+      result.skippedLargeFiles.addAll(skippedLargeFiles);
+    if (currentWorktreeState != null)
+      result.currentWorktreeState = currentWorktreeState;
+    return result;
+  }
+
+  ArchiveGitMountSnapshot._();
+
+  factory ArchiveGitMountSnapshot.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ArchiveGitMountSnapshot()..mergeFromBuffer(data, registry);
+  factory ArchiveGitMountSnapshot.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ArchiveGitMountSnapshot()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ArchiveGitMountSnapshot',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ArchiveGitMountSnapshot.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'mountKey')
+    ..aOS(2, _omitFieldNames ? '' : 'repoId')
+    ..aOS(3, _omitFieldNames ? '' : 'mountAlias')
+    ..aOS(4, _omitFieldNames ? '' : 'originRootPath')
+    ..aOS(5, _omitFieldNames ? '' : 'capturedTargetPath')
+    ..aOB(6, _omitFieldNames ? '' : 'isWorktree')
+    ..aOS(7, _omitFieldNames ? '' : 'mainBranch')
+    ..aOS(8, _omitFieldNames ? '' : 'mainHeadCommit')
+    ..aOS(9, _omitFieldNames ? '' : 'mergeBaseCommit')
+    ..aOS(10, _omitFieldNames ? '' : 'worktreeBranch')
+    ..aOS(11, _omitFieldNames ? '' : 'headCommit')
+    ..aOS(12, _omitFieldNames ? '' : 'headCommitSubject')
+    ..aI(13, _omitFieldNames ? '' : 'aheadCount')
+    ..aI(14, _omitFieldNames ? '' : 'behindCount')
+    ..aOB(15, _omitFieldNames ? '' : 'wasDirty')
+    ..aOS(16, _omitFieldNames ? '' : 'pinnedHeadRef')
+    ..aOS(17, _omitFieldNames ? '' : 'pinnedWorktreeRef')
+    ..aOB(18, _omitFieldNames ? '' : 'hasCommittedPatch')
+    ..aOB(19, _omitFieldNames ? '' : 'hasUncommittedPatch')
+    ..a<$fixnum.Int64>(
+        20, _omitFieldNames ? '' : 'patchBundleBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..pPM<ArchiveGitFileStat>(21, _omitFieldNames ? '' : 'changedFiles',
+        subBuilder: ArchiveGitFileStat.$_createMessage)
+    ..pPS(22, _omitFieldNames ? '' : 'skippedLargeFiles')
+    ..aE<ArchiveWorktreeState>(
+        23, _omitFieldNames ? '' : 'currentWorktreeState',
+        enumValues: ArchiveWorktreeState.values)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ArchiveGitMountSnapshot clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ArchiveGitMountSnapshot copyWith(
+          void Function(ArchiveGitMountSnapshot) updates) =>
+      super.copyWith((message) => updates(message as ArchiveGitMountSnapshot))
+          as ArchiveGitMountSnapshot;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ArchiveGitMountSnapshot() / ArchiveGitMountSnapshot.new instead')
+  static ArchiveGitMountSnapshot create() => ArchiveGitMountSnapshot._();
+  static $pb.GeneratedMessage $_createMessage() => ArchiveGitMountSnapshot._();
+  @$core.override
+  ArchiveGitMountSnapshot createEmptyInstance() => ArchiveGitMountSnapshot._();
+  @$core.pragma('dart2js:noInline')
+  static ArchiveGitMountSnapshot getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ArchiveGitMountSnapshot>(
+          ArchiveGitMountSnapshot.$_createMessage);
+  static ArchiveGitMountSnapshot? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get mountKey => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set mountKey($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMountKey() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMountKey() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get repoId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set repoId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRepoId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRepoId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get mountAlias => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set mountAlias($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasMountAlias() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearMountAlias() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get originRootPath => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set originRootPath($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasOriginRootPath() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearOriginRootPath() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get capturedTargetPath => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set capturedTargetPath($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasCapturedTargetPath() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearCapturedTargetPath() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get isWorktree => $_getBF(5);
+  @$pb.TagNumber(6)
+  set isWorktree($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasIsWorktree() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearIsWorktree() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get mainBranch => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set mainBranch($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasMainBranch() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearMainBranch() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get mainHeadCommit => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set mainHeadCommit($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasMainHeadCommit() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearMainHeadCommit() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get mergeBaseCommit => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set mergeBaseCommit($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasMergeBaseCommit() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearMergeBaseCommit() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get worktreeBranch => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set worktreeBranch($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasWorktreeBranch() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearWorktreeBranch() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.String get headCommit => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set headCommit($core.String value) => $_setString(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasHeadCommit() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearHeadCommit() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.String get headCommitSubject => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set headCommitSubject($core.String value) => $_setString(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasHeadCommitSubject() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearHeadCommitSubject() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.int get aheadCount => $_getIZ(12);
+  @$pb.TagNumber(13)
+  set aheadCount($core.int value) => $_setSignedInt32(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasAheadCount() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearAheadCount() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.int get behindCount => $_getIZ(13);
+  @$pb.TagNumber(14)
+  set behindCount($core.int value) => $_setSignedInt32(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasBehindCount() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearBehindCount() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.bool get wasDirty => $_getBF(14);
+  @$pb.TagNumber(15)
+  set wasDirty($core.bool value) => $_setBool(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasWasDirty() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearWasDirty() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  $core.String get pinnedHeadRef => $_getSZ(15);
+  @$pb.TagNumber(16)
+  set pinnedHeadRef($core.String value) => $_setString(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasPinnedHeadRef() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearPinnedHeadRef() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $core.String get pinnedWorktreeRef => $_getSZ(16);
+  @$pb.TagNumber(17)
+  set pinnedWorktreeRef($core.String value) => $_setString(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasPinnedWorktreeRef() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearPinnedWorktreeRef() => $_clearField(17);
+
+  @$pb.TagNumber(18)
+  $core.bool get hasCommittedPatch => $_getBF(17);
+  @$pb.TagNumber(18)
+  set hasCommittedPatch($core.bool value) => $_setBool(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasHasCommittedPatch() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearHasCommittedPatch() => $_clearField(18);
+
+  @$pb.TagNumber(19)
+  $core.bool get hasUncommittedPatch => $_getBF(18);
+  @$pb.TagNumber(19)
+  set hasUncommittedPatch($core.bool value) => $_setBool(18, value);
+  @$pb.TagNumber(19)
+  $core.bool hasHasUncommittedPatch() => $_has(18);
+  @$pb.TagNumber(19)
+  void clearHasUncommittedPatch() => $_clearField(19);
+
+  @$pb.TagNumber(20)
+  $fixnum.Int64 get patchBundleBytes => $_getI64(19);
+  @$pb.TagNumber(20)
+  set patchBundleBytes($fixnum.Int64 value) => $_setInt64(19, value);
+  @$pb.TagNumber(20)
+  $core.bool hasPatchBundleBytes() => $_has(19);
+  @$pb.TagNumber(20)
+  void clearPatchBundleBytes() => $_clearField(20);
+
+  @$pb.TagNumber(21)
+  $pb.PbList<ArchiveGitFileStat> get changedFiles => $_getList(20);
+
+  @$pb.TagNumber(22)
+  $pb.PbList<$core.String> get skippedLargeFiles => $_getList(21);
+
+  @$pb.TagNumber(23)
+  ArchiveWorktreeState get currentWorktreeState => $_getN(22);
+  @$pb.TagNumber(23)
+  set currentWorktreeState(ArchiveWorktreeState value) => $_setField(23, value);
+  @$pb.TagNumber(23)
+  $core.bool hasCurrentWorktreeState() => $_has(22);
+  @$pb.TagNumber(23)
+  void clearCurrentWorktreeState() => $_clearField(23);
+}
+
+class SessionArchiveSnapshot extends $pb.GeneratedMessage {
+  factory SessionArchiveSnapshot({
+    $core.String? sessionId,
+    $fixnum.Int64? archivedUnixMs,
+    $core.String? archiveReason,
+    $core.String? frozenTitle,
+    $core.int? turnCount,
+    $core.int? messageCount,
+    $fixnum.Int64? frozenLatestSeq,
+    $core.String? lastAssistantExcerpt,
+    $core.Iterable<SessionTagBinding>? frozenTags,
+    $core.Iterable<ArchiveGitMountSnapshot>? gitMounts,
+    $core.int? archivedSubsessionCount,
+  }) {
+    final result = SessionArchiveSnapshot._();
+    if (sessionId != null) result.sessionId = sessionId;
+    if (archivedUnixMs != null) result.archivedUnixMs = archivedUnixMs;
+    if (archiveReason != null) result.archiveReason = archiveReason;
+    if (frozenTitle != null) result.frozenTitle = frozenTitle;
+    if (turnCount != null) result.turnCount = turnCount;
+    if (messageCount != null) result.messageCount = messageCount;
+    if (frozenLatestSeq != null) result.frozenLatestSeq = frozenLatestSeq;
+    if (lastAssistantExcerpt != null)
+      result.lastAssistantExcerpt = lastAssistantExcerpt;
+    if (frozenTags != null) result.frozenTags.addAll(frozenTags);
+    if (gitMounts != null) result.gitMounts.addAll(gitMounts);
+    if (archivedSubsessionCount != null)
+      result.archivedSubsessionCount = archivedSubsessionCount;
+    return result;
+  }
+
+  SessionArchiveSnapshot._();
+
+  factory SessionArchiveSnapshot.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SessionArchiveSnapshot()..mergeFromBuffer(data, registry);
+  factory SessionArchiveSnapshot.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SessionArchiveSnapshot()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SessionArchiveSnapshot',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SessionArchiveSnapshot.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sessionId')
+    ..aInt64(2, _omitFieldNames ? '' : 'archivedUnixMs')
+    ..aOS(3, _omitFieldNames ? '' : 'archiveReason')
+    ..aOS(4, _omitFieldNames ? '' : 'frozenTitle')
+    ..aI(5, _omitFieldNames ? '' : 'turnCount', fieldType: $pb.PbFieldType.OU3)
+    ..aI(6, _omitFieldNames ? '' : 'messageCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(
+        7, _omitFieldNames ? '' : 'frozenLatestSeq', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOS(8, _omitFieldNames ? '' : 'lastAssistantExcerpt')
+    ..pPM<SessionTagBinding>(9, _omitFieldNames ? '' : 'frozenTags',
+        subBuilder: SessionTagBinding.$_createMessage)
+    ..pPM<ArchiveGitMountSnapshot>(10, _omitFieldNames ? '' : 'gitMounts',
+        subBuilder: ArchiveGitMountSnapshot.$_createMessage)
+    ..aI(11, _omitFieldNames ? '' : 'archivedSubsessionCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SessionArchiveSnapshot clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SessionArchiveSnapshot copyWith(
+          void Function(SessionArchiveSnapshot) updates) =>
+      super.copyWith((message) => updates(message as SessionArchiveSnapshot))
+          as SessionArchiveSnapshot;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SessionArchiveSnapshot() / SessionArchiveSnapshot.new instead')
+  static SessionArchiveSnapshot create() => SessionArchiveSnapshot._();
+  static $pb.GeneratedMessage $_createMessage() => SessionArchiveSnapshot._();
+  @$core.override
+  SessionArchiveSnapshot createEmptyInstance() => SessionArchiveSnapshot._();
+  @$core.pragma('dart2js:noInline')
+  static SessionArchiveSnapshot getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SessionArchiveSnapshot>(
+          SessionArchiveSnapshot.$_createMessage);
+  static SessionArchiveSnapshot? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sessionId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sessionId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSessionId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSessionId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get archivedUnixMs => $_getI64(1);
+  @$pb.TagNumber(2)
+  set archivedUnixMs($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasArchivedUnixMs() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearArchivedUnixMs() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get archiveReason => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set archiveReason($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasArchiveReason() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearArchiveReason() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get frozenTitle => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set frozenTitle($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasFrozenTitle() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearFrozenTitle() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get turnCount => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set turnCount($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasTurnCount() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearTurnCount() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get messageCount => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set messageCount($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasMessageCount() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearMessageCount() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get frozenLatestSeq => $_getI64(6);
+  @$pb.TagNumber(7)
+  set frozenLatestSeq($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasFrozenLatestSeq() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearFrozenLatestSeq() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get lastAssistantExcerpt => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set lastAssistantExcerpt($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasLastAssistantExcerpt() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearLastAssistantExcerpt() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $pb.PbList<SessionTagBinding> get frozenTags => $_getList(8);
+
+  @$pb.TagNumber(10)
+  $pb.PbList<ArchiveGitMountSnapshot> get gitMounts => $_getList(9);
+
+  @$pb.TagNumber(11)
+  $core.int get archivedSubsessionCount => $_getIZ(10);
+  @$pb.TagNumber(11)
+  set archivedSubsessionCount($core.int value) => $_setUnsignedInt32(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasArchivedSubsessionCount() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearArchivedSubsessionCount() => $_clearField(11);
+}
+
+class ArchiveSessionRequest extends $pb.GeneratedMessage {
+  factory ArchiveSessionRequest({
+    $core.String? sessionId,
+    $core.bool? force,
+    $core.bool? reclaimWorktree,
+  }) {
+    final result = ArchiveSessionRequest._();
+    if (sessionId != null) result.sessionId = sessionId;
+    if (force != null) result.force = force;
+    if (reclaimWorktree != null) result.reclaimWorktree = reclaimWorktree;
+    return result;
+  }
+
+  ArchiveSessionRequest._();
+
+  factory ArchiveSessionRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ArchiveSessionRequest()..mergeFromBuffer(data, registry);
+  factory ArchiveSessionRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ArchiveSessionRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ArchiveSessionRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ArchiveSessionRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sessionId')
+    ..aOB(2, _omitFieldNames ? '' : 'force')
+    ..aOB(3, _omitFieldNames ? '' : 'reclaimWorktree')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ArchiveSessionRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ArchiveSessionRequest copyWith(
+          void Function(ArchiveSessionRequest) updates) =>
+      super.copyWith((message) => updates(message as ArchiveSessionRequest))
+          as ArchiveSessionRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ArchiveSessionRequest() / ArchiveSessionRequest.new instead')
+  static ArchiveSessionRequest create() => ArchiveSessionRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ArchiveSessionRequest._();
+  @$core.override
+  ArchiveSessionRequest createEmptyInstance() => ArchiveSessionRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ArchiveSessionRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ArchiveSessionRequest>(
+          ArchiveSessionRequest.$_createMessage);
+  static ArchiveSessionRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sessionId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sessionId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSessionId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSessionId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get force => $_getBF(1);
+  @$pb.TagNumber(2)
+  set force($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasForce() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearForce() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.bool get reclaimWorktree => $_getBF(2);
+  @$pb.TagNumber(3)
+  set reclaimWorktree($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasReclaimWorktree() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearReclaimWorktree() => $_clearField(3);
+}
+
+class ArchiveSessionResponse extends $pb.GeneratedMessage {
+  factory ArchiveSessionResponse({
+    SessionSummary? session,
+    SessionArchiveSnapshot? snapshot,
+    $core.bool? worktreeReclaimed,
+    $core.int? archivedSubsessionCount,
+  }) {
+    final result = ArchiveSessionResponse._();
+    if (session != null) result.session = session;
+    if (snapshot != null) result.snapshot = snapshot;
+    if (worktreeReclaimed != null) result.worktreeReclaimed = worktreeReclaimed;
+    if (archivedSubsessionCount != null)
+      result.archivedSubsessionCount = archivedSubsessionCount;
+    return result;
+  }
+
+  ArchiveSessionResponse._();
+
+  factory ArchiveSessionResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ArchiveSessionResponse()..mergeFromBuffer(data, registry);
+  factory ArchiveSessionResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ArchiveSessionResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ArchiveSessionResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ArchiveSessionResponse.$_createMessage)
+    ..aOM<SessionSummary>(1, _omitFieldNames ? '' : 'session',
+        subBuilder: SessionSummary.$_createMessage)
+    ..aOM<SessionArchiveSnapshot>(2, _omitFieldNames ? '' : 'snapshot',
+        subBuilder: SessionArchiveSnapshot.$_createMessage)
+    ..aOB(3, _omitFieldNames ? '' : 'worktreeReclaimed')
+    ..aI(4, _omitFieldNames ? '' : 'archivedSubsessionCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ArchiveSessionResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ArchiveSessionResponse copyWith(
+          void Function(ArchiveSessionResponse) updates) =>
+      super.copyWith((message) => updates(message as ArchiveSessionResponse))
+          as ArchiveSessionResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ArchiveSessionResponse() / ArchiveSessionResponse.new instead')
+  static ArchiveSessionResponse create() => ArchiveSessionResponse._();
+  static $pb.GeneratedMessage $_createMessage() => ArchiveSessionResponse._();
+  @$core.override
+  ArchiveSessionResponse createEmptyInstance() => ArchiveSessionResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ArchiveSessionResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ArchiveSessionResponse>(
+          ArchiveSessionResponse.$_createMessage);
+  static ArchiveSessionResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  SessionSummary get session => $_getN(0);
+  @$pb.TagNumber(1)
+  set session(SessionSummary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSession() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSession() => $_clearField(1);
+  @$pb.TagNumber(1)
+  SessionSummary ensureSession() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  SessionArchiveSnapshot get snapshot => $_getN(1);
+  @$pb.TagNumber(2)
+  set snapshot(SessionArchiveSnapshot value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSnapshot() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSnapshot() => $_clearField(2);
+  @$pb.TagNumber(2)
+  SessionArchiveSnapshot ensureSnapshot() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $core.bool get worktreeReclaimed => $_getBF(2);
+  @$pb.TagNumber(3)
+  set worktreeReclaimed($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasWorktreeReclaimed() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearWorktreeReclaimed() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get archivedSubsessionCount => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set archivedSubsessionCount($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasArchivedSubsessionCount() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearArchivedSubsessionCount() => $_clearField(4);
+}
+
+class UnarchiveSessionRequest extends $pb.GeneratedMessage {
+  factory UnarchiveSessionRequest({
+    $core.String? sessionId,
+    ArchiveRecoveryMode? recoveryMode,
+    $core.String? targetBranch,
+  }) {
+    final result = UnarchiveSessionRequest._();
+    if (sessionId != null) result.sessionId = sessionId;
+    if (recoveryMode != null) result.recoveryMode = recoveryMode;
+    if (targetBranch != null) result.targetBranch = targetBranch;
+    return result;
+  }
+
+  UnarchiveSessionRequest._();
+
+  factory UnarchiveSessionRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UnarchiveSessionRequest()..mergeFromBuffer(data, registry);
+  factory UnarchiveSessionRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UnarchiveSessionRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'UnarchiveSessionRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: UnarchiveSessionRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sessionId')
+    ..aE<ArchiveRecoveryMode>(2, _omitFieldNames ? '' : 'recoveryMode',
+        enumValues: ArchiveRecoveryMode.values)
+    ..aOS(3, _omitFieldNames ? '' : 'targetBranch')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UnarchiveSessionRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UnarchiveSessionRequest copyWith(
+          void Function(UnarchiveSessionRequest) updates) =>
+      super.copyWith((message) => updates(message as UnarchiveSessionRequest))
+          as UnarchiveSessionRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UnarchiveSessionRequest() / UnarchiveSessionRequest.new instead')
+  static UnarchiveSessionRequest create() => UnarchiveSessionRequest._();
+  static $pb.GeneratedMessage $_createMessage() => UnarchiveSessionRequest._();
+  @$core.override
+  UnarchiveSessionRequest createEmptyInstance() => UnarchiveSessionRequest._();
+  @$core.pragma('dart2js:noInline')
+  static UnarchiveSessionRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<UnarchiveSessionRequest>(
+          UnarchiveSessionRequest.$_createMessage);
+  static UnarchiveSessionRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sessionId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sessionId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSessionId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSessionId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  ArchiveRecoveryMode get recoveryMode => $_getN(1);
+  @$pb.TagNumber(2)
+  set recoveryMode(ArchiveRecoveryMode value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRecoveryMode() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRecoveryMode() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get targetBranch => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set targetBranch($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTargetBranch() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTargetBranch() => $_clearField(3);
+}
+
+class UnarchiveSessionResponse extends $pb.GeneratedMessage {
+  factory UnarchiveSessionResponse({
+    SessionSummary? session,
+    ArchiveRecoveryMode? appliedRecoveryMode,
+    $core.String? recoveredWorktreePath,
+    $core.Iterable<$core.String>? conflictFiles,
+  }) {
+    final result = UnarchiveSessionResponse._();
+    if (session != null) result.session = session;
+    if (appliedRecoveryMode != null)
+      result.appliedRecoveryMode = appliedRecoveryMode;
+    if (recoveredWorktreePath != null)
+      result.recoveredWorktreePath = recoveredWorktreePath;
+    if (conflictFiles != null) result.conflictFiles.addAll(conflictFiles);
+    return result;
+  }
+
+  UnarchiveSessionResponse._();
+
+  factory UnarchiveSessionResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UnarchiveSessionResponse()..mergeFromBuffer(data, registry);
+  factory UnarchiveSessionResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UnarchiveSessionResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'UnarchiveSessionResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: UnarchiveSessionResponse.$_createMessage)
+    ..aOM<SessionSummary>(1, _omitFieldNames ? '' : 'session',
+        subBuilder: SessionSummary.$_createMessage)
+    ..aE<ArchiveRecoveryMode>(2, _omitFieldNames ? '' : 'appliedRecoveryMode',
+        enumValues: ArchiveRecoveryMode.values)
+    ..aOS(3, _omitFieldNames ? '' : 'recoveredWorktreePath')
+    ..pPS(4, _omitFieldNames ? '' : 'conflictFiles')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UnarchiveSessionResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UnarchiveSessionResponse copyWith(
+          void Function(UnarchiveSessionResponse) updates) =>
+      super.copyWith((message) => updates(message as UnarchiveSessionResponse))
+          as UnarchiveSessionResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UnarchiveSessionResponse() / UnarchiveSessionResponse.new instead')
+  static UnarchiveSessionResponse create() => UnarchiveSessionResponse._();
+  static $pb.GeneratedMessage $_createMessage() => UnarchiveSessionResponse._();
+  @$core.override
+  UnarchiveSessionResponse createEmptyInstance() =>
+      UnarchiveSessionResponse._();
+  @$core.pragma('dart2js:noInline')
+  static UnarchiveSessionResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<UnarchiveSessionResponse>(
+          UnarchiveSessionResponse.$_createMessage);
+  static UnarchiveSessionResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  SessionSummary get session => $_getN(0);
+  @$pb.TagNumber(1)
+  set session(SessionSummary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSession() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSession() => $_clearField(1);
+  @$pb.TagNumber(1)
+  SessionSummary ensureSession() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  ArchiveRecoveryMode get appliedRecoveryMode => $_getN(1);
+  @$pb.TagNumber(2)
+  set appliedRecoveryMode(ArchiveRecoveryMode value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAppliedRecoveryMode() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAppliedRecoveryMode() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get recoveredWorktreePath => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set recoveredWorktreePath($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasRecoveredWorktreePath() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearRecoveredWorktreePath() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $pb.PbList<$core.String> get conflictFiles => $_getList(3);
+}
+
+class GetSessionArchiveSnapshotRequest extends $pb.GeneratedMessage {
+  factory GetSessionArchiveSnapshotRequest({
+    $core.String? sessionId,
+    $core.bool? includePatches,
+    $core.String? mountKey,
+  }) {
+    final result = GetSessionArchiveSnapshotRequest._();
+    if (sessionId != null) result.sessionId = sessionId;
+    if (includePatches != null) result.includePatches = includePatches;
+    if (mountKey != null) result.mountKey = mountKey;
+    return result;
+  }
+
+  GetSessionArchiveSnapshotRequest._();
+
+  factory GetSessionArchiveSnapshotRequest.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetSessionArchiveSnapshotRequest()..mergeFromBuffer(data, registry);
+  factory GetSessionArchiveSnapshotRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetSessionArchiveSnapshotRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetSessionArchiveSnapshotRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetSessionArchiveSnapshotRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sessionId')
+    ..aOB(2, _omitFieldNames ? '' : 'includePatches')
+    ..aOS(3, _omitFieldNames ? '' : 'mountKey')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetSessionArchiveSnapshotRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetSessionArchiveSnapshotRequest copyWith(
+          void Function(GetSessionArchiveSnapshotRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as GetSessionArchiveSnapshotRequest))
+          as GetSessionArchiveSnapshotRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetSessionArchiveSnapshotRequest() / GetSessionArchiveSnapshotRequest.new instead')
+  static GetSessionArchiveSnapshotRequest create() =>
+      GetSessionArchiveSnapshotRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetSessionArchiveSnapshotRequest._();
+  @$core.override
+  GetSessionArchiveSnapshotRequest createEmptyInstance() =>
+      GetSessionArchiveSnapshotRequest._();
+  @$core.pragma('dart2js:noInline')
+  static GetSessionArchiveSnapshotRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetSessionArchiveSnapshotRequest>(
+          GetSessionArchiveSnapshotRequest.$_createMessage);
+  static GetSessionArchiveSnapshotRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sessionId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sessionId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSessionId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSessionId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get includePatches => $_getBF(1);
+  @$pb.TagNumber(2)
+  set includePatches($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasIncludePatches() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearIncludePatches() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get mountKey => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set mountKey($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasMountKey() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearMountKey() => $_clearField(3);
+}
+
+class GetSessionArchiveSnapshotResponse extends $pb.GeneratedMessage {
+  factory GetSessionArchiveSnapshotResponse({
+    SessionArchiveSnapshot? snapshot,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>?
+        committedPatches,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>?
+        uncommittedPatches,
+    $core.bool? reclaimSupported,
+  }) {
+    final result = GetSessionArchiveSnapshotResponse._();
+    if (snapshot != null) result.snapshot = snapshot;
+    if (committedPatches != null)
+      result.committedPatches.addEntries(committedPatches);
+    if (uncommittedPatches != null)
+      result.uncommittedPatches.addEntries(uncommittedPatches);
+    if (reclaimSupported != null) result.reclaimSupported = reclaimSupported;
+    return result;
+  }
+
+  GetSessionArchiveSnapshotResponse._();
+
+  factory GetSessionArchiveSnapshotResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetSessionArchiveSnapshotResponse()..mergeFromBuffer(data, registry);
+  factory GetSessionArchiveSnapshotResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetSessionArchiveSnapshotResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetSessionArchiveSnapshotResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetSessionArchiveSnapshotResponse.$_createMessage)
+    ..aOM<SessionArchiveSnapshot>(1, _omitFieldNames ? '' : 'snapshot',
+        subBuilder: SessionArchiveSnapshot.$_createMessage)
+    ..m<$core.String, $core.String>(
+        2, _omitFieldNames ? '' : 'committedPatches',
+        entryClassName:
+            'GetSessionArchiveSnapshotResponse.CommittedPatchesEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('verdor.core.v1'))
+    ..m<$core.String, $core.String>(
+        3, _omitFieldNames ? '' : 'uncommittedPatches',
+        entryClassName:
+            'GetSessionArchiveSnapshotResponse.UncommittedPatchesEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('verdor.core.v1'))
+    ..aOB(4, _omitFieldNames ? '' : 'reclaimSupported')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetSessionArchiveSnapshotResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetSessionArchiveSnapshotResponse copyWith(
+          void Function(GetSessionArchiveSnapshotResponse) updates) =>
+      super.copyWith((message) =>
+              updates(message as GetSessionArchiveSnapshotResponse))
+          as GetSessionArchiveSnapshotResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetSessionArchiveSnapshotResponse() / GetSessionArchiveSnapshotResponse.new instead')
+  static GetSessionArchiveSnapshotResponse create() =>
+      GetSessionArchiveSnapshotResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetSessionArchiveSnapshotResponse._();
+  @$core.override
+  GetSessionArchiveSnapshotResponse createEmptyInstance() =>
+      GetSessionArchiveSnapshotResponse._();
+  @$core.pragma('dart2js:noInline')
+  static GetSessionArchiveSnapshotResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetSessionArchiveSnapshotResponse>(
+          GetSessionArchiveSnapshotResponse.$_createMessage);
+  static GetSessionArchiveSnapshotResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  SessionArchiveSnapshot get snapshot => $_getN(0);
+  @$pb.TagNumber(1)
+  set snapshot(SessionArchiveSnapshot value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSnapshot() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSnapshot() => $_clearField(1);
+  @$pb.TagNumber(1)
+  SessionArchiveSnapshot ensureSnapshot() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $pb.PbMap<$core.String, $core.String> get committedPatches => $_getMap(1);
+
+  @$pb.TagNumber(3)
+  $pb.PbMap<$core.String, $core.String> get uncommittedPatches => $_getMap(2);
+
+  @$pb.TagNumber(4)
+  $core.bool get reclaimSupported => $_getBF(3);
+  @$pb.TagNumber(4)
+  set reclaimSupported($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasReclaimSupported() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearReclaimSupported() => $_clearField(4);
+}
+
+class ReclaimArchivedWorktreeRequest extends $pb.GeneratedMessage {
+  factory ReclaimArchivedWorktreeRequest({
+    $core.String? sessionId,
+    $core.bool? forceDiscardSkippedLargeFiles,
+  }) {
+    final result = ReclaimArchivedWorktreeRequest._();
+    if (sessionId != null) result.sessionId = sessionId;
+    if (forceDiscardSkippedLargeFiles != null)
+      result.forceDiscardSkippedLargeFiles = forceDiscardSkippedLargeFiles;
+    return result;
+  }
+
+  ReclaimArchivedWorktreeRequest._();
+
+  factory ReclaimArchivedWorktreeRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReclaimArchivedWorktreeRequest()..mergeFromBuffer(data, registry);
+  factory ReclaimArchivedWorktreeRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReclaimArchivedWorktreeRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReclaimArchivedWorktreeRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ReclaimArchivedWorktreeRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sessionId')
+    ..aOB(2, _omitFieldNames ? '' : 'forceDiscardSkippedLargeFiles')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReclaimArchivedWorktreeRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReclaimArchivedWorktreeRequest copyWith(
+          void Function(ReclaimArchivedWorktreeRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as ReclaimArchivedWorktreeRequest))
+          as ReclaimArchivedWorktreeRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ReclaimArchivedWorktreeRequest() / ReclaimArchivedWorktreeRequest.new instead')
+  static ReclaimArchivedWorktreeRequest create() =>
+      ReclaimArchivedWorktreeRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ReclaimArchivedWorktreeRequest._();
+  @$core.override
+  ReclaimArchivedWorktreeRequest createEmptyInstance() =>
+      ReclaimArchivedWorktreeRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ReclaimArchivedWorktreeRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReclaimArchivedWorktreeRequest>(
+          ReclaimArchivedWorktreeRequest.$_createMessage);
+  static ReclaimArchivedWorktreeRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sessionId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sessionId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSessionId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSessionId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get forceDiscardSkippedLargeFiles => $_getBF(1);
+  @$pb.TagNumber(2)
+  set forceDiscardSkippedLargeFiles($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasForceDiscardSkippedLargeFiles() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearForceDiscardSkippedLargeFiles() => $_clearField(2);
+}
+
+class ReclaimArchivedWorktreeResponse extends $pb.GeneratedMessage {
+  factory ReclaimArchivedWorktreeResponse({
+    $core.bool? reclaimed,
+    $fixnum.Int64? freedWorktreeCount,
+    SessionSummary? session,
+  }) {
+    final result = ReclaimArchivedWorktreeResponse._();
+    if (reclaimed != null) result.reclaimed = reclaimed;
+    if (freedWorktreeCount != null)
+      result.freedWorktreeCount = freedWorktreeCount;
+    if (session != null) result.session = session;
+    return result;
+  }
+
+  ReclaimArchivedWorktreeResponse._();
+
+  factory ReclaimArchivedWorktreeResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReclaimArchivedWorktreeResponse()..mergeFromBuffer(data, registry);
+  factory ReclaimArchivedWorktreeResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReclaimArchivedWorktreeResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReclaimArchivedWorktreeResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ReclaimArchivedWorktreeResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'reclaimed')
+    ..a<$fixnum.Int64>(
+        2, _omitFieldNames ? '' : 'freedWorktreeCount', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOM<SessionSummary>(3, _omitFieldNames ? '' : 'session',
+        subBuilder: SessionSummary.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReclaimArchivedWorktreeResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReclaimArchivedWorktreeResponse copyWith(
+          void Function(ReclaimArchivedWorktreeResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as ReclaimArchivedWorktreeResponse))
+          as ReclaimArchivedWorktreeResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ReclaimArchivedWorktreeResponse() / ReclaimArchivedWorktreeResponse.new instead')
+  static ReclaimArchivedWorktreeResponse create() =>
+      ReclaimArchivedWorktreeResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ReclaimArchivedWorktreeResponse._();
+  @$core.override
+  ReclaimArchivedWorktreeResponse createEmptyInstance() =>
+      ReclaimArchivedWorktreeResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ReclaimArchivedWorktreeResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReclaimArchivedWorktreeResponse>(
+          ReclaimArchivedWorktreeResponse.$_createMessage);
+  static ReclaimArchivedWorktreeResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get reclaimed => $_getBF(0);
+  @$pb.TagNumber(1)
+  set reclaimed($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasReclaimed() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearReclaimed() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get freedWorktreeCount => $_getI64(1);
+  @$pb.TagNumber(2)
+  set freedWorktreeCount($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasFreedWorktreeCount() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearFreedWorktreeCount() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  SessionSummary get session => $_getN(2);
+  @$pb.TagNumber(3)
+  set session(SessionSummary value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSession() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSession() => $_clearField(3);
+  @$pb.TagNumber(3)
+  SessionSummary ensureSession() => $_ensure(2);
 }
 
 const $core.bool _omitFieldNames =

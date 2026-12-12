@@ -1328,6 +1328,10 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
     $core.bool? allowBrowserInternalCookies,
     $core.Iterable<CustomAcpProviderSummary>? customAcpProviders,
     $core.bool? bambooAssistanceSupported,
+    $core.int? autoArchiveIdleDays,
+    $core.int? archivedWorktreeMaxCount,
+    $core.int? archivedWorktreeTtlDays,
+    $core.bool? archiveSupported,
   }) {
     final result = GetConfigSummaryResponse._();
     if (defaultProvider != null) result.defaultProvider = defaultProvider;
@@ -1357,6 +1361,13 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
       result.customAcpProviders.addAll(customAcpProviders);
     if (bambooAssistanceSupported != null)
       result.bambooAssistanceSupported = bambooAssistanceSupported;
+    if (autoArchiveIdleDays != null)
+      result.autoArchiveIdleDays = autoArchiveIdleDays;
+    if (archivedWorktreeMaxCount != null)
+      result.archivedWorktreeMaxCount = archivedWorktreeMaxCount;
+    if (archivedWorktreeTtlDays != null)
+      result.archivedWorktreeTtlDays = archivedWorktreeTtlDays;
+    if (archiveSupported != null) result.archiveSupported = archiveSupported;
     return result;
   }
 
@@ -1402,6 +1413,13 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
         19, _omitFieldNames ? '' : 'customAcpProviders',
         subBuilder: CustomAcpProviderSummary.$_createMessage)
     ..aOB(20, _omitFieldNames ? '' : 'bambooAssistanceSupported')
+    ..aI(21, _omitFieldNames ? '' : 'autoArchiveIdleDays',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(22, _omitFieldNames ? '' : 'archivedWorktreeMaxCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(23, _omitFieldNames ? '' : 'archivedWorktreeTtlDays',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aOB(24, _omitFieldNames ? '' : 'archiveSupported')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1597,6 +1615,43 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
   $core.bool hasBambooAssistanceSupported() => $_has(19);
   @$pb.TagNumber(20)
   void clearBambooAssistanceSupported() => $_clearField(20);
+
+  @$pb.TagNumber(21)
+  $core.int get autoArchiveIdleDays => $_getIZ(20);
+  @$pb.TagNumber(21)
+  set autoArchiveIdleDays($core.int value) => $_setUnsignedInt32(20, value);
+  @$pb.TagNumber(21)
+  $core.bool hasAutoArchiveIdleDays() => $_has(20);
+  @$pb.TagNumber(21)
+  void clearAutoArchiveIdleDays() => $_clearField(21);
+
+  @$pb.TagNumber(22)
+  $core.int get archivedWorktreeMaxCount => $_getIZ(21);
+  @$pb.TagNumber(22)
+  set archivedWorktreeMaxCount($core.int value) =>
+      $_setUnsignedInt32(21, value);
+  @$pb.TagNumber(22)
+  $core.bool hasArchivedWorktreeMaxCount() => $_has(21);
+  @$pb.TagNumber(22)
+  void clearArchivedWorktreeMaxCount() => $_clearField(22);
+
+  @$pb.TagNumber(23)
+  $core.int get archivedWorktreeTtlDays => $_getIZ(22);
+  @$pb.TagNumber(23)
+  set archivedWorktreeTtlDays($core.int value) => $_setUnsignedInt32(22, value);
+  @$pb.TagNumber(23)
+  $core.bool hasArchivedWorktreeTtlDays() => $_has(22);
+  @$pb.TagNumber(23)
+  void clearArchivedWorktreeTtlDays() => $_clearField(23);
+
+  @$pb.TagNumber(24)
+  $core.bool get archiveSupported => $_getBF(23);
+  @$pb.TagNumber(24)
+  set archiveSupported($core.bool value) => $_setBool(23, value);
+  @$pb.TagNumber(24)
+  $core.bool hasArchiveSupported() => $_has(23);
+  @$pb.TagNumber(24)
+  void clearArchiveSupported() => $_clearField(24);
 }
 
 class UpdateSettingsRequest extends $pb.GeneratedMessage {
@@ -1612,6 +1667,9 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
     $core.String? updateChannel,
     $core.int? maxRollbackCheckpoints,
     $core.bool? allowBrowserInternalCookies,
+    $core.int? autoArchiveIdleDays,
+    $core.int? archivedWorktreeMaxCount,
+    $core.int? archivedWorktreeTtlDays,
   }) {
     final result = UpdateSettingsRequest._();
     if (defaultProvider != null) result.defaultProvider = defaultProvider;
@@ -1629,6 +1687,12 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
       result.maxRollbackCheckpoints = maxRollbackCheckpoints;
     if (allowBrowserInternalCookies != null)
       result.allowBrowserInternalCookies = allowBrowserInternalCookies;
+    if (autoArchiveIdleDays != null)
+      result.autoArchiveIdleDays = autoArchiveIdleDays;
+    if (archivedWorktreeMaxCount != null)
+      result.archivedWorktreeMaxCount = archivedWorktreeMaxCount;
+    if (archivedWorktreeTtlDays != null)
+      result.archivedWorktreeTtlDays = archivedWorktreeTtlDays;
     return result;
   }
 
@@ -1659,6 +1723,12 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
     ..aI(10, _omitFieldNames ? '' : 'maxRollbackCheckpoints',
         fieldType: $pb.PbFieldType.OU3)
     ..aOB(11, _omitFieldNames ? '' : 'allowBrowserInternalCookies')
+    ..aI(12, _omitFieldNames ? '' : 'autoArchiveIdleDays',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(13, _omitFieldNames ? '' : 'archivedWorktreeMaxCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(14, _omitFieldNames ? '' : 'archivedWorktreeTtlDays',
+        fieldType: $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1786,6 +1856,34 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
   $core.bool hasAllowBrowserInternalCookies() => $_has(10);
   @$pb.TagNumber(11)
   void clearAllowBrowserInternalCookies() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.int get autoArchiveIdleDays => $_getIZ(11);
+  @$pb.TagNumber(12)
+  set autoArchiveIdleDays($core.int value) => $_setUnsignedInt32(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasAutoArchiveIdleDays() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearAutoArchiveIdleDays() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.int get archivedWorktreeMaxCount => $_getIZ(12);
+  @$pb.TagNumber(13)
+  set archivedWorktreeMaxCount($core.int value) =>
+      $_setUnsignedInt32(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasArchivedWorktreeMaxCount() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearArchivedWorktreeMaxCount() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.int get archivedWorktreeTtlDays => $_getIZ(13);
+  @$pb.TagNumber(14)
+  set archivedWorktreeTtlDays($core.int value) => $_setUnsignedInt32(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasArchivedWorktreeTtlDays() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearArchivedWorktreeTtlDays() => $_clearField(14);
 }
 
 class UpdateSettingsResponse extends $pb.GeneratedMessage {

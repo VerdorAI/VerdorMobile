@@ -495,6 +495,34 @@ const GetConfigSummaryResponse$json = {
       '5': 8,
       '10': 'bambooAssistanceSupported'
     },
+    {
+      '1': 'auto_archive_idle_days',
+      '3': 21,
+      '4': 1,
+      '5': 13,
+      '10': 'autoArchiveIdleDays'
+    },
+    {
+      '1': 'archived_worktree_max_count',
+      '3': 22,
+      '4': 1,
+      '5': 13,
+      '10': 'archivedWorktreeMaxCount'
+    },
+    {
+      '1': 'archived_worktree_ttl_days',
+      '3': 23,
+      '4': 1,
+      '5': 13,
+      '10': 'archivedWorktreeTtlDays'
+    },
+    {
+      '1': 'archive_supported',
+      '3': 24,
+      '4': 1,
+      '5': 8,
+      '10': 'archiveSupported'
+    },
   ],
 };
 
@@ -520,7 +548,11 @@ final $typed_data.Uint8List getConfigSummaryResponseDescriptor = $convert.base64
     'JuYWxfY29va2llcxgSIAEoCFIbYWxsb3dCcm93c2VySW50ZXJuYWxDb29raWVzEloKFGN1c3Rv'
     'bV9hY3BfcHJvdmlkZXJzGBMgAygLMigudmVyZG9yLmNvcmUudjEuQ3VzdG9tQWNwUHJvdmlkZX'
     'JTdW1tYXJ5UhJjdXN0b21BY3BQcm92aWRlcnMSPgobYmFtYm9vX2Fzc2lzdGFuY2Vfc3VwcG9y'
-    'dGVkGBQgASgIUhliYW1ib29Bc3Npc3RhbmNlU3VwcG9ydGVk');
+    'dGVkGBQgASgIUhliYW1ib29Bc3Npc3RhbmNlU3VwcG9ydGVkEjMKFmF1dG9fYXJjaGl2ZV9pZG'
+    'xlX2RheXMYFSABKA1SE2F1dG9BcmNoaXZlSWRsZURheXMSPQobYXJjaGl2ZWRfd29ya3RyZWVf'
+    'bWF4X2NvdW50GBYgASgNUhhhcmNoaXZlZFdvcmt0cmVlTWF4Q291bnQSOwoaYXJjaGl2ZWRfd2'
+    '9ya3RyZWVfdHRsX2RheXMYFyABKA1SF2FyY2hpdmVkV29ya3RyZWVUdGxEYXlzEisKEWFyY2hp'
+    'dmVfc3VwcG9ydGVkGBggASgIUhBhcmNoaXZlU3VwcG9ydGVk');
 
 @$core.Deprecated('Use updateSettingsRequestDescriptor instead')
 const UpdateSettingsRequest$json = {
@@ -624,6 +656,33 @@ const UpdateSettingsRequest$json = {
       '10': 'allowBrowserInternalCookies',
       '17': true
     },
+    {
+      '1': 'auto_archive_idle_days',
+      '3': 12,
+      '4': 1,
+      '5': 13,
+      '9': 10,
+      '10': 'autoArchiveIdleDays',
+      '17': true
+    },
+    {
+      '1': 'archived_worktree_max_count',
+      '3': 13,
+      '4': 1,
+      '5': 13,
+      '9': 11,
+      '10': 'archivedWorktreeMaxCount',
+      '17': true
+    },
+    {
+      '1': 'archived_worktree_ttl_days',
+      '3': 14,
+      '4': 1,
+      '5': 13,
+      '9': 12,
+      '10': 'archivedWorktreeTtlDays',
+      '17': true
+    },
   ],
   '8': [
     {'1': '_default_provider'},
@@ -636,6 +695,9 @@ const UpdateSettingsRequest$json = {
     {'1': '_update_channel'},
     {'1': '_max_rollback_checkpoints'},
     {'1': '_allow_browser_internal_cookies'},
+    {'1': '_auto_archive_idle_days'},
+    {'1': '_archived_worktree_max_count'},
+    {'1': '_archived_worktree_ttl_days'},
   ],
 };
 
@@ -652,11 +714,16 @@ final $typed_data.Uint8List updateSettingsRequestDescriptor = $convert.base64Dec
     'dGVfY2hhbm5lbBgJIAEoCUgHUg11cGRhdGVDaGFubmVsiAEBEj0KGG1heF9yb2xsYmFja19jaG'
     'Vja3BvaW50cxgKIAEoDUgIUhZtYXhSb2xsYmFja0NoZWNrcG9pbnRziAEBEkgKHmFsbG93X2Jy'
     'b3dzZXJfaW50ZXJuYWxfY29va2llcxgLIAEoCEgJUhthbGxvd0Jyb3dzZXJJbnRlcm5hbENvb2'
-    'tpZXOIAQFCEwoRX2RlZmF1bHRfcHJvdmlkZXJCEAoOX2RlZmF1bHRfbW9kZWxCGQoXX2RlZmF1'
-    'bHRfdGhpbmtpbmdfbGV2ZWxCFQoTX2RpcmVjdF9saXN0ZW5fYWRkckIRCg9fZGlyZWN0X2VuYW'
-    'JsZWRCDwoNX2h1Yl9lbmRwb2ludEIOCgxfc29ja2V0X3BhdGhCEQoPX3VwZGF0ZV9jaGFubmVs'
-    'QhsKGV9tYXhfcm9sbGJhY2tfY2hlY2twb2ludHNCIQofX2FsbG93X2Jyb3dzZXJfaW50ZXJuYW'
-    'xfY29va2llcw==');
+    'tpZXOIAQESOAoWYXV0b19hcmNoaXZlX2lkbGVfZGF5cxgMIAEoDUgKUhNhdXRvQXJjaGl2ZUlk'
+    'bGVEYXlziAEBEkIKG2FyY2hpdmVkX3dvcmt0cmVlX21heF9jb3VudBgNIAEoDUgLUhhhcmNoaX'
+    'ZlZFdvcmt0cmVlTWF4Q291bnSIAQESQAoaYXJjaGl2ZWRfd29ya3RyZWVfdHRsX2RheXMYDiAB'
+    'KA1IDFIXYXJjaGl2ZWRXb3JrdHJlZVR0bERheXOIAQFCEwoRX2RlZmF1bHRfcHJvdmlkZXJCEA'
+    'oOX2RlZmF1bHRfbW9kZWxCGQoXX2RlZmF1bHRfdGhpbmtpbmdfbGV2ZWxCFQoTX2RpcmVjdF9s'
+    'aXN0ZW5fYWRkckIRCg9fZGlyZWN0X2VuYWJsZWRCDwoNX2h1Yl9lbmRwb2ludEIOCgxfc29ja2'
+    'V0X3BhdGhCEQoPX3VwZGF0ZV9jaGFubmVsQhsKGV9tYXhfcm9sbGJhY2tfY2hlY2twb2ludHNC'
+    'IQofX2FsbG93X2Jyb3dzZXJfaW50ZXJuYWxfY29va2llc0IZChdfYXV0b19hcmNoaXZlX2lkbG'
+    'VfZGF5c0IeChxfYXJjaGl2ZWRfd29ya3RyZWVfbWF4X2NvdW50Qh0KG19hcmNoaXZlZF93b3Jr'
+    'dHJlZV90dGxfZGF5cw==');
 
 @$core.Deprecated('Use updateSettingsResponseDescriptor instead')
 const UpdateSettingsResponse$json = {

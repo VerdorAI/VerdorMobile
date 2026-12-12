@@ -134,6 +134,13 @@ class ProjectServiceClient extends $grpc.Client {
     return $createUnaryCall(_$deleteProject, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.UnarchiveProjectResponse> unarchiveProject(
+    $0.UnarchiveProjectRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$unarchiveProject, request, options: options);
+  }
+
   /// 动态挂载、热切 Worktree 与双向路径转义
   $grpc.ResponseFuture<$0.AttachProjectMountResponse> attachProjectMount(
     $0.AttachProjectMountRequest request, {
@@ -235,6 +242,11 @@ class ProjectServiceClient extends $grpc.Client {
           '/verdor.core.v1.ProjectService/DeleteProject',
           ($0.DeleteProjectRequest value) => value.writeToBuffer(),
           $0.DeleteProjectResponse.fromBuffer);
+  static final _$unarchiveProject = $grpc.ClientMethod<
+          $0.UnarchiveProjectRequest, $0.UnarchiveProjectResponse>(
+      '/verdor.core.v1.ProjectService/UnarchiveProject',
+      ($0.UnarchiveProjectRequest value) => value.writeToBuffer(),
+      $0.UnarchiveProjectResponse.fromBuffer);
   static final _$attachProjectMount = $grpc.ClientMethod<
           $0.AttachProjectMountRequest, $0.AttachProjectMountResponse>(
       '/verdor.core.v1.ProjectService/AttachProjectMount',
@@ -386,6 +398,15 @@ abstract class ProjectServiceBase extends $grpc.Service {
             ($core.List<$core.int> value) =>
                 $0.DeleteProjectRequest.fromBuffer(value),
             ($0.DeleteProjectResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.UnarchiveProjectRequest,
+            $0.UnarchiveProjectResponse>(
+        'UnarchiveProject',
+        unarchiveProject_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.UnarchiveProjectRequest.fromBuffer(value),
+        ($0.UnarchiveProjectResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.AttachProjectMountRequest,
             $0.AttachProjectMountResponse>(
         'AttachProjectMount',
@@ -548,6 +569,15 @@ abstract class ProjectServiceBase extends $grpc.Service {
 
   $async.Future<$0.DeleteProjectResponse> deleteProject(
       $grpc.ServiceCall call, $0.DeleteProjectRequest request);
+
+  $async.Future<$0.UnarchiveProjectResponse> unarchiveProject_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.UnarchiveProjectRequest> $request) async {
+    return unarchiveProject($call, await $request);
+  }
+
+  $async.Future<$0.UnarchiveProjectResponse> unarchiveProject(
+      $grpc.ServiceCall call, $0.UnarchiveProjectRequest request);
 
   $async.Future<$0.AttachProjectMountResponse> attachProjectMount_Pre(
       $grpc.ServiceCall $call,

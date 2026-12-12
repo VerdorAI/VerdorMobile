@@ -81,6 +81,38 @@ class SessionServiceClient extends $grpc.Client {
     return $createUnaryCall(_$listSessionMessages, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.ArchiveSessionResponse> archiveSession(
+    $0.ArchiveSessionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$archiveSession, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.UnarchiveSessionResponse> unarchiveSession(
+    $0.UnarchiveSessionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$unarchiveSession, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.GetSessionArchiveSnapshotResponse>
+      getSessionArchiveSnapshot(
+    $0.GetSessionArchiveSnapshotRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getSessionArchiveSnapshot, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ReclaimArchivedWorktreeResponse>
+      reclaimArchivedWorktree(
+    $0.ReclaimArchivedWorktreeRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$reclaimArchivedWorktree, request,
+        options: options);
+  }
+
   $grpc.ResponseFuture<$0.DeleteSessionResponse> deleteSession(
     $0.DeleteSessionRequest request, {
     $grpc.CallOptions? options,
@@ -207,6 +239,28 @@ class SessionServiceClient extends $grpc.Client {
       '/verdor.core.v1.SessionService/ListSessionMessages',
       ($0.ListSessionMessagesRequest value) => value.writeToBuffer(),
       $0.ListSessionMessagesResponse.fromBuffer);
+  static final _$archiveSession =
+      $grpc.ClientMethod<$0.ArchiveSessionRequest, $0.ArchiveSessionResponse>(
+          '/verdor.core.v1.SessionService/ArchiveSession',
+          ($0.ArchiveSessionRequest value) => value.writeToBuffer(),
+          $0.ArchiveSessionResponse.fromBuffer);
+  static final _$unarchiveSession = $grpc.ClientMethod<
+          $0.UnarchiveSessionRequest, $0.UnarchiveSessionResponse>(
+      '/verdor.core.v1.SessionService/UnarchiveSession',
+      ($0.UnarchiveSessionRequest value) => value.writeToBuffer(),
+      $0.UnarchiveSessionResponse.fromBuffer);
+  static final _$getSessionArchiveSnapshot = $grpc.ClientMethod<
+          $0.GetSessionArchiveSnapshotRequest,
+          $0.GetSessionArchiveSnapshotResponse>(
+      '/verdor.core.v1.SessionService/GetSessionArchiveSnapshot',
+      ($0.GetSessionArchiveSnapshotRequest value) => value.writeToBuffer(),
+      $0.GetSessionArchiveSnapshotResponse.fromBuffer);
+  static final _$reclaimArchivedWorktree = $grpc.ClientMethod<
+          $0.ReclaimArchivedWorktreeRequest,
+          $0.ReclaimArchivedWorktreeResponse>(
+      '/verdor.core.v1.SessionService/ReclaimArchivedWorktree',
+      ($0.ReclaimArchivedWorktreeRequest value) => value.writeToBuffer(),
+      $0.ReclaimArchivedWorktreeResponse.fromBuffer);
   static final _$deleteSession =
       $grpc.ClientMethod<$0.DeleteSessionRequest, $0.DeleteSessionResponse>(
           '/verdor.core.v1.SessionService/DeleteSession',
@@ -333,6 +387,42 @@ abstract class SessionServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.ListSessionMessagesRequest.fromBuffer(value),
         ($0.ListSessionMessagesResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ArchiveSessionRequest,
+            $0.ArchiveSessionResponse>(
+        'ArchiveSession',
+        archiveSession_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ArchiveSessionRequest.fromBuffer(value),
+        ($0.ArchiveSessionResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.UnarchiveSessionRequest,
+            $0.UnarchiveSessionResponse>(
+        'UnarchiveSession',
+        unarchiveSession_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.UnarchiveSessionRequest.fromBuffer(value),
+        ($0.UnarchiveSessionResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GetSessionArchiveSnapshotRequest,
+            $0.GetSessionArchiveSnapshotResponse>(
+        'GetSessionArchiveSnapshot',
+        getSessionArchiveSnapshot_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.GetSessionArchiveSnapshotRequest.fromBuffer(value),
+        ($0.GetSessionArchiveSnapshotResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ReclaimArchivedWorktreeRequest,
+            $0.ReclaimArchivedWorktreeResponse>(
+        'ReclaimArchivedWorktree',
+        reclaimArchivedWorktree_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ReclaimArchivedWorktreeRequest.fromBuffer(value),
+        ($0.ReclaimArchivedWorktreeResponse value) => value.writeToBuffer()));
     $addMethod(
         $grpc.ServiceMethod<$0.DeleteSessionRequest, $0.DeleteSessionResponse>(
             'DeleteSession',
@@ -505,6 +595,42 @@ abstract class SessionServiceBase extends $grpc.Service {
 
   $async.Future<$0.ListSessionMessagesResponse> listSessionMessages(
       $grpc.ServiceCall call, $0.ListSessionMessagesRequest request);
+
+  $async.Future<$0.ArchiveSessionResponse> archiveSession_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ArchiveSessionRequest> $request) async {
+    return archiveSession($call, await $request);
+  }
+
+  $async.Future<$0.ArchiveSessionResponse> archiveSession(
+      $grpc.ServiceCall call, $0.ArchiveSessionRequest request);
+
+  $async.Future<$0.UnarchiveSessionResponse> unarchiveSession_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.UnarchiveSessionRequest> $request) async {
+    return unarchiveSession($call, await $request);
+  }
+
+  $async.Future<$0.UnarchiveSessionResponse> unarchiveSession(
+      $grpc.ServiceCall call, $0.UnarchiveSessionRequest request);
+
+  $async.Future<$0.GetSessionArchiveSnapshotResponse>
+      getSessionArchiveSnapshot_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.GetSessionArchiveSnapshotRequest> $request) async {
+    return getSessionArchiveSnapshot($call, await $request);
+  }
+
+  $async.Future<$0.GetSessionArchiveSnapshotResponse> getSessionArchiveSnapshot(
+      $grpc.ServiceCall call, $0.GetSessionArchiveSnapshotRequest request);
+
+  $async.Future<$0.ReclaimArchivedWorktreeResponse> reclaimArchivedWorktree_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ReclaimArchivedWorktreeRequest> $request) async {
+    return reclaimArchivedWorktree($call, await $request);
+  }
+
+  $async.Future<$0.ReclaimArchivedWorktreeResponse> reclaimArchivedWorktree(
+      $grpc.ServiceCall call, $0.ReclaimArchivedWorktreeRequest request);
 
   $async.Future<$0.DeleteSessionResponse> deleteSession_Pre(
       $grpc.ServiceCall $call,

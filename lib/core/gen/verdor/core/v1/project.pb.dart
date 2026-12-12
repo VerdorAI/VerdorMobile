@@ -1021,6 +1021,7 @@ class ProjectSummary extends $pb.GeneratedMessage {
     $core.Iterable<ProjectMount>? mounts,
     $fixnum.Int64? createdUnixMs,
     $fixnum.Int64? updatedUnixMs,
+    $fixnum.Int64? archivedUnixMs,
   }) {
     final result = ProjectSummary._();
     if (projectId != null) result.projectId = projectId;
@@ -1031,6 +1032,7 @@ class ProjectSummary extends $pb.GeneratedMessage {
     if (mounts != null) result.mounts.addAll(mounts);
     if (createdUnixMs != null) result.createdUnixMs = createdUnixMs;
     if (updatedUnixMs != null) result.updatedUnixMs = updatedUnixMs;
+    if (archivedUnixMs != null) result.archivedUnixMs = archivedUnixMs;
     return result;
   }
 
@@ -1056,6 +1058,7 @@ class ProjectSummary extends $pb.GeneratedMessage {
         subBuilder: ProjectMount.$_createMessage)
     ..aInt64(7, _omitFieldNames ? '' : 'createdUnixMs')
     ..aInt64(8, _omitFieldNames ? '' : 'updatedUnixMs')
+    ..aInt64(9, _omitFieldNames ? '' : 'archivedUnixMs')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1145,6 +1148,15 @@ class ProjectSummary extends $pb.GeneratedMessage {
   $core.bool hasUpdatedUnixMs() => $_has(7);
   @$pb.TagNumber(8)
   void clearUpdatedUnixMs() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $fixnum.Int64 get archivedUnixMs => $_getI64(8);
+  @$pb.TagNumber(9)
+  set archivedUnixMs($fixnum.Int64 value) => $_setInt64(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasArchivedUnixMs() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearArchivedUnixMs() => $_clearField(9);
 }
 
 class RegisterRepoRequest extends $pb.GeneratedMessage {
@@ -2424,6 +2436,128 @@ class GetProjectResponse extends $pb.GeneratedMessage {
       $pb.GeneratedMessage.$_defaultFor<GetProjectResponse>(
           GetProjectResponse.$_createMessage);
   static GetProjectResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  ProjectSummary get project => $_getN(0);
+  @$pb.TagNumber(1)
+  set project(ProjectSummary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProject() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProject() => $_clearField(1);
+  @$pb.TagNumber(1)
+  ProjectSummary ensureProject() => $_ensure(0);
+}
+
+class UnarchiveProjectRequest extends $pb.GeneratedMessage {
+  factory UnarchiveProjectRequest({
+    $core.String? projectId,
+  }) {
+    final result = UnarchiveProjectRequest._();
+    if (projectId != null) result.projectId = projectId;
+    return result;
+  }
+
+  UnarchiveProjectRequest._();
+
+  factory UnarchiveProjectRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UnarchiveProjectRequest()..mergeFromBuffer(data, registry);
+  factory UnarchiveProjectRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UnarchiveProjectRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'UnarchiveProjectRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: UnarchiveProjectRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'projectId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UnarchiveProjectRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UnarchiveProjectRequest copyWith(
+          void Function(UnarchiveProjectRequest) updates) =>
+      super.copyWith((message) => updates(message as UnarchiveProjectRequest))
+          as UnarchiveProjectRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UnarchiveProjectRequest() / UnarchiveProjectRequest.new instead')
+  static UnarchiveProjectRequest create() => UnarchiveProjectRequest._();
+  static $pb.GeneratedMessage $_createMessage() => UnarchiveProjectRequest._();
+  @$core.override
+  UnarchiveProjectRequest createEmptyInstance() => UnarchiveProjectRequest._();
+  @$core.pragma('dart2js:noInline')
+  static UnarchiveProjectRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<UnarchiveProjectRequest>(
+          UnarchiveProjectRequest.$_createMessage);
+  static UnarchiveProjectRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get projectId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set projectId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProjectId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProjectId() => $_clearField(1);
+}
+
+class UnarchiveProjectResponse extends $pb.GeneratedMessage {
+  factory UnarchiveProjectResponse({
+    ProjectSummary? project,
+  }) {
+    final result = UnarchiveProjectResponse._();
+    if (project != null) result.project = project;
+    return result;
+  }
+
+  UnarchiveProjectResponse._();
+
+  factory UnarchiveProjectResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UnarchiveProjectResponse()..mergeFromBuffer(data, registry);
+  factory UnarchiveProjectResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UnarchiveProjectResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'UnarchiveProjectResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: UnarchiveProjectResponse.$_createMessage)
+    ..aOM<ProjectSummary>(1, _omitFieldNames ? '' : 'project',
+        subBuilder: ProjectSummary.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UnarchiveProjectResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UnarchiveProjectResponse copyWith(
+          void Function(UnarchiveProjectResponse) updates) =>
+      super.copyWith((message) => updates(message as UnarchiveProjectResponse))
+          as UnarchiveProjectResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UnarchiveProjectResponse() / UnarchiveProjectResponse.new instead')
+  static UnarchiveProjectResponse create() => UnarchiveProjectResponse._();
+  static $pb.GeneratedMessage $_createMessage() => UnarchiveProjectResponse._();
+  @$core.override
+  UnarchiveProjectResponse createEmptyInstance() =>
+      UnarchiveProjectResponse._();
+  @$core.pragma('dart2js:noInline')
+  static UnarchiveProjectResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<UnarchiveProjectResponse>(
+          UnarchiveProjectResponse.$_createMessage);
+  static UnarchiveProjectResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
   ProjectSummary get project => $_getN(0);
