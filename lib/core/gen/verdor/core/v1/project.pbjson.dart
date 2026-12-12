@@ -42,6 +42,7 @@ const RegisteredRepo$json = {
     {'1': 'tags', '3': 5, '4': 3, '5': 9, '10': 'tags'},
     {'1': 'created_unix_ms', '3': 6, '4': 1, '5': 3, '10': 'createdUnixMs'},
     {'1': 'updated_unix_ms', '3': 7, '4': 1, '5': 3, '10': 'updatedUnixMs'},
+    {'1': 'revision', '3': 8, '4': 1, '5': 4, '10': 'revision'},
   ],
 };
 
@@ -51,7 +52,8 @@ final $typed_data.Uint8List registeredRepoDescriptor = $convert.base64Decode(
     '1lGAIgASgJUgtkaXNwbGF5TmFtZRIoChBvcmlnaW5fcm9vdF9wYXRoGAMgASgJUg5vcmlnaW5S'
     'b290UGF0aBIgCgtkZXNjcmlwdGlvbhgEIAEoCVILZGVzY3JpcHRpb24SEgoEdGFncxgFIAMoCV'
     'IEdGFncxImCg9jcmVhdGVkX3VuaXhfbXMYBiABKANSDWNyZWF0ZWRVbml4TXMSJgoPdXBkYXRl'
-    'ZF91bml4X21zGAcgASgDUg11cGRhdGVkVW5peE1z');
+    'ZF91bml4X21zGAcgASgDUg11cGRhdGVkVW5peE1zEhoKCHJldmlzaW9uGAggASgEUghyZXZpc2'
+    'lvbg==');
 
 @$core.Deprecated('Use projectMountDescriptor instead')
 const ProjectMount$json = {
@@ -129,6 +131,13 @@ const RegisterRepoRequest$json = {
     {'1': 'display_name', '3': 2, '4': 1, '5': 9, '10': 'displayName'},
     {'1': 'description', '3': 3, '4': 1, '5': 9, '10': 'description'},
     {'1': 'tags', '3': 4, '4': 3, '5': 9, '10': 'tags'},
+    {
+      '1': 'generate_description',
+      '3': 5,
+      '4': 1,
+      '5': 8,
+      '10': 'generateDescription'
+    },
   ],
 };
 
@@ -136,7 +145,8 @@ const RegisterRepoRequest$json = {
 final $typed_data.Uint8List registerRepoRequestDescriptor = $convert.base64Decode(
     'ChNSZWdpc3RlclJlcG9SZXF1ZXN0EigKEG9yaWdpbl9yb290X3BhdGgYASABKAlSDm9yaWdpbl'
     'Jvb3RQYXRoEiEKDGRpc3BsYXlfbmFtZRgCIAEoCVILZGlzcGxheU5hbWUSIAoLZGVzY3JpcHRp'
-    'b24YAyABKAlSC2Rlc2NyaXB0aW9uEhIKBHRhZ3MYBCADKAlSBHRhZ3M=');
+    'b24YAyABKAlSC2Rlc2NyaXB0aW9uEhIKBHRhZ3MYBCADKAlSBHRhZ3MSMQoUZ2VuZXJhdGVfZG'
+    'VzY3JpcHRpb24YBSABKAhSE2dlbmVyYXRlRGVzY3JpcHRpb24=');
 
 @$core.Deprecated('Use registerRepoResponseDescriptor instead')
 const RegisterRepoResponse$json = {
@@ -150,13 +160,92 @@ const RegisterRepoResponse$json = {
       '6': '.verdor.core.v1.RegisteredRepo',
       '10': 'repo'
     },
+    {
+      '1': 'description_pending',
+      '3': 2,
+      '4': 1,
+      '5': 8,
+      '10': 'descriptionPending'
+    },
   ],
 };
 
 /// Descriptor for `RegisterRepoResponse`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List registerRepoResponseDescriptor = $convert.base64Decode(
     'ChRSZWdpc3RlclJlcG9SZXNwb25zZRIyCgRyZXBvGAEgASgLMh4udmVyZG9yLmNvcmUudjEuUm'
-    'VnaXN0ZXJlZFJlcG9SBHJlcG8=');
+    'VnaXN0ZXJlZFJlcG9SBHJlcG8SLwoTZGVzY3JpcHRpb25fcGVuZGluZxgCIAEoCFISZGVzY3Jp'
+    'cHRpb25QZW5kaW5n');
+
+@$core.Deprecated('Use suggestRepoNameRequestDescriptor instead')
+const SuggestRepoNameRequest$json = {
+  '1': 'SuggestRepoNameRequest',
+  '2': [
+    {'1': 'repo_id', '3': 1, '4': 1, '5': 9, '10': 'repoId'},
+  ],
+};
+
+/// Descriptor for `SuggestRepoNameRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List suggestRepoNameRequestDescriptor =
+    $convert.base64Decode(
+        'ChZTdWdnZXN0UmVwb05hbWVSZXF1ZXN0EhcKB3JlcG9faWQYASABKAlSBnJlcG9JZA==');
+
+@$core.Deprecated('Use suggestRepoNameResponseDescriptor instead')
+const SuggestRepoNameResponse$json = {
+  '1': 'SuggestRepoNameResponse',
+  '2': [
+    {'1': 'suggested_name', '3': 1, '4': 1, '5': 9, '10': 'suggestedName'},
+    {'1': 'revision', '3': 2, '4': 1, '5': 4, '10': 'revision'},
+  ],
+};
+
+/// Descriptor for `SuggestRepoNameResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List suggestRepoNameResponseDescriptor =
+    $convert.base64Decode(
+        'ChdTdWdnZXN0UmVwb05hbWVSZXNwb25zZRIlCg5zdWdnZXN0ZWRfbmFtZRgBIAEoCVINc3VnZ2'
+        'VzdGVkTmFtZRIaCghyZXZpc2lvbhgCIAEoBFIIcmV2aXNpb24=');
+
+@$core.Deprecated('Use applyRepoNameRequestDescriptor instead')
+const ApplyRepoNameRequest$json = {
+  '1': 'ApplyRepoNameRequest',
+  '2': [
+    {'1': 'repo_id', '3': 1, '4': 1, '5': 9, '10': 'repoId'},
+    {
+      '1': 'expected_revision',
+      '3': 2,
+      '4': 1,
+      '5': 4,
+      '10': 'expectedRevision'
+    },
+    {'1': 'display_name', '3': 3, '4': 1, '5': 9, '10': 'displayName'},
+    {'1': 'proposal_id', '3': 4, '4': 1, '5': 9, '10': 'proposalId'},
+  ],
+};
+
+/// Descriptor for `ApplyRepoNameRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List applyRepoNameRequestDescriptor = $convert.base64Decode(
+    'ChRBcHBseVJlcG9OYW1lUmVxdWVzdBIXCgdyZXBvX2lkGAEgASgJUgZyZXBvSWQSKwoRZXhwZW'
+    'N0ZWRfcmV2aXNpb24YAiABKARSEGV4cGVjdGVkUmV2aXNpb24SIQoMZGlzcGxheV9uYW1lGAMg'
+    'ASgJUgtkaXNwbGF5TmFtZRIfCgtwcm9wb3NhbF9pZBgEIAEoCVIKcHJvcG9zYWxJZA==');
+
+@$core.Deprecated('Use applyRepoNameResponseDescriptor instead')
+const ApplyRepoNameResponse$json = {
+  '1': 'ApplyRepoNameResponse',
+  '2': [
+    {
+      '1': 'repo',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.RegisteredRepo',
+      '10': 'repo'
+    },
+  ],
+};
+
+/// Descriptor for `ApplyRepoNameResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List applyRepoNameResponseDescriptor = $convert.base64Decode(
+    'ChVBcHBseVJlcG9OYW1lUmVzcG9uc2USMgoEcmVwbxgBIAEoCzIeLnZlcmRvci5jb3JlLnYxLl'
+    'JlZ2lzdGVyZWRSZXBvUgRyZXBv');
 
 @$core.Deprecated('Use listRegisteredReposRequestDescriptor instead')
 const ListRegisteredReposRequest$json = {
@@ -202,6 +291,13 @@ const UpdateRegisteredRepoRequest$json = {
     {'1': 'description', '3': 4, '4': 1, '5': 9, '10': 'description'},
     {'1': 'tags', '3': 5, '4': 3, '5': 9, '10': 'tags'},
     {'1': 'update_tags', '3': 6, '4': 1, '5': 8, '10': 'updateTags'},
+    {
+      '1': 'expected_revision',
+      '3': 7,
+      '4': 1,
+      '5': 4,
+      '10': 'expectedRevision'
+    },
   ],
 };
 
@@ -210,7 +306,8 @@ final $typed_data.Uint8List updateRegisteredRepoRequestDescriptor = $convert.bas
     'ChtVcGRhdGVSZWdpc3RlcmVkUmVwb1JlcXVlc3QSFwoHcmVwb19pZBgBIAEoCVIGcmVwb0lkEi'
     'EKDGRpc3BsYXlfbmFtZRgCIAEoCVILZGlzcGxheU5hbWUSKAoQb3JpZ2luX3Jvb3RfcGF0aBgD'
     'IAEoCVIOb3JpZ2luUm9vdFBhdGgSIAoLZGVzY3JpcHRpb24YBCABKAlSC2Rlc2NyaXB0aW9uEh'
-    'IKBHRhZ3MYBSADKAlSBHRhZ3MSHwoLdXBkYXRlX3RhZ3MYBiABKAhSCnVwZGF0ZVRhZ3M=');
+    'IKBHRhZ3MYBSADKAlSBHRhZ3MSHwoLdXBkYXRlX3RhZ3MYBiABKAhSCnVwZGF0ZVRhZ3MSKwoR'
+    'ZXhwZWN0ZWRfcmV2aXNpb24YByABKARSEGV4cGVjdGVkUmV2aXNpb24=');
 
 @$core.Deprecated('Use updateRegisteredRepoResponseDescriptor instead')
 const UpdateRegisteredRepoResponse$json = {

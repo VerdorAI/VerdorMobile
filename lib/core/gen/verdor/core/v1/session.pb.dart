@@ -736,6 +736,76 @@ class ContentBlock extends $pb.GeneratedMessage {
   AttachmentContentBlock ensureAttachment() => $_ensure(4);
 }
 
+/// The exact provider and model requested for this turn, not the session default.
+class RequestedModel extends $pb.GeneratedMessage {
+  factory RequestedModel({
+    $core.String? modelProvider,
+    $core.String? modelId,
+  }) {
+    final result = RequestedModel._();
+    if (modelProvider != null) result.modelProvider = modelProvider;
+    if (modelId != null) result.modelId = modelId;
+    return result;
+  }
+
+  RequestedModel._();
+
+  factory RequestedModel.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RequestedModel()..mergeFromBuffer(data, registry);
+  factory RequestedModel.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RequestedModel()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RequestedModel',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RequestedModel.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'modelProvider')
+    ..aOS(2, _omitFieldNames ? '' : 'modelId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RequestedModel clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RequestedModel copyWith(void Function(RequestedModel) updates) =>
+      super.copyWith((message) => updates(message as RequestedModel))
+          as RequestedModel;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RequestedModel() / RequestedModel.new instead')
+  static RequestedModel create() => RequestedModel._();
+  static $pb.GeneratedMessage $_createMessage() => RequestedModel._();
+  @$core.override
+  RequestedModel createEmptyInstance() => RequestedModel._();
+  @$core.pragma('dart2js:noInline')
+  static RequestedModel getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<RequestedModel>(
+          RequestedModel.$_createMessage);
+  static RequestedModel? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get modelProvider => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set modelProvider($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasModelProvider() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearModelProvider() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get modelId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set modelId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasModelId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearModelId() => $_clearField(2);
+}
+
 class StoredMessage extends $pb.GeneratedMessage {
   factory StoredMessage({
     $core.String? messageId,
@@ -745,6 +815,7 @@ class StoredMessage extends $pb.GeneratedMessage {
     $core.Iterable<ContentBlock>? blocks,
     $fixnum.Int64? seq,
     $fixnum.Int64? createdUnixMs,
+    RequestedModel? requestedModel,
   }) {
     final result = StoredMessage._();
     if (messageId != null) result.messageId = messageId;
@@ -754,6 +825,7 @@ class StoredMessage extends $pb.GeneratedMessage {
     if (blocks != null) result.blocks.addAll(blocks);
     if (seq != null) result.seq = seq;
     if (createdUnixMs != null) result.createdUnixMs = createdUnixMs;
+    if (requestedModel != null) result.requestedModel = requestedModel;
     return result;
   }
 
@@ -780,6 +852,8 @@ class StoredMessage extends $pb.GeneratedMessage {
     ..a<$fixnum.Int64>(6, _omitFieldNames ? '' : 'seq', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
     ..aInt64(7, _omitFieldNames ? '' : 'createdUnixMs')
+    ..aOM<RequestedModel>(8, _omitFieldNames ? '' : 'requestedModel',
+        subBuilder: RequestedModel.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -860,6 +934,17 @@ class StoredMessage extends $pb.GeneratedMessage {
   $core.bool hasCreatedUnixMs() => $_has(6);
   @$pb.TagNumber(7)
   void clearCreatedUnixMs() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  RequestedModel get requestedModel => $_getN(7);
+  @$pb.TagNumber(8)
+  set requestedModel(RequestedModel value) => $_setField(8, value);
+  @$pb.TagNumber(8)
+  $core.bool hasRequestedModel() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearRequestedModel() => $_clearField(8);
+  @$pb.TagNumber(8)
+  RequestedModel ensureRequestedModel() => $_ensure(7);
 }
 
 class PendingApproval extends $pb.GeneratedMessage {
@@ -2536,6 +2621,7 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
     $fixnum.Int64? oldestMessageSeq,
     $core.Iterable<ExternalSubagentSnapshot>? externalSubagents,
     $core.Iterable<$1.SlashCommandInfo>? availableCommands,
+    SessionRecap? recap,
   }) {
     final result = GetSessionSnapshotResponse._();
     if (session != null) result.session = session;
@@ -2550,6 +2636,7 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
       result.externalSubagents.addAll(externalSubagents);
     if (availableCommands != null)
       result.availableCommands.addAll(availableCommands);
+    if (recap != null) result.recap = recap;
     return result;
   }
 
@@ -2586,6 +2673,8 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
         subBuilder: ExternalSubagentSnapshot.$_createMessage)
     ..pPM<$1.SlashCommandInfo>(9, _omitFieldNames ? '' : 'availableCommands',
         subBuilder: $1.SlashCommandInfo.$_createMessage)
+    ..aOM<SessionRecap>(10, _omitFieldNames ? '' : 'recap',
+        subBuilder: SessionRecap.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2667,6 +2756,236 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(9)
   $pb.PbList<$1.SlashCommandInfo> get availableCommands => $_getList(8);
+
+  @$pb.TagNumber(10)
+  SessionRecap get recap => $_getN(9);
+  @$pb.TagNumber(10)
+  set recap(SessionRecap value) => $_setField(10, value);
+  @$pb.TagNumber(10)
+  $core.bool hasRecap() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearRecap() => $_clearField(10);
+  @$pb.TagNumber(10)
+  SessionRecap ensureRecap() => $_ensure(9);
+}
+
+/// Latest completed recap; never included in the conversation transcript.
+class SessionRecap extends $pb.GeneratedMessage {
+  factory SessionRecap({
+    $core.String? throughTurnId,
+    $fixnum.Int64? throughSeq,
+    $fixnum.Int64? generatedUnixMs,
+    $core.bool? partial,
+    $core.Iterable<$core.String>? done,
+    $core.Iterable<$core.String>? next,
+    $core.Iterable<$core.String>? blockers,
+  }) {
+    final result = SessionRecap._();
+    if (throughTurnId != null) result.throughTurnId = throughTurnId;
+    if (throughSeq != null) result.throughSeq = throughSeq;
+    if (generatedUnixMs != null) result.generatedUnixMs = generatedUnixMs;
+    if (partial != null) result.partial = partial;
+    if (done != null) result.done.addAll(done);
+    if (next != null) result.next.addAll(next);
+    if (blockers != null) result.blockers.addAll(blockers);
+    return result;
+  }
+
+  SessionRecap._();
+
+  factory SessionRecap.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SessionRecap()..mergeFromBuffer(data, registry);
+  factory SessionRecap.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SessionRecap()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SessionRecap',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SessionRecap.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'throughTurnId')
+    ..a<$fixnum.Int64>(
+        2, _omitFieldNames ? '' : 'throughSeq', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aInt64(3, _omitFieldNames ? '' : 'generatedUnixMs')
+    ..aOB(4, _omitFieldNames ? '' : 'partial')
+    ..pPS(5, _omitFieldNames ? '' : 'done')
+    ..pPS(6, _omitFieldNames ? '' : 'next')
+    ..pPS(7, _omitFieldNames ? '' : 'blockers')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SessionRecap clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SessionRecap copyWith(void Function(SessionRecap) updates) =>
+      super.copyWith((message) => updates(message as SessionRecap))
+          as SessionRecap;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use SessionRecap() / SessionRecap.new instead')
+  static SessionRecap create() => SessionRecap._();
+  static $pb.GeneratedMessage $_createMessage() => SessionRecap._();
+  @$core.override
+  SessionRecap createEmptyInstance() => SessionRecap._();
+  @$core.pragma('dart2js:noInline')
+  static SessionRecap getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SessionRecap>(
+          SessionRecap.$_createMessage);
+  static SessionRecap? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get throughTurnId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set throughTurnId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasThroughTurnId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearThroughTurnId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get throughSeq => $_getI64(1);
+  @$pb.TagNumber(2)
+  set throughSeq($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasThroughSeq() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearThroughSeq() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get generatedUnixMs => $_getI64(2);
+  @$pb.TagNumber(3)
+  set generatedUnixMs($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasGeneratedUnixMs() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearGeneratedUnixMs() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get partial => $_getBF(3);
+  @$pb.TagNumber(4)
+  set partial($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasPartial() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearPartial() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $pb.PbList<$core.String> get done => $_getList(4);
+
+  @$pb.TagNumber(6)
+  $pb.PbList<$core.String> get next => $_getList(5);
+
+  @$pb.TagNumber(7)
+  $pb.PbList<$core.String> get blockers => $_getList(6);
+}
+
+class ClearSessionRecapRequest extends $pb.GeneratedMessage {
+  factory ClearSessionRecapRequest({
+    $core.String? sessionId,
+  }) {
+    final result = ClearSessionRecapRequest._();
+    if (sessionId != null) result.sessionId = sessionId;
+    return result;
+  }
+
+  ClearSessionRecapRequest._();
+
+  factory ClearSessionRecapRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ClearSessionRecapRequest()..mergeFromBuffer(data, registry);
+  factory ClearSessionRecapRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ClearSessionRecapRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ClearSessionRecapRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ClearSessionRecapRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sessionId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ClearSessionRecapRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ClearSessionRecapRequest copyWith(
+          void Function(ClearSessionRecapRequest) updates) =>
+      super.copyWith((message) => updates(message as ClearSessionRecapRequest))
+          as ClearSessionRecapRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ClearSessionRecapRequest() / ClearSessionRecapRequest.new instead')
+  static ClearSessionRecapRequest create() => ClearSessionRecapRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ClearSessionRecapRequest._();
+  @$core.override
+  ClearSessionRecapRequest createEmptyInstance() =>
+      ClearSessionRecapRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ClearSessionRecapRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ClearSessionRecapRequest>(
+          ClearSessionRecapRequest.$_createMessage);
+  static ClearSessionRecapRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sessionId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sessionId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSessionId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSessionId() => $_clearField(1);
+}
+
+class ClearSessionRecapResponse extends $pb.GeneratedMessage {
+  factory ClearSessionRecapResponse() => ClearSessionRecapResponse._();
+
+  ClearSessionRecapResponse._();
+
+  factory ClearSessionRecapResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ClearSessionRecapResponse()..mergeFromBuffer(data, registry);
+  factory ClearSessionRecapResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ClearSessionRecapResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ClearSessionRecapResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ClearSessionRecapResponse.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ClearSessionRecapResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ClearSessionRecapResponse copyWith(
+          void Function(ClearSessionRecapResponse) updates) =>
+      super.copyWith((message) => updates(message as ClearSessionRecapResponse))
+          as ClearSessionRecapResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ClearSessionRecapResponse() / ClearSessionRecapResponse.new instead')
+  static ClearSessionRecapResponse create() => ClearSessionRecapResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ClearSessionRecapResponse._();
+  @$core.override
+  ClearSessionRecapResponse createEmptyInstance() =>
+      ClearSessionRecapResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ClearSessionRecapResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ClearSessionRecapResponse>(
+          ClearSessionRecapResponse.$_createMessage);
+  static ClearSessionRecapResponse? _defaultInstance;
 }
 
 class ListSessionMessagesRequest extends $pb.GeneratedMessage {
@@ -4089,6 +4408,7 @@ class UserTurnCommittedEvent extends $pb.GeneratedMessage {
     $core.String? prompt,
     $core.Iterable<$core.String>? mentions,
     $core.Iterable<AttachmentContentBlock>? attachments,
+    RequestedModel? requestedModel,
   }) {
     final result = UserTurnCommittedEvent._();
     if (messageId != null) result.messageId = messageId;
@@ -4097,6 +4417,7 @@ class UserTurnCommittedEvent extends $pb.GeneratedMessage {
     if (prompt != null) result.prompt = prompt;
     if (mentions != null) result.mentions.addAll(mentions);
     if (attachments != null) result.attachments.addAll(attachments);
+    if (requestedModel != null) result.requestedModel = requestedModel;
     return result;
   }
 
@@ -4120,6 +4441,8 @@ class UserTurnCommittedEvent extends $pb.GeneratedMessage {
     ..pPS(5, _omitFieldNames ? '' : 'mentions')
     ..pPM<AttachmentContentBlock>(6, _omitFieldNames ? '' : 'attachments',
         subBuilder: AttachmentContentBlock.$_createMessage)
+    ..aOM<RequestedModel>(7, _omitFieldNames ? '' : 'requestedModel',
+        subBuilder: RequestedModel.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -4187,6 +4510,17 @@ class UserTurnCommittedEvent extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(6)
   $pb.PbList<AttachmentContentBlock> get attachments => $_getList(5);
+
+  @$pb.TagNumber(7)
+  RequestedModel get requestedModel => $_getN(6);
+  @$pb.TagNumber(7)
+  set requestedModel(RequestedModel value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasRequestedModel() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearRequestedModel() => $_clearField(7);
+  @$pb.TagNumber(7)
+  RequestedModel ensureRequestedModel() => $_ensure(6);
 }
 
 class SteerCommittedEvent extends $pb.GeneratedMessage {

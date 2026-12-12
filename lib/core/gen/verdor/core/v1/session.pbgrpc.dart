@@ -67,6 +67,13 @@ class SessionServiceClient extends $grpc.Client {
     return $createUnaryCall(_$getSessionSnapshot, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.ClearSessionRecapResponse> clearSessionRecap(
+    $0.ClearSessionRecapRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$clearSessionRecap, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.ListSessionMessagesResponse> listSessionMessages(
     $0.ListSessionMessagesRequest request, {
     $grpc.CallOptions? options,
@@ -190,6 +197,11 @@ class SessionServiceClient extends $grpc.Client {
       '/verdor.core.v1.SessionService/GetSessionSnapshot',
       ($0.GetSessionSnapshotRequest value) => value.writeToBuffer(),
       $0.GetSessionSnapshotResponse.fromBuffer);
+  static final _$clearSessionRecap = $grpc.ClientMethod<
+          $0.ClearSessionRecapRequest, $0.ClearSessionRecapResponse>(
+      '/verdor.core.v1.SessionService/ClearSessionRecap',
+      ($0.ClearSessionRecapRequest value) => value.writeToBuffer(),
+      $0.ClearSessionRecapResponse.fromBuffer);
   static final _$listSessionMessages = $grpc.ClientMethod<
           $0.ListSessionMessagesRequest, $0.ListSessionMessagesResponse>(
       '/verdor.core.v1.SessionService/ListSessionMessages',
@@ -303,6 +315,15 @@ abstract class SessionServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.GetSessionSnapshotRequest.fromBuffer(value),
         ($0.GetSessionSnapshotResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ClearSessionRecapRequest,
+            $0.ClearSessionRecapResponse>(
+        'ClearSessionRecap',
+        clearSessionRecap_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ClearSessionRecapRequest.fromBuffer(value),
+        ($0.ClearSessionRecapResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.ListSessionMessagesRequest,
             $0.ListSessionMessagesResponse>(
         'ListSessionMessages',
@@ -466,6 +487,15 @@ abstract class SessionServiceBase extends $grpc.Service {
 
   $async.Future<$0.GetSessionSnapshotResponse> getSessionSnapshot(
       $grpc.ServiceCall call, $0.GetSessionSnapshotRequest request);
+
+  $async.Future<$0.ClearSessionRecapResponse> clearSessionRecap_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ClearSessionRecapRequest> $request) async {
+    return clearSessionRecap($call, await $request);
+  }
+
+  $async.Future<$0.ClearSessionRecapResponse> clearSessionRecap(
+      $grpc.ServiceCall call, $0.ClearSessionRecapRequest request);
 
   $async.Future<$0.ListSessionMessagesResponse> listSessionMessages_Pre(
       $grpc.ServiceCall $call,

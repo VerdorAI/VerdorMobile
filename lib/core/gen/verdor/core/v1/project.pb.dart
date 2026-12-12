@@ -30,6 +30,7 @@ class RegisteredRepo extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? tags,
     $fixnum.Int64? createdUnixMs,
     $fixnum.Int64? updatedUnixMs,
+    $fixnum.Int64? revision,
   }) {
     final result = RegisteredRepo._();
     if (repoId != null) result.repoId = repoId;
@@ -39,6 +40,7 @@ class RegisteredRepo extends $pb.GeneratedMessage {
     if (tags != null) result.tags.addAll(tags);
     if (createdUnixMs != null) result.createdUnixMs = createdUnixMs;
     if (updatedUnixMs != null) result.updatedUnixMs = updatedUnixMs;
+    if (revision != null) result.revision = revision;
     return result;
   }
 
@@ -62,6 +64,9 @@ class RegisteredRepo extends $pb.GeneratedMessage {
     ..pPS(5, _omitFieldNames ? '' : 'tags')
     ..aInt64(6, _omitFieldNames ? '' : 'createdUnixMs')
     ..aInt64(7, _omitFieldNames ? '' : 'updatedUnixMs')
+    ..a<$fixnum.Int64>(
+        8, _omitFieldNames ? '' : 'revision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -142,6 +147,15 @@ class RegisteredRepo extends $pb.GeneratedMessage {
   $core.bool hasUpdatedUnixMs() => $_has(6);
   @$pb.TagNumber(7)
   void clearUpdatedUnixMs() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $fixnum.Int64 get revision => $_getI64(7);
+  @$pb.TagNumber(8)
+  set revision($fixnum.Int64 value) => $_setInt64(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasRevision() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearRevision() => $_clearField(8);
 }
 
 class ProjectMount extends $pb.GeneratedMessage {
@@ -440,12 +454,15 @@ class RegisterRepoRequest extends $pb.GeneratedMessage {
     $core.String? displayName,
     $core.String? description,
     $core.Iterable<$core.String>? tags,
+    $core.bool? generateDescription,
   }) {
     final result = RegisterRepoRequest._();
     if (originRootPath != null) result.originRootPath = originRootPath;
     if (displayName != null) result.displayName = displayName;
     if (description != null) result.description = description;
     if (tags != null) result.tags.addAll(tags);
+    if (generateDescription != null)
+      result.generateDescription = generateDescription;
     return result;
   }
 
@@ -466,6 +483,7 @@ class RegisterRepoRequest extends $pb.GeneratedMessage {
     ..aOS(2, _omitFieldNames ? '' : 'displayName')
     ..aOS(3, _omitFieldNames ? '' : 'description')
     ..pPS(4, _omitFieldNames ? '' : 'tags')
+    ..aOB(5, _omitFieldNames ? '' : 'generateDescription')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -520,14 +538,26 @@ class RegisterRepoRequest extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(4)
   $pb.PbList<$core.String> get tags => $_getList(3);
+
+  @$pb.TagNumber(5)
+  $core.bool get generateDescription => $_getBF(4);
+  @$pb.TagNumber(5)
+  set generateDescription($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasGenerateDescription() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearGenerateDescription() => $_clearField(5);
 }
 
 class RegisterRepoResponse extends $pb.GeneratedMessage {
   factory RegisterRepoResponse({
     RegisteredRepo? repo,
+    $core.bool? descriptionPending,
   }) {
     final result = RegisterRepoResponse._();
     if (repo != null) result.repo = repo;
+    if (descriptionPending != null)
+      result.descriptionPending = descriptionPending;
     return result;
   }
 
@@ -546,6 +576,7 @@ class RegisterRepoResponse extends $pb.GeneratedMessage {
       createEmptyInstance: RegisterRepoResponse.$_createMessage)
     ..aOM<RegisteredRepo>(1, _omitFieldNames ? '' : 'repo',
         subBuilder: RegisteredRepo.$_createMessage)
+    ..aOB(2, _omitFieldNames ? '' : 'descriptionPending')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -570,6 +601,305 @@ class RegisterRepoResponse extends $pb.GeneratedMessage {
       $pb.GeneratedMessage.$_defaultFor<RegisterRepoResponse>(
           RegisterRepoResponse.$_createMessage);
   static RegisterRepoResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  RegisteredRepo get repo => $_getN(0);
+  @$pb.TagNumber(1)
+  set repo(RegisteredRepo value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRepo() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRepo() => $_clearField(1);
+  @$pb.TagNumber(1)
+  RegisteredRepo ensureRepo() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $core.bool get descriptionPending => $_getBF(1);
+  @$pb.TagNumber(2)
+  set descriptionPending($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasDescriptionPending() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearDescriptionPending() => $_clearField(2);
+}
+
+class SuggestRepoNameRequest extends $pb.GeneratedMessage {
+  factory SuggestRepoNameRequest({
+    $core.String? repoId,
+  }) {
+    final result = SuggestRepoNameRequest._();
+    if (repoId != null) result.repoId = repoId;
+    return result;
+  }
+
+  SuggestRepoNameRequest._();
+
+  factory SuggestRepoNameRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SuggestRepoNameRequest()..mergeFromBuffer(data, registry);
+  factory SuggestRepoNameRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SuggestRepoNameRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SuggestRepoNameRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SuggestRepoNameRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'repoId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SuggestRepoNameRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SuggestRepoNameRequest copyWith(
+          void Function(SuggestRepoNameRequest) updates) =>
+      super.copyWith((message) => updates(message as SuggestRepoNameRequest))
+          as SuggestRepoNameRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SuggestRepoNameRequest() / SuggestRepoNameRequest.new instead')
+  static SuggestRepoNameRequest create() => SuggestRepoNameRequest._();
+  static $pb.GeneratedMessage $_createMessage() => SuggestRepoNameRequest._();
+  @$core.override
+  SuggestRepoNameRequest createEmptyInstance() => SuggestRepoNameRequest._();
+  @$core.pragma('dart2js:noInline')
+  static SuggestRepoNameRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SuggestRepoNameRequest>(
+          SuggestRepoNameRequest.$_createMessage);
+  static SuggestRepoNameRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get repoId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set repoId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRepoId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRepoId() => $_clearField(1);
+}
+
+class SuggestRepoNameResponse extends $pb.GeneratedMessage {
+  factory SuggestRepoNameResponse({
+    $core.String? suggestedName,
+    $fixnum.Int64? revision,
+  }) {
+    final result = SuggestRepoNameResponse._();
+    if (suggestedName != null) result.suggestedName = suggestedName;
+    if (revision != null) result.revision = revision;
+    return result;
+  }
+
+  SuggestRepoNameResponse._();
+
+  factory SuggestRepoNameResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SuggestRepoNameResponse()..mergeFromBuffer(data, registry);
+  factory SuggestRepoNameResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SuggestRepoNameResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SuggestRepoNameResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SuggestRepoNameResponse.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'suggestedName')
+    ..a<$fixnum.Int64>(
+        2, _omitFieldNames ? '' : 'revision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SuggestRepoNameResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SuggestRepoNameResponse copyWith(
+          void Function(SuggestRepoNameResponse) updates) =>
+      super.copyWith((message) => updates(message as SuggestRepoNameResponse))
+          as SuggestRepoNameResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SuggestRepoNameResponse() / SuggestRepoNameResponse.new instead')
+  static SuggestRepoNameResponse create() => SuggestRepoNameResponse._();
+  static $pb.GeneratedMessage $_createMessage() => SuggestRepoNameResponse._();
+  @$core.override
+  SuggestRepoNameResponse createEmptyInstance() => SuggestRepoNameResponse._();
+  @$core.pragma('dart2js:noInline')
+  static SuggestRepoNameResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SuggestRepoNameResponse>(
+          SuggestRepoNameResponse.$_createMessage);
+  static SuggestRepoNameResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get suggestedName => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set suggestedName($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSuggestedName() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSuggestedName() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get revision => $_getI64(1);
+  @$pb.TagNumber(2)
+  set revision($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRevision() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRevision() => $_clearField(2);
+}
+
+class ApplyRepoNameRequest extends $pb.GeneratedMessage {
+  factory ApplyRepoNameRequest({
+    $core.String? repoId,
+    $fixnum.Int64? expectedRevision,
+    $core.String? displayName,
+    $core.String? proposalId,
+  }) {
+    final result = ApplyRepoNameRequest._();
+    if (repoId != null) result.repoId = repoId;
+    if (expectedRevision != null) result.expectedRevision = expectedRevision;
+    if (displayName != null) result.displayName = displayName;
+    if (proposalId != null) result.proposalId = proposalId;
+    return result;
+  }
+
+  ApplyRepoNameRequest._();
+
+  factory ApplyRepoNameRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ApplyRepoNameRequest()..mergeFromBuffer(data, registry);
+  factory ApplyRepoNameRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ApplyRepoNameRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ApplyRepoNameRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ApplyRepoNameRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'repoId')
+    ..a<$fixnum.Int64>(
+        2, _omitFieldNames ? '' : 'expectedRevision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOS(3, _omitFieldNames ? '' : 'displayName')
+    ..aOS(4, _omitFieldNames ? '' : 'proposalId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ApplyRepoNameRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ApplyRepoNameRequest copyWith(void Function(ApplyRepoNameRequest) updates) =>
+      super.copyWith((message) => updates(message as ApplyRepoNameRequest))
+          as ApplyRepoNameRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ApplyRepoNameRequest() / ApplyRepoNameRequest.new instead')
+  static ApplyRepoNameRequest create() => ApplyRepoNameRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ApplyRepoNameRequest._();
+  @$core.override
+  ApplyRepoNameRequest createEmptyInstance() => ApplyRepoNameRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ApplyRepoNameRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ApplyRepoNameRequest>(
+          ApplyRepoNameRequest.$_createMessage);
+  static ApplyRepoNameRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get repoId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set repoId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRepoId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRepoId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get expectedRevision => $_getI64(1);
+  @$pb.TagNumber(2)
+  set expectedRevision($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasExpectedRevision() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearExpectedRevision() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get displayName => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set displayName($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasDisplayName() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearDisplayName() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get proposalId => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set proposalId($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasProposalId() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearProposalId() => $_clearField(4);
+}
+
+class ApplyRepoNameResponse extends $pb.GeneratedMessage {
+  factory ApplyRepoNameResponse({
+    RegisteredRepo? repo,
+  }) {
+    final result = ApplyRepoNameResponse._();
+    if (repo != null) result.repo = repo;
+    return result;
+  }
+
+  ApplyRepoNameResponse._();
+
+  factory ApplyRepoNameResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ApplyRepoNameResponse()..mergeFromBuffer(data, registry);
+  factory ApplyRepoNameResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ApplyRepoNameResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ApplyRepoNameResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ApplyRepoNameResponse.$_createMessage)
+    ..aOM<RegisteredRepo>(1, _omitFieldNames ? '' : 'repo',
+        subBuilder: RegisteredRepo.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ApplyRepoNameResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ApplyRepoNameResponse copyWith(
+          void Function(ApplyRepoNameResponse) updates) =>
+      super.copyWith((message) => updates(message as ApplyRepoNameResponse))
+          as ApplyRepoNameResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ApplyRepoNameResponse() / ApplyRepoNameResponse.new instead')
+  static ApplyRepoNameResponse create() => ApplyRepoNameResponse._();
+  static $pb.GeneratedMessage $_createMessage() => ApplyRepoNameResponse._();
+  @$core.override
+  ApplyRepoNameResponse createEmptyInstance() => ApplyRepoNameResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ApplyRepoNameResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ApplyRepoNameResponse>(
+          ApplyRepoNameResponse.$_createMessage);
+  static ApplyRepoNameResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
   RegisteredRepo get repo => $_getN(0);
@@ -711,6 +1041,7 @@ class UpdateRegisteredRepoRequest extends $pb.GeneratedMessage {
     $core.String? description,
     $core.Iterable<$core.String>? tags,
     $core.bool? updateTags,
+    $fixnum.Int64? expectedRevision,
   }) {
     final result = UpdateRegisteredRepoRequest._();
     if (repoId != null) result.repoId = repoId;
@@ -719,6 +1050,7 @@ class UpdateRegisteredRepoRequest extends $pb.GeneratedMessage {
     if (description != null) result.description = description;
     if (tags != null) result.tags.addAll(tags);
     if (updateTags != null) result.updateTags = updateTags;
+    if (expectedRevision != null) result.expectedRevision = expectedRevision;
     return result;
   }
 
@@ -741,6 +1073,9 @@ class UpdateRegisteredRepoRequest extends $pb.GeneratedMessage {
     ..aOS(4, _omitFieldNames ? '' : 'description')
     ..pPS(5, _omitFieldNames ? '' : 'tags')
     ..aOB(6, _omitFieldNames ? '' : 'updateTags')
+    ..a<$fixnum.Int64>(
+        7, _omitFieldNames ? '' : 'expectedRevision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -818,6 +1153,15 @@ class UpdateRegisteredRepoRequest extends $pb.GeneratedMessage {
   $core.bool hasUpdateTags() => $_has(5);
   @$pb.TagNumber(6)
   void clearUpdateTags() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get expectedRevision => $_getI64(6);
+  @$pb.TagNumber(7)
+  set expectedRevision($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasExpectedRevision() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearExpectedRevision() => $_clearField(7);
 }
 
 class UpdateRegisteredRepoResponse extends $pb.GeneratedMessage {

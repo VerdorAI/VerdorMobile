@@ -55,6 +55,20 @@ class ProjectServiceClient extends $grpc.Client {
     return $createUnaryCall(_$updateRegisteredRepo, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.SuggestRepoNameResponse> suggestRepoName(
+    $0.SuggestRepoNameRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$suggestRepoName, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ApplyRepoNameResponse> applyRepoName(
+    $0.ApplyRepoNameRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$applyRepoName, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.UnregisterRepoResponse> unregisterRepo(
     $0.UnregisterRepoRequest request, {
     $grpc.CallOptions? options,
@@ -137,6 +151,16 @@ class ProjectServiceClient extends $grpc.Client {
       '/verdor.core.v1.ProjectService/UpdateRegisteredRepo',
       ($0.UpdateRegisteredRepoRequest value) => value.writeToBuffer(),
       $0.UpdateRegisteredRepoResponse.fromBuffer);
+  static final _$suggestRepoName =
+      $grpc.ClientMethod<$0.SuggestRepoNameRequest, $0.SuggestRepoNameResponse>(
+          '/verdor.core.v1.ProjectService/SuggestRepoName',
+          ($0.SuggestRepoNameRequest value) => value.writeToBuffer(),
+          $0.SuggestRepoNameResponse.fromBuffer);
+  static final _$applyRepoName =
+      $grpc.ClientMethod<$0.ApplyRepoNameRequest, $0.ApplyRepoNameResponse>(
+          '/verdor.core.v1.ProjectService/ApplyRepoName',
+          ($0.ApplyRepoNameRequest value) => value.writeToBuffer(),
+          $0.ApplyRepoNameResponse.fromBuffer);
   static final _$unregisterRepo =
       $grpc.ClientMethod<$0.UnregisterRepoRequest, $0.UnregisterRepoResponse>(
           '/verdor.core.v1.ProjectService/UnregisterRepo',
@@ -216,6 +240,24 @@ abstract class ProjectServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.UpdateRegisteredRepoRequest.fromBuffer(value),
         ($0.UpdateRegisteredRepoResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SuggestRepoNameRequest,
+            $0.SuggestRepoNameResponse>(
+        'SuggestRepoName',
+        suggestRepoName_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.SuggestRepoNameRequest.fromBuffer(value),
+        ($0.SuggestRepoNameResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.ApplyRepoNameRequest, $0.ApplyRepoNameResponse>(
+            'ApplyRepoName',
+            applyRepoName_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.ApplyRepoNameRequest.fromBuffer(value),
+            ($0.ApplyRepoNameResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.UnregisterRepoRequest,
             $0.UnregisterRepoResponse>(
         'UnregisterRepo',
@@ -323,6 +365,24 @@ abstract class ProjectServiceBase extends $grpc.Service {
 
   $async.Future<$0.UpdateRegisteredRepoResponse> updateRegisteredRepo(
       $grpc.ServiceCall call, $0.UpdateRegisteredRepoRequest request);
+
+  $async.Future<$0.SuggestRepoNameResponse> suggestRepoName_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.SuggestRepoNameRequest> $request) async {
+    return suggestRepoName($call, await $request);
+  }
+
+  $async.Future<$0.SuggestRepoNameResponse> suggestRepoName(
+      $grpc.ServiceCall call, $0.SuggestRepoNameRequest request);
+
+  $async.Future<$0.ApplyRepoNameResponse> applyRepoName_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ApplyRepoNameRequest> $request) async {
+    return applyRepoName($call, await $request);
+  }
+
+  $async.Future<$0.ApplyRepoNameResponse> applyRepoName(
+      $grpc.ServiceCall call, $0.ApplyRepoNameRequest request);
 
   $async.Future<$0.UnregisterRepoResponse> unregisterRepo_Pre(
       $grpc.ServiceCall $call,

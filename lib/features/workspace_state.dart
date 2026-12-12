@@ -1590,6 +1590,8 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           case noticev1.NoticeFrame_Payload.pluginStateChanged:
           case noticev1.NoticeFrame_Payload.pluginUiEffect:
           case noticev1.NoticeFrame_Payload.pluginViewPatched:
+          case noticev1.NoticeFrame_Payload.repoDescription:
+          case noticev1.NoticeFrame_Payload.repoRenameProposal:
           case noticev1.NoticeFrame_Payload.projectTopologyChanged:
           case noticev1.NoticeFrame_Payload.subSessionChanged:
           case noticev1.NoticeFrame_Payload.daemonUpdate:

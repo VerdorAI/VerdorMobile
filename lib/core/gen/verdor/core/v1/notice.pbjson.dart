@@ -151,6 +151,24 @@ const NoticeFrame$json = {
       '9': 0,
       '10': 'daemonUpdate'
     },
+    {
+      '1': 'repo_description',
+      '3': 23,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.RepoDescriptionNotice',
+      '9': 0,
+      '10': 'repoDescription'
+    },
+    {
+      '1': 'repo_rename_proposal',
+      '3': 24,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.RepoRenameProposalNotice',
+      '9': 0,
+      '10': 'repoRenameProposal'
+    },
   ],
   '8': [
     {'1': 'payload'},
@@ -180,7 +198,46 @@ final $typed_data.Uint8List noticeFrameDescriptor = $convert.base64Decode(
     'ZUgAUhZwcm9qZWN0VG9wb2xvZ3lDaGFuZ2VkElkKE3N1Yl9zZXNzaW9uX2NoYW5nZWQYFSABKA'
     'syJy52ZXJkb3IuY29yZS52MS5TdWJTZXNzaW9uQ2hhbmdlZE5vdGljZUgAUhFzdWJTZXNzaW9u'
     'Q2hhbmdlZBJJCg1kYWVtb25fdXBkYXRlGBYgASgLMiIudmVyZG9yLmNvcmUudjEuRGFlbW9uVX'
-    'BkYXRlTm90aWNlSABSDGRhZW1vblVwZGF0ZUIJCgdwYXlsb2Fk');
+    'BkYXRlTm90aWNlSABSDGRhZW1vblVwZGF0ZRJSChByZXBvX2Rlc2NyaXB0aW9uGBcgASgLMiUu'
+    'dmVyZG9yLmNvcmUudjEuUmVwb0Rlc2NyaXB0aW9uTm90aWNlSABSD3JlcG9EZXNjcmlwdGlvbh'
+    'JcChRyZXBvX3JlbmFtZV9wcm9wb3NhbBgYIAEoCzIoLnZlcmRvci5jb3JlLnYxLlJlcG9SZW5h'
+    'bWVQcm9wb3NhbE5vdGljZUgAUhJyZXBvUmVuYW1lUHJvcG9zYWxCCQoHcGF5bG9hZA==');
+
+@$core.Deprecated('Use repoRenameProposalNoticeDescriptor instead')
+const RepoRenameProposalNotice$json = {
+  '1': 'RepoRenameProposalNotice',
+  '2': [
+    {'1': 'session_id', '3': 1, '4': 1, '5': 9, '10': 'sessionId'},
+    {'1': 'repo_id', '3': 2, '4': 1, '5': 9, '10': 'repoId'},
+    {'1': 'proposal_id', '3': 3, '4': 1, '5': 9, '10': 'proposalId'},
+    {'1': 'revision', '3': 4, '4': 1, '5': 4, '10': 'revision'},
+    {'1': 'current_name', '3': 5, '4': 1, '5': 9, '10': 'currentName'},
+    {'1': 'suggested_name', '3': 6, '4': 1, '5': 9, '10': 'suggestedName'},
+    {'1': 'expires_unix_ms', '3': 7, '4': 1, '5': 3, '10': 'expiresUnixMs'},
+  ],
+};
+
+/// Descriptor for `RepoRenameProposalNotice`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List repoRenameProposalNoticeDescriptor = $convert.base64Decode(
+    'ChhSZXBvUmVuYW1lUHJvcG9zYWxOb3RpY2USHQoKc2Vzc2lvbl9pZBgBIAEoCVIJc2Vzc2lvbk'
+    'lkEhcKB3JlcG9faWQYAiABKAlSBnJlcG9JZBIfCgtwcm9wb3NhbF9pZBgDIAEoCVIKcHJvcG9z'
+    'YWxJZBIaCghyZXZpc2lvbhgEIAEoBFIIcmV2aXNpb24SIQoMY3VycmVudF9uYW1lGAUgASgJUg'
+    'tjdXJyZW50TmFtZRIlCg5zdWdnZXN0ZWRfbmFtZRgGIAEoCVINc3VnZ2VzdGVkTmFtZRImCg9l'
+    'eHBpcmVzX3VuaXhfbXMYByABKANSDWV4cGlyZXNVbml4TXM=');
+
+@$core.Deprecated('Use repoDescriptionNoticeDescriptor instead')
+const RepoDescriptionNotice$json = {
+  '1': 'RepoDescriptionNotice',
+  '2': [
+    {'1': 'repo_id', '3': 1, '4': 1, '5': 9, '10': 'repoId'},
+    {'1': 'updated', '3': 2, '4': 1, '5': 8, '10': 'updated'},
+  ],
+};
+
+/// Descriptor for `RepoDescriptionNotice`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List repoDescriptionNoticeDescriptor = $convert.base64Decode(
+    'ChVSZXBvRGVzY3JpcHRpb25Ob3RpY2USFwoHcmVwb19pZBgBIAEoCVIGcmVwb0lkEhgKB3VwZG'
+    'F0ZWQYAiABKAhSB3VwZGF0ZWQ=');
 
 @$core.Deprecated('Use noticeHeartbeatDescriptor instead')
 const NoticeHeartbeat$json = {

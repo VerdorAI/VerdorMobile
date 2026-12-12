@@ -95,6 +95,8 @@ enum NoticeFrame_Payload {
   projectTopologyChanged,
   subSessionChanged,
   daemonUpdate,
+  repoDescription,
+  repoRenameProposal,
   notSet
 }
 
@@ -115,6 +117,8 @@ class NoticeFrame extends $pb.GeneratedMessage {
     ProjectTopologyChangedNotice? projectTopologyChanged,
     SubSessionChangedNotice? subSessionChanged,
     DaemonUpdateNotice? daemonUpdate,
+    RepoDescriptionNotice? repoDescription,
+    RepoRenameProposalNotice? repoRenameProposal,
   }) {
     final result = NoticeFrame._();
     if (noticeId != null) result.noticeId = noticeId;
@@ -135,6 +139,9 @@ class NoticeFrame extends $pb.GeneratedMessage {
       result.projectTopologyChanged = projectTopologyChanged;
     if (subSessionChanged != null) result.subSessionChanged = subSessionChanged;
     if (daemonUpdate != null) result.daemonUpdate = daemonUpdate;
+    if (repoDescription != null) result.repoDescription = repoDescription;
+    if (repoRenameProposal != null)
+      result.repoRenameProposal = repoRenameProposal;
     return result;
   }
 
@@ -162,13 +169,15 @@ class NoticeFrame extends $pb.GeneratedMessage {
     20: NoticeFrame_Payload.projectTopologyChanged,
     21: NoticeFrame_Payload.subSessionChanged,
     22: NoticeFrame_Payload.daemonUpdate,
+    23: NoticeFrame_Payload.repoDescription,
+    24: NoticeFrame_Payload.repoRenameProposal,
     0: NoticeFrame_Payload.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'NoticeFrame',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: NoticeFrame.$_createMessage)
-    ..oo(0, [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22])
+    ..oo(0, [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24])
     ..a<$fixnum.Int64>(
         1, _omitFieldNames ? '' : 'noticeId', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
@@ -204,6 +213,11 @@ class NoticeFrame extends $pb.GeneratedMessage {
         subBuilder: SubSessionChangedNotice.$_createMessage)
     ..aOM<DaemonUpdateNotice>(22, _omitFieldNames ? '' : 'daemonUpdate',
         subBuilder: DaemonUpdateNotice.$_createMessage)
+    ..aOM<RepoDescriptionNotice>(23, _omitFieldNames ? '' : 'repoDescription',
+        subBuilder: RepoDescriptionNotice.$_createMessage)
+    ..aOM<RepoRenameProposalNotice>(
+        24, _omitFieldNames ? '' : 'repoRenameProposal',
+        subBuilder: RepoRenameProposalNotice.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -241,6 +255,8 @@ class NoticeFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(20)
   @$pb.TagNumber(21)
   @$pb.TagNumber(22)
+  @$pb.TagNumber(23)
+  @$pb.TagNumber(24)
   NoticeFrame_Payload whichPayload() =>
       _NoticeFrame_PayloadByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(10)
@@ -256,6 +272,8 @@ class NoticeFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(20)
   @$pb.TagNumber(21)
   @$pb.TagNumber(22)
+  @$pb.TagNumber(23)
+  @$pb.TagNumber(24)
   void clearPayload() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -421,6 +439,235 @@ class NoticeFrame extends $pb.GeneratedMessage {
   void clearDaemonUpdate() => $_clearField(22);
   @$pb.TagNumber(22)
   DaemonUpdateNotice ensureDaemonUpdate() => $_ensure(14);
+
+  @$pb.TagNumber(23)
+  RepoDescriptionNotice get repoDescription => $_getN(15);
+  @$pb.TagNumber(23)
+  set repoDescription(RepoDescriptionNotice value) => $_setField(23, value);
+  @$pb.TagNumber(23)
+  $core.bool hasRepoDescription() => $_has(15);
+  @$pb.TagNumber(23)
+  void clearRepoDescription() => $_clearField(23);
+  @$pb.TagNumber(23)
+  RepoDescriptionNotice ensureRepoDescription() => $_ensure(15);
+
+  @$pb.TagNumber(24)
+  RepoRenameProposalNotice get repoRenameProposal => $_getN(16);
+  @$pb.TagNumber(24)
+  set repoRenameProposal(RepoRenameProposalNotice value) =>
+      $_setField(24, value);
+  @$pb.TagNumber(24)
+  $core.bool hasRepoRenameProposal() => $_has(16);
+  @$pb.TagNumber(24)
+  void clearRepoRenameProposal() => $_clearField(24);
+  @$pb.TagNumber(24)
+  RepoRenameProposalNotice ensureRepoRenameProposal() => $_ensure(16);
+}
+
+/// Confirmation is a user action. The proposal ID is never returned to the model.
+class RepoRenameProposalNotice extends $pb.GeneratedMessage {
+  factory RepoRenameProposalNotice({
+    $core.String? sessionId,
+    $core.String? repoId,
+    $core.String? proposalId,
+    $fixnum.Int64? revision,
+    $core.String? currentName,
+    $core.String? suggestedName,
+    $fixnum.Int64? expiresUnixMs,
+  }) {
+    final result = RepoRenameProposalNotice._();
+    if (sessionId != null) result.sessionId = sessionId;
+    if (repoId != null) result.repoId = repoId;
+    if (proposalId != null) result.proposalId = proposalId;
+    if (revision != null) result.revision = revision;
+    if (currentName != null) result.currentName = currentName;
+    if (suggestedName != null) result.suggestedName = suggestedName;
+    if (expiresUnixMs != null) result.expiresUnixMs = expiresUnixMs;
+    return result;
+  }
+
+  RepoRenameProposalNotice._();
+
+  factory RepoRenameProposalNotice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RepoRenameProposalNotice()..mergeFromBuffer(data, registry);
+  factory RepoRenameProposalNotice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RepoRenameProposalNotice()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RepoRenameProposalNotice',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RepoRenameProposalNotice.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(2, _omitFieldNames ? '' : 'repoId')
+    ..aOS(3, _omitFieldNames ? '' : 'proposalId')
+    ..a<$fixnum.Int64>(
+        4, _omitFieldNames ? '' : 'revision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOS(5, _omitFieldNames ? '' : 'currentName')
+    ..aOS(6, _omitFieldNames ? '' : 'suggestedName')
+    ..aInt64(7, _omitFieldNames ? '' : 'expiresUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RepoRenameProposalNotice clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RepoRenameProposalNotice copyWith(
+          void Function(RepoRenameProposalNotice) updates) =>
+      super.copyWith((message) => updates(message as RepoRenameProposalNotice))
+          as RepoRenameProposalNotice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RepoRenameProposalNotice() / RepoRenameProposalNotice.new instead')
+  static RepoRenameProposalNotice create() => RepoRenameProposalNotice._();
+  static $pb.GeneratedMessage $_createMessage() => RepoRenameProposalNotice._();
+  @$core.override
+  RepoRenameProposalNotice createEmptyInstance() =>
+      RepoRenameProposalNotice._();
+  @$core.pragma('dart2js:noInline')
+  static RepoRenameProposalNotice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RepoRenameProposalNotice>(
+          RepoRenameProposalNotice.$_createMessage);
+  static RepoRenameProposalNotice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sessionId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sessionId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSessionId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSessionId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get repoId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set repoId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRepoId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRepoId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get proposalId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set proposalId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasProposalId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearProposalId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get revision => $_getI64(3);
+  @$pb.TagNumber(4)
+  set revision($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasRevision() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearRevision() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get currentName => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set currentName($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasCurrentName() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearCurrentName() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get suggestedName => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set suggestedName($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasSuggestedName() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearSuggestedName() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get expiresUnixMs => $_getI64(6);
+  @$pb.TagNumber(7)
+  set expiresUnixMs($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasExpiresUnixMs() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearExpiresUnixMs() => $_clearField(7);
+}
+
+class RepoDescriptionNotice extends $pb.GeneratedMessage {
+  factory RepoDescriptionNotice({
+    $core.String? repoId,
+    $core.bool? updated,
+  }) {
+    final result = RepoDescriptionNotice._();
+    if (repoId != null) result.repoId = repoId;
+    if (updated != null) result.updated = updated;
+    return result;
+  }
+
+  RepoDescriptionNotice._();
+
+  factory RepoDescriptionNotice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RepoDescriptionNotice()..mergeFromBuffer(data, registry);
+  factory RepoDescriptionNotice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RepoDescriptionNotice()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RepoDescriptionNotice',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RepoDescriptionNotice.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'repoId')
+    ..aOB(2, _omitFieldNames ? '' : 'updated')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RepoDescriptionNotice clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RepoDescriptionNotice copyWith(
+          void Function(RepoDescriptionNotice) updates) =>
+      super.copyWith((message) => updates(message as RepoDescriptionNotice))
+          as RepoDescriptionNotice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RepoDescriptionNotice() / RepoDescriptionNotice.new instead')
+  static RepoDescriptionNotice create() => RepoDescriptionNotice._();
+  static $pb.GeneratedMessage $_createMessage() => RepoDescriptionNotice._();
+  @$core.override
+  RepoDescriptionNotice createEmptyInstance() => RepoDescriptionNotice._();
+  @$core.pragma('dart2js:noInline')
+  static RepoDescriptionNotice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RepoDescriptionNotice>(
+          RepoDescriptionNotice.$_createMessage);
+  static RepoDescriptionNotice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get repoId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set repoId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRepoId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRepoId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get updated => $_getBF(1);
+  @$pb.TagNumber(2)
+  set updated($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasUpdated() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearUpdated() => $_clearField(2);
 }
 
 class NoticeHeartbeat extends $pb.GeneratedMessage {

@@ -488,6 +488,13 @@ const GetConfigSummaryResponse$json = {
       '6': '.verdor.core.v1.CustomAcpProviderSummary',
       '10': 'customAcpProviders'
     },
+    {
+      '1': 'bamboo_assistance_supported',
+      '3': 20,
+      '4': 1,
+      '5': 8,
+      '10': 'bambooAssistanceSupported'
+    },
   ],
 };
 
@@ -512,7 +519,8 @@ final $typed_data.Uint8List getConfigSummaryResponseDescriptor = $convert.base64
     'bnRzGBEgASgNUhZtYXhSb2xsYmFja0NoZWNrcG9pbnRzEkMKHmFsbG93X2Jyb3dzZXJfaW50ZX'
     'JuYWxfY29va2llcxgSIAEoCFIbYWxsb3dCcm93c2VySW50ZXJuYWxDb29raWVzEloKFGN1c3Rv'
     'bV9hY3BfcHJvdmlkZXJzGBMgAygLMigudmVyZG9yLmNvcmUudjEuQ3VzdG9tQWNwUHJvdmlkZX'
-    'JTdW1tYXJ5UhJjdXN0b21BY3BQcm92aWRlcnM=');
+    'JTdW1tYXJ5UhJjdXN0b21BY3BQcm92aWRlcnMSPgobYmFtYm9vX2Fzc2lzdGFuY2Vfc3VwcG9y'
+    'dGVkGBQgASgIUhliYW1ib29Bc3Npc3RhbmNlU3VwcG9ydGVk');
 
 @$core.Deprecated('Use updateSettingsRequestDescriptor instead')
 const UpdateSettingsRequest$json = {

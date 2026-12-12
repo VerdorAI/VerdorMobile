@@ -1327,6 +1327,7 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
     $core.int? maxRollbackCheckpoints,
     $core.bool? allowBrowserInternalCookies,
     $core.Iterable<CustomAcpProviderSummary>? customAcpProviders,
+    $core.bool? bambooAssistanceSupported,
   }) {
     final result = GetConfigSummaryResponse._();
     if (defaultProvider != null) result.defaultProvider = defaultProvider;
@@ -1354,6 +1355,8 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
       result.allowBrowserInternalCookies = allowBrowserInternalCookies;
     if (customAcpProviders != null)
       result.customAcpProviders.addAll(customAcpProviders);
+    if (bambooAssistanceSupported != null)
+      result.bambooAssistanceSupported = bambooAssistanceSupported;
     return result;
   }
 
@@ -1398,6 +1401,7 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
     ..pPM<CustomAcpProviderSummary>(
         19, _omitFieldNames ? '' : 'customAcpProviders',
         subBuilder: CustomAcpProviderSummary.$_createMessage)
+    ..aOB(20, _omitFieldNames ? '' : 'bambooAssistanceSupported')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1583,6 +1587,16 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(19)
   $pb.PbList<CustomAcpProviderSummary> get customAcpProviders => $_getList(18);
+
+  /// Server capability only; individual features still require explicit opt-in.
+  @$pb.TagNumber(20)
+  $core.bool get bambooAssistanceSupported => $_getBF(19);
+  @$pb.TagNumber(20)
+  set bambooAssistanceSupported($core.bool value) => $_setBool(19, value);
+  @$pb.TagNumber(20)
+  $core.bool hasBambooAssistanceSupported() => $_has(19);
+  @$pb.TagNumber(20)
+  void clearBambooAssistanceSupported() => $_clearField(20);
 }
 
 class UpdateSettingsRequest extends $pb.GeneratedMessage {
