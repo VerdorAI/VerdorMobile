@@ -1159,6 +1159,8 @@ class SkillInfo extends $pb.GeneratedMessage {
     $core.String? path,
     $core.bool? enabled,
     $core.bool? hasReferences,
+    $core.String? sourcePluginId,
+    $core.String? sourceMarketId,
   }) {
     final result = SkillInfo._();
     if (name != null) result.name = name;
@@ -1167,6 +1169,8 @@ class SkillInfo extends $pb.GeneratedMessage {
     if (path != null) result.path = path;
     if (enabled != null) result.enabled = enabled;
     if (hasReferences != null) result.hasReferences = hasReferences;
+    if (sourcePluginId != null) result.sourcePluginId = sourcePluginId;
+    if (sourceMarketId != null) result.sourceMarketId = sourceMarketId;
     return result;
   }
 
@@ -1189,6 +1193,8 @@ class SkillInfo extends $pb.GeneratedMessage {
     ..aOS(4, _omitFieldNames ? '' : 'path')
     ..aOB(5, _omitFieldNames ? '' : 'enabled')
     ..aOB(6, _omitFieldNames ? '' : 'hasReferences')
+    ..aOS(7, _omitFieldNames ? '' : 'sourcePluginId')
+    ..aOS(8, _omitFieldNames ? '' : 'sourceMarketId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1264,6 +1270,24 @@ class SkillInfo extends $pb.GeneratedMessage {
   $core.bool hasHasReferences() => $_has(5);
   @$pb.TagNumber(6)
   void clearHasReferences() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get sourcePluginId => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set sourcePluginId($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasSourcePluginId() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearSourcePluginId() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get sourceMarketId => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set sourceMarketId($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasSourceMarketId() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearSourceMarketId() => $_clearField(8);
 }
 
 class ListSkillsRequest extends $pb.GeneratedMessage {
@@ -1531,6 +1555,263 @@ class UpdateSessionSkillsResponse extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(1)
   $pb.PbList<SkillInfo> get activeSkills => $_getList(0);
+}
+
+class ReadSkillContentRequest extends $pb.GeneratedMessage {
+  factory ReadSkillContentRequest({
+    $core.String? name,
+    $core.String? scope,
+    $core.String? workspaceRoot,
+    $core.String? sessionId,
+    $core.String? projectId,
+    $core.String? resourcePath,
+  }) {
+    final result = ReadSkillContentRequest._();
+    if (name != null) result.name = name;
+    if (scope != null) result.scope = scope;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (sessionId != null) result.sessionId = sessionId;
+    if (projectId != null) result.projectId = projectId;
+    if (resourcePath != null) result.resourcePath = resourcePath;
+    return result;
+  }
+
+  ReadSkillContentRequest._();
+
+  factory ReadSkillContentRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReadSkillContentRequest()..mergeFromBuffer(data, registry);
+  factory ReadSkillContentRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReadSkillContentRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReadSkillContentRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ReadSkillContentRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'name')
+    ..aOS(2, _omitFieldNames ? '' : 'scope')
+    ..aOS(3, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(4, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(5, _omitFieldNames ? '' : 'projectId')
+    ..aOS(6, _omitFieldNames ? '' : 'resourcePath')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReadSkillContentRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReadSkillContentRequest copyWith(
+          void Function(ReadSkillContentRequest) updates) =>
+      super.copyWith((message) => updates(message as ReadSkillContentRequest))
+          as ReadSkillContentRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ReadSkillContentRequest() / ReadSkillContentRequest.new instead')
+  static ReadSkillContentRequest create() => ReadSkillContentRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ReadSkillContentRequest._();
+  @$core.override
+  ReadSkillContentRequest createEmptyInstance() => ReadSkillContentRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ReadSkillContentRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReadSkillContentRequest>(
+          ReadSkillContentRequest.$_createMessage);
+  static ReadSkillContentRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get name => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set name($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasName() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearName() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get scope => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set scope($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasScope() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearScope() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get workspaceRoot => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set workspaceRoot($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasWorkspaceRoot() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearWorkspaceRoot() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get sessionId => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set sessionId($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasSessionId() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearSessionId() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get projectId => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set projectId($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasProjectId() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearProjectId() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get resourcePath => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set resourcePath($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasResourcePath() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearResourcePath() => $_clearField(6);
+}
+
+class ReadSkillContentResponse extends $pb.GeneratedMessage {
+  factory ReadSkillContentResponse({
+    $core.String? name,
+    $core.String? resourcePath,
+    $core.String? content,
+    $core.bool? truncated,
+    $core.Iterable<$core.String>? references,
+    $core.String? sourcePluginId,
+    $core.String? sourceMarketId,
+    $core.String? path,
+  }) {
+    final result = ReadSkillContentResponse._();
+    if (name != null) result.name = name;
+    if (resourcePath != null) result.resourcePath = resourcePath;
+    if (content != null) result.content = content;
+    if (truncated != null) result.truncated = truncated;
+    if (references != null) result.references.addAll(references);
+    if (sourcePluginId != null) result.sourcePluginId = sourcePluginId;
+    if (sourceMarketId != null) result.sourceMarketId = sourceMarketId;
+    if (path != null) result.path = path;
+    return result;
+  }
+
+  ReadSkillContentResponse._();
+
+  factory ReadSkillContentResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReadSkillContentResponse()..mergeFromBuffer(data, registry);
+  factory ReadSkillContentResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReadSkillContentResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReadSkillContentResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ReadSkillContentResponse.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'name')
+    ..aOS(2, _omitFieldNames ? '' : 'resourcePath')
+    ..aOS(3, _omitFieldNames ? '' : 'content')
+    ..aOB(4, _omitFieldNames ? '' : 'truncated')
+    ..pPS(5, _omitFieldNames ? '' : 'references')
+    ..aOS(6, _omitFieldNames ? '' : 'sourcePluginId')
+    ..aOS(7, _omitFieldNames ? '' : 'sourceMarketId')
+    ..aOS(8, _omitFieldNames ? '' : 'path')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReadSkillContentResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReadSkillContentResponse copyWith(
+          void Function(ReadSkillContentResponse) updates) =>
+      super.copyWith((message) => updates(message as ReadSkillContentResponse))
+          as ReadSkillContentResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ReadSkillContentResponse() / ReadSkillContentResponse.new instead')
+  static ReadSkillContentResponse create() => ReadSkillContentResponse._();
+  static $pb.GeneratedMessage $_createMessage() => ReadSkillContentResponse._();
+  @$core.override
+  ReadSkillContentResponse createEmptyInstance() =>
+      ReadSkillContentResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ReadSkillContentResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReadSkillContentResponse>(
+          ReadSkillContentResponse.$_createMessage);
+  static ReadSkillContentResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get name => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set name($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasName() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearName() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get resourcePath => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set resourcePath($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasResourcePath() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearResourcePath() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get content => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set content($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasContent() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearContent() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get truncated => $_getBF(3);
+  @$pb.TagNumber(4)
+  set truncated($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasTruncated() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearTruncated() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $pb.PbList<$core.String> get references => $_getList(4);
+
+  @$pb.TagNumber(6)
+  $core.String get sourcePluginId => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set sourcePluginId($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasSourcePluginId() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearSourcePluginId() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get sourceMarketId => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set sourceMarketId($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasSourceMarketId() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearSourceMarketId() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get path => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set path($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasPath() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearPath() => $_clearField(8);
 }
 
 class ListCommandsRequest extends $pb.GeneratedMessage {

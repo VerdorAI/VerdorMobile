@@ -82,6 +82,13 @@ class WorkspaceServiceClient extends $grpc.Client {
     return $createUnaryCall(_$updateSessionSkills, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.ReadSkillContentResponse> readSkillContent(
+    $0.ReadSkillContentRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$readSkillContent, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.ListCommandsResponse> listCommands(
     $0.ListCommandsRequest request, {
     $grpc.CallOptions? options,
@@ -184,6 +191,11 @@ class WorkspaceServiceClient extends $grpc.Client {
       '/verdor.core.v1.WorkspaceService/UpdateSessionSkills',
       ($0.UpdateSessionSkillsRequest value) => value.writeToBuffer(),
       $0.UpdateSessionSkillsResponse.fromBuffer);
+  static final _$readSkillContent = $grpc.ClientMethod<
+          $0.ReadSkillContentRequest, $0.ReadSkillContentResponse>(
+      '/verdor.core.v1.WorkspaceService/ReadSkillContent',
+      ($0.ReadSkillContentRequest value) => value.writeToBuffer(),
+      $0.ReadSkillContentResponse.fromBuffer);
   static final _$listCommands =
       $grpc.ClientMethod<$0.ListCommandsRequest, $0.ListCommandsResponse>(
           '/verdor.core.v1.WorkspaceService/ListCommands',
@@ -297,6 +309,15 @@ abstract class WorkspaceServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.UpdateSessionSkillsRequest.fromBuffer(value),
         ($0.UpdateSessionSkillsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ReadSkillContentRequest,
+            $0.ReadSkillContentResponse>(
+        'ReadSkillContent',
+        readSkillContent_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ReadSkillContentRequest.fromBuffer(value),
+        ($0.ReadSkillContentResponse value) => value.writeToBuffer()));
     $addMethod(
         $grpc.ServiceMethod<$0.ListCommandsRequest, $0.ListCommandsResponse>(
             'ListCommands',
@@ -441,6 +462,15 @@ abstract class WorkspaceServiceBase extends $grpc.Service {
 
   $async.Future<$0.UpdateSessionSkillsResponse> updateSessionSkills(
       $grpc.ServiceCall call, $0.UpdateSessionSkillsRequest request);
+
+  $async.Future<$0.ReadSkillContentResponse> readSkillContent_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ReadSkillContentRequest> $request) async {
+    return readSkillContent($call, await $request);
+  }
+
+  $async.Future<$0.ReadSkillContentResponse> readSkillContent(
+      $grpc.ServiceCall call, $0.ReadSkillContentRequest request);
 
   $async.Future<$0.ListCommandsResponse> listCommands_Pre(
       $grpc.ServiceCall $call,

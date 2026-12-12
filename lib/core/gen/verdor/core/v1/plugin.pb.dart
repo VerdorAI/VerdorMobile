@@ -1237,6 +1237,7 @@ class PluginInfo extends $pb.GeneratedMessage {
     $core.Iterable<PluginLinkRuleInfo>? links,
     $core.String? iconAssetPath,
     ImportedPluginOrigin? origin,
+    MarketPluginOrigin? marketOrigin,
   }) {
     final result = PluginInfo._();
     if (pluginId != null) result.pluginId = pluginId;
@@ -1262,6 +1263,7 @@ class PluginInfo extends $pb.GeneratedMessage {
     if (links != null) result.links.addAll(links);
     if (iconAssetPath != null) result.iconAssetPath = iconAssetPath;
     if (origin != null) result.origin = origin;
+    if (marketOrigin != null) result.marketOrigin = marketOrigin;
     return result;
   }
 
@@ -1306,6 +1308,8 @@ class PluginInfo extends $pb.GeneratedMessage {
     ..aOS(20, _omitFieldNames ? '' : 'iconAssetPath')
     ..aOM<ImportedPluginOrigin>(21, _omitFieldNames ? '' : 'origin',
         subBuilder: ImportedPluginOrigin.$_createMessage)
+    ..aOM<MarketPluginOrigin>(22, _omitFieldNames ? '' : 'marketOrigin',
+        subBuilder: MarketPluginOrigin.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1484,6 +1488,17 @@ class PluginInfo extends $pb.GeneratedMessage {
   void clearOrigin() => $_clearField(21);
   @$pb.TagNumber(21)
   ImportedPluginOrigin ensureOrigin() => $_ensure(20);
+
+  @$pb.TagNumber(22)
+  MarketPluginOrigin get marketOrigin => $_getN(21);
+  @$pb.TagNumber(22)
+  set marketOrigin(MarketPluginOrigin value) => $_setField(22, value);
+  @$pb.TagNumber(22)
+  $core.bool hasMarketOrigin() => $_has(21);
+  @$pb.TagNumber(22)
+  void clearMarketOrigin() => $_clearField(22);
+  @$pb.TagNumber(22)
+  MarketPluginOrigin ensureMarketOrigin() => $_ensure(21);
 }
 
 class ListPluginsRequest extends $pb.GeneratedMessage {
@@ -5635,6 +5650,2755 @@ class BrowserImportCookiesResponse extends $pb.GeneratedMessage {
   $core.bool hasSkippedCount() => $_has(1);
   @$pb.TagNumber(2)
   void clearSkippedCount() => $_clearField(2);
+}
+
+class MarketPluginOrigin extends $pb.GeneratedMessage {
+  factory MarketPluginOrigin({
+    $core.String? sourceId,
+    $core.String? listingId,
+    $core.String? section,
+    $core.String? kind,
+    $core.String? installedVersion,
+    $core.String? artifactTarget,
+    $core.String? artifactSha256,
+    $core.String? trustTier,
+    $core.String? installedAt,
+  }) {
+    final result = MarketPluginOrigin._();
+    if (sourceId != null) result.sourceId = sourceId;
+    if (listingId != null) result.listingId = listingId;
+    if (section != null) result.section = section;
+    if (kind != null) result.kind = kind;
+    if (installedVersion != null) result.installedVersion = installedVersion;
+    if (artifactTarget != null) result.artifactTarget = artifactTarget;
+    if (artifactSha256 != null) result.artifactSha256 = artifactSha256;
+    if (trustTier != null) result.trustTier = trustTier;
+    if (installedAt != null) result.installedAt = installedAt;
+    return result;
+  }
+
+  MarketPluginOrigin._();
+
+  factory MarketPluginOrigin.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketPluginOrigin()..mergeFromBuffer(data, registry);
+  factory MarketPluginOrigin.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketPluginOrigin()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MarketPluginOrigin',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: MarketPluginOrigin.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sourceId')
+    ..aOS(2, _omitFieldNames ? '' : 'listingId')
+    ..aOS(3, _omitFieldNames ? '' : 'section')
+    ..aOS(4, _omitFieldNames ? '' : 'kind')
+    ..aOS(5, _omitFieldNames ? '' : 'installedVersion')
+    ..aOS(6, _omitFieldNames ? '' : 'artifactTarget')
+    ..aOS(7, _omitFieldNames ? '' : 'artifactSha256')
+    ..aOS(8, _omitFieldNames ? '' : 'trustTier')
+    ..aOS(9, _omitFieldNames ? '' : 'installedAt')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketPluginOrigin clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketPluginOrigin copyWith(void Function(MarketPluginOrigin) updates) =>
+      super.copyWith((message) => updates(message as MarketPluginOrigin))
+          as MarketPluginOrigin;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MarketPluginOrigin() / MarketPluginOrigin.new instead')
+  static MarketPluginOrigin create() => MarketPluginOrigin._();
+  static $pb.GeneratedMessage $_createMessage() => MarketPluginOrigin._();
+  @$core.override
+  MarketPluginOrigin createEmptyInstance() => MarketPluginOrigin._();
+  @$core.pragma('dart2js:noInline')
+  static MarketPluginOrigin getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MarketPluginOrigin>(
+          MarketPluginOrigin.$_createMessage);
+  static MarketPluginOrigin? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sourceId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sourceId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSourceId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSourceId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get listingId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set listingId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasListingId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearListingId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get section => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set section($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSection() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSection() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get kind => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set kind($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasKind() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearKind() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get installedVersion => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set installedVersion($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasInstalledVersion() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearInstalledVersion() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get artifactTarget => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set artifactTarget($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasArtifactTarget() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearArtifactTarget() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get artifactSha256 => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set artifactSha256($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasArtifactSha256() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearArtifactSha256() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get trustTier => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set trustTier($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasTrustTier() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearTrustTier() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get installedAt => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set installedAt($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasInstalledAt() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearInstalledAt() => $_clearField(9);
+}
+
+class MarketSourceInfo extends $pb.GeneratedMessage {
+  factory MarketSourceInfo({
+    $core.String? id,
+    $core.String? name,
+    $core.String? kind,
+    $core.String? url,
+    $core.bool? enabled,
+    $core.bool? builtin,
+    $core.Iterable<$core.String>? pinnedPubkeys,
+    $core.bool? authConfigured,
+    $core.int? itemCount,
+    $fixnum.Int64? lastSyncedUnixMs,
+    $core.String? lastError,
+  }) {
+    final result = MarketSourceInfo._();
+    if (id != null) result.id = id;
+    if (name != null) result.name = name;
+    if (kind != null) result.kind = kind;
+    if (url != null) result.url = url;
+    if (enabled != null) result.enabled = enabled;
+    if (builtin != null) result.builtin = builtin;
+    if (pinnedPubkeys != null) result.pinnedPubkeys.addAll(pinnedPubkeys);
+    if (authConfigured != null) result.authConfigured = authConfigured;
+    if (itemCount != null) result.itemCount = itemCount;
+    if (lastSyncedUnixMs != null) result.lastSyncedUnixMs = lastSyncedUnixMs;
+    if (lastError != null) result.lastError = lastError;
+    return result;
+  }
+
+  MarketSourceInfo._();
+
+  factory MarketSourceInfo.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketSourceInfo()..mergeFromBuffer(data, registry);
+  factory MarketSourceInfo.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketSourceInfo()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MarketSourceInfo',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: MarketSourceInfo.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..aOS(2, _omitFieldNames ? '' : 'name')
+    ..aOS(3, _omitFieldNames ? '' : 'kind')
+    ..aOS(4, _omitFieldNames ? '' : 'url')
+    ..aOB(5, _omitFieldNames ? '' : 'enabled')
+    ..aOB(6, _omitFieldNames ? '' : 'builtin')
+    ..pPS(7, _omitFieldNames ? '' : 'pinnedPubkeys')
+    ..aOB(8, _omitFieldNames ? '' : 'authConfigured')
+    ..aI(9, _omitFieldNames ? '' : 'itemCount', fieldType: $pb.PbFieldType.OU3)
+    ..aInt64(10, _omitFieldNames ? '' : 'lastSyncedUnixMs')
+    ..aOS(11, _omitFieldNames ? '' : 'lastError')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketSourceInfo clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketSourceInfo copyWith(void Function(MarketSourceInfo) updates) =>
+      super.copyWith((message) => updates(message as MarketSourceInfo))
+          as MarketSourceInfo;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MarketSourceInfo() / MarketSourceInfo.new instead')
+  static MarketSourceInfo create() => MarketSourceInfo._();
+  static $pb.GeneratedMessage $_createMessage() => MarketSourceInfo._();
+  @$core.override
+  MarketSourceInfo createEmptyInstance() => MarketSourceInfo._();
+  @$core.pragma('dart2js:noInline')
+  static MarketSourceInfo getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<MarketSourceInfo>(
+          MarketSourceInfo.$_createMessage);
+  static MarketSourceInfo? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get name => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set name($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearName() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get kind => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set kind($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasKind() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearKind() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get url => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set url($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasUrl() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearUrl() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get enabled => $_getBF(4);
+  @$pb.TagNumber(5)
+  set enabled($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasEnabled() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearEnabled() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get builtin => $_getBF(5);
+  @$pb.TagNumber(6)
+  set builtin($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasBuiltin() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearBuiltin() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $pb.PbList<$core.String> get pinnedPubkeys => $_getList(6);
+
+  @$pb.TagNumber(8)
+  $core.bool get authConfigured => $_getBF(7);
+  @$pb.TagNumber(8)
+  set authConfigured($core.bool value) => $_setBool(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasAuthConfigured() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearAuthConfigured() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.int get itemCount => $_getIZ(8);
+  @$pb.TagNumber(9)
+  set itemCount($core.int value) => $_setUnsignedInt32(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasItemCount() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearItemCount() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $fixnum.Int64 get lastSyncedUnixMs => $_getI64(9);
+  @$pb.TagNumber(10)
+  set lastSyncedUnixMs($fixnum.Int64 value) => $_setInt64(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasLastSyncedUnixMs() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearLastSyncedUnixMs() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.String get lastError => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set lastError($core.String value) => $_setString(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasLastError() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearLastError() => $_clearField(11);
+}
+
+class ListMarketSourcesRequest extends $pb.GeneratedMessage {
+  factory ListMarketSourcesRequest({
+    $core.bool? refresh,
+  }) {
+    final result = ListMarketSourcesRequest._();
+    if (refresh != null) result.refresh = refresh;
+    return result;
+  }
+
+  ListMarketSourcesRequest._();
+
+  factory ListMarketSourcesRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListMarketSourcesRequest()..mergeFromBuffer(data, registry);
+  factory ListMarketSourcesRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListMarketSourcesRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListMarketSourcesRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ListMarketSourcesRequest.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'refresh')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListMarketSourcesRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListMarketSourcesRequest copyWith(
+          void Function(ListMarketSourcesRequest) updates) =>
+      super.copyWith((message) => updates(message as ListMarketSourcesRequest))
+          as ListMarketSourcesRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListMarketSourcesRequest() / ListMarketSourcesRequest.new instead')
+  static ListMarketSourcesRequest create() => ListMarketSourcesRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ListMarketSourcesRequest._();
+  @$core.override
+  ListMarketSourcesRequest createEmptyInstance() =>
+      ListMarketSourcesRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ListMarketSourcesRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListMarketSourcesRequest>(
+          ListMarketSourcesRequest.$_createMessage);
+  static ListMarketSourcesRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get refresh => $_getBF(0);
+  @$pb.TagNumber(1)
+  set refresh($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRefresh() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRefresh() => $_clearField(1);
+}
+
+class ListMarketSourcesResponse extends $pb.GeneratedMessage {
+  factory ListMarketSourcesResponse({
+    $core.Iterable<MarketSourceInfo>? sources,
+  }) {
+    final result = ListMarketSourcesResponse._();
+    if (sources != null) result.sources.addAll(sources);
+    return result;
+  }
+
+  ListMarketSourcesResponse._();
+
+  factory ListMarketSourcesResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListMarketSourcesResponse()..mergeFromBuffer(data, registry);
+  factory ListMarketSourcesResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListMarketSourcesResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListMarketSourcesResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ListMarketSourcesResponse.$_createMessage)
+    ..pPM<MarketSourceInfo>(1, _omitFieldNames ? '' : 'sources',
+        subBuilder: MarketSourceInfo.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListMarketSourcesResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListMarketSourcesResponse copyWith(
+          void Function(ListMarketSourcesResponse) updates) =>
+      super.copyWith((message) => updates(message as ListMarketSourcesResponse))
+          as ListMarketSourcesResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListMarketSourcesResponse() / ListMarketSourcesResponse.new instead')
+  static ListMarketSourcesResponse create() => ListMarketSourcesResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ListMarketSourcesResponse._();
+  @$core.override
+  ListMarketSourcesResponse createEmptyInstance() =>
+      ListMarketSourcesResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ListMarketSourcesResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListMarketSourcesResponse>(
+          ListMarketSourcesResponse.$_createMessage);
+  static ListMarketSourcesResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<MarketSourceInfo> get sources => $_getList(0);
+}
+
+class UpsertMarketSourceRequest extends $pb.GeneratedMessage {
+  factory UpsertMarketSourceRequest({
+    $core.String? id,
+    $core.String? name,
+    $core.String? kind,
+    $core.String? url,
+    $core.bool? enabled,
+    $core.Iterable<$core.String>? pinnedPubkeys,
+    $core.String? authToken,
+    $core.bool? clearAuth,
+  }) {
+    final result = UpsertMarketSourceRequest._();
+    if (id != null) result.id = id;
+    if (name != null) result.name = name;
+    if (kind != null) result.kind = kind;
+    if (url != null) result.url = url;
+    if (enabled != null) result.enabled = enabled;
+    if (pinnedPubkeys != null) result.pinnedPubkeys.addAll(pinnedPubkeys);
+    if (authToken != null) result.authToken = authToken;
+    if (clearAuth != null) result.clearAuth = clearAuth;
+    return result;
+  }
+
+  UpsertMarketSourceRequest._();
+
+  factory UpsertMarketSourceRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UpsertMarketSourceRequest()..mergeFromBuffer(data, registry);
+  factory UpsertMarketSourceRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UpsertMarketSourceRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'UpsertMarketSourceRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: UpsertMarketSourceRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..aOS(2, _omitFieldNames ? '' : 'name')
+    ..aOS(3, _omitFieldNames ? '' : 'kind')
+    ..aOS(4, _omitFieldNames ? '' : 'url')
+    ..aOB(5, _omitFieldNames ? '' : 'enabled')
+    ..pPS(6, _omitFieldNames ? '' : 'pinnedPubkeys')
+    ..aOS(7, _omitFieldNames ? '' : 'authToken')
+    ..aOB(8, _omitFieldNames ? '' : 'clearAuth')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UpsertMarketSourceRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UpsertMarketSourceRequest copyWith(
+          void Function(UpsertMarketSourceRequest) updates) =>
+      super.copyWith((message) => updates(message as UpsertMarketSourceRequest))
+          as UpsertMarketSourceRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UpsertMarketSourceRequest() / UpsertMarketSourceRequest.new instead')
+  static UpsertMarketSourceRequest create() => UpsertMarketSourceRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      UpsertMarketSourceRequest._();
+  @$core.override
+  UpsertMarketSourceRequest createEmptyInstance() =>
+      UpsertMarketSourceRequest._();
+  @$core.pragma('dart2js:noInline')
+  static UpsertMarketSourceRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<UpsertMarketSourceRequest>(
+          UpsertMarketSourceRequest.$_createMessage);
+  static UpsertMarketSourceRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get name => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set name($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearName() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get kind => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set kind($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasKind() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearKind() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get url => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set url($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasUrl() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearUrl() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get enabled => $_getBF(4);
+  @$pb.TagNumber(5)
+  set enabled($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasEnabled() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearEnabled() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $pb.PbList<$core.String> get pinnedPubkeys => $_getList(5);
+
+  @$pb.TagNumber(7)
+  $core.String get authToken => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set authToken($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasAuthToken() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearAuthToken() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.bool get clearAuth => $_getBF(7);
+  @$pb.TagNumber(8)
+  set clearAuth($core.bool value) => $_setBool(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasClearAuth() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearClearAuth() => $_clearField(8);
+}
+
+class UpsertMarketSourceResponse extends $pb.GeneratedMessage {
+  factory UpsertMarketSourceResponse({
+    MarketSourceInfo? source,
+  }) {
+    final result = UpsertMarketSourceResponse._();
+    if (source != null) result.source = source;
+    return result;
+  }
+
+  UpsertMarketSourceResponse._();
+
+  factory UpsertMarketSourceResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UpsertMarketSourceResponse()..mergeFromBuffer(data, registry);
+  factory UpsertMarketSourceResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UpsertMarketSourceResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'UpsertMarketSourceResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: UpsertMarketSourceResponse.$_createMessage)
+    ..aOM<MarketSourceInfo>(1, _omitFieldNames ? '' : 'source',
+        subBuilder: MarketSourceInfo.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UpsertMarketSourceResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UpsertMarketSourceResponse copyWith(
+          void Function(UpsertMarketSourceResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as UpsertMarketSourceResponse))
+          as UpsertMarketSourceResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UpsertMarketSourceResponse() / UpsertMarketSourceResponse.new instead')
+  static UpsertMarketSourceResponse create() => UpsertMarketSourceResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      UpsertMarketSourceResponse._();
+  @$core.override
+  UpsertMarketSourceResponse createEmptyInstance() =>
+      UpsertMarketSourceResponse._();
+  @$core.pragma('dart2js:noInline')
+  static UpsertMarketSourceResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<UpsertMarketSourceResponse>(
+          UpsertMarketSourceResponse.$_createMessage);
+  static UpsertMarketSourceResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  MarketSourceInfo get source => $_getN(0);
+  @$pb.TagNumber(1)
+  set source(MarketSourceInfo value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSource() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSource() => $_clearField(1);
+  @$pb.TagNumber(1)
+  MarketSourceInfo ensureSource() => $_ensure(0);
+}
+
+class RemoveMarketSourceRequest extends $pb.GeneratedMessage {
+  factory RemoveMarketSourceRequest({
+    $core.String? id,
+  }) {
+    final result = RemoveMarketSourceRequest._();
+    if (id != null) result.id = id;
+    return result;
+  }
+
+  RemoveMarketSourceRequest._();
+
+  factory RemoveMarketSourceRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RemoveMarketSourceRequest()..mergeFromBuffer(data, registry);
+  factory RemoveMarketSourceRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RemoveMarketSourceRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RemoveMarketSourceRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RemoveMarketSourceRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemoveMarketSourceRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemoveMarketSourceRequest copyWith(
+          void Function(RemoveMarketSourceRequest) updates) =>
+      super.copyWith((message) => updates(message as RemoveMarketSourceRequest))
+          as RemoveMarketSourceRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RemoveMarketSourceRequest() / RemoveMarketSourceRequest.new instead')
+  static RemoveMarketSourceRequest create() => RemoveMarketSourceRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      RemoveMarketSourceRequest._();
+  @$core.override
+  RemoveMarketSourceRequest createEmptyInstance() =>
+      RemoveMarketSourceRequest._();
+  @$core.pragma('dart2js:noInline')
+  static RemoveMarketSourceRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RemoveMarketSourceRequest>(
+          RemoveMarketSourceRequest.$_createMessage);
+  static RemoveMarketSourceRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+}
+
+class RemoveMarketSourceResponse extends $pb.GeneratedMessage {
+  factory RemoveMarketSourceResponse({
+    $core.bool? removed,
+    $core.String? id,
+  }) {
+    final result = RemoveMarketSourceResponse._();
+    if (removed != null) result.removed = removed;
+    if (id != null) result.id = id;
+    return result;
+  }
+
+  RemoveMarketSourceResponse._();
+
+  factory RemoveMarketSourceResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RemoveMarketSourceResponse()..mergeFromBuffer(data, registry);
+  factory RemoveMarketSourceResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RemoveMarketSourceResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RemoveMarketSourceResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RemoveMarketSourceResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'removed')
+    ..aOS(2, _omitFieldNames ? '' : 'id')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemoveMarketSourceResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RemoveMarketSourceResponse copyWith(
+          void Function(RemoveMarketSourceResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as RemoveMarketSourceResponse))
+          as RemoveMarketSourceResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RemoveMarketSourceResponse() / RemoveMarketSourceResponse.new instead')
+  static RemoveMarketSourceResponse create() => RemoveMarketSourceResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      RemoveMarketSourceResponse._();
+  @$core.override
+  RemoveMarketSourceResponse createEmptyInstance() =>
+      RemoveMarketSourceResponse._();
+  @$core.pragma('dart2js:noInline')
+  static RemoveMarketSourceResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RemoveMarketSourceResponse>(
+          RemoveMarketSourceResponse.$_createMessage);
+  static RemoveMarketSourceResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get removed => $_getBF(0);
+  @$pb.TagNumber(1)
+  set removed($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRemoved() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRemoved() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get id => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set id($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearId() => $_clearField(2);
+}
+
+class MarketListingSummary extends $pb.GeneratedMessage {
+  factory MarketListingSummary({
+    $core.String? sourceId,
+    $core.String? listingId,
+    $core.String? section,
+    $core.String? kind,
+    $core.String? displayName,
+    $core.String? summary,
+    $core.String? author,
+    $core.Iterable<$core.String>? categories,
+    $core.Iterable<$core.String>? tags,
+    $core.String? trustTier,
+    $core.String? verificationBadge,
+    $core.String? latestVersion,
+    $core.String? iconUrl,
+    $core.bool? installed,
+    $core.String? installedPluginId,
+    $core.String? installedVersion,
+    $core.bool? updateAvailable,
+    $core.bool? yanked,
+    $core.bool? compatOk,
+    $core.String? compatNote,
+    $core.String? updatedAt,
+  }) {
+    final result = MarketListingSummary._();
+    if (sourceId != null) result.sourceId = sourceId;
+    if (listingId != null) result.listingId = listingId;
+    if (section != null) result.section = section;
+    if (kind != null) result.kind = kind;
+    if (displayName != null) result.displayName = displayName;
+    if (summary != null) result.summary = summary;
+    if (author != null) result.author = author;
+    if (categories != null) result.categories.addAll(categories);
+    if (tags != null) result.tags.addAll(tags);
+    if (trustTier != null) result.trustTier = trustTier;
+    if (verificationBadge != null) result.verificationBadge = verificationBadge;
+    if (latestVersion != null) result.latestVersion = latestVersion;
+    if (iconUrl != null) result.iconUrl = iconUrl;
+    if (installed != null) result.installed = installed;
+    if (installedPluginId != null) result.installedPluginId = installedPluginId;
+    if (installedVersion != null) result.installedVersion = installedVersion;
+    if (updateAvailable != null) result.updateAvailable = updateAvailable;
+    if (yanked != null) result.yanked = yanked;
+    if (compatOk != null) result.compatOk = compatOk;
+    if (compatNote != null) result.compatNote = compatNote;
+    if (updatedAt != null) result.updatedAt = updatedAt;
+    return result;
+  }
+
+  MarketListingSummary._();
+
+  factory MarketListingSummary.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketListingSummary()..mergeFromBuffer(data, registry);
+  factory MarketListingSummary.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketListingSummary()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MarketListingSummary',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: MarketListingSummary.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sourceId')
+    ..aOS(2, _omitFieldNames ? '' : 'listingId')
+    ..aOS(3, _omitFieldNames ? '' : 'section')
+    ..aOS(4, _omitFieldNames ? '' : 'kind')
+    ..aOS(5, _omitFieldNames ? '' : 'displayName')
+    ..aOS(6, _omitFieldNames ? '' : 'summary')
+    ..aOS(7, _omitFieldNames ? '' : 'author')
+    ..pPS(8, _omitFieldNames ? '' : 'categories')
+    ..pPS(9, _omitFieldNames ? '' : 'tags')
+    ..aOS(10, _omitFieldNames ? '' : 'trustTier')
+    ..aOS(11, _omitFieldNames ? '' : 'verificationBadge')
+    ..aOS(12, _omitFieldNames ? '' : 'latestVersion')
+    ..aOS(13, _omitFieldNames ? '' : 'iconUrl')
+    ..aOB(14, _omitFieldNames ? '' : 'installed')
+    ..aOS(15, _omitFieldNames ? '' : 'installedPluginId')
+    ..aOS(16, _omitFieldNames ? '' : 'installedVersion')
+    ..aOB(17, _omitFieldNames ? '' : 'updateAvailable')
+    ..aOB(18, _omitFieldNames ? '' : 'yanked')
+    ..aOB(19, _omitFieldNames ? '' : 'compatOk')
+    ..aOS(20, _omitFieldNames ? '' : 'compatNote')
+    ..aOS(21, _omitFieldNames ? '' : 'updatedAt')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketListingSummary clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketListingSummary copyWith(void Function(MarketListingSummary) updates) =>
+      super.copyWith((message) => updates(message as MarketListingSummary))
+          as MarketListingSummary;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use MarketListingSummary() / MarketListingSummary.new instead')
+  static MarketListingSummary create() => MarketListingSummary._();
+  static $pb.GeneratedMessage $_createMessage() => MarketListingSummary._();
+  @$core.override
+  MarketListingSummary createEmptyInstance() => MarketListingSummary._();
+  @$core.pragma('dart2js:noInline')
+  static MarketListingSummary getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MarketListingSummary>(
+          MarketListingSummary.$_createMessage);
+  static MarketListingSummary? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sourceId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sourceId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSourceId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSourceId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get listingId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set listingId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasListingId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearListingId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get section => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set section($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSection() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSection() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get kind => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set kind($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasKind() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearKind() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get displayName => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set displayName($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasDisplayName() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearDisplayName() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get summary => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set summary($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasSummary() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearSummary() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get author => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set author($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasAuthor() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearAuthor() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $pb.PbList<$core.String> get categories => $_getList(7);
+
+  @$pb.TagNumber(9)
+  $pb.PbList<$core.String> get tags => $_getList(8);
+
+  @$pb.TagNumber(10)
+  $core.String get trustTier => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set trustTier($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasTrustTier() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearTrustTier() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.String get verificationBadge => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set verificationBadge($core.String value) => $_setString(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasVerificationBadge() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearVerificationBadge() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.String get latestVersion => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set latestVersion($core.String value) => $_setString(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasLatestVersion() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearLatestVersion() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.String get iconUrl => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set iconUrl($core.String value) => $_setString(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasIconUrl() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearIconUrl() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.bool get installed => $_getBF(13);
+  @$pb.TagNumber(14)
+  set installed($core.bool value) => $_setBool(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasInstalled() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearInstalled() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.String get installedPluginId => $_getSZ(14);
+  @$pb.TagNumber(15)
+  set installedPluginId($core.String value) => $_setString(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasInstalledPluginId() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearInstalledPluginId() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  $core.String get installedVersion => $_getSZ(15);
+  @$pb.TagNumber(16)
+  set installedVersion($core.String value) => $_setString(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasInstalledVersion() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearInstalledVersion() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $core.bool get updateAvailable => $_getBF(16);
+  @$pb.TagNumber(17)
+  set updateAvailable($core.bool value) => $_setBool(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasUpdateAvailable() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearUpdateAvailable() => $_clearField(17);
+
+  @$pb.TagNumber(18)
+  $core.bool get yanked => $_getBF(17);
+  @$pb.TagNumber(18)
+  set yanked($core.bool value) => $_setBool(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasYanked() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearYanked() => $_clearField(18);
+
+  @$pb.TagNumber(19)
+  $core.bool get compatOk => $_getBF(18);
+  @$pb.TagNumber(19)
+  set compatOk($core.bool value) => $_setBool(18, value);
+  @$pb.TagNumber(19)
+  $core.bool hasCompatOk() => $_has(18);
+  @$pb.TagNumber(19)
+  void clearCompatOk() => $_clearField(19);
+
+  @$pb.TagNumber(20)
+  $core.String get compatNote => $_getSZ(19);
+  @$pb.TagNumber(20)
+  set compatNote($core.String value) => $_setString(19, value);
+  @$pb.TagNumber(20)
+  $core.bool hasCompatNote() => $_has(19);
+  @$pb.TagNumber(20)
+  void clearCompatNote() => $_clearField(20);
+
+  @$pb.TagNumber(21)
+  $core.String get updatedAt => $_getSZ(20);
+  @$pb.TagNumber(21)
+  set updatedAt($core.String value) => $_setString(20, value);
+  @$pb.TagNumber(21)
+  $core.bool hasUpdatedAt() => $_has(20);
+  @$pb.TagNumber(21)
+  void clearUpdatedAt() => $_clearField(21);
+}
+
+class MarketArtifactSpec extends $pb.GeneratedMessage {
+  factory MarketArtifactSpec({
+    $core.String? target,
+    $core.String? format,
+    $core.String? url,
+    $core.String? sha256,
+    $fixnum.Int64? sizeBytes,
+    $core.String? mirrorUrl,
+  }) {
+    final result = MarketArtifactSpec._();
+    if (target != null) result.target = target;
+    if (format != null) result.format = format;
+    if (url != null) result.url = url;
+    if (sha256 != null) result.sha256 = sha256;
+    if (sizeBytes != null) result.sizeBytes = sizeBytes;
+    if (mirrorUrl != null) result.mirrorUrl = mirrorUrl;
+    return result;
+  }
+
+  MarketArtifactSpec._();
+
+  factory MarketArtifactSpec.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketArtifactSpec()..mergeFromBuffer(data, registry);
+  factory MarketArtifactSpec.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketArtifactSpec()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MarketArtifactSpec',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: MarketArtifactSpec.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'target')
+    ..aOS(2, _omitFieldNames ? '' : 'format')
+    ..aOS(3, _omitFieldNames ? '' : 'url')
+    ..aOS(4, _omitFieldNames ? '' : 'sha256')
+    ..a<$fixnum.Int64>(
+        5, _omitFieldNames ? '' : 'sizeBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOS(6, _omitFieldNames ? '' : 'mirrorUrl')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketArtifactSpec clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketArtifactSpec copyWith(void Function(MarketArtifactSpec) updates) =>
+      super.copyWith((message) => updates(message as MarketArtifactSpec))
+          as MarketArtifactSpec;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MarketArtifactSpec() / MarketArtifactSpec.new instead')
+  static MarketArtifactSpec create() => MarketArtifactSpec._();
+  static $pb.GeneratedMessage $_createMessage() => MarketArtifactSpec._();
+  @$core.override
+  MarketArtifactSpec createEmptyInstance() => MarketArtifactSpec._();
+  @$core.pragma('dart2js:noInline')
+  static MarketArtifactSpec getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MarketArtifactSpec>(
+          MarketArtifactSpec.$_createMessage);
+  static MarketArtifactSpec? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get target => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set target($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTarget() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTarget() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get format => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set format($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasFormat() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearFormat() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get url => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set url($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasUrl() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearUrl() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get sha256 => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set sha256($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasSha256() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearSha256() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $fixnum.Int64 get sizeBytes => $_getI64(4);
+  @$pb.TagNumber(5)
+  set sizeBytes($fixnum.Int64 value) => $_setInt64(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSizeBytes() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSizeBytes() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get mirrorUrl => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set mirrorUrl($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasMirrorUrl() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearMirrorUrl() => $_clearField(6);
+}
+
+class MarketVersionSpec extends $pb.GeneratedMessage {
+  factory MarketVersionSpec({
+    $core.String? version,
+    $core.String? publishedAt,
+    $core.String? releaseNotes,
+    $core.String? status,
+    $core.String? minDaemonVersion,
+    $core.int? minPluginProtocol,
+    $core.Iterable<MarketArtifactSpec>? artifacts,
+  }) {
+    final result = MarketVersionSpec._();
+    if (version != null) result.version = version;
+    if (publishedAt != null) result.publishedAt = publishedAt;
+    if (releaseNotes != null) result.releaseNotes = releaseNotes;
+    if (status != null) result.status = status;
+    if (minDaemonVersion != null) result.minDaemonVersion = minDaemonVersion;
+    if (minPluginProtocol != null) result.minPluginProtocol = minPluginProtocol;
+    if (artifacts != null) result.artifacts.addAll(artifacts);
+    return result;
+  }
+
+  MarketVersionSpec._();
+
+  factory MarketVersionSpec.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketVersionSpec()..mergeFromBuffer(data, registry);
+  factory MarketVersionSpec.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketVersionSpec()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MarketVersionSpec',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: MarketVersionSpec.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'version')
+    ..aOS(2, _omitFieldNames ? '' : 'publishedAt')
+    ..aOS(3, _omitFieldNames ? '' : 'releaseNotes')
+    ..aOS(4, _omitFieldNames ? '' : 'status')
+    ..aOS(5, _omitFieldNames ? '' : 'minDaemonVersion')
+    ..aI(6, _omitFieldNames ? '' : 'minPluginProtocol',
+        fieldType: $pb.PbFieldType.OU3)
+    ..pPM<MarketArtifactSpec>(7, _omitFieldNames ? '' : 'artifacts',
+        subBuilder: MarketArtifactSpec.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketVersionSpec clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketVersionSpec copyWith(void Function(MarketVersionSpec) updates) =>
+      super.copyWith((message) => updates(message as MarketVersionSpec))
+          as MarketVersionSpec;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MarketVersionSpec() / MarketVersionSpec.new instead')
+  static MarketVersionSpec create() => MarketVersionSpec._();
+  static $pb.GeneratedMessage $_createMessage() => MarketVersionSpec._();
+  @$core.override
+  MarketVersionSpec createEmptyInstance() => MarketVersionSpec._();
+  @$core.pragma('dart2js:noInline')
+  static MarketVersionSpec getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<MarketVersionSpec>(
+          MarketVersionSpec.$_createMessage);
+  static MarketVersionSpec? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get version => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set version($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasVersion() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearVersion() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get publishedAt => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set publishedAt($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPublishedAt() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPublishedAt() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get releaseNotes => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set releaseNotes($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasReleaseNotes() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearReleaseNotes() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get status => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set status($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasStatus() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearStatus() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get minDaemonVersion => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set minDaemonVersion($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasMinDaemonVersion() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearMinDaemonVersion() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get minPluginProtocol => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set minPluginProtocol($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasMinPluginProtocol() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearMinPluginProtocol() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $pb.PbList<MarketArtifactSpec> get artifacts => $_getList(6);
+}
+
+class MarketListingDetail extends $pb.GeneratedMessage {
+  factory MarketListingDetail({
+    MarketListingSummary? summary,
+    $core.String? overviewMarkdown,
+    $core.String? license,
+    $core.String? homepage,
+    $core.String? repository,
+    $core.Iterable<$core.String>? abilitiesProvides,
+    $core.Iterable<$core.String>? abilitiesUses,
+    $core.Iterable<$core.String>? permissions,
+    $core.Iterable<MarketVersionSpec>? versions,
+    $core.Iterable<ExternalMcpServerPreview>? mcpServers,
+    $core.Iterable<ImportEnvRequirement>? envRequirements,
+    $core.String? advisorySeverity,
+    $core.String? advisoryReason,
+  }) {
+    final result = MarketListingDetail._();
+    if (summary != null) result.summary = summary;
+    if (overviewMarkdown != null) result.overviewMarkdown = overviewMarkdown;
+    if (license != null) result.license = license;
+    if (homepage != null) result.homepage = homepage;
+    if (repository != null) result.repository = repository;
+    if (abilitiesProvides != null)
+      result.abilitiesProvides.addAll(abilitiesProvides);
+    if (abilitiesUses != null) result.abilitiesUses.addAll(abilitiesUses);
+    if (permissions != null) result.permissions.addAll(permissions);
+    if (versions != null) result.versions.addAll(versions);
+    if (mcpServers != null) result.mcpServers.addAll(mcpServers);
+    if (envRequirements != null) result.envRequirements.addAll(envRequirements);
+    if (advisorySeverity != null) result.advisorySeverity = advisorySeverity;
+    if (advisoryReason != null) result.advisoryReason = advisoryReason;
+    return result;
+  }
+
+  MarketListingDetail._();
+
+  factory MarketListingDetail.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketListingDetail()..mergeFromBuffer(data, registry);
+  factory MarketListingDetail.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketListingDetail()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MarketListingDetail',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: MarketListingDetail.$_createMessage)
+    ..aOM<MarketListingSummary>(1, _omitFieldNames ? '' : 'summary',
+        subBuilder: MarketListingSummary.$_createMessage)
+    ..aOS(2, _omitFieldNames ? '' : 'overviewMarkdown')
+    ..aOS(3, _omitFieldNames ? '' : 'license')
+    ..aOS(4, _omitFieldNames ? '' : 'homepage')
+    ..aOS(5, _omitFieldNames ? '' : 'repository')
+    ..pPS(6, _omitFieldNames ? '' : 'abilitiesProvides')
+    ..pPS(7, _omitFieldNames ? '' : 'abilitiesUses')
+    ..pPS(8, _omitFieldNames ? '' : 'permissions')
+    ..pPM<MarketVersionSpec>(9, _omitFieldNames ? '' : 'versions',
+        subBuilder: MarketVersionSpec.$_createMessage)
+    ..pPM<ExternalMcpServerPreview>(10, _omitFieldNames ? '' : 'mcpServers',
+        subBuilder: ExternalMcpServerPreview.$_createMessage)
+    ..pPM<ImportEnvRequirement>(11, _omitFieldNames ? '' : 'envRequirements',
+        subBuilder: ImportEnvRequirement.$_createMessage)
+    ..aOS(12, _omitFieldNames ? '' : 'advisorySeverity')
+    ..aOS(13, _omitFieldNames ? '' : 'advisoryReason')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketListingDetail clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketListingDetail copyWith(void Function(MarketListingDetail) updates) =>
+      super.copyWith((message) => updates(message as MarketListingDetail))
+          as MarketListingDetail;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use MarketListingDetail() / MarketListingDetail.new instead')
+  static MarketListingDetail create() => MarketListingDetail._();
+  static $pb.GeneratedMessage $_createMessage() => MarketListingDetail._();
+  @$core.override
+  MarketListingDetail createEmptyInstance() => MarketListingDetail._();
+  @$core.pragma('dart2js:noInline')
+  static MarketListingDetail getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MarketListingDetail>(
+          MarketListingDetail.$_createMessage);
+  static MarketListingDetail? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  MarketListingSummary get summary => $_getN(0);
+  @$pb.TagNumber(1)
+  set summary(MarketListingSummary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSummary() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSummary() => $_clearField(1);
+  @$pb.TagNumber(1)
+  MarketListingSummary ensureSummary() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $core.String get overviewMarkdown => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set overviewMarkdown($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasOverviewMarkdown() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearOverviewMarkdown() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get license => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set license($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasLicense() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearLicense() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get homepage => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set homepage($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasHomepage() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearHomepage() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get repository => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set repository($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasRepository() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearRepository() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $pb.PbList<$core.String> get abilitiesProvides => $_getList(5);
+
+  @$pb.TagNumber(7)
+  $pb.PbList<$core.String> get abilitiesUses => $_getList(6);
+
+  @$pb.TagNumber(8)
+  $pb.PbList<$core.String> get permissions => $_getList(7);
+
+  @$pb.TagNumber(9)
+  $pb.PbList<MarketVersionSpec> get versions => $_getList(8);
+
+  @$pb.TagNumber(10)
+  $pb.PbList<ExternalMcpServerPreview> get mcpServers => $_getList(9);
+
+  @$pb.TagNumber(11)
+  $pb.PbList<ImportEnvRequirement> get envRequirements => $_getList(10);
+
+  @$pb.TagNumber(12)
+  $core.String get advisorySeverity => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set advisorySeverity($core.String value) => $_setString(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasAdvisorySeverity() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearAdvisorySeverity() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.String get advisoryReason => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set advisoryReason($core.String value) => $_setString(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasAdvisoryReason() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearAdvisoryReason() => $_clearField(13);
+}
+
+class SearchMarketRequest extends $pb.GeneratedMessage {
+  factory SearchMarketRequest({
+    $core.String? sourceId,
+    $core.String? section,
+    $core.String? kind,
+    $core.String? trustTier,
+    $core.String? verificationBadge,
+    $core.String? category,
+    $core.String? query,
+    $core.String? sort,
+    $core.String? cursor,
+    $core.int? limit,
+  }) {
+    final result = SearchMarketRequest._();
+    if (sourceId != null) result.sourceId = sourceId;
+    if (section != null) result.section = section;
+    if (kind != null) result.kind = kind;
+    if (trustTier != null) result.trustTier = trustTier;
+    if (verificationBadge != null) result.verificationBadge = verificationBadge;
+    if (category != null) result.category = category;
+    if (query != null) result.query = query;
+    if (sort != null) result.sort = sort;
+    if (cursor != null) result.cursor = cursor;
+    if (limit != null) result.limit = limit;
+    return result;
+  }
+
+  SearchMarketRequest._();
+
+  factory SearchMarketRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SearchMarketRequest()..mergeFromBuffer(data, registry);
+  factory SearchMarketRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SearchMarketRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SearchMarketRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SearchMarketRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sourceId')
+    ..aOS(2, _omitFieldNames ? '' : 'section')
+    ..aOS(3, _omitFieldNames ? '' : 'kind')
+    ..aOS(4, _omitFieldNames ? '' : 'trustTier')
+    ..aOS(5, _omitFieldNames ? '' : 'verificationBadge')
+    ..aOS(6, _omitFieldNames ? '' : 'category')
+    ..aOS(7, _omitFieldNames ? '' : 'query')
+    ..aOS(8, _omitFieldNames ? '' : 'sort')
+    ..aOS(9, _omitFieldNames ? '' : 'cursor')
+    ..aI(10, _omitFieldNames ? '' : 'limit', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SearchMarketRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SearchMarketRequest copyWith(void Function(SearchMarketRequest) updates) =>
+      super.copyWith((message) => updates(message as SearchMarketRequest))
+          as SearchMarketRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use SearchMarketRequest() / SearchMarketRequest.new instead')
+  static SearchMarketRequest create() => SearchMarketRequest._();
+  static $pb.GeneratedMessage $_createMessage() => SearchMarketRequest._();
+  @$core.override
+  SearchMarketRequest createEmptyInstance() => SearchMarketRequest._();
+  @$core.pragma('dart2js:noInline')
+  static SearchMarketRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SearchMarketRequest>(
+          SearchMarketRequest.$_createMessage);
+  static SearchMarketRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sourceId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sourceId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSourceId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSourceId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get section => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set section($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSection() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSection() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get kind => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set kind($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasKind() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearKind() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get trustTier => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set trustTier($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasTrustTier() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearTrustTier() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get verificationBadge => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set verificationBadge($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasVerificationBadge() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearVerificationBadge() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get category => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set category($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasCategory() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearCategory() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get query => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set query($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasQuery() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearQuery() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get sort => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set sort($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasSort() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearSort() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get cursor => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set cursor($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasCursor() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearCursor() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.int get limit => $_getIZ(9);
+  @$pb.TagNumber(10)
+  set limit($core.int value) => $_setUnsignedInt32(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasLimit() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearLimit() => $_clearField(10);
+}
+
+class SearchMarketResponse extends $pb.GeneratedMessage {
+  factory SearchMarketResponse({
+    $core.Iterable<MarketListingSummary>? items,
+    $core.String? nextCursor,
+    $core.int? totalEstimate,
+    $core.Iterable<$core.String>? warnings,
+  }) {
+    final result = SearchMarketResponse._();
+    if (items != null) result.items.addAll(items);
+    if (nextCursor != null) result.nextCursor = nextCursor;
+    if (totalEstimate != null) result.totalEstimate = totalEstimate;
+    if (warnings != null) result.warnings.addAll(warnings);
+    return result;
+  }
+
+  SearchMarketResponse._();
+
+  factory SearchMarketResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SearchMarketResponse()..mergeFromBuffer(data, registry);
+  factory SearchMarketResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SearchMarketResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SearchMarketResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SearchMarketResponse.$_createMessage)
+    ..pPM<MarketListingSummary>(1, _omitFieldNames ? '' : 'items',
+        subBuilder: MarketListingSummary.$_createMessage)
+    ..aOS(2, _omitFieldNames ? '' : 'nextCursor')
+    ..aI(3, _omitFieldNames ? '' : 'totalEstimate',
+        fieldType: $pb.PbFieldType.OU3)
+    ..pPS(4, _omitFieldNames ? '' : 'warnings')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SearchMarketResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SearchMarketResponse copyWith(void Function(SearchMarketResponse) updates) =>
+      super.copyWith((message) => updates(message as SearchMarketResponse))
+          as SearchMarketResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SearchMarketResponse() / SearchMarketResponse.new instead')
+  static SearchMarketResponse create() => SearchMarketResponse._();
+  static $pb.GeneratedMessage $_createMessage() => SearchMarketResponse._();
+  @$core.override
+  SearchMarketResponse createEmptyInstance() => SearchMarketResponse._();
+  @$core.pragma('dart2js:noInline')
+  static SearchMarketResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SearchMarketResponse>(
+          SearchMarketResponse.$_createMessage);
+  static SearchMarketResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<MarketListingSummary> get items => $_getList(0);
+
+  @$pb.TagNumber(2)
+  $core.String get nextCursor => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set nextCursor($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasNextCursor() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearNextCursor() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get totalEstimate => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set totalEstimate($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTotalEstimate() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTotalEstimate() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $pb.PbList<$core.String> get warnings => $_getList(3);
+}
+
+class GetMarketItemRequest extends $pb.GeneratedMessage {
+  factory GetMarketItemRequest({
+    $core.String? sourceId,
+    $core.String? listingId,
+  }) {
+    final result = GetMarketItemRequest._();
+    if (sourceId != null) result.sourceId = sourceId;
+    if (listingId != null) result.listingId = listingId;
+    return result;
+  }
+
+  GetMarketItemRequest._();
+
+  factory GetMarketItemRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetMarketItemRequest()..mergeFromBuffer(data, registry);
+  factory GetMarketItemRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetMarketItemRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetMarketItemRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetMarketItemRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sourceId')
+    ..aOS(2, _omitFieldNames ? '' : 'listingId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetMarketItemRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetMarketItemRequest copyWith(void Function(GetMarketItemRequest) updates) =>
+      super.copyWith((message) => updates(message as GetMarketItemRequest))
+          as GetMarketItemRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetMarketItemRequest() / GetMarketItemRequest.new instead')
+  static GetMarketItemRequest create() => GetMarketItemRequest._();
+  static $pb.GeneratedMessage $_createMessage() => GetMarketItemRequest._();
+  @$core.override
+  GetMarketItemRequest createEmptyInstance() => GetMarketItemRequest._();
+  @$core.pragma('dart2js:noInline')
+  static GetMarketItemRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetMarketItemRequest>(
+          GetMarketItemRequest.$_createMessage);
+  static GetMarketItemRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sourceId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sourceId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSourceId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSourceId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get listingId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set listingId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasListingId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearListingId() => $_clearField(2);
+}
+
+class GetMarketItemResponse extends $pb.GeneratedMessage {
+  factory GetMarketItemResponse({
+    MarketListingDetail? item,
+  }) {
+    final result = GetMarketItemResponse._();
+    if (item != null) result.item = item;
+    return result;
+  }
+
+  GetMarketItemResponse._();
+
+  factory GetMarketItemResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetMarketItemResponse()..mergeFromBuffer(data, registry);
+  factory GetMarketItemResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetMarketItemResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetMarketItemResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetMarketItemResponse.$_createMessage)
+    ..aOM<MarketListingDetail>(1, _omitFieldNames ? '' : 'item',
+        subBuilder: MarketListingDetail.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetMarketItemResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetMarketItemResponse copyWith(
+          void Function(GetMarketItemResponse) updates) =>
+      super.copyWith((message) => updates(message as GetMarketItemResponse))
+          as GetMarketItemResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetMarketItemResponse() / GetMarketItemResponse.new instead')
+  static GetMarketItemResponse create() => GetMarketItemResponse._();
+  static $pb.GeneratedMessage $_createMessage() => GetMarketItemResponse._();
+  @$core.override
+  GetMarketItemResponse createEmptyInstance() => GetMarketItemResponse._();
+  @$core.pragma('dart2js:noInline')
+  static GetMarketItemResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetMarketItemResponse>(
+          GetMarketItemResponse.$_createMessage);
+  static GetMarketItemResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  MarketListingDetail get item => $_getN(0);
+  @$pb.TagNumber(1)
+  set item(MarketListingDetail value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasItem() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearItem() => $_clearField(1);
+  @$pb.TagNumber(1)
+  MarketListingDetail ensureItem() => $_ensure(0);
+}
+
+class MarketInspection extends $pb.GeneratedMessage {
+  factory MarketInspection({
+    $core.String? sourceId,
+    $core.String? listingId,
+    $core.String? suggestedPluginId,
+    $core.String? displayName,
+    $core.String? section,
+    $core.String? kind,
+    $core.String? version,
+    $core.String? trustTier,
+    $core.String? verificationBadge,
+    MarketArtifactSpec? selectedArtifact,
+    $core.Iterable<$core.String>? permissions,
+    $core.Iterable<$core.String>? abilitiesProvides,
+    $core.Iterable<ImportEnvRequirement>? envRequirements,
+    $core.Iterable<ExternalMcpServerPreview>? mcpServers,
+    $core.bool? requiresExecutionApproval,
+    $core.Iterable<$core.String>? compatWarnings,
+    $core.bool? idConflict,
+    $core.String? existingPluginId,
+  }) {
+    final result = MarketInspection._();
+    if (sourceId != null) result.sourceId = sourceId;
+    if (listingId != null) result.listingId = listingId;
+    if (suggestedPluginId != null) result.suggestedPluginId = suggestedPluginId;
+    if (displayName != null) result.displayName = displayName;
+    if (section != null) result.section = section;
+    if (kind != null) result.kind = kind;
+    if (version != null) result.version = version;
+    if (trustTier != null) result.trustTier = trustTier;
+    if (verificationBadge != null) result.verificationBadge = verificationBadge;
+    if (selectedArtifact != null) result.selectedArtifact = selectedArtifact;
+    if (permissions != null) result.permissions.addAll(permissions);
+    if (abilitiesProvides != null)
+      result.abilitiesProvides.addAll(abilitiesProvides);
+    if (envRequirements != null) result.envRequirements.addAll(envRequirements);
+    if (mcpServers != null) result.mcpServers.addAll(mcpServers);
+    if (requiresExecutionApproval != null)
+      result.requiresExecutionApproval = requiresExecutionApproval;
+    if (compatWarnings != null) result.compatWarnings.addAll(compatWarnings);
+    if (idConflict != null) result.idConflict = idConflict;
+    if (existingPluginId != null) result.existingPluginId = existingPluginId;
+    return result;
+  }
+
+  MarketInspection._();
+
+  factory MarketInspection.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketInspection()..mergeFromBuffer(data, registry);
+  factory MarketInspection.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketInspection()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MarketInspection',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: MarketInspection.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sourceId')
+    ..aOS(2, _omitFieldNames ? '' : 'listingId')
+    ..aOS(3, _omitFieldNames ? '' : 'suggestedPluginId')
+    ..aOS(4, _omitFieldNames ? '' : 'displayName')
+    ..aOS(5, _omitFieldNames ? '' : 'section')
+    ..aOS(6, _omitFieldNames ? '' : 'kind')
+    ..aOS(7, _omitFieldNames ? '' : 'version')
+    ..aOS(8, _omitFieldNames ? '' : 'trustTier')
+    ..aOS(9, _omitFieldNames ? '' : 'verificationBadge')
+    ..aOM<MarketArtifactSpec>(10, _omitFieldNames ? '' : 'selectedArtifact',
+        subBuilder: MarketArtifactSpec.$_createMessage)
+    ..pPS(11, _omitFieldNames ? '' : 'permissions')
+    ..pPS(12, _omitFieldNames ? '' : 'abilitiesProvides')
+    ..pPM<ImportEnvRequirement>(13, _omitFieldNames ? '' : 'envRequirements',
+        subBuilder: ImportEnvRequirement.$_createMessage)
+    ..pPM<ExternalMcpServerPreview>(14, _omitFieldNames ? '' : 'mcpServers',
+        subBuilder: ExternalMcpServerPreview.$_createMessage)
+    ..aOB(15, _omitFieldNames ? '' : 'requiresExecutionApproval')
+    ..pPS(16, _omitFieldNames ? '' : 'compatWarnings')
+    ..aOB(17, _omitFieldNames ? '' : 'idConflict')
+    ..aOS(18, _omitFieldNames ? '' : 'existingPluginId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketInspection clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketInspection copyWith(void Function(MarketInspection) updates) =>
+      super.copyWith((message) => updates(message as MarketInspection))
+          as MarketInspection;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MarketInspection() / MarketInspection.new instead')
+  static MarketInspection create() => MarketInspection._();
+  static $pb.GeneratedMessage $_createMessage() => MarketInspection._();
+  @$core.override
+  MarketInspection createEmptyInstance() => MarketInspection._();
+  @$core.pragma('dart2js:noInline')
+  static MarketInspection getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<MarketInspection>(
+          MarketInspection.$_createMessage);
+  static MarketInspection? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sourceId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sourceId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSourceId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSourceId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get listingId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set listingId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasListingId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearListingId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get suggestedPluginId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set suggestedPluginId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSuggestedPluginId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSuggestedPluginId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get displayName => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set displayName($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasDisplayName() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearDisplayName() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get section => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set section($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSection() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSection() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get kind => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set kind($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasKind() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearKind() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get version => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set version($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasVersion() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearVersion() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get trustTier => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set trustTier($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasTrustTier() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearTrustTier() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get verificationBadge => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set verificationBadge($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasVerificationBadge() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearVerificationBadge() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  MarketArtifactSpec get selectedArtifact => $_getN(9);
+  @$pb.TagNumber(10)
+  set selectedArtifact(MarketArtifactSpec value) => $_setField(10, value);
+  @$pb.TagNumber(10)
+  $core.bool hasSelectedArtifact() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearSelectedArtifact() => $_clearField(10);
+  @$pb.TagNumber(10)
+  MarketArtifactSpec ensureSelectedArtifact() => $_ensure(9);
+
+  @$pb.TagNumber(11)
+  $pb.PbList<$core.String> get permissions => $_getList(10);
+
+  @$pb.TagNumber(12)
+  $pb.PbList<$core.String> get abilitiesProvides => $_getList(11);
+
+  @$pb.TagNumber(13)
+  $pb.PbList<ImportEnvRequirement> get envRequirements => $_getList(12);
+
+  @$pb.TagNumber(14)
+  $pb.PbList<ExternalMcpServerPreview> get mcpServers => $_getList(13);
+
+  @$pb.TagNumber(15)
+  $core.bool get requiresExecutionApproval => $_getBF(14);
+  @$pb.TagNumber(15)
+  set requiresExecutionApproval($core.bool value) => $_setBool(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasRequiresExecutionApproval() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearRequiresExecutionApproval() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  $pb.PbList<$core.String> get compatWarnings => $_getList(15);
+
+  @$pb.TagNumber(17)
+  $core.bool get idConflict => $_getBF(16);
+  @$pb.TagNumber(17)
+  set idConflict($core.bool value) => $_setBool(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasIdConflict() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearIdConflict() => $_clearField(17);
+
+  @$pb.TagNumber(18)
+  $core.String get existingPluginId => $_getSZ(17);
+  @$pb.TagNumber(18)
+  set existingPluginId($core.String value) => $_setString(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasExistingPluginId() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearExistingPluginId() => $_clearField(18);
+}
+
+class InspectMarketItemRequest extends $pb.GeneratedMessage {
+  factory InspectMarketItemRequest({
+    $core.String? sourceId,
+    $core.String? listingId,
+    $core.String? version,
+  }) {
+    final result = InspectMarketItemRequest._();
+    if (sourceId != null) result.sourceId = sourceId;
+    if (listingId != null) result.listingId = listingId;
+    if (version != null) result.version = version;
+    return result;
+  }
+
+  InspectMarketItemRequest._();
+
+  factory InspectMarketItemRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      InspectMarketItemRequest()..mergeFromBuffer(data, registry);
+  factory InspectMarketItemRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      InspectMarketItemRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'InspectMarketItemRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: InspectMarketItemRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sourceId')
+    ..aOS(2, _omitFieldNames ? '' : 'listingId')
+    ..aOS(3, _omitFieldNames ? '' : 'version')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  InspectMarketItemRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  InspectMarketItemRequest copyWith(
+          void Function(InspectMarketItemRequest) updates) =>
+      super.copyWith((message) => updates(message as InspectMarketItemRequest))
+          as InspectMarketItemRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use InspectMarketItemRequest() / InspectMarketItemRequest.new instead')
+  static InspectMarketItemRequest create() => InspectMarketItemRequest._();
+  static $pb.GeneratedMessage $_createMessage() => InspectMarketItemRequest._();
+  @$core.override
+  InspectMarketItemRequest createEmptyInstance() =>
+      InspectMarketItemRequest._();
+  @$core.pragma('dart2js:noInline')
+  static InspectMarketItemRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<InspectMarketItemRequest>(
+          InspectMarketItemRequest.$_createMessage);
+  static InspectMarketItemRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sourceId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sourceId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSourceId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSourceId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get listingId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set listingId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasListingId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearListingId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get version => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set version($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasVersion() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearVersion() => $_clearField(3);
+}
+
+class InspectMarketItemResponse extends $pb.GeneratedMessage {
+  factory InspectMarketItemResponse({
+    MarketInspection? inspection,
+  }) {
+    final result = InspectMarketItemResponse._();
+    if (inspection != null) result.inspection = inspection;
+    return result;
+  }
+
+  InspectMarketItemResponse._();
+
+  factory InspectMarketItemResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      InspectMarketItemResponse()..mergeFromBuffer(data, registry);
+  factory InspectMarketItemResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      InspectMarketItemResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'InspectMarketItemResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: InspectMarketItemResponse.$_createMessage)
+    ..aOM<MarketInspection>(1, _omitFieldNames ? '' : 'inspection',
+        subBuilder: MarketInspection.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  InspectMarketItemResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  InspectMarketItemResponse copyWith(
+          void Function(InspectMarketItemResponse) updates) =>
+      super.copyWith((message) => updates(message as InspectMarketItemResponse))
+          as InspectMarketItemResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use InspectMarketItemResponse() / InspectMarketItemResponse.new instead')
+  static InspectMarketItemResponse create() => InspectMarketItemResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      InspectMarketItemResponse._();
+  @$core.override
+  InspectMarketItemResponse createEmptyInstance() =>
+      InspectMarketItemResponse._();
+  @$core.pragma('dart2js:noInline')
+  static InspectMarketItemResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<InspectMarketItemResponse>(
+          InspectMarketItemResponse.$_createMessage);
+  static InspectMarketItemResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  MarketInspection get inspection => $_getN(0);
+  @$pb.TagNumber(1)
+  set inspection(MarketInspection value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasInspection() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearInspection() => $_clearField(1);
+  @$pb.TagNumber(1)
+  MarketInspection ensureInspection() => $_ensure(0);
+}
+
+class InstallMarketItemRequest extends $pb.GeneratedMessage {
+  factory InstallMarketItemRequest({
+    $core.String? sourceId,
+    $core.String? listingId,
+    $core.String? version,
+    $core.String? pluginId,
+    $core.String? expectedSha256,
+    $core.Iterable<$core.String>? approvedPermissions,
+    $core.bool? approveExecution,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>? envValues,
+    $core.bool? overwriteExisting,
+  }) {
+    final result = InstallMarketItemRequest._();
+    if (sourceId != null) result.sourceId = sourceId;
+    if (listingId != null) result.listingId = listingId;
+    if (version != null) result.version = version;
+    if (pluginId != null) result.pluginId = pluginId;
+    if (expectedSha256 != null) result.expectedSha256 = expectedSha256;
+    if (approvedPermissions != null)
+      result.approvedPermissions.addAll(approvedPermissions);
+    if (approveExecution != null) result.approveExecution = approveExecution;
+    if (envValues != null) result.envValues.addEntries(envValues);
+    if (overwriteExisting != null) result.overwriteExisting = overwriteExisting;
+    return result;
+  }
+
+  InstallMarketItemRequest._();
+
+  factory InstallMarketItemRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      InstallMarketItemRequest()..mergeFromBuffer(data, registry);
+  factory InstallMarketItemRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      InstallMarketItemRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'InstallMarketItemRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: InstallMarketItemRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sourceId')
+    ..aOS(2, _omitFieldNames ? '' : 'listingId')
+    ..aOS(3, _omitFieldNames ? '' : 'version')
+    ..aOS(4, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(5, _omitFieldNames ? '' : 'expectedSha256')
+    ..pPS(6, _omitFieldNames ? '' : 'approvedPermissions')
+    ..aOB(7, _omitFieldNames ? '' : 'approveExecution')
+    ..m<$core.String, $core.String>(8, _omitFieldNames ? '' : 'envValues',
+        entryClassName: 'InstallMarketItemRequest.EnvValuesEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('verdor.core.v1'))
+    ..aOB(9, _omitFieldNames ? '' : 'overwriteExisting')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  InstallMarketItemRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  InstallMarketItemRequest copyWith(
+          void Function(InstallMarketItemRequest) updates) =>
+      super.copyWith((message) => updates(message as InstallMarketItemRequest))
+          as InstallMarketItemRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use InstallMarketItemRequest() / InstallMarketItemRequest.new instead')
+  static InstallMarketItemRequest create() => InstallMarketItemRequest._();
+  static $pb.GeneratedMessage $_createMessage() => InstallMarketItemRequest._();
+  @$core.override
+  InstallMarketItemRequest createEmptyInstance() =>
+      InstallMarketItemRequest._();
+  @$core.pragma('dart2js:noInline')
+  static InstallMarketItemRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<InstallMarketItemRequest>(
+          InstallMarketItemRequest.$_createMessage);
+  static InstallMarketItemRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sourceId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sourceId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSourceId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSourceId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get listingId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set listingId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasListingId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearListingId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get version => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set version($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasVersion() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearVersion() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get pluginId => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set pluginId($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasPluginId() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearPluginId() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get expectedSha256 => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set expectedSha256($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasExpectedSha256() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearExpectedSha256() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $pb.PbList<$core.String> get approvedPermissions => $_getList(5);
+
+  @$pb.TagNumber(7)
+  $core.bool get approveExecution => $_getBF(6);
+  @$pb.TagNumber(7)
+  set approveExecution($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasApproveExecution() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearApproveExecution() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $pb.PbMap<$core.String, $core.String> get envValues => $_getMap(7);
+
+  @$pb.TagNumber(9)
+  $core.bool get overwriteExisting => $_getBF(8);
+  @$pb.TagNumber(9)
+  set overwriteExisting($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasOverwriteExisting() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearOverwriteExisting() => $_clearField(9);
+}
+
+class InstallMarketItemResponse extends $pb.GeneratedMessage {
+  factory InstallMarketItemResponse({
+    PluginInfo? plugin,
+    MarketInspection? inspection,
+  }) {
+    final result = InstallMarketItemResponse._();
+    if (plugin != null) result.plugin = plugin;
+    if (inspection != null) result.inspection = inspection;
+    return result;
+  }
+
+  InstallMarketItemResponse._();
+
+  factory InstallMarketItemResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      InstallMarketItemResponse()..mergeFromBuffer(data, registry);
+  factory InstallMarketItemResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      InstallMarketItemResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'InstallMarketItemResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: InstallMarketItemResponse.$_createMessage)
+    ..aOM<PluginInfo>(1, _omitFieldNames ? '' : 'plugin',
+        subBuilder: PluginInfo.$_createMessage)
+    ..aOM<MarketInspection>(2, _omitFieldNames ? '' : 'inspection',
+        subBuilder: MarketInspection.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  InstallMarketItemResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  InstallMarketItemResponse copyWith(
+          void Function(InstallMarketItemResponse) updates) =>
+      super.copyWith((message) => updates(message as InstallMarketItemResponse))
+          as InstallMarketItemResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use InstallMarketItemResponse() / InstallMarketItemResponse.new instead')
+  static InstallMarketItemResponse create() => InstallMarketItemResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      InstallMarketItemResponse._();
+  @$core.override
+  InstallMarketItemResponse createEmptyInstance() =>
+      InstallMarketItemResponse._();
+  @$core.pragma('dart2js:noInline')
+  static InstallMarketItemResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<InstallMarketItemResponse>(
+          InstallMarketItemResponse.$_createMessage);
+  static InstallMarketItemResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  PluginInfo get plugin => $_getN(0);
+  @$pb.TagNumber(1)
+  set plugin(PluginInfo value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPlugin() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPlugin() => $_clearField(1);
+  @$pb.TagNumber(1)
+  PluginInfo ensurePlugin() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  MarketInspection get inspection => $_getN(1);
+  @$pb.TagNumber(2)
+  set inspection(MarketInspection value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasInspection() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearInspection() => $_clearField(2);
+  @$pb.TagNumber(2)
+  MarketInspection ensureInspection() => $_ensure(1);
+}
+
+class MarketUpdateEntry extends $pb.GeneratedMessage {
+  factory MarketUpdateEntry({
+    $core.String? pluginId,
+    $core.String? sourceId,
+    $core.String? listingId,
+    $core.String? installedVersion,
+    $core.String? latestVersion,
+    $core.bool? updateAvailable,
+    $core.bool? yanked,
+    $core.String? advisorySeverity,
+    $core.String? advisoryReason,
+  }) {
+    final result = MarketUpdateEntry._();
+    if (pluginId != null) result.pluginId = pluginId;
+    if (sourceId != null) result.sourceId = sourceId;
+    if (listingId != null) result.listingId = listingId;
+    if (installedVersion != null) result.installedVersion = installedVersion;
+    if (latestVersion != null) result.latestVersion = latestVersion;
+    if (updateAvailable != null) result.updateAvailable = updateAvailable;
+    if (yanked != null) result.yanked = yanked;
+    if (advisorySeverity != null) result.advisorySeverity = advisorySeverity;
+    if (advisoryReason != null) result.advisoryReason = advisoryReason;
+    return result;
+  }
+
+  MarketUpdateEntry._();
+
+  factory MarketUpdateEntry.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketUpdateEntry()..mergeFromBuffer(data, registry);
+  factory MarketUpdateEntry.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketUpdateEntry()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MarketUpdateEntry',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: MarketUpdateEntry.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(2, _omitFieldNames ? '' : 'sourceId')
+    ..aOS(3, _omitFieldNames ? '' : 'listingId')
+    ..aOS(4, _omitFieldNames ? '' : 'installedVersion')
+    ..aOS(5, _omitFieldNames ? '' : 'latestVersion')
+    ..aOB(6, _omitFieldNames ? '' : 'updateAvailable')
+    ..aOB(7, _omitFieldNames ? '' : 'yanked')
+    ..aOS(8, _omitFieldNames ? '' : 'advisorySeverity')
+    ..aOS(9, _omitFieldNames ? '' : 'advisoryReason')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketUpdateEntry clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketUpdateEntry copyWith(void Function(MarketUpdateEntry) updates) =>
+      super.copyWith((message) => updates(message as MarketUpdateEntry))
+          as MarketUpdateEntry;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use MarketUpdateEntry() / MarketUpdateEntry.new instead')
+  static MarketUpdateEntry create() => MarketUpdateEntry._();
+  static $pb.GeneratedMessage $_createMessage() => MarketUpdateEntry._();
+  @$core.override
+  MarketUpdateEntry createEmptyInstance() => MarketUpdateEntry._();
+  @$core.pragma('dart2js:noInline')
+  static MarketUpdateEntry getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<MarketUpdateEntry>(
+          MarketUpdateEntry.$_createMessage);
+  static MarketUpdateEntry? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get pluginId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pluginId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get sourceId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set sourceId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSourceId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSourceId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get listingId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set listingId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasListingId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearListingId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get installedVersion => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set installedVersion($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasInstalledVersion() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearInstalledVersion() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get latestVersion => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set latestVersion($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasLatestVersion() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearLatestVersion() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get updateAvailable => $_getBF(5);
+  @$pb.TagNumber(6)
+  set updateAvailable($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasUpdateAvailable() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearUpdateAvailable() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.bool get yanked => $_getBF(6);
+  @$pb.TagNumber(7)
+  set yanked($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasYanked() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearYanked() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get advisorySeverity => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set advisorySeverity($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasAdvisorySeverity() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearAdvisorySeverity() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get advisoryReason => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set advisoryReason($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasAdvisoryReason() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearAdvisoryReason() => $_clearField(9);
+}
+
+class CheckMarketUpdatesRequest extends $pb.GeneratedMessage {
+  factory CheckMarketUpdatesRequest({
+    $core.Iterable<$core.String>? pluginIds,
+  }) {
+    final result = CheckMarketUpdatesRequest._();
+    if (pluginIds != null) result.pluginIds.addAll(pluginIds);
+    return result;
+  }
+
+  CheckMarketUpdatesRequest._();
+
+  factory CheckMarketUpdatesRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CheckMarketUpdatesRequest()..mergeFromBuffer(data, registry);
+  factory CheckMarketUpdatesRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CheckMarketUpdatesRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CheckMarketUpdatesRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: CheckMarketUpdatesRequest.$_createMessage)
+    ..pPS(1, _omitFieldNames ? '' : 'pluginIds')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CheckMarketUpdatesRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CheckMarketUpdatesRequest copyWith(
+          void Function(CheckMarketUpdatesRequest) updates) =>
+      super.copyWith((message) => updates(message as CheckMarketUpdatesRequest))
+          as CheckMarketUpdatesRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CheckMarketUpdatesRequest() / CheckMarketUpdatesRequest.new instead')
+  static CheckMarketUpdatesRequest create() => CheckMarketUpdatesRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      CheckMarketUpdatesRequest._();
+  @$core.override
+  CheckMarketUpdatesRequest createEmptyInstance() =>
+      CheckMarketUpdatesRequest._();
+  @$core.pragma('dart2js:noInline')
+  static CheckMarketUpdatesRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CheckMarketUpdatesRequest>(
+          CheckMarketUpdatesRequest.$_createMessage);
+  static CheckMarketUpdatesRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<$core.String> get pluginIds => $_getList(0);
+}
+
+class CheckMarketUpdatesResponse extends $pb.GeneratedMessage {
+  factory CheckMarketUpdatesResponse({
+    $core.Iterable<MarketUpdateEntry>? updates,
+    $core.Iterable<$core.String>? warnings,
+  }) {
+    final result = CheckMarketUpdatesResponse._();
+    if (updates != null) result.updates.addAll(updates);
+    if (warnings != null) result.warnings.addAll(warnings);
+    return result;
+  }
+
+  CheckMarketUpdatesResponse._();
+
+  factory CheckMarketUpdatesResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CheckMarketUpdatesResponse()..mergeFromBuffer(data, registry);
+  factory CheckMarketUpdatesResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CheckMarketUpdatesResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CheckMarketUpdatesResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: CheckMarketUpdatesResponse.$_createMessage)
+    ..pPM<MarketUpdateEntry>(1, _omitFieldNames ? '' : 'updates',
+        subBuilder: MarketUpdateEntry.$_createMessage)
+    ..pPS(2, _omitFieldNames ? '' : 'warnings')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CheckMarketUpdatesResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CheckMarketUpdatesResponse copyWith(
+          void Function(CheckMarketUpdatesResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as CheckMarketUpdatesResponse))
+          as CheckMarketUpdatesResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CheckMarketUpdatesResponse() / CheckMarketUpdatesResponse.new instead')
+  static CheckMarketUpdatesResponse create() => CheckMarketUpdatesResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      CheckMarketUpdatesResponse._();
+  @$core.override
+  CheckMarketUpdatesResponse createEmptyInstance() =>
+      CheckMarketUpdatesResponse._();
+  @$core.pragma('dart2js:noInline')
+  static CheckMarketUpdatesResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CheckMarketUpdatesResponse>(
+          CheckMarketUpdatesResponse.$_createMessage);
+  static CheckMarketUpdatesResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<MarketUpdateEntry> get updates => $_getList(0);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<$core.String> get warnings => $_getList(1);
 }
 
 const $core.bool _omitFieldNames =

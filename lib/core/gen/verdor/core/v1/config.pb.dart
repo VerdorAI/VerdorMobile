@@ -3375,6 +3375,75 @@ class ListProviderPresetsResponse extends $pb.GeneratedMessage {
   $pb.PbList<ProviderPreset> get presets => $_getList(0);
 }
 
+class McpToolSummary extends $pb.GeneratedMessage {
+  factory McpToolSummary({
+    $core.String? name,
+    $core.String? description,
+  }) {
+    final result = McpToolSummary._();
+    if (name != null) result.name = name;
+    if (description != null) result.description = description;
+    return result;
+  }
+
+  McpToolSummary._();
+
+  factory McpToolSummary.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      McpToolSummary()..mergeFromBuffer(data, registry);
+  factory McpToolSummary.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      McpToolSummary()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'McpToolSummary',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: McpToolSummary.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'name')
+    ..aOS(2, _omitFieldNames ? '' : 'description')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  McpToolSummary clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  McpToolSummary copyWith(void Function(McpToolSummary) updates) =>
+      super.copyWith((message) => updates(message as McpToolSummary))
+          as McpToolSummary;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use McpToolSummary() / McpToolSummary.new instead')
+  static McpToolSummary create() => McpToolSummary._();
+  static $pb.GeneratedMessage $_createMessage() => McpToolSummary._();
+  @$core.override
+  McpToolSummary createEmptyInstance() => McpToolSummary._();
+  @$core.pragma('dart2js:noInline')
+  static McpToolSummary getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<McpToolSummary>(
+          McpToolSummary.$_createMessage);
+  static McpToolSummary? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get name => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set name($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasName() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearName() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get description => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set description($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasDescription() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearDescription() => $_clearField(2);
+}
+
 class McpServerSummary extends $pb.GeneratedMessage {
   factory McpServerSummary({
     $core.String? name,
@@ -3383,6 +3452,11 @@ class McpServerSummary extends $pb.GeneratedMessage {
     $core.bool? connected,
     $core.int? toolCount,
     $core.String? lastError,
+    $core.bool? enabled,
+    $core.String? status,
+    $core.String? originKind,
+    $core.String? sourcePluginId,
+    $core.Iterable<McpToolSummary>? tools,
   }) {
     final result = McpServerSummary._();
     if (name != null) result.name = name;
@@ -3391,6 +3465,11 @@ class McpServerSummary extends $pb.GeneratedMessage {
     if (connected != null) result.connected = connected;
     if (toolCount != null) result.toolCount = toolCount;
     if (lastError != null) result.lastError = lastError;
+    if (enabled != null) result.enabled = enabled;
+    if (status != null) result.status = status;
+    if (originKind != null) result.originKind = originKind;
+    if (sourcePluginId != null) result.sourcePluginId = sourcePluginId;
+    if (tools != null) result.tools.addAll(tools);
     return result;
   }
 
@@ -3413,6 +3492,12 @@ class McpServerSummary extends $pb.GeneratedMessage {
     ..aOB(4, _omitFieldNames ? '' : 'connected')
     ..aI(5, _omitFieldNames ? '' : 'toolCount', fieldType: $pb.PbFieldType.OU3)
     ..aOS(6, _omitFieldNames ? '' : 'lastError')
+    ..aOB(7, _omitFieldNames ? '' : 'enabled')
+    ..aOS(8, _omitFieldNames ? '' : 'status')
+    ..aOS(9, _omitFieldNames ? '' : 'originKind')
+    ..aOS(10, _omitFieldNames ? '' : 'sourcePluginId')
+    ..pPM<McpToolSummary>(11, _omitFieldNames ? '' : 'tools',
+        subBuilder: McpToolSummary.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3490,6 +3575,45 @@ class McpServerSummary extends $pb.GeneratedMessage {
   $core.bool hasLastError() => $_has(5);
   @$pb.TagNumber(6)
   void clearLastError() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.bool get enabled => $_getBF(6);
+  @$pb.TagNumber(7)
+  set enabled($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasEnabled() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearEnabled() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get status => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set status($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasStatus() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearStatus() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get originKind => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set originKind($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasOriginKind() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearOriginKind() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get sourcePluginId => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set sourcePluginId($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasSourcePluginId() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearSourcePluginId() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $pb.PbList<McpToolSummary> get tools => $_getList(10);
 }
 
 class ListMcpServersRequest extends $pb.GeneratedMessage {
@@ -3587,6 +3711,647 @@ class ListMcpServersResponse extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(1)
   $pb.PbList<McpServerSummary> get servers => $_getList(0);
+}
+
+class UpsertMcpServerRequest extends $pb.GeneratedMessage {
+  factory UpsertMcpServerRequest({
+    $core.String? name,
+    $core.String? transport,
+    $core.String? command,
+    $core.Iterable<$core.String>? args,
+    $core.String? cwd,
+    $core.String? url,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>? headers,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>? env,
+    $core.Iterable<$core.String>? unsetEnvKeys,
+    $core.Iterable<$core.String>? unsetHeaderKeys,
+    $core.int? startupTimeoutSec,
+    $core.int? toolTimeoutSec,
+    $core.bool? enabled,
+  }) {
+    final result = UpsertMcpServerRequest._();
+    if (name != null) result.name = name;
+    if (transport != null) result.transport = transport;
+    if (command != null) result.command = command;
+    if (args != null) result.args.addAll(args);
+    if (cwd != null) result.cwd = cwd;
+    if (url != null) result.url = url;
+    if (headers != null) result.headers.addEntries(headers);
+    if (env != null) result.env.addEntries(env);
+    if (unsetEnvKeys != null) result.unsetEnvKeys.addAll(unsetEnvKeys);
+    if (unsetHeaderKeys != null) result.unsetHeaderKeys.addAll(unsetHeaderKeys);
+    if (startupTimeoutSec != null) result.startupTimeoutSec = startupTimeoutSec;
+    if (toolTimeoutSec != null) result.toolTimeoutSec = toolTimeoutSec;
+    if (enabled != null) result.enabled = enabled;
+    return result;
+  }
+
+  UpsertMcpServerRequest._();
+
+  factory UpsertMcpServerRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UpsertMcpServerRequest()..mergeFromBuffer(data, registry);
+  factory UpsertMcpServerRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UpsertMcpServerRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'UpsertMcpServerRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: UpsertMcpServerRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'name')
+    ..aOS(2, _omitFieldNames ? '' : 'transport')
+    ..aOS(3, _omitFieldNames ? '' : 'command')
+    ..pPS(4, _omitFieldNames ? '' : 'args')
+    ..aOS(5, _omitFieldNames ? '' : 'cwd')
+    ..aOS(6, _omitFieldNames ? '' : 'url')
+    ..m<$core.String, $core.String>(7, _omitFieldNames ? '' : 'headers',
+        entryClassName: 'UpsertMcpServerRequest.HeadersEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('verdor.core.v1'))
+    ..m<$core.String, $core.String>(8, _omitFieldNames ? '' : 'env',
+        entryClassName: 'UpsertMcpServerRequest.EnvEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('verdor.core.v1'))
+    ..pPS(9, _omitFieldNames ? '' : 'unsetEnvKeys')
+    ..pPS(10, _omitFieldNames ? '' : 'unsetHeaderKeys')
+    ..aI(11, _omitFieldNames ? '' : 'startupTimeoutSec',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(12, _omitFieldNames ? '' : 'toolTimeoutSec',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aOB(13, _omitFieldNames ? '' : 'enabled')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UpsertMcpServerRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UpsertMcpServerRequest copyWith(
+          void Function(UpsertMcpServerRequest) updates) =>
+      super.copyWith((message) => updates(message as UpsertMcpServerRequest))
+          as UpsertMcpServerRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UpsertMcpServerRequest() / UpsertMcpServerRequest.new instead')
+  static UpsertMcpServerRequest create() => UpsertMcpServerRequest._();
+  static $pb.GeneratedMessage $_createMessage() => UpsertMcpServerRequest._();
+  @$core.override
+  UpsertMcpServerRequest createEmptyInstance() => UpsertMcpServerRequest._();
+  @$core.pragma('dart2js:noInline')
+  static UpsertMcpServerRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<UpsertMcpServerRequest>(
+          UpsertMcpServerRequest.$_createMessage);
+  static UpsertMcpServerRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get name => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set name($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasName() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearName() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get transport => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set transport($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTransport() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTransport() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get command => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set command($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasCommand() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearCommand() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $pb.PbList<$core.String> get args => $_getList(3);
+
+  @$pb.TagNumber(5)
+  $core.String get cwd => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set cwd($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasCwd() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearCwd() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get url => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set url($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasUrl() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearUrl() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $pb.PbMap<$core.String, $core.String> get headers => $_getMap(6);
+
+  @$pb.TagNumber(8)
+  $pb.PbMap<$core.String, $core.String> get env => $_getMap(7);
+
+  @$pb.TagNumber(9)
+  $pb.PbList<$core.String> get unsetEnvKeys => $_getList(8);
+
+  @$pb.TagNumber(10)
+  $pb.PbList<$core.String> get unsetHeaderKeys => $_getList(9);
+
+  @$pb.TagNumber(11)
+  $core.int get startupTimeoutSec => $_getIZ(10);
+  @$pb.TagNumber(11)
+  set startupTimeoutSec($core.int value) => $_setUnsignedInt32(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasStartupTimeoutSec() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearStartupTimeoutSec() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.int get toolTimeoutSec => $_getIZ(11);
+  @$pb.TagNumber(12)
+  set toolTimeoutSec($core.int value) => $_setUnsignedInt32(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasToolTimeoutSec() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearToolTimeoutSec() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.bool get enabled => $_getBF(12);
+  @$pb.TagNumber(13)
+  set enabled($core.bool value) => $_setBool(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasEnabled() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearEnabled() => $_clearField(13);
+}
+
+class UpsertMcpServerResponse extends $pb.GeneratedMessage {
+  factory UpsertMcpServerResponse({
+    McpServerSummary? server,
+  }) {
+    final result = UpsertMcpServerResponse._();
+    if (server != null) result.server = server;
+    return result;
+  }
+
+  UpsertMcpServerResponse._();
+
+  factory UpsertMcpServerResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UpsertMcpServerResponse()..mergeFromBuffer(data, registry);
+  factory UpsertMcpServerResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UpsertMcpServerResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'UpsertMcpServerResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: UpsertMcpServerResponse.$_createMessage)
+    ..aOM<McpServerSummary>(1, _omitFieldNames ? '' : 'server',
+        subBuilder: McpServerSummary.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UpsertMcpServerResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UpsertMcpServerResponse copyWith(
+          void Function(UpsertMcpServerResponse) updates) =>
+      super.copyWith((message) => updates(message as UpsertMcpServerResponse))
+          as UpsertMcpServerResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UpsertMcpServerResponse() / UpsertMcpServerResponse.new instead')
+  static UpsertMcpServerResponse create() => UpsertMcpServerResponse._();
+  static $pb.GeneratedMessage $_createMessage() => UpsertMcpServerResponse._();
+  @$core.override
+  UpsertMcpServerResponse createEmptyInstance() => UpsertMcpServerResponse._();
+  @$core.pragma('dart2js:noInline')
+  static UpsertMcpServerResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<UpsertMcpServerResponse>(
+          UpsertMcpServerResponse.$_createMessage);
+  static UpsertMcpServerResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  McpServerSummary get server => $_getN(0);
+  @$pb.TagNumber(1)
+  set server(McpServerSummary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasServer() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearServer() => $_clearField(1);
+  @$pb.TagNumber(1)
+  McpServerSummary ensureServer() => $_ensure(0);
+}
+
+class DeleteMcpServerRequest extends $pb.GeneratedMessage {
+  factory DeleteMcpServerRequest({
+    $core.String? name,
+  }) {
+    final result = DeleteMcpServerRequest._();
+    if (name != null) result.name = name;
+    return result;
+  }
+
+  DeleteMcpServerRequest._();
+
+  factory DeleteMcpServerRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DeleteMcpServerRequest()..mergeFromBuffer(data, registry);
+  factory DeleteMcpServerRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DeleteMcpServerRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DeleteMcpServerRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DeleteMcpServerRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'name')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteMcpServerRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteMcpServerRequest copyWith(
+          void Function(DeleteMcpServerRequest) updates) =>
+      super.copyWith((message) => updates(message as DeleteMcpServerRequest))
+          as DeleteMcpServerRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DeleteMcpServerRequest() / DeleteMcpServerRequest.new instead')
+  static DeleteMcpServerRequest create() => DeleteMcpServerRequest._();
+  static $pb.GeneratedMessage $_createMessage() => DeleteMcpServerRequest._();
+  @$core.override
+  DeleteMcpServerRequest createEmptyInstance() => DeleteMcpServerRequest._();
+  @$core.pragma('dart2js:noInline')
+  static DeleteMcpServerRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DeleteMcpServerRequest>(
+          DeleteMcpServerRequest.$_createMessage);
+  static DeleteMcpServerRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get name => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set name($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasName() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearName() => $_clearField(1);
+}
+
+class DeleteMcpServerResponse extends $pb.GeneratedMessage {
+  factory DeleteMcpServerResponse({
+    $core.bool? deleted,
+    $core.String? name,
+  }) {
+    final result = DeleteMcpServerResponse._();
+    if (deleted != null) result.deleted = deleted;
+    if (name != null) result.name = name;
+    return result;
+  }
+
+  DeleteMcpServerResponse._();
+
+  factory DeleteMcpServerResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DeleteMcpServerResponse()..mergeFromBuffer(data, registry);
+  factory DeleteMcpServerResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DeleteMcpServerResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DeleteMcpServerResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DeleteMcpServerResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'deleted')
+    ..aOS(2, _omitFieldNames ? '' : 'name')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteMcpServerResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteMcpServerResponse copyWith(
+          void Function(DeleteMcpServerResponse) updates) =>
+      super.copyWith((message) => updates(message as DeleteMcpServerResponse))
+          as DeleteMcpServerResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DeleteMcpServerResponse() / DeleteMcpServerResponse.new instead')
+  static DeleteMcpServerResponse create() => DeleteMcpServerResponse._();
+  static $pb.GeneratedMessage $_createMessage() => DeleteMcpServerResponse._();
+  @$core.override
+  DeleteMcpServerResponse createEmptyInstance() => DeleteMcpServerResponse._();
+  @$core.pragma('dart2js:noInline')
+  static DeleteMcpServerResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DeleteMcpServerResponse>(
+          DeleteMcpServerResponse.$_createMessage);
+  static DeleteMcpServerResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get deleted => $_getBF(0);
+  @$pb.TagNumber(1)
+  set deleted($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasDeleted() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearDeleted() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get name => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set name($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearName() => $_clearField(2);
+}
+
+class SetMcpServerEnabledRequest extends $pb.GeneratedMessage {
+  factory SetMcpServerEnabledRequest({
+    $core.String? name,
+    $core.bool? enabled,
+  }) {
+    final result = SetMcpServerEnabledRequest._();
+    if (name != null) result.name = name;
+    if (enabled != null) result.enabled = enabled;
+    return result;
+  }
+
+  SetMcpServerEnabledRequest._();
+
+  factory SetMcpServerEnabledRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SetMcpServerEnabledRequest()..mergeFromBuffer(data, registry);
+  factory SetMcpServerEnabledRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SetMcpServerEnabledRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SetMcpServerEnabledRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SetMcpServerEnabledRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'name')
+    ..aOB(2, _omitFieldNames ? '' : 'enabled')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetMcpServerEnabledRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetMcpServerEnabledRequest copyWith(
+          void Function(SetMcpServerEnabledRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as SetMcpServerEnabledRequest))
+          as SetMcpServerEnabledRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SetMcpServerEnabledRequest() / SetMcpServerEnabledRequest.new instead')
+  static SetMcpServerEnabledRequest create() => SetMcpServerEnabledRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SetMcpServerEnabledRequest._();
+  @$core.override
+  SetMcpServerEnabledRequest createEmptyInstance() =>
+      SetMcpServerEnabledRequest._();
+  @$core.pragma('dart2js:noInline')
+  static SetMcpServerEnabledRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SetMcpServerEnabledRequest>(
+          SetMcpServerEnabledRequest.$_createMessage);
+  static SetMcpServerEnabledRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get name => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set name($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasName() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearName() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get enabled => $_getBF(1);
+  @$pb.TagNumber(2)
+  set enabled($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasEnabled() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearEnabled() => $_clearField(2);
+}
+
+class SetMcpServerEnabledResponse extends $pb.GeneratedMessage {
+  factory SetMcpServerEnabledResponse({
+    McpServerSummary? server,
+  }) {
+    final result = SetMcpServerEnabledResponse._();
+    if (server != null) result.server = server;
+    return result;
+  }
+
+  SetMcpServerEnabledResponse._();
+
+  factory SetMcpServerEnabledResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SetMcpServerEnabledResponse()..mergeFromBuffer(data, registry);
+  factory SetMcpServerEnabledResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SetMcpServerEnabledResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SetMcpServerEnabledResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SetMcpServerEnabledResponse.$_createMessage)
+    ..aOM<McpServerSummary>(1, _omitFieldNames ? '' : 'server',
+        subBuilder: McpServerSummary.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetMcpServerEnabledResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetMcpServerEnabledResponse copyWith(
+          void Function(SetMcpServerEnabledResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as SetMcpServerEnabledResponse))
+          as SetMcpServerEnabledResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SetMcpServerEnabledResponse() / SetMcpServerEnabledResponse.new instead')
+  static SetMcpServerEnabledResponse create() =>
+      SetMcpServerEnabledResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SetMcpServerEnabledResponse._();
+  @$core.override
+  SetMcpServerEnabledResponse createEmptyInstance() =>
+      SetMcpServerEnabledResponse._();
+  @$core.pragma('dart2js:noInline')
+  static SetMcpServerEnabledResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SetMcpServerEnabledResponse>(
+          SetMcpServerEnabledResponse.$_createMessage);
+  static SetMcpServerEnabledResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  McpServerSummary get server => $_getN(0);
+  @$pb.TagNumber(1)
+  set server(McpServerSummary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasServer() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearServer() => $_clearField(1);
+  @$pb.TagNumber(1)
+  McpServerSummary ensureServer() => $_ensure(0);
+}
+
+class ReconnectMcpServerRequest extends $pb.GeneratedMessage {
+  factory ReconnectMcpServerRequest({
+    $core.String? name,
+  }) {
+    final result = ReconnectMcpServerRequest._();
+    if (name != null) result.name = name;
+    return result;
+  }
+
+  ReconnectMcpServerRequest._();
+
+  factory ReconnectMcpServerRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReconnectMcpServerRequest()..mergeFromBuffer(data, registry);
+  factory ReconnectMcpServerRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReconnectMcpServerRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReconnectMcpServerRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ReconnectMcpServerRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'name')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReconnectMcpServerRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReconnectMcpServerRequest copyWith(
+          void Function(ReconnectMcpServerRequest) updates) =>
+      super.copyWith((message) => updates(message as ReconnectMcpServerRequest))
+          as ReconnectMcpServerRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ReconnectMcpServerRequest() / ReconnectMcpServerRequest.new instead')
+  static ReconnectMcpServerRequest create() => ReconnectMcpServerRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ReconnectMcpServerRequest._();
+  @$core.override
+  ReconnectMcpServerRequest createEmptyInstance() =>
+      ReconnectMcpServerRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ReconnectMcpServerRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReconnectMcpServerRequest>(
+          ReconnectMcpServerRequest.$_createMessage);
+  static ReconnectMcpServerRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get name => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set name($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasName() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearName() => $_clearField(1);
+}
+
+class ReconnectMcpServerResponse extends $pb.GeneratedMessage {
+  factory ReconnectMcpServerResponse({
+    McpServerSummary? server,
+  }) {
+    final result = ReconnectMcpServerResponse._();
+    if (server != null) result.server = server;
+    return result;
+  }
+
+  ReconnectMcpServerResponse._();
+
+  factory ReconnectMcpServerResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReconnectMcpServerResponse()..mergeFromBuffer(data, registry);
+  factory ReconnectMcpServerResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReconnectMcpServerResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReconnectMcpServerResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ReconnectMcpServerResponse.$_createMessage)
+    ..aOM<McpServerSummary>(1, _omitFieldNames ? '' : 'server',
+        subBuilder: McpServerSummary.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReconnectMcpServerResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReconnectMcpServerResponse copyWith(
+          void Function(ReconnectMcpServerResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as ReconnectMcpServerResponse))
+          as ReconnectMcpServerResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ReconnectMcpServerResponse() / ReconnectMcpServerResponse.new instead')
+  static ReconnectMcpServerResponse create() => ReconnectMcpServerResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ReconnectMcpServerResponse._();
+  @$core.override
+  ReconnectMcpServerResponse createEmptyInstance() =>
+      ReconnectMcpServerResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ReconnectMcpServerResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReconnectMcpServerResponse>(
+          ReconnectMcpServerResponse.$_createMessage);
+  static ReconnectMcpServerResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  McpServerSummary get server => $_getN(0);
+  @$pb.TagNumber(1)
+  set server(McpServerSummary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasServer() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearServer() => $_clearField(1);
+  @$pb.TagNumber(1)
+  McpServerSummary ensureServer() => $_ensure(0);
 }
 
 class UpdateHarnessConfigRequest extends $pb.GeneratedMessage {

@@ -583,6 +583,14 @@ const PluginInfo$json = {
       '6': '.verdor.core.v1.ImportedPluginOrigin',
       '10': 'origin'
     },
+    {
+      '1': 'market_origin',
+      '3': 22,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.MarketPluginOrigin',
+      '10': 'marketOrigin'
+    },
   ],
 };
 
@@ -604,7 +612,9 @@ final $typed_data.Uint8List pluginInfoDescriptor = $convert.base64Decode(
     'QKBXRvb2xzGBIgAygLMh4udmVyZG9yLmNvcmUudjEuUGx1Z2luVG9vbEluZm9SBXRvb2xzEjgK'
     'BWxpbmtzGBMgAygLMiIudmVyZG9yLmNvcmUudjEuUGx1Z2luTGlua1J1bGVJbmZvUgVsaW5rcx'
     'ImCg9pY29uX2Fzc2V0X3BhdGgYFCABKAlSDWljb25Bc3NldFBhdGgSPAoGb3JpZ2luGBUgASgL'
-    'MiQudmVyZG9yLmNvcmUudjEuSW1wb3J0ZWRQbHVnaW5PcmlnaW5SBm9yaWdpbg==');
+    'MiQudmVyZG9yLmNvcmUudjEuSW1wb3J0ZWRQbHVnaW5PcmlnaW5SBm9yaWdpbhJHCg1tYXJrZX'
+    'Rfb3JpZ2luGBYgASgLMiIudmVyZG9yLmNvcmUudjEuTWFya2V0UGx1Z2luT3JpZ2luUgxtYXJr'
+    'ZXRPcmlnaW4=');
 
 @$core.Deprecated('Use listPluginsRequestDescriptor instead')
 const ListPluginsRequest$json = {
@@ -1697,3 +1707,768 @@ final $typed_data.Uint8List browserImportCookiesResponseDescriptor =
     $convert.base64Decode(
         'ChxCcm93c2VySW1wb3J0Q29va2llc1Jlc3BvbnNlEiUKDmltcG9ydGVkX2NvdW50GAEgASgNUg'
         '1pbXBvcnRlZENvdW50EiMKDXNraXBwZWRfY291bnQYAiABKA1SDHNraXBwZWRDb3VudA==');
+
+@$core.Deprecated('Use marketPluginOriginDescriptor instead')
+const MarketPluginOrigin$json = {
+  '1': 'MarketPluginOrigin',
+  '2': [
+    {'1': 'source_id', '3': 1, '4': 1, '5': 9, '10': 'sourceId'},
+    {'1': 'listing_id', '3': 2, '4': 1, '5': 9, '10': 'listingId'},
+    {'1': 'section', '3': 3, '4': 1, '5': 9, '10': 'section'},
+    {'1': 'kind', '3': 4, '4': 1, '5': 9, '10': 'kind'},
+    {
+      '1': 'installed_version',
+      '3': 5,
+      '4': 1,
+      '5': 9,
+      '10': 'installedVersion'
+    },
+    {'1': 'artifact_target', '3': 6, '4': 1, '5': 9, '10': 'artifactTarget'},
+    {'1': 'artifact_sha256', '3': 7, '4': 1, '5': 9, '10': 'artifactSha256'},
+    {'1': 'trust_tier', '3': 8, '4': 1, '5': 9, '10': 'trustTier'},
+    {'1': 'installed_at', '3': 9, '4': 1, '5': 9, '10': 'installedAt'},
+  ],
+};
+
+/// Descriptor for `MarketPluginOrigin`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List marketPluginOriginDescriptor = $convert.base64Decode(
+    'ChJNYXJrZXRQbHVnaW5PcmlnaW4SGwoJc291cmNlX2lkGAEgASgJUghzb3VyY2VJZBIdCgpsaX'
+    'N0aW5nX2lkGAIgASgJUglsaXN0aW5nSWQSGAoHc2VjdGlvbhgDIAEoCVIHc2VjdGlvbhISCgRr'
+    'aW5kGAQgASgJUgRraW5kEisKEWluc3RhbGxlZF92ZXJzaW9uGAUgASgJUhBpbnN0YWxsZWRWZX'
+    'JzaW9uEicKD2FydGlmYWN0X3RhcmdldBgGIAEoCVIOYXJ0aWZhY3RUYXJnZXQSJwoPYXJ0aWZh'
+    'Y3Rfc2hhMjU2GAcgASgJUg5hcnRpZmFjdFNoYTI1NhIdCgp0cnVzdF90aWVyGAggASgJUgl0cn'
+    'VzdFRpZXISIQoMaW5zdGFsbGVkX2F0GAkgASgJUgtpbnN0YWxsZWRBdA==');
+
+@$core.Deprecated('Use marketSourceInfoDescriptor instead')
+const MarketSourceInfo$json = {
+  '1': 'MarketSourceInfo',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+    {'1': 'name', '3': 2, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'kind', '3': 3, '4': 1, '5': 9, '10': 'kind'},
+    {'1': 'url', '3': 4, '4': 1, '5': 9, '10': 'url'},
+    {'1': 'enabled', '3': 5, '4': 1, '5': 8, '10': 'enabled'},
+    {'1': 'builtin', '3': 6, '4': 1, '5': 8, '10': 'builtin'},
+    {'1': 'pinned_pubkeys', '3': 7, '4': 3, '5': 9, '10': 'pinnedPubkeys'},
+    {'1': 'auth_configured', '3': 8, '4': 1, '5': 8, '10': 'authConfigured'},
+    {'1': 'item_count', '3': 9, '4': 1, '5': 13, '10': 'itemCount'},
+    {
+      '1': 'last_synced_unix_ms',
+      '3': 10,
+      '4': 1,
+      '5': 3,
+      '10': 'lastSyncedUnixMs'
+    },
+    {'1': 'last_error', '3': 11, '4': 1, '5': 9, '10': 'lastError'},
+  ],
+};
+
+/// Descriptor for `MarketSourceInfo`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List marketSourceInfoDescriptor = $convert.base64Decode(
+    'ChBNYXJrZXRTb3VyY2VJbmZvEg4KAmlkGAEgASgJUgJpZBISCgRuYW1lGAIgASgJUgRuYW1lEh'
+    'IKBGtpbmQYAyABKAlSBGtpbmQSEAoDdXJsGAQgASgJUgN1cmwSGAoHZW5hYmxlZBgFIAEoCFIH'
+    'ZW5hYmxlZBIYCgdidWlsdGluGAYgASgIUgdidWlsdGluEiUKDnBpbm5lZF9wdWJrZXlzGAcgAy'
+    'gJUg1waW5uZWRQdWJrZXlzEicKD2F1dGhfY29uZmlndXJlZBgIIAEoCFIOYXV0aENvbmZpZ3Vy'
+    'ZWQSHQoKaXRlbV9jb3VudBgJIAEoDVIJaXRlbUNvdW50Ei0KE2xhc3Rfc3luY2VkX3VuaXhfbX'
+    'MYCiABKANSEGxhc3RTeW5jZWRVbml4TXMSHQoKbGFzdF9lcnJvchgLIAEoCVIJbGFzdEVycm9y');
+
+@$core.Deprecated('Use listMarketSourcesRequestDescriptor instead')
+const ListMarketSourcesRequest$json = {
+  '1': 'ListMarketSourcesRequest',
+  '2': [
+    {'1': 'refresh', '3': 1, '4': 1, '5': 8, '10': 'refresh'},
+  ],
+};
+
+/// Descriptor for `ListMarketSourcesRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listMarketSourcesRequestDescriptor =
+    $convert.base64Decode(
+        'ChhMaXN0TWFya2V0U291cmNlc1JlcXVlc3QSGAoHcmVmcmVzaBgBIAEoCFIHcmVmcmVzaA==');
+
+@$core.Deprecated('Use listMarketSourcesResponseDescriptor instead')
+const ListMarketSourcesResponse$json = {
+  '1': 'ListMarketSourcesResponse',
+  '2': [
+    {
+      '1': 'sources',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.MarketSourceInfo',
+      '10': 'sources'
+    },
+  ],
+};
+
+/// Descriptor for `ListMarketSourcesResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listMarketSourcesResponseDescriptor =
+    $convert.base64Decode(
+        'ChlMaXN0TWFya2V0U291cmNlc1Jlc3BvbnNlEjoKB3NvdXJjZXMYASADKAsyIC52ZXJkb3IuY2'
+        '9yZS52MS5NYXJrZXRTb3VyY2VJbmZvUgdzb3VyY2Vz');
+
+@$core.Deprecated('Use upsertMarketSourceRequestDescriptor instead')
+const UpsertMarketSourceRequest$json = {
+  '1': 'UpsertMarketSourceRequest',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+    {'1': 'name', '3': 2, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'kind', '3': 3, '4': 1, '5': 9, '10': 'kind'},
+    {'1': 'url', '3': 4, '4': 1, '5': 9, '10': 'url'},
+    {'1': 'enabled', '3': 5, '4': 1, '5': 8, '10': 'enabled'},
+    {'1': 'pinned_pubkeys', '3': 6, '4': 3, '5': 9, '10': 'pinnedPubkeys'},
+    {'1': 'auth_token', '3': 7, '4': 1, '5': 9, '10': 'authToken'},
+    {'1': 'clear_auth', '3': 8, '4': 1, '5': 8, '10': 'clearAuth'},
+  ],
+};
+
+/// Descriptor for `UpsertMarketSourceRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List upsertMarketSourceRequestDescriptor = $convert.base64Decode(
+    'ChlVcHNlcnRNYXJrZXRTb3VyY2VSZXF1ZXN0Eg4KAmlkGAEgASgJUgJpZBISCgRuYW1lGAIgAS'
+    'gJUgRuYW1lEhIKBGtpbmQYAyABKAlSBGtpbmQSEAoDdXJsGAQgASgJUgN1cmwSGAoHZW5hYmxl'
+    'ZBgFIAEoCFIHZW5hYmxlZBIlCg5waW5uZWRfcHVia2V5cxgGIAMoCVINcGlubmVkUHVia2V5cx'
+    'IdCgphdXRoX3Rva2VuGAcgASgJUglhdXRoVG9rZW4SHQoKY2xlYXJfYXV0aBgIIAEoCFIJY2xl'
+    'YXJBdXRo');
+
+@$core.Deprecated('Use upsertMarketSourceResponseDescriptor instead')
+const UpsertMarketSourceResponse$json = {
+  '1': 'UpsertMarketSourceResponse',
+  '2': [
+    {
+      '1': 'source',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.MarketSourceInfo',
+      '10': 'source'
+    },
+  ],
+};
+
+/// Descriptor for `UpsertMarketSourceResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List upsertMarketSourceResponseDescriptor =
+    $convert.base64Decode(
+        'ChpVcHNlcnRNYXJrZXRTb3VyY2VSZXNwb25zZRI4CgZzb3VyY2UYASABKAsyIC52ZXJkb3IuY2'
+        '9yZS52MS5NYXJrZXRTb3VyY2VJbmZvUgZzb3VyY2U=');
+
+@$core.Deprecated('Use removeMarketSourceRequestDescriptor instead')
+const RemoveMarketSourceRequest$json = {
+  '1': 'RemoveMarketSourceRequest',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+  ],
+};
+
+/// Descriptor for `RemoveMarketSourceRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List removeMarketSourceRequestDescriptor =
+    $convert.base64Decode(
+        'ChlSZW1vdmVNYXJrZXRTb3VyY2VSZXF1ZXN0Eg4KAmlkGAEgASgJUgJpZA==');
+
+@$core.Deprecated('Use removeMarketSourceResponseDescriptor instead')
+const RemoveMarketSourceResponse$json = {
+  '1': 'RemoveMarketSourceResponse',
+  '2': [
+    {'1': 'removed', '3': 1, '4': 1, '5': 8, '10': 'removed'},
+    {'1': 'id', '3': 2, '4': 1, '5': 9, '10': 'id'},
+  ],
+};
+
+/// Descriptor for `RemoveMarketSourceResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List removeMarketSourceResponseDescriptor =
+    $convert.base64Decode(
+        'ChpSZW1vdmVNYXJrZXRTb3VyY2VSZXNwb25zZRIYCgdyZW1vdmVkGAEgASgIUgdyZW1vdmVkEg'
+        '4KAmlkGAIgASgJUgJpZA==');
+
+@$core.Deprecated('Use marketListingSummaryDescriptor instead')
+const MarketListingSummary$json = {
+  '1': 'MarketListingSummary',
+  '2': [
+    {'1': 'source_id', '3': 1, '4': 1, '5': 9, '10': 'sourceId'},
+    {'1': 'listing_id', '3': 2, '4': 1, '5': 9, '10': 'listingId'},
+    {'1': 'section', '3': 3, '4': 1, '5': 9, '10': 'section'},
+    {'1': 'kind', '3': 4, '4': 1, '5': 9, '10': 'kind'},
+    {'1': 'display_name', '3': 5, '4': 1, '5': 9, '10': 'displayName'},
+    {'1': 'summary', '3': 6, '4': 1, '5': 9, '10': 'summary'},
+    {'1': 'author', '3': 7, '4': 1, '5': 9, '10': 'author'},
+    {'1': 'categories', '3': 8, '4': 3, '5': 9, '10': 'categories'},
+    {'1': 'tags', '3': 9, '4': 3, '5': 9, '10': 'tags'},
+    {'1': 'trust_tier', '3': 10, '4': 1, '5': 9, '10': 'trustTier'},
+    {
+      '1': 'verification_badge',
+      '3': 11,
+      '4': 1,
+      '5': 9,
+      '10': 'verificationBadge'
+    },
+    {'1': 'latest_version', '3': 12, '4': 1, '5': 9, '10': 'latestVersion'},
+    {'1': 'icon_url', '3': 13, '4': 1, '5': 9, '10': 'iconUrl'},
+    {'1': 'installed', '3': 14, '4': 1, '5': 8, '10': 'installed'},
+    {
+      '1': 'installed_plugin_id',
+      '3': 15,
+      '4': 1,
+      '5': 9,
+      '10': 'installedPluginId'
+    },
+    {
+      '1': 'installed_version',
+      '3': 16,
+      '4': 1,
+      '5': 9,
+      '10': 'installedVersion'
+    },
+    {'1': 'update_available', '3': 17, '4': 1, '5': 8, '10': 'updateAvailable'},
+    {'1': 'yanked', '3': 18, '4': 1, '5': 8, '10': 'yanked'},
+    {'1': 'compat_ok', '3': 19, '4': 1, '5': 8, '10': 'compatOk'},
+    {'1': 'compat_note', '3': 20, '4': 1, '5': 9, '10': 'compatNote'},
+    {'1': 'updated_at', '3': 21, '4': 1, '5': 9, '10': 'updatedAt'},
+  ],
+};
+
+/// Descriptor for `MarketListingSummary`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List marketListingSummaryDescriptor = $convert.base64Decode(
+    'ChRNYXJrZXRMaXN0aW5nU3VtbWFyeRIbCglzb3VyY2VfaWQYASABKAlSCHNvdXJjZUlkEh0KCm'
+    'xpc3RpbmdfaWQYAiABKAlSCWxpc3RpbmdJZBIYCgdzZWN0aW9uGAMgASgJUgdzZWN0aW9uEhIK'
+    'BGtpbmQYBCABKAlSBGtpbmQSIQoMZGlzcGxheV9uYW1lGAUgASgJUgtkaXNwbGF5TmFtZRIYCg'
+    'dzdW1tYXJ5GAYgASgJUgdzdW1tYXJ5EhYKBmF1dGhvchgHIAEoCVIGYXV0aG9yEh4KCmNhdGVn'
+    'b3JpZXMYCCADKAlSCmNhdGVnb3JpZXMSEgoEdGFncxgJIAMoCVIEdGFncxIdCgp0cnVzdF90aW'
+    'VyGAogASgJUgl0cnVzdFRpZXISLQoSdmVyaWZpY2F0aW9uX2JhZGdlGAsgASgJUhF2ZXJpZmlj'
+    'YXRpb25CYWRnZRIlCg5sYXRlc3RfdmVyc2lvbhgMIAEoCVINbGF0ZXN0VmVyc2lvbhIZCghpY2'
+    '9uX3VybBgNIAEoCVIHaWNvblVybBIcCglpbnN0YWxsZWQYDiABKAhSCWluc3RhbGxlZBIuChNp'
+    'bnN0YWxsZWRfcGx1Z2luX2lkGA8gASgJUhFpbnN0YWxsZWRQbHVnaW5JZBIrChFpbnN0YWxsZW'
+    'RfdmVyc2lvbhgQIAEoCVIQaW5zdGFsbGVkVmVyc2lvbhIpChB1cGRhdGVfYXZhaWxhYmxlGBEg'
+    'ASgIUg91cGRhdGVBdmFpbGFibGUSFgoGeWFua2VkGBIgASgIUgZ5YW5rZWQSGwoJY29tcGF0X2'
+    '9rGBMgASgIUghjb21wYXRPaxIfCgtjb21wYXRfbm90ZRgUIAEoCVIKY29tcGF0Tm90ZRIdCgp1'
+    'cGRhdGVkX2F0GBUgASgJUgl1cGRhdGVkQXQ=');
+
+@$core.Deprecated('Use marketArtifactSpecDescriptor instead')
+const MarketArtifactSpec$json = {
+  '1': 'MarketArtifactSpec',
+  '2': [
+    {'1': 'target', '3': 1, '4': 1, '5': 9, '10': 'target'},
+    {'1': 'format', '3': 2, '4': 1, '5': 9, '10': 'format'},
+    {'1': 'url', '3': 3, '4': 1, '5': 9, '10': 'url'},
+    {'1': 'sha256', '3': 4, '4': 1, '5': 9, '10': 'sha256'},
+    {'1': 'size_bytes', '3': 5, '4': 1, '5': 4, '10': 'sizeBytes'},
+    {'1': 'mirror_url', '3': 6, '4': 1, '5': 9, '10': 'mirrorUrl'},
+  ],
+};
+
+/// Descriptor for `MarketArtifactSpec`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List marketArtifactSpecDescriptor = $convert.base64Decode(
+    'ChJNYXJrZXRBcnRpZmFjdFNwZWMSFgoGdGFyZ2V0GAEgASgJUgZ0YXJnZXQSFgoGZm9ybWF0GA'
+    'IgASgJUgZmb3JtYXQSEAoDdXJsGAMgASgJUgN1cmwSFgoGc2hhMjU2GAQgASgJUgZzaGEyNTYS'
+    'HQoKc2l6ZV9ieXRlcxgFIAEoBFIJc2l6ZUJ5dGVzEh0KCm1pcnJvcl91cmwYBiABKAlSCW1pcn'
+    'JvclVybA==');
+
+@$core.Deprecated('Use marketVersionSpecDescriptor instead')
+const MarketVersionSpec$json = {
+  '1': 'MarketVersionSpec',
+  '2': [
+    {'1': 'version', '3': 1, '4': 1, '5': 9, '10': 'version'},
+    {'1': 'published_at', '3': 2, '4': 1, '5': 9, '10': 'publishedAt'},
+    {'1': 'release_notes', '3': 3, '4': 1, '5': 9, '10': 'releaseNotes'},
+    {'1': 'status', '3': 4, '4': 1, '5': 9, '10': 'status'},
+    {
+      '1': 'min_daemon_version',
+      '3': 5,
+      '4': 1,
+      '5': 9,
+      '10': 'minDaemonVersion'
+    },
+    {
+      '1': 'min_plugin_protocol',
+      '3': 6,
+      '4': 1,
+      '5': 13,
+      '10': 'minPluginProtocol'
+    },
+    {
+      '1': 'artifacts',
+      '3': 7,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.MarketArtifactSpec',
+      '10': 'artifacts'
+    },
+  ],
+};
+
+/// Descriptor for `MarketVersionSpec`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List marketVersionSpecDescriptor = $convert.base64Decode(
+    'ChFNYXJrZXRWZXJzaW9uU3BlYxIYCgd2ZXJzaW9uGAEgASgJUgd2ZXJzaW9uEiEKDHB1Ymxpc2'
+    'hlZF9hdBgCIAEoCVILcHVibGlzaGVkQXQSIwoNcmVsZWFzZV9ub3RlcxgDIAEoCVIMcmVsZWFz'
+    'ZU5vdGVzEhYKBnN0YXR1cxgEIAEoCVIGc3RhdHVzEiwKEm1pbl9kYWVtb25fdmVyc2lvbhgFIA'
+    'EoCVIQbWluRGFlbW9uVmVyc2lvbhIuChNtaW5fcGx1Z2luX3Byb3RvY29sGAYgASgNUhFtaW5Q'
+    'bHVnaW5Qcm90b2NvbBJACglhcnRpZmFjdHMYByADKAsyIi52ZXJkb3IuY29yZS52MS5NYXJrZX'
+    'RBcnRpZmFjdFNwZWNSCWFydGlmYWN0cw==');
+
+@$core.Deprecated('Use marketListingDetailDescriptor instead')
+const MarketListingDetail$json = {
+  '1': 'MarketListingDetail',
+  '2': [
+    {
+      '1': 'summary',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.MarketListingSummary',
+      '10': 'summary'
+    },
+    {
+      '1': 'overview_markdown',
+      '3': 2,
+      '4': 1,
+      '5': 9,
+      '10': 'overviewMarkdown'
+    },
+    {'1': 'license', '3': 3, '4': 1, '5': 9, '10': 'license'},
+    {'1': 'homepage', '3': 4, '4': 1, '5': 9, '10': 'homepage'},
+    {'1': 'repository', '3': 5, '4': 1, '5': 9, '10': 'repository'},
+    {
+      '1': 'abilities_provides',
+      '3': 6,
+      '4': 3,
+      '5': 9,
+      '10': 'abilitiesProvides'
+    },
+    {'1': 'abilities_uses', '3': 7, '4': 3, '5': 9, '10': 'abilitiesUses'},
+    {'1': 'permissions', '3': 8, '4': 3, '5': 9, '10': 'permissions'},
+    {
+      '1': 'versions',
+      '3': 9,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.MarketVersionSpec',
+      '10': 'versions'
+    },
+    {
+      '1': 'mcp_servers',
+      '3': 10,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.ExternalMcpServerPreview',
+      '10': 'mcpServers'
+    },
+    {
+      '1': 'env_requirements',
+      '3': 11,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.ImportEnvRequirement',
+      '10': 'envRequirements'
+    },
+    {
+      '1': 'advisory_severity',
+      '3': 12,
+      '4': 1,
+      '5': 9,
+      '10': 'advisorySeverity'
+    },
+    {'1': 'advisory_reason', '3': 13, '4': 1, '5': 9, '10': 'advisoryReason'},
+  ],
+};
+
+/// Descriptor for `MarketListingDetail`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List marketListingDetailDescriptor = $convert.base64Decode(
+    'ChNNYXJrZXRMaXN0aW5nRGV0YWlsEj4KB3N1bW1hcnkYASABKAsyJC52ZXJkb3IuY29yZS52MS'
+    '5NYXJrZXRMaXN0aW5nU3VtbWFyeVIHc3VtbWFyeRIrChFvdmVydmlld19tYXJrZG93bhgCIAEo'
+    'CVIQb3ZlcnZpZXdNYXJrZG93bhIYCgdsaWNlbnNlGAMgASgJUgdsaWNlbnNlEhoKCGhvbWVwYW'
+    'dlGAQgASgJUghob21lcGFnZRIeCgpyZXBvc2l0b3J5GAUgASgJUgpyZXBvc2l0b3J5Ei0KEmFi'
+    'aWxpdGllc19wcm92aWRlcxgGIAMoCVIRYWJpbGl0aWVzUHJvdmlkZXMSJQoOYWJpbGl0aWVzX3'
+    'VzZXMYByADKAlSDWFiaWxpdGllc1VzZXMSIAoLcGVybWlzc2lvbnMYCCADKAlSC3Blcm1pc3Np'
+    'b25zEj0KCHZlcnNpb25zGAkgAygLMiEudmVyZG9yLmNvcmUudjEuTWFya2V0VmVyc2lvblNwZW'
+    'NSCHZlcnNpb25zEkkKC21jcF9zZXJ2ZXJzGAogAygLMigudmVyZG9yLmNvcmUudjEuRXh0ZXJu'
+    'YWxNY3BTZXJ2ZXJQcmV2aWV3UgptY3BTZXJ2ZXJzEk8KEGVudl9yZXF1aXJlbWVudHMYCyADKA'
+    'syJC52ZXJkb3IuY29yZS52MS5JbXBvcnRFbnZSZXF1aXJlbWVudFIPZW52UmVxdWlyZW1lbnRz'
+    'EisKEWFkdmlzb3J5X3NldmVyaXR5GAwgASgJUhBhZHZpc29yeVNldmVyaXR5EicKD2Fkdmlzb3'
+    'J5X3JlYXNvbhgNIAEoCVIOYWR2aXNvcnlSZWFzb24=');
+
+@$core.Deprecated('Use searchMarketRequestDescriptor instead')
+const SearchMarketRequest$json = {
+  '1': 'SearchMarketRequest',
+  '2': [
+    {'1': 'source_id', '3': 1, '4': 1, '5': 9, '10': 'sourceId'},
+    {'1': 'section', '3': 2, '4': 1, '5': 9, '10': 'section'},
+    {'1': 'kind', '3': 3, '4': 1, '5': 9, '10': 'kind'},
+    {'1': 'trust_tier', '3': 4, '4': 1, '5': 9, '10': 'trustTier'},
+    {
+      '1': 'verification_badge',
+      '3': 5,
+      '4': 1,
+      '5': 9,
+      '10': 'verificationBadge'
+    },
+    {'1': 'category', '3': 6, '4': 1, '5': 9, '10': 'category'},
+    {'1': 'query', '3': 7, '4': 1, '5': 9, '10': 'query'},
+    {'1': 'sort', '3': 8, '4': 1, '5': 9, '10': 'sort'},
+    {'1': 'cursor', '3': 9, '4': 1, '5': 9, '10': 'cursor'},
+    {'1': 'limit', '3': 10, '4': 1, '5': 13, '10': 'limit'},
+  ],
+};
+
+/// Descriptor for `SearchMarketRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List searchMarketRequestDescriptor = $convert.base64Decode(
+    'ChNTZWFyY2hNYXJrZXRSZXF1ZXN0EhsKCXNvdXJjZV9pZBgBIAEoCVIIc291cmNlSWQSGAoHc2'
+    'VjdGlvbhgCIAEoCVIHc2VjdGlvbhISCgRraW5kGAMgASgJUgRraW5kEh0KCnRydXN0X3RpZXIY'
+    'BCABKAlSCXRydXN0VGllchItChJ2ZXJpZmljYXRpb25fYmFkZ2UYBSABKAlSEXZlcmlmaWNhdG'
+    'lvbkJhZGdlEhoKCGNhdGVnb3J5GAYgASgJUghjYXRlZ29yeRIUCgVxdWVyeRgHIAEoCVIFcXVl'
+    'cnkSEgoEc29ydBgIIAEoCVIEc29ydBIWCgZjdXJzb3IYCSABKAlSBmN1cnNvchIUCgVsaW1pdB'
+    'gKIAEoDVIFbGltaXQ=');
+
+@$core.Deprecated('Use searchMarketResponseDescriptor instead')
+const SearchMarketResponse$json = {
+  '1': 'SearchMarketResponse',
+  '2': [
+    {
+      '1': 'items',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.MarketListingSummary',
+      '10': 'items'
+    },
+    {'1': 'next_cursor', '3': 2, '4': 1, '5': 9, '10': 'nextCursor'},
+    {'1': 'total_estimate', '3': 3, '4': 1, '5': 13, '10': 'totalEstimate'},
+    {'1': 'warnings', '3': 4, '4': 3, '5': 9, '10': 'warnings'},
+  ],
+};
+
+/// Descriptor for `SearchMarketResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List searchMarketResponseDescriptor = $convert.base64Decode(
+    'ChRTZWFyY2hNYXJrZXRSZXNwb25zZRI6CgVpdGVtcxgBIAMoCzIkLnZlcmRvci5jb3JlLnYxLk'
+    '1hcmtldExpc3RpbmdTdW1tYXJ5UgVpdGVtcxIfCgtuZXh0X2N1cnNvchgCIAEoCVIKbmV4dEN1'
+    'cnNvchIlCg50b3RhbF9lc3RpbWF0ZRgDIAEoDVINdG90YWxFc3RpbWF0ZRIaCgh3YXJuaW5ncx'
+    'gEIAMoCVIId2FybmluZ3M=');
+
+@$core.Deprecated('Use getMarketItemRequestDescriptor instead')
+const GetMarketItemRequest$json = {
+  '1': 'GetMarketItemRequest',
+  '2': [
+    {'1': 'source_id', '3': 1, '4': 1, '5': 9, '10': 'sourceId'},
+    {'1': 'listing_id', '3': 2, '4': 1, '5': 9, '10': 'listingId'},
+  ],
+};
+
+/// Descriptor for `GetMarketItemRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getMarketItemRequestDescriptor = $convert.base64Decode(
+    'ChRHZXRNYXJrZXRJdGVtUmVxdWVzdBIbCglzb3VyY2VfaWQYASABKAlSCHNvdXJjZUlkEh0KCm'
+    'xpc3RpbmdfaWQYAiABKAlSCWxpc3RpbmdJZA==');
+
+@$core.Deprecated('Use getMarketItemResponseDescriptor instead')
+const GetMarketItemResponse$json = {
+  '1': 'GetMarketItemResponse',
+  '2': [
+    {
+      '1': 'item',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.MarketListingDetail',
+      '10': 'item'
+    },
+  ],
+};
+
+/// Descriptor for `GetMarketItemResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getMarketItemResponseDescriptor = $convert.base64Decode(
+    'ChVHZXRNYXJrZXRJdGVtUmVzcG9uc2USNwoEaXRlbRgBIAEoCzIjLnZlcmRvci5jb3JlLnYxLk'
+    '1hcmtldExpc3RpbmdEZXRhaWxSBGl0ZW0=');
+
+@$core.Deprecated('Use marketInspectionDescriptor instead')
+const MarketInspection$json = {
+  '1': 'MarketInspection',
+  '2': [
+    {'1': 'source_id', '3': 1, '4': 1, '5': 9, '10': 'sourceId'},
+    {'1': 'listing_id', '3': 2, '4': 1, '5': 9, '10': 'listingId'},
+    {
+      '1': 'suggested_plugin_id',
+      '3': 3,
+      '4': 1,
+      '5': 9,
+      '10': 'suggestedPluginId'
+    },
+    {'1': 'display_name', '3': 4, '4': 1, '5': 9, '10': 'displayName'},
+    {'1': 'section', '3': 5, '4': 1, '5': 9, '10': 'section'},
+    {'1': 'kind', '3': 6, '4': 1, '5': 9, '10': 'kind'},
+    {'1': 'version', '3': 7, '4': 1, '5': 9, '10': 'version'},
+    {'1': 'trust_tier', '3': 8, '4': 1, '5': 9, '10': 'trustTier'},
+    {
+      '1': 'verification_badge',
+      '3': 9,
+      '4': 1,
+      '5': 9,
+      '10': 'verificationBadge'
+    },
+    {
+      '1': 'selected_artifact',
+      '3': 10,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.MarketArtifactSpec',
+      '10': 'selectedArtifact'
+    },
+    {'1': 'permissions', '3': 11, '4': 3, '5': 9, '10': 'permissions'},
+    {
+      '1': 'abilities_provides',
+      '3': 12,
+      '4': 3,
+      '5': 9,
+      '10': 'abilitiesProvides'
+    },
+    {
+      '1': 'env_requirements',
+      '3': 13,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.ImportEnvRequirement',
+      '10': 'envRequirements'
+    },
+    {
+      '1': 'mcp_servers',
+      '3': 14,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.ExternalMcpServerPreview',
+      '10': 'mcpServers'
+    },
+    {
+      '1': 'requires_execution_approval',
+      '3': 15,
+      '4': 1,
+      '5': 8,
+      '10': 'requiresExecutionApproval'
+    },
+    {'1': 'compat_warnings', '3': 16, '4': 3, '5': 9, '10': 'compatWarnings'},
+    {'1': 'id_conflict', '3': 17, '4': 1, '5': 8, '10': 'idConflict'},
+    {
+      '1': 'existing_plugin_id',
+      '3': 18,
+      '4': 1,
+      '5': 9,
+      '10': 'existingPluginId'
+    },
+  ],
+};
+
+/// Descriptor for `MarketInspection`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List marketInspectionDescriptor = $convert.base64Decode(
+    'ChBNYXJrZXRJbnNwZWN0aW9uEhsKCXNvdXJjZV9pZBgBIAEoCVIIc291cmNlSWQSHQoKbGlzdG'
+    'luZ19pZBgCIAEoCVIJbGlzdGluZ0lkEi4KE3N1Z2dlc3RlZF9wbHVnaW5faWQYAyABKAlSEXN1'
+    'Z2dlc3RlZFBsdWdpbklkEiEKDGRpc3BsYXlfbmFtZRgEIAEoCVILZGlzcGxheU5hbWUSGAoHc2'
+    'VjdGlvbhgFIAEoCVIHc2VjdGlvbhISCgRraW5kGAYgASgJUgRraW5kEhgKB3ZlcnNpb24YByAB'
+    'KAlSB3ZlcnNpb24SHQoKdHJ1c3RfdGllchgIIAEoCVIJdHJ1c3RUaWVyEi0KEnZlcmlmaWNhdG'
+    'lvbl9iYWRnZRgJIAEoCVIRdmVyaWZpY2F0aW9uQmFkZ2USTwoRc2VsZWN0ZWRfYXJ0aWZhY3QY'
+    'CiABKAsyIi52ZXJkb3IuY29yZS52MS5NYXJrZXRBcnRpZmFjdFNwZWNSEHNlbGVjdGVkQXJ0aW'
+    'ZhY3QSIAoLcGVybWlzc2lvbnMYCyADKAlSC3Blcm1pc3Npb25zEi0KEmFiaWxpdGllc19wcm92'
+    'aWRlcxgMIAMoCVIRYWJpbGl0aWVzUHJvdmlkZXMSTwoQZW52X3JlcXVpcmVtZW50cxgNIAMoCz'
+    'IkLnZlcmRvci5jb3JlLnYxLkltcG9ydEVudlJlcXVpcmVtZW50Ug9lbnZSZXF1aXJlbWVudHMS'
+    'SQoLbWNwX3NlcnZlcnMYDiADKAsyKC52ZXJkb3IuY29yZS52MS5FeHRlcm5hbE1jcFNlcnZlcl'
+    'ByZXZpZXdSCm1jcFNlcnZlcnMSPgobcmVxdWlyZXNfZXhlY3V0aW9uX2FwcHJvdmFsGA8gASgI'
+    'UhlyZXF1aXJlc0V4ZWN1dGlvbkFwcHJvdmFsEicKD2NvbXBhdF93YXJuaW5ncxgQIAMoCVIOY2'
+    '9tcGF0V2FybmluZ3MSHwoLaWRfY29uZmxpY3QYESABKAhSCmlkQ29uZmxpY3QSLAoSZXhpc3Rp'
+    'bmdfcGx1Z2luX2lkGBIgASgJUhBleGlzdGluZ1BsdWdpbklk');
+
+@$core.Deprecated('Use inspectMarketItemRequestDescriptor instead')
+const InspectMarketItemRequest$json = {
+  '1': 'InspectMarketItemRequest',
+  '2': [
+    {'1': 'source_id', '3': 1, '4': 1, '5': 9, '10': 'sourceId'},
+    {'1': 'listing_id', '3': 2, '4': 1, '5': 9, '10': 'listingId'},
+    {'1': 'version', '3': 3, '4': 1, '5': 9, '10': 'version'},
+  ],
+};
+
+/// Descriptor for `InspectMarketItemRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List inspectMarketItemRequestDescriptor = $convert.base64Decode(
+    'ChhJbnNwZWN0TWFya2V0SXRlbVJlcXVlc3QSGwoJc291cmNlX2lkGAEgASgJUghzb3VyY2VJZB'
+    'IdCgpsaXN0aW5nX2lkGAIgASgJUglsaXN0aW5nSWQSGAoHdmVyc2lvbhgDIAEoCVIHdmVyc2lv'
+    'bg==');
+
+@$core.Deprecated('Use inspectMarketItemResponseDescriptor instead')
+const InspectMarketItemResponse$json = {
+  '1': 'InspectMarketItemResponse',
+  '2': [
+    {
+      '1': 'inspection',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.MarketInspection',
+      '10': 'inspection'
+    },
+  ],
+};
+
+/// Descriptor for `InspectMarketItemResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List inspectMarketItemResponseDescriptor =
+    $convert.base64Decode(
+        'ChlJbnNwZWN0TWFya2V0SXRlbVJlc3BvbnNlEkAKCmluc3BlY3Rpb24YASABKAsyIC52ZXJkb3'
+        'IuY29yZS52MS5NYXJrZXRJbnNwZWN0aW9uUgppbnNwZWN0aW9u');
+
+@$core.Deprecated('Use installMarketItemRequestDescriptor instead')
+const InstallMarketItemRequest$json = {
+  '1': 'InstallMarketItemRequest',
+  '2': [
+    {'1': 'source_id', '3': 1, '4': 1, '5': 9, '10': 'sourceId'},
+    {'1': 'listing_id', '3': 2, '4': 1, '5': 9, '10': 'listingId'},
+    {'1': 'version', '3': 3, '4': 1, '5': 9, '10': 'version'},
+    {'1': 'plugin_id', '3': 4, '4': 1, '5': 9, '10': 'pluginId'},
+    {'1': 'expected_sha256', '3': 5, '4': 1, '5': 9, '10': 'expectedSha256'},
+    {
+      '1': 'approved_permissions',
+      '3': 6,
+      '4': 3,
+      '5': 9,
+      '10': 'approvedPermissions'
+    },
+    {
+      '1': 'approve_execution',
+      '3': 7,
+      '4': 1,
+      '5': 8,
+      '10': 'approveExecution'
+    },
+    {
+      '1': 'env_values',
+      '3': 8,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.InstallMarketItemRequest.EnvValuesEntry',
+      '10': 'envValues'
+    },
+    {
+      '1': 'overwrite_existing',
+      '3': 9,
+      '4': 1,
+      '5': 8,
+      '10': 'overwriteExisting'
+    },
+  ],
+  '3': [InstallMarketItemRequest_EnvValuesEntry$json],
+};
+
+@$core.Deprecated('Use installMarketItemRequestDescriptor instead')
+const InstallMarketItemRequest_EnvValuesEntry$json = {
+  '1': 'EnvValuesEntry',
+  '2': [
+    {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
+    {'1': 'value', '3': 2, '4': 1, '5': 9, '10': 'value'},
+  ],
+  '7': {'7': true},
+};
+
+/// Descriptor for `InstallMarketItemRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List installMarketItemRequestDescriptor = $convert.base64Decode(
+    'ChhJbnN0YWxsTWFya2V0SXRlbVJlcXVlc3QSGwoJc291cmNlX2lkGAEgASgJUghzb3VyY2VJZB'
+    'IdCgpsaXN0aW5nX2lkGAIgASgJUglsaXN0aW5nSWQSGAoHdmVyc2lvbhgDIAEoCVIHdmVyc2lv'
+    'bhIbCglwbHVnaW5faWQYBCABKAlSCHBsdWdpbklkEicKD2V4cGVjdGVkX3NoYTI1NhgFIAEoCV'
+    'IOZXhwZWN0ZWRTaGEyNTYSMQoUYXBwcm92ZWRfcGVybWlzc2lvbnMYBiADKAlSE2FwcHJvdmVk'
+    'UGVybWlzc2lvbnMSKwoRYXBwcm92ZV9leGVjdXRpb24YByABKAhSEGFwcHJvdmVFeGVjdXRpb2'
+    '4SVgoKZW52X3ZhbHVlcxgIIAMoCzI3LnZlcmRvci5jb3JlLnYxLkluc3RhbGxNYXJrZXRJdGVt'
+    'UmVxdWVzdC5FbnZWYWx1ZXNFbnRyeVIJZW52VmFsdWVzEi0KEm92ZXJ3cml0ZV9leGlzdGluZx'
+    'gJIAEoCFIRb3ZlcndyaXRlRXhpc3RpbmcaPAoORW52VmFsdWVzRW50cnkSEAoDa2V5GAEgASgJ'
+    'UgNrZXkSFAoFdmFsdWUYAiABKAlSBXZhbHVlOgI4AQ==');
+
+@$core.Deprecated('Use installMarketItemResponseDescriptor instead')
+const InstallMarketItemResponse$json = {
+  '1': 'InstallMarketItemResponse',
+  '2': [
+    {
+      '1': 'plugin',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginInfo',
+      '10': 'plugin'
+    },
+    {
+      '1': 'inspection',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.MarketInspection',
+      '10': 'inspection'
+    },
+  ],
+};
+
+/// Descriptor for `InstallMarketItemResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List installMarketItemResponseDescriptor = $convert.base64Decode(
+    'ChlJbnN0YWxsTWFya2V0SXRlbVJlc3BvbnNlEjIKBnBsdWdpbhgBIAEoCzIaLnZlcmRvci5jb3'
+    'JlLnYxLlBsdWdpbkluZm9SBnBsdWdpbhJACgppbnNwZWN0aW9uGAIgASgLMiAudmVyZG9yLmNv'
+    'cmUudjEuTWFya2V0SW5zcGVjdGlvblIKaW5zcGVjdGlvbg==');
+
+@$core.Deprecated('Use marketUpdateEntryDescriptor instead')
+const MarketUpdateEntry$json = {
+  '1': 'MarketUpdateEntry',
+  '2': [
+    {'1': 'plugin_id', '3': 1, '4': 1, '5': 9, '10': 'pluginId'},
+    {'1': 'source_id', '3': 2, '4': 1, '5': 9, '10': 'sourceId'},
+    {'1': 'listing_id', '3': 3, '4': 1, '5': 9, '10': 'listingId'},
+    {
+      '1': 'installed_version',
+      '3': 4,
+      '4': 1,
+      '5': 9,
+      '10': 'installedVersion'
+    },
+    {'1': 'latest_version', '3': 5, '4': 1, '5': 9, '10': 'latestVersion'},
+    {'1': 'update_available', '3': 6, '4': 1, '5': 8, '10': 'updateAvailable'},
+    {'1': 'yanked', '3': 7, '4': 1, '5': 8, '10': 'yanked'},
+    {
+      '1': 'advisory_severity',
+      '3': 8,
+      '4': 1,
+      '5': 9,
+      '10': 'advisorySeverity'
+    },
+    {'1': 'advisory_reason', '3': 9, '4': 1, '5': 9, '10': 'advisoryReason'},
+  ],
+};
+
+/// Descriptor for `MarketUpdateEntry`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List marketUpdateEntryDescriptor = $convert.base64Decode(
+    'ChFNYXJrZXRVcGRhdGVFbnRyeRIbCglwbHVnaW5faWQYASABKAlSCHBsdWdpbklkEhsKCXNvdX'
+    'JjZV9pZBgCIAEoCVIIc291cmNlSWQSHQoKbGlzdGluZ19pZBgDIAEoCVIJbGlzdGluZ0lkEisK'
+    'EWluc3RhbGxlZF92ZXJzaW9uGAQgASgJUhBpbnN0YWxsZWRWZXJzaW9uEiUKDmxhdGVzdF92ZX'
+    'JzaW9uGAUgASgJUg1sYXRlc3RWZXJzaW9uEikKEHVwZGF0ZV9hdmFpbGFibGUYBiABKAhSD3Vw'
+    'ZGF0ZUF2YWlsYWJsZRIWCgZ5YW5rZWQYByABKAhSBnlhbmtlZBIrChFhZHZpc29yeV9zZXZlcm'
+    'l0eRgIIAEoCVIQYWR2aXNvcnlTZXZlcml0eRInCg9hZHZpc29yeV9yZWFzb24YCSABKAlSDmFk'
+    'dmlzb3J5UmVhc29u');
+
+@$core.Deprecated('Use checkMarketUpdatesRequestDescriptor instead')
+const CheckMarketUpdatesRequest$json = {
+  '1': 'CheckMarketUpdatesRequest',
+  '2': [
+    {'1': 'plugin_ids', '3': 1, '4': 3, '5': 9, '10': 'pluginIds'},
+  ],
+};
+
+/// Descriptor for `CheckMarketUpdatesRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List checkMarketUpdatesRequestDescriptor =
+    $convert.base64Decode(
+        'ChlDaGVja01hcmtldFVwZGF0ZXNSZXF1ZXN0Eh0KCnBsdWdpbl9pZHMYASADKAlSCXBsdWdpbk'
+        'lkcw==');
+
+@$core.Deprecated('Use checkMarketUpdatesResponseDescriptor instead')
+const CheckMarketUpdatesResponse$json = {
+  '1': 'CheckMarketUpdatesResponse',
+  '2': [
+    {
+      '1': 'updates',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.MarketUpdateEntry',
+      '10': 'updates'
+    },
+    {'1': 'warnings', '3': 2, '4': 3, '5': 9, '10': 'warnings'},
+  ],
+};
+
+/// Descriptor for `CheckMarketUpdatesResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List checkMarketUpdatesResponseDescriptor =
+    $convert.base64Decode(
+        'ChpDaGVja01hcmtldFVwZGF0ZXNSZXNwb25zZRI7Cgd1cGRhdGVzGAEgAygLMiEudmVyZG9yLm'
+        'NvcmUudjEuTWFya2V0VXBkYXRlRW50cnlSB3VwZGF0ZXMSGgoId2FybmluZ3MYAiADKAlSCHdh'
+        'cm5pbmdz');

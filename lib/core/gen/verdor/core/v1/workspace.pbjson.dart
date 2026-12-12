@@ -275,6 +275,8 @@ const SkillInfo$json = {
     {'1': 'path', '3': 4, '4': 1, '5': 9, '10': 'path'},
     {'1': 'enabled', '3': 5, '4': 1, '5': 8, '10': 'enabled'},
     {'1': 'has_references', '3': 6, '4': 1, '5': 8, '10': 'hasReferences'},
+    {'1': 'source_plugin_id', '3': 7, '4': 1, '5': 9, '10': 'sourcePluginId'},
+    {'1': 'source_market_id', '3': 8, '4': 1, '5': 9, '10': 'sourceMarketId'},
   ],
 };
 
@@ -283,7 +285,8 @@ final $typed_data.Uint8List skillInfoDescriptor = $convert.base64Decode(
     'CglTa2lsbEluZm8SEgoEbmFtZRgBIAEoCVIEbmFtZRIgCgtkZXNjcmlwdGlvbhgCIAEoCVILZG'
     'VzY3JpcHRpb24SFAoFc2NvcGUYAyABKAlSBXNjb3BlEhIKBHBhdGgYBCABKAlSBHBhdGgSGAoH'
     'ZW5hYmxlZBgFIAEoCFIHZW5hYmxlZBIlCg5oYXNfcmVmZXJlbmNlcxgGIAEoCFINaGFzUmVmZX'
-    'JlbmNlcw==');
+    'JlbmNlcxIoChBzb3VyY2VfcGx1Z2luX2lkGAcgASgJUg5zb3VyY2VQbHVnaW5JZBIoChBzb3Vy'
+    'Y2VfbWFya2V0X2lkGAggASgJUg5zb3VyY2VNYXJrZXRJZA==');
 
 @$core.Deprecated('Use listSkillsRequestDescriptor instead')
 const ListSkillsRequest$json = {
@@ -370,6 +373,49 @@ final $typed_data.Uint8List updateSessionSkillsResponseDescriptor =
     $convert.base64Decode(
         'ChtVcGRhdGVTZXNzaW9uU2tpbGxzUmVzcG9uc2USPgoNYWN0aXZlX3NraWxscxgBIAMoCzIZLn'
         'ZlcmRvci5jb3JlLnYxLlNraWxsSW5mb1IMYWN0aXZlU2tpbGxz');
+
+@$core.Deprecated('Use readSkillContentRequestDescriptor instead')
+const ReadSkillContentRequest$json = {
+  '1': 'ReadSkillContentRequest',
+  '2': [
+    {'1': 'name', '3': 1, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'scope', '3': 2, '4': 1, '5': 9, '10': 'scope'},
+    {'1': 'workspace_root', '3': 3, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {'1': 'session_id', '3': 4, '4': 1, '5': 9, '10': 'sessionId'},
+    {'1': 'project_id', '3': 5, '4': 1, '5': 9, '10': 'projectId'},
+    {'1': 'resource_path', '3': 6, '4': 1, '5': 9, '10': 'resourcePath'},
+  ],
+};
+
+/// Descriptor for `ReadSkillContentRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List readSkillContentRequestDescriptor = $convert.base64Decode(
+    'ChdSZWFkU2tpbGxDb250ZW50UmVxdWVzdBISCgRuYW1lGAEgASgJUgRuYW1lEhQKBXNjb3BlGA'
+    'IgASgJUgVzY29wZRIlCg53b3Jrc3BhY2Vfcm9vdBgDIAEoCVINd29ya3NwYWNlUm9vdBIdCgpz'
+    'ZXNzaW9uX2lkGAQgASgJUglzZXNzaW9uSWQSHQoKcHJvamVjdF9pZBgFIAEoCVIJcHJvamVjdE'
+    'lkEiMKDXJlc291cmNlX3BhdGgYBiABKAlSDHJlc291cmNlUGF0aA==');
+
+@$core.Deprecated('Use readSkillContentResponseDescriptor instead')
+const ReadSkillContentResponse$json = {
+  '1': 'ReadSkillContentResponse',
+  '2': [
+    {'1': 'name', '3': 1, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'resource_path', '3': 2, '4': 1, '5': 9, '10': 'resourcePath'},
+    {'1': 'content', '3': 3, '4': 1, '5': 9, '10': 'content'},
+    {'1': 'truncated', '3': 4, '4': 1, '5': 8, '10': 'truncated'},
+    {'1': 'references', '3': 5, '4': 3, '5': 9, '10': 'references'},
+    {'1': 'source_plugin_id', '3': 6, '4': 1, '5': 9, '10': 'sourcePluginId'},
+    {'1': 'source_market_id', '3': 7, '4': 1, '5': 9, '10': 'sourceMarketId'},
+    {'1': 'path', '3': 8, '4': 1, '5': 9, '10': 'path'},
+  ],
+};
+
+/// Descriptor for `ReadSkillContentResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List readSkillContentResponseDescriptor = $convert.base64Decode(
+    'ChhSZWFkU2tpbGxDb250ZW50UmVzcG9uc2USEgoEbmFtZRgBIAEoCVIEbmFtZRIjCg1yZXNvdX'
+    'JjZV9wYXRoGAIgASgJUgxyZXNvdXJjZVBhdGgSGAoHY29udGVudBgDIAEoCVIHY29udGVudBIc'
+    'Cgl0cnVuY2F0ZWQYBCABKAhSCXRydW5jYXRlZBIeCgpyZWZlcmVuY2VzGAUgAygJUgpyZWZlcm'
+    'VuY2VzEigKEHNvdXJjZV9wbHVnaW5faWQYBiABKAlSDnNvdXJjZVBsdWdpbklkEigKEHNvdXJj'
+    'ZV9tYXJrZXRfaWQYByABKAlSDnNvdXJjZU1hcmtldElkEhIKBHBhdGgYCCABKAlSBHBhdGg=');
 
 @$core.Deprecated('Use listCommandsRequestDescriptor instead')
 const ListCommandsRequest$json = {

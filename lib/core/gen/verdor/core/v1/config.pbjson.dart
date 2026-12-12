@@ -1114,6 +1114,20 @@ final $typed_data.Uint8List listProviderPresetsResponseDescriptor =
         'ChtMaXN0UHJvdmlkZXJQcmVzZXRzUmVzcG9uc2USOAoHcHJlc2V0cxgBIAMoCzIeLnZlcmRvci'
         '5jb3JlLnYxLlByb3ZpZGVyUHJlc2V0UgdwcmVzZXRz');
 
+@$core.Deprecated('Use mcpToolSummaryDescriptor instead')
+const McpToolSummary$json = {
+  '1': 'McpToolSummary',
+  '2': [
+    {'1': 'name', '3': 1, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'description', '3': 2, '4': 1, '5': 9, '10': 'description'},
+  ],
+};
+
+/// Descriptor for `McpToolSummary`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List mcpToolSummaryDescriptor = $convert.base64Decode(
+    'Cg5NY3BUb29sU3VtbWFyeRISCgRuYW1lGAEgASgJUgRuYW1lEiAKC2Rlc2NyaXB0aW9uGAIgAS'
+    'gJUgtkZXNjcmlwdGlvbg==');
+
 @$core.Deprecated('Use mcpServerSummaryDescriptor instead')
 const McpServerSummary$json = {
   '1': 'McpServerSummary',
@@ -1124,6 +1138,18 @@ const McpServerSummary$json = {
     {'1': 'connected', '3': 4, '4': 1, '5': 8, '10': 'connected'},
     {'1': 'tool_count', '3': 5, '4': 1, '5': 13, '10': 'toolCount'},
     {'1': 'last_error', '3': 6, '4': 1, '5': 9, '10': 'lastError'},
+    {'1': 'enabled', '3': 7, '4': 1, '5': 8, '10': 'enabled'},
+    {'1': 'status', '3': 8, '4': 1, '5': 9, '10': 'status'},
+    {'1': 'origin_kind', '3': 9, '4': 1, '5': 9, '10': 'originKind'},
+    {'1': 'source_plugin_id', '3': 10, '4': 1, '5': 9, '10': 'sourcePluginId'},
+    {
+      '1': 'tools',
+      '3': 11,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.McpToolSummary',
+      '10': 'tools'
+    },
   ],
 };
 
@@ -1132,7 +1158,10 @@ final $typed_data.Uint8List mcpServerSummaryDescriptor = $convert.base64Decode(
     'ChBNY3BTZXJ2ZXJTdW1tYXJ5EhIKBG5hbWUYASABKAlSBG5hbWUSHAoJdHJhbnNwb3J0GAIgAS'
     'gJUgl0cmFuc3BvcnQSFgoGdGFyZ2V0GAMgASgJUgZ0YXJnZXQSHAoJY29ubmVjdGVkGAQgASgI'
     'Ugljb25uZWN0ZWQSHQoKdG9vbF9jb3VudBgFIAEoDVIJdG9vbENvdW50Eh0KCmxhc3RfZXJyb3'
-    'IYBiABKAlSCWxhc3RFcnJvcg==');
+    'IYBiABKAlSCWxhc3RFcnJvchIYCgdlbmFibGVkGAcgASgIUgdlbmFibGVkEhYKBnN0YXR1cxgI'
+    'IAEoCVIGc3RhdHVzEh8KC29yaWdpbl9raW5kGAkgASgJUgpvcmlnaW5LaW5kEigKEHNvdXJjZV'
+    '9wbHVnaW5faWQYCiABKAlSDnNvdXJjZVBsdWdpbklkEjQKBXRvb2xzGAsgAygLMh4udmVyZG9y'
+    'LmNvcmUudjEuTWNwVG9vbFN1bW1hcnlSBXRvb2xz');
 
 @$core.Deprecated('Use listMcpServersRequestDescriptor instead')
 const ListMcpServersRequest$json = {
@@ -1163,6 +1192,210 @@ final $typed_data.Uint8List listMcpServersResponseDescriptor =
     $convert.base64Decode(
         'ChZMaXN0TWNwU2VydmVyc1Jlc3BvbnNlEjoKB3NlcnZlcnMYASADKAsyIC52ZXJkb3IuY29yZS'
         '52MS5NY3BTZXJ2ZXJTdW1tYXJ5UgdzZXJ2ZXJz');
+
+@$core.Deprecated('Use upsertMcpServerRequestDescriptor instead')
+const UpsertMcpServerRequest$json = {
+  '1': 'UpsertMcpServerRequest',
+  '2': [
+    {'1': 'name', '3': 1, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'transport', '3': 2, '4': 1, '5': 9, '10': 'transport'},
+    {'1': 'command', '3': 3, '4': 1, '5': 9, '10': 'command'},
+    {'1': 'args', '3': 4, '4': 3, '5': 9, '10': 'args'},
+    {'1': 'cwd', '3': 5, '4': 1, '5': 9, '10': 'cwd'},
+    {'1': 'url', '3': 6, '4': 1, '5': 9, '10': 'url'},
+    {
+      '1': 'headers',
+      '3': 7,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.UpsertMcpServerRequest.HeadersEntry',
+      '10': 'headers'
+    },
+    {
+      '1': 'env',
+      '3': 8,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.UpsertMcpServerRequest.EnvEntry',
+      '10': 'env'
+    },
+    {'1': 'unset_env_keys', '3': 9, '4': 3, '5': 9, '10': 'unsetEnvKeys'},
+    {
+      '1': 'unset_header_keys',
+      '3': 10,
+      '4': 3,
+      '5': 9,
+      '10': 'unsetHeaderKeys'
+    },
+    {
+      '1': 'startup_timeout_sec',
+      '3': 11,
+      '4': 1,
+      '5': 13,
+      '10': 'startupTimeoutSec'
+    },
+    {'1': 'tool_timeout_sec', '3': 12, '4': 1, '5': 13, '10': 'toolTimeoutSec'},
+    {'1': 'enabled', '3': 13, '4': 1, '5': 8, '10': 'enabled'},
+  ],
+  '3': [
+    UpsertMcpServerRequest_HeadersEntry$json,
+    UpsertMcpServerRequest_EnvEntry$json
+  ],
+};
+
+@$core.Deprecated('Use upsertMcpServerRequestDescriptor instead')
+const UpsertMcpServerRequest_HeadersEntry$json = {
+  '1': 'HeadersEntry',
+  '2': [
+    {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
+    {'1': 'value', '3': 2, '4': 1, '5': 9, '10': 'value'},
+  ],
+  '7': {'7': true},
+};
+
+@$core.Deprecated('Use upsertMcpServerRequestDescriptor instead')
+const UpsertMcpServerRequest_EnvEntry$json = {
+  '1': 'EnvEntry',
+  '2': [
+    {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
+    {'1': 'value', '3': 2, '4': 1, '5': 9, '10': 'value'},
+  ],
+  '7': {'7': true},
+};
+
+/// Descriptor for `UpsertMcpServerRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List upsertMcpServerRequestDescriptor = $convert.base64Decode(
+    'ChZVcHNlcnRNY3BTZXJ2ZXJSZXF1ZXN0EhIKBG5hbWUYASABKAlSBG5hbWUSHAoJdHJhbnNwb3'
+    'J0GAIgASgJUgl0cmFuc3BvcnQSGAoHY29tbWFuZBgDIAEoCVIHY29tbWFuZBISCgRhcmdzGAQg'
+    'AygJUgRhcmdzEhAKA2N3ZBgFIAEoCVIDY3dkEhAKA3VybBgGIAEoCVIDdXJsEk0KB2hlYWRlcn'
+    'MYByADKAsyMy52ZXJkb3IuY29yZS52MS5VcHNlcnRNY3BTZXJ2ZXJSZXF1ZXN0LkhlYWRlcnNF'
+    'bnRyeVIHaGVhZGVycxJBCgNlbnYYCCADKAsyLy52ZXJkb3IuY29yZS52MS5VcHNlcnRNY3BTZX'
+    'J2ZXJSZXF1ZXN0LkVudkVudHJ5UgNlbnYSJAoOdW5zZXRfZW52X2tleXMYCSADKAlSDHVuc2V0'
+    'RW52S2V5cxIqChF1bnNldF9oZWFkZXJfa2V5cxgKIAMoCVIPdW5zZXRIZWFkZXJLZXlzEi4KE3'
+    'N0YXJ0dXBfdGltZW91dF9zZWMYCyABKA1SEXN0YXJ0dXBUaW1lb3V0U2VjEigKEHRvb2xfdGlt'
+    'ZW91dF9zZWMYDCABKA1SDnRvb2xUaW1lb3V0U2VjEhgKB2VuYWJsZWQYDSABKAhSB2VuYWJsZW'
+    'QaOgoMSGVhZGVyc0VudHJ5EhAKA2tleRgBIAEoCVIDa2V5EhQKBXZhbHVlGAIgASgJUgV2YWx1'
+    'ZToCOAEaNgoIRW52RW50cnkSEAoDa2V5GAEgASgJUgNrZXkSFAoFdmFsdWUYAiABKAlSBXZhbH'
+    'VlOgI4AQ==');
+
+@$core.Deprecated('Use upsertMcpServerResponseDescriptor instead')
+const UpsertMcpServerResponse$json = {
+  '1': 'UpsertMcpServerResponse',
+  '2': [
+    {
+      '1': 'server',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.McpServerSummary',
+      '10': 'server'
+    },
+  ],
+};
+
+/// Descriptor for `UpsertMcpServerResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List upsertMcpServerResponseDescriptor =
+    $convert.base64Decode(
+        'ChdVcHNlcnRNY3BTZXJ2ZXJSZXNwb25zZRI4CgZzZXJ2ZXIYASABKAsyIC52ZXJkb3IuY29yZS'
+        '52MS5NY3BTZXJ2ZXJTdW1tYXJ5UgZzZXJ2ZXI=');
+
+@$core.Deprecated('Use deleteMcpServerRequestDescriptor instead')
+const DeleteMcpServerRequest$json = {
+  '1': 'DeleteMcpServerRequest',
+  '2': [
+    {'1': 'name', '3': 1, '4': 1, '5': 9, '10': 'name'},
+  ],
+};
+
+/// Descriptor for `DeleteMcpServerRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List deleteMcpServerRequestDescriptor =
+    $convert.base64Decode(
+        'ChZEZWxldGVNY3BTZXJ2ZXJSZXF1ZXN0EhIKBG5hbWUYASABKAlSBG5hbWU=');
+
+@$core.Deprecated('Use deleteMcpServerResponseDescriptor instead')
+const DeleteMcpServerResponse$json = {
+  '1': 'DeleteMcpServerResponse',
+  '2': [
+    {'1': 'deleted', '3': 1, '4': 1, '5': 8, '10': 'deleted'},
+    {'1': 'name', '3': 2, '4': 1, '5': 9, '10': 'name'},
+  ],
+};
+
+/// Descriptor for `DeleteMcpServerResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List deleteMcpServerResponseDescriptor =
+    $convert.base64Decode(
+        'ChdEZWxldGVNY3BTZXJ2ZXJSZXNwb25zZRIYCgdkZWxldGVkGAEgASgIUgdkZWxldGVkEhIKBG'
+        '5hbWUYAiABKAlSBG5hbWU=');
+
+@$core.Deprecated('Use setMcpServerEnabledRequestDescriptor instead')
+const SetMcpServerEnabledRequest$json = {
+  '1': 'SetMcpServerEnabledRequest',
+  '2': [
+    {'1': 'name', '3': 1, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'enabled', '3': 2, '4': 1, '5': 8, '10': 'enabled'},
+  ],
+};
+
+/// Descriptor for `SetMcpServerEnabledRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List setMcpServerEnabledRequestDescriptor =
+    $convert.base64Decode(
+        'ChpTZXRNY3BTZXJ2ZXJFbmFibGVkUmVxdWVzdBISCgRuYW1lGAEgASgJUgRuYW1lEhgKB2VuYW'
+        'JsZWQYAiABKAhSB2VuYWJsZWQ=');
+
+@$core.Deprecated('Use setMcpServerEnabledResponseDescriptor instead')
+const SetMcpServerEnabledResponse$json = {
+  '1': 'SetMcpServerEnabledResponse',
+  '2': [
+    {
+      '1': 'server',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.McpServerSummary',
+      '10': 'server'
+    },
+  ],
+};
+
+/// Descriptor for `SetMcpServerEnabledResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List setMcpServerEnabledResponseDescriptor =
+    $convert.base64Decode(
+        'ChtTZXRNY3BTZXJ2ZXJFbmFibGVkUmVzcG9uc2USOAoGc2VydmVyGAEgASgLMiAudmVyZG9yLm'
+        'NvcmUudjEuTWNwU2VydmVyU3VtbWFyeVIGc2VydmVy');
+
+@$core.Deprecated('Use reconnectMcpServerRequestDescriptor instead')
+const ReconnectMcpServerRequest$json = {
+  '1': 'ReconnectMcpServerRequest',
+  '2': [
+    {'1': 'name', '3': 1, '4': 1, '5': 9, '10': 'name'},
+  ],
+};
+
+/// Descriptor for `ReconnectMcpServerRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List reconnectMcpServerRequestDescriptor =
+    $convert.base64Decode(
+        'ChlSZWNvbm5lY3RNY3BTZXJ2ZXJSZXF1ZXN0EhIKBG5hbWUYASABKAlSBG5hbWU=');
+
+@$core.Deprecated('Use reconnectMcpServerResponseDescriptor instead')
+const ReconnectMcpServerResponse$json = {
+  '1': 'ReconnectMcpServerResponse',
+  '2': [
+    {
+      '1': 'server',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.McpServerSummary',
+      '10': 'server'
+    },
+  ],
+};
+
+/// Descriptor for `ReconnectMcpServerResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List reconnectMcpServerResponseDescriptor =
+    $convert.base64Decode(
+        'ChpSZWNvbm5lY3RNY3BTZXJ2ZXJSZXNwb25zZRI4CgZzZXJ2ZXIYASABKAsyIC52ZXJkb3IuY2'
+        '9yZS52MS5NY3BTZXJ2ZXJTdW1tYXJ5UgZzZXJ2ZXI=');
 
 @$core.Deprecated('Use updateHarnessConfigRequestDescriptor instead')
 const UpdateHarnessConfigRequest$json = {

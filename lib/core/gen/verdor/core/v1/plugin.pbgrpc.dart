@@ -159,6 +159,70 @@ class PluginServiceClient extends $grpc.Client {
     return $createUnaryCall(_$browserImportCookies, request, options: options);
   }
 
+  /// ListMarketSources returns all configured Verdor market sources (official built-in and custom sources).
+  $grpc.ResponseFuture<$0.ListMarketSourcesResponse> listMarketSources(
+    $0.ListMarketSourcesRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listMarketSources, request, options: options);
+  }
+
+  /// UpsertMarketSource adds or updates a custom market source (or toggles an existing source).
+  $grpc.ResponseFuture<$0.UpsertMarketSourceResponse> upsertMarketSource(
+    $0.UpsertMarketSourceRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$upsertMarketSource, request, options: options);
+  }
+
+  /// RemoveMarketSource removes a non-builtin custom market source by ID.
+  $grpc.ResponseFuture<$0.RemoveMarketSourceResponse> removeMarketSource(
+    $0.RemoveMarketSourceRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$removeMarketSource, request, options: options);
+  }
+
+  /// SearchMarket queries enabled market sources with section/kind/tier/badge filters and pagination.
+  $grpc.ResponseFuture<$0.SearchMarketResponse> searchMarket(
+    $0.SearchMarketRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$searchMarket, request, options: options);
+  }
+
+  /// GetMarketItem returns full details, OVERVIEW.md, versions, and platform artifacts for a market listing.
+  $grpc.ResponseFuture<$0.GetMarketItemResponse> getMarketItem(
+    $0.GetMarketItemRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getMarketItem, request, options: options);
+  }
+
+  /// InspectMarketItem resolves target platform artifact, trust tier, permissions, and env requirements before installation.
+  $grpc.ResponseFuture<$0.InspectMarketItemResponse> inspectMarketItem(
+    $0.InspectMarketItemRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$inspectMarketItem, request, options: options);
+  }
+
+  /// InstallMarketItem downloads, verifies SHA-256/signature, atomically installs, and optionally trusts a market item.
+  $grpc.ResponseFuture<$0.InstallMarketItemResponse> installMarketItem(
+    $0.InstallMarketItemRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$installMarketItem, request, options: options);
+  }
+
+  /// CheckMarketUpdates checks installed market plugins against configured sources for updates and yanked advisories.
+  $grpc.ResponseFuture<$0.CheckMarketUpdatesResponse> checkMarketUpdates(
+    $0.CheckMarketUpdatesRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$checkMarketUpdates, request, options: options);
+  }
+
   // method descriptors
 
   static final _$previewLink =
@@ -232,6 +296,46 @@ class PluginServiceClient extends $grpc.Client {
       '/verdor.core.v1.PluginService/BrowserImportCookies',
       ($0.BrowserImportCookiesRequest value) => value.writeToBuffer(),
       $0.BrowserImportCookiesResponse.fromBuffer);
+  static final _$listMarketSources = $grpc.ClientMethod<
+          $0.ListMarketSourcesRequest, $0.ListMarketSourcesResponse>(
+      '/verdor.core.v1.PluginService/ListMarketSources',
+      ($0.ListMarketSourcesRequest value) => value.writeToBuffer(),
+      $0.ListMarketSourcesResponse.fromBuffer);
+  static final _$upsertMarketSource = $grpc.ClientMethod<
+          $0.UpsertMarketSourceRequest, $0.UpsertMarketSourceResponse>(
+      '/verdor.core.v1.PluginService/UpsertMarketSource',
+      ($0.UpsertMarketSourceRequest value) => value.writeToBuffer(),
+      $0.UpsertMarketSourceResponse.fromBuffer);
+  static final _$removeMarketSource = $grpc.ClientMethod<
+          $0.RemoveMarketSourceRequest, $0.RemoveMarketSourceResponse>(
+      '/verdor.core.v1.PluginService/RemoveMarketSource',
+      ($0.RemoveMarketSourceRequest value) => value.writeToBuffer(),
+      $0.RemoveMarketSourceResponse.fromBuffer);
+  static final _$searchMarket =
+      $grpc.ClientMethod<$0.SearchMarketRequest, $0.SearchMarketResponse>(
+          '/verdor.core.v1.PluginService/SearchMarket',
+          ($0.SearchMarketRequest value) => value.writeToBuffer(),
+          $0.SearchMarketResponse.fromBuffer);
+  static final _$getMarketItem =
+      $grpc.ClientMethod<$0.GetMarketItemRequest, $0.GetMarketItemResponse>(
+          '/verdor.core.v1.PluginService/GetMarketItem',
+          ($0.GetMarketItemRequest value) => value.writeToBuffer(),
+          $0.GetMarketItemResponse.fromBuffer);
+  static final _$inspectMarketItem = $grpc.ClientMethod<
+          $0.InspectMarketItemRequest, $0.InspectMarketItemResponse>(
+      '/verdor.core.v1.PluginService/InspectMarketItem',
+      ($0.InspectMarketItemRequest value) => value.writeToBuffer(),
+      $0.InspectMarketItemResponse.fromBuffer);
+  static final _$installMarketItem = $grpc.ClientMethod<
+          $0.InstallMarketItemRequest, $0.InstallMarketItemResponse>(
+      '/verdor.core.v1.PluginService/InstallMarketItem',
+      ($0.InstallMarketItemRequest value) => value.writeToBuffer(),
+      $0.InstallMarketItemResponse.fromBuffer);
+  static final _$checkMarketUpdates = $grpc.ClientMethod<
+          $0.CheckMarketUpdatesRequest, $0.CheckMarketUpdatesResponse>(
+      '/verdor.core.v1.PluginService/CheckMarketUpdates',
+      ($0.CheckMarketUpdatesRequest value) => value.writeToBuffer(),
+      $0.CheckMarketUpdatesResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('verdor.core.v1.PluginService')
@@ -365,6 +469,78 @@ abstract class PluginServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.BrowserImportCookiesRequest.fromBuffer(value),
         ($0.BrowserImportCookiesResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ListMarketSourcesRequest,
+            $0.ListMarketSourcesResponse>(
+        'ListMarketSources',
+        listMarketSources_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ListMarketSourcesRequest.fromBuffer(value),
+        ($0.ListMarketSourcesResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.UpsertMarketSourceRequest,
+            $0.UpsertMarketSourceResponse>(
+        'UpsertMarketSource',
+        upsertMarketSource_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.UpsertMarketSourceRequest.fromBuffer(value),
+        ($0.UpsertMarketSourceResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.RemoveMarketSourceRequest,
+            $0.RemoveMarketSourceResponse>(
+        'RemoveMarketSource',
+        removeMarketSource_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.RemoveMarketSourceRequest.fromBuffer(value),
+        ($0.RemoveMarketSourceResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.SearchMarketRequest, $0.SearchMarketResponse>(
+            'SearchMarket',
+            searchMarket_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.SearchMarketRequest.fromBuffer(value),
+            ($0.SearchMarketResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.GetMarketItemRequest, $0.GetMarketItemResponse>(
+            'GetMarketItem',
+            getMarketItem_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.GetMarketItemRequest.fromBuffer(value),
+            ($0.GetMarketItemResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.InspectMarketItemRequest,
+            $0.InspectMarketItemResponse>(
+        'InspectMarketItem',
+        inspectMarketItem_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.InspectMarketItemRequest.fromBuffer(value),
+        ($0.InspectMarketItemResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.InstallMarketItemRequest,
+            $0.InstallMarketItemResponse>(
+        'InstallMarketItem',
+        installMarketItem_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.InstallMarketItemRequest.fromBuffer(value),
+        ($0.InstallMarketItemResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.CheckMarketUpdatesRequest,
+            $0.CheckMarketUpdatesResponse>(
+        'CheckMarketUpdates',
+        checkMarketUpdates_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.CheckMarketUpdatesRequest.fromBuffer(value),
+        ($0.CheckMarketUpdatesResponse value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.PreviewLinkResponse> previewLink_Pre($grpc.ServiceCall $call,
@@ -490,4 +666,76 @@ abstract class PluginServiceBase extends $grpc.Service {
 
   $async.Future<$0.BrowserImportCookiesResponse> browserImportCookies(
       $grpc.ServiceCall call, $0.BrowserImportCookiesRequest request);
+
+  $async.Future<$0.ListMarketSourcesResponse> listMarketSources_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ListMarketSourcesRequest> $request) async {
+    return listMarketSources($call, await $request);
+  }
+
+  $async.Future<$0.ListMarketSourcesResponse> listMarketSources(
+      $grpc.ServiceCall call, $0.ListMarketSourcesRequest request);
+
+  $async.Future<$0.UpsertMarketSourceResponse> upsertMarketSource_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.UpsertMarketSourceRequest> $request) async {
+    return upsertMarketSource($call, await $request);
+  }
+
+  $async.Future<$0.UpsertMarketSourceResponse> upsertMarketSource(
+      $grpc.ServiceCall call, $0.UpsertMarketSourceRequest request);
+
+  $async.Future<$0.RemoveMarketSourceResponse> removeMarketSource_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.RemoveMarketSourceRequest> $request) async {
+    return removeMarketSource($call, await $request);
+  }
+
+  $async.Future<$0.RemoveMarketSourceResponse> removeMarketSource(
+      $grpc.ServiceCall call, $0.RemoveMarketSourceRequest request);
+
+  $async.Future<$0.SearchMarketResponse> searchMarket_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.SearchMarketRequest> $request) async {
+    return searchMarket($call, await $request);
+  }
+
+  $async.Future<$0.SearchMarketResponse> searchMarket(
+      $grpc.ServiceCall call, $0.SearchMarketRequest request);
+
+  $async.Future<$0.GetMarketItemResponse> getMarketItem_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.GetMarketItemRequest> $request) async {
+    return getMarketItem($call, await $request);
+  }
+
+  $async.Future<$0.GetMarketItemResponse> getMarketItem(
+      $grpc.ServiceCall call, $0.GetMarketItemRequest request);
+
+  $async.Future<$0.InspectMarketItemResponse> inspectMarketItem_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.InspectMarketItemRequest> $request) async {
+    return inspectMarketItem($call, await $request);
+  }
+
+  $async.Future<$0.InspectMarketItemResponse> inspectMarketItem(
+      $grpc.ServiceCall call, $0.InspectMarketItemRequest request);
+
+  $async.Future<$0.InstallMarketItemResponse> installMarketItem_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.InstallMarketItemRequest> $request) async {
+    return installMarketItem($call, await $request);
+  }
+
+  $async.Future<$0.InstallMarketItemResponse> installMarketItem(
+      $grpc.ServiceCall call, $0.InstallMarketItemRequest request);
+
+  $async.Future<$0.CheckMarketUpdatesResponse> checkMarketUpdates_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.CheckMarketUpdatesRequest> $request) async {
+    return checkMarketUpdates($call, await $request);
+  }
+
+  $async.Future<$0.CheckMarketUpdatesResponse> checkMarketUpdates(
+      $grpc.ServiceCall call, $0.CheckMarketUpdatesRequest request);
 }

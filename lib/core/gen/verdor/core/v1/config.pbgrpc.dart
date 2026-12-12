@@ -84,6 +84,34 @@ class ConfigServiceClient extends $grpc.Client {
     return $createUnaryCall(_$listMcpServers, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.UpsertMcpServerResponse> upsertMcpServer(
+    $0.UpsertMcpServerRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$upsertMcpServer, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.DeleteMcpServerResponse> deleteMcpServer(
+    $0.DeleteMcpServerRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$deleteMcpServer, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.SetMcpServerEnabledResponse> setMcpServerEnabled(
+    $0.SetMcpServerEnabledRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$setMcpServerEnabled, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ReconnectMcpServerResponse> reconnectMcpServer(
+    $0.ReconnectMcpServerRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$reconnectMcpServer, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.UpdateHarnessConfigResponse> updateHarnessConfig(
     $0.UpdateHarnessConfigRequest request, {
     $grpc.CallOptions? options,
@@ -202,6 +230,26 @@ class ConfigServiceClient extends $grpc.Client {
           '/verdor.core.v1.ConfigService/ListMcpServers',
           ($0.ListMcpServersRequest value) => value.writeToBuffer(),
           $0.ListMcpServersResponse.fromBuffer);
+  static final _$upsertMcpServer =
+      $grpc.ClientMethod<$0.UpsertMcpServerRequest, $0.UpsertMcpServerResponse>(
+          '/verdor.core.v1.ConfigService/UpsertMcpServer',
+          ($0.UpsertMcpServerRequest value) => value.writeToBuffer(),
+          $0.UpsertMcpServerResponse.fromBuffer);
+  static final _$deleteMcpServer =
+      $grpc.ClientMethod<$0.DeleteMcpServerRequest, $0.DeleteMcpServerResponse>(
+          '/verdor.core.v1.ConfigService/DeleteMcpServer',
+          ($0.DeleteMcpServerRequest value) => value.writeToBuffer(),
+          $0.DeleteMcpServerResponse.fromBuffer);
+  static final _$setMcpServerEnabled = $grpc.ClientMethod<
+          $0.SetMcpServerEnabledRequest, $0.SetMcpServerEnabledResponse>(
+      '/verdor.core.v1.ConfigService/SetMcpServerEnabled',
+      ($0.SetMcpServerEnabledRequest value) => value.writeToBuffer(),
+      $0.SetMcpServerEnabledResponse.fromBuffer);
+  static final _$reconnectMcpServer = $grpc.ClientMethod<
+          $0.ReconnectMcpServerRequest, $0.ReconnectMcpServerResponse>(
+      '/verdor.core.v1.ConfigService/ReconnectMcpServer',
+      ($0.ReconnectMcpServerRequest value) => value.writeToBuffer(),
+      $0.ReconnectMcpServerResponse.fromBuffer);
   static final _$updateHarnessConfig = $grpc.ClientMethod<
           $0.UpdateHarnessConfigRequest, $0.UpdateHarnessConfigResponse>(
       '/verdor.core.v1.ConfigService/UpdateHarnessConfig',
@@ -329,6 +377,42 @@ abstract class ConfigServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.ListMcpServersRequest.fromBuffer(value),
         ($0.ListMcpServersResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.UpsertMcpServerRequest,
+            $0.UpsertMcpServerResponse>(
+        'UpsertMcpServer',
+        upsertMcpServer_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.UpsertMcpServerRequest.fromBuffer(value),
+        ($0.UpsertMcpServerResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.DeleteMcpServerRequest,
+            $0.DeleteMcpServerResponse>(
+        'DeleteMcpServer',
+        deleteMcpServer_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.DeleteMcpServerRequest.fromBuffer(value),
+        ($0.DeleteMcpServerResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SetMcpServerEnabledRequest,
+            $0.SetMcpServerEnabledResponse>(
+        'SetMcpServerEnabled',
+        setMcpServerEnabled_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.SetMcpServerEnabledRequest.fromBuffer(value),
+        ($0.SetMcpServerEnabledResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ReconnectMcpServerRequest,
+            $0.ReconnectMcpServerResponse>(
+        'ReconnectMcpServer',
+        reconnectMcpServer_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ReconnectMcpServerRequest.fromBuffer(value),
+        ($0.ReconnectMcpServerResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.UpdateHarnessConfigRequest,
             $0.UpdateHarnessConfigResponse>(
         'UpdateHarnessConfig',
@@ -492,6 +576,42 @@ abstract class ConfigServiceBase extends $grpc.Service {
 
   $async.Future<$0.ListMcpServersResponse> listMcpServers(
       $grpc.ServiceCall call, $0.ListMcpServersRequest request);
+
+  $async.Future<$0.UpsertMcpServerResponse> upsertMcpServer_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.UpsertMcpServerRequest> $request) async {
+    return upsertMcpServer($call, await $request);
+  }
+
+  $async.Future<$0.UpsertMcpServerResponse> upsertMcpServer(
+      $grpc.ServiceCall call, $0.UpsertMcpServerRequest request);
+
+  $async.Future<$0.DeleteMcpServerResponse> deleteMcpServer_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.DeleteMcpServerRequest> $request) async {
+    return deleteMcpServer($call, await $request);
+  }
+
+  $async.Future<$0.DeleteMcpServerResponse> deleteMcpServer(
+      $grpc.ServiceCall call, $0.DeleteMcpServerRequest request);
+
+  $async.Future<$0.SetMcpServerEnabledResponse> setMcpServerEnabled_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.SetMcpServerEnabledRequest> $request) async {
+    return setMcpServerEnabled($call, await $request);
+  }
+
+  $async.Future<$0.SetMcpServerEnabledResponse> setMcpServerEnabled(
+      $grpc.ServiceCall call, $0.SetMcpServerEnabledRequest request);
+
+  $async.Future<$0.ReconnectMcpServerResponse> reconnectMcpServer_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ReconnectMcpServerRequest> $request) async {
+    return reconnectMcpServer($call, await $request);
+  }
+
+  $async.Future<$0.ReconnectMcpServerResponse> reconnectMcpServer(
+      $grpc.ServiceCall call, $0.ReconnectMcpServerRequest request);
 
   $async.Future<$0.UpdateHarnessConfigResponse> updateHarnessConfig_Pre(
       $grpc.ServiceCall $call,
