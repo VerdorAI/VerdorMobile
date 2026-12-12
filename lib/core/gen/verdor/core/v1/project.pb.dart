@@ -21,6 +21,705 @@ export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
 
 export 'project.pbenum.dart';
 
+/// WorkspacePreset 是已登记项目的有序选择，不关联投影或工作树。
+class WorkspacePreset extends $pb.GeneratedMessage {
+  factory WorkspacePreset({
+    $core.String? workspaceId,
+    $core.String? name,
+    $core.Iterable<$core.String>? repoIds,
+    $fixnum.Int64? revision,
+    $fixnum.Int64? createdUnixMs,
+    $fixnum.Int64? updatedUnixMs,
+  }) {
+    final result = WorkspacePreset._();
+    if (workspaceId != null) result.workspaceId = workspaceId;
+    if (name != null) result.name = name;
+    if (repoIds != null) result.repoIds.addAll(repoIds);
+    if (revision != null) result.revision = revision;
+    if (createdUnixMs != null) result.createdUnixMs = createdUnixMs;
+    if (updatedUnixMs != null) result.updatedUnixMs = updatedUnixMs;
+    return result;
+  }
+
+  WorkspacePreset._();
+
+  factory WorkspacePreset.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      WorkspacePreset()..mergeFromBuffer(data, registry);
+  factory WorkspacePreset.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      WorkspacePreset()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'WorkspacePreset',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: WorkspacePreset.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'workspaceId')
+    ..aOS(2, _omitFieldNames ? '' : 'name')
+    ..pPS(3, _omitFieldNames ? '' : 'repoIds')
+    ..a<$fixnum.Int64>(
+        4, _omitFieldNames ? '' : 'revision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aInt64(5, _omitFieldNames ? '' : 'createdUnixMs')
+    ..aInt64(6, _omitFieldNames ? '' : 'updatedUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WorkspacePreset clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WorkspacePreset copyWith(void Function(WorkspacePreset) updates) =>
+      super.copyWith((message) => updates(message as WorkspacePreset))
+          as WorkspacePreset;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use WorkspacePreset() / WorkspacePreset.new instead')
+  static WorkspacePreset create() => WorkspacePreset._();
+  static $pb.GeneratedMessage $_createMessage() => WorkspacePreset._();
+  @$core.override
+  WorkspacePreset createEmptyInstance() => WorkspacePreset._();
+  @$core.pragma('dart2js:noInline')
+  static WorkspacePreset getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<WorkspacePreset>(
+          WorkspacePreset.$_createMessage);
+  static WorkspacePreset? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get workspaceId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set workspaceId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWorkspaceId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWorkspaceId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get name => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set name($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearName() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $pb.PbList<$core.String> get repoIds => $_getList(2);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get revision => $_getI64(3);
+  @$pb.TagNumber(4)
+  set revision($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasRevision() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearRevision() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $fixnum.Int64 get createdUnixMs => $_getI64(4);
+  @$pb.TagNumber(5)
+  set createdUnixMs($fixnum.Int64 value) => $_setInt64(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasCreatedUnixMs() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearCreatedUnixMs() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get updatedUnixMs => $_getI64(5);
+  @$pb.TagNumber(6)
+  set updatedUnixMs($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasUpdatedUnixMs() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearUpdatedUnixMs() => $_clearField(6);
+}
+
+class ListWorkspacePresetsRequest extends $pb.GeneratedMessage {
+  factory ListWorkspacePresetsRequest() => ListWorkspacePresetsRequest._();
+
+  ListWorkspacePresetsRequest._();
+
+  factory ListWorkspacePresetsRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListWorkspacePresetsRequest()..mergeFromBuffer(data, registry);
+  factory ListWorkspacePresetsRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListWorkspacePresetsRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListWorkspacePresetsRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ListWorkspacePresetsRequest.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListWorkspacePresetsRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListWorkspacePresetsRequest copyWith(
+          void Function(ListWorkspacePresetsRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as ListWorkspacePresetsRequest))
+          as ListWorkspacePresetsRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListWorkspacePresetsRequest() / ListWorkspacePresetsRequest.new instead')
+  static ListWorkspacePresetsRequest create() =>
+      ListWorkspacePresetsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ListWorkspacePresetsRequest._();
+  @$core.override
+  ListWorkspacePresetsRequest createEmptyInstance() =>
+      ListWorkspacePresetsRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ListWorkspacePresetsRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListWorkspacePresetsRequest>(
+          ListWorkspacePresetsRequest.$_createMessage);
+  static ListWorkspacePresetsRequest? _defaultInstance;
+}
+
+class ListWorkspacePresetsResponse extends $pb.GeneratedMessage {
+  factory ListWorkspacePresetsResponse({
+    $core.Iterable<WorkspacePreset>? presets,
+  }) {
+    final result = ListWorkspacePresetsResponse._();
+    if (presets != null) result.presets.addAll(presets);
+    return result;
+  }
+
+  ListWorkspacePresetsResponse._();
+
+  factory ListWorkspacePresetsResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListWorkspacePresetsResponse()..mergeFromBuffer(data, registry);
+  factory ListWorkspacePresetsResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListWorkspacePresetsResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListWorkspacePresetsResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ListWorkspacePresetsResponse.$_createMessage)
+    ..pPM<WorkspacePreset>(1, _omitFieldNames ? '' : 'presets',
+        subBuilder: WorkspacePreset.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListWorkspacePresetsResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListWorkspacePresetsResponse copyWith(
+          void Function(ListWorkspacePresetsResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as ListWorkspacePresetsResponse))
+          as ListWorkspacePresetsResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListWorkspacePresetsResponse() / ListWorkspacePresetsResponse.new instead')
+  static ListWorkspacePresetsResponse create() =>
+      ListWorkspacePresetsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ListWorkspacePresetsResponse._();
+  @$core.override
+  ListWorkspacePresetsResponse createEmptyInstance() =>
+      ListWorkspacePresetsResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ListWorkspacePresetsResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListWorkspacePresetsResponse>(
+          ListWorkspacePresetsResponse.$_createMessage);
+  static ListWorkspacePresetsResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<WorkspacePreset> get presets => $_getList(0);
+}
+
+class SaveWorkspacePresetRequest extends $pb.GeneratedMessage {
+  factory SaveWorkspacePresetRequest({
+    $core.String? workspaceId,
+    $fixnum.Int64? expectedRevision,
+    $core.String? name,
+    $core.Iterable<$core.String>? repoIds,
+  }) {
+    final result = SaveWorkspacePresetRequest._();
+    if (workspaceId != null) result.workspaceId = workspaceId;
+    if (expectedRevision != null) result.expectedRevision = expectedRevision;
+    if (name != null) result.name = name;
+    if (repoIds != null) result.repoIds.addAll(repoIds);
+    return result;
+  }
+
+  SaveWorkspacePresetRequest._();
+
+  factory SaveWorkspacePresetRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SaveWorkspacePresetRequest()..mergeFromBuffer(data, registry);
+  factory SaveWorkspacePresetRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SaveWorkspacePresetRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SaveWorkspacePresetRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SaveWorkspacePresetRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'workspaceId')
+    ..a<$fixnum.Int64>(
+        2, _omitFieldNames ? '' : 'expectedRevision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOS(3, _omitFieldNames ? '' : 'name')
+    ..pPS(4, _omitFieldNames ? '' : 'repoIds')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SaveWorkspacePresetRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SaveWorkspacePresetRequest copyWith(
+          void Function(SaveWorkspacePresetRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as SaveWorkspacePresetRequest))
+          as SaveWorkspacePresetRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SaveWorkspacePresetRequest() / SaveWorkspacePresetRequest.new instead')
+  static SaveWorkspacePresetRequest create() => SaveWorkspacePresetRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SaveWorkspacePresetRequest._();
+  @$core.override
+  SaveWorkspacePresetRequest createEmptyInstance() =>
+      SaveWorkspacePresetRequest._();
+  @$core.pragma('dart2js:noInline')
+  static SaveWorkspacePresetRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SaveWorkspacePresetRequest>(
+          SaveWorkspacePresetRequest.$_createMessage);
+  static SaveWorkspacePresetRequest? _defaultInstance;
+
+  /// 新建时 ID 留空，版本为 0；编辑时携带上次读取的版本。
+  @$pb.TagNumber(1)
+  $core.String get workspaceId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set workspaceId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWorkspaceId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWorkspaceId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get expectedRevision => $_getI64(1);
+  @$pb.TagNumber(2)
+  set expectedRevision($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasExpectedRevision() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearExpectedRevision() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get name => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set name($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasName() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearName() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $pb.PbList<$core.String> get repoIds => $_getList(3);
+}
+
+class SaveWorkspacePresetResponse extends $pb.GeneratedMessage {
+  factory SaveWorkspacePresetResponse({
+    WorkspacePreset? preset,
+  }) {
+    final result = SaveWorkspacePresetResponse._();
+    if (preset != null) result.preset = preset;
+    return result;
+  }
+
+  SaveWorkspacePresetResponse._();
+
+  factory SaveWorkspacePresetResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SaveWorkspacePresetResponse()..mergeFromBuffer(data, registry);
+  factory SaveWorkspacePresetResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SaveWorkspacePresetResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SaveWorkspacePresetResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SaveWorkspacePresetResponse.$_createMessage)
+    ..aOM<WorkspacePreset>(1, _omitFieldNames ? '' : 'preset',
+        subBuilder: WorkspacePreset.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SaveWorkspacePresetResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SaveWorkspacePresetResponse copyWith(
+          void Function(SaveWorkspacePresetResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as SaveWorkspacePresetResponse))
+          as SaveWorkspacePresetResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SaveWorkspacePresetResponse() / SaveWorkspacePresetResponse.new instead')
+  static SaveWorkspacePresetResponse create() =>
+      SaveWorkspacePresetResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SaveWorkspacePresetResponse._();
+  @$core.override
+  SaveWorkspacePresetResponse createEmptyInstance() =>
+      SaveWorkspacePresetResponse._();
+  @$core.pragma('dart2js:noInline')
+  static SaveWorkspacePresetResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SaveWorkspacePresetResponse>(
+          SaveWorkspacePresetResponse.$_createMessage);
+  static SaveWorkspacePresetResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  WorkspacePreset get preset => $_getN(0);
+  @$pb.TagNumber(1)
+  set preset(WorkspacePreset value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPreset() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPreset() => $_clearField(1);
+  @$pb.TagNumber(1)
+  WorkspacePreset ensurePreset() => $_ensure(0);
+}
+
+class DeleteWorkspacePresetRequest extends $pb.GeneratedMessage {
+  factory DeleteWorkspacePresetRequest({
+    $core.String? workspaceId,
+    $fixnum.Int64? expectedRevision,
+  }) {
+    final result = DeleteWorkspacePresetRequest._();
+    if (workspaceId != null) result.workspaceId = workspaceId;
+    if (expectedRevision != null) result.expectedRevision = expectedRevision;
+    return result;
+  }
+
+  DeleteWorkspacePresetRequest._();
+
+  factory DeleteWorkspacePresetRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DeleteWorkspacePresetRequest()..mergeFromBuffer(data, registry);
+  factory DeleteWorkspacePresetRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DeleteWorkspacePresetRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DeleteWorkspacePresetRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DeleteWorkspacePresetRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'workspaceId')
+    ..a<$fixnum.Int64>(
+        2, _omitFieldNames ? '' : 'expectedRevision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteWorkspacePresetRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteWorkspacePresetRequest copyWith(
+          void Function(DeleteWorkspacePresetRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as DeleteWorkspacePresetRequest))
+          as DeleteWorkspacePresetRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DeleteWorkspacePresetRequest() / DeleteWorkspacePresetRequest.new instead')
+  static DeleteWorkspacePresetRequest create() =>
+      DeleteWorkspacePresetRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      DeleteWorkspacePresetRequest._();
+  @$core.override
+  DeleteWorkspacePresetRequest createEmptyInstance() =>
+      DeleteWorkspacePresetRequest._();
+  @$core.pragma('dart2js:noInline')
+  static DeleteWorkspacePresetRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DeleteWorkspacePresetRequest>(
+          DeleteWorkspacePresetRequest.$_createMessage);
+  static DeleteWorkspacePresetRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get workspaceId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set workspaceId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWorkspaceId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWorkspaceId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get expectedRevision => $_getI64(1);
+  @$pb.TagNumber(2)
+  set expectedRevision($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasExpectedRevision() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearExpectedRevision() => $_clearField(2);
+}
+
+class DeleteWorkspacePresetResponse extends $pb.GeneratedMessage {
+  factory DeleteWorkspacePresetResponse({
+    $core.bool? deleted,
+  }) {
+    final result = DeleteWorkspacePresetResponse._();
+    if (deleted != null) result.deleted = deleted;
+    return result;
+  }
+
+  DeleteWorkspacePresetResponse._();
+
+  factory DeleteWorkspacePresetResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DeleteWorkspacePresetResponse()..mergeFromBuffer(data, registry);
+  factory DeleteWorkspacePresetResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DeleteWorkspacePresetResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DeleteWorkspacePresetResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DeleteWorkspacePresetResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'deleted')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteWorkspacePresetResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteWorkspacePresetResponse copyWith(
+          void Function(DeleteWorkspacePresetResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as DeleteWorkspacePresetResponse))
+          as DeleteWorkspacePresetResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DeleteWorkspacePresetResponse() / DeleteWorkspacePresetResponse.new instead')
+  static DeleteWorkspacePresetResponse create() =>
+      DeleteWorkspacePresetResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      DeleteWorkspacePresetResponse._();
+  @$core.override
+  DeleteWorkspacePresetResponse createEmptyInstance() =>
+      DeleteWorkspacePresetResponse._();
+  @$core.pragma('dart2js:noInline')
+  static DeleteWorkspacePresetResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DeleteWorkspacePresetResponse>(
+          DeleteWorkspacePresetResponse.$_createMessage);
+  static DeleteWorkspacePresetResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get deleted => $_getBF(0);
+  @$pb.TagNumber(1)
+  set deleted($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasDeleted() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearDeleted() => $_clearField(1);
+}
+
+class AddWorkspaceToSessionRequest extends $pb.GeneratedMessage {
+  factory AddWorkspaceToSessionRequest({
+    $core.String? sessionId,
+    $core.String? expectedProjectId,
+    $core.String? workspaceId,
+    $fixnum.Int64? expectedRevision,
+  }) {
+    final result = AddWorkspaceToSessionRequest._();
+    if (sessionId != null) result.sessionId = sessionId;
+    if (expectedProjectId != null) result.expectedProjectId = expectedProjectId;
+    if (workspaceId != null) result.workspaceId = workspaceId;
+    if (expectedRevision != null) result.expectedRevision = expectedRevision;
+    return result;
+  }
+
+  AddWorkspaceToSessionRequest._();
+
+  factory AddWorkspaceToSessionRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AddWorkspaceToSessionRequest()..mergeFromBuffer(data, registry);
+  factory AddWorkspaceToSessionRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AddWorkspaceToSessionRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AddWorkspaceToSessionRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: AddWorkspaceToSessionRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(2, _omitFieldNames ? '' : 'expectedProjectId')
+    ..aOS(3, _omitFieldNames ? '' : 'workspaceId')
+    ..a<$fixnum.Int64>(
+        4, _omitFieldNames ? '' : 'expectedRevision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AddWorkspaceToSessionRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AddWorkspaceToSessionRequest copyWith(
+          void Function(AddWorkspaceToSessionRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as AddWorkspaceToSessionRequest))
+          as AddWorkspaceToSessionRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AddWorkspaceToSessionRequest() / AddWorkspaceToSessionRequest.new instead')
+  static AddWorkspaceToSessionRequest create() =>
+      AddWorkspaceToSessionRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AddWorkspaceToSessionRequest._();
+  @$core.override
+  AddWorkspaceToSessionRequest createEmptyInstance() =>
+      AddWorkspaceToSessionRequest._();
+  @$core.pragma('dart2js:noInline')
+  static AddWorkspaceToSessionRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AddWorkspaceToSessionRequest>(
+          AddWorkspaceToSessionRequest.$_createMessage);
+  static AddWorkspaceToSessionRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sessionId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sessionId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSessionId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSessionId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get expectedProjectId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set expectedProjectId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasExpectedProjectId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearExpectedProjectId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get workspaceId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set workspaceId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasWorkspaceId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearWorkspaceId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get expectedRevision => $_getI64(3);
+  @$pb.TagNumber(4)
+  set expectedRevision($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasExpectedRevision() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearExpectedRevision() => $_clearField(4);
+}
+
+class AddWorkspaceToSessionResponse extends $pb.GeneratedMessage {
+  factory AddWorkspaceToSessionResponse({
+    ProjectSummary? project,
+    $core.Iterable<$core.String>? addedRepoIds,
+    $core.Iterable<$core.String>? existingRepoIds,
+  }) {
+    final result = AddWorkspaceToSessionResponse._();
+    if (project != null) result.project = project;
+    if (addedRepoIds != null) result.addedRepoIds.addAll(addedRepoIds);
+    if (existingRepoIds != null) result.existingRepoIds.addAll(existingRepoIds);
+    return result;
+  }
+
+  AddWorkspaceToSessionResponse._();
+
+  factory AddWorkspaceToSessionResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AddWorkspaceToSessionResponse()..mergeFromBuffer(data, registry);
+  factory AddWorkspaceToSessionResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AddWorkspaceToSessionResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AddWorkspaceToSessionResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: AddWorkspaceToSessionResponse.$_createMessage)
+    ..aOM<ProjectSummary>(1, _omitFieldNames ? '' : 'project',
+        subBuilder: ProjectSummary.$_createMessage)
+    ..pPS(2, _omitFieldNames ? '' : 'addedRepoIds')
+    ..pPS(3, _omitFieldNames ? '' : 'existingRepoIds')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AddWorkspaceToSessionResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AddWorkspaceToSessionResponse copyWith(
+          void Function(AddWorkspaceToSessionResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as AddWorkspaceToSessionResponse))
+          as AddWorkspaceToSessionResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AddWorkspaceToSessionResponse() / AddWorkspaceToSessionResponse.new instead')
+  static AddWorkspaceToSessionResponse create() =>
+      AddWorkspaceToSessionResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      AddWorkspaceToSessionResponse._();
+  @$core.override
+  AddWorkspaceToSessionResponse createEmptyInstance() =>
+      AddWorkspaceToSessionResponse._();
+  @$core.pragma('dart2js:noInline')
+  static AddWorkspaceToSessionResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AddWorkspaceToSessionResponse>(
+          AddWorkspaceToSessionResponse.$_createMessage);
+  static AddWorkspaceToSessionResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  ProjectSummary get project => $_getN(0);
+  @$pb.TagNumber(1)
+  set project(ProjectSummary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProject() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProject() => $_clearField(1);
+  @$pb.TagNumber(1)
+  ProjectSummary ensureProject() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<$core.String> get addedRepoIds => $_getList(1);
+
+  @$pb.TagNumber(3)
+  $pb.PbList<$core.String> get existingRepoIds => $_getList(2);
+}
+
 class RegisteredRepo extends $pb.GeneratedMessage {
   factory RegisteredRepo({
     $core.String? repoId,

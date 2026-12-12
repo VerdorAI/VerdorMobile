@@ -31,6 +31,190 @@ final $typed_data.Uint8List pathTranslateDirectionDescriptor = $convert.base64De
     'NQRUNJRklFRBAAEiwKKFBBVEhfVFJBTlNMQVRFX0RJUkVDVElPTl9WSVJUVUFMX1RPX1JFQUwQ'
     'ARIsCihQQVRIX1RSQU5TTEFURV9ESVJFQ1RJT05fUkVBTF9UT19WSVJUVUFMEAI=');
 
+@$core.Deprecated('Use workspacePresetDescriptor instead')
+const WorkspacePreset$json = {
+  '1': 'WorkspacePreset',
+  '2': [
+    {'1': 'workspace_id', '3': 1, '4': 1, '5': 9, '10': 'workspaceId'},
+    {'1': 'name', '3': 2, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'repo_ids', '3': 3, '4': 3, '5': 9, '10': 'repoIds'},
+    {'1': 'revision', '3': 4, '4': 1, '5': 4, '10': 'revision'},
+    {'1': 'created_unix_ms', '3': 5, '4': 1, '5': 3, '10': 'createdUnixMs'},
+    {'1': 'updated_unix_ms', '3': 6, '4': 1, '5': 3, '10': 'updatedUnixMs'},
+  ],
+};
+
+/// Descriptor for `WorkspacePreset`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List workspacePresetDescriptor = $convert.base64Decode(
+    'Cg9Xb3Jrc3BhY2VQcmVzZXQSIQoMd29ya3NwYWNlX2lkGAEgASgJUgt3b3Jrc3BhY2VJZBISCg'
+    'RuYW1lGAIgASgJUgRuYW1lEhkKCHJlcG9faWRzGAMgAygJUgdyZXBvSWRzEhoKCHJldmlzaW9u'
+    'GAQgASgEUghyZXZpc2lvbhImCg9jcmVhdGVkX3VuaXhfbXMYBSABKANSDWNyZWF0ZWRVbml4TX'
+    'MSJgoPdXBkYXRlZF91bml4X21zGAYgASgDUg11cGRhdGVkVW5peE1z');
+
+@$core.Deprecated('Use listWorkspacePresetsRequestDescriptor instead')
+const ListWorkspacePresetsRequest$json = {
+  '1': 'ListWorkspacePresetsRequest',
+};
+
+/// Descriptor for `ListWorkspacePresetsRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listWorkspacePresetsRequestDescriptor =
+    $convert.base64Decode('ChtMaXN0V29ya3NwYWNlUHJlc2V0c1JlcXVlc3Q=');
+
+@$core.Deprecated('Use listWorkspacePresetsResponseDescriptor instead')
+const ListWorkspacePresetsResponse$json = {
+  '1': 'ListWorkspacePresetsResponse',
+  '2': [
+    {
+      '1': 'presets',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.WorkspacePreset',
+      '10': 'presets'
+    },
+  ],
+};
+
+/// Descriptor for `ListWorkspacePresetsResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listWorkspacePresetsResponseDescriptor =
+    $convert.base64Decode(
+        'ChxMaXN0V29ya3NwYWNlUHJlc2V0c1Jlc3BvbnNlEjkKB3ByZXNldHMYASADKAsyHy52ZXJkb3'
+        'IuY29yZS52MS5Xb3Jrc3BhY2VQcmVzZXRSB3ByZXNldHM=');
+
+@$core.Deprecated('Use saveWorkspacePresetRequestDescriptor instead')
+const SaveWorkspacePresetRequest$json = {
+  '1': 'SaveWorkspacePresetRequest',
+  '2': [
+    {'1': 'workspace_id', '3': 1, '4': 1, '5': 9, '10': 'workspaceId'},
+    {
+      '1': 'expected_revision',
+      '3': 2,
+      '4': 1,
+      '5': 4,
+      '10': 'expectedRevision'
+    },
+    {'1': 'name', '3': 3, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'repo_ids', '3': 4, '4': 3, '5': 9, '10': 'repoIds'},
+  ],
+};
+
+/// Descriptor for `SaveWorkspacePresetRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List saveWorkspacePresetRequestDescriptor =
+    $convert.base64Decode(
+        'ChpTYXZlV29ya3NwYWNlUHJlc2V0UmVxdWVzdBIhCgx3b3Jrc3BhY2VfaWQYASABKAlSC3dvcm'
+        'tzcGFjZUlkEisKEWV4cGVjdGVkX3JldmlzaW9uGAIgASgEUhBleHBlY3RlZFJldmlzaW9uEhIK'
+        'BG5hbWUYAyABKAlSBG5hbWUSGQoIcmVwb19pZHMYBCADKAlSB3JlcG9JZHM=');
+
+@$core.Deprecated('Use saveWorkspacePresetResponseDescriptor instead')
+const SaveWorkspacePresetResponse$json = {
+  '1': 'SaveWorkspacePresetResponse',
+  '2': [
+    {
+      '1': 'preset',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.WorkspacePreset',
+      '10': 'preset'
+    },
+  ],
+};
+
+/// Descriptor for `SaveWorkspacePresetResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List saveWorkspacePresetResponseDescriptor =
+    $convert.base64Decode(
+        'ChtTYXZlV29ya3NwYWNlUHJlc2V0UmVzcG9uc2USNwoGcHJlc2V0GAEgASgLMh8udmVyZG9yLm'
+        'NvcmUudjEuV29ya3NwYWNlUHJlc2V0UgZwcmVzZXQ=');
+
+@$core.Deprecated('Use deleteWorkspacePresetRequestDescriptor instead')
+const DeleteWorkspacePresetRequest$json = {
+  '1': 'DeleteWorkspacePresetRequest',
+  '2': [
+    {'1': 'workspace_id', '3': 1, '4': 1, '5': 9, '10': 'workspaceId'},
+    {
+      '1': 'expected_revision',
+      '3': 2,
+      '4': 1,
+      '5': 4,
+      '10': 'expectedRevision'
+    },
+  ],
+};
+
+/// Descriptor for `DeleteWorkspacePresetRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List deleteWorkspacePresetRequestDescriptor =
+    $convert.base64Decode(
+        'ChxEZWxldGVXb3Jrc3BhY2VQcmVzZXRSZXF1ZXN0EiEKDHdvcmtzcGFjZV9pZBgBIAEoCVILd2'
+        '9ya3NwYWNlSWQSKwoRZXhwZWN0ZWRfcmV2aXNpb24YAiABKARSEGV4cGVjdGVkUmV2aXNpb24=');
+
+@$core.Deprecated('Use deleteWorkspacePresetResponseDescriptor instead')
+const DeleteWorkspacePresetResponse$json = {
+  '1': 'DeleteWorkspacePresetResponse',
+  '2': [
+    {'1': 'deleted', '3': 1, '4': 1, '5': 8, '10': 'deleted'},
+  ],
+};
+
+/// Descriptor for `DeleteWorkspacePresetResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List deleteWorkspacePresetResponseDescriptor =
+    $convert.base64Decode(
+        'Ch1EZWxldGVXb3Jrc3BhY2VQcmVzZXRSZXNwb25zZRIYCgdkZWxldGVkGAEgASgIUgdkZWxldG'
+        'Vk');
+
+@$core.Deprecated('Use addWorkspaceToSessionRequestDescriptor instead')
+const AddWorkspaceToSessionRequest$json = {
+  '1': 'AddWorkspaceToSessionRequest',
+  '2': [
+    {'1': 'session_id', '3': 1, '4': 1, '5': 9, '10': 'sessionId'},
+    {
+      '1': 'expected_project_id',
+      '3': 2,
+      '4': 1,
+      '5': 9,
+      '10': 'expectedProjectId'
+    },
+    {'1': 'workspace_id', '3': 3, '4': 1, '5': 9, '10': 'workspaceId'},
+    {
+      '1': 'expected_revision',
+      '3': 4,
+      '4': 1,
+      '5': 4,
+      '10': 'expectedRevision'
+    },
+  ],
+};
+
+/// Descriptor for `AddWorkspaceToSessionRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List addWorkspaceToSessionRequestDescriptor = $convert.base64Decode(
+    'ChxBZGRXb3Jrc3BhY2VUb1Nlc3Npb25SZXF1ZXN0Eh0KCnNlc3Npb25faWQYASABKAlSCXNlc3'
+    'Npb25JZBIuChNleHBlY3RlZF9wcm9qZWN0X2lkGAIgASgJUhFleHBlY3RlZFByb2plY3RJZBIh'
+    'Cgx3b3Jrc3BhY2VfaWQYAyABKAlSC3dvcmtzcGFjZUlkEisKEWV4cGVjdGVkX3JldmlzaW9uGA'
+    'QgASgEUhBleHBlY3RlZFJldmlzaW9u');
+
+@$core.Deprecated('Use addWorkspaceToSessionResponseDescriptor instead')
+const AddWorkspaceToSessionResponse$json = {
+  '1': 'AddWorkspaceToSessionResponse',
+  '2': [
+    {
+      '1': 'project',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ProjectSummary',
+      '10': 'project'
+    },
+    {'1': 'added_repo_ids', '3': 2, '4': 3, '5': 9, '10': 'addedRepoIds'},
+    {'1': 'existing_repo_ids', '3': 3, '4': 3, '5': 9, '10': 'existingRepoIds'},
+  ],
+};
+
+/// Descriptor for `AddWorkspaceToSessionResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List addWorkspaceToSessionResponseDescriptor = $convert.base64Decode(
+    'Ch1BZGRXb3Jrc3BhY2VUb1Nlc3Npb25SZXNwb25zZRI4Cgdwcm9qZWN0GAEgASgLMh4udmVyZG'
+    '9yLmNvcmUudjEuUHJvamVjdFN1bW1hcnlSB3Byb2plY3QSJAoOYWRkZWRfcmVwb19pZHMYAiAD'
+    'KAlSDGFkZGVkUmVwb0lkcxIqChFleGlzdGluZ19yZXBvX2lkcxgDIAMoCVIPZXhpc3RpbmdSZX'
+    'BvSWRz');
+
 @$core.Deprecated('Use registeredRepoDescriptor instead')
 const RegisteredRepo$json = {
   '1': 'RegisteredRepo',

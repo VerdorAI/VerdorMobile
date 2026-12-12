@@ -76,6 +76,35 @@ class ProjectServiceClient extends $grpc.Client {
     return $createUnaryCall(_$unregisterRepo, request, options: options);
   }
 
+  /// 设备专属的项目清单；仅用户显式加入时改变已有会话的挂载。
+  $grpc.ResponseFuture<$0.ListWorkspacePresetsResponse> listWorkspacePresets(
+    $0.ListWorkspacePresetsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listWorkspacePresets, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.SaveWorkspacePresetResponse> saveWorkspacePreset(
+    $0.SaveWorkspacePresetRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$saveWorkspacePreset, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.DeleteWorkspacePresetResponse> deleteWorkspacePreset(
+    $0.DeleteWorkspacePresetRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$deleteWorkspacePreset, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.AddWorkspaceToSessionResponse> addWorkspaceToSession(
+    $0.AddWorkspaceToSessionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$addWorkspaceToSession, request, options: options);
+  }
+
   /// 虚拟项目与动态软链/Junction 投影
   $grpc.ResponseFuture<$0.CreateProjectResponse> createProject(
     $0.CreateProjectRequest request, {
@@ -166,6 +195,26 @@ class ProjectServiceClient extends $grpc.Client {
           '/verdor.core.v1.ProjectService/UnregisterRepo',
           ($0.UnregisterRepoRequest value) => value.writeToBuffer(),
           $0.UnregisterRepoResponse.fromBuffer);
+  static final _$listWorkspacePresets = $grpc.ClientMethod<
+          $0.ListWorkspacePresetsRequest, $0.ListWorkspacePresetsResponse>(
+      '/verdor.core.v1.ProjectService/ListWorkspacePresets',
+      ($0.ListWorkspacePresetsRequest value) => value.writeToBuffer(),
+      $0.ListWorkspacePresetsResponse.fromBuffer);
+  static final _$saveWorkspacePreset = $grpc.ClientMethod<
+          $0.SaveWorkspacePresetRequest, $0.SaveWorkspacePresetResponse>(
+      '/verdor.core.v1.ProjectService/SaveWorkspacePreset',
+      ($0.SaveWorkspacePresetRequest value) => value.writeToBuffer(),
+      $0.SaveWorkspacePresetResponse.fromBuffer);
+  static final _$deleteWorkspacePreset = $grpc.ClientMethod<
+          $0.DeleteWorkspacePresetRequest, $0.DeleteWorkspacePresetResponse>(
+      '/verdor.core.v1.ProjectService/DeleteWorkspacePreset',
+      ($0.DeleteWorkspacePresetRequest value) => value.writeToBuffer(),
+      $0.DeleteWorkspacePresetResponse.fromBuffer);
+  static final _$addWorkspaceToSession = $grpc.ClientMethod<
+          $0.AddWorkspaceToSessionRequest, $0.AddWorkspaceToSessionResponse>(
+      '/verdor.core.v1.ProjectService/AddWorkspaceToSession',
+      ($0.AddWorkspaceToSessionRequest value) => value.writeToBuffer(),
+      $0.AddWorkspaceToSessionResponse.fromBuffer);
   static final _$createProject =
       $grpc.ClientMethod<$0.CreateProjectRequest, $0.CreateProjectResponse>(
           '/verdor.core.v1.ProjectService/CreateProject',
@@ -267,6 +316,42 @@ abstract class ProjectServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.UnregisterRepoRequest.fromBuffer(value),
         ($0.UnregisterRepoResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ListWorkspacePresetsRequest,
+            $0.ListWorkspacePresetsResponse>(
+        'ListWorkspacePresets',
+        listWorkspacePresets_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ListWorkspacePresetsRequest.fromBuffer(value),
+        ($0.ListWorkspacePresetsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SaveWorkspacePresetRequest,
+            $0.SaveWorkspacePresetResponse>(
+        'SaveWorkspacePreset',
+        saveWorkspacePreset_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.SaveWorkspacePresetRequest.fromBuffer(value),
+        ($0.SaveWorkspacePresetResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.DeleteWorkspacePresetRequest,
+            $0.DeleteWorkspacePresetResponse>(
+        'DeleteWorkspacePreset',
+        deleteWorkspacePreset_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.DeleteWorkspacePresetRequest.fromBuffer(value),
+        ($0.DeleteWorkspacePresetResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.AddWorkspaceToSessionRequest,
+            $0.AddWorkspaceToSessionResponse>(
+        'AddWorkspaceToSession',
+        addWorkspaceToSession_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.AddWorkspaceToSessionRequest.fromBuffer(value),
+        ($0.AddWorkspaceToSessionResponse value) => value.writeToBuffer()));
     $addMethod(
         $grpc.ServiceMethod<$0.CreateProjectRequest, $0.CreateProjectResponse>(
             'CreateProject',
@@ -392,6 +477,42 @@ abstract class ProjectServiceBase extends $grpc.Service {
 
   $async.Future<$0.UnregisterRepoResponse> unregisterRepo(
       $grpc.ServiceCall call, $0.UnregisterRepoRequest request);
+
+  $async.Future<$0.ListWorkspacePresetsResponse> listWorkspacePresets_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ListWorkspacePresetsRequest> $request) async {
+    return listWorkspacePresets($call, await $request);
+  }
+
+  $async.Future<$0.ListWorkspacePresetsResponse> listWorkspacePresets(
+      $grpc.ServiceCall call, $0.ListWorkspacePresetsRequest request);
+
+  $async.Future<$0.SaveWorkspacePresetResponse> saveWorkspacePreset_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.SaveWorkspacePresetRequest> $request) async {
+    return saveWorkspacePreset($call, await $request);
+  }
+
+  $async.Future<$0.SaveWorkspacePresetResponse> saveWorkspacePreset(
+      $grpc.ServiceCall call, $0.SaveWorkspacePresetRequest request);
+
+  $async.Future<$0.DeleteWorkspacePresetResponse> deleteWorkspacePreset_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.DeleteWorkspacePresetRequest> $request) async {
+    return deleteWorkspacePreset($call, await $request);
+  }
+
+  $async.Future<$0.DeleteWorkspacePresetResponse> deleteWorkspacePreset(
+      $grpc.ServiceCall call, $0.DeleteWorkspacePresetRequest request);
+
+  $async.Future<$0.AddWorkspaceToSessionResponse> addWorkspaceToSession_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.AddWorkspaceToSessionRequest> $request) async {
+    return addWorkspaceToSession($call, await $request);
+  }
+
+  $async.Future<$0.AddWorkspaceToSessionResponse> addWorkspaceToSession(
+      $grpc.ServiceCall call, $0.AddWorkspaceToSessionRequest request);
 
   $async.Future<$0.CreateProjectResponse> createProject_Pre(
       $grpc.ServiceCall $call,
