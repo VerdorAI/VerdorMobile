@@ -74,6 +74,29 @@ class SessionServiceClient extends $grpc.Client {
     return $createUnaryCall(_$clearSessionRecap, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.RefreshSessionRecapResponse> refreshSessionRecap(
+    $0.RefreshSessionRecapRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$refreshSessionRecap, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.RegenerateSessionTitleResponse>
+      regenerateSessionTitle(
+    $0.RegenerateSessionTitleRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$regenerateSessionTitle, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.SuggestSessionTagsResponse> suggestSessionTags(
+    $0.SuggestSessionTagsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$suggestSessionTags, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.ListSessionMessagesResponse> listSessionMessages(
     $0.ListSessionMessagesRequest request, {
     $grpc.CallOptions? options,
@@ -135,6 +158,15 @@ class SessionServiceClient extends $grpc.Client {
     $grpc.CallOptions? options,
   }) {
     return $createUnaryCall(_$sendSessionCommand, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.GetSessionCommandResultResponse>
+      getSessionCommandResult(
+    $0.GetSessionCommandResultRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getSessionCommandResult, request,
+        options: options);
   }
 
   $grpc.ResponseFuture<$0.UpdateSessionMetadataResponse> updateSessionMetadata(
@@ -207,6 +239,101 @@ class SessionServiceClient extends $grpc.Client {
     return $createUnaryCall(_$getTurnCheckpointDiff, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.PrepareContinuationResponse> prepareContinuation(
+    $0.PrepareContinuationRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$prepareContinuation, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ReadContinuationPreviewResponse>
+      readContinuationPreview(
+    $0.ReadContinuationPreviewRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$readContinuationPreview, request,
+        options: options);
+  }
+
+  /// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+  $grpc.ResponseStream<$0.ContinuationSummaryFrame> generateContinuationSummary(
+    $0.GenerateContinuationSummaryRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createStreamingCall(
+        _$generateContinuationSummary, $async.Stream.fromIterable([request]),
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.CommitContinuationResponse> commitContinuation(
+    $0.CommitContinuationRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$commitContinuation, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.GetContinuationResponse> getContinuation(
+    $0.GetContinuationRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getContinuation, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.CancelContinuationResponse> cancelContinuation(
+    $0.CancelContinuationRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$cancelContinuation, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.GetComposerDraftResponse> getComposerDraft(
+    $0.GetComposerDraftRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getComposerDraft, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.UpsertComposerDraftResponse> upsertComposerDraft(
+    $0.UpsertComposerDraftRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$upsertComposerDraft, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.DeleteComposerDraftResponse> deleteComposerDraft(
+    $0.DeleteComposerDraftRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$deleteComposerDraft, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.GetSessionRightSideStateResponse>
+      getSessionRightSideState(
+    $0.GetSessionRightSideStateRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getSessionRightSideState, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.UpsertSessionRightSideStateResponse>
+      upsertSessionRightSideState(
+    $0.UpsertSessionRightSideStateRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$upsertSessionRightSideState, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.DeleteSessionRightSideStateResponse>
+      deleteSessionRightSideState(
+    $0.DeleteSessionRightSideStateRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$deleteSessionRightSideState, request,
+        options: options);
+  }
+
   // method descriptors
 
   static final _$createSession =
@@ -234,6 +361,21 @@ class SessionServiceClient extends $grpc.Client {
       '/verdor.core.v1.SessionService/ClearSessionRecap',
       ($0.ClearSessionRecapRequest value) => value.writeToBuffer(),
       $0.ClearSessionRecapResponse.fromBuffer);
+  static final _$refreshSessionRecap = $grpc.ClientMethod<
+          $0.RefreshSessionRecapRequest, $0.RefreshSessionRecapResponse>(
+      '/verdor.core.v1.SessionService/RefreshSessionRecap',
+      ($0.RefreshSessionRecapRequest value) => value.writeToBuffer(),
+      $0.RefreshSessionRecapResponse.fromBuffer);
+  static final _$regenerateSessionTitle = $grpc.ClientMethod<
+          $0.RegenerateSessionTitleRequest, $0.RegenerateSessionTitleResponse>(
+      '/verdor.core.v1.SessionService/RegenerateSessionTitle',
+      ($0.RegenerateSessionTitleRequest value) => value.writeToBuffer(),
+      $0.RegenerateSessionTitleResponse.fromBuffer);
+  static final _$suggestSessionTags = $grpc.ClientMethod<
+          $0.SuggestSessionTagsRequest, $0.SuggestSessionTagsResponse>(
+      '/verdor.core.v1.SessionService/SuggestSessionTags',
+      ($0.SuggestSessionTagsRequest value) => value.writeToBuffer(),
+      $0.SuggestSessionTagsResponse.fromBuffer);
   static final _$listSessionMessages = $grpc.ClientMethod<
           $0.ListSessionMessagesRequest, $0.ListSessionMessagesResponse>(
       '/verdor.core.v1.SessionService/ListSessionMessages',
@@ -276,6 +418,12 @@ class SessionServiceClient extends $grpc.Client {
       '/verdor.core.v1.SessionService/SendSessionCommand',
       ($0.SendSessionCommandRequest value) => value.writeToBuffer(),
       $0.SendSessionCommandResponse.fromBuffer);
+  static final _$getSessionCommandResult = $grpc.ClientMethod<
+          $0.GetSessionCommandResultRequest,
+          $0.GetSessionCommandResultResponse>(
+      '/verdor.core.v1.SessionService/GetSessionCommandResult',
+      ($0.GetSessionCommandResultRequest value) => value.writeToBuffer(),
+      $0.GetSessionCommandResultResponse.fromBuffer);
   static final _$updateSessionMetadata = $grpc.ClientMethod<
           $0.UpdateSessionMetadataRequest, $0.UpdateSessionMetadataResponse>(
       '/verdor.core.v1.SessionService/UpdateSessionMetadata',
@@ -326,6 +474,70 @@ class SessionServiceClient extends $grpc.Client {
       '/verdor.core.v1.SessionService/GetTurnCheckpointDiff',
       ($0.GetTurnCheckpointDiffRequest value) => value.writeToBuffer(),
       $0.GetTurnCheckpointDiffResponse.fromBuffer);
+  static final _$prepareContinuation = $grpc.ClientMethod<
+          $0.PrepareContinuationRequest, $0.PrepareContinuationResponse>(
+      '/verdor.core.v1.SessionService/PrepareContinuation',
+      ($0.PrepareContinuationRequest value) => value.writeToBuffer(),
+      $0.PrepareContinuationResponse.fromBuffer);
+  static final _$readContinuationPreview = $grpc.ClientMethod<
+          $0.ReadContinuationPreviewRequest,
+          $0.ReadContinuationPreviewResponse>(
+      '/verdor.core.v1.SessionService/ReadContinuationPreview',
+      ($0.ReadContinuationPreviewRequest value) => value.writeToBuffer(),
+      $0.ReadContinuationPreviewResponse.fromBuffer);
+  static final _$generateContinuationSummary = $grpc.ClientMethod<
+          $0.GenerateContinuationSummaryRequest, $0.ContinuationSummaryFrame>(
+      '/verdor.core.v1.SessionService/GenerateContinuationSummary',
+      ($0.GenerateContinuationSummaryRequest value) => value.writeToBuffer(),
+      $0.ContinuationSummaryFrame.fromBuffer);
+  static final _$commitContinuation = $grpc.ClientMethod<
+          $0.CommitContinuationRequest, $0.CommitContinuationResponse>(
+      '/verdor.core.v1.SessionService/CommitContinuation',
+      ($0.CommitContinuationRequest value) => value.writeToBuffer(),
+      $0.CommitContinuationResponse.fromBuffer);
+  static final _$getContinuation =
+      $grpc.ClientMethod<$0.GetContinuationRequest, $0.GetContinuationResponse>(
+          '/verdor.core.v1.SessionService/GetContinuation',
+          ($0.GetContinuationRequest value) => value.writeToBuffer(),
+          $0.GetContinuationResponse.fromBuffer);
+  static final _$cancelContinuation = $grpc.ClientMethod<
+          $0.CancelContinuationRequest, $0.CancelContinuationResponse>(
+      '/verdor.core.v1.SessionService/CancelContinuation',
+      ($0.CancelContinuationRequest value) => value.writeToBuffer(),
+      $0.CancelContinuationResponse.fromBuffer);
+  static final _$getComposerDraft = $grpc.ClientMethod<
+          $0.GetComposerDraftRequest, $0.GetComposerDraftResponse>(
+      '/verdor.core.v1.SessionService/GetComposerDraft',
+      ($0.GetComposerDraftRequest value) => value.writeToBuffer(),
+      $0.GetComposerDraftResponse.fromBuffer);
+  static final _$upsertComposerDraft = $grpc.ClientMethod<
+          $0.UpsertComposerDraftRequest, $0.UpsertComposerDraftResponse>(
+      '/verdor.core.v1.SessionService/UpsertComposerDraft',
+      ($0.UpsertComposerDraftRequest value) => value.writeToBuffer(),
+      $0.UpsertComposerDraftResponse.fromBuffer);
+  static final _$deleteComposerDraft = $grpc.ClientMethod<
+          $0.DeleteComposerDraftRequest, $0.DeleteComposerDraftResponse>(
+      '/verdor.core.v1.SessionService/DeleteComposerDraft',
+      ($0.DeleteComposerDraftRequest value) => value.writeToBuffer(),
+      $0.DeleteComposerDraftResponse.fromBuffer);
+  static final _$getSessionRightSideState = $grpc.ClientMethod<
+          $0.GetSessionRightSideStateRequest,
+          $0.GetSessionRightSideStateResponse>(
+      '/verdor.core.v1.SessionService/GetSessionRightSideState',
+      ($0.GetSessionRightSideStateRequest value) => value.writeToBuffer(),
+      $0.GetSessionRightSideStateResponse.fromBuffer);
+  static final _$upsertSessionRightSideState = $grpc.ClientMethod<
+          $0.UpsertSessionRightSideStateRequest,
+          $0.UpsertSessionRightSideStateResponse>(
+      '/verdor.core.v1.SessionService/UpsertSessionRightSideState',
+      ($0.UpsertSessionRightSideStateRequest value) => value.writeToBuffer(),
+      $0.UpsertSessionRightSideStateResponse.fromBuffer);
+  static final _$deleteSessionRightSideState = $grpc.ClientMethod<
+          $0.DeleteSessionRightSideStateRequest,
+          $0.DeleteSessionRightSideStateResponse>(
+      '/verdor.core.v1.SessionService/DeleteSessionRightSideState',
+      ($0.DeleteSessionRightSideStateRequest value) => value.writeToBuffer(),
+      $0.DeleteSessionRightSideStateResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('verdor.core.v1.SessionService')
@@ -378,6 +590,33 @@ abstract class SessionServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.ClearSessionRecapRequest.fromBuffer(value),
         ($0.ClearSessionRecapResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.RefreshSessionRecapRequest,
+            $0.RefreshSessionRecapResponse>(
+        'RefreshSessionRecap',
+        refreshSessionRecap_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.RefreshSessionRecapRequest.fromBuffer(value),
+        ($0.RefreshSessionRecapResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.RegenerateSessionTitleRequest,
+            $0.RegenerateSessionTitleResponse>(
+        'RegenerateSessionTitle',
+        regenerateSessionTitle_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.RegenerateSessionTitleRequest.fromBuffer(value),
+        ($0.RegenerateSessionTitleResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SuggestSessionTagsRequest,
+            $0.SuggestSessionTagsResponse>(
+        'SuggestSessionTags',
+        suggestSessionTags_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.SuggestSessionTagsRequest.fromBuffer(value),
+        ($0.SuggestSessionTagsResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.ListSessionMessagesRequest,
             $0.ListSessionMessagesResponse>(
         'ListSessionMessages',
@@ -450,6 +689,15 @@ abstract class SessionServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.SendSessionCommandRequest.fromBuffer(value),
         ($0.SendSessionCommandResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GetSessionCommandResultRequest,
+            $0.GetSessionCommandResultResponse>(
+        'GetSessionCommandResult',
+        getSessionCommandResult_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.GetSessionCommandResultRequest.fromBuffer(value),
+        ($0.GetSessionCommandResultResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.UpdateSessionMetadataRequest,
             $0.UpdateSessionMetadataResponse>(
         'UpdateSessionMetadata',
@@ -540,6 +788,116 @@ abstract class SessionServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.GetTurnCheckpointDiffRequest.fromBuffer(value),
         ($0.GetTurnCheckpointDiffResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.PrepareContinuationRequest,
+            $0.PrepareContinuationResponse>(
+        'PrepareContinuation',
+        prepareContinuation_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.PrepareContinuationRequest.fromBuffer(value),
+        ($0.PrepareContinuationResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ReadContinuationPreviewRequest,
+            $0.ReadContinuationPreviewResponse>(
+        'ReadContinuationPreview',
+        readContinuationPreview_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ReadContinuationPreviewRequest.fromBuffer(value),
+        ($0.ReadContinuationPreviewResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GenerateContinuationSummaryRequest,
+            $0.ContinuationSummaryFrame>(
+        'GenerateContinuationSummary',
+        generateContinuationSummary_Pre,
+        false,
+        true,
+        ($core.List<$core.int> value) =>
+            $0.GenerateContinuationSummaryRequest.fromBuffer(value),
+        ($0.ContinuationSummaryFrame value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.CommitContinuationRequest,
+            $0.CommitContinuationResponse>(
+        'CommitContinuation',
+        commitContinuation_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.CommitContinuationRequest.fromBuffer(value),
+        ($0.CommitContinuationResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GetContinuationRequest,
+            $0.GetContinuationResponse>(
+        'GetContinuation',
+        getContinuation_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.GetContinuationRequest.fromBuffer(value),
+        ($0.GetContinuationResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.CancelContinuationRequest,
+            $0.CancelContinuationResponse>(
+        'CancelContinuation',
+        cancelContinuation_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.CancelContinuationRequest.fromBuffer(value),
+        ($0.CancelContinuationResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GetComposerDraftRequest,
+            $0.GetComposerDraftResponse>(
+        'GetComposerDraft',
+        getComposerDraft_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.GetComposerDraftRequest.fromBuffer(value),
+        ($0.GetComposerDraftResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.UpsertComposerDraftRequest,
+            $0.UpsertComposerDraftResponse>(
+        'UpsertComposerDraft',
+        upsertComposerDraft_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.UpsertComposerDraftRequest.fromBuffer(value),
+        ($0.UpsertComposerDraftResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.DeleteComposerDraftRequest,
+            $0.DeleteComposerDraftResponse>(
+        'DeleteComposerDraft',
+        deleteComposerDraft_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.DeleteComposerDraftRequest.fromBuffer(value),
+        ($0.DeleteComposerDraftResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GetSessionRightSideStateRequest,
+            $0.GetSessionRightSideStateResponse>(
+        'GetSessionRightSideState',
+        getSessionRightSideState_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.GetSessionRightSideStateRequest.fromBuffer(value),
+        ($0.GetSessionRightSideStateResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.UpsertSessionRightSideStateRequest,
+            $0.UpsertSessionRightSideStateResponse>(
+        'UpsertSessionRightSideState',
+        upsertSessionRightSideState_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.UpsertSessionRightSideStateRequest.fromBuffer(value),
+        ($0.UpsertSessionRightSideStateResponse value) =>
+            value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.DeleteSessionRightSideStateRequest,
+            $0.DeleteSessionRightSideStateResponse>(
+        'DeleteSessionRightSideState',
+        deleteSessionRightSideState_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.DeleteSessionRightSideStateRequest.fromBuffer(value),
+        ($0.DeleteSessionRightSideStateResponse value) =>
+            value.writeToBuffer()));
   }
 
   $async.Future<$0.CreateSessionResponse> createSession_Pre(
@@ -586,6 +944,33 @@ abstract class SessionServiceBase extends $grpc.Service {
 
   $async.Future<$0.ClearSessionRecapResponse> clearSessionRecap(
       $grpc.ServiceCall call, $0.ClearSessionRecapRequest request);
+
+  $async.Future<$0.RefreshSessionRecapResponse> refreshSessionRecap_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.RefreshSessionRecapRequest> $request) async {
+    return refreshSessionRecap($call, await $request);
+  }
+
+  $async.Future<$0.RefreshSessionRecapResponse> refreshSessionRecap(
+      $grpc.ServiceCall call, $0.RefreshSessionRecapRequest request);
+
+  $async.Future<$0.RegenerateSessionTitleResponse> regenerateSessionTitle_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.RegenerateSessionTitleRequest> $request) async {
+    return regenerateSessionTitle($call, await $request);
+  }
+
+  $async.Future<$0.RegenerateSessionTitleResponse> regenerateSessionTitle(
+      $grpc.ServiceCall call, $0.RegenerateSessionTitleRequest request);
+
+  $async.Future<$0.SuggestSessionTagsResponse> suggestSessionTags_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.SuggestSessionTagsRequest> $request) async {
+    return suggestSessionTags($call, await $request);
+  }
+
+  $async.Future<$0.SuggestSessionTagsResponse> suggestSessionTags(
+      $grpc.ServiceCall call, $0.SuggestSessionTagsRequest request);
 
   $async.Future<$0.ListSessionMessagesResponse> listSessionMessages_Pre(
       $grpc.ServiceCall $call,
@@ -657,6 +1042,15 @@ abstract class SessionServiceBase extends $grpc.Service {
 
   $async.Future<$0.SendSessionCommandResponse> sendSessionCommand(
       $grpc.ServiceCall call, $0.SendSessionCommandRequest request);
+
+  $async.Future<$0.GetSessionCommandResultResponse> getSessionCommandResult_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.GetSessionCommandResultRequest> $request) async {
+    return getSessionCommandResult($call, await $request);
+  }
+
+  $async.Future<$0.GetSessionCommandResultResponse> getSessionCommandResult(
+      $grpc.ServiceCall call, $0.GetSessionCommandResultRequest request);
 
   $async.Future<$0.UpdateSessionMetadataResponse> updateSessionMetadata_Pre(
       $grpc.ServiceCall $call,
@@ -745,4 +1139,114 @@ abstract class SessionServiceBase extends $grpc.Service {
 
   $async.Future<$0.GetTurnCheckpointDiffResponse> getTurnCheckpointDiff(
       $grpc.ServiceCall call, $0.GetTurnCheckpointDiffRequest request);
+
+  $async.Future<$0.PrepareContinuationResponse> prepareContinuation_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.PrepareContinuationRequest> $request) async {
+    return prepareContinuation($call, await $request);
+  }
+
+  $async.Future<$0.PrepareContinuationResponse> prepareContinuation(
+      $grpc.ServiceCall call, $0.PrepareContinuationRequest request);
+
+  $async.Future<$0.ReadContinuationPreviewResponse> readContinuationPreview_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ReadContinuationPreviewRequest> $request) async {
+    return readContinuationPreview($call, await $request);
+  }
+
+  $async.Future<$0.ReadContinuationPreviewResponse> readContinuationPreview(
+      $grpc.ServiceCall call, $0.ReadContinuationPreviewRequest request);
+
+  $async.Stream<$0.ContinuationSummaryFrame> generateContinuationSummary_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.GenerateContinuationSummaryRequest> $request) async* {
+    yield* generateContinuationSummary($call, await $request);
+  }
+
+  $async.Stream<$0.ContinuationSummaryFrame> generateContinuationSummary(
+      $grpc.ServiceCall call, $0.GenerateContinuationSummaryRequest request);
+
+  $async.Future<$0.CommitContinuationResponse> commitContinuation_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.CommitContinuationRequest> $request) async {
+    return commitContinuation($call, await $request);
+  }
+
+  $async.Future<$0.CommitContinuationResponse> commitContinuation(
+      $grpc.ServiceCall call, $0.CommitContinuationRequest request);
+
+  $async.Future<$0.GetContinuationResponse> getContinuation_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.GetContinuationRequest> $request) async {
+    return getContinuation($call, await $request);
+  }
+
+  $async.Future<$0.GetContinuationResponse> getContinuation(
+      $grpc.ServiceCall call, $0.GetContinuationRequest request);
+
+  $async.Future<$0.CancelContinuationResponse> cancelContinuation_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.CancelContinuationRequest> $request) async {
+    return cancelContinuation($call, await $request);
+  }
+
+  $async.Future<$0.CancelContinuationResponse> cancelContinuation(
+      $grpc.ServiceCall call, $0.CancelContinuationRequest request);
+
+  $async.Future<$0.GetComposerDraftResponse> getComposerDraft_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.GetComposerDraftRequest> $request) async {
+    return getComposerDraft($call, await $request);
+  }
+
+  $async.Future<$0.GetComposerDraftResponse> getComposerDraft(
+      $grpc.ServiceCall call, $0.GetComposerDraftRequest request);
+
+  $async.Future<$0.UpsertComposerDraftResponse> upsertComposerDraft_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.UpsertComposerDraftRequest> $request) async {
+    return upsertComposerDraft($call, await $request);
+  }
+
+  $async.Future<$0.UpsertComposerDraftResponse> upsertComposerDraft(
+      $grpc.ServiceCall call, $0.UpsertComposerDraftRequest request);
+
+  $async.Future<$0.DeleteComposerDraftResponse> deleteComposerDraft_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.DeleteComposerDraftRequest> $request) async {
+    return deleteComposerDraft($call, await $request);
+  }
+
+  $async.Future<$0.DeleteComposerDraftResponse> deleteComposerDraft(
+      $grpc.ServiceCall call, $0.DeleteComposerDraftRequest request);
+
+  $async.Future<$0.GetSessionRightSideStateResponse>
+      getSessionRightSideState_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.GetSessionRightSideStateRequest> $request) async {
+    return getSessionRightSideState($call, await $request);
+  }
+
+  $async.Future<$0.GetSessionRightSideStateResponse> getSessionRightSideState(
+      $grpc.ServiceCall call, $0.GetSessionRightSideStateRequest request);
+
+  $async.Future<$0.UpsertSessionRightSideStateResponse>
+      upsertSessionRightSideState_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.UpsertSessionRightSideStateRequest> $request) async {
+    return upsertSessionRightSideState($call, await $request);
+  }
+
+  $async.Future<$0.UpsertSessionRightSideStateResponse>
+      upsertSessionRightSideState($grpc.ServiceCall call,
+          $0.UpsertSessionRightSideStateRequest request);
+
+  $async.Future<$0.DeleteSessionRightSideStateResponse>
+      deleteSessionRightSideState_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.DeleteSessionRightSideStateRequest> $request) async {
+    return deleteSessionRightSideState($call, await $request);
+  }
+
+  $async.Future<$0.DeleteSessionRightSideStateResponse>
+      deleteSessionRightSideState($grpc.ServiceCall call,
+          $0.DeleteSessionRightSideStateRequest request);
 }

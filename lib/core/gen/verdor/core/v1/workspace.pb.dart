@@ -16,8 +16,11 @@ import 'package:fixnum/fixnum.dart' as $fixnum;
 import 'package:protobuf/protobuf.dart' as $pb;
 
 import 'common.pb.dart' as $1;
+import 'workspace.pbenum.dart';
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
+
+export 'workspace.pbenum.dart';
 
 class MentionCandidate extends $pb.GeneratedMessage {
   factory MentionCandidate({
@@ -498,6 +501,87 @@ class GetGitStatusRequest extends $pb.GeneratedMessage {
   void clearWorkspaceRoot() => $_clearField(1);
 }
 
+class GitUnpushedCommit extends $pb.GeneratedMessage {
+  factory GitUnpushedCommit({
+    $core.String? hash,
+    $core.String? shortHash,
+    $core.String? summary,
+  }) {
+    final result = GitUnpushedCommit._();
+    if (hash != null) result.hash = hash;
+    if (shortHash != null) result.shortHash = shortHash;
+    if (summary != null) result.summary = summary;
+    return result;
+  }
+
+  GitUnpushedCommit._();
+
+  factory GitUnpushedCommit.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GitUnpushedCommit()..mergeFromBuffer(data, registry);
+  factory GitUnpushedCommit.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GitUnpushedCommit()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GitUnpushedCommit',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GitUnpushedCommit.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'hash')
+    ..aOS(2, _omitFieldNames ? '' : 'shortHash')
+    ..aOS(3, _omitFieldNames ? '' : 'summary')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GitUnpushedCommit clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GitUnpushedCommit copyWith(void Function(GitUnpushedCommit) updates) =>
+      super.copyWith((message) => updates(message as GitUnpushedCommit))
+          as GitUnpushedCommit;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GitUnpushedCommit() / GitUnpushedCommit.new instead')
+  static GitUnpushedCommit create() => GitUnpushedCommit._();
+  static $pb.GeneratedMessage $_createMessage() => GitUnpushedCommit._();
+  @$core.override
+  GitUnpushedCommit createEmptyInstance() => GitUnpushedCommit._();
+  @$core.pragma('dart2js:noInline')
+  static GitUnpushedCommit getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GitUnpushedCommit>(
+          GitUnpushedCommit.$_createMessage);
+  static GitUnpushedCommit? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get hash => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set hash($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasHash() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearHash() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get shortHash => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set shortHash($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasShortHash() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearShortHash() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get summary => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set summary($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSummary() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSummary() => $_clearField(3);
+}
+
 class GetGitStatusResponse extends $pb.GeneratedMessage {
   factory GetGitStatusResponse({
     $core.bool? isGitRepo,
@@ -507,6 +591,7 @@ class GetGitStatusResponse extends $pb.GeneratedMessage {
     $core.int? ahead,
     $core.int? behind,
     $core.Iterable<GitFileChange>? changes,
+    $core.Iterable<GitUnpushedCommit>? unpushedCommits,
   }) {
     final result = GetGitStatusResponse._();
     if (isGitRepo != null) result.isGitRepo = isGitRepo;
@@ -516,6 +601,7 @@ class GetGitStatusResponse extends $pb.GeneratedMessage {
     if (ahead != null) result.ahead = ahead;
     if (behind != null) result.behind = behind;
     if (changes != null) result.changes.addAll(changes);
+    if (unpushedCommits != null) result.unpushedCommits.addAll(unpushedCommits);
     return result;
   }
 
@@ -540,6 +626,8 @@ class GetGitStatusResponse extends $pb.GeneratedMessage {
     ..aI(6, _omitFieldNames ? '' : 'behind')
     ..pPM<GitFileChange>(7, _omitFieldNames ? '' : 'changes',
         subBuilder: GitFileChange.$_createMessage)
+    ..pPM<GitUnpushedCommit>(8, _omitFieldNames ? '' : 'unpushedCommits',
+        subBuilder: GitUnpushedCommit.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -621,6 +709,9 @@ class GetGitStatusResponse extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(7)
   $pb.PbList<GitFileChange> get changes => $_getList(6);
+
+  @$pb.TagNumber(8)
+  $pb.PbList<GitUnpushedCommit> get unpushedCommits => $_getList(7);
 }
 
 class WorktreeInfo extends $pb.GeneratedMessage {
@@ -1812,6 +1903,451 @@ class ReadSkillContentResponse extends $pb.GeneratedMessage {
   $core.bool hasPath() => $_has(7);
   @$pb.TagNumber(8)
   void clearPath() => $_clearField(8);
+}
+
+class ScanLocalSkillsRequest extends $pb.GeneratedMessage {
+  factory ScanLocalSkillsRequest({
+    $core.String? workspaceRoot,
+  }) {
+    final result = ScanLocalSkillsRequest._();
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    return result;
+  }
+
+  ScanLocalSkillsRequest._();
+
+  factory ScanLocalSkillsRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ScanLocalSkillsRequest()..mergeFromBuffer(data, registry);
+  factory ScanLocalSkillsRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ScanLocalSkillsRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ScanLocalSkillsRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ScanLocalSkillsRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'workspaceRoot')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ScanLocalSkillsRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ScanLocalSkillsRequest copyWith(
+          void Function(ScanLocalSkillsRequest) updates) =>
+      super.copyWith((message) => updates(message as ScanLocalSkillsRequest))
+          as ScanLocalSkillsRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ScanLocalSkillsRequest() / ScanLocalSkillsRequest.new instead')
+  static ScanLocalSkillsRequest create() => ScanLocalSkillsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ScanLocalSkillsRequest._();
+  @$core.override
+  ScanLocalSkillsRequest createEmptyInstance() => ScanLocalSkillsRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ScanLocalSkillsRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ScanLocalSkillsRequest>(
+          ScanLocalSkillsRequest.$_createMessage);
+  static ScanLocalSkillsRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get workspaceRoot => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set workspaceRoot($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWorkspaceRoot() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWorkspaceRoot() => $_clearField(1);
+}
+
+class LocalSkillCandidate extends $pb.GeneratedMessage {
+  factory LocalSkillCandidate({
+    $core.String? slug,
+    $core.String? name,
+    $core.String? description,
+    $core.String? sourcePath,
+    $core.String? sourceOrigin,
+    $core.bool? alreadyManaged,
+    $core.bool? hasReferences,
+  }) {
+    final result = LocalSkillCandidate._();
+    if (slug != null) result.slug = slug;
+    if (name != null) result.name = name;
+    if (description != null) result.description = description;
+    if (sourcePath != null) result.sourcePath = sourcePath;
+    if (sourceOrigin != null) result.sourceOrigin = sourceOrigin;
+    if (alreadyManaged != null) result.alreadyManaged = alreadyManaged;
+    if (hasReferences != null) result.hasReferences = hasReferences;
+    return result;
+  }
+
+  LocalSkillCandidate._();
+
+  factory LocalSkillCandidate.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      LocalSkillCandidate()..mergeFromBuffer(data, registry);
+  factory LocalSkillCandidate.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      LocalSkillCandidate()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'LocalSkillCandidate',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: LocalSkillCandidate.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'slug')
+    ..aOS(2, _omitFieldNames ? '' : 'name')
+    ..aOS(3, _omitFieldNames ? '' : 'description')
+    ..aOS(4, _omitFieldNames ? '' : 'sourcePath')
+    ..aOS(5, _omitFieldNames ? '' : 'sourceOrigin')
+    ..aOB(6, _omitFieldNames ? '' : 'alreadyManaged')
+    ..aOB(7, _omitFieldNames ? '' : 'hasReferences')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LocalSkillCandidate clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LocalSkillCandidate copyWith(void Function(LocalSkillCandidate) updates) =>
+      super.copyWith((message) => updates(message as LocalSkillCandidate))
+          as LocalSkillCandidate;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use LocalSkillCandidate() / LocalSkillCandidate.new instead')
+  static LocalSkillCandidate create() => LocalSkillCandidate._();
+  static $pb.GeneratedMessage $_createMessage() => LocalSkillCandidate._();
+  @$core.override
+  LocalSkillCandidate createEmptyInstance() => LocalSkillCandidate._();
+  @$core.pragma('dart2js:noInline')
+  static LocalSkillCandidate getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<LocalSkillCandidate>(
+          LocalSkillCandidate.$_createMessage);
+  static LocalSkillCandidate? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get slug => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set slug($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSlug() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSlug() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get name => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set name($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearName() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get description => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set description($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasDescription() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearDescription() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get sourcePath => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set sourcePath($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasSourcePath() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearSourcePath() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get sourceOrigin => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set sourceOrigin($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSourceOrigin() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSourceOrigin() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get alreadyManaged => $_getBF(5);
+  @$pb.TagNumber(6)
+  set alreadyManaged($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasAlreadyManaged() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearAlreadyManaged() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.bool get hasReferences => $_getBF(6);
+  @$pb.TagNumber(7)
+  set hasReferences($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasHasReferences() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearHasReferences() => $_clearField(7);
+}
+
+class ScanLocalSkillsResponse extends $pb.GeneratedMessage {
+  factory ScanLocalSkillsResponse({
+    $core.Iterable<LocalSkillCandidate>? candidates,
+  }) {
+    final result = ScanLocalSkillsResponse._();
+    if (candidates != null) result.candidates.addAll(candidates);
+    return result;
+  }
+
+  ScanLocalSkillsResponse._();
+
+  factory ScanLocalSkillsResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ScanLocalSkillsResponse()..mergeFromBuffer(data, registry);
+  factory ScanLocalSkillsResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ScanLocalSkillsResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ScanLocalSkillsResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ScanLocalSkillsResponse.$_createMessage)
+    ..pPM<LocalSkillCandidate>(1, _omitFieldNames ? '' : 'candidates',
+        subBuilder: LocalSkillCandidate.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ScanLocalSkillsResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ScanLocalSkillsResponse copyWith(
+          void Function(ScanLocalSkillsResponse) updates) =>
+      super.copyWith((message) => updates(message as ScanLocalSkillsResponse))
+          as ScanLocalSkillsResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ScanLocalSkillsResponse() / ScanLocalSkillsResponse.new instead')
+  static ScanLocalSkillsResponse create() => ScanLocalSkillsResponse._();
+  static $pb.GeneratedMessage $_createMessage() => ScanLocalSkillsResponse._();
+  @$core.override
+  ScanLocalSkillsResponse createEmptyInstance() => ScanLocalSkillsResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ScanLocalSkillsResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ScanLocalSkillsResponse>(
+          ScanLocalSkillsResponse.$_createMessage);
+  static ScanLocalSkillsResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<LocalSkillCandidate> get candidates => $_getList(0);
+}
+
+class ImportSkillRequest extends $pb.GeneratedMessage {
+  factory ImportSkillRequest({
+    $core.String? sourceKind,
+    $core.String? sourceUri,
+    $core.String? targetScope,
+    $core.String? workspaceRoot,
+    $core.bool? overwrite,
+    $core.String? slug,
+  }) {
+    final result = ImportSkillRequest._();
+    if (sourceKind != null) result.sourceKind = sourceKind;
+    if (sourceUri != null) result.sourceUri = sourceUri;
+    if (targetScope != null) result.targetScope = targetScope;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (overwrite != null) result.overwrite = overwrite;
+    if (slug != null) result.slug = slug;
+    return result;
+  }
+
+  ImportSkillRequest._();
+
+  factory ImportSkillRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ImportSkillRequest()..mergeFromBuffer(data, registry);
+  factory ImportSkillRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ImportSkillRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ImportSkillRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ImportSkillRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sourceKind')
+    ..aOS(2, _omitFieldNames ? '' : 'sourceUri')
+    ..aOS(3, _omitFieldNames ? '' : 'targetScope')
+    ..aOS(4, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOB(5, _omitFieldNames ? '' : 'overwrite')
+    ..aOS(6, _omitFieldNames ? '' : 'slug')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ImportSkillRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ImportSkillRequest copyWith(void Function(ImportSkillRequest) updates) =>
+      super.copyWith((message) => updates(message as ImportSkillRequest))
+          as ImportSkillRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ImportSkillRequest() / ImportSkillRequest.new instead')
+  static ImportSkillRequest create() => ImportSkillRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ImportSkillRequest._();
+  @$core.override
+  ImportSkillRequest createEmptyInstance() => ImportSkillRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ImportSkillRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ImportSkillRequest>(
+          ImportSkillRequest.$_createMessage);
+  static ImportSkillRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sourceKind => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sourceKind($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSourceKind() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSourceKind() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get sourceUri => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set sourceUri($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSourceUri() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSourceUri() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get targetScope => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set targetScope($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTargetScope() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTargetScope() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get workspaceRoot => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set workspaceRoot($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasWorkspaceRoot() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearWorkspaceRoot() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get overwrite => $_getBF(4);
+  @$pb.TagNumber(5)
+  set overwrite($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasOverwrite() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearOverwrite() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get slug => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set slug($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasSlug() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearSlug() => $_clearField(6);
+}
+
+class ImportSkillResponse extends $pb.GeneratedMessage {
+  factory ImportSkillResponse({
+    SkillInfo? skill,
+    $core.String? installedPath,
+    $core.bool? overwritten,
+  }) {
+    final result = ImportSkillResponse._();
+    if (skill != null) result.skill = skill;
+    if (installedPath != null) result.installedPath = installedPath;
+    if (overwritten != null) result.overwritten = overwritten;
+    return result;
+  }
+
+  ImportSkillResponse._();
+
+  factory ImportSkillResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ImportSkillResponse()..mergeFromBuffer(data, registry);
+  factory ImportSkillResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ImportSkillResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ImportSkillResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ImportSkillResponse.$_createMessage)
+    ..aOM<SkillInfo>(1, _omitFieldNames ? '' : 'skill',
+        subBuilder: SkillInfo.$_createMessage)
+    ..aOS(2, _omitFieldNames ? '' : 'installedPath')
+    ..aOB(3, _omitFieldNames ? '' : 'overwritten')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ImportSkillResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ImportSkillResponse copyWith(void Function(ImportSkillResponse) updates) =>
+      super.copyWith((message) => updates(message as ImportSkillResponse))
+          as ImportSkillResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use ImportSkillResponse() / ImportSkillResponse.new instead')
+  static ImportSkillResponse create() => ImportSkillResponse._();
+  static $pb.GeneratedMessage $_createMessage() => ImportSkillResponse._();
+  @$core.override
+  ImportSkillResponse createEmptyInstance() => ImportSkillResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ImportSkillResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ImportSkillResponse>(
+          ImportSkillResponse.$_createMessage);
+  static ImportSkillResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  SkillInfo get skill => $_getN(0);
+  @$pb.TagNumber(1)
+  set skill(SkillInfo value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSkill() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSkill() => $_clearField(1);
+  @$pb.TagNumber(1)
+  SkillInfo ensureSkill() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $core.String get installedPath => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set installedPath($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasInstalledPath() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearInstalledPath() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.bool get overwritten => $_getBF(2);
+  @$pb.TagNumber(3)
+  set overwritten($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasOverwritten() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearOverwritten() => $_clearField(3);
 }
 
 class ListCommandsRequest extends $pb.GeneratedMessage {
@@ -3119,6 +3655,256 @@ class ReadWorkspaceFileResponse extends $pb.GeneratedMessage {
   void clearSha256() => $_clearField(7);
 }
 
+class WriteWorkspaceFileRequest extends $pb.GeneratedMessage {
+  factory WriteWorkspaceFileRequest({
+    $core.String? workspaceRoot,
+    $core.String? relativePath,
+    $core.String? textContent,
+    $core.String? expectedSha256,
+    $core.bool? createIfMissing,
+    $core.bool? forceOverwrite,
+  }) {
+    final result = WriteWorkspaceFileRequest._();
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (relativePath != null) result.relativePath = relativePath;
+    if (textContent != null) result.textContent = textContent;
+    if (expectedSha256 != null) result.expectedSha256 = expectedSha256;
+    if (createIfMissing != null) result.createIfMissing = createIfMissing;
+    if (forceOverwrite != null) result.forceOverwrite = forceOverwrite;
+    return result;
+  }
+
+  WriteWorkspaceFileRequest._();
+
+  factory WriteWorkspaceFileRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      WriteWorkspaceFileRequest()..mergeFromBuffer(data, registry);
+  factory WriteWorkspaceFileRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      WriteWorkspaceFileRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'WriteWorkspaceFileRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: WriteWorkspaceFileRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(2, _omitFieldNames ? '' : 'relativePath')
+    ..aOS(3, _omitFieldNames ? '' : 'textContent')
+    ..aOS(4, _omitFieldNames ? '' : 'expectedSha256')
+    ..aOB(5, _omitFieldNames ? '' : 'createIfMissing')
+    ..aOB(6, _omitFieldNames ? '' : 'forceOverwrite')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WriteWorkspaceFileRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WriteWorkspaceFileRequest copyWith(
+          void Function(WriteWorkspaceFileRequest) updates) =>
+      super.copyWith((message) => updates(message as WriteWorkspaceFileRequest))
+          as WriteWorkspaceFileRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use WriteWorkspaceFileRequest() / WriteWorkspaceFileRequest.new instead')
+  static WriteWorkspaceFileRequest create() => WriteWorkspaceFileRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      WriteWorkspaceFileRequest._();
+  @$core.override
+  WriteWorkspaceFileRequest createEmptyInstance() =>
+      WriteWorkspaceFileRequest._();
+  @$core.pragma('dart2js:noInline')
+  static WriteWorkspaceFileRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<WriteWorkspaceFileRequest>(
+          WriteWorkspaceFileRequest.$_createMessage);
+  static WriteWorkspaceFileRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get workspaceRoot => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set workspaceRoot($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWorkspaceRoot() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWorkspaceRoot() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get relativePath => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set relativePath($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRelativePath() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRelativePath() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get textContent => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set textContent($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTextContent() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTextContent() => $_clearField(3);
+
+  /// Optional optimistic concurrency guard: when non-empty, must match current file sha256.
+  /// Empty string is only allowed for creating a new file when create_if_missing=true, or force_overwrite=true.
+  @$pb.TagNumber(4)
+  $core.String get expectedSha256 => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set expectedSha256($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasExpectedSha256() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearExpectedSha256() => $_clearField(4);
+
+  /// When true and expected_sha256 is empty, allow atomically creating a missing file inside workspace_root.
+  @$pb.TagNumber(5)
+  $core.bool get createIfMissing => $_getBF(4);
+  @$pb.TagNumber(5)
+  set createIfMissing($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasCreateIfMissing() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearCreateIfMissing() => $_clearField(5);
+
+  /// When true, bypass expected_sha256 conflict rejection and overwrite the target regular file.
+  @$pb.TagNumber(6)
+  $core.bool get forceOverwrite => $_getBF(5);
+  @$pb.TagNumber(6)
+  set forceOverwrite($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasForceOverwrite() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearForceOverwrite() => $_clearField(6);
+}
+
+class WriteWorkspaceFileResponse extends $pb.GeneratedMessage {
+  factory WriteWorkspaceFileResponse({
+    $fixnum.Int64? totalBytes,
+    $core.String? sha256,
+    $fixnum.Int64? modTimeUnixMs,
+    $core.bool? conflict,
+    $core.String? latestTextContent,
+    $core.String? latestSha256,
+  }) {
+    final result = WriteWorkspaceFileResponse._();
+    if (totalBytes != null) result.totalBytes = totalBytes;
+    if (sha256 != null) result.sha256 = sha256;
+    if (modTimeUnixMs != null) result.modTimeUnixMs = modTimeUnixMs;
+    if (conflict != null) result.conflict = conflict;
+    if (latestTextContent != null) result.latestTextContent = latestTextContent;
+    if (latestSha256 != null) result.latestSha256 = latestSha256;
+    return result;
+  }
+
+  WriteWorkspaceFileResponse._();
+
+  factory WriteWorkspaceFileResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      WriteWorkspaceFileResponse()..mergeFromBuffer(data, registry);
+  factory WriteWorkspaceFileResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      WriteWorkspaceFileResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'WriteWorkspaceFileResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: WriteWorkspaceFileResponse.$_createMessage)
+    ..a<$fixnum.Int64>(
+        1, _omitFieldNames ? '' : 'totalBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOS(2, _omitFieldNames ? '' : 'sha256')
+    ..aInt64(3, _omitFieldNames ? '' : 'modTimeUnixMs')
+    ..aOB(4, _omitFieldNames ? '' : 'conflict')
+    ..aOS(5, _omitFieldNames ? '' : 'latestTextContent')
+    ..aOS(6, _omitFieldNames ? '' : 'latestSha256')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WriteWorkspaceFileResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WriteWorkspaceFileResponse copyWith(
+          void Function(WriteWorkspaceFileResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as WriteWorkspaceFileResponse))
+          as WriteWorkspaceFileResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use WriteWorkspaceFileResponse() / WriteWorkspaceFileResponse.new instead')
+  static WriteWorkspaceFileResponse create() => WriteWorkspaceFileResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      WriteWorkspaceFileResponse._();
+  @$core.override
+  WriteWorkspaceFileResponse createEmptyInstance() =>
+      WriteWorkspaceFileResponse._();
+  @$core.pragma('dart2js:noInline')
+  static WriteWorkspaceFileResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<WriteWorkspaceFileResponse>(
+          WriteWorkspaceFileResponse.$_createMessage);
+  static WriteWorkspaceFileResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $fixnum.Int64 get totalBytes => $_getI64(0);
+  @$pb.TagNumber(1)
+  set totalBytes($fixnum.Int64 value) => $_setInt64(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTotalBytes() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTotalBytes() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get sha256 => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set sha256($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSha256() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSha256() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get modTimeUnixMs => $_getI64(2);
+  @$pb.TagNumber(3)
+  set modTimeUnixMs($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasModTimeUnixMs() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearModTimeUnixMs() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get conflict => $_getBF(3);
+  @$pb.TagNumber(4)
+  set conflict($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasConflict() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearConflict() => $_clearField(4);
+
+  /// Populated when conflict=true so the client can render latest-disk vs local-draft diff.
+  @$pb.TagNumber(5)
+  $core.String get latestTextContent => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set latestTextContent($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasLatestTextContent() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearLatestTextContent() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get latestSha256 => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set latestSha256($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasLatestSha256() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearLatestSha256() => $_clearField(6);
+}
+
 class ReadExternalFileRequest extends $pb.GeneratedMessage {
   factory ReadExternalFileRequest({
     $core.String? path,
@@ -3367,11 +4153,18 @@ class WatchWorkspaceDirsRequest extends $pb.GeneratedMessage {
     $core.String? workspaceRoot,
     $core.Iterable<$core.String>? relativeDirs,
     $core.bool? includeGitDir,
+    $core.String? subscriptionId,
+    $core.String? clientInstanceId,
+    $fixnum.Int64? subscriptionRevision,
   }) {
     final result = WatchWorkspaceDirsRequest._();
     if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
     if (relativeDirs != null) result.relativeDirs.addAll(relativeDirs);
     if (includeGitDir != null) result.includeGitDir = includeGitDir;
+    if (subscriptionId != null) result.subscriptionId = subscriptionId;
+    if (clientInstanceId != null) result.clientInstanceId = clientInstanceId;
+    if (subscriptionRevision != null)
+      result.subscriptionRevision = subscriptionRevision;
     return result;
   }
 
@@ -3391,6 +4184,11 @@ class WatchWorkspaceDirsRequest extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'workspaceRoot')
     ..pPS(2, _omitFieldNames ? '' : 'relativeDirs')
     ..aOB(3, _omitFieldNames ? '' : 'includeGitDir')
+    ..aOS(4, _omitFieldNames ? '' : 'subscriptionId')
+    ..aOS(5, _omitFieldNames ? '' : 'clientInstanceId')
+    ..a<$fixnum.Int64>(
+        6, _omitFieldNames ? '' : 'subscriptionRevision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3439,6 +4237,33 @@ class WatchWorkspaceDirsRequest extends $pb.GeneratedMessage {
   $core.bool hasIncludeGitDir() => $_has(2);
   @$pb.TagNumber(3)
   void clearIncludeGitDir() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get subscriptionId => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set subscriptionId($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasSubscriptionId() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearSubscriptionId() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get clientInstanceId => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set clientInstanceId($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasClientInstanceId() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearClientInstanceId() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get subscriptionRevision => $_getI64(5);
+  @$pb.TagNumber(6)
+  set subscriptionRevision($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasSubscriptionRevision() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearSubscriptionRevision() => $_clearField(6);
 }
 
 class WatchWorkspaceDirsResponse extends $pb.GeneratedMessage {
@@ -3527,6 +4352,1213 @@ class WatchWorkspaceDirsResponse extends $pb.GeneratedMessage {
   $core.bool hasWorkspaceRoot() => $_has(2);
   @$pb.TagNumber(3)
   void clearWorkspaceRoot() => $_clearField(3);
+}
+
+class SuggestCommitMessageRequest extends $pb.GeneratedMessage {
+  factory SuggestCommitMessageRequest({
+    $core.String? workspaceRoot,
+    $core.String? projectId,
+    $core.String? mountId,
+    $core.String? locale,
+    $core.String? preferSource,
+  }) {
+    final result = SuggestCommitMessageRequest._();
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (projectId != null) result.projectId = projectId;
+    if (mountId != null) result.mountId = mountId;
+    if (locale != null) result.locale = locale;
+    if (preferSource != null) result.preferSource = preferSource;
+    return result;
+  }
+
+  SuggestCommitMessageRequest._();
+
+  factory SuggestCommitMessageRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SuggestCommitMessageRequest()..mergeFromBuffer(data, registry);
+  factory SuggestCommitMessageRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SuggestCommitMessageRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SuggestCommitMessageRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SuggestCommitMessageRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(2, _omitFieldNames ? '' : 'projectId')
+    ..aOS(3, _omitFieldNames ? '' : 'mountId')
+    ..aOS(4, _omitFieldNames ? '' : 'locale')
+    ..aOS(5, _omitFieldNames ? '' : 'preferSource')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SuggestCommitMessageRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SuggestCommitMessageRequest copyWith(
+          void Function(SuggestCommitMessageRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as SuggestCommitMessageRequest))
+          as SuggestCommitMessageRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SuggestCommitMessageRequest() / SuggestCommitMessageRequest.new instead')
+  static SuggestCommitMessageRequest create() =>
+      SuggestCommitMessageRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SuggestCommitMessageRequest._();
+  @$core.override
+  SuggestCommitMessageRequest createEmptyInstance() =>
+      SuggestCommitMessageRequest._();
+  @$core.pragma('dart2js:noInline')
+  static SuggestCommitMessageRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SuggestCommitMessageRequest>(
+          SuggestCommitMessageRequest.$_createMessage);
+  static SuggestCommitMessageRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get workspaceRoot => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set workspaceRoot($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWorkspaceRoot() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWorkspaceRoot() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get projectId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set projectId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasProjectId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearProjectId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get mountId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set mountId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasMountId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearMountId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get locale => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set locale($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasLocale() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearLocale() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get preferSource => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set preferSource($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasPreferSource() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearPreferSource() => $_clearField(5);
+}
+
+class SuggestCommitMessageResponse extends $pb.GeneratedMessage {
+  factory SuggestCommitMessageResponse({
+    $core.bool? ok,
+    $core.String? source,
+    $core.String? providerLabel,
+    $core.String? subject,
+    $core.String? body,
+    $core.String? errorMessage,
+  }) {
+    final result = SuggestCommitMessageResponse._();
+    if (ok != null) result.ok = ok;
+    if (source != null) result.source = source;
+    if (providerLabel != null) result.providerLabel = providerLabel;
+    if (subject != null) result.subject = subject;
+    if (body != null) result.body = body;
+    if (errorMessage != null) result.errorMessage = errorMessage;
+    return result;
+  }
+
+  SuggestCommitMessageResponse._();
+
+  factory SuggestCommitMessageResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SuggestCommitMessageResponse()..mergeFromBuffer(data, registry);
+  factory SuggestCommitMessageResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SuggestCommitMessageResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SuggestCommitMessageResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SuggestCommitMessageResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'ok')
+    ..aOS(2, _omitFieldNames ? '' : 'source')
+    ..aOS(3, _omitFieldNames ? '' : 'providerLabel')
+    ..aOS(4, _omitFieldNames ? '' : 'subject')
+    ..aOS(5, _omitFieldNames ? '' : 'body')
+    ..aOS(6, _omitFieldNames ? '' : 'errorMessage')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SuggestCommitMessageResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SuggestCommitMessageResponse copyWith(
+          void Function(SuggestCommitMessageResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as SuggestCommitMessageResponse))
+          as SuggestCommitMessageResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SuggestCommitMessageResponse() / SuggestCommitMessageResponse.new instead')
+  static SuggestCommitMessageResponse create() =>
+      SuggestCommitMessageResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SuggestCommitMessageResponse._();
+  @$core.override
+  SuggestCommitMessageResponse createEmptyInstance() =>
+      SuggestCommitMessageResponse._();
+  @$core.pragma('dart2js:noInline')
+  static SuggestCommitMessageResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SuggestCommitMessageResponse>(
+          SuggestCommitMessageResponse.$_createMessage);
+  static SuggestCommitMessageResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get ok => $_getBF(0);
+  @$pb.TagNumber(1)
+  set ok($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOk() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOk() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get source => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set source($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSource() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSource() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get providerLabel => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set providerLabel($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasProviderLabel() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearProviderLabel() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get subject => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set subject($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasSubject() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearSubject() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get body => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set body($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasBody() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearBody() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get errorMessage => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set errorMessage($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasErrorMessage() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearErrorMessage() => $_clearField(6);
+}
+
+class GitRefDecoration extends $pb.GeneratedMessage {
+  factory GitRefDecoration({
+    $core.String? name,
+    $core.String? fullRef,
+    $core.String? kind,
+    $core.bool? isCurrent,
+  }) {
+    final result = GitRefDecoration._();
+    if (name != null) result.name = name;
+    if (fullRef != null) result.fullRef = fullRef;
+    if (kind != null) result.kind = kind;
+    if (isCurrent != null) result.isCurrent = isCurrent;
+    return result;
+  }
+
+  GitRefDecoration._();
+
+  factory GitRefDecoration.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GitRefDecoration()..mergeFromBuffer(data, registry);
+  factory GitRefDecoration.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GitRefDecoration()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GitRefDecoration',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GitRefDecoration.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'name')
+    ..aOS(2, _omitFieldNames ? '' : 'fullRef')
+    ..aOS(3, _omitFieldNames ? '' : 'kind')
+    ..aOB(4, _omitFieldNames ? '' : 'isCurrent')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GitRefDecoration clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GitRefDecoration copyWith(void Function(GitRefDecoration) updates) =>
+      super.copyWith((message) => updates(message as GitRefDecoration))
+          as GitRefDecoration;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GitRefDecoration() / GitRefDecoration.new instead')
+  static GitRefDecoration create() => GitRefDecoration._();
+  static $pb.GeneratedMessage $_createMessage() => GitRefDecoration._();
+  @$core.override
+  GitRefDecoration createEmptyInstance() => GitRefDecoration._();
+  @$core.pragma('dart2js:noInline')
+  static GitRefDecoration getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GitRefDecoration>(
+          GitRefDecoration.$_createMessage);
+  static GitRefDecoration? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get name => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set name($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasName() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearName() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get fullRef => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set fullRef($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasFullRef() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearFullRef() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get kind => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set kind($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasKind() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearKind() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get isCurrent => $_getBF(3);
+  @$pb.TagNumber(4)
+  set isCurrent($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasIsCurrent() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearIsCurrent() => $_clearField(4);
+}
+
+class GitCommitSummary extends $pb.GeneratedMessage {
+  factory GitCommitSummary({
+    $core.String? hash,
+    $core.String? shortHash,
+    $core.Iterable<$core.String>? parentHashes,
+    $core.String? subject,
+    $core.String? authorName,
+    $core.String? authorEmail,
+    $fixnum.Int64? authorTimeUnix,
+    $core.Iterable<GitRefDecoration>? refs,
+    $core.bool? isHead,
+  }) {
+    final result = GitCommitSummary._();
+    if (hash != null) result.hash = hash;
+    if (shortHash != null) result.shortHash = shortHash;
+    if (parentHashes != null) result.parentHashes.addAll(parentHashes);
+    if (subject != null) result.subject = subject;
+    if (authorName != null) result.authorName = authorName;
+    if (authorEmail != null) result.authorEmail = authorEmail;
+    if (authorTimeUnix != null) result.authorTimeUnix = authorTimeUnix;
+    if (refs != null) result.refs.addAll(refs);
+    if (isHead != null) result.isHead = isHead;
+    return result;
+  }
+
+  GitCommitSummary._();
+
+  factory GitCommitSummary.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GitCommitSummary()..mergeFromBuffer(data, registry);
+  factory GitCommitSummary.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GitCommitSummary()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GitCommitSummary',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GitCommitSummary.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'hash')
+    ..aOS(2, _omitFieldNames ? '' : 'shortHash')
+    ..pPS(3, _omitFieldNames ? '' : 'parentHashes')
+    ..aOS(4, _omitFieldNames ? '' : 'subject')
+    ..aOS(5, _omitFieldNames ? '' : 'authorName')
+    ..aOS(6, _omitFieldNames ? '' : 'authorEmail')
+    ..aInt64(7, _omitFieldNames ? '' : 'authorTimeUnix')
+    ..pPM<GitRefDecoration>(8, _omitFieldNames ? '' : 'refs',
+        subBuilder: GitRefDecoration.$_createMessage)
+    ..aOB(9, _omitFieldNames ? '' : 'isHead')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GitCommitSummary clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GitCommitSummary copyWith(void Function(GitCommitSummary) updates) =>
+      super.copyWith((message) => updates(message as GitCommitSummary))
+          as GitCommitSummary;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use GitCommitSummary() / GitCommitSummary.new instead')
+  static GitCommitSummary create() => GitCommitSummary._();
+  static $pb.GeneratedMessage $_createMessage() => GitCommitSummary._();
+  @$core.override
+  GitCommitSummary createEmptyInstance() => GitCommitSummary._();
+  @$core.pragma('dart2js:noInline')
+  static GitCommitSummary getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GitCommitSummary>(
+          GitCommitSummary.$_createMessage);
+  static GitCommitSummary? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get hash => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set hash($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasHash() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearHash() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get shortHash => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set shortHash($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasShortHash() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearShortHash() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $pb.PbList<$core.String> get parentHashes => $_getList(2);
+
+  @$pb.TagNumber(4)
+  $core.String get subject => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set subject($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasSubject() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearSubject() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get authorName => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set authorName($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasAuthorName() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearAuthorName() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get authorEmail => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set authorEmail($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasAuthorEmail() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearAuthorEmail() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get authorTimeUnix => $_getI64(6);
+  @$pb.TagNumber(7)
+  set authorTimeUnix($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasAuthorTimeUnix() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearAuthorTimeUnix() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $pb.PbList<GitRefDecoration> get refs => $_getList(7);
+
+  @$pb.TagNumber(9)
+  $core.bool get isHead => $_getBF(8);
+  @$pb.TagNumber(9)
+  set isHead($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasIsHead() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearIsHead() => $_clearField(9);
+}
+
+class ListGitCommitsRequest extends $pb.GeneratedMessage {
+  factory ListGitCommitsRequest({
+    $core.String? workspaceRoot,
+    $core.String? refFilter,
+    $core.String? searchQuery,
+    $core.int? pageSize,
+    $core.int? skip,
+    GitCommitSortOrder? sortOrder,
+  }) {
+    final result = ListGitCommitsRequest._();
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (refFilter != null) result.refFilter = refFilter;
+    if (searchQuery != null) result.searchQuery = searchQuery;
+    if (pageSize != null) result.pageSize = pageSize;
+    if (skip != null) result.skip = skip;
+    if (sortOrder != null) result.sortOrder = sortOrder;
+    return result;
+  }
+
+  ListGitCommitsRequest._();
+
+  factory ListGitCommitsRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListGitCommitsRequest()..mergeFromBuffer(data, registry);
+  factory ListGitCommitsRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListGitCommitsRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListGitCommitsRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ListGitCommitsRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(2, _omitFieldNames ? '' : 'refFilter')
+    ..aOS(3, _omitFieldNames ? '' : 'searchQuery')
+    ..aI(4, _omitFieldNames ? '' : 'pageSize', fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'skip', fieldType: $pb.PbFieldType.OU3)
+    ..aE<GitCommitSortOrder>(6, _omitFieldNames ? '' : 'sortOrder',
+        enumValues: GitCommitSortOrder.values)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListGitCommitsRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListGitCommitsRequest copyWith(
+          void Function(ListGitCommitsRequest) updates) =>
+      super.copyWith((message) => updates(message as ListGitCommitsRequest))
+          as ListGitCommitsRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListGitCommitsRequest() / ListGitCommitsRequest.new instead')
+  static ListGitCommitsRequest create() => ListGitCommitsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => ListGitCommitsRequest._();
+  @$core.override
+  ListGitCommitsRequest createEmptyInstance() => ListGitCommitsRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ListGitCommitsRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListGitCommitsRequest>(
+          ListGitCommitsRequest.$_createMessage);
+  static ListGitCommitsRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get workspaceRoot => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set workspaceRoot($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWorkspaceRoot() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWorkspaceRoot() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get refFilter => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set refFilter($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRefFilter() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRefFilter() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get searchQuery => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set searchQuery($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSearchQuery() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSearchQuery() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get pageSize => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set pageSize($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasPageSize() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearPageSize() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get skip => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set skip($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSkip() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSkip() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  GitCommitSortOrder get sortOrder => $_getN(5);
+  @$pb.TagNumber(6)
+  set sortOrder(GitCommitSortOrder value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasSortOrder() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearSortOrder() => $_clearField(6);
+}
+
+class ListGitCommitsResponse extends $pb.GeneratedMessage {
+  factory ListGitCommitsResponse({
+    $core.bool? isGitRepo,
+    $core.String? headCommit,
+    $core.String? currentBranch,
+    $core.Iterable<GitCommitSummary>? commits,
+    $core.bool? hasMore,
+    $core.int? nextSkip,
+    $core.bool? isShallow,
+    $core.Iterable<GitRefDecoration>? availableRefs,
+  }) {
+    final result = ListGitCommitsResponse._();
+    if (isGitRepo != null) result.isGitRepo = isGitRepo;
+    if (headCommit != null) result.headCommit = headCommit;
+    if (currentBranch != null) result.currentBranch = currentBranch;
+    if (commits != null) result.commits.addAll(commits);
+    if (hasMore != null) result.hasMore = hasMore;
+    if (nextSkip != null) result.nextSkip = nextSkip;
+    if (isShallow != null) result.isShallow = isShallow;
+    if (availableRefs != null) result.availableRefs.addAll(availableRefs);
+    return result;
+  }
+
+  ListGitCommitsResponse._();
+
+  factory ListGitCommitsResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListGitCommitsResponse()..mergeFromBuffer(data, registry);
+  factory ListGitCommitsResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListGitCommitsResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListGitCommitsResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ListGitCommitsResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'isGitRepo')
+    ..aOS(2, _omitFieldNames ? '' : 'headCommit')
+    ..aOS(3, _omitFieldNames ? '' : 'currentBranch')
+    ..pPM<GitCommitSummary>(4, _omitFieldNames ? '' : 'commits',
+        subBuilder: GitCommitSummary.$_createMessage)
+    ..aOB(5, _omitFieldNames ? '' : 'hasMore')
+    ..aI(6, _omitFieldNames ? '' : 'nextSkip', fieldType: $pb.PbFieldType.OU3)
+    ..aOB(7, _omitFieldNames ? '' : 'isShallow')
+    ..pPM<GitRefDecoration>(8, _omitFieldNames ? '' : 'availableRefs',
+        subBuilder: GitRefDecoration.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListGitCommitsResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListGitCommitsResponse copyWith(
+          void Function(ListGitCommitsResponse) updates) =>
+      super.copyWith((message) => updates(message as ListGitCommitsResponse))
+          as ListGitCommitsResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListGitCommitsResponse() / ListGitCommitsResponse.new instead')
+  static ListGitCommitsResponse create() => ListGitCommitsResponse._();
+  static $pb.GeneratedMessage $_createMessage() => ListGitCommitsResponse._();
+  @$core.override
+  ListGitCommitsResponse createEmptyInstance() => ListGitCommitsResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ListGitCommitsResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListGitCommitsResponse>(
+          ListGitCommitsResponse.$_createMessage);
+  static ListGitCommitsResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get isGitRepo => $_getBF(0);
+  @$pb.TagNumber(1)
+  set isGitRepo($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasIsGitRepo() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearIsGitRepo() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get headCommit => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set headCommit($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasHeadCommit() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearHeadCommit() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get currentBranch => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set currentBranch($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasCurrentBranch() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearCurrentBranch() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $pb.PbList<GitCommitSummary> get commits => $_getList(3);
+
+  @$pb.TagNumber(5)
+  $core.bool get hasMore => $_getBF(4);
+  @$pb.TagNumber(5)
+  set hasMore($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasHasMore() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearHasMore() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get nextSkip => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set nextSkip($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasNextSkip() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearNextSkip() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.bool get isShallow => $_getBF(6);
+  @$pb.TagNumber(7)
+  set isShallow($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasIsShallow() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearIsShallow() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $pb.PbList<GitRefDecoration> get availableRefs => $_getList(7);
+}
+
+class GitCommitFileChange extends $pb.GeneratedMessage {
+  factory GitCommitFileChange({
+    $core.String? path,
+    $core.String? oldPath,
+    $core.String? status,
+    $core.int? additions,
+    $core.int? deletions,
+    $core.bool? hasStats,
+    $core.bool? isBinary,
+  }) {
+    final result = GitCommitFileChange._();
+    if (path != null) result.path = path;
+    if (oldPath != null) result.oldPath = oldPath;
+    if (status != null) result.status = status;
+    if (additions != null) result.additions = additions;
+    if (deletions != null) result.deletions = deletions;
+    if (hasStats != null) result.hasStats = hasStats;
+    if (isBinary != null) result.isBinary = isBinary;
+    return result;
+  }
+
+  GitCommitFileChange._();
+
+  factory GitCommitFileChange.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GitCommitFileChange()..mergeFromBuffer(data, registry);
+  factory GitCommitFileChange.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GitCommitFileChange()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GitCommitFileChange',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GitCommitFileChange.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'path')
+    ..aOS(2, _omitFieldNames ? '' : 'oldPath')
+    ..aOS(3, _omitFieldNames ? '' : 'status')
+    ..aI(4, _omitFieldNames ? '' : 'additions', fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'deletions', fieldType: $pb.PbFieldType.OU3)
+    ..aOB(6, _omitFieldNames ? '' : 'hasStats')
+    ..aOB(7, _omitFieldNames ? '' : 'isBinary')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GitCommitFileChange clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GitCommitFileChange copyWith(void Function(GitCommitFileChange) updates) =>
+      super.copyWith((message) => updates(message as GitCommitFileChange))
+          as GitCommitFileChange;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use GitCommitFileChange() / GitCommitFileChange.new instead')
+  static GitCommitFileChange create() => GitCommitFileChange._();
+  static $pb.GeneratedMessage $_createMessage() => GitCommitFileChange._();
+  @$core.override
+  GitCommitFileChange createEmptyInstance() => GitCommitFileChange._();
+  @$core.pragma('dart2js:noInline')
+  static GitCommitFileChange getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GitCommitFileChange>(
+          GitCommitFileChange.$_createMessage);
+  static GitCommitFileChange? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get path => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set path($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPath() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPath() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get oldPath => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set oldPath($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasOldPath() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearOldPath() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get status => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set status($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasStatus() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearStatus() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get additions => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set additions($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAdditions() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAdditions() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get deletions => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set deletions($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasDeletions() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearDeletions() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get hasStats => $_getBF(5);
+  @$pb.TagNumber(6)
+  set hasStats($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasHasStats() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearHasStats() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.bool get isBinary => $_getBF(6);
+  @$pb.TagNumber(7)
+  set isBinary($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasIsBinary() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearIsBinary() => $_clearField(7);
+}
+
+class GetGitCommitDetailRequest extends $pb.GeneratedMessage {
+  factory GetGitCommitDetailRequest({
+    $core.String? workspaceRoot,
+    $core.String? commitHash,
+    $core.int? parentIndex,
+  }) {
+    final result = GetGitCommitDetailRequest._();
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (commitHash != null) result.commitHash = commitHash;
+    if (parentIndex != null) result.parentIndex = parentIndex;
+    return result;
+  }
+
+  GetGitCommitDetailRequest._();
+
+  factory GetGitCommitDetailRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetGitCommitDetailRequest()..mergeFromBuffer(data, registry);
+  factory GetGitCommitDetailRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetGitCommitDetailRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetGitCommitDetailRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetGitCommitDetailRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(2, _omitFieldNames ? '' : 'commitHash')
+    ..aI(3, _omitFieldNames ? '' : 'parentIndex',
+        fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetGitCommitDetailRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetGitCommitDetailRequest copyWith(
+          void Function(GetGitCommitDetailRequest) updates) =>
+      super.copyWith((message) => updates(message as GetGitCommitDetailRequest))
+          as GetGitCommitDetailRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetGitCommitDetailRequest() / GetGitCommitDetailRequest.new instead')
+  static GetGitCommitDetailRequest create() => GetGitCommitDetailRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetGitCommitDetailRequest._();
+  @$core.override
+  GetGitCommitDetailRequest createEmptyInstance() =>
+      GetGitCommitDetailRequest._();
+  @$core.pragma('dart2js:noInline')
+  static GetGitCommitDetailRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetGitCommitDetailRequest>(
+          GetGitCommitDetailRequest.$_createMessage);
+  static GetGitCommitDetailRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get workspaceRoot => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set workspaceRoot($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWorkspaceRoot() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWorkspaceRoot() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get commitHash => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set commitHash($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCommitHash() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCommitHash() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get parentIndex => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set parentIndex($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasParentIndex() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearParentIndex() => $_clearField(3);
+}
+
+class GetGitCommitDetailResponse extends $pb.GeneratedMessage {
+  factory GetGitCommitDetailResponse({
+    GitCommitSummary? commit,
+    $core.String? body,
+    $core.String? committerName,
+    $core.String? committerEmail,
+    $fixnum.Int64? committerTimeUnix,
+    $core.Iterable<GitCommitFileChange>? files,
+    $core.bool? filesTruncated,
+  }) {
+    final result = GetGitCommitDetailResponse._();
+    if (commit != null) result.commit = commit;
+    if (body != null) result.body = body;
+    if (committerName != null) result.committerName = committerName;
+    if (committerEmail != null) result.committerEmail = committerEmail;
+    if (committerTimeUnix != null) result.committerTimeUnix = committerTimeUnix;
+    if (files != null) result.files.addAll(files);
+    if (filesTruncated != null) result.filesTruncated = filesTruncated;
+    return result;
+  }
+
+  GetGitCommitDetailResponse._();
+
+  factory GetGitCommitDetailResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetGitCommitDetailResponse()..mergeFromBuffer(data, registry);
+  factory GetGitCommitDetailResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetGitCommitDetailResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetGitCommitDetailResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetGitCommitDetailResponse.$_createMessage)
+    ..aOM<GitCommitSummary>(1, _omitFieldNames ? '' : 'commit',
+        subBuilder: GitCommitSummary.$_createMessage)
+    ..aOS(2, _omitFieldNames ? '' : 'body')
+    ..aOS(3, _omitFieldNames ? '' : 'committerName')
+    ..aOS(4, _omitFieldNames ? '' : 'committerEmail')
+    ..aInt64(5, _omitFieldNames ? '' : 'committerTimeUnix')
+    ..pPM<GitCommitFileChange>(6, _omitFieldNames ? '' : 'files',
+        subBuilder: GitCommitFileChange.$_createMessage)
+    ..aOB(7, _omitFieldNames ? '' : 'filesTruncated')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetGitCommitDetailResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetGitCommitDetailResponse copyWith(
+          void Function(GetGitCommitDetailResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as GetGitCommitDetailResponse))
+          as GetGitCommitDetailResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetGitCommitDetailResponse() / GetGitCommitDetailResponse.new instead')
+  static GetGitCommitDetailResponse create() => GetGitCommitDetailResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetGitCommitDetailResponse._();
+  @$core.override
+  GetGitCommitDetailResponse createEmptyInstance() =>
+      GetGitCommitDetailResponse._();
+  @$core.pragma('dart2js:noInline')
+  static GetGitCommitDetailResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetGitCommitDetailResponse>(
+          GetGitCommitDetailResponse.$_createMessage);
+  static GetGitCommitDetailResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  GitCommitSummary get commit => $_getN(0);
+  @$pb.TagNumber(1)
+  set commit(GitCommitSummary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasCommit() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearCommit() => $_clearField(1);
+  @$pb.TagNumber(1)
+  GitCommitSummary ensureCommit() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $core.String get body => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set body($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasBody() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearBody() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get committerName => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set committerName($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasCommitterName() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearCommitterName() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get committerEmail => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set committerEmail($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasCommitterEmail() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearCommitterEmail() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $fixnum.Int64 get committerTimeUnix => $_getI64(4);
+  @$pb.TagNumber(5)
+  set committerTimeUnix($fixnum.Int64 value) => $_setInt64(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasCommitterTimeUnix() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearCommitterTimeUnix() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $pb.PbList<GitCommitFileChange> get files => $_getList(5);
+
+  @$pb.TagNumber(7)
+  $core.bool get filesTruncated => $_getBF(6);
+  @$pb.TagNumber(7)
+  set filesTruncated($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasFilesTruncated() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearFilesTruncated() => $_clearField(7);
+}
+
+class GetGitCommitFileDiffRequest extends $pb.GeneratedMessage {
+  factory GetGitCommitFileDiffRequest({
+    $core.String? workspaceRoot,
+    $core.String? commitHash,
+    $core.String? relativePath,
+    $core.int? parentIndex,
+    $core.int? contextLines,
+    $core.int? maxBytes,
+    $core.String? oldRelativePath,
+  }) {
+    final result = GetGitCommitFileDiffRequest._();
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (commitHash != null) result.commitHash = commitHash;
+    if (relativePath != null) result.relativePath = relativePath;
+    if (parentIndex != null) result.parentIndex = parentIndex;
+    if (contextLines != null) result.contextLines = contextLines;
+    if (maxBytes != null) result.maxBytes = maxBytes;
+    if (oldRelativePath != null) result.oldRelativePath = oldRelativePath;
+    return result;
+  }
+
+  GetGitCommitFileDiffRequest._();
+
+  factory GetGitCommitFileDiffRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetGitCommitFileDiffRequest()..mergeFromBuffer(data, registry);
+  factory GetGitCommitFileDiffRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetGitCommitFileDiffRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetGitCommitFileDiffRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetGitCommitFileDiffRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(2, _omitFieldNames ? '' : 'commitHash')
+    ..aOS(3, _omitFieldNames ? '' : 'relativePath')
+    ..aI(4, _omitFieldNames ? '' : 'parentIndex',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'contextLines',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(6, _omitFieldNames ? '' : 'maxBytes', fieldType: $pb.PbFieldType.OU3)
+    ..aOS(7, _omitFieldNames ? '' : 'oldRelativePath')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetGitCommitFileDiffRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetGitCommitFileDiffRequest copyWith(
+          void Function(GetGitCommitFileDiffRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as GetGitCommitFileDiffRequest))
+          as GetGitCommitFileDiffRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetGitCommitFileDiffRequest() / GetGitCommitFileDiffRequest.new instead')
+  static GetGitCommitFileDiffRequest create() =>
+      GetGitCommitFileDiffRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetGitCommitFileDiffRequest._();
+  @$core.override
+  GetGitCommitFileDiffRequest createEmptyInstance() =>
+      GetGitCommitFileDiffRequest._();
+  @$core.pragma('dart2js:noInline')
+  static GetGitCommitFileDiffRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetGitCommitFileDiffRequest>(
+          GetGitCommitFileDiffRequest.$_createMessage);
+  static GetGitCommitFileDiffRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get workspaceRoot => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set workspaceRoot($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWorkspaceRoot() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWorkspaceRoot() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get commitHash => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set commitHash($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCommitHash() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCommitHash() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get relativePath => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set relativePath($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasRelativePath() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearRelativePath() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get parentIndex => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set parentIndex($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasParentIndex() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearParentIndex() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get contextLines => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set contextLines($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasContextLines() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearContextLines() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get maxBytes => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set maxBytes($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasMaxBytes() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearMaxBytes() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get oldRelativePath => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set oldRelativePath($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasOldRelativePath() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearOldRelativePath() => $_clearField(7);
 }
 
 const $core.bool _omitFieldNames =

@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package verdor.core.v1;
 
+import "verdor/core/v1/background.proto";
 import "verdor/core/v1/common.proto";
 import "verdor/core/v1/project.proto";
 
@@ -18,6 +19,9 @@ service SessionService {
   rpc ListSessions(ListSessionsRequest) returns (ListSessionsResponse);
   rpc GetSessionSnapshot(GetSessionSnapshotRequest) returns (GetSessionSnapshotResponse);
   rpc ClearSessionRecap(ClearSessionRecapRequest) returns (ClearSessionRecapResponse);
+  rpc RefreshSessionRecap(RefreshSessionRecapRequest) returns (RefreshSessionRecapResponse);
+  rpc RegenerateSessionTitle(RegenerateSessionTitleRequest) returns (RegenerateSessionTitleResponse);
+  rpc SuggestSessionTags(SuggestSessionTagsRequest) returns (SuggestSessionTagsResponse);
   rpc ListSessionMessages(ListSessionMessagesRequest) returns (ListSessionMessagesResponse);
   rpc ArchiveSession(ArchiveSessionRequest) returns (ArchiveSessionResponse);
   rpc UnarchiveSession(UnarchiveSessionRequest) returns (UnarchiveSessionResponse);
@@ -28,6 +32,7 @@ service SessionService {
   // buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
   rpc WatchSession(WatchSessionRequest) returns (stream SessionServerFrame);
   rpc SendSessionCommand(SendSessionCommandRequest) returns (SendSessionCommandResponse);
+  rpc GetSessionCommandResult(GetSessionCommandResultRequest) returns (GetSessionCommandResultResponse);
   rpc UpdateSessionMetadata(UpdateSessionMetadataRequest) returns (UpdateSessionMetadataResponse);
   rpc ListTagDefinitions(ListTagDefinitionsRequest) returns (ListTagDefinitionsResponse);
   rpc UpsertTagDefinition(UpsertTagDefinitionRequest) returns (UpsertTagDefinitionResponse);
@@ -38,6 +43,19 @@ service SessionService {
   rpc RedoSession(RedoSessionRequest) returns (RedoSessionResponse);
   rpc ListTurnCheckpoints(ListTurnCheckpointsRequest) returns (ListTurnCheckpointsResponse);
   rpc GetTurnCheckpointDiff(GetTurnCheckpointDiffRequest) returns (GetTurnCheckpointDiffResponse);
+  rpc PrepareContinuation(PrepareContinuationRequest) returns (PrepareContinuationResponse);
+  rpc ReadContinuationPreview(ReadContinuationPreviewRequest) returns (ReadContinuationPreviewResponse);
+  // buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+  rpc GenerateContinuationSummary(GenerateContinuationSummaryRequest) returns (stream ContinuationSummaryFrame);
+  rpc CommitContinuation(CommitContinuationRequest) returns (CommitContinuationResponse);
+  rpc GetContinuation(GetContinuationRequest) returns (GetContinuationResponse);
+  rpc CancelContinuation(CancelContinuationRequest) returns (CancelContinuationResponse);
+  rpc GetComposerDraft(GetComposerDraftRequest) returns (GetComposerDraftResponse);
+  rpc UpsertComposerDraft(UpsertComposerDraftRequest) returns (UpsertComposerDraftResponse);
+  rpc DeleteComposerDraft(DeleteComposerDraftRequest) returns (DeleteComposerDraftResponse);
+  rpc GetSessionRightSideState(GetSessionRightSideStateRequest) returns (GetSessionRightSideStateResponse);
+  rpc UpsertSessionRightSideState(UpsertSessionRightSideStateRequest) returns (UpsertSessionRightSideStateResponse);
+  rpc DeleteSessionRightSideState(DeleteSessionRightSideStateRequest) returns (DeleteSessionRightSideStateResponse);
 }
 
 enum MessageRole {
@@ -121,6 +139,10 @@ message StoredMessage {
   uint64 seq = 6;
   int64 created_unix_ms = 7;
   RequestedModel requested_model = 8;
+  uint64 segment_id = 9;
+  string segment_provider_id = 10;
+  HarnessKind segment_harness_kind = 11;
+  string segment_account_id = 12;
 }
 
 message PendingApproval {
@@ -144,6 +166,10 @@ message PendingApproval {
   string subagent_title = 18;
   string elicitation_id = 19;
   string elicitation_url = 20;
+  HarnessKind origin_harness_kind = 21;
+  string origin_model_id = 22;
+  string origin_title = 23;
+  string decision_context = 24;
 }
 
 message SessionSummary {
@@ -183,6 +209,17 @@ message SessionSummary {
   bool has_archive_snapshot = 34;
   ArchiveWorktreeState archive_worktree_state = 35;
   string provider_id = 36;
+  SessionControlMode control_mode = 37;
+  string spawned_by_session_id = 38;
+  int64 control_updated_unix_ms = 39;
+  uint64 active_segment_id = 40;
+  uint32 segment_count = 41;
+  string pending_continuation_id = 42;
+  ContinuationPhase continuation_state = 43;
+  string account_id = 44;
+  string account_label = 45;
+  string workspace_id = 46;
+  bool waiting_for_decision = 47;
 }
 
 message CreateSessionRequest {
@@ -198,7 +235,14 @@ message CreateSessionRequest {
   repeated string repo_ids = 10;
   string parent_session_id = 11;
   string spawn_purpose = 12;
+  SessionControlMode initial_control_mode = 13;
+  string spawned_by_session_id = 14;
+  bool handover_to_user_after_first_turn = 15;
   string provider_id = 16;
+  bool title_is_preview = 17;
+  string account_id = 18;
+  string workspace_id = 19;
+  bool defer_harness_open = 20;
 }
 
 message CreateSessionResponse {
@@ -220,6 +264,8 @@ message BootstrapStepEvent {
   string detail = 4;
   uint64 duration_ms = 5;
   string error_message = 6;
+  string error_reason = 7;
+  map<string, string> error_metadata = 8;
 }
 
 message BootstrapAuthRequiredEvent {
@@ -229,6 +275,8 @@ message BootstrapAuthRequiredEvent {
   string auth_url = 4;
   string failed_phase = 5;
   repeated HarnessAuthMethod auth_methods = 6;
+  string account_id = 7;
+  string account_label = 8;
 }
 
 message BootstrapReadyEvent {
@@ -277,6 +325,16 @@ message GetSessionSnapshotResponse {
   repeated ExternalSubagentSnapshot external_subagents = 8;
   repeated SlashCommandInfo available_commands = 9;
   SessionRecap recap = 10;
+  QueueUpdatedEvent delivery_queue = 11;
+  repeated ContinuationMarker continuation_markers = 12;
+  ContinuationOperation active_continuation = 13;
+  repeated ApprovalExecution approval_executions = 14;
+  SessionRuntimeState runtime_state = 15;
+  ComposerDraft composer_draft = 16;
+  SessionRightSideState right_side_state = 17;
+  SessionRecapStatus recap_status = 18;
+  // Field 19 reserved for design/0075 session plans.
+  repeated BackgroundTaskSummary session_tasks = 20;
 }
 
 // Latest completed recap; never included in the conversation transcript.
@@ -288,6 +346,20 @@ message SessionRecap {
   repeated string done = 5;
   repeated string next = 6;
   repeated string blockers = 7;
+  // 「下一步推荐」可直接作为用户消息发送的后续建议短句（最多 3 条）。
+  repeated string next_actions = 8;
+  // 本轮对话结束后实际生效的已有标签增删审计（用于前端轻反馈与撤回）。
+  repeated SessionRecapTagChange applied_tag_changes = 9;
+}
+
+message SessionRecapTagChange {
+  string tag_id = 1;
+  string name = 2;
+  string icon = 3;
+  string color_token = 4;
+  // 变更动作：仅允许 "add" 或 "remove"。
+  string action = 5;
+  string reason = 6;
 }
 
 message ClearSessionRecapRequest {
@@ -295,6 +367,57 @@ message ClearSessionRecapRequest {
 }
 
 message ClearSessionRecapResponse {}
+
+enum SessionRecapState {
+  SESSION_RECAP_STATE_UNSPECIFIED = 0;
+  SESSION_RECAP_STATE_IDLE = 1;
+  SESSION_RECAP_STATE_SCHEDULED = 2;
+  SESSION_RECAP_STATE_GENERATING = 3;
+  SESSION_RECAP_STATE_READY = 4;
+  SESSION_RECAP_STATE_FAILED = 5;
+}
+
+message SessionRecapStatus {
+  SessionRecapState state = 1;
+  int64 updated_unix_ms = 2;
+  string error_code = 3;
+  string error_message = 4;
+}
+
+message RefreshSessionRecapRequest {
+  string session_id = 1;
+}
+
+message RefreshSessionRecapResponse {
+  SessionRecap recap = 1;
+  SessionRecapStatus status = 2;
+}
+
+message RegenerateSessionTitleRequest {
+  string session_id = 1;
+}
+
+message RegenerateSessionTitleResponse {
+  string suggested_title = 1;
+}
+
+message SessionTagSuggestion {
+  string existing_tag_id = 1;
+  string name = 2;
+  string icon = 3;
+  string color_token = 4;
+  string reason = 5;
+  // 建议动作：仅允许 "add"（绑定已有标签）或 "remove"（解除当前会话绑定）；空串按 "add" 兼容处理（BUG 0157）。
+  string action = 6;
+}
+
+message SuggestSessionTagsRequest {
+  string session_id = 1;
+}
+
+message SuggestSessionTagsResponse {
+  repeated SessionTagSuggestion suggestions = 1;
+}
 
 message ListSessionMessagesRequest {
   string session_id = 1;
@@ -306,6 +429,7 @@ message ListSessionMessagesResponse {
   repeated StoredMessage messages = 1;
   bool has_more = 2;
   uint64 oldest_seq = 3;
+  repeated ContinuationMarker continuation_markers = 4;
 }
 
 message DeleteSessionRequest {
@@ -360,7 +484,48 @@ message SessionServerFrame {
     AvailableCommandsUpdatedEvent available_commands_updated = 33;
     SessionRolledBackEvent session_rolled_back = 34;
     SessionRedoneEvent session_redone = 35;
+    SessionControlChangedEvent control_changed = 36;
+    ContinuationUpdatedEvent continuation_updated = 37;
+    ContinuationCommittedEvent continuation_committed = 38;
+    ApprovalExecutionChangedEvent approval_execution_changed = 39;
+    RuntimeStateChangedEvent runtime_state_changed = 40;
+    // Field 41 reserved for design/0075 plan_updated.
+    BackgroundTaskSummary background_task_updated = 42;
   }
+}
+
+enum HarnessRuntimeState {
+  HARNESS_RUNTIME_STATE_UNSPECIFIED = 0;
+  HARNESS_RUNTIME_STATE_DORMANT = 1;
+  HARNESS_RUNTIME_STATE_WAKING = 2;
+  HARNESS_RUNTIME_STATE_ACTIVE = 3;
+  HARNESS_RUNTIME_STATE_REOPENING = 4;
+}
+
+// Authoritative session runtime state projection with monotonic revision (BUG 0112).
+message SessionRuntimeState {
+  uint64 revision = 1;
+  string active_turn_id = 2;
+  TurnStatus turn_status = 3;
+  bool waiting_for_decision = 4;
+  string waiting_decision_turn_id = 5;
+  HarnessRuntimeState harness_state = 6;
+  bool mode_switch_pending = 7;
+  bool workspace_sync_pending = 8;
+  bool interrupt_pending = 9;
+  QueueUpdatedEvent queue = 10;
+  repeated ApprovalExecution approval_executions = 11;
+}
+
+message RuntimeStateChangedEvent {
+  SessionRuntimeState runtime_state = 1;
+}
+
+message SessionControlChangedEvent {
+  SessionControlMode previous_mode = 1;
+  SessionControlMode current_mode = 2;
+  string changed_by_client_id = 3;
+  string handback_summary = 4;
 }
 
 message WatchAttachedEvent {
@@ -375,7 +540,15 @@ message WatchAttachedEvent {
   repeated SessionConfigOption config_options = 9;
   repeated ExternalSubagentSnapshot external_subagents = 10;
   repeated SlashCommandInfo available_commands = 11;
+  SessionControlMode control_mode = 12;
   string provider_id = 13;
+  QueueUpdatedEvent delivery_queue = 14;
+  StreamRecoveryInfo recovery = 15;
+  SessionRuntimeState runtime_state = 16;
+  string account_id = 17;
+  string account_label = 18;
+  // Field 19 reserved for design/0075 session plans.
+  repeated BackgroundTaskSummary session_tasks = 20;
 }
 
 message SessionHeartbeatEvent {
@@ -388,6 +561,7 @@ message StreamGapEvent {
   uint64 earliest_available_seq = 2;
   uint64 latest_seq = 3;
   string reason = 4;
+  StreamRecoveryInfo recovery = 5;
 }
 
 message UserTurnCommittedEvent {
@@ -398,12 +572,16 @@ message UserTurnCommittedEvent {
   repeated string mentions = 5;
   repeated AttachmentContentBlock attachments = 6;
   RequestedModel requested_model = 7;
+  repeated string source_delivery_ids = 8;
 }
 
 message SteerCommittedEvent {
   string client_cmd_id = 1;
   string client_id = 2;
   string text = 3;
+  string message_id = 4;
+  repeated string mentions = 5;
+  repeated AttachmentContentBlock attachments = 6;
 }
 
 message FollowUpCommittedEvent {
@@ -469,6 +647,31 @@ message ApprovalResolvedEvent {
   string updated_input_json = 4;
   string reason = 5;
   string resolved_by_client_id = 6;
+  string tool_name = 7;
+}
+
+enum ApprovalExecutionState {
+  APPROVAL_EXECUTION_STATE_UNSPECIFIED = 0;
+  APPROVAL_EXECUTION_STATE_NOT_REQUIRED = 1;
+  APPROVAL_EXECUTION_STATE_PENDING = 2;
+  APPROVAL_EXECUTION_STATE_RUNNING = 3;
+  APPROVAL_EXECUTION_STATE_SUCCEEDED = 4;
+  APPROVAL_EXECUTION_STATE_FAILED = 5;
+}
+
+message ApprovalExecution {
+  string approval_id = 1;
+  string operation_id = 2;
+  ApprovalExecutionState state = 3;
+  string failure_reason = 4;
+  uint64 revision = 5;
+  int64 updated_unix_ms = 6;
+  string tool_call_id = 7;
+  string tool_name = 8;
+}
+
+message ApprovalExecutionChangedEvent {
+  ApprovalExecution execution = 1;
 }
 
 message ContextWindowMetrics {
@@ -494,6 +697,8 @@ message TurnSettledEvent {
   UsageMetrics turn_usage = 3;
   uint32 undo_count = 4;
   ContextWindowMetrics context_window = 5;
+  string error_reason = 6;
+  map<string, string> error_metadata = 7;
 }
 
 message SlashCommandOutputEvent {
@@ -507,15 +712,34 @@ message SystemNoticeEvent {
   string level = 1;
   string code = 2;
   string message = 3;
+  map<string, string> params = 4;
 }
 
 message ConfigOptionsUpdatedEvent {
   repeated SessionConfigOption config_options = 1;
 }
 
+message DeliveryIssue {
+  string delivery_id = 1;
+  string text = 2;
+  string state = 3;
+}
+
 message QueueUpdatedEvent {
   repeated string steering = 1;
   repeated string follow_up = 2;
+  bool paused = 3;
+  string delivery_id = 4;
+  string delivery_state = 5;
+  string reason = 6;
+  repeated string follow_up_ids = 7;
+  repeated DeliveryIssue issues = 8;
+  // Only a complete projection can replace previously observed unresolved results.
+  bool issues_complete = 9;
+  // Aligned with the host-owned prefix of steering. Engine entries cannot be withdrawn by ID.
+  repeated string steering_ids = 10;
+  // Monotonic queue revision incremented on each authoritative queue mutation for CAS control.
+  uint64 queue_revision = 11;
 }
 
 message ExternalSubagentSnapshot {
@@ -548,6 +772,8 @@ message CompactionUpdatedEvent {
   string status = 2;
   string summary = 3;
   string error_message = 4;
+  string error_reason = 5;
+  map<string, string> error_metadata = 6;
 }
 
 message AvailableCommandsUpdatedEvent {
@@ -557,6 +783,7 @@ message AvailableCommandsUpdatedEvent {
 message SendSessionCommandRequest {
   string session_id = 1;
   string client_cmd_id = 2;
+  uint64 expected_segment_id = 3;
   oneof command {
     SubmitTurnCommand submit_turn = 10;
     SteerCommand steer = 11;
@@ -567,7 +794,63 @@ message SendSessionCommandRequest {
     SetSessionConfigOptionCommand set_config_option = 16;
     ClearQueueCommand clear_queue = 17;
     CancelSubagentCommand cancel_subagent = 18;
+    ManageDeliveryCommand manage_delivery = 19;
+    TakeoverSessionCommand takeover_session = 20;
+    ReleaseSessionControlCommand release_session_control = 21;
+    DeliverTurnCommand deliver_turn = 22;
   }
+}
+
+enum DeliveryIntent {
+  DELIVERY_INTENT_UNSPECIFIED = 0;
+  // Normal submit: Daemon starts a turn when idle or enqueues when running.
+  DELIVERY_INTENT_AUTO = 1;
+  // Explicit queue placement: starts when idle without blocking gate, otherwise enqueues durably.
+  DELIVERY_INTENT_ENQUEUE = 2;
+  // Priority insert into current turn (never implicitly upgraded to hard interrupt).
+  DELIVERY_INTENT_INSERT = 3;
+  // Explicit immediate execution: Daemon orchestrates interrupt, drain, and dispatch.
+  DELIVERY_INTENT_SEND_NOW = 4;
+  // Decision reply to pending ask_question / interactive turn decision (head-priority, never merged).
+  DELIVERY_INTENT_REPLY = 5;
+}
+
+enum DeliveryDisposition {
+  DELIVERY_DISPOSITION_UNSPECIFIED = 0;
+  DELIVERY_DISPOSITION_STARTED = 1;
+  DELIVERY_DISPOSITION_QUEUED = 2;
+  DELIVERY_DISPOSITION_STEERING = 3;
+  DELIVERY_DISPOSITION_WAITING_BOUNDARY = 4;
+  DELIVERY_DISPOSITION_INTERRUPTING = 5;
+  DELIVERY_DISPOSITION_WAITING_APPROVAL = 6;
+}
+
+enum CommandOperationState {
+  COMMAND_OPERATION_STATE_UNSPECIFIED = 0;
+  COMMAND_OPERATION_STATE_PENDING = 1;
+  COMMAND_OPERATION_STATE_RUNNING = 2;
+  COMMAND_OPERATION_STATE_COMPLETED = 3;
+  COMMAND_OPERATION_STATE_FAILED = 4;
+  COMMAND_OPERATION_STATE_REJECTED = 5;
+  COMMAND_OPERATION_STATE_UNKNOWN = 6;
+}
+
+message DeliverTurnCommand {
+  SubmitTurnCommand content = 1;
+  DeliveryIntent intent = 2;
+  string reply_to_question_id = 3;
+  // Optional CAS guard; ordinary insert/enqueue does not require client-known active_turn_id.
+  optional string expected_turn_id = 4;
+}
+
+message TakeoverSessionCommand {
+  bool interrupt_active_turn = 1;
+  string reason = 2;
+}
+
+message ReleaseSessionControlCommand {
+  bool interrupt_if_running = 1;
+  string handback_note = 2;
 }
 
 message SubmitTurnCommand {
@@ -576,14 +859,26 @@ message SubmitTurnCommand {
   string model_provider = 3;
   string model_id = 4;
   repeated TurnAttachment attachments = 5;
+  bool is_decision_reply = 6;
 }
 
 message SteerCommand {
   string text = 1;
+  string expected_turn_id = 2;
+  repeated string mentions = 3;
+  string model_provider = 4;
+  string model_id = 5;
+  repeated TurnAttachment attachments = 6;
 }
 
 message FollowUpCommand {
   string text = 1;
+  string expected_turn_id = 2;
+  repeated string mentions = 3;
+  string model_provider = 4;
+  string model_id = 5;
+  repeated TurnAttachment attachments = 6;
+  bool is_decision_reply = 7;
 }
 
 message InterruptCommand {
@@ -600,6 +895,19 @@ message ResolveApprovalCommand {
 }
 
 message ClearQueueCommand {}
+
+// A distinct command prevents older servers interpreting a single withdrawal as clear-all.
+message ManageDeliveryCommand {
+  string acknowledge_delivery_id = 1;
+  string withdraw_delivery_id = 2;
+  bool resume_queue = 3;
+  string promote_delivery_id = 4;
+  string dispatch_now_delivery_id = 5;
+  bool pause_queue = 6;
+  repeated string reorder_delivery_ids = 7;
+  optional uint64 expected_queue_revision = 8;
+  string insert_now_delivery_id = 9;
+}
 
 message CancelSubagentCommand {
   string subagent_id = 1;
@@ -626,6 +934,36 @@ message SendSessionCommandResponse {
   string resolved_by_client_id = 5;
   repeated string cleared_steering = 6;
   repeated string cleared_follow_up = 7;
+  string operation_id = 8;
+  string delivery_id = 9;
+  DeliveryDisposition disposition = 10;
+  CommandOperationState operation_state = 11;
+  uint64 state_revision = 12;
+  string client_cmd_id = 13;
+  ApprovalExecution approval_execution = 14;
+  // 撤回单条待发消息或清空待发队列时随响应一并返还的原始附件载荷（如图片），
+  // 确保跨会话切换、刷新重载或多端编辑时附件无损回填至输入框。
+  repeated TurnAttachment restored_attachments = 15;
+}
+
+message GetSessionCommandResultRequest {
+  string session_id = 1;
+  string client_cmd_id = 2;
+}
+
+message GetSessionCommandResultResponse {
+  bool found = 1;
+  CommandAckStatus status = 2;
+  uint64 seq = 3;
+  string turn_id = 4;
+  string message = 5;
+  string operation_id = 6;
+  string delivery_id = 7;
+  DeliveryDisposition disposition = 8;
+  CommandOperationState operation_state = 9;
+  uint64 state_revision = 10;
+  string client_cmd_id = 11;
+  ApprovalExecution approval_execution = 12;
 }
 
 enum TagOrigin {
@@ -960,3 +1298,339 @@ message ReclaimArchivedWorktreeResponse {
   uint64 freed_worktree_count = 2;
   SessionSummary session = 3;
 }
+
+// ==============================
+// Cross-provider conversation continuation (design/0050)
+// ==============================
+
+enum ContinuationMode {
+  CONTINUATION_MODE_UNSPECIFIED = 0;
+  CONTINUATION_MODE_FULL_TRANSCRIPT = 1;
+  CONTINUATION_MODE_SUMMARY = 2;
+}
+
+enum ContinuationReason {
+  CONTINUATION_REASON_UNSPECIFIED = 0;
+  CONTINUATION_REASON_CROSS_PROVIDER = 1;
+  CONTINUATION_REASON_RECIPIENT_CHANGED = 2;
+  CONTINUATION_REASON_CONTEXT_RESET_REQUIRED = 3;
+}
+
+enum ContinuationPhase {
+  CONTINUATION_PHASE_UNSPECIFIED = 0;
+  CONTINUATION_PHASE_PREPARING = 1;
+  CONTINUATION_PHASE_OPENING_TARGET = 2;
+  CONTINUATION_PHASE_DISPATCHING = 3;
+  CONTINUATION_PHASE_COMMITTED = 4;
+  CONTINUATION_PHASE_FAILED = 5;
+  CONTINUATION_PHASE_CANCELLED = 6;
+  CONTINUATION_PHASE_RECONCILE_REQUIRED = 7;
+}
+
+enum ContinuationErrorCode {
+  CONTINUATION_ERROR_CODE_UNSPECIFIED = 0;
+  CONTINUATION_ERROR_CODE_SESSION_BUSY = 1;
+  CONTINUATION_ERROR_CODE_QUEUE_NON_EMPTY = 2;
+  CONTINUATION_ERROR_CODE_CONTROL_MODE_BLOCKED = 3;
+  CONTINUATION_ERROR_CODE_UNSUPPORTED_DRIVER = 4;
+  CONTINUATION_ERROR_CODE_AUTH_REQUIRED = 5;
+  CONTINUATION_ERROR_CODE_MODEL_UNAVAILABLE = 6;
+  CONTINUATION_ERROR_CODE_BUDGET_EXCEEDED = 7;
+  CONTINUATION_ERROR_CODE_HISTORY_DRIFT = 8;
+  CONTINUATION_ERROR_CODE_PREVIEW_EXPIRED = 9;
+  CONTINUATION_ERROR_CODE_SUMMARY_UNCONFIGURED = 10;
+  CONTINUATION_ERROR_CODE_SUMMARY_DRIFT = 11;
+  CONTINUATION_ERROR_CODE_SUMMARY_FAILED = 12;
+  CONTINUATION_ERROR_CODE_RECONCILE_PENDING = 13;
+  CONTINUATION_ERROR_CODE_IDEMPOTENCY_CONFLICT = 14;
+}
+
+message ContinuationTargetRef {
+  string provider_id = 1;
+  HarnessKind harness_kind = 2;
+  string model_provider = 3;
+  string model_id = 4;
+  map<string, string> harness_options = 5;
+  string account_id = 6;
+}
+
+message ContinuationRecipient {
+  string display_label = 1;
+  string provider_label = 2;
+  string account_alias = 3;
+  string recipient_fingerprint = 4;
+}
+
+message ContinuationBudget {
+  bool known = 1;
+  uint64 context_window_tokens = 2;
+  uint64 available_input_tokens = 3;
+  uint64 estimated_full_tokens = 4;
+  uint64 estimated_draft_tokens = 5;
+  bool fits_full_transcript = 6;
+  uint64 overflow_tokens = 7;
+}
+
+message ContinuationAttachmentCandidate {
+  string attachment_key = 1;
+  string message_id = 2;
+  uint32 turn_number = 3;
+  string name = 4;
+  string mime_type = 5;
+  AttachmentKind kind = 6;
+  uint64 size_bytes = 7;
+  bool available_locally = 8;
+  bool supported_by_target = 9;
+  string unavailable_reason = 10;
+}
+
+message ContinuationExclusionSummary {
+  uint32 hidden_thinking_count = 1;
+  uint32 rolled_back_message_count = 2;
+  uint32 omitted_attachment_count = 3;
+  uint32 redacted_secret_count = 4;
+  uint32 stripped_system_count = 5;
+}
+
+message PrepareContinuationRequest {
+  string session_id = 1;
+  uint64 expected_segment_id = 2;
+  ContinuationTargetRef target = 3;
+  repeated string selected_history_attachment_keys = 4;
+  uint64 draft_version = 5;
+  uint64 draft_char_count = 6;
+  uint64 new_attachments_bytes = 7;
+}
+
+message PrepareContinuationResponse {
+  string preview_id = 1;
+  int64 expires_unix_ms = 2;
+  ContinuationReason reason = 3;
+  uint64 source_segment_id = 4;
+  string history_version = 5;
+  string purified_content_sha256 = 6;
+  uint32 included_turn_count = 7;
+  string cutoff_turn_id = 8;
+  uint64 cutoff_seq = 9;
+  ContinuationRecipient target_recipient = 10;
+  ContinuationBudget target_budget = 11;
+  bool full_transcript_available = 12;
+  string full_transcript_blocked_reason = 13;
+  bool summary_available = 14;
+  string summary_blocked_reason = 15;
+  ContinuationRecipient summary_recipient = 16;
+  bool summary_same_as_target = 17;
+  ContinuationExclusionSummary exclusions = 18;
+  repeated ContinuationAttachmentCandidate history_attachments = 19;
+  string empty_draft_suggestion = 20;
+}
+
+message ReadContinuationPreviewRequest {
+  string preview_id = 1;
+  string cursor = 2;
+  uint32 page_size = 3;
+}
+
+message ContinuationPreviewRecord {
+  uint32 turn_number = 1;
+  string message_id = 2;
+  MessageRole role = 3;
+  string author_label = 4;
+  string purified_text = 5;
+  bool interrupted = 6;
+  repeated string tool_summaries = 7;
+  repeated string omitted_attachments = 8;
+}
+
+message ReadContinuationPreviewResponse {
+  repeated ContinuationPreviewRecord records = 1;
+  string next_cursor = 2;
+  bool has_more = 3;
+  ContinuationExclusionSummary exclusions = 4;
+}
+
+message GenerateContinuationSummaryRequest {
+  string preview_id = 1;
+  string summary_request_id = 2;
+  string confirmed_summary_recipient_fingerprint = 3;
+}
+
+message ContinuationSummaryFrame {
+  string summary_request_id = 1;
+  uint32 completed_chunks = 2;
+  uint32 total_chunks = 3;
+  string stage_label = 4;
+  string text_delta = 5;
+  bool done = 6;
+  string final_summary_text = 7;
+  uint64 estimated_summary_tokens = 8;
+  bool fits_target_budget = 9;
+  ContinuationErrorCode error_code = 10;
+  string error_message = 11;
+}
+
+message CommitContinuationRequest {
+  string session_id = 1;
+  string preview_id = 2;
+  string operation_id = 3;
+  ContinuationMode mode = 4;
+  string confirmed_history_version = 5;
+  string confirmed_purified_content_sha256 = 6;
+  string confirmed_target_recipient_fingerprint = 7;
+  repeated string selected_history_attachment_keys = 8;
+  string confirmed_summary_text = 9;
+  uint64 draft_version = 10;
+  string prompt = 11;
+  repeated string mentions = 12;
+  repeated TurnAttachment attachments = 13;
+}
+
+message ContinuationMarker {
+  string operation_id = 1;
+  string first_turn_id = 2;
+  uint64 marker_seq = 3;
+  uint64 source_segment_id = 4;
+  uint64 target_segment_id = 5;
+  ContinuationReason reason = 6;
+  ContinuationMode mode = 7;
+  string source_provider_id = 8;
+  HarnessKind source_harness_kind = 9;
+  string source_model_provider = 10;
+  string source_model_id = 11;
+  string target_provider_id = 12;
+  HarnessKind target_harness_kind = 13;
+  string target_model_provider = 14;
+  string target_model_id = 15;
+  string target_recipient_label = 16;
+  uint32 included_turn_count = 17;
+  string through_turn_id = 18;
+  string first_source_message_id = 19;
+  string last_source_message_id = 20;
+  repeated string included_attachment_names = 21;
+  repeated string omitted_attachment_names = 22;
+  string confirmed_summary_text = 23;
+  int64 created_unix_ms = 24;
+  string source_account_id = 25;
+  string source_account_label = 26;
+  string target_account_id = 27;
+  string target_account_label = 28;
+}
+
+message ContinuationOperation {
+  string session_id = 1;
+  string operation_id = 2;
+  uint64 source_segment_id = 3;
+  uint64 target_segment_id = 4;
+  ContinuationMode mode = 5;
+  ContinuationPhase phase = 6;
+  string target_turn_id = 7;
+  ContinuationErrorCode error_code = 8;
+  string error_message = 9;
+  ContinuationMarker marker = 10;
+  int64 updated_unix_ms = 11;
+}
+
+message CommitContinuationResponse {
+  ContinuationOperation operation = 1;
+}
+
+message GetContinuationRequest {
+  string session_id = 1;
+  string operation_id = 2;
+}
+
+message GetContinuationResponse {
+  ContinuationOperation operation = 1;
+}
+
+message CancelContinuationRequest {
+  string session_id = 1;
+  string preview_id = 2;
+  string operation_id = 3;
+  bool abandon_reconcile = 4;
+}
+
+message CancelContinuationResponse {
+  ContinuationPhase phase = 1;
+  bool released = 2;
+}
+
+message ContinuationUpdatedEvent {
+  ContinuationOperation operation = 1;
+}
+
+message ContinuationCommittedEvent {
+  ContinuationMarker marker = 1;
+  SessionSummary updated_session = 2;
+}
+
+// ComposerDraft persists an unsent composer draft in the daemon SQLite database
+// (both session-scoped drafts keyed by "session:<id>" and welcome/new-session drafts keyed by "welcome").
+message ComposerDraft {
+  string draft_key = 1;
+  string session_id = 2;
+  string markup = 3;
+  repeated TurnAttachment attachments = 4;
+  string payload_json = 5;
+  int64 updated_unix_ms = 6;
+}
+
+message GetComposerDraftRequest {
+  string draft_key = 1;
+}
+
+message GetComposerDraftResponse {
+  ComposerDraft draft = 1;
+}
+
+message UpsertComposerDraftRequest {
+  ComposerDraft draft = 1;
+}
+
+message UpsertComposerDraftResponse {
+  ComposerDraft draft = 1;
+}
+
+message DeleteComposerDraftRequest {
+  string draft_key = 1;
+}
+
+message DeleteComposerDraftResponse {}
+
+// SessionRightSideState persists a conversation's Right Side workspace layout,
+// module tabs, open file tabs, module view state, and manual browser tabs.
+message SessionRightSideState {
+  string session_id = 1;
+  uint32 schema_version = 2;
+  uint64 revision = 3;
+  string state_json = 4;
+  string updated_by_client_id = 5;
+  int64 updated_unix_ms = 6;
+}
+
+message GetSessionRightSideStateRequest {
+  string session_id = 1;
+}
+
+message GetSessionRightSideStateResponse {
+  SessionRightSideState state = 1;
+}
+
+message UpsertSessionRightSideStateRequest {
+  string session_id = 1;
+  uint32 schema_version = 2;
+  uint64 expected_revision = 3;
+  string state_json = 4;
+  string client_id = 5;
+}
+
+message UpsertSessionRightSideStateResponse {
+  SessionRightSideState state = 1;
+  bool conflict = 2;
+}
+
+message DeleteSessionRightSideStateRequest {
+  string session_id = 1;
+}
+
+message DeleteSessionRightSideStateResponse {}

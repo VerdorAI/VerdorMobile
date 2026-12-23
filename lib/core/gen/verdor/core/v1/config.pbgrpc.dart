@@ -133,6 +133,13 @@ class ConfigServiceClient extends $grpc.Client {
     return $createUnaryCall(_$getDiagnostics, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.ExportDiagnosticLogsResponse> exportDiagnosticLogs(
+    $0.ExportDiagnosticLogsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$exportDiagnosticLogs, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.ResolveModelMetadataResponse> resolveModelMetadata(
     $0.ResolveModelMetadataRequest request, {
     $grpc.CallOptions? options,
@@ -190,6 +197,111 @@ class ConfigServiceClient extends $grpc.Client {
     $grpc.CallOptions? options,
   }) {
     return $createUnaryCall(_$deleteCustomAcpProvider, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.TestCapabilityModelResponse> testCapabilityModel(
+    $0.TestCapabilityModelRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$testCapabilityModel, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.GetPlatformAICapabilityStatusResponse>
+      getPlatformAICapabilityStatus(
+    $0.GetPlatformAICapabilityStatusRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getPlatformAICapabilityStatus, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ListHarnessAccountsResponse> listHarnessAccounts(
+    $0.ListHarnessAccountsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listHarnessAccounts, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.CreateHarnessAccountResponse> createHarnessAccount(
+    $0.CreateHarnessAccountRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$createHarnessAccount, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.UpdateHarnessAccountResponse> updateHarnessAccount(
+    $0.UpdateHarnessAccountRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$updateHarnessAccount, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.DeleteHarnessAccountResponse> deleteHarnessAccount(
+    $0.DeleteHarnessAccountRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$deleteHarnessAccount, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.SetDefaultHarnessAccountResponse>
+      setDefaultHarnessAccount(
+    $0.SetDefaultHarnessAccountRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$setDefaultHarnessAccount, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.GetHarnessThirdPartyModelsResponse>
+      getHarnessThirdPartyModels(
+    $0.GetHarnessThirdPartyModelsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getHarnessThirdPartyModels, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.SaveHarnessThirdPartyModelsResponse>
+      saveHarnessThirdPartyModels(
+    $0.SaveHarnessThirdPartyModelsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$saveHarnessThirdPartyModels, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.SearchModelCatalogResponse> searchModelCatalog(
+    $0.SearchModelCatalogRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$searchModelCatalog, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ListModelRegistryOverviewResponse>
+      listModelRegistryOverview(
+    $0.ListModelRegistryOverviewRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listModelRegistryOverview, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.UpsertModelCatalogBindingResponse>
+      upsertModelCatalogBinding(
+    $0.UpsertModelCatalogBindingRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$upsertModelCatalogBinding, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.DeleteModelCatalogBindingResponse>
+      deleteModelCatalogBinding(
+    $0.DeleteModelCatalogBindingRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$deleteModelCatalogBinding, request,
         options: options);
   }
 
@@ -265,6 +377,11 @@ class ConfigServiceClient extends $grpc.Client {
           '/verdor.core.v1.ConfigService/GetDiagnostics',
           ($0.GetDiagnosticsRequest value) => value.writeToBuffer(),
           $0.GetDiagnosticsResponse.fromBuffer);
+  static final _$exportDiagnosticLogs = $grpc.ClientMethod<
+          $0.ExportDiagnosticLogsRequest, $0.ExportDiagnosticLogsResponse>(
+      '/verdor.core.v1.ConfigService/ExportDiagnosticLogs',
+      ($0.ExportDiagnosticLogsRequest value) => value.writeToBuffer(),
+      $0.ExportDiagnosticLogsResponse.fromBuffer);
   static final _$resolveModelMetadata = $grpc.ClientMethod<
           $0.ResolveModelMetadataRequest, $0.ResolveModelMetadataResponse>(
       '/verdor.core.v1.ConfigService/ResolveModelMetadata',
@@ -307,6 +424,78 @@ class ConfigServiceClient extends $grpc.Client {
       '/verdor.core.v1.ConfigService/DeleteCustomAcpProvider',
       ($0.DeleteCustomAcpProviderRequest value) => value.writeToBuffer(),
       $0.DeleteCustomAcpProviderResponse.fromBuffer);
+  static final _$testCapabilityModel = $grpc.ClientMethod<
+          $0.TestCapabilityModelRequest, $0.TestCapabilityModelResponse>(
+      '/verdor.core.v1.ConfigService/TestCapabilityModel',
+      ($0.TestCapabilityModelRequest value) => value.writeToBuffer(),
+      $0.TestCapabilityModelResponse.fromBuffer);
+  static final _$getPlatformAICapabilityStatus = $grpc.ClientMethod<
+          $0.GetPlatformAICapabilityStatusRequest,
+          $0.GetPlatformAICapabilityStatusResponse>(
+      '/verdor.core.v1.ConfigService/GetPlatformAICapabilityStatus',
+      ($0.GetPlatformAICapabilityStatusRequest value) => value.writeToBuffer(),
+      $0.GetPlatformAICapabilityStatusResponse.fromBuffer);
+  static final _$listHarnessAccounts = $grpc.ClientMethod<
+          $0.ListHarnessAccountsRequest, $0.ListHarnessAccountsResponse>(
+      '/verdor.core.v1.ConfigService/ListHarnessAccounts',
+      ($0.ListHarnessAccountsRequest value) => value.writeToBuffer(),
+      $0.ListHarnessAccountsResponse.fromBuffer);
+  static final _$createHarnessAccount = $grpc.ClientMethod<
+          $0.CreateHarnessAccountRequest, $0.CreateHarnessAccountResponse>(
+      '/verdor.core.v1.ConfigService/CreateHarnessAccount',
+      ($0.CreateHarnessAccountRequest value) => value.writeToBuffer(),
+      $0.CreateHarnessAccountResponse.fromBuffer);
+  static final _$updateHarnessAccount = $grpc.ClientMethod<
+          $0.UpdateHarnessAccountRequest, $0.UpdateHarnessAccountResponse>(
+      '/verdor.core.v1.ConfigService/UpdateHarnessAccount',
+      ($0.UpdateHarnessAccountRequest value) => value.writeToBuffer(),
+      $0.UpdateHarnessAccountResponse.fromBuffer);
+  static final _$deleteHarnessAccount = $grpc.ClientMethod<
+          $0.DeleteHarnessAccountRequest, $0.DeleteHarnessAccountResponse>(
+      '/verdor.core.v1.ConfigService/DeleteHarnessAccount',
+      ($0.DeleteHarnessAccountRequest value) => value.writeToBuffer(),
+      $0.DeleteHarnessAccountResponse.fromBuffer);
+  static final _$setDefaultHarnessAccount = $grpc.ClientMethod<
+          $0.SetDefaultHarnessAccountRequest,
+          $0.SetDefaultHarnessAccountResponse>(
+      '/verdor.core.v1.ConfigService/SetDefaultHarnessAccount',
+      ($0.SetDefaultHarnessAccountRequest value) => value.writeToBuffer(),
+      $0.SetDefaultHarnessAccountResponse.fromBuffer);
+  static final _$getHarnessThirdPartyModels = $grpc.ClientMethod<
+          $0.GetHarnessThirdPartyModelsRequest,
+          $0.GetHarnessThirdPartyModelsResponse>(
+      '/verdor.core.v1.ConfigService/GetHarnessThirdPartyModels',
+      ($0.GetHarnessThirdPartyModelsRequest value) => value.writeToBuffer(),
+      $0.GetHarnessThirdPartyModelsResponse.fromBuffer);
+  static final _$saveHarnessThirdPartyModels = $grpc.ClientMethod<
+          $0.SaveHarnessThirdPartyModelsRequest,
+          $0.SaveHarnessThirdPartyModelsResponse>(
+      '/verdor.core.v1.ConfigService/SaveHarnessThirdPartyModels',
+      ($0.SaveHarnessThirdPartyModelsRequest value) => value.writeToBuffer(),
+      $0.SaveHarnessThirdPartyModelsResponse.fromBuffer);
+  static final _$searchModelCatalog = $grpc.ClientMethod<
+          $0.SearchModelCatalogRequest, $0.SearchModelCatalogResponse>(
+      '/verdor.core.v1.ConfigService/SearchModelCatalog',
+      ($0.SearchModelCatalogRequest value) => value.writeToBuffer(),
+      $0.SearchModelCatalogResponse.fromBuffer);
+  static final _$listModelRegistryOverview = $grpc.ClientMethod<
+          $0.ListModelRegistryOverviewRequest,
+          $0.ListModelRegistryOverviewResponse>(
+      '/verdor.core.v1.ConfigService/ListModelRegistryOverview',
+      ($0.ListModelRegistryOverviewRequest value) => value.writeToBuffer(),
+      $0.ListModelRegistryOverviewResponse.fromBuffer);
+  static final _$upsertModelCatalogBinding = $grpc.ClientMethod<
+          $0.UpsertModelCatalogBindingRequest,
+          $0.UpsertModelCatalogBindingResponse>(
+      '/verdor.core.v1.ConfigService/UpsertModelCatalogBinding',
+      ($0.UpsertModelCatalogBindingRequest value) => value.writeToBuffer(),
+      $0.UpsertModelCatalogBindingResponse.fromBuffer);
+  static final _$deleteModelCatalogBinding = $grpc.ClientMethod<
+          $0.DeleteModelCatalogBindingRequest,
+          $0.DeleteModelCatalogBindingResponse>(
+      '/verdor.core.v1.ConfigService/DeleteModelCatalogBinding',
+      ($0.DeleteModelCatalogBindingRequest value) => value.writeToBuffer(),
+      $0.DeleteModelCatalogBindingResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('verdor.core.v1.ConfigService')
@@ -440,6 +629,15 @@ abstract class ConfigServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.GetDiagnosticsRequest.fromBuffer(value),
         ($0.GetDiagnosticsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ExportDiagnosticLogsRequest,
+            $0.ExportDiagnosticLogsResponse>(
+        'ExportDiagnosticLogs',
+        exportDiagnosticLogs_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ExportDiagnosticLogsRequest.fromBuffer(value),
+        ($0.ExportDiagnosticLogsResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.ResolveModelMetadataRequest,
             $0.ResolveModelMetadataResponse>(
         'ResolveModelMetadata',
@@ -512,6 +710,126 @@ abstract class ConfigServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.DeleteCustomAcpProviderRequest.fromBuffer(value),
         ($0.DeleteCustomAcpProviderResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.TestCapabilityModelRequest,
+            $0.TestCapabilityModelResponse>(
+        'TestCapabilityModel',
+        testCapabilityModel_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.TestCapabilityModelRequest.fromBuffer(value),
+        ($0.TestCapabilityModelResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GetPlatformAICapabilityStatusRequest,
+            $0.GetPlatformAICapabilityStatusResponse>(
+        'GetPlatformAICapabilityStatus',
+        getPlatformAICapabilityStatus_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.GetPlatformAICapabilityStatusRequest.fromBuffer(value),
+        ($0.GetPlatformAICapabilityStatusResponse value) =>
+            value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ListHarnessAccountsRequest,
+            $0.ListHarnessAccountsResponse>(
+        'ListHarnessAccounts',
+        listHarnessAccounts_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ListHarnessAccountsRequest.fromBuffer(value),
+        ($0.ListHarnessAccountsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.CreateHarnessAccountRequest,
+            $0.CreateHarnessAccountResponse>(
+        'CreateHarnessAccount',
+        createHarnessAccount_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.CreateHarnessAccountRequest.fromBuffer(value),
+        ($0.CreateHarnessAccountResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.UpdateHarnessAccountRequest,
+            $0.UpdateHarnessAccountResponse>(
+        'UpdateHarnessAccount',
+        updateHarnessAccount_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.UpdateHarnessAccountRequest.fromBuffer(value),
+        ($0.UpdateHarnessAccountResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.DeleteHarnessAccountRequest,
+            $0.DeleteHarnessAccountResponse>(
+        'DeleteHarnessAccount',
+        deleteHarnessAccount_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.DeleteHarnessAccountRequest.fromBuffer(value),
+        ($0.DeleteHarnessAccountResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SetDefaultHarnessAccountRequest,
+            $0.SetDefaultHarnessAccountResponse>(
+        'SetDefaultHarnessAccount',
+        setDefaultHarnessAccount_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.SetDefaultHarnessAccountRequest.fromBuffer(value),
+        ($0.SetDefaultHarnessAccountResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GetHarnessThirdPartyModelsRequest,
+            $0.GetHarnessThirdPartyModelsResponse>(
+        'GetHarnessThirdPartyModels',
+        getHarnessThirdPartyModels_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.GetHarnessThirdPartyModelsRequest.fromBuffer(value),
+        ($0.GetHarnessThirdPartyModelsResponse value) =>
+            value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SaveHarnessThirdPartyModelsRequest,
+            $0.SaveHarnessThirdPartyModelsResponse>(
+        'SaveHarnessThirdPartyModels',
+        saveHarnessThirdPartyModels_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.SaveHarnessThirdPartyModelsRequest.fromBuffer(value),
+        ($0.SaveHarnessThirdPartyModelsResponse value) =>
+            value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SearchModelCatalogRequest,
+            $0.SearchModelCatalogResponse>(
+        'SearchModelCatalog',
+        searchModelCatalog_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.SearchModelCatalogRequest.fromBuffer(value),
+        ($0.SearchModelCatalogResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ListModelRegistryOverviewRequest,
+            $0.ListModelRegistryOverviewResponse>(
+        'ListModelRegistryOverview',
+        listModelRegistryOverview_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ListModelRegistryOverviewRequest.fromBuffer(value),
+        ($0.ListModelRegistryOverviewResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.UpsertModelCatalogBindingRequest,
+            $0.UpsertModelCatalogBindingResponse>(
+        'UpsertModelCatalogBinding',
+        upsertModelCatalogBinding_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.UpsertModelCatalogBindingRequest.fromBuffer(value),
+        ($0.UpsertModelCatalogBindingResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.DeleteModelCatalogBindingRequest,
+            $0.DeleteModelCatalogBindingResponse>(
+        'DeleteModelCatalogBinding',
+        deleteModelCatalogBinding_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.DeleteModelCatalogBindingRequest.fromBuffer(value),
+        ($0.DeleteModelCatalogBindingResponse value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.GetConfigSummaryResponse> getConfigSummary_Pre(
@@ -639,6 +957,15 @@ abstract class ConfigServiceBase extends $grpc.Service {
   $async.Future<$0.GetDiagnosticsResponse> getDiagnostics(
       $grpc.ServiceCall call, $0.GetDiagnosticsRequest request);
 
+  $async.Future<$0.ExportDiagnosticLogsResponse> exportDiagnosticLogs_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ExportDiagnosticLogsRequest> $request) async {
+    return exportDiagnosticLogs($call, await $request);
+  }
+
+  $async.Future<$0.ExportDiagnosticLogsResponse> exportDiagnosticLogs(
+      $grpc.ServiceCall call, $0.ExportDiagnosticLogsRequest request);
+
   $async.Future<$0.ResolveModelMetadataResponse> resolveModelMetadata_Pre(
       $grpc.ServiceCall $call,
       $async.Future<$0.ResolveModelMetadataRequest> $request) async {
@@ -710,4 +1037,126 @@ abstract class ConfigServiceBase extends $grpc.Service {
 
   $async.Future<$0.DeleteCustomAcpProviderResponse> deleteCustomAcpProvider(
       $grpc.ServiceCall call, $0.DeleteCustomAcpProviderRequest request);
+
+  $async.Future<$0.TestCapabilityModelResponse> testCapabilityModel_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.TestCapabilityModelRequest> $request) async {
+    return testCapabilityModel($call, await $request);
+  }
+
+  $async.Future<$0.TestCapabilityModelResponse> testCapabilityModel(
+      $grpc.ServiceCall call, $0.TestCapabilityModelRequest request);
+
+  $async.Future<$0.GetPlatformAICapabilityStatusResponse>
+      getPlatformAICapabilityStatus_Pre(
+          $grpc.ServiceCall $call,
+          $async.Future<$0.GetPlatformAICapabilityStatusRequest>
+              $request) async {
+    return getPlatformAICapabilityStatus($call, await $request);
+  }
+
+  $async.Future<$0.GetPlatformAICapabilityStatusResponse>
+      getPlatformAICapabilityStatus($grpc.ServiceCall call,
+          $0.GetPlatformAICapabilityStatusRequest request);
+
+  $async.Future<$0.ListHarnessAccountsResponse> listHarnessAccounts_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ListHarnessAccountsRequest> $request) async {
+    return listHarnessAccounts($call, await $request);
+  }
+
+  $async.Future<$0.ListHarnessAccountsResponse> listHarnessAccounts(
+      $grpc.ServiceCall call, $0.ListHarnessAccountsRequest request);
+
+  $async.Future<$0.CreateHarnessAccountResponse> createHarnessAccount_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.CreateHarnessAccountRequest> $request) async {
+    return createHarnessAccount($call, await $request);
+  }
+
+  $async.Future<$0.CreateHarnessAccountResponse> createHarnessAccount(
+      $grpc.ServiceCall call, $0.CreateHarnessAccountRequest request);
+
+  $async.Future<$0.UpdateHarnessAccountResponse> updateHarnessAccount_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.UpdateHarnessAccountRequest> $request) async {
+    return updateHarnessAccount($call, await $request);
+  }
+
+  $async.Future<$0.UpdateHarnessAccountResponse> updateHarnessAccount(
+      $grpc.ServiceCall call, $0.UpdateHarnessAccountRequest request);
+
+  $async.Future<$0.DeleteHarnessAccountResponse> deleteHarnessAccount_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.DeleteHarnessAccountRequest> $request) async {
+    return deleteHarnessAccount($call, await $request);
+  }
+
+  $async.Future<$0.DeleteHarnessAccountResponse> deleteHarnessAccount(
+      $grpc.ServiceCall call, $0.DeleteHarnessAccountRequest request);
+
+  $async.Future<$0.SetDefaultHarnessAccountResponse>
+      setDefaultHarnessAccount_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.SetDefaultHarnessAccountRequest> $request) async {
+    return setDefaultHarnessAccount($call, await $request);
+  }
+
+  $async.Future<$0.SetDefaultHarnessAccountResponse> setDefaultHarnessAccount(
+      $grpc.ServiceCall call, $0.SetDefaultHarnessAccountRequest request);
+
+  $async.Future<$0.GetHarnessThirdPartyModelsResponse>
+      getHarnessThirdPartyModels_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.GetHarnessThirdPartyModelsRequest> $request) async {
+    return getHarnessThirdPartyModels($call, await $request);
+  }
+
+  $async.Future<$0.GetHarnessThirdPartyModelsResponse>
+      getHarnessThirdPartyModels(
+          $grpc.ServiceCall call, $0.GetHarnessThirdPartyModelsRequest request);
+
+  $async.Future<$0.SaveHarnessThirdPartyModelsResponse>
+      saveHarnessThirdPartyModels_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.SaveHarnessThirdPartyModelsRequest> $request) async {
+    return saveHarnessThirdPartyModels($call, await $request);
+  }
+
+  $async.Future<$0.SaveHarnessThirdPartyModelsResponse>
+      saveHarnessThirdPartyModels($grpc.ServiceCall call,
+          $0.SaveHarnessThirdPartyModelsRequest request);
+
+  $async.Future<$0.SearchModelCatalogResponse> searchModelCatalog_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.SearchModelCatalogRequest> $request) async {
+    return searchModelCatalog($call, await $request);
+  }
+
+  $async.Future<$0.SearchModelCatalogResponse> searchModelCatalog(
+      $grpc.ServiceCall call, $0.SearchModelCatalogRequest request);
+
+  $async.Future<$0.ListModelRegistryOverviewResponse>
+      listModelRegistryOverview_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.ListModelRegistryOverviewRequest> $request) async {
+    return listModelRegistryOverview($call, await $request);
+  }
+
+  $async.Future<$0.ListModelRegistryOverviewResponse> listModelRegistryOverview(
+      $grpc.ServiceCall call, $0.ListModelRegistryOverviewRequest request);
+
+  $async.Future<$0.UpsertModelCatalogBindingResponse>
+      upsertModelCatalogBinding_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.UpsertModelCatalogBindingRequest> $request) async {
+    return upsertModelCatalogBinding($call, await $request);
+  }
+
+  $async.Future<$0.UpsertModelCatalogBindingResponse> upsertModelCatalogBinding(
+      $grpc.ServiceCall call, $0.UpsertModelCatalogBindingRequest request);
+
+  $async.Future<$0.DeleteModelCatalogBindingResponse>
+      deleteModelCatalogBinding_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.DeleteModelCatalogBindingRequest> $request) async {
+    return deleteModelCatalogBinding($call, await $request);
+  }
+
+  $async.Future<$0.DeleteModelCatalogBindingResponse> deleteModelCatalogBinding(
+      $grpc.ServiceCall call, $0.DeleteModelCatalogBindingRequest request);
 }

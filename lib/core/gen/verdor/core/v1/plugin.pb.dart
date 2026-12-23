@@ -765,6 +765,8 @@ class PreviewLinkResponse extends $pb.GeneratedMessage {
     $core.String? pluginId,
     LinkCard? card,
     $core.String? failureReason,
+    $core.String? errorReason,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>? errorMetadata,
   }) {
     final result = PreviewLinkResponse._();
     if (ok != null) result.ok = ok;
@@ -772,6 +774,8 @@ class PreviewLinkResponse extends $pb.GeneratedMessage {
     if (pluginId != null) result.pluginId = pluginId;
     if (card != null) result.card = card;
     if (failureReason != null) result.failureReason = failureReason;
+    if (errorReason != null) result.errorReason = errorReason;
+    if (errorMetadata != null) result.errorMetadata.addEntries(errorMetadata);
     return result;
   }
 
@@ -795,6 +799,12 @@ class PreviewLinkResponse extends $pb.GeneratedMessage {
     ..aOM<LinkCard>(4, _omitFieldNames ? '' : 'card',
         subBuilder: LinkCard.$_createMessage)
     ..aOS(5, _omitFieldNames ? '' : 'failureReason')
+    ..aOS(6, _omitFieldNames ? '' : 'errorReason')
+    ..m<$core.String, $core.String>(7, _omitFieldNames ? '' : 'errorMetadata',
+        entryClassName: 'PreviewLinkResponse.ErrorMetadataEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('verdor.core.v1'))
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -866,6 +876,18 @@ class PreviewLinkResponse extends $pb.GeneratedMessage {
   $core.bool hasFailureReason() => $_has(4);
   @$pb.TagNumber(5)
   void clearFailureReason() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get errorReason => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set errorReason($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasErrorReason() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearErrorReason() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $pb.PbMap<$core.String, $core.String> get errorMetadata => $_getMap(6);
 }
 
 class PluginRightSideInfo extends $pb.GeneratedMessage {
@@ -1214,6 +1236,113 @@ class PluginLinkRuleInfo extends $pb.GeneratedMessage {
   void clearIcon() => $_clearField(3);
 }
 
+class PluginBundleComponent extends $pb.GeneratedMessage {
+  factory PluginBundleComponent({
+    $core.String? kind,
+    $core.String? name,
+    $core.String? description,
+    $core.String? relPath,
+    $core.String? supportMode,
+  }) {
+    final result = PluginBundleComponent._();
+    if (kind != null) result.kind = kind;
+    if (name != null) result.name = name;
+    if (description != null) result.description = description;
+    if (relPath != null) result.relPath = relPath;
+    if (supportMode != null) result.supportMode = supportMode;
+    return result;
+  }
+
+  PluginBundleComponent._();
+
+  factory PluginBundleComponent.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginBundleComponent()..mergeFromBuffer(data, registry);
+  factory PluginBundleComponent.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginBundleComponent()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginBundleComponent',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginBundleComponent.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'kind')
+    ..aOS(2, _omitFieldNames ? '' : 'name')
+    ..aOS(3, _omitFieldNames ? '' : 'description')
+    ..aOS(4, _omitFieldNames ? '' : 'relPath')
+    ..aOS(5, _omitFieldNames ? '' : 'supportMode')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginBundleComponent clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginBundleComponent copyWith(
+          void Function(PluginBundleComponent) updates) =>
+      super.copyWith((message) => updates(message as PluginBundleComponent))
+          as PluginBundleComponent;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginBundleComponent() / PluginBundleComponent.new instead')
+  static PluginBundleComponent create() => PluginBundleComponent._();
+  static $pb.GeneratedMessage $_createMessage() => PluginBundleComponent._();
+  @$core.override
+  PluginBundleComponent createEmptyInstance() => PluginBundleComponent._();
+  @$core.pragma('dart2js:noInline')
+  static PluginBundleComponent getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginBundleComponent>(
+          PluginBundleComponent.$_createMessage);
+  static PluginBundleComponent? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get kind => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set kind($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasKind() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearKind() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get name => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set name($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearName() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get description => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set description($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasDescription() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearDescription() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get relPath => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set relPath($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasRelPath() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearRelPath() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get supportMode => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set supportMode($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSupportMode() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSupportMode() => $_clearField(5);
+}
+
 class PluginInfo extends $pb.GeneratedMessage {
   factory PluginInfo({
     $core.String? pluginId,
@@ -1238,6 +1367,14 @@ class PluginInfo extends $pb.GeneratedMessage {
     $core.String? iconAssetPath,
     ImportedPluginOrigin? origin,
     MarketPluginOrigin? marketOrigin,
+    $fixnum.Int64? grantRevision,
+    $core.Iterable<$core.String>? pendingSensitivePermissions,
+    $core.bool? requiresPermissionReview,
+    $core.Iterable<PluginSlashCommandDescriptor>? slashCommands,
+    $core.bool? supportsMention,
+    $core.bool? supportsCommitMessage,
+    $core.Iterable<PluginBundleComponent>? bundleComponents,
+    $core.String? readmeRelPath,
   }) {
     final result = PluginInfo._();
     if (pluginId != null) result.pluginId = pluginId;
@@ -1264,6 +1401,18 @@ class PluginInfo extends $pb.GeneratedMessage {
     if (iconAssetPath != null) result.iconAssetPath = iconAssetPath;
     if (origin != null) result.origin = origin;
     if (marketOrigin != null) result.marketOrigin = marketOrigin;
+    if (grantRevision != null) result.grantRevision = grantRevision;
+    if (pendingSensitivePermissions != null)
+      result.pendingSensitivePermissions.addAll(pendingSensitivePermissions);
+    if (requiresPermissionReview != null)
+      result.requiresPermissionReview = requiresPermissionReview;
+    if (slashCommands != null) result.slashCommands.addAll(slashCommands);
+    if (supportsMention != null) result.supportsMention = supportsMention;
+    if (supportsCommitMessage != null)
+      result.supportsCommitMessage = supportsCommitMessage;
+    if (bundleComponents != null)
+      result.bundleComponents.addAll(bundleComponents);
+    if (readmeRelPath != null) result.readmeRelPath = readmeRelPath;
     return result;
   }
 
@@ -1310,6 +1459,19 @@ class PluginInfo extends $pb.GeneratedMessage {
         subBuilder: ImportedPluginOrigin.$_createMessage)
     ..aOM<MarketPluginOrigin>(22, _omitFieldNames ? '' : 'marketOrigin',
         subBuilder: MarketPluginOrigin.$_createMessage)
+    ..a<$fixnum.Int64>(
+        23, _omitFieldNames ? '' : 'grantRevision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..pPS(24, _omitFieldNames ? '' : 'pendingSensitivePermissions')
+    ..aOB(25, _omitFieldNames ? '' : 'requiresPermissionReview')
+    ..pPM<PluginSlashCommandDescriptor>(
+        26, _omitFieldNames ? '' : 'slashCommands',
+        subBuilder: PluginSlashCommandDescriptor.$_createMessage)
+    ..aOB(27, _omitFieldNames ? '' : 'supportsMention')
+    ..aOB(28, _omitFieldNames ? '' : 'supportsCommitMessage')
+    ..pPM<PluginBundleComponent>(29, _omitFieldNames ? '' : 'bundleComponents',
+        subBuilder: PluginBundleComponent.$_createMessage)
+    ..aOS(30, _omitFieldNames ? '' : 'readmeRelPath')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1499,6 +1661,60 @@ class PluginInfo extends $pb.GeneratedMessage {
   void clearMarketOrigin() => $_clearField(22);
   @$pb.TagNumber(22)
   MarketPluginOrigin ensureMarketOrigin() => $_ensure(21);
+
+  @$pb.TagNumber(23)
+  $fixnum.Int64 get grantRevision => $_getI64(22);
+  @$pb.TagNumber(23)
+  set grantRevision($fixnum.Int64 value) => $_setInt64(22, value);
+  @$pb.TagNumber(23)
+  $core.bool hasGrantRevision() => $_has(22);
+  @$pb.TagNumber(23)
+  void clearGrantRevision() => $_clearField(23);
+
+  @$pb.TagNumber(24)
+  $pb.PbList<$core.String> get pendingSensitivePermissions => $_getList(23);
+
+  @$pb.TagNumber(25)
+  $core.bool get requiresPermissionReview => $_getBF(24);
+  @$pb.TagNumber(25)
+  set requiresPermissionReview($core.bool value) => $_setBool(24, value);
+  @$pb.TagNumber(25)
+  $core.bool hasRequiresPermissionReview() => $_has(24);
+  @$pb.TagNumber(25)
+  void clearRequiresPermissionReview() => $_clearField(25);
+
+  @$pb.TagNumber(26)
+  $pb.PbList<PluginSlashCommandDescriptor> get slashCommands => $_getList(25);
+
+  @$pb.TagNumber(27)
+  $core.bool get supportsMention => $_getBF(26);
+  @$pb.TagNumber(27)
+  set supportsMention($core.bool value) => $_setBool(26, value);
+  @$pb.TagNumber(27)
+  $core.bool hasSupportsMention() => $_has(26);
+  @$pb.TagNumber(27)
+  void clearSupportsMention() => $_clearField(27);
+
+  @$pb.TagNumber(28)
+  $core.bool get supportsCommitMessage => $_getBF(27);
+  @$pb.TagNumber(28)
+  set supportsCommitMessage($core.bool value) => $_setBool(27, value);
+  @$pb.TagNumber(28)
+  $core.bool hasSupportsCommitMessage() => $_has(27);
+  @$pb.TagNumber(28)
+  void clearSupportsCommitMessage() => $_clearField(28);
+
+  @$pb.TagNumber(29)
+  $pb.PbList<PluginBundleComponent> get bundleComponents => $_getList(28);
+
+  @$pb.TagNumber(30)
+  $core.String get readmeRelPath => $_getSZ(29);
+  @$pb.TagNumber(30)
+  set readmeRelPath($core.String value) => $_setString(29, value);
+  @$pb.TagNumber(30)
+  $core.bool hasReadmeRelPath() => $_has(29);
+  @$pb.TagNumber(30)
+  void clearReadmeRelPath() => $_clearField(30);
 }
 
 class ListPluginsRequest extends $pb.GeneratedMessage {
@@ -2000,6 +2216,180 @@ class ReadPluginAssetResponse extends $pb.GeneratedMessage {
   $core.bool hasContent() => $_has(3);
   @$pb.TagNumber(4)
   void clearContent() => $_clearField(4);
+}
+
+class ReadPluginBundleFileRequest extends $pb.GeneratedMessage {
+  factory ReadPluginBundleFileRequest({
+    $core.String? pluginId,
+    $core.String? workspaceRoot,
+    $core.String? relPath,
+  }) {
+    final result = ReadPluginBundleFileRequest._();
+    if (pluginId != null) result.pluginId = pluginId;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (relPath != null) result.relPath = relPath;
+    return result;
+  }
+
+  ReadPluginBundleFileRequest._();
+
+  factory ReadPluginBundleFileRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReadPluginBundleFileRequest()..mergeFromBuffer(data, registry);
+  factory ReadPluginBundleFileRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReadPluginBundleFileRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReadPluginBundleFileRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ReadPluginBundleFileRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(2, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(3, _omitFieldNames ? '' : 'relPath')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReadPluginBundleFileRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReadPluginBundleFileRequest copyWith(
+          void Function(ReadPluginBundleFileRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as ReadPluginBundleFileRequest))
+          as ReadPluginBundleFileRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ReadPluginBundleFileRequest() / ReadPluginBundleFileRequest.new instead')
+  static ReadPluginBundleFileRequest create() =>
+      ReadPluginBundleFileRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ReadPluginBundleFileRequest._();
+  @$core.override
+  ReadPluginBundleFileRequest createEmptyInstance() =>
+      ReadPluginBundleFileRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ReadPluginBundleFileRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReadPluginBundleFileRequest>(
+          ReadPluginBundleFileRequest.$_createMessage);
+  static ReadPluginBundleFileRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get pluginId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pluginId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get workspaceRoot => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set workspaceRoot($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWorkspaceRoot() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWorkspaceRoot() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get relPath => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set relPath($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasRelPath() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearRelPath() => $_clearField(3);
+}
+
+class ReadPluginBundleFileResponse extends $pb.GeneratedMessage {
+  factory ReadPluginBundleFileResponse({
+    $core.String? relPath,
+    $core.String? content,
+    $core.bool? truncated,
+  }) {
+    final result = ReadPluginBundleFileResponse._();
+    if (relPath != null) result.relPath = relPath;
+    if (content != null) result.content = content;
+    if (truncated != null) result.truncated = truncated;
+    return result;
+  }
+
+  ReadPluginBundleFileResponse._();
+
+  factory ReadPluginBundleFileResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReadPluginBundleFileResponse()..mergeFromBuffer(data, registry);
+  factory ReadPluginBundleFileResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReadPluginBundleFileResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReadPluginBundleFileResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ReadPluginBundleFileResponse.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'relPath')
+    ..aOS(2, _omitFieldNames ? '' : 'content')
+    ..aOB(3, _omitFieldNames ? '' : 'truncated')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReadPluginBundleFileResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReadPluginBundleFileResponse copyWith(
+          void Function(ReadPluginBundleFileResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as ReadPluginBundleFileResponse))
+          as ReadPluginBundleFileResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ReadPluginBundleFileResponse() / ReadPluginBundleFileResponse.new instead')
+  static ReadPluginBundleFileResponse create() =>
+      ReadPluginBundleFileResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ReadPluginBundleFileResponse._();
+  @$core.override
+  ReadPluginBundleFileResponse createEmptyInstance() =>
+      ReadPluginBundleFileResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ReadPluginBundleFileResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReadPluginBundleFileResponse>(
+          ReadPluginBundleFileResponse.$_createMessage);
+  static ReadPluginBundleFileResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get relPath => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set relPath($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRelPath() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRelPath() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get content => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set content($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasContent() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearContent() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.bool get truncated => $_getBF(2);
+  @$pb.TagNumber(3)
+  set truncated($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTruncated() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTruncated() => $_clearField(3);
 }
 
 class PluginViewNode extends $pb.GeneratedMessage {
@@ -2900,6 +3290,8 @@ class InvokePluginActionResponse extends $pb.GeneratedMessage {
     $core.bool? openSheet,
     $core.bool? closeSheet,
     $core.String? focusItemId,
+    $core.String? errorReason,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>? errorMetadata,
   }) {
     final result = InvokePluginActionResponse._();
     if (ok != null) result.ok = ok;
@@ -2911,6 +3303,8 @@ class InvokePluginActionResponse extends $pb.GeneratedMessage {
     if (openSheet != null) result.openSheet = openSheet;
     if (closeSheet != null) result.closeSheet = closeSheet;
     if (focusItemId != null) result.focusItemId = focusItemId;
+    if (errorReason != null) result.errorReason = errorReason;
+    if (errorMetadata != null) result.errorMetadata.addEntries(errorMetadata);
     return result;
   }
 
@@ -2938,6 +3332,12 @@ class InvokePluginActionResponse extends $pb.GeneratedMessage {
     ..aOB(7, _omitFieldNames ? '' : 'openSheet')
     ..aOB(8, _omitFieldNames ? '' : 'closeSheet')
     ..aOS(9, _omitFieldNames ? '' : 'focusItemId')
+    ..aOS(10, _omitFieldNames ? '' : 'errorReason')
+    ..m<$core.String, $core.String>(11, _omitFieldNames ? '' : 'errorMetadata',
+        entryClassName: 'InvokePluginActionResponse.ErrorMetadataEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('verdor.core.v1'))
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3043,6 +3443,18 @@ class InvokePluginActionResponse extends $pb.GeneratedMessage {
   $core.bool hasFocusItemId() => $_has(8);
   @$pb.TagNumber(9)
   void clearFocusItemId() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get errorReason => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set errorReason($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasErrorReason() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearErrorReason() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $pb.PbMap<$core.String, $core.String> get errorMetadata => $_getMap(10);
 }
 
 class RenderPluginTuiRequest extends $pb.GeneratedMessage {
@@ -4316,6 +4728,8 @@ class ExternalPluginInspection extends $pb.GeneratedMessage {
     $core.bool? requiresExecutionApproval,
     $core.String? approvalSummary,
     $core.Iterable<ExternalPluginCandidate>? marketplaceEntries,
+    $core.Iterable<PluginBundleComponent>? bundleComponents,
+    $core.String? readmeMarkdown,
   }) {
     final result = ExternalPluginInspection._();
     if (ecosystem != null) result.ecosystem = ecosystem;
@@ -4336,6 +4750,9 @@ class ExternalPluginInspection extends $pb.GeneratedMessage {
     if (approvalSummary != null) result.approvalSummary = approvalSummary;
     if (marketplaceEntries != null)
       result.marketplaceEntries.addAll(marketplaceEntries);
+    if (bundleComponents != null)
+      result.bundleComponents.addAll(bundleComponents);
+    if (readmeMarkdown != null) result.readmeMarkdown = readmeMarkdown;
     return result;
   }
 
@@ -4375,6 +4792,9 @@ class ExternalPluginInspection extends $pb.GeneratedMessage {
     ..pPM<ExternalPluginCandidate>(
         16, _omitFieldNames ? '' : 'marketplaceEntries',
         subBuilder: ExternalPluginCandidate.$_createMessage)
+    ..pPM<PluginBundleComponent>(17, _omitFieldNames ? '' : 'bundleComponents',
+        subBuilder: PluginBundleComponent.$_createMessage)
+    ..aOS(18, _omitFieldNames ? '' : 'readmeMarkdown')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -4521,6 +4941,18 @@ class ExternalPluginInspection extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(16)
   $pb.PbList<ExternalPluginCandidate> get marketplaceEntries => $_getList(15);
+
+  @$pb.TagNumber(17)
+  $pb.PbList<PluginBundleComponent> get bundleComponents => $_getList(16);
+
+  @$pb.TagNumber(18)
+  $core.String get readmeMarkdown => $_getSZ(17);
+  @$pb.TagNumber(18)
+  set readmeMarkdown($core.String value) => $_setString(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasReadmeMarkdown() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearReadmeMarkdown() => $_clearField(18);
 }
 
 class ScanLocalExternalPluginsRequest extends $pb.GeneratedMessage {
@@ -5818,6 +6250,9 @@ class MarketSourceInfo extends $pb.GeneratedMessage {
     $core.int? itemCount,
     $fixnum.Int64? lastSyncedUnixMs,
     $core.String? lastError,
+    $core.String? scope,
+    $core.String? ecosystem,
+    $core.bool? autoDiscovered,
   }) {
     final result = MarketSourceInfo._();
     if (id != null) result.id = id;
@@ -5831,6 +6266,9 @@ class MarketSourceInfo extends $pb.GeneratedMessage {
     if (itemCount != null) result.itemCount = itemCount;
     if (lastSyncedUnixMs != null) result.lastSyncedUnixMs = lastSyncedUnixMs;
     if (lastError != null) result.lastError = lastError;
+    if (scope != null) result.scope = scope;
+    if (ecosystem != null) result.ecosystem = ecosystem;
+    if (autoDiscovered != null) result.autoDiscovered = autoDiscovered;
     return result;
   }
 
@@ -5858,6 +6296,9 @@ class MarketSourceInfo extends $pb.GeneratedMessage {
     ..aI(9, _omitFieldNames ? '' : 'itemCount', fieldType: $pb.PbFieldType.OU3)
     ..aInt64(10, _omitFieldNames ? '' : 'lastSyncedUnixMs')
     ..aOS(11, _omitFieldNames ? '' : 'lastError')
+    ..aOS(12, _omitFieldNames ? '' : 'scope')
+    ..aOS(13, _omitFieldNames ? '' : 'ecosystem')
+    ..aOB(14, _omitFieldNames ? '' : 'autoDiscovered')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5974,6 +6415,33 @@ class MarketSourceInfo extends $pb.GeneratedMessage {
   $core.bool hasLastError() => $_has(10);
   @$pb.TagNumber(11)
   void clearLastError() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.String get scope => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set scope($core.String value) => $_setString(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasScope() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearScope() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.String get ecosystem => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set ecosystem($core.String value) => $_setString(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasEcosystem() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearEcosystem() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.bool get autoDiscovered => $_getBF(13);
+  @$pb.TagNumber(14)
+  set autoDiscovered($core.bool value) => $_setBool(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasAutoDiscovered() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearAutoDiscovered() => $_clearField(14);
 }
 
 class ListMarketSourcesRequest extends $pb.GeneratedMessage {
@@ -6102,6 +6570,7 @@ class UpsertMarketSourceRequest extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? pinnedPubkeys,
     $core.String? authToken,
     $core.bool? clearAuth,
+    $core.String? scope,
   }) {
     final result = UpsertMarketSourceRequest._();
     if (id != null) result.id = id;
@@ -6112,6 +6581,7 @@ class UpsertMarketSourceRequest extends $pb.GeneratedMessage {
     if (pinnedPubkeys != null) result.pinnedPubkeys.addAll(pinnedPubkeys);
     if (authToken != null) result.authToken = authToken;
     if (clearAuth != null) result.clearAuth = clearAuth;
+    if (scope != null) result.scope = scope;
     return result;
   }
 
@@ -6136,6 +6606,7 @@ class UpsertMarketSourceRequest extends $pb.GeneratedMessage {
     ..pPS(6, _omitFieldNames ? '' : 'pinnedPubkeys')
     ..aOS(7, _omitFieldNames ? '' : 'authToken')
     ..aOB(8, _omitFieldNames ? '' : 'clearAuth')
+    ..aOS(9, _omitFieldNames ? '' : 'scope')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -6229,6 +6700,15 @@ class UpsertMarketSourceRequest extends $pb.GeneratedMessage {
   $core.bool hasClearAuth() => $_has(7);
   @$pb.TagNumber(8)
   void clearClearAuth() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get scope => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set scope($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasScope() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearScope() => $_clearField(9);
 }
 
 class UpsertMarketSourceResponse extends $pb.GeneratedMessage {
@@ -6454,6 +6934,15 @@ class MarketListingSummary extends $pb.GeneratedMessage {
     $core.bool? compatOk,
     $core.String? compatNote,
     $core.String? updatedAt,
+    $core.bool? quickInstallable,
+    $core.String? providesSummary,
+    $core.String? ecosystem,
+    $core.String? marketplaceName,
+    $core.int? skillCount,
+    $core.int? mcpCount,
+    $core.int? commandCount,
+    $core.int? agentCount,
+    $core.int? hookCount,
   }) {
     final result = MarketListingSummary._();
     if (sourceId != null) result.sourceId = sourceId;
@@ -6477,6 +6966,15 @@ class MarketListingSummary extends $pb.GeneratedMessage {
     if (compatOk != null) result.compatOk = compatOk;
     if (compatNote != null) result.compatNote = compatNote;
     if (updatedAt != null) result.updatedAt = updatedAt;
+    if (quickInstallable != null) result.quickInstallable = quickInstallable;
+    if (providesSummary != null) result.providesSummary = providesSummary;
+    if (ecosystem != null) result.ecosystem = ecosystem;
+    if (marketplaceName != null) result.marketplaceName = marketplaceName;
+    if (skillCount != null) result.skillCount = skillCount;
+    if (mcpCount != null) result.mcpCount = mcpCount;
+    if (commandCount != null) result.commandCount = commandCount;
+    if (agentCount != null) result.agentCount = agentCount;
+    if (hookCount != null) result.hookCount = hookCount;
     return result;
   }
 
@@ -6514,6 +7012,18 @@ class MarketListingSummary extends $pb.GeneratedMessage {
     ..aOB(19, _omitFieldNames ? '' : 'compatOk')
     ..aOS(20, _omitFieldNames ? '' : 'compatNote')
     ..aOS(21, _omitFieldNames ? '' : 'updatedAt')
+    ..aOB(22, _omitFieldNames ? '' : 'quickInstallable')
+    ..aOS(23, _omitFieldNames ? '' : 'providesSummary')
+    ..aOS(24, _omitFieldNames ? '' : 'ecosystem')
+    ..aOS(25, _omitFieldNames ? '' : 'marketplaceName')
+    ..aI(26, _omitFieldNames ? '' : 'skillCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(27, _omitFieldNames ? '' : 'mcpCount', fieldType: $pb.PbFieldType.OU3)
+    ..aI(28, _omitFieldNames ? '' : 'commandCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(29, _omitFieldNames ? '' : 'agentCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(30, _omitFieldNames ? '' : 'hookCount', fieldType: $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -6715,6 +7225,87 @@ class MarketListingSummary extends $pb.GeneratedMessage {
   $core.bool hasUpdatedAt() => $_has(20);
   @$pb.TagNumber(21)
   void clearUpdatedAt() => $_clearField(21);
+
+  @$pb.TagNumber(22)
+  $core.bool get quickInstallable => $_getBF(21);
+  @$pb.TagNumber(22)
+  set quickInstallable($core.bool value) => $_setBool(21, value);
+  @$pb.TagNumber(22)
+  $core.bool hasQuickInstallable() => $_has(21);
+  @$pb.TagNumber(22)
+  void clearQuickInstallable() => $_clearField(22);
+
+  @$pb.TagNumber(23)
+  $core.String get providesSummary => $_getSZ(22);
+  @$pb.TagNumber(23)
+  set providesSummary($core.String value) => $_setString(22, value);
+  @$pb.TagNumber(23)
+  $core.bool hasProvidesSummary() => $_has(22);
+  @$pb.TagNumber(23)
+  void clearProvidesSummary() => $_clearField(23);
+
+  @$pb.TagNumber(24)
+  $core.String get ecosystem => $_getSZ(23);
+  @$pb.TagNumber(24)
+  set ecosystem($core.String value) => $_setString(23, value);
+  @$pb.TagNumber(24)
+  $core.bool hasEcosystem() => $_has(23);
+  @$pb.TagNumber(24)
+  void clearEcosystem() => $_clearField(24);
+
+  @$pb.TagNumber(25)
+  $core.String get marketplaceName => $_getSZ(24);
+  @$pb.TagNumber(25)
+  set marketplaceName($core.String value) => $_setString(24, value);
+  @$pb.TagNumber(25)
+  $core.bool hasMarketplaceName() => $_has(24);
+  @$pb.TagNumber(25)
+  void clearMarketplaceName() => $_clearField(25);
+
+  @$pb.TagNumber(26)
+  $core.int get skillCount => $_getIZ(25);
+  @$pb.TagNumber(26)
+  set skillCount($core.int value) => $_setUnsignedInt32(25, value);
+  @$pb.TagNumber(26)
+  $core.bool hasSkillCount() => $_has(25);
+  @$pb.TagNumber(26)
+  void clearSkillCount() => $_clearField(26);
+
+  @$pb.TagNumber(27)
+  $core.int get mcpCount => $_getIZ(26);
+  @$pb.TagNumber(27)
+  set mcpCount($core.int value) => $_setUnsignedInt32(26, value);
+  @$pb.TagNumber(27)
+  $core.bool hasMcpCount() => $_has(26);
+  @$pb.TagNumber(27)
+  void clearMcpCount() => $_clearField(27);
+
+  @$pb.TagNumber(28)
+  $core.int get commandCount => $_getIZ(27);
+  @$pb.TagNumber(28)
+  set commandCount($core.int value) => $_setUnsignedInt32(27, value);
+  @$pb.TagNumber(28)
+  $core.bool hasCommandCount() => $_has(27);
+  @$pb.TagNumber(28)
+  void clearCommandCount() => $_clearField(28);
+
+  @$pb.TagNumber(29)
+  $core.int get agentCount => $_getIZ(28);
+  @$pb.TagNumber(29)
+  set agentCount($core.int value) => $_setUnsignedInt32(28, value);
+  @$pb.TagNumber(29)
+  $core.bool hasAgentCount() => $_has(28);
+  @$pb.TagNumber(29)
+  void clearAgentCount() => $_clearField(29);
+
+  @$pb.TagNumber(30)
+  $core.int get hookCount => $_getIZ(29);
+  @$pb.TagNumber(30)
+  set hookCount($core.int value) => $_setUnsignedInt32(29, value);
+  @$pb.TagNumber(30)
+  $core.bool hasHookCount() => $_has(29);
+  @$pb.TagNumber(30)
+  void clearHookCount() => $_clearField(30);
 }
 
 class MarketArtifactSpec extends $pb.GeneratedMessage {
@@ -6976,6 +7567,9 @@ class MarketListingDetail extends $pb.GeneratedMessage {
     $core.Iterable<ImportEnvRequirement>? envRequirements,
     $core.String? advisorySeverity,
     $core.String? advisoryReason,
+    $core.Iterable<PluginBundleComponent>? bundleComponents,
+    $core.String? ecosystem,
+    $core.String? marketplaceName,
   }) {
     final result = MarketListingDetail._();
     if (summary != null) result.summary = summary;
@@ -6992,6 +7586,10 @@ class MarketListingDetail extends $pb.GeneratedMessage {
     if (envRequirements != null) result.envRequirements.addAll(envRequirements);
     if (advisorySeverity != null) result.advisorySeverity = advisorySeverity;
     if (advisoryReason != null) result.advisoryReason = advisoryReason;
+    if (bundleComponents != null)
+      result.bundleComponents.addAll(bundleComponents);
+    if (ecosystem != null) result.ecosystem = ecosystem;
+    if (marketplaceName != null) result.marketplaceName = marketplaceName;
     return result;
   }
 
@@ -7025,6 +7623,10 @@ class MarketListingDetail extends $pb.GeneratedMessage {
         subBuilder: ImportEnvRequirement.$_createMessage)
     ..aOS(12, _omitFieldNames ? '' : 'advisorySeverity')
     ..aOS(13, _omitFieldNames ? '' : 'advisoryReason')
+    ..pPM<PluginBundleComponent>(14, _omitFieldNames ? '' : 'bundleComponents',
+        subBuilder: PluginBundleComponent.$_createMessage)
+    ..aOS(15, _omitFieldNames ? '' : 'ecosystem')
+    ..aOS(16, _omitFieldNames ? '' : 'marketplaceName')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -7132,6 +7734,27 @@ class MarketListingDetail extends $pb.GeneratedMessage {
   $core.bool hasAdvisoryReason() => $_has(12);
   @$pb.TagNumber(13)
   void clearAdvisoryReason() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $pb.PbList<PluginBundleComponent> get bundleComponents => $_getList(13);
+
+  @$pb.TagNumber(15)
+  $core.String get ecosystem => $_getSZ(14);
+  @$pb.TagNumber(15)
+  set ecosystem($core.String value) => $_setString(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasEcosystem() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearEcosystem() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  $core.String get marketplaceName => $_getSZ(15);
+  @$pb.TagNumber(16)
+  set marketplaceName($core.String value) => $_setString(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasMarketplaceName() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearMarketplaceName() => $_clearField(16);
 }
 
 class SearchMarketRequest extends $pb.GeneratedMessage {
@@ -7536,6 +8159,8 @@ class MarketInspection extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? compatWarnings,
     $core.bool? idConflict,
     $core.String? existingPluginId,
+    $core.Iterable<PluginBundleComponent>? bundleComponents,
+    $core.String? ecosystem,
   }) {
     final result = MarketInspection._();
     if (sourceId != null) result.sourceId = sourceId;
@@ -7558,6 +8183,9 @@ class MarketInspection extends $pb.GeneratedMessage {
     if (compatWarnings != null) result.compatWarnings.addAll(compatWarnings);
     if (idConflict != null) result.idConflict = idConflict;
     if (existingPluginId != null) result.existingPluginId = existingPluginId;
+    if (bundleComponents != null)
+      result.bundleComponents.addAll(bundleComponents);
+    if (ecosystem != null) result.ecosystem = ecosystem;
     return result;
   }
 
@@ -7595,6 +8223,9 @@ class MarketInspection extends $pb.GeneratedMessage {
     ..pPS(16, _omitFieldNames ? '' : 'compatWarnings')
     ..aOB(17, _omitFieldNames ? '' : 'idConflict')
     ..aOS(18, _omitFieldNames ? '' : 'existingPluginId')
+    ..pPM<PluginBundleComponent>(19, _omitFieldNames ? '' : 'bundleComponents',
+        subBuilder: PluginBundleComponent.$_createMessage)
+    ..aOS(20, _omitFieldNames ? '' : 'ecosystem')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -7752,6 +8383,18 @@ class MarketInspection extends $pb.GeneratedMessage {
   $core.bool hasExistingPluginId() => $_has(17);
   @$pb.TagNumber(18)
   void clearExistingPluginId() => $_clearField(18);
+
+  @$pb.TagNumber(19)
+  $pb.PbList<PluginBundleComponent> get bundleComponents => $_getList(18);
+
+  @$pb.TagNumber(20)
+  $core.String get ecosystem => $_getSZ(19);
+  @$pb.TagNumber(20)
+  set ecosystem($core.String value) => $_setString(19, value);
+  @$pb.TagNumber(20)
+  $core.bool hasEcosystem() => $_has(19);
+  @$pb.TagNumber(20)
+  void clearEcosystem() => $_clearField(20);
 }
 
 class InspectMarketItemRequest extends $pb.GeneratedMessage {
@@ -8399,6 +9042,2155 @@ class CheckMarketUpdatesResponse extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(2)
   $pb.PbList<$core.String> get warnings => $_getList(1);
+}
+
+class PluginActionApprovalInfo extends $pb.GeneratedMessage {
+  factory PluginActionApprovalInfo({
+    $core.String? approvalId,
+    $core.String? pluginId,
+    $core.String? pluginDisplayName,
+    $core.String? actionKind,
+    $core.String? targetSummary,
+    $core.String? previewDiff,
+    $core.String? contentSha256,
+    $core.String? reason,
+    $core.String? projectId,
+    $core.String? sessionId,
+    $core.String? mountId,
+    PluginActionApprovalState? state,
+    $fixnum.Int64? createdUnixMs,
+    $fixnum.Int64? expiresUnixMs,
+    $fixnum.Int64? resolvedUnixMs,
+  }) {
+    final result = PluginActionApprovalInfo._();
+    if (approvalId != null) result.approvalId = approvalId;
+    if (pluginId != null) result.pluginId = pluginId;
+    if (pluginDisplayName != null) result.pluginDisplayName = pluginDisplayName;
+    if (actionKind != null) result.actionKind = actionKind;
+    if (targetSummary != null) result.targetSummary = targetSummary;
+    if (previewDiff != null) result.previewDiff = previewDiff;
+    if (contentSha256 != null) result.contentSha256 = contentSha256;
+    if (reason != null) result.reason = reason;
+    if (projectId != null) result.projectId = projectId;
+    if (sessionId != null) result.sessionId = sessionId;
+    if (mountId != null) result.mountId = mountId;
+    if (state != null) result.state = state;
+    if (createdUnixMs != null) result.createdUnixMs = createdUnixMs;
+    if (expiresUnixMs != null) result.expiresUnixMs = expiresUnixMs;
+    if (resolvedUnixMs != null) result.resolvedUnixMs = resolvedUnixMs;
+    return result;
+  }
+
+  PluginActionApprovalInfo._();
+
+  factory PluginActionApprovalInfo.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginActionApprovalInfo()..mergeFromBuffer(data, registry);
+  factory PluginActionApprovalInfo.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginActionApprovalInfo()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginActionApprovalInfo',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginActionApprovalInfo.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'approvalId')
+    ..aOS(2, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(3, _omitFieldNames ? '' : 'pluginDisplayName')
+    ..aOS(4, _omitFieldNames ? '' : 'actionKind')
+    ..aOS(5, _omitFieldNames ? '' : 'targetSummary')
+    ..aOS(6, _omitFieldNames ? '' : 'previewDiff')
+    ..aOS(7, _omitFieldNames ? '' : 'contentSha256')
+    ..aOS(8, _omitFieldNames ? '' : 'reason')
+    ..aOS(9, _omitFieldNames ? '' : 'projectId')
+    ..aOS(10, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(11, _omitFieldNames ? '' : 'mountId')
+    ..aE<PluginActionApprovalState>(12, _omitFieldNames ? '' : 'state',
+        enumValues: PluginActionApprovalState.values)
+    ..aInt64(13, _omitFieldNames ? '' : 'createdUnixMs')
+    ..aInt64(14, _omitFieldNames ? '' : 'expiresUnixMs')
+    ..aInt64(15, _omitFieldNames ? '' : 'resolvedUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginActionApprovalInfo clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginActionApprovalInfo copyWith(
+          void Function(PluginActionApprovalInfo) updates) =>
+      super.copyWith((message) => updates(message as PluginActionApprovalInfo))
+          as PluginActionApprovalInfo;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginActionApprovalInfo() / PluginActionApprovalInfo.new instead')
+  static PluginActionApprovalInfo create() => PluginActionApprovalInfo._();
+  static $pb.GeneratedMessage $_createMessage() => PluginActionApprovalInfo._();
+  @$core.override
+  PluginActionApprovalInfo createEmptyInstance() =>
+      PluginActionApprovalInfo._();
+  @$core.pragma('dart2js:noInline')
+  static PluginActionApprovalInfo getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginActionApprovalInfo>(
+          PluginActionApprovalInfo.$_createMessage);
+  static PluginActionApprovalInfo? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get approvalId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set approvalId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasApprovalId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearApprovalId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get pluginId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set pluginId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPluginId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPluginId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get pluginDisplayName => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set pluginDisplayName($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasPluginDisplayName() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearPluginDisplayName() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get actionKind => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set actionKind($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasActionKind() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearActionKind() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get targetSummary => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set targetSummary($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasTargetSummary() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearTargetSummary() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get previewDiff => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set previewDiff($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasPreviewDiff() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearPreviewDiff() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get contentSha256 => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set contentSha256($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasContentSha256() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearContentSha256() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get reason => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set reason($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasReason() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearReason() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get projectId => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set projectId($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasProjectId() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearProjectId() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get sessionId => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set sessionId($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasSessionId() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearSessionId() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.String get mountId => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set mountId($core.String value) => $_setString(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasMountId() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearMountId() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  PluginActionApprovalState get state => $_getN(11);
+  @$pb.TagNumber(12)
+  set state(PluginActionApprovalState value) => $_setField(12, value);
+  @$pb.TagNumber(12)
+  $core.bool hasState() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearState() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $fixnum.Int64 get createdUnixMs => $_getI64(12);
+  @$pb.TagNumber(13)
+  set createdUnixMs($fixnum.Int64 value) => $_setInt64(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasCreatedUnixMs() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearCreatedUnixMs() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $fixnum.Int64 get expiresUnixMs => $_getI64(13);
+  @$pb.TagNumber(14)
+  set expiresUnixMs($fixnum.Int64 value) => $_setInt64(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasExpiresUnixMs() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearExpiresUnixMs() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $fixnum.Int64 get resolvedUnixMs => $_getI64(14);
+  @$pb.TagNumber(15)
+  set resolvedUnixMs($fixnum.Int64 value) => $_setInt64(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasResolvedUnixMs() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearResolvedUnixMs() => $_clearField(15);
+}
+
+class ListPendingPluginApprovalsRequest extends $pb.GeneratedMessage {
+  factory ListPendingPluginApprovalsRequest({
+    $core.String? projectId,
+    $core.String? pluginId,
+  }) {
+    final result = ListPendingPluginApprovalsRequest._();
+    if (projectId != null) result.projectId = projectId;
+    if (pluginId != null) result.pluginId = pluginId;
+    return result;
+  }
+
+  ListPendingPluginApprovalsRequest._();
+
+  factory ListPendingPluginApprovalsRequest.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListPendingPluginApprovalsRequest()..mergeFromBuffer(data, registry);
+  factory ListPendingPluginApprovalsRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListPendingPluginApprovalsRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListPendingPluginApprovalsRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ListPendingPluginApprovalsRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'projectId')
+    ..aOS(2, _omitFieldNames ? '' : 'pluginId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListPendingPluginApprovalsRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListPendingPluginApprovalsRequest copyWith(
+          void Function(ListPendingPluginApprovalsRequest) updates) =>
+      super.copyWith((message) =>
+              updates(message as ListPendingPluginApprovalsRequest))
+          as ListPendingPluginApprovalsRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListPendingPluginApprovalsRequest() / ListPendingPluginApprovalsRequest.new instead')
+  static ListPendingPluginApprovalsRequest create() =>
+      ListPendingPluginApprovalsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ListPendingPluginApprovalsRequest._();
+  @$core.override
+  ListPendingPluginApprovalsRequest createEmptyInstance() =>
+      ListPendingPluginApprovalsRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ListPendingPluginApprovalsRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListPendingPluginApprovalsRequest>(
+          ListPendingPluginApprovalsRequest.$_createMessage);
+  static ListPendingPluginApprovalsRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get projectId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set projectId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProjectId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProjectId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get pluginId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set pluginId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPluginId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPluginId() => $_clearField(2);
+}
+
+class ListPendingPluginApprovalsResponse extends $pb.GeneratedMessage {
+  factory ListPendingPluginApprovalsResponse({
+    $core.Iterable<PluginActionApprovalInfo>? approvals,
+  }) {
+    final result = ListPendingPluginApprovalsResponse._();
+    if (approvals != null) result.approvals.addAll(approvals);
+    return result;
+  }
+
+  ListPendingPluginApprovalsResponse._();
+
+  factory ListPendingPluginApprovalsResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListPendingPluginApprovalsResponse()..mergeFromBuffer(data, registry);
+  factory ListPendingPluginApprovalsResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListPendingPluginApprovalsResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListPendingPluginApprovalsResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ListPendingPluginApprovalsResponse.$_createMessage)
+    ..pPM<PluginActionApprovalInfo>(1, _omitFieldNames ? '' : 'approvals',
+        subBuilder: PluginActionApprovalInfo.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListPendingPluginApprovalsResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListPendingPluginApprovalsResponse copyWith(
+          void Function(ListPendingPluginApprovalsResponse) updates) =>
+      super.copyWith((message) =>
+              updates(message as ListPendingPluginApprovalsResponse))
+          as ListPendingPluginApprovalsResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListPendingPluginApprovalsResponse() / ListPendingPluginApprovalsResponse.new instead')
+  static ListPendingPluginApprovalsResponse create() =>
+      ListPendingPluginApprovalsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ListPendingPluginApprovalsResponse._();
+  @$core.override
+  ListPendingPluginApprovalsResponse createEmptyInstance() =>
+      ListPendingPluginApprovalsResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ListPendingPluginApprovalsResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListPendingPluginApprovalsResponse>(
+          ListPendingPluginApprovalsResponse.$_createMessage);
+  static ListPendingPluginApprovalsResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<PluginActionApprovalInfo> get approvals => $_getList(0);
+}
+
+class ResolvePluginApprovalRequest extends $pb.GeneratedMessage {
+  factory ResolvePluginApprovalRequest({
+    $core.String? approvalId,
+    $core.bool? approve,
+    $core.String? reason,
+  }) {
+    final result = ResolvePluginApprovalRequest._();
+    if (approvalId != null) result.approvalId = approvalId;
+    if (approve != null) result.approve = approve;
+    if (reason != null) result.reason = reason;
+    return result;
+  }
+
+  ResolvePluginApprovalRequest._();
+
+  factory ResolvePluginApprovalRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ResolvePluginApprovalRequest()..mergeFromBuffer(data, registry);
+  factory ResolvePluginApprovalRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ResolvePluginApprovalRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ResolvePluginApprovalRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ResolvePluginApprovalRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'approvalId')
+    ..aOB(2, _omitFieldNames ? '' : 'approve')
+    ..aOS(3, _omitFieldNames ? '' : 'reason')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ResolvePluginApprovalRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ResolvePluginApprovalRequest copyWith(
+          void Function(ResolvePluginApprovalRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as ResolvePluginApprovalRequest))
+          as ResolvePluginApprovalRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ResolvePluginApprovalRequest() / ResolvePluginApprovalRequest.new instead')
+  static ResolvePluginApprovalRequest create() =>
+      ResolvePluginApprovalRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ResolvePluginApprovalRequest._();
+  @$core.override
+  ResolvePluginApprovalRequest createEmptyInstance() =>
+      ResolvePluginApprovalRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ResolvePluginApprovalRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ResolvePluginApprovalRequest>(
+          ResolvePluginApprovalRequest.$_createMessage);
+  static ResolvePluginApprovalRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get approvalId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set approvalId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasApprovalId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearApprovalId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get approve => $_getBF(1);
+  @$pb.TagNumber(2)
+  set approve($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasApprove() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearApprove() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get reason => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set reason($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasReason() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearReason() => $_clearField(3);
+}
+
+class ResolvePluginApprovalResponse extends $pb.GeneratedMessage {
+  factory ResolvePluginApprovalResponse({
+    PluginActionApprovalInfo? approval,
+  }) {
+    final result = ResolvePluginApprovalResponse._();
+    if (approval != null) result.approval = approval;
+    return result;
+  }
+
+  ResolvePluginApprovalResponse._();
+
+  factory ResolvePluginApprovalResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ResolvePluginApprovalResponse()..mergeFromBuffer(data, registry);
+  factory ResolvePluginApprovalResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ResolvePluginApprovalResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ResolvePluginApprovalResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ResolvePluginApprovalResponse.$_createMessage)
+    ..aOM<PluginActionApprovalInfo>(1, _omitFieldNames ? '' : 'approval',
+        subBuilder: PluginActionApprovalInfo.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ResolvePluginApprovalResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ResolvePluginApprovalResponse copyWith(
+          void Function(ResolvePluginApprovalResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as ResolvePluginApprovalResponse))
+          as ResolvePluginApprovalResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ResolvePluginApprovalResponse() / ResolvePluginApprovalResponse.new instead')
+  static ResolvePluginApprovalResponse create() =>
+      ResolvePluginApprovalResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ResolvePluginApprovalResponse._();
+  @$core.override
+  ResolvePluginApprovalResponse createEmptyInstance() =>
+      ResolvePluginApprovalResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ResolvePluginApprovalResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ResolvePluginApprovalResponse>(
+          ResolvePluginApprovalResponse.$_createMessage);
+  static ResolvePluginApprovalResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  PluginActionApprovalInfo get approval => $_getN(0);
+  @$pb.TagNumber(1)
+  set approval(PluginActionApprovalInfo value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasApproval() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearApproval() => $_clearField(1);
+  @$pb.TagNumber(1)
+  PluginActionApprovalInfo ensureApproval() => $_ensure(0);
+}
+
+class PluginSlashCommandDescriptor extends $pb.GeneratedMessage {
+  factory PluginSlashCommandDescriptor({
+    $core.String? pluginId,
+    $core.String? pluginDisplayName,
+    $core.String? name,
+    $core.String? qualifiedCommand,
+    $core.String? description,
+    $core.String? argumentHint,
+  }) {
+    final result = PluginSlashCommandDescriptor._();
+    if (pluginId != null) result.pluginId = pluginId;
+    if (pluginDisplayName != null) result.pluginDisplayName = pluginDisplayName;
+    if (name != null) result.name = name;
+    if (qualifiedCommand != null) result.qualifiedCommand = qualifiedCommand;
+    if (description != null) result.description = description;
+    if (argumentHint != null) result.argumentHint = argumentHint;
+    return result;
+  }
+
+  PluginSlashCommandDescriptor._();
+
+  factory PluginSlashCommandDescriptor.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginSlashCommandDescriptor()..mergeFromBuffer(data, registry);
+  factory PluginSlashCommandDescriptor.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginSlashCommandDescriptor()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginSlashCommandDescriptor',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginSlashCommandDescriptor.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(2, _omitFieldNames ? '' : 'pluginDisplayName')
+    ..aOS(3, _omitFieldNames ? '' : 'name')
+    ..aOS(4, _omitFieldNames ? '' : 'qualifiedCommand')
+    ..aOS(5, _omitFieldNames ? '' : 'description')
+    ..aOS(6, _omitFieldNames ? '' : 'argumentHint')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginSlashCommandDescriptor clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginSlashCommandDescriptor copyWith(
+          void Function(PluginSlashCommandDescriptor) updates) =>
+      super.copyWith(
+              (message) => updates(message as PluginSlashCommandDescriptor))
+          as PluginSlashCommandDescriptor;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginSlashCommandDescriptor() / PluginSlashCommandDescriptor.new instead')
+  static PluginSlashCommandDescriptor create() =>
+      PluginSlashCommandDescriptor._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      PluginSlashCommandDescriptor._();
+  @$core.override
+  PluginSlashCommandDescriptor createEmptyInstance() =>
+      PluginSlashCommandDescriptor._();
+  @$core.pragma('dart2js:noInline')
+  static PluginSlashCommandDescriptor getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginSlashCommandDescriptor>(
+          PluginSlashCommandDescriptor.$_createMessage);
+  static PluginSlashCommandDescriptor? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get pluginId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pluginId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get pluginDisplayName => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set pluginDisplayName($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPluginDisplayName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPluginDisplayName() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get name => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set name($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasName() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearName() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get qualifiedCommand => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set qualifiedCommand($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasQualifiedCommand() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearQualifiedCommand() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get description => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set description($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasDescription() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearDescription() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get argumentHint => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set argumentHint($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasArgumentHint() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearArgumentHint() => $_clearField(6);
+}
+
+class ListPluginSlashCommandsRequest extends $pb.GeneratedMessage {
+  factory ListPluginSlashCommandsRequest({
+    $core.String? workspaceRoot,
+    $core.String? projectId,
+    $core.String? sessionId,
+  }) {
+    final result = ListPluginSlashCommandsRequest._();
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (projectId != null) result.projectId = projectId;
+    if (sessionId != null) result.sessionId = sessionId;
+    return result;
+  }
+
+  ListPluginSlashCommandsRequest._();
+
+  factory ListPluginSlashCommandsRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListPluginSlashCommandsRequest()..mergeFromBuffer(data, registry);
+  factory ListPluginSlashCommandsRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListPluginSlashCommandsRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListPluginSlashCommandsRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ListPluginSlashCommandsRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(2, _omitFieldNames ? '' : 'projectId')
+    ..aOS(3, _omitFieldNames ? '' : 'sessionId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListPluginSlashCommandsRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListPluginSlashCommandsRequest copyWith(
+          void Function(ListPluginSlashCommandsRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as ListPluginSlashCommandsRequest))
+          as ListPluginSlashCommandsRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListPluginSlashCommandsRequest() / ListPluginSlashCommandsRequest.new instead')
+  static ListPluginSlashCommandsRequest create() =>
+      ListPluginSlashCommandsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ListPluginSlashCommandsRequest._();
+  @$core.override
+  ListPluginSlashCommandsRequest createEmptyInstance() =>
+      ListPluginSlashCommandsRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ListPluginSlashCommandsRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListPluginSlashCommandsRequest>(
+          ListPluginSlashCommandsRequest.$_createMessage);
+  static ListPluginSlashCommandsRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get workspaceRoot => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set workspaceRoot($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWorkspaceRoot() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWorkspaceRoot() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get projectId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set projectId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasProjectId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearProjectId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get sessionId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set sessionId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSessionId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSessionId() => $_clearField(3);
+}
+
+class ListPluginSlashCommandsResponse extends $pb.GeneratedMessage {
+  factory ListPluginSlashCommandsResponse({
+    $core.Iterable<PluginSlashCommandDescriptor>? commands,
+  }) {
+    final result = ListPluginSlashCommandsResponse._();
+    if (commands != null) result.commands.addAll(commands);
+    return result;
+  }
+
+  ListPluginSlashCommandsResponse._();
+
+  factory ListPluginSlashCommandsResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListPluginSlashCommandsResponse()..mergeFromBuffer(data, registry);
+  factory ListPluginSlashCommandsResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListPluginSlashCommandsResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListPluginSlashCommandsResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ListPluginSlashCommandsResponse.$_createMessage)
+    ..pPM<PluginSlashCommandDescriptor>(1, _omitFieldNames ? '' : 'commands',
+        subBuilder: PluginSlashCommandDescriptor.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListPluginSlashCommandsResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListPluginSlashCommandsResponse copyWith(
+          void Function(ListPluginSlashCommandsResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as ListPluginSlashCommandsResponse))
+          as ListPluginSlashCommandsResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListPluginSlashCommandsResponse() / ListPluginSlashCommandsResponse.new instead')
+  static ListPluginSlashCommandsResponse create() =>
+      ListPluginSlashCommandsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ListPluginSlashCommandsResponse._();
+  @$core.override
+  ListPluginSlashCommandsResponse createEmptyInstance() =>
+      ListPluginSlashCommandsResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ListPluginSlashCommandsResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListPluginSlashCommandsResponse>(
+          ListPluginSlashCommandsResponse.$_createMessage);
+  static ListPluginSlashCommandsResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<PluginSlashCommandDescriptor> get commands => $_getList(0);
+}
+
+class InvokePluginSlashCommandRequest extends $pb.GeneratedMessage {
+  factory InvokePluginSlashCommandRequest({
+    $core.String? pluginId,
+    $core.String? workspaceRoot,
+    $core.String? projectId,
+    $core.String? sessionId,
+    $core.String? command,
+    $core.String? arguments,
+  }) {
+    final result = InvokePluginSlashCommandRequest._();
+    if (pluginId != null) result.pluginId = pluginId;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (projectId != null) result.projectId = projectId;
+    if (sessionId != null) result.sessionId = sessionId;
+    if (command != null) result.command = command;
+    if (arguments != null) result.arguments = arguments;
+    return result;
+  }
+
+  InvokePluginSlashCommandRequest._();
+
+  factory InvokePluginSlashCommandRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      InvokePluginSlashCommandRequest()..mergeFromBuffer(data, registry);
+  factory InvokePluginSlashCommandRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      InvokePluginSlashCommandRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'InvokePluginSlashCommandRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: InvokePluginSlashCommandRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(2, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(3, _omitFieldNames ? '' : 'projectId')
+    ..aOS(4, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(5, _omitFieldNames ? '' : 'command')
+    ..aOS(6, _omitFieldNames ? '' : 'arguments')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  InvokePluginSlashCommandRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  InvokePluginSlashCommandRequest copyWith(
+          void Function(InvokePluginSlashCommandRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as InvokePluginSlashCommandRequest))
+          as InvokePluginSlashCommandRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use InvokePluginSlashCommandRequest() / InvokePluginSlashCommandRequest.new instead')
+  static InvokePluginSlashCommandRequest create() =>
+      InvokePluginSlashCommandRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      InvokePluginSlashCommandRequest._();
+  @$core.override
+  InvokePluginSlashCommandRequest createEmptyInstance() =>
+      InvokePluginSlashCommandRequest._();
+  @$core.pragma('dart2js:noInline')
+  static InvokePluginSlashCommandRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<InvokePluginSlashCommandRequest>(
+          InvokePluginSlashCommandRequest.$_createMessage);
+  static InvokePluginSlashCommandRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get pluginId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pluginId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get workspaceRoot => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set workspaceRoot($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWorkspaceRoot() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWorkspaceRoot() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get projectId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set projectId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasProjectId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearProjectId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get sessionId => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set sessionId($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasSessionId() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearSessionId() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get command => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set command($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasCommand() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearCommand() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get arguments => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set arguments($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasArguments() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearArguments() => $_clearField(6);
+}
+
+class InvokePluginSlashCommandResponse extends $pb.GeneratedMessage {
+  factory InvokePluginSlashCommandResponse({
+    $core.bool? ok,
+    $core.String? outputMarkdown,
+    $core.String? composeQuote,
+    $core.String? errorMessage,
+    $core.String? errorReason,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>? errorMetadata,
+  }) {
+    final result = InvokePluginSlashCommandResponse._();
+    if (ok != null) result.ok = ok;
+    if (outputMarkdown != null) result.outputMarkdown = outputMarkdown;
+    if (composeQuote != null) result.composeQuote = composeQuote;
+    if (errorMessage != null) result.errorMessage = errorMessage;
+    if (errorReason != null) result.errorReason = errorReason;
+    if (errorMetadata != null) result.errorMetadata.addEntries(errorMetadata);
+    return result;
+  }
+
+  InvokePluginSlashCommandResponse._();
+
+  factory InvokePluginSlashCommandResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      InvokePluginSlashCommandResponse()..mergeFromBuffer(data, registry);
+  factory InvokePluginSlashCommandResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      InvokePluginSlashCommandResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'InvokePluginSlashCommandResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: InvokePluginSlashCommandResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'ok')
+    ..aOS(2, _omitFieldNames ? '' : 'outputMarkdown')
+    ..aOS(3, _omitFieldNames ? '' : 'composeQuote')
+    ..aOS(4, _omitFieldNames ? '' : 'errorMessage')
+    ..aOS(5, _omitFieldNames ? '' : 'errorReason')
+    ..m<$core.String, $core.String>(6, _omitFieldNames ? '' : 'errorMetadata',
+        entryClassName: 'InvokePluginSlashCommandResponse.ErrorMetadataEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('verdor.core.v1'))
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  InvokePluginSlashCommandResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  InvokePluginSlashCommandResponse copyWith(
+          void Function(InvokePluginSlashCommandResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as InvokePluginSlashCommandResponse))
+          as InvokePluginSlashCommandResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use InvokePluginSlashCommandResponse() / InvokePluginSlashCommandResponse.new instead')
+  static InvokePluginSlashCommandResponse create() =>
+      InvokePluginSlashCommandResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      InvokePluginSlashCommandResponse._();
+  @$core.override
+  InvokePluginSlashCommandResponse createEmptyInstance() =>
+      InvokePluginSlashCommandResponse._();
+  @$core.pragma('dart2js:noInline')
+  static InvokePluginSlashCommandResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<InvokePluginSlashCommandResponse>(
+          InvokePluginSlashCommandResponse.$_createMessage);
+  static InvokePluginSlashCommandResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get ok => $_getBF(0);
+  @$pb.TagNumber(1)
+  set ok($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOk() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOk() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get outputMarkdown => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set outputMarkdown($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasOutputMarkdown() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearOutputMarkdown() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get composeQuote => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set composeQuote($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasComposeQuote() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearComposeQuote() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get errorMessage => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set errorMessage($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasErrorMessage() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearErrorMessage() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get errorReason => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set errorReason($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasErrorReason() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearErrorReason() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $pb.PbMap<$core.String, $core.String> get errorMetadata => $_getMap(5);
+}
+
+class PluginMentionCandidateItem extends $pb.GeneratedMessage {
+  factory PluginMentionCandidateItem({
+    $core.String? pluginId,
+    $core.String? pluginDisplayName,
+    $core.String? id,
+    $core.String? label,
+    $core.String? subtitle,
+    $core.String? insertToken,
+    $core.String? icon,
+  }) {
+    final result = PluginMentionCandidateItem._();
+    if (pluginId != null) result.pluginId = pluginId;
+    if (pluginDisplayName != null) result.pluginDisplayName = pluginDisplayName;
+    if (id != null) result.id = id;
+    if (label != null) result.label = label;
+    if (subtitle != null) result.subtitle = subtitle;
+    if (insertToken != null) result.insertToken = insertToken;
+    if (icon != null) result.icon = icon;
+    return result;
+  }
+
+  PluginMentionCandidateItem._();
+
+  factory PluginMentionCandidateItem.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginMentionCandidateItem()..mergeFromBuffer(data, registry);
+  factory PluginMentionCandidateItem.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginMentionCandidateItem()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginMentionCandidateItem',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginMentionCandidateItem.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(2, _omitFieldNames ? '' : 'pluginDisplayName')
+    ..aOS(3, _omitFieldNames ? '' : 'id')
+    ..aOS(4, _omitFieldNames ? '' : 'label')
+    ..aOS(5, _omitFieldNames ? '' : 'subtitle')
+    ..aOS(6, _omitFieldNames ? '' : 'insertToken')
+    ..aOS(7, _omitFieldNames ? '' : 'icon')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginMentionCandidateItem clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginMentionCandidateItem copyWith(
+          void Function(PluginMentionCandidateItem) updates) =>
+      super.copyWith(
+              (message) => updates(message as PluginMentionCandidateItem))
+          as PluginMentionCandidateItem;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginMentionCandidateItem() / PluginMentionCandidateItem.new instead')
+  static PluginMentionCandidateItem create() => PluginMentionCandidateItem._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      PluginMentionCandidateItem._();
+  @$core.override
+  PluginMentionCandidateItem createEmptyInstance() =>
+      PluginMentionCandidateItem._();
+  @$core.pragma('dart2js:noInline')
+  static PluginMentionCandidateItem getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginMentionCandidateItem>(
+          PluginMentionCandidateItem.$_createMessage);
+  static PluginMentionCandidateItem? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get pluginId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pluginId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get pluginDisplayName => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set pluginDisplayName($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPluginDisplayName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPluginDisplayName() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get id => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set id($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get label => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set label($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasLabel() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearLabel() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get subtitle => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set subtitle($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSubtitle() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSubtitle() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get insertToken => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set insertToken($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasInsertToken() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearInsertToken() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get icon => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set icon($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasIcon() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearIcon() => $_clearField(7);
+}
+
+class CompletePluginMentionRequest extends $pb.GeneratedMessage {
+  factory CompletePluginMentionRequest({
+    $core.String? workspaceRoot,
+    $core.String? projectId,
+    $core.String? sessionId,
+    $core.String? query,
+    $core.int? limit,
+  }) {
+    final result = CompletePluginMentionRequest._();
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (projectId != null) result.projectId = projectId;
+    if (sessionId != null) result.sessionId = sessionId;
+    if (query != null) result.query = query;
+    if (limit != null) result.limit = limit;
+    return result;
+  }
+
+  CompletePluginMentionRequest._();
+
+  factory CompletePluginMentionRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CompletePluginMentionRequest()..mergeFromBuffer(data, registry);
+  factory CompletePluginMentionRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CompletePluginMentionRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CompletePluginMentionRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: CompletePluginMentionRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(2, _omitFieldNames ? '' : 'projectId')
+    ..aOS(3, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(4, _omitFieldNames ? '' : 'query')
+    ..aI(5, _omitFieldNames ? '' : 'limit', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CompletePluginMentionRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CompletePluginMentionRequest copyWith(
+          void Function(CompletePluginMentionRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as CompletePluginMentionRequest))
+          as CompletePluginMentionRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CompletePluginMentionRequest() / CompletePluginMentionRequest.new instead')
+  static CompletePluginMentionRequest create() =>
+      CompletePluginMentionRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      CompletePluginMentionRequest._();
+  @$core.override
+  CompletePluginMentionRequest createEmptyInstance() =>
+      CompletePluginMentionRequest._();
+  @$core.pragma('dart2js:noInline')
+  static CompletePluginMentionRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CompletePluginMentionRequest>(
+          CompletePluginMentionRequest.$_createMessage);
+  static CompletePluginMentionRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get workspaceRoot => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set workspaceRoot($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWorkspaceRoot() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWorkspaceRoot() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get projectId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set projectId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasProjectId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearProjectId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get sessionId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set sessionId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSessionId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSessionId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get query => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set query($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasQuery() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearQuery() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get limit => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set limit($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasLimit() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearLimit() => $_clearField(5);
+}
+
+class CompletePluginMentionResponse extends $pb.GeneratedMessage {
+  factory CompletePluginMentionResponse({
+    $core.Iterable<PluginMentionCandidateItem>? candidates,
+  }) {
+    final result = CompletePluginMentionResponse._();
+    if (candidates != null) result.candidates.addAll(candidates);
+    return result;
+  }
+
+  CompletePluginMentionResponse._();
+
+  factory CompletePluginMentionResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CompletePluginMentionResponse()..mergeFromBuffer(data, registry);
+  factory CompletePluginMentionResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CompletePluginMentionResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CompletePluginMentionResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: CompletePluginMentionResponse.$_createMessage)
+    ..pPM<PluginMentionCandidateItem>(1, _omitFieldNames ? '' : 'candidates',
+        subBuilder: PluginMentionCandidateItem.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CompletePluginMentionResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CompletePluginMentionResponse copyWith(
+          void Function(CompletePluginMentionResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as CompletePluginMentionResponse))
+          as CompletePluginMentionResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CompletePluginMentionResponse() / CompletePluginMentionResponse.new instead')
+  static CompletePluginMentionResponse create() =>
+      CompletePluginMentionResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      CompletePluginMentionResponse._();
+  @$core.override
+  CompletePluginMentionResponse createEmptyInstance() =>
+      CompletePluginMentionResponse._();
+  @$core.pragma('dart2js:noInline')
+  static CompletePluginMentionResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CompletePluginMentionResponse>(
+          CompletePluginMentionResponse.$_createMessage);
+  static CompletePluginMentionResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<PluginMentionCandidateItem> get candidates => $_getList(0);
+}
+
+class ResolvePluginMentionRequest extends $pb.GeneratedMessage {
+  factory ResolvePluginMentionRequest({
+    $core.String? pluginId,
+    $core.String? workspaceRoot,
+    $core.String? projectId,
+    $core.String? sessionId,
+    $core.String? mentionId,
+    $core.String? insertToken,
+  }) {
+    final result = ResolvePluginMentionRequest._();
+    if (pluginId != null) result.pluginId = pluginId;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (projectId != null) result.projectId = projectId;
+    if (sessionId != null) result.sessionId = sessionId;
+    if (mentionId != null) result.mentionId = mentionId;
+    if (insertToken != null) result.insertToken = insertToken;
+    return result;
+  }
+
+  ResolvePluginMentionRequest._();
+
+  factory ResolvePluginMentionRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ResolvePluginMentionRequest()..mergeFromBuffer(data, registry);
+  factory ResolvePluginMentionRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ResolvePluginMentionRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ResolvePluginMentionRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ResolvePluginMentionRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(2, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(3, _omitFieldNames ? '' : 'projectId')
+    ..aOS(4, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(5, _omitFieldNames ? '' : 'mentionId')
+    ..aOS(6, _omitFieldNames ? '' : 'insertToken')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ResolvePluginMentionRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ResolvePluginMentionRequest copyWith(
+          void Function(ResolvePluginMentionRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as ResolvePluginMentionRequest))
+          as ResolvePluginMentionRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ResolvePluginMentionRequest() / ResolvePluginMentionRequest.new instead')
+  static ResolvePluginMentionRequest create() =>
+      ResolvePluginMentionRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ResolvePluginMentionRequest._();
+  @$core.override
+  ResolvePluginMentionRequest createEmptyInstance() =>
+      ResolvePluginMentionRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ResolvePluginMentionRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ResolvePluginMentionRequest>(
+          ResolvePluginMentionRequest.$_createMessage);
+  static ResolvePluginMentionRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get pluginId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pluginId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get workspaceRoot => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set workspaceRoot($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWorkspaceRoot() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWorkspaceRoot() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get projectId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set projectId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasProjectId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearProjectId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get sessionId => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set sessionId($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasSessionId() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearSessionId() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get mentionId => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set mentionId($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasMentionId() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearMentionId() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get insertToken => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set insertToken($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasInsertToken() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearInsertToken() => $_clearField(6);
+}
+
+class ResolvePluginMentionResponse extends $pb.GeneratedMessage {
+  factory ResolvePluginMentionResponse({
+    $core.bool? ok,
+    $core.String? title,
+    $core.String? previewMarkdown,
+    $core.String? resolvedContext,
+    $core.String? errorMessage,
+  }) {
+    final result = ResolvePluginMentionResponse._();
+    if (ok != null) result.ok = ok;
+    if (title != null) result.title = title;
+    if (previewMarkdown != null) result.previewMarkdown = previewMarkdown;
+    if (resolvedContext != null) result.resolvedContext = resolvedContext;
+    if (errorMessage != null) result.errorMessage = errorMessage;
+    return result;
+  }
+
+  ResolvePluginMentionResponse._();
+
+  factory ResolvePluginMentionResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ResolvePluginMentionResponse()..mergeFromBuffer(data, registry);
+  factory ResolvePluginMentionResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ResolvePluginMentionResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ResolvePluginMentionResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ResolvePluginMentionResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'ok')
+    ..aOS(2, _omitFieldNames ? '' : 'title')
+    ..aOS(3, _omitFieldNames ? '' : 'previewMarkdown')
+    ..aOS(4, _omitFieldNames ? '' : 'resolvedContext')
+    ..aOS(5, _omitFieldNames ? '' : 'errorMessage')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ResolvePluginMentionResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ResolvePluginMentionResponse copyWith(
+          void Function(ResolvePluginMentionResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as ResolvePluginMentionResponse))
+          as ResolvePluginMentionResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ResolvePluginMentionResponse() / ResolvePluginMentionResponse.new instead')
+  static ResolvePluginMentionResponse create() =>
+      ResolvePluginMentionResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ResolvePluginMentionResponse._();
+  @$core.override
+  ResolvePluginMentionResponse createEmptyInstance() =>
+      ResolvePluginMentionResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ResolvePluginMentionResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ResolvePluginMentionResponse>(
+          ResolvePluginMentionResponse.$_createMessage);
+  static ResolvePluginMentionResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get ok => $_getBF(0);
+  @$pb.TagNumber(1)
+  set ok($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOk() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOk() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get title => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set title($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTitle() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTitle() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get previewMarkdown => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set previewMarkdown($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasPreviewMarkdown() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearPreviewMarkdown() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get resolvedContext => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set resolvedContext($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasResolvedContext() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearResolvedContext() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get errorMessage => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set errorMessage($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasErrorMessage() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearErrorMessage() => $_clearField(5);
+}
+
+class SuggestPluginCommitMessageRequest extends $pb.GeneratedMessage {
+  factory SuggestPluginCommitMessageRequest({
+    $core.String? pluginId,
+    $core.String? workspaceRoot,
+    $core.String? projectId,
+    $core.String? mountId,
+    $core.String? locale,
+  }) {
+    final result = SuggestPluginCommitMessageRequest._();
+    if (pluginId != null) result.pluginId = pluginId;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (projectId != null) result.projectId = projectId;
+    if (mountId != null) result.mountId = mountId;
+    if (locale != null) result.locale = locale;
+    return result;
+  }
+
+  SuggestPluginCommitMessageRequest._();
+
+  factory SuggestPluginCommitMessageRequest.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SuggestPluginCommitMessageRequest()..mergeFromBuffer(data, registry);
+  factory SuggestPluginCommitMessageRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SuggestPluginCommitMessageRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SuggestPluginCommitMessageRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SuggestPluginCommitMessageRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(2, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(3, _omitFieldNames ? '' : 'projectId')
+    ..aOS(4, _omitFieldNames ? '' : 'mountId')
+    ..aOS(5, _omitFieldNames ? '' : 'locale')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SuggestPluginCommitMessageRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SuggestPluginCommitMessageRequest copyWith(
+          void Function(SuggestPluginCommitMessageRequest) updates) =>
+      super.copyWith((message) =>
+              updates(message as SuggestPluginCommitMessageRequest))
+          as SuggestPluginCommitMessageRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SuggestPluginCommitMessageRequest() / SuggestPluginCommitMessageRequest.new instead')
+  static SuggestPluginCommitMessageRequest create() =>
+      SuggestPluginCommitMessageRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SuggestPluginCommitMessageRequest._();
+  @$core.override
+  SuggestPluginCommitMessageRequest createEmptyInstance() =>
+      SuggestPluginCommitMessageRequest._();
+  @$core.pragma('dart2js:noInline')
+  static SuggestPluginCommitMessageRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SuggestPluginCommitMessageRequest>(
+          SuggestPluginCommitMessageRequest.$_createMessage);
+  static SuggestPluginCommitMessageRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get pluginId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pluginId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get workspaceRoot => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set workspaceRoot($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWorkspaceRoot() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWorkspaceRoot() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get projectId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set projectId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasProjectId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearProjectId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get mountId => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set mountId($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasMountId() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearMountId() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get locale => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set locale($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasLocale() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearLocale() => $_clearField(5);
+}
+
+class SuggestPluginCommitMessageResponse extends $pb.GeneratedMessage {
+  factory SuggestPluginCommitMessageResponse({
+    $core.bool? ok,
+    $core.String? pluginId,
+    $core.String? subject,
+    $core.String? body,
+    $core.String? errorMessage,
+  }) {
+    final result = SuggestPluginCommitMessageResponse._();
+    if (ok != null) result.ok = ok;
+    if (pluginId != null) result.pluginId = pluginId;
+    if (subject != null) result.subject = subject;
+    if (body != null) result.body = body;
+    if (errorMessage != null) result.errorMessage = errorMessage;
+    return result;
+  }
+
+  SuggestPluginCommitMessageResponse._();
+
+  factory SuggestPluginCommitMessageResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SuggestPluginCommitMessageResponse()..mergeFromBuffer(data, registry);
+  factory SuggestPluginCommitMessageResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SuggestPluginCommitMessageResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SuggestPluginCommitMessageResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SuggestPluginCommitMessageResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'ok')
+    ..aOS(2, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(3, _omitFieldNames ? '' : 'subject')
+    ..aOS(4, _omitFieldNames ? '' : 'body')
+    ..aOS(5, _omitFieldNames ? '' : 'errorMessage')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SuggestPluginCommitMessageResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SuggestPluginCommitMessageResponse copyWith(
+          void Function(SuggestPluginCommitMessageResponse) updates) =>
+      super.copyWith((message) =>
+              updates(message as SuggestPluginCommitMessageResponse))
+          as SuggestPluginCommitMessageResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SuggestPluginCommitMessageResponse() / SuggestPluginCommitMessageResponse.new instead')
+  static SuggestPluginCommitMessageResponse create() =>
+      SuggestPluginCommitMessageResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SuggestPluginCommitMessageResponse._();
+  @$core.override
+  SuggestPluginCommitMessageResponse createEmptyInstance() =>
+      SuggestPluginCommitMessageResponse._();
+  @$core.pragma('dart2js:noInline')
+  static SuggestPluginCommitMessageResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SuggestPluginCommitMessageResponse>(
+          SuggestPluginCommitMessageResponse.$_createMessage);
+  static SuggestPluginCommitMessageResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get ok => $_getBF(0);
+  @$pb.TagNumber(1)
+  set ok($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOk() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOk() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get pluginId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set pluginId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPluginId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPluginId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get subject => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set subject($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSubject() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSubject() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get body => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set body($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasBody() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearBody() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get errorMessage => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set errorMessage($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasErrorMessage() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearErrorMessage() => $_clearField(5);
+}
+
+class GetPluginSecretStatusRequest extends $pb.GeneratedMessage {
+  factory GetPluginSecretStatusRequest({
+    $core.String? pluginId,
+    $core.String? workspaceRoot,
+  }) {
+    final result = GetPluginSecretStatusRequest._();
+    if (pluginId != null) result.pluginId = pluginId;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    return result;
+  }
+
+  GetPluginSecretStatusRequest._();
+
+  factory GetPluginSecretStatusRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetPluginSecretStatusRequest()..mergeFromBuffer(data, registry);
+  factory GetPluginSecretStatusRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetPluginSecretStatusRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetPluginSecretStatusRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetPluginSecretStatusRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(2, _omitFieldNames ? '' : 'workspaceRoot')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetPluginSecretStatusRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetPluginSecretStatusRequest copyWith(
+          void Function(GetPluginSecretStatusRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as GetPluginSecretStatusRequest))
+          as GetPluginSecretStatusRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetPluginSecretStatusRequest() / GetPluginSecretStatusRequest.new instead')
+  static GetPluginSecretStatusRequest create() =>
+      GetPluginSecretStatusRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetPluginSecretStatusRequest._();
+  @$core.override
+  GetPluginSecretStatusRequest createEmptyInstance() =>
+      GetPluginSecretStatusRequest._();
+  @$core.pragma('dart2js:noInline')
+  static GetPluginSecretStatusRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetPluginSecretStatusRequest>(
+          GetPluginSecretStatusRequest.$_createMessage);
+  static GetPluginSecretStatusRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get pluginId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pluginId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get workspaceRoot => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set workspaceRoot($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWorkspaceRoot() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWorkspaceRoot() => $_clearField(2);
+}
+
+class PluginSecretKeyStatus extends $pb.GeneratedMessage {
+  factory PluginSecretKeyStatus({
+    $core.String? key,
+    $core.bool? configured,
+    $fixnum.Int64? updatedUnixMs,
+  }) {
+    final result = PluginSecretKeyStatus._();
+    if (key != null) result.key = key;
+    if (configured != null) result.configured = configured;
+    if (updatedUnixMs != null) result.updatedUnixMs = updatedUnixMs;
+    return result;
+  }
+
+  PluginSecretKeyStatus._();
+
+  factory PluginSecretKeyStatus.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginSecretKeyStatus()..mergeFromBuffer(data, registry);
+  factory PluginSecretKeyStatus.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginSecretKeyStatus()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginSecretKeyStatus',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginSecretKeyStatus.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'key')
+    ..aOB(2, _omitFieldNames ? '' : 'configured')
+    ..aInt64(3, _omitFieldNames ? '' : 'updatedUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginSecretKeyStatus clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginSecretKeyStatus copyWith(
+          void Function(PluginSecretKeyStatus) updates) =>
+      super.copyWith((message) => updates(message as PluginSecretKeyStatus))
+          as PluginSecretKeyStatus;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginSecretKeyStatus() / PluginSecretKeyStatus.new instead')
+  static PluginSecretKeyStatus create() => PluginSecretKeyStatus._();
+  static $pb.GeneratedMessage $_createMessage() => PluginSecretKeyStatus._();
+  @$core.override
+  PluginSecretKeyStatus createEmptyInstance() => PluginSecretKeyStatus._();
+  @$core.pragma('dart2js:noInline')
+  static PluginSecretKeyStatus getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginSecretKeyStatus>(
+          PluginSecretKeyStatus.$_createMessage);
+  static PluginSecretKeyStatus? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get key => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set key($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasKey() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearKey() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get configured => $_getBF(1);
+  @$pb.TagNumber(2)
+  set configured($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasConfigured() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearConfigured() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get updatedUnixMs => $_getI64(2);
+  @$pb.TagNumber(3)
+  set updatedUnixMs($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasUpdatedUnixMs() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearUpdatedUnixMs() => $_clearField(3);
+}
+
+class GetPluginSecretStatusResponse extends $pb.GeneratedMessage {
+  factory GetPluginSecretStatusResponse({
+    $core.Iterable<PluginSecretKeyStatus>? keys,
+  }) {
+    final result = GetPluginSecretStatusResponse._();
+    if (keys != null) result.keys.addAll(keys);
+    return result;
+  }
+
+  GetPluginSecretStatusResponse._();
+
+  factory GetPluginSecretStatusResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetPluginSecretStatusResponse()..mergeFromBuffer(data, registry);
+  factory GetPluginSecretStatusResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetPluginSecretStatusResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetPluginSecretStatusResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetPluginSecretStatusResponse.$_createMessage)
+    ..pPM<PluginSecretKeyStatus>(1, _omitFieldNames ? '' : 'keys',
+        subBuilder: PluginSecretKeyStatus.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetPluginSecretStatusResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetPluginSecretStatusResponse copyWith(
+          void Function(GetPluginSecretStatusResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as GetPluginSecretStatusResponse))
+          as GetPluginSecretStatusResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetPluginSecretStatusResponse() / GetPluginSecretStatusResponse.new instead')
+  static GetPluginSecretStatusResponse create() =>
+      GetPluginSecretStatusResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetPluginSecretStatusResponse._();
+  @$core.override
+  GetPluginSecretStatusResponse createEmptyInstance() =>
+      GetPluginSecretStatusResponse._();
+  @$core.pragma('dart2js:noInline')
+  static GetPluginSecretStatusResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetPluginSecretStatusResponse>(
+          GetPluginSecretStatusResponse.$_createMessage);
+  static GetPluginSecretStatusResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<PluginSecretKeyStatus> get keys => $_getList(0);
+}
+
+class SetPluginSecretsRequest extends $pb.GeneratedMessage {
+  factory SetPluginSecretsRequest({
+    $core.String? pluginId,
+    $core.String? workspaceRoot,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>? setValues,
+    $core.Iterable<$core.String>? deleteKeys,
+  }) {
+    final result = SetPluginSecretsRequest._();
+    if (pluginId != null) result.pluginId = pluginId;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (setValues != null) result.setValues.addEntries(setValues);
+    if (deleteKeys != null) result.deleteKeys.addAll(deleteKeys);
+    return result;
+  }
+
+  SetPluginSecretsRequest._();
+
+  factory SetPluginSecretsRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SetPluginSecretsRequest()..mergeFromBuffer(data, registry);
+  factory SetPluginSecretsRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SetPluginSecretsRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SetPluginSecretsRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SetPluginSecretsRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(2, _omitFieldNames ? '' : 'workspaceRoot')
+    ..m<$core.String, $core.String>(3, _omitFieldNames ? '' : 'setValues',
+        entryClassName: 'SetPluginSecretsRequest.SetValuesEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('verdor.core.v1'))
+    ..pPS(4, _omitFieldNames ? '' : 'deleteKeys')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetPluginSecretsRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetPluginSecretsRequest copyWith(
+          void Function(SetPluginSecretsRequest) updates) =>
+      super.copyWith((message) => updates(message as SetPluginSecretsRequest))
+          as SetPluginSecretsRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SetPluginSecretsRequest() / SetPluginSecretsRequest.new instead')
+  static SetPluginSecretsRequest create() => SetPluginSecretsRequest._();
+  static $pb.GeneratedMessage $_createMessage() => SetPluginSecretsRequest._();
+  @$core.override
+  SetPluginSecretsRequest createEmptyInstance() => SetPluginSecretsRequest._();
+  @$core.pragma('dart2js:noInline')
+  static SetPluginSecretsRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SetPluginSecretsRequest>(
+          SetPluginSecretsRequest.$_createMessage);
+  static SetPluginSecretsRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get pluginId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pluginId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get workspaceRoot => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set workspaceRoot($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWorkspaceRoot() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWorkspaceRoot() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $pb.PbMap<$core.String, $core.String> get setValues => $_getMap(2);
+
+  @$pb.TagNumber(4)
+  $pb.PbList<$core.String> get deleteKeys => $_getList(3);
+}
+
+class SetPluginSecretsResponse extends $pb.GeneratedMessage {
+  factory SetPluginSecretsResponse({
+    $core.Iterable<PluginSecretKeyStatus>? keys,
+  }) {
+    final result = SetPluginSecretsResponse._();
+    if (keys != null) result.keys.addAll(keys);
+    return result;
+  }
+
+  SetPluginSecretsResponse._();
+
+  factory SetPluginSecretsResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SetPluginSecretsResponse()..mergeFromBuffer(data, registry);
+  factory SetPluginSecretsResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SetPluginSecretsResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SetPluginSecretsResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SetPluginSecretsResponse.$_createMessage)
+    ..pPM<PluginSecretKeyStatus>(1, _omitFieldNames ? '' : 'keys',
+        subBuilder: PluginSecretKeyStatus.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetPluginSecretsResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetPluginSecretsResponse copyWith(
+          void Function(SetPluginSecretsResponse) updates) =>
+      super.copyWith((message) => updates(message as SetPluginSecretsResponse))
+          as SetPluginSecretsResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SetPluginSecretsResponse() / SetPluginSecretsResponse.new instead')
+  static SetPluginSecretsResponse create() => SetPluginSecretsResponse._();
+  static $pb.GeneratedMessage $_createMessage() => SetPluginSecretsResponse._();
+  @$core.override
+  SetPluginSecretsResponse createEmptyInstance() =>
+      SetPluginSecretsResponse._();
+  @$core.pragma('dart2js:noInline')
+  static SetPluginSecretsResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SetPluginSecretsResponse>(
+          SetPluginSecretsResponse.$_createMessage);
+  static SetPluginSecretsResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<PluginSecretKeyStatus> get keys => $_getList(0);
 }
 
 const $core.bool _omitFieldNames =

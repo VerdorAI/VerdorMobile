@@ -16,15 +16,22 @@ service WorkspaceService {
   rpc ListSkills(ListSkillsRequest) returns (ListSkillsResponse);
   rpc UpdateSessionSkills(UpdateSessionSkillsRequest) returns (UpdateSessionSkillsResponse);
   rpc ReadSkillContent(ReadSkillContentRequest) returns (ReadSkillContentResponse);
+  rpc ScanLocalSkills(ScanLocalSkillsRequest) returns (ScanLocalSkillsResponse);
+  rpc ImportSkill(ImportSkillRequest) returns (ImportSkillResponse);
   rpc ListCommands(ListCommandsRequest) returns (ListCommandsResponse);
   rpc GetFileDiff(GetFileDiffRequest) returns (GetFileDiffResponse);
   rpc StageWorkspaceFiles(StageWorkspaceFilesRequest) returns (StageWorkspaceFilesResponse);
   rpc DiscardWorkspaceFiles(DiscardWorkspaceFilesRequest) returns (DiscardWorkspaceFilesResponse);
   rpc CommitWorkspaceChanges(CommitWorkspaceChangesRequest) returns (CommitWorkspaceChangesResponse);
+  rpc SuggestCommitMessage(SuggestCommitMessageRequest) returns (SuggestCommitMessageResponse);
   rpc ListDirectory(ListDirectoryRequest) returns (ListDirectoryResponse);
   rpc ReadWorkspaceFile(ReadWorkspaceFileRequest) returns (ReadWorkspaceFileResponse);
+  rpc WriteWorkspaceFile(WriteWorkspaceFileRequest) returns (WriteWorkspaceFileResponse);
   rpc ReadExternalFile(ReadExternalFileRequest) returns (ReadExternalFileResponse);
   rpc WatchWorkspaceDirs(WatchWorkspaceDirsRequest) returns (WatchWorkspaceDirsResponse);
+  rpc ListGitCommits(ListGitCommitsRequest) returns (ListGitCommitsResponse);
+  rpc GetGitCommitDetail(GetGitCommitDetailRequest) returns (GetGitCommitDetailResponse);
+  rpc GetGitCommitFileDiff(GetGitCommitFileDiffRequest) returns (GetFileDiffResponse);
 }
 
 message MentionCandidate {
@@ -63,6 +70,12 @@ message GetGitStatusRequest {
   string workspace_root = 1;
 }
 
+message GitUnpushedCommit {
+  string hash = 1;
+  string short_hash = 2;
+  string summary = 3;
+}
+
 message GetGitStatusResponse {
   bool is_git_repo = 1;
   string branch = 2;
@@ -71,6 +84,7 @@ message GetGitStatusResponse {
   int32 ahead = 5;
   int32 behind = 6;
   repeated GitFileChange changes = 7;
+  repeated GitUnpushedCommit unpushed_commits = 8;
 }
 
 message WorktreeInfo {
@@ -160,6 +174,39 @@ message ReadSkillContentResponse {
   string source_plugin_id = 6;
   string source_market_id = 7;
   string path = 8;
+}
+
+message ScanLocalSkillsRequest {
+  string workspace_root = 1;
+}
+
+message LocalSkillCandidate {
+  string slug = 1;
+  string name = 2;
+  string description = 3;
+  string source_path = 4;
+  string source_origin = 5; // "agents" | "claude" | "codex" | "workspace"
+  bool already_managed = 6;
+  bool has_references = 7;
+}
+
+message ScanLocalSkillsResponse {
+  repeated LocalSkillCandidate candidates = 1;
+}
+
+message ImportSkillRequest {
+  string source_kind = 1; // "git" | "local"
+  string source_uri = 2;
+  string target_scope = 3; // "global" | "workspace"
+  string workspace_root = 4;
+  bool overwrite = 5;
+  string slug = 6;
+}
+
+message ImportSkillResponse {
+  SkillInfo skill = 1;
+  string installed_path = 2;
+  bool overwritten = 3;
 }
 
 message ListCommandsRequest {
@@ -264,6 +311,29 @@ message ReadWorkspaceFileResponse {
   string sha256 = 7;
 }
 
+message WriteWorkspaceFileRequest {
+  string workspace_root = 1;
+  string relative_path = 2;
+  string text_content = 3;
+  // Optional optimistic concurrency guard: when non-empty, must match current file sha256.
+  // Empty string is only allowed for creating a new file when create_if_missing=true, or force_overwrite=true.
+  string expected_sha256 = 4;
+  // When true and expected_sha256 is empty, allow atomically creating a missing file inside workspace_root.
+  bool create_if_missing = 5;
+  // When true, bypass expected_sha256 conflict rejection and overwrite the target regular file.
+  bool force_overwrite = 6;
+}
+
+message WriteWorkspaceFileResponse {
+  uint64 total_bytes = 1;
+  string sha256 = 2;
+  int64 mod_time_unix_ms = 3;
+  bool conflict = 4;
+  // Populated when conflict=true so the client can render latest-disk vs local-draft diff.
+  string latest_text_content = 5;
+  string latest_sha256 = 6;
+}
+
 message ReadExternalFileRequest {
   string path = 1;
   uint32 offset_bytes = 2;
@@ -286,6 +356,9 @@ message WatchWorkspaceDirsRequest {
   string workspace_root = 1;
   repeated string relative_dirs = 2;
   bool include_git_dir = 3;
+  string subscription_id = 4;
+  string client_instance_id = 5;
+  uint64 subscription_revision = 6;
 }
 
 message WatchWorkspaceDirsResponse {
@@ -293,4 +366,106 @@ message WatchWorkspaceDirsResponse {
   bool truncated = 2;
   // Canonical root used by WorkspaceFsChangedNotice and workspace-scoped tasks.
   string workspace_root = 3;
+}
+
+message SuggestCommitMessageRequest {
+  string workspace_root = 1;
+  string project_id = 2;
+  string mount_id = 3;
+  string locale = 4;
+  string prefer_source = 5;
+}
+
+message SuggestCommitMessageResponse {
+  bool ok = 1;
+  string source = 2;
+  string provider_label = 3;
+  string subject = 4;
+  string body = 5;
+  string error_message = 6;
+}
+
+// -----------------------------------------------------------------------------
+// Read-Only Git Commit History Graph (design/0070)
+// -----------------------------------------------------------------------------
+
+enum GitCommitSortOrder {
+  GIT_COMMIT_SORT_ORDER_UNSPECIFIED = 0;
+  GIT_COMMIT_SORT_ORDER_TOPO = 1;
+  GIT_COMMIT_SORT_ORDER_DATE = 2;
+}
+
+message GitRefDecoration {
+  string name = 1;
+  string full_ref = 2;
+  string kind = 3; // "head" | "branch" | "remote" | "tag"
+  bool is_current = 4;
+}
+
+message GitCommitSummary {
+  string hash = 1;
+  string short_hash = 2;
+  repeated string parent_hashes = 3;
+  string subject = 4;
+  string author_name = 5;
+  string author_email = 6;
+  int64 author_time_unix = 7;
+  repeated GitRefDecoration refs = 8;
+  bool is_head = 9;
+}
+
+message ListGitCommitsRequest {
+  string workspace_root = 1;
+  string ref_filter = 2;
+  string search_query = 3;
+  uint32 page_size = 4;
+  uint32 skip = 5;
+  GitCommitSortOrder sort_order = 6;
+}
+
+message ListGitCommitsResponse {
+  bool is_git_repo = 1;
+  string head_commit = 2;
+  string current_branch = 3;
+  repeated GitCommitSummary commits = 4;
+  bool has_more = 5;
+  uint32 next_skip = 6;
+  bool is_shallow = 7;
+  repeated GitRefDecoration available_refs = 8;
+}
+
+message GitCommitFileChange {
+  string path = 1;
+  string old_path = 2;
+  string status = 3; // "A" | "M" | "D" | "R" | "C" | "T"
+  uint32 additions = 4;
+  uint32 deletions = 5;
+  bool has_stats = 6;
+  bool is_binary = 7;
+}
+
+message GetGitCommitDetailRequest {
+  string workspace_root = 1;
+  string commit_hash = 2;
+  uint32 parent_index = 3;
+}
+
+message GetGitCommitDetailResponse {
+  GitCommitSummary commit = 1;
+  string body = 2;
+  string committer_name = 3;
+  string committer_email = 4;
+  int64 committer_time_unix = 5;
+  repeated GitCommitFileChange files = 6;
+  bool files_truncated = 7;
+}
+
+message GetGitCommitFileDiffRequest {
+  string workspace_root = 1;
+  string commit_hash = 2;
+  string relative_path = 3;
+  uint32 parent_index = 4;
+  uint32 context_lines = 5;
+  uint32 max_bytes = 6;
+  string old_relative_path = 7;
 }

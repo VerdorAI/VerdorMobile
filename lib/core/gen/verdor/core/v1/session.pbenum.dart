@@ -100,6 +100,236 @@ class BootstrapStepStatus extends $pb.ProtobufEnum {
   const BootstrapStepStatus._(super.value, super.name);
 }
 
+class SessionRecapState extends $pb.ProtobufEnum {
+  static const SessionRecapState SESSION_RECAP_STATE_UNSPECIFIED =
+      SessionRecapState._(
+          0, _omitEnumNames ? '' : 'SESSION_RECAP_STATE_UNSPECIFIED');
+  static const SessionRecapState SESSION_RECAP_STATE_IDLE =
+      SessionRecapState._(1, _omitEnumNames ? '' : 'SESSION_RECAP_STATE_IDLE');
+  static const SessionRecapState SESSION_RECAP_STATE_SCHEDULED =
+      SessionRecapState._(
+          2, _omitEnumNames ? '' : 'SESSION_RECAP_STATE_SCHEDULED');
+  static const SessionRecapState SESSION_RECAP_STATE_GENERATING =
+      SessionRecapState._(
+          3, _omitEnumNames ? '' : 'SESSION_RECAP_STATE_GENERATING');
+  static const SessionRecapState SESSION_RECAP_STATE_READY =
+      SessionRecapState._(4, _omitEnumNames ? '' : 'SESSION_RECAP_STATE_READY');
+  static const SessionRecapState SESSION_RECAP_STATE_FAILED =
+      SessionRecapState._(
+          5, _omitEnumNames ? '' : 'SESSION_RECAP_STATE_FAILED');
+
+  static const $core.List<SessionRecapState> values = <SessionRecapState>[
+    SESSION_RECAP_STATE_UNSPECIFIED,
+    SESSION_RECAP_STATE_IDLE,
+    SESSION_RECAP_STATE_SCHEDULED,
+    SESSION_RECAP_STATE_GENERATING,
+    SESSION_RECAP_STATE_READY,
+    SESSION_RECAP_STATE_FAILED,
+  ];
+
+  static final $core.List<SessionRecapState?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 5);
+  static SessionRecapState? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const SessionRecapState._(super.value, super.name);
+}
+
+class HarnessRuntimeState extends $pb.ProtobufEnum {
+  static const HarnessRuntimeState HARNESS_RUNTIME_STATE_UNSPECIFIED =
+      HarnessRuntimeState._(
+          0, _omitEnumNames ? '' : 'HARNESS_RUNTIME_STATE_UNSPECIFIED');
+  static const HarnessRuntimeState HARNESS_RUNTIME_STATE_DORMANT =
+      HarnessRuntimeState._(
+          1, _omitEnumNames ? '' : 'HARNESS_RUNTIME_STATE_DORMANT');
+  static const HarnessRuntimeState HARNESS_RUNTIME_STATE_WAKING =
+      HarnessRuntimeState._(
+          2, _omitEnumNames ? '' : 'HARNESS_RUNTIME_STATE_WAKING');
+  static const HarnessRuntimeState HARNESS_RUNTIME_STATE_ACTIVE =
+      HarnessRuntimeState._(
+          3, _omitEnumNames ? '' : 'HARNESS_RUNTIME_STATE_ACTIVE');
+  static const HarnessRuntimeState HARNESS_RUNTIME_STATE_REOPENING =
+      HarnessRuntimeState._(
+          4, _omitEnumNames ? '' : 'HARNESS_RUNTIME_STATE_REOPENING');
+
+  static const $core.List<HarnessRuntimeState> values = <HarnessRuntimeState>[
+    HARNESS_RUNTIME_STATE_UNSPECIFIED,
+    HARNESS_RUNTIME_STATE_DORMANT,
+    HARNESS_RUNTIME_STATE_WAKING,
+    HARNESS_RUNTIME_STATE_ACTIVE,
+    HARNESS_RUNTIME_STATE_REOPENING,
+  ];
+
+  static final $core.List<HarnessRuntimeState?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 4);
+  static HarnessRuntimeState? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const HarnessRuntimeState._(super.value, super.name);
+}
+
+class ApprovalExecutionState extends $pb.ProtobufEnum {
+  static const ApprovalExecutionState APPROVAL_EXECUTION_STATE_UNSPECIFIED =
+      ApprovalExecutionState._(
+          0, _omitEnumNames ? '' : 'APPROVAL_EXECUTION_STATE_UNSPECIFIED');
+  static const ApprovalExecutionState APPROVAL_EXECUTION_STATE_NOT_REQUIRED =
+      ApprovalExecutionState._(
+          1, _omitEnumNames ? '' : 'APPROVAL_EXECUTION_STATE_NOT_REQUIRED');
+  static const ApprovalExecutionState APPROVAL_EXECUTION_STATE_PENDING =
+      ApprovalExecutionState._(
+          2, _omitEnumNames ? '' : 'APPROVAL_EXECUTION_STATE_PENDING');
+  static const ApprovalExecutionState APPROVAL_EXECUTION_STATE_RUNNING =
+      ApprovalExecutionState._(
+          3, _omitEnumNames ? '' : 'APPROVAL_EXECUTION_STATE_RUNNING');
+  static const ApprovalExecutionState APPROVAL_EXECUTION_STATE_SUCCEEDED =
+      ApprovalExecutionState._(
+          4, _omitEnumNames ? '' : 'APPROVAL_EXECUTION_STATE_SUCCEEDED');
+  static const ApprovalExecutionState APPROVAL_EXECUTION_STATE_FAILED =
+      ApprovalExecutionState._(
+          5, _omitEnumNames ? '' : 'APPROVAL_EXECUTION_STATE_FAILED');
+
+  static const $core.List<ApprovalExecutionState> values =
+      <ApprovalExecutionState>[
+    APPROVAL_EXECUTION_STATE_UNSPECIFIED,
+    APPROVAL_EXECUTION_STATE_NOT_REQUIRED,
+    APPROVAL_EXECUTION_STATE_PENDING,
+    APPROVAL_EXECUTION_STATE_RUNNING,
+    APPROVAL_EXECUTION_STATE_SUCCEEDED,
+    APPROVAL_EXECUTION_STATE_FAILED,
+  ];
+
+  static final $core.List<ApprovalExecutionState?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 5);
+  static ApprovalExecutionState? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const ApprovalExecutionState._(super.value, super.name);
+}
+
+class DeliveryIntent extends $pb.ProtobufEnum {
+  static const DeliveryIntent DELIVERY_INTENT_UNSPECIFIED =
+      DeliveryIntent._(0, _omitEnumNames ? '' : 'DELIVERY_INTENT_UNSPECIFIED');
+
+  /// Normal submit: Daemon starts a turn when idle or enqueues when running.
+  static const DeliveryIntent DELIVERY_INTENT_AUTO =
+      DeliveryIntent._(1, _omitEnumNames ? '' : 'DELIVERY_INTENT_AUTO');
+
+  /// Explicit queue placement: starts when idle without blocking gate, otherwise enqueues durably.
+  static const DeliveryIntent DELIVERY_INTENT_ENQUEUE =
+      DeliveryIntent._(2, _omitEnumNames ? '' : 'DELIVERY_INTENT_ENQUEUE');
+
+  /// Priority insert into current turn (never implicitly upgraded to hard interrupt).
+  static const DeliveryIntent DELIVERY_INTENT_INSERT =
+      DeliveryIntent._(3, _omitEnumNames ? '' : 'DELIVERY_INTENT_INSERT');
+
+  /// Explicit immediate execution: Daemon orchestrates interrupt, drain, and dispatch.
+  static const DeliveryIntent DELIVERY_INTENT_SEND_NOW =
+      DeliveryIntent._(4, _omitEnumNames ? '' : 'DELIVERY_INTENT_SEND_NOW');
+
+  /// Decision reply to pending ask_question / interactive turn decision (head-priority, never merged).
+  static const DeliveryIntent DELIVERY_INTENT_REPLY =
+      DeliveryIntent._(5, _omitEnumNames ? '' : 'DELIVERY_INTENT_REPLY');
+
+  static const $core.List<DeliveryIntent> values = <DeliveryIntent>[
+    DELIVERY_INTENT_UNSPECIFIED,
+    DELIVERY_INTENT_AUTO,
+    DELIVERY_INTENT_ENQUEUE,
+    DELIVERY_INTENT_INSERT,
+    DELIVERY_INTENT_SEND_NOW,
+    DELIVERY_INTENT_REPLY,
+  ];
+
+  static final $core.List<DeliveryIntent?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 5);
+  static DeliveryIntent? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const DeliveryIntent._(super.value, super.name);
+}
+
+class DeliveryDisposition extends $pb.ProtobufEnum {
+  static const DeliveryDisposition DELIVERY_DISPOSITION_UNSPECIFIED =
+      DeliveryDisposition._(
+          0, _omitEnumNames ? '' : 'DELIVERY_DISPOSITION_UNSPECIFIED');
+  static const DeliveryDisposition DELIVERY_DISPOSITION_STARTED =
+      DeliveryDisposition._(
+          1, _omitEnumNames ? '' : 'DELIVERY_DISPOSITION_STARTED');
+  static const DeliveryDisposition DELIVERY_DISPOSITION_QUEUED =
+      DeliveryDisposition._(
+          2, _omitEnumNames ? '' : 'DELIVERY_DISPOSITION_QUEUED');
+  static const DeliveryDisposition DELIVERY_DISPOSITION_STEERING =
+      DeliveryDisposition._(
+          3, _omitEnumNames ? '' : 'DELIVERY_DISPOSITION_STEERING');
+  static const DeliveryDisposition DELIVERY_DISPOSITION_WAITING_BOUNDARY =
+      DeliveryDisposition._(
+          4, _omitEnumNames ? '' : 'DELIVERY_DISPOSITION_WAITING_BOUNDARY');
+  static const DeliveryDisposition DELIVERY_DISPOSITION_INTERRUPTING =
+      DeliveryDisposition._(
+          5, _omitEnumNames ? '' : 'DELIVERY_DISPOSITION_INTERRUPTING');
+  static const DeliveryDisposition DELIVERY_DISPOSITION_WAITING_APPROVAL =
+      DeliveryDisposition._(
+          6, _omitEnumNames ? '' : 'DELIVERY_DISPOSITION_WAITING_APPROVAL');
+
+  static const $core.List<DeliveryDisposition> values = <DeliveryDisposition>[
+    DELIVERY_DISPOSITION_UNSPECIFIED,
+    DELIVERY_DISPOSITION_STARTED,
+    DELIVERY_DISPOSITION_QUEUED,
+    DELIVERY_DISPOSITION_STEERING,
+    DELIVERY_DISPOSITION_WAITING_BOUNDARY,
+    DELIVERY_DISPOSITION_INTERRUPTING,
+    DELIVERY_DISPOSITION_WAITING_APPROVAL,
+  ];
+
+  static final $core.List<DeliveryDisposition?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 6);
+  static DeliveryDisposition? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const DeliveryDisposition._(super.value, super.name);
+}
+
+class CommandOperationState extends $pb.ProtobufEnum {
+  static const CommandOperationState COMMAND_OPERATION_STATE_UNSPECIFIED =
+      CommandOperationState._(
+          0, _omitEnumNames ? '' : 'COMMAND_OPERATION_STATE_UNSPECIFIED');
+  static const CommandOperationState COMMAND_OPERATION_STATE_PENDING =
+      CommandOperationState._(
+          1, _omitEnumNames ? '' : 'COMMAND_OPERATION_STATE_PENDING');
+  static const CommandOperationState COMMAND_OPERATION_STATE_RUNNING =
+      CommandOperationState._(
+          2, _omitEnumNames ? '' : 'COMMAND_OPERATION_STATE_RUNNING');
+  static const CommandOperationState COMMAND_OPERATION_STATE_COMPLETED =
+      CommandOperationState._(
+          3, _omitEnumNames ? '' : 'COMMAND_OPERATION_STATE_COMPLETED');
+  static const CommandOperationState COMMAND_OPERATION_STATE_FAILED =
+      CommandOperationState._(
+          4, _omitEnumNames ? '' : 'COMMAND_OPERATION_STATE_FAILED');
+  static const CommandOperationState COMMAND_OPERATION_STATE_REJECTED =
+      CommandOperationState._(
+          5, _omitEnumNames ? '' : 'COMMAND_OPERATION_STATE_REJECTED');
+  static const CommandOperationState COMMAND_OPERATION_STATE_UNKNOWN =
+      CommandOperationState._(
+          6, _omitEnumNames ? '' : 'COMMAND_OPERATION_STATE_UNKNOWN');
+
+  static const $core.List<CommandOperationState> values =
+      <CommandOperationState>[
+    COMMAND_OPERATION_STATE_UNSPECIFIED,
+    COMMAND_OPERATION_STATE_PENDING,
+    COMMAND_OPERATION_STATE_RUNNING,
+    COMMAND_OPERATION_STATE_COMPLETED,
+    COMMAND_OPERATION_STATE_FAILED,
+    COMMAND_OPERATION_STATE_REJECTED,
+    COMMAND_OPERATION_STATE_UNKNOWN,
+  ];
+
+  static final $core.List<CommandOperationState?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 6);
+  static CommandOperationState? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const CommandOperationState._(super.value, super.name);
+}
+
 class TagOrigin extends $pb.ProtobufEnum {
   static const TagOrigin TAG_ORIGIN_UNSPECIFIED =
       TagOrigin._(0, _omitEnumNames ? '' : 'TAG_ORIGIN_UNSPECIFIED');
@@ -277,6 +507,177 @@ class ExternalPurgeStatus extends $pb.ProtobufEnum {
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
   const ExternalPurgeStatus._(super.value, super.name);
+}
+
+class ContinuationMode extends $pb.ProtobufEnum {
+  static const ContinuationMode CONTINUATION_MODE_UNSPECIFIED =
+      ContinuationMode._(
+          0, _omitEnumNames ? '' : 'CONTINUATION_MODE_UNSPECIFIED');
+  static const ContinuationMode CONTINUATION_MODE_FULL_TRANSCRIPT =
+      ContinuationMode._(
+          1, _omitEnumNames ? '' : 'CONTINUATION_MODE_FULL_TRANSCRIPT');
+  static const ContinuationMode CONTINUATION_MODE_SUMMARY =
+      ContinuationMode._(2, _omitEnumNames ? '' : 'CONTINUATION_MODE_SUMMARY');
+
+  static const $core.List<ContinuationMode> values = <ContinuationMode>[
+    CONTINUATION_MODE_UNSPECIFIED,
+    CONTINUATION_MODE_FULL_TRANSCRIPT,
+    CONTINUATION_MODE_SUMMARY,
+  ];
+
+  static final $core.List<ContinuationMode?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 2);
+  static ContinuationMode? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const ContinuationMode._(super.value, super.name);
+}
+
+class ContinuationReason extends $pb.ProtobufEnum {
+  static const ContinuationReason CONTINUATION_REASON_UNSPECIFIED =
+      ContinuationReason._(
+          0, _omitEnumNames ? '' : 'CONTINUATION_REASON_UNSPECIFIED');
+  static const ContinuationReason CONTINUATION_REASON_CROSS_PROVIDER =
+      ContinuationReason._(
+          1, _omitEnumNames ? '' : 'CONTINUATION_REASON_CROSS_PROVIDER');
+  static const ContinuationReason CONTINUATION_REASON_RECIPIENT_CHANGED =
+      ContinuationReason._(
+          2, _omitEnumNames ? '' : 'CONTINUATION_REASON_RECIPIENT_CHANGED');
+  static const ContinuationReason CONTINUATION_REASON_CONTEXT_RESET_REQUIRED =
+      ContinuationReason._(3,
+          _omitEnumNames ? '' : 'CONTINUATION_REASON_CONTEXT_RESET_REQUIRED');
+
+  static const $core.List<ContinuationReason> values = <ContinuationReason>[
+    CONTINUATION_REASON_UNSPECIFIED,
+    CONTINUATION_REASON_CROSS_PROVIDER,
+    CONTINUATION_REASON_RECIPIENT_CHANGED,
+    CONTINUATION_REASON_CONTEXT_RESET_REQUIRED,
+  ];
+
+  static final $core.List<ContinuationReason?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 3);
+  static ContinuationReason? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const ContinuationReason._(super.value, super.name);
+}
+
+class ContinuationPhase extends $pb.ProtobufEnum {
+  static const ContinuationPhase CONTINUATION_PHASE_UNSPECIFIED =
+      ContinuationPhase._(
+          0, _omitEnumNames ? '' : 'CONTINUATION_PHASE_UNSPECIFIED');
+  static const ContinuationPhase CONTINUATION_PHASE_PREPARING =
+      ContinuationPhase._(
+          1, _omitEnumNames ? '' : 'CONTINUATION_PHASE_PREPARING');
+  static const ContinuationPhase CONTINUATION_PHASE_OPENING_TARGET =
+      ContinuationPhase._(
+          2, _omitEnumNames ? '' : 'CONTINUATION_PHASE_OPENING_TARGET');
+  static const ContinuationPhase CONTINUATION_PHASE_DISPATCHING =
+      ContinuationPhase._(
+          3, _omitEnumNames ? '' : 'CONTINUATION_PHASE_DISPATCHING');
+  static const ContinuationPhase CONTINUATION_PHASE_COMMITTED =
+      ContinuationPhase._(
+          4, _omitEnumNames ? '' : 'CONTINUATION_PHASE_COMMITTED');
+  static const ContinuationPhase CONTINUATION_PHASE_FAILED =
+      ContinuationPhase._(5, _omitEnumNames ? '' : 'CONTINUATION_PHASE_FAILED');
+  static const ContinuationPhase CONTINUATION_PHASE_CANCELLED =
+      ContinuationPhase._(
+          6, _omitEnumNames ? '' : 'CONTINUATION_PHASE_CANCELLED');
+  static const ContinuationPhase CONTINUATION_PHASE_RECONCILE_REQUIRED =
+      ContinuationPhase._(
+          7, _omitEnumNames ? '' : 'CONTINUATION_PHASE_RECONCILE_REQUIRED');
+
+  static const $core.List<ContinuationPhase> values = <ContinuationPhase>[
+    CONTINUATION_PHASE_UNSPECIFIED,
+    CONTINUATION_PHASE_PREPARING,
+    CONTINUATION_PHASE_OPENING_TARGET,
+    CONTINUATION_PHASE_DISPATCHING,
+    CONTINUATION_PHASE_COMMITTED,
+    CONTINUATION_PHASE_FAILED,
+    CONTINUATION_PHASE_CANCELLED,
+    CONTINUATION_PHASE_RECONCILE_REQUIRED,
+  ];
+
+  static final $core.List<ContinuationPhase?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 7);
+  static ContinuationPhase? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const ContinuationPhase._(super.value, super.name);
+}
+
+class ContinuationErrorCode extends $pb.ProtobufEnum {
+  static const ContinuationErrorCode CONTINUATION_ERROR_CODE_UNSPECIFIED =
+      ContinuationErrorCode._(
+          0, _omitEnumNames ? '' : 'CONTINUATION_ERROR_CODE_UNSPECIFIED');
+  static const ContinuationErrorCode CONTINUATION_ERROR_CODE_SESSION_BUSY =
+      ContinuationErrorCode._(
+          1, _omitEnumNames ? '' : 'CONTINUATION_ERROR_CODE_SESSION_BUSY');
+  static const ContinuationErrorCode CONTINUATION_ERROR_CODE_QUEUE_NON_EMPTY =
+      ContinuationErrorCode._(
+          2, _omitEnumNames ? '' : 'CONTINUATION_ERROR_CODE_QUEUE_NON_EMPTY');
+  static const ContinuationErrorCode
+      CONTINUATION_ERROR_CODE_CONTROL_MODE_BLOCKED = ContinuationErrorCode._(3,
+          _omitEnumNames ? '' : 'CONTINUATION_ERROR_CODE_CONTROL_MODE_BLOCKED');
+  static const ContinuationErrorCode
+      CONTINUATION_ERROR_CODE_UNSUPPORTED_DRIVER = ContinuationErrorCode._(4,
+          _omitEnumNames ? '' : 'CONTINUATION_ERROR_CODE_UNSUPPORTED_DRIVER');
+  static const ContinuationErrorCode CONTINUATION_ERROR_CODE_AUTH_REQUIRED =
+      ContinuationErrorCode._(
+          5, _omitEnumNames ? '' : 'CONTINUATION_ERROR_CODE_AUTH_REQUIRED');
+  static const ContinuationErrorCode CONTINUATION_ERROR_CODE_MODEL_UNAVAILABLE =
+      ContinuationErrorCode._(
+          6, _omitEnumNames ? '' : 'CONTINUATION_ERROR_CODE_MODEL_UNAVAILABLE');
+  static const ContinuationErrorCode CONTINUATION_ERROR_CODE_BUDGET_EXCEEDED =
+      ContinuationErrorCode._(
+          7, _omitEnumNames ? '' : 'CONTINUATION_ERROR_CODE_BUDGET_EXCEEDED');
+  static const ContinuationErrorCode CONTINUATION_ERROR_CODE_HISTORY_DRIFT =
+      ContinuationErrorCode._(
+          8, _omitEnumNames ? '' : 'CONTINUATION_ERROR_CODE_HISTORY_DRIFT');
+  static const ContinuationErrorCode CONTINUATION_ERROR_CODE_PREVIEW_EXPIRED =
+      ContinuationErrorCode._(
+          9, _omitEnumNames ? '' : 'CONTINUATION_ERROR_CODE_PREVIEW_EXPIRED');
+  static const ContinuationErrorCode
+      CONTINUATION_ERROR_CODE_SUMMARY_UNCONFIGURED = ContinuationErrorCode._(10,
+          _omitEnumNames ? '' : 'CONTINUATION_ERROR_CODE_SUMMARY_UNCONFIGURED');
+  static const ContinuationErrorCode CONTINUATION_ERROR_CODE_SUMMARY_DRIFT =
+      ContinuationErrorCode._(
+          11, _omitEnumNames ? '' : 'CONTINUATION_ERROR_CODE_SUMMARY_DRIFT');
+  static const ContinuationErrorCode CONTINUATION_ERROR_CODE_SUMMARY_FAILED =
+      ContinuationErrorCode._(
+          12, _omitEnumNames ? '' : 'CONTINUATION_ERROR_CODE_SUMMARY_FAILED');
+  static const ContinuationErrorCode CONTINUATION_ERROR_CODE_RECONCILE_PENDING =
+      ContinuationErrorCode._(13,
+          _omitEnumNames ? '' : 'CONTINUATION_ERROR_CODE_RECONCILE_PENDING');
+  static const ContinuationErrorCode
+      CONTINUATION_ERROR_CODE_IDEMPOTENCY_CONFLICT = ContinuationErrorCode._(14,
+          _omitEnumNames ? '' : 'CONTINUATION_ERROR_CODE_IDEMPOTENCY_CONFLICT');
+
+  static const $core.List<ContinuationErrorCode> values =
+      <ContinuationErrorCode>[
+    CONTINUATION_ERROR_CODE_UNSPECIFIED,
+    CONTINUATION_ERROR_CODE_SESSION_BUSY,
+    CONTINUATION_ERROR_CODE_QUEUE_NON_EMPTY,
+    CONTINUATION_ERROR_CODE_CONTROL_MODE_BLOCKED,
+    CONTINUATION_ERROR_CODE_UNSUPPORTED_DRIVER,
+    CONTINUATION_ERROR_CODE_AUTH_REQUIRED,
+    CONTINUATION_ERROR_CODE_MODEL_UNAVAILABLE,
+    CONTINUATION_ERROR_CODE_BUDGET_EXCEEDED,
+    CONTINUATION_ERROR_CODE_HISTORY_DRIFT,
+    CONTINUATION_ERROR_CODE_PREVIEW_EXPIRED,
+    CONTINUATION_ERROR_CODE_SUMMARY_UNCONFIGURED,
+    CONTINUATION_ERROR_CODE_SUMMARY_DRIFT,
+    CONTINUATION_ERROR_CODE_SUMMARY_FAILED,
+    CONTINUATION_ERROR_CODE_RECONCILE_PENDING,
+    CONTINUATION_ERROR_CODE_IDEMPOTENCY_CONFLICT,
+  ];
+
+  static final $core.List<ContinuationErrorCode?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 14);
+  static ContinuationErrorCode? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const ContinuationErrorCode._(super.value, super.name);
 }
 
 const $core.bool _omitEnumNames =

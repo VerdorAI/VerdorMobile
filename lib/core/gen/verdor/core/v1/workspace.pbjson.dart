@@ -15,6 +15,22 @@ import 'dart:convert' as $convert;
 import 'dart:core' as $core;
 import 'dart:typed_data' as $typed_data;
 
+@$core.Deprecated('Use gitCommitSortOrderDescriptor instead')
+const GitCommitSortOrder$json = {
+  '1': 'GitCommitSortOrder',
+  '2': [
+    {'1': 'GIT_COMMIT_SORT_ORDER_UNSPECIFIED', '2': 0},
+    {'1': 'GIT_COMMIT_SORT_ORDER_TOPO', '2': 1},
+    {'1': 'GIT_COMMIT_SORT_ORDER_DATE', '2': 2},
+  ],
+};
+
+/// Descriptor for `GitCommitSortOrder`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List gitCommitSortOrderDescriptor = $convert.base64Decode(
+    'ChJHaXRDb21taXRTb3J0T3JkZXISJQohR0lUX0NPTU1JVF9TT1JUX09SREVSX1VOU1BFQ0lGSU'
+    'VEEAASHgoaR0lUX0NPTU1JVF9TT1JUX09SREVSX1RPUE8QARIeChpHSVRfQ09NTUlUX1NPUlRf'
+    'T1JERVJfREFURRAC');
+
 @$core.Deprecated('Use mentionCandidateDescriptor instead')
 const MentionCandidate$json = {
   '1': 'MentionCandidate',
@@ -116,6 +132,21 @@ final $typed_data.Uint8List getGitStatusRequestDescriptor = $convert.base64Decod
     'ChNHZXRHaXRTdGF0dXNSZXF1ZXN0EiUKDndvcmtzcGFjZV9yb290GAEgASgJUg13b3Jrc3BhY2'
     'VSb290');
 
+@$core.Deprecated('Use gitUnpushedCommitDescriptor instead')
+const GitUnpushedCommit$json = {
+  '1': 'GitUnpushedCommit',
+  '2': [
+    {'1': 'hash', '3': 1, '4': 1, '5': 9, '10': 'hash'},
+    {'1': 'short_hash', '3': 2, '4': 1, '5': 9, '10': 'shortHash'},
+    {'1': 'summary', '3': 3, '4': 1, '5': 9, '10': 'summary'},
+  ],
+};
+
+/// Descriptor for `GitUnpushedCommit`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List gitUnpushedCommitDescriptor = $convert.base64Decode(
+    'ChFHaXRVbnB1c2hlZENvbW1pdBISCgRoYXNoGAEgASgJUgRoYXNoEh0KCnNob3J0X2hhc2gYAi'
+    'ABKAlSCXNob3J0SGFzaBIYCgdzdW1tYXJ5GAMgASgJUgdzdW1tYXJ5');
+
 @$core.Deprecated('Use getGitStatusResponseDescriptor instead')
 const GetGitStatusResponse$json = {
   '1': 'GetGitStatusResponse',
@@ -134,6 +165,14 @@ const GetGitStatusResponse$json = {
       '6': '.verdor.core.v1.GitFileChange',
       '10': 'changes'
     },
+    {
+      '1': 'unpushed_commits',
+      '3': 8,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.GitUnpushedCommit',
+      '10': 'unpushedCommits'
+    },
   ],
 };
 
@@ -143,7 +182,8 @@ final $typed_data.Uint8List getGitStatusResponseDescriptor = $convert.base64Deco
     'YKBmJyYW5jaBgCIAEoCVIGYnJhbmNoEh8KC2hlYWRfY29tbWl0GAMgASgJUgpoZWFkQ29tbWl0'
     'EhQKBWRpcnR5GAQgASgIUgVkaXJ0eRIUCgVhaGVhZBgFIAEoBVIFYWhlYWQSFgoGYmVoaW5kGA'
     'YgASgFUgZiZWhpbmQSNwoHY2hhbmdlcxgHIAMoCzIdLnZlcmRvci5jb3JlLnYxLkdpdEZpbGVD'
-    'aGFuZ2VSB2NoYW5nZXM=');
+    'aGFuZ2VSB2NoYW5nZXMSTAoQdW5wdXNoZWRfY29tbWl0cxgIIAMoCzIhLnZlcmRvci5jb3JlLn'
+    'YxLkdpdFVucHVzaGVkQ29tbWl0Ug91bnB1c2hlZENvbW1pdHM=');
 
 @$core.Deprecated('Use worktreeInfoDescriptor instead')
 const WorktreeInfo$json = {
@@ -416,6 +456,106 @@ final $typed_data.Uint8List readSkillContentResponseDescriptor = $convert.base64
     'Cgl0cnVuY2F0ZWQYBCABKAhSCXRydW5jYXRlZBIeCgpyZWZlcmVuY2VzGAUgAygJUgpyZWZlcm'
     'VuY2VzEigKEHNvdXJjZV9wbHVnaW5faWQYBiABKAlSDnNvdXJjZVBsdWdpbklkEigKEHNvdXJj'
     'ZV9tYXJrZXRfaWQYByABKAlSDnNvdXJjZU1hcmtldElkEhIKBHBhdGgYCCABKAlSBHBhdGg=');
+
+@$core.Deprecated('Use scanLocalSkillsRequestDescriptor instead')
+const ScanLocalSkillsRequest$json = {
+  '1': 'ScanLocalSkillsRequest',
+  '2': [
+    {'1': 'workspace_root', '3': 1, '4': 1, '5': 9, '10': 'workspaceRoot'},
+  ],
+};
+
+/// Descriptor for `ScanLocalSkillsRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List scanLocalSkillsRequestDescriptor =
+    $convert.base64Decode(
+        'ChZTY2FuTG9jYWxTa2lsbHNSZXF1ZXN0EiUKDndvcmtzcGFjZV9yb290GAEgASgJUg13b3Jrc3'
+        'BhY2VSb290');
+
+@$core.Deprecated('Use localSkillCandidateDescriptor instead')
+const LocalSkillCandidate$json = {
+  '1': 'LocalSkillCandidate',
+  '2': [
+    {'1': 'slug', '3': 1, '4': 1, '5': 9, '10': 'slug'},
+    {'1': 'name', '3': 2, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'description', '3': 3, '4': 1, '5': 9, '10': 'description'},
+    {'1': 'source_path', '3': 4, '4': 1, '5': 9, '10': 'sourcePath'},
+    {'1': 'source_origin', '3': 5, '4': 1, '5': 9, '10': 'sourceOrigin'},
+    {'1': 'already_managed', '3': 6, '4': 1, '5': 8, '10': 'alreadyManaged'},
+    {'1': 'has_references', '3': 7, '4': 1, '5': 8, '10': 'hasReferences'},
+  ],
+};
+
+/// Descriptor for `LocalSkillCandidate`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List localSkillCandidateDescriptor = $convert.base64Decode(
+    'ChNMb2NhbFNraWxsQ2FuZGlkYXRlEhIKBHNsdWcYASABKAlSBHNsdWcSEgoEbmFtZRgCIAEoCV'
+    'IEbmFtZRIgCgtkZXNjcmlwdGlvbhgDIAEoCVILZGVzY3JpcHRpb24SHwoLc291cmNlX3BhdGgY'
+    'BCABKAlSCnNvdXJjZVBhdGgSIwoNc291cmNlX29yaWdpbhgFIAEoCVIMc291cmNlT3JpZ2luEi'
+    'cKD2FscmVhZHlfbWFuYWdlZBgGIAEoCFIOYWxyZWFkeU1hbmFnZWQSJQoOaGFzX3JlZmVyZW5j'
+    'ZXMYByABKAhSDWhhc1JlZmVyZW5jZXM=');
+
+@$core.Deprecated('Use scanLocalSkillsResponseDescriptor instead')
+const ScanLocalSkillsResponse$json = {
+  '1': 'ScanLocalSkillsResponse',
+  '2': [
+    {
+      '1': 'candidates',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.LocalSkillCandidate',
+      '10': 'candidates'
+    },
+  ],
+};
+
+/// Descriptor for `ScanLocalSkillsResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List scanLocalSkillsResponseDescriptor =
+    $convert.base64Decode(
+        'ChdTY2FuTG9jYWxTa2lsbHNSZXNwb25zZRJDCgpjYW5kaWRhdGVzGAEgAygLMiMudmVyZG9yLm'
+        'NvcmUudjEuTG9jYWxTa2lsbENhbmRpZGF0ZVIKY2FuZGlkYXRlcw==');
+
+@$core.Deprecated('Use importSkillRequestDescriptor instead')
+const ImportSkillRequest$json = {
+  '1': 'ImportSkillRequest',
+  '2': [
+    {'1': 'source_kind', '3': 1, '4': 1, '5': 9, '10': 'sourceKind'},
+    {'1': 'source_uri', '3': 2, '4': 1, '5': 9, '10': 'sourceUri'},
+    {'1': 'target_scope', '3': 3, '4': 1, '5': 9, '10': 'targetScope'},
+    {'1': 'workspace_root', '3': 4, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {'1': 'overwrite', '3': 5, '4': 1, '5': 8, '10': 'overwrite'},
+    {'1': 'slug', '3': 6, '4': 1, '5': 9, '10': 'slug'},
+  ],
+};
+
+/// Descriptor for `ImportSkillRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List importSkillRequestDescriptor = $convert.base64Decode(
+    'ChJJbXBvcnRTa2lsbFJlcXVlc3QSHwoLc291cmNlX2tpbmQYASABKAlSCnNvdXJjZUtpbmQSHQ'
+    'oKc291cmNlX3VyaRgCIAEoCVIJc291cmNlVXJpEiEKDHRhcmdldF9zY29wZRgDIAEoCVILdGFy'
+    'Z2V0U2NvcGUSJQoOd29ya3NwYWNlX3Jvb3QYBCABKAlSDXdvcmtzcGFjZVJvb3QSHAoJb3Zlcn'
+    'dyaXRlGAUgASgIUglvdmVyd3JpdGUSEgoEc2x1ZxgGIAEoCVIEc2x1Zw==');
+
+@$core.Deprecated('Use importSkillResponseDescriptor instead')
+const ImportSkillResponse$json = {
+  '1': 'ImportSkillResponse',
+  '2': [
+    {
+      '1': 'skill',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.SkillInfo',
+      '10': 'skill'
+    },
+    {'1': 'installed_path', '3': 2, '4': 1, '5': 9, '10': 'installedPath'},
+    {'1': 'overwritten', '3': 3, '4': 1, '5': 8, '10': 'overwritten'},
+  ],
+};
+
+/// Descriptor for `ImportSkillResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List importSkillResponseDescriptor = $convert.base64Decode(
+    'ChNJbXBvcnRTa2lsbFJlc3BvbnNlEi8KBXNraWxsGAEgASgLMhkudmVyZG9yLmNvcmUudjEuU2'
+    'tpbGxJbmZvUgVza2lsbBIlCg5pbnN0YWxsZWRfcGF0aBgCIAEoCVINaW5zdGFsbGVkUGF0aBIg'
+    'CgtvdmVyd3JpdHRlbhgDIAEoCFILb3ZlcndyaXR0ZW4=');
 
 @$core.Deprecated('Use listCommandsRequestDescriptor instead')
 const ListCommandsRequest$json = {
@@ -707,6 +847,54 @@ final $typed_data.Uint8List readWorkspaceFileResponseDescriptor = $convert.base6
     '9taW1lGAUgASgJUgxkZXRlY3RlZE1pbWUSHwoLdG90YWxfYnl0ZXMYBiABKARSCnRvdGFsQnl0'
     'ZXMSFgoGc2hhMjU2GAcgASgJUgZzaGEyNTY=');
 
+@$core.Deprecated('Use writeWorkspaceFileRequestDescriptor instead')
+const WriteWorkspaceFileRequest$json = {
+  '1': 'WriteWorkspaceFileRequest',
+  '2': [
+    {'1': 'workspace_root', '3': 1, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {'1': 'relative_path', '3': 2, '4': 1, '5': 9, '10': 'relativePath'},
+    {'1': 'text_content', '3': 3, '4': 1, '5': 9, '10': 'textContent'},
+    {'1': 'expected_sha256', '3': 4, '4': 1, '5': 9, '10': 'expectedSha256'},
+    {'1': 'create_if_missing', '3': 5, '4': 1, '5': 8, '10': 'createIfMissing'},
+    {'1': 'force_overwrite', '3': 6, '4': 1, '5': 8, '10': 'forceOverwrite'},
+  ],
+};
+
+/// Descriptor for `WriteWorkspaceFileRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List writeWorkspaceFileRequestDescriptor = $convert.base64Decode(
+    'ChlXcml0ZVdvcmtzcGFjZUZpbGVSZXF1ZXN0EiUKDndvcmtzcGFjZV9yb290GAEgASgJUg13b3'
+    'Jrc3BhY2VSb290EiMKDXJlbGF0aXZlX3BhdGgYAiABKAlSDHJlbGF0aXZlUGF0aBIhCgx0ZXh0'
+    'X2NvbnRlbnQYAyABKAlSC3RleHRDb250ZW50EicKD2V4cGVjdGVkX3NoYTI1NhgEIAEoCVIOZX'
+    'hwZWN0ZWRTaGEyNTYSKgoRY3JlYXRlX2lmX21pc3NpbmcYBSABKAhSD2NyZWF0ZUlmTWlzc2lu'
+    'ZxInCg9mb3JjZV9vdmVyd3JpdGUYBiABKAhSDmZvcmNlT3ZlcndyaXRl');
+
+@$core.Deprecated('Use writeWorkspaceFileResponseDescriptor instead')
+const WriteWorkspaceFileResponse$json = {
+  '1': 'WriteWorkspaceFileResponse',
+  '2': [
+    {'1': 'total_bytes', '3': 1, '4': 1, '5': 4, '10': 'totalBytes'},
+    {'1': 'sha256', '3': 2, '4': 1, '5': 9, '10': 'sha256'},
+    {'1': 'mod_time_unix_ms', '3': 3, '4': 1, '5': 3, '10': 'modTimeUnixMs'},
+    {'1': 'conflict', '3': 4, '4': 1, '5': 8, '10': 'conflict'},
+    {
+      '1': 'latest_text_content',
+      '3': 5,
+      '4': 1,
+      '5': 9,
+      '10': 'latestTextContent'
+    },
+    {'1': 'latest_sha256', '3': 6, '4': 1, '5': 9, '10': 'latestSha256'},
+  ],
+};
+
+/// Descriptor for `WriteWorkspaceFileResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List writeWorkspaceFileResponseDescriptor = $convert.base64Decode(
+    'ChpXcml0ZVdvcmtzcGFjZUZpbGVSZXNwb25zZRIfCgt0b3RhbF9ieXRlcxgBIAEoBFIKdG90YW'
+    'xCeXRlcxIWCgZzaGEyNTYYAiABKAlSBnNoYTI1NhInChBtb2RfdGltZV91bml4X21zGAMgASgD'
+    'Ug1tb2RUaW1lVW5peE1zEhoKCGNvbmZsaWN0GAQgASgIUghjb25mbGljdBIuChNsYXRlc3RfdG'
+    'V4dF9jb250ZW50GAUgASgJUhFsYXRlc3RUZXh0Q29udGVudBIjCg1sYXRlc3Rfc2hhMjU2GAYg'
+    'ASgJUgxsYXRlc3RTaGEyNTY=');
+
 @$core.Deprecated('Use readExternalFileRequestDescriptor instead')
 const ReadExternalFileRequest$json = {
   '1': 'ReadExternalFileRequest',
@@ -761,6 +949,21 @@ const WatchWorkspaceDirsRequest$json = {
     {'1': 'workspace_root', '3': 1, '4': 1, '5': 9, '10': 'workspaceRoot'},
     {'1': 'relative_dirs', '3': 2, '4': 3, '5': 9, '10': 'relativeDirs'},
     {'1': 'include_git_dir', '3': 3, '4': 1, '5': 8, '10': 'includeGitDir'},
+    {'1': 'subscription_id', '3': 4, '4': 1, '5': 9, '10': 'subscriptionId'},
+    {
+      '1': 'client_instance_id',
+      '3': 5,
+      '4': 1,
+      '5': 9,
+      '10': 'clientInstanceId'
+    },
+    {
+      '1': 'subscription_revision',
+      '3': 6,
+      '4': 1,
+      '5': 4,
+      '10': 'subscriptionRevision'
+    },
   ],
 };
 
@@ -768,7 +971,10 @@ const WatchWorkspaceDirsRequest$json = {
 final $typed_data.Uint8List watchWorkspaceDirsRequestDescriptor = $convert.base64Decode(
     'ChlXYXRjaFdvcmtzcGFjZURpcnNSZXF1ZXN0EiUKDndvcmtzcGFjZV9yb290GAEgASgJUg13b3'
     'Jrc3BhY2VSb290EiMKDXJlbGF0aXZlX2RpcnMYAiADKAlSDHJlbGF0aXZlRGlycxImCg9pbmNs'
-    'dWRlX2dpdF9kaXIYAyABKAhSDWluY2x1ZGVHaXREaXI=');
+    'dWRlX2dpdF9kaXIYAyABKAhSDWluY2x1ZGVHaXREaXISJwoPc3Vic2NyaXB0aW9uX2lkGAQgAS'
+    'gJUg5zdWJzY3JpcHRpb25JZBIsChJjbGllbnRfaW5zdGFuY2VfaWQYBSABKAlSEGNsaWVudElu'
+    'c3RhbmNlSWQSMwoVc3Vic2NyaXB0aW9uX3JldmlzaW9uGAYgASgEUhRzdWJzY3JpcHRpb25SZX'
+    'Zpc2lvbg==');
 
 @$core.Deprecated('Use watchWorkspaceDirsResponseDescriptor instead')
 const WatchWorkspaceDirsResponse$json = {
@@ -786,3 +992,262 @@ final $typed_data.Uint8List watchWorkspaceDirsResponseDescriptor =
         'ChpXYXRjaFdvcmtzcGFjZURpcnNSZXNwb25zZRIjCg13YXRjaGVkX2NvdW50GAEgASgNUgx3YX'
         'RjaGVkQ291bnQSHAoJdHJ1bmNhdGVkGAIgASgIUgl0cnVuY2F0ZWQSJQoOd29ya3NwYWNlX3Jv'
         'b3QYAyABKAlSDXdvcmtzcGFjZVJvb3Q=');
+
+@$core.Deprecated('Use suggestCommitMessageRequestDescriptor instead')
+const SuggestCommitMessageRequest$json = {
+  '1': 'SuggestCommitMessageRequest',
+  '2': [
+    {'1': 'workspace_root', '3': 1, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {'1': 'project_id', '3': 2, '4': 1, '5': 9, '10': 'projectId'},
+    {'1': 'mount_id', '3': 3, '4': 1, '5': 9, '10': 'mountId'},
+    {'1': 'locale', '3': 4, '4': 1, '5': 9, '10': 'locale'},
+    {'1': 'prefer_source', '3': 5, '4': 1, '5': 9, '10': 'preferSource'},
+  ],
+};
+
+/// Descriptor for `SuggestCommitMessageRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List suggestCommitMessageRequestDescriptor = $convert.base64Decode(
+    'ChtTdWdnZXN0Q29tbWl0TWVzc2FnZVJlcXVlc3QSJQoOd29ya3NwYWNlX3Jvb3QYASABKAlSDX'
+    'dvcmtzcGFjZVJvb3QSHQoKcHJvamVjdF9pZBgCIAEoCVIJcHJvamVjdElkEhkKCG1vdW50X2lk'
+    'GAMgASgJUgdtb3VudElkEhYKBmxvY2FsZRgEIAEoCVIGbG9jYWxlEiMKDXByZWZlcl9zb3VyY2'
+    'UYBSABKAlSDHByZWZlclNvdXJjZQ==');
+
+@$core.Deprecated('Use suggestCommitMessageResponseDescriptor instead')
+const SuggestCommitMessageResponse$json = {
+  '1': 'SuggestCommitMessageResponse',
+  '2': [
+    {'1': 'ok', '3': 1, '4': 1, '5': 8, '10': 'ok'},
+    {'1': 'source', '3': 2, '4': 1, '5': 9, '10': 'source'},
+    {'1': 'provider_label', '3': 3, '4': 1, '5': 9, '10': 'providerLabel'},
+    {'1': 'subject', '3': 4, '4': 1, '5': 9, '10': 'subject'},
+    {'1': 'body', '3': 5, '4': 1, '5': 9, '10': 'body'},
+    {'1': 'error_message', '3': 6, '4': 1, '5': 9, '10': 'errorMessage'},
+  ],
+};
+
+/// Descriptor for `SuggestCommitMessageResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List suggestCommitMessageResponseDescriptor = $convert.base64Decode(
+    'ChxTdWdnZXN0Q29tbWl0TWVzc2FnZVJlc3BvbnNlEg4KAm9rGAEgASgIUgJvaxIWCgZzb3VyY2'
+    'UYAiABKAlSBnNvdXJjZRIlCg5wcm92aWRlcl9sYWJlbBgDIAEoCVINcHJvdmlkZXJMYWJlbBIY'
+    'CgdzdWJqZWN0GAQgASgJUgdzdWJqZWN0EhIKBGJvZHkYBSABKAlSBGJvZHkSIwoNZXJyb3JfbW'
+    'Vzc2FnZRgGIAEoCVIMZXJyb3JNZXNzYWdl');
+
+@$core.Deprecated('Use gitRefDecorationDescriptor instead')
+const GitRefDecoration$json = {
+  '1': 'GitRefDecoration',
+  '2': [
+    {'1': 'name', '3': 1, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'full_ref', '3': 2, '4': 1, '5': 9, '10': 'fullRef'},
+    {'1': 'kind', '3': 3, '4': 1, '5': 9, '10': 'kind'},
+    {'1': 'is_current', '3': 4, '4': 1, '5': 8, '10': 'isCurrent'},
+  ],
+};
+
+/// Descriptor for `GitRefDecoration`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List gitRefDecorationDescriptor = $convert.base64Decode(
+    'ChBHaXRSZWZEZWNvcmF0aW9uEhIKBG5hbWUYASABKAlSBG5hbWUSGQoIZnVsbF9yZWYYAiABKA'
+    'lSB2Z1bGxSZWYSEgoEa2luZBgDIAEoCVIEa2luZBIdCgppc19jdXJyZW50GAQgASgIUglpc0N1'
+    'cnJlbnQ=');
+
+@$core.Deprecated('Use gitCommitSummaryDescriptor instead')
+const GitCommitSummary$json = {
+  '1': 'GitCommitSummary',
+  '2': [
+    {'1': 'hash', '3': 1, '4': 1, '5': 9, '10': 'hash'},
+    {'1': 'short_hash', '3': 2, '4': 1, '5': 9, '10': 'shortHash'},
+    {'1': 'parent_hashes', '3': 3, '4': 3, '5': 9, '10': 'parentHashes'},
+    {'1': 'subject', '3': 4, '4': 1, '5': 9, '10': 'subject'},
+    {'1': 'author_name', '3': 5, '4': 1, '5': 9, '10': 'authorName'},
+    {'1': 'author_email', '3': 6, '4': 1, '5': 9, '10': 'authorEmail'},
+    {'1': 'author_time_unix', '3': 7, '4': 1, '5': 3, '10': 'authorTimeUnix'},
+    {
+      '1': 'refs',
+      '3': 8,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.GitRefDecoration',
+      '10': 'refs'
+    },
+    {'1': 'is_head', '3': 9, '4': 1, '5': 8, '10': 'isHead'},
+  ],
+};
+
+/// Descriptor for `GitCommitSummary`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List gitCommitSummaryDescriptor = $convert.base64Decode(
+    'ChBHaXRDb21taXRTdW1tYXJ5EhIKBGhhc2gYASABKAlSBGhhc2gSHQoKc2hvcnRfaGFzaBgCIA'
+    'EoCVIJc2hvcnRIYXNoEiMKDXBhcmVudF9oYXNoZXMYAyADKAlSDHBhcmVudEhhc2hlcxIYCgdz'
+    'dWJqZWN0GAQgASgJUgdzdWJqZWN0Eh8KC2F1dGhvcl9uYW1lGAUgASgJUgphdXRob3JOYW1lEi'
+    'EKDGF1dGhvcl9lbWFpbBgGIAEoCVILYXV0aG9yRW1haWwSKAoQYXV0aG9yX3RpbWVfdW5peBgH'
+    'IAEoA1IOYXV0aG9yVGltZVVuaXgSNAoEcmVmcxgIIAMoCzIgLnZlcmRvci5jb3JlLnYxLkdpdF'
+    'JlZkRlY29yYXRpb25SBHJlZnMSFwoHaXNfaGVhZBgJIAEoCFIGaXNIZWFk');
+
+@$core.Deprecated('Use listGitCommitsRequestDescriptor instead')
+const ListGitCommitsRequest$json = {
+  '1': 'ListGitCommitsRequest',
+  '2': [
+    {'1': 'workspace_root', '3': 1, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {'1': 'ref_filter', '3': 2, '4': 1, '5': 9, '10': 'refFilter'},
+    {'1': 'search_query', '3': 3, '4': 1, '5': 9, '10': 'searchQuery'},
+    {'1': 'page_size', '3': 4, '4': 1, '5': 13, '10': 'pageSize'},
+    {'1': 'skip', '3': 5, '4': 1, '5': 13, '10': 'skip'},
+    {
+      '1': 'sort_order',
+      '3': 6,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.GitCommitSortOrder',
+      '10': 'sortOrder'
+    },
+  ],
+};
+
+/// Descriptor for `ListGitCommitsRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listGitCommitsRequestDescriptor = $convert.base64Decode(
+    'ChVMaXN0R2l0Q29tbWl0c1JlcXVlc3QSJQoOd29ya3NwYWNlX3Jvb3QYASABKAlSDXdvcmtzcG'
+    'FjZVJvb3QSHQoKcmVmX2ZpbHRlchgCIAEoCVIJcmVmRmlsdGVyEiEKDHNlYXJjaF9xdWVyeRgD'
+    'IAEoCVILc2VhcmNoUXVlcnkSGwoJcGFnZV9zaXplGAQgASgNUghwYWdlU2l6ZRISCgRza2lwGA'
+    'UgASgNUgRza2lwEkEKCnNvcnRfb3JkZXIYBiABKA4yIi52ZXJkb3IuY29yZS52MS5HaXRDb21t'
+    'aXRTb3J0T3JkZXJSCXNvcnRPcmRlcg==');
+
+@$core.Deprecated('Use listGitCommitsResponseDescriptor instead')
+const ListGitCommitsResponse$json = {
+  '1': 'ListGitCommitsResponse',
+  '2': [
+    {'1': 'is_git_repo', '3': 1, '4': 1, '5': 8, '10': 'isGitRepo'},
+    {'1': 'head_commit', '3': 2, '4': 1, '5': 9, '10': 'headCommit'},
+    {'1': 'current_branch', '3': 3, '4': 1, '5': 9, '10': 'currentBranch'},
+    {
+      '1': 'commits',
+      '3': 4,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.GitCommitSummary',
+      '10': 'commits'
+    },
+    {'1': 'has_more', '3': 5, '4': 1, '5': 8, '10': 'hasMore'},
+    {'1': 'next_skip', '3': 6, '4': 1, '5': 13, '10': 'nextSkip'},
+    {'1': 'is_shallow', '3': 7, '4': 1, '5': 8, '10': 'isShallow'},
+    {
+      '1': 'available_refs',
+      '3': 8,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.GitRefDecoration',
+      '10': 'availableRefs'
+    },
+  ],
+};
+
+/// Descriptor for `ListGitCommitsResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listGitCommitsResponseDescriptor = $convert.base64Decode(
+    'ChZMaXN0R2l0Q29tbWl0c1Jlc3BvbnNlEh4KC2lzX2dpdF9yZXBvGAEgASgIUglpc0dpdFJlcG'
+    '8SHwoLaGVhZF9jb21taXQYAiABKAlSCmhlYWRDb21taXQSJQoOY3VycmVudF9icmFuY2gYAyAB'
+    'KAlSDWN1cnJlbnRCcmFuY2gSOgoHY29tbWl0cxgEIAMoCzIgLnZlcmRvci5jb3JlLnYxLkdpdE'
+    'NvbW1pdFN1bW1hcnlSB2NvbW1pdHMSGQoIaGFzX21vcmUYBSABKAhSB2hhc01vcmUSGwoJbmV4'
+    'dF9za2lwGAYgASgNUghuZXh0U2tpcBIdCgppc19zaGFsbG93GAcgASgIUglpc1NoYWxsb3cSRw'
+    'oOYXZhaWxhYmxlX3JlZnMYCCADKAsyIC52ZXJkb3IuY29yZS52MS5HaXRSZWZEZWNvcmF0aW9u'
+    'Ug1hdmFpbGFibGVSZWZz');
+
+@$core.Deprecated('Use gitCommitFileChangeDescriptor instead')
+const GitCommitFileChange$json = {
+  '1': 'GitCommitFileChange',
+  '2': [
+    {'1': 'path', '3': 1, '4': 1, '5': 9, '10': 'path'},
+    {'1': 'old_path', '3': 2, '4': 1, '5': 9, '10': 'oldPath'},
+    {'1': 'status', '3': 3, '4': 1, '5': 9, '10': 'status'},
+    {'1': 'additions', '3': 4, '4': 1, '5': 13, '10': 'additions'},
+    {'1': 'deletions', '3': 5, '4': 1, '5': 13, '10': 'deletions'},
+    {'1': 'has_stats', '3': 6, '4': 1, '5': 8, '10': 'hasStats'},
+    {'1': 'is_binary', '3': 7, '4': 1, '5': 8, '10': 'isBinary'},
+  ],
+};
+
+/// Descriptor for `GitCommitFileChange`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List gitCommitFileChangeDescriptor = $convert.base64Decode(
+    'ChNHaXRDb21taXRGaWxlQ2hhbmdlEhIKBHBhdGgYASABKAlSBHBhdGgSGQoIb2xkX3BhdGgYAi'
+    'ABKAlSB29sZFBhdGgSFgoGc3RhdHVzGAMgASgJUgZzdGF0dXMSHAoJYWRkaXRpb25zGAQgASgN'
+    'UglhZGRpdGlvbnMSHAoJZGVsZXRpb25zGAUgASgNUglkZWxldGlvbnMSGwoJaGFzX3N0YXRzGA'
+    'YgASgIUghoYXNTdGF0cxIbCglpc19iaW5hcnkYByABKAhSCGlzQmluYXJ5');
+
+@$core.Deprecated('Use getGitCommitDetailRequestDescriptor instead')
+const GetGitCommitDetailRequest$json = {
+  '1': 'GetGitCommitDetailRequest',
+  '2': [
+    {'1': 'workspace_root', '3': 1, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {'1': 'commit_hash', '3': 2, '4': 1, '5': 9, '10': 'commitHash'},
+    {'1': 'parent_index', '3': 3, '4': 1, '5': 13, '10': 'parentIndex'},
+  ],
+};
+
+/// Descriptor for `GetGitCommitDetailRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getGitCommitDetailRequestDescriptor = $convert.base64Decode(
+    'ChlHZXRHaXRDb21taXREZXRhaWxSZXF1ZXN0EiUKDndvcmtzcGFjZV9yb290GAEgASgJUg13b3'
+    'Jrc3BhY2VSb290Eh8KC2NvbW1pdF9oYXNoGAIgASgJUgpjb21taXRIYXNoEiEKDHBhcmVudF9p'
+    'bmRleBgDIAEoDVILcGFyZW50SW5kZXg=');
+
+@$core.Deprecated('Use getGitCommitDetailResponseDescriptor instead')
+const GetGitCommitDetailResponse$json = {
+  '1': 'GetGitCommitDetailResponse',
+  '2': [
+    {
+      '1': 'commit',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.GitCommitSummary',
+      '10': 'commit'
+    },
+    {'1': 'body', '3': 2, '4': 1, '5': 9, '10': 'body'},
+    {'1': 'committer_name', '3': 3, '4': 1, '5': 9, '10': 'committerName'},
+    {'1': 'committer_email', '3': 4, '4': 1, '5': 9, '10': 'committerEmail'},
+    {
+      '1': 'committer_time_unix',
+      '3': 5,
+      '4': 1,
+      '5': 3,
+      '10': 'committerTimeUnix'
+    },
+    {
+      '1': 'files',
+      '3': 6,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.GitCommitFileChange',
+      '10': 'files'
+    },
+    {'1': 'files_truncated', '3': 7, '4': 1, '5': 8, '10': 'filesTruncated'},
+  ],
+};
+
+/// Descriptor for `GetGitCommitDetailResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getGitCommitDetailResponseDescriptor = $convert.base64Decode(
+    'ChpHZXRHaXRDb21taXREZXRhaWxSZXNwb25zZRI4CgZjb21taXQYASABKAsyIC52ZXJkb3IuY2'
+    '9yZS52MS5HaXRDb21taXRTdW1tYXJ5UgZjb21taXQSEgoEYm9keRgCIAEoCVIEYm9keRIlCg5j'
+    'b21taXR0ZXJfbmFtZRgDIAEoCVINY29tbWl0dGVyTmFtZRInCg9jb21taXR0ZXJfZW1haWwYBC'
+    'ABKAlSDmNvbW1pdHRlckVtYWlsEi4KE2NvbW1pdHRlcl90aW1lX3VuaXgYBSABKANSEWNvbW1p'
+    'dHRlclRpbWVVbml4EjkKBWZpbGVzGAYgAygLMiMudmVyZG9yLmNvcmUudjEuR2l0Q29tbWl0Rm'
+    'lsZUNoYW5nZVIFZmlsZXMSJwoPZmlsZXNfdHJ1bmNhdGVkGAcgASgIUg5maWxlc1RydW5jYXRl'
+    'ZA==');
+
+@$core.Deprecated('Use getGitCommitFileDiffRequestDescriptor instead')
+const GetGitCommitFileDiffRequest$json = {
+  '1': 'GetGitCommitFileDiffRequest',
+  '2': [
+    {'1': 'workspace_root', '3': 1, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {'1': 'commit_hash', '3': 2, '4': 1, '5': 9, '10': 'commitHash'},
+    {'1': 'relative_path', '3': 3, '4': 1, '5': 9, '10': 'relativePath'},
+    {'1': 'parent_index', '3': 4, '4': 1, '5': 13, '10': 'parentIndex'},
+    {'1': 'context_lines', '3': 5, '4': 1, '5': 13, '10': 'contextLines'},
+    {'1': 'max_bytes', '3': 6, '4': 1, '5': 13, '10': 'maxBytes'},
+    {'1': 'old_relative_path', '3': 7, '4': 1, '5': 9, '10': 'oldRelativePath'},
+  ],
+};
+
+/// Descriptor for `GetGitCommitFileDiffRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getGitCommitFileDiffRequestDescriptor = $convert.base64Decode(
+    'ChtHZXRHaXRDb21taXRGaWxlRGlmZlJlcXVlc3QSJQoOd29ya3NwYWNlX3Jvb3QYASABKAlSDX'
+    'dvcmtzcGFjZVJvb3QSHwoLY29tbWl0X2hhc2gYAiABKAlSCmNvbW1pdEhhc2gSIwoNcmVsYXRp'
+    'dmVfcGF0aBgDIAEoCVIMcmVsYXRpdmVQYXRoEiEKDHBhcmVudF9pbmRleBgEIAEoDVILcGFyZW'
+    '50SW5kZXgSIwoNY29udGV4dF9saW5lcxgFIAEoDVIMY29udGV4dExpbmVzEhsKCW1heF9ieXRl'
+    'cxgGIAEoDVIIbWF4Qnl0ZXMSKgoRb2xkX3JlbGF0aXZlX3BhdGgYByABKAlSD29sZFJlbGF0aX'
+    'ZlUGF0aA==');

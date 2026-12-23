@@ -484,6 +484,7 @@ class WarmupHarnessRequest extends $pb.GeneratedMessage {
     $core.bool? forceRefresh,
     $core.Iterable<$core.MapEntry<$core.String, $core.String>>? harnessOptions,
     $core.String? providerId,
+    $core.String? accountId,
   }) {
     final result = WarmupHarnessRequest._();
     if (harnessKind != null) result.harnessKind = harnessKind;
@@ -491,6 +492,7 @@ class WarmupHarnessRequest extends $pb.GeneratedMessage {
     if (harnessOptions != null)
       result.harnessOptions.addEntries(harnessOptions);
     if (providerId != null) result.providerId = providerId;
+    if (accountId != null) result.accountId = accountId;
     return result;
   }
 
@@ -516,6 +518,7 @@ class WarmupHarnessRequest extends $pb.GeneratedMessage {
         valueFieldType: $pb.PbFieldType.OS,
         packageName: const $pb.PackageName('verdor.core.v1'))
     ..aOS(4, _omitFieldNames ? '' : 'providerId')
+    ..aOS(5, _omitFieldNames ? '' : 'accountId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -570,6 +573,15 @@ class WarmupHarnessRequest extends $pb.GeneratedMessage {
   $core.bool hasProviderId() => $_has(3);
   @$pb.TagNumber(4)
   void clearProviderId() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get accountId => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set accountId($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasAccountId() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearAccountId() => $_clearField(5);
 }
 
 class WarmupHarnessResponse extends $pb.GeneratedMessage {
@@ -582,6 +594,7 @@ class WarmupHarnessResponse extends $pb.GeneratedMessage {
     $core.bool? fromCache,
     $core.String? providerId,
     $core.Iterable<$1.HarnessAuthMethod>? authMethods,
+    $core.String? accountId,
   }) {
     final result = WarmupHarnessResponse._();
     if (harnessKind != null) result.harnessKind = harnessKind;
@@ -592,6 +605,7 @@ class WarmupHarnessResponse extends $pb.GeneratedMessage {
     if (fromCache != null) result.fromCache = fromCache;
     if (providerId != null) result.providerId = providerId;
     if (authMethods != null) result.authMethods.addAll(authMethods);
+    if (accountId != null) result.accountId = accountId;
     return result;
   }
 
@@ -619,6 +633,7 @@ class WarmupHarnessResponse extends $pb.GeneratedMessage {
     ..aOS(7, _omitFieldNames ? '' : 'providerId')
     ..pPM<$1.HarnessAuthMethod>(8, _omitFieldNames ? '' : 'authMethods',
         subBuilder: $1.HarnessAuthMethod.$_createMessage)
+    ..aOS(9, _omitFieldNames ? '' : 'accountId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -704,16 +719,27 @@ class WarmupHarnessResponse extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(8)
   $pb.PbList<$1.HarnessAuthMethod> get authMethods => $_getList(7);
+
+  @$pb.TagNumber(9)
+  $core.String get accountId => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set accountId($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasAccountId() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearAccountId() => $_clearField(9);
 }
 
 class StartHarnessAuthRequest extends $pb.GeneratedMessage {
   factory StartHarnessAuthRequest({
     $core.String? providerId,
     $core.String? methodId,
+    $core.String? accountId,
   }) {
     final result = StartHarnessAuthRequest._();
     if (providerId != null) result.providerId = providerId;
     if (methodId != null) result.methodId = methodId;
+    if (accountId != null) result.accountId = accountId;
     return result;
   }
 
@@ -732,6 +758,7 @@ class StartHarnessAuthRequest extends $pb.GeneratedMessage {
       createEmptyInstance: StartHarnessAuthRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'providerId')
     ..aOS(2, _omitFieldNames ? '' : 'methodId')
+    ..aOS(3, _omitFieldNames ? '' : 'accountId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -775,6 +802,15 @@ class StartHarnessAuthRequest extends $pb.GeneratedMessage {
   $core.bool hasMethodId() => $_has(1);
   @$pb.TagNumber(2)
   void clearMethodId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get accountId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set accountId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasAccountId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearAccountId() => $_clearField(3);
 }
 
 class StartHarnessAuthResponse extends $pb.GeneratedMessage {
@@ -787,6 +823,10 @@ class StartHarnessAuthResponse extends $pb.GeneratedMessage {
     $core.String? ptyTaskId,
     $core.String? message,
     $core.String? errorCode,
+    $core.String? accountId,
+    $core.String? maskedIdentity,
+    $core.String? planLabel,
+    $core.String? duplicateOfAccountLabel,
   }) {
     final result = StartHarnessAuthResponse._();
     if (providerId != null) result.providerId = providerId;
@@ -797,6 +837,11 @@ class StartHarnessAuthResponse extends $pb.GeneratedMessage {
     if (ptyTaskId != null) result.ptyTaskId = ptyTaskId;
     if (message != null) result.message = message;
     if (errorCode != null) result.errorCode = errorCode;
+    if (accountId != null) result.accountId = accountId;
+    if (maskedIdentity != null) result.maskedIdentity = maskedIdentity;
+    if (planLabel != null) result.planLabel = planLabel;
+    if (duplicateOfAccountLabel != null)
+      result.duplicateOfAccountLabel = duplicateOfAccountLabel;
     return result;
   }
 
@@ -822,6 +867,10 @@ class StartHarnessAuthResponse extends $pb.GeneratedMessage {
     ..aOS(6, _omitFieldNames ? '' : 'ptyTaskId')
     ..aOS(7, _omitFieldNames ? '' : 'message')
     ..aOS(8, _omitFieldNames ? '' : 'errorCode')
+    ..aOS(9, _omitFieldNames ? '' : 'accountId')
+    ..aOS(10, _omitFieldNames ? '' : 'maskedIdentity')
+    ..aOS(11, _omitFieldNames ? '' : 'planLabel')
+    ..aOS(12, _omitFieldNames ? '' : 'duplicateOfAccountLabel')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -920,14 +969,52 @@ class StartHarnessAuthResponse extends $pb.GeneratedMessage {
   $core.bool hasErrorCode() => $_has(7);
   @$pb.TagNumber(8)
   void clearErrorCode() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get accountId => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set accountId($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasAccountId() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearAccountId() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get maskedIdentity => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set maskedIdentity($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasMaskedIdentity() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearMaskedIdentity() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.String get planLabel => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set planLabel($core.String value) => $_setString(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasPlanLabel() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearPlanLabel() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.String get duplicateOfAccountLabel => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set duplicateOfAccountLabel($core.String value) => $_setString(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasDuplicateOfAccountLabel() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearDuplicateOfAccountLabel() => $_clearField(12);
 }
 
 class LogoutHarnessRequest extends $pb.GeneratedMessage {
   factory LogoutHarnessRequest({
     $core.String? providerId,
+    $core.String? accountId,
   }) {
     final result = LogoutHarnessRequest._();
     if (providerId != null) result.providerId = providerId;
+    if (accountId != null) result.accountId = accountId;
     return result;
   }
 
@@ -945,6 +1032,7 @@ class LogoutHarnessRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: LogoutHarnessRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'providerId')
+    ..aOS(2, _omitFieldNames ? '' : 'accountId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -978,6 +1066,15 @@ class LogoutHarnessRequest extends $pb.GeneratedMessage {
   $core.bool hasProviderId() => $_has(0);
   @$pb.TagNumber(1)
   void clearProviderId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get accountId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set accountId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAccountId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAccountId() => $_clearField(2);
 }
 
 class LogoutHarnessResponse extends $pb.GeneratedMessage {
@@ -985,11 +1082,13 @@ class LogoutHarnessResponse extends $pb.GeneratedMessage {
     $core.String? providerId,
     $core.bool? loggedOut,
     $core.String? message,
+    $core.String? accountId,
   }) {
     final result = LogoutHarnessResponse._();
     if (providerId != null) result.providerId = providerId;
     if (loggedOut != null) result.loggedOut = loggedOut;
     if (message != null) result.message = message;
+    if (accountId != null) result.accountId = accountId;
     return result;
   }
 
@@ -1009,6 +1108,7 @@ class LogoutHarnessResponse extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'providerId')
     ..aOB(2, _omitFieldNames ? '' : 'loggedOut')
     ..aOS(3, _omitFieldNames ? '' : 'message')
+    ..aOS(4, _omitFieldNames ? '' : 'accountId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1061,6 +1161,15 @@ class LogoutHarnessResponse extends $pb.GeneratedMessage {
   $core.bool hasMessage() => $_has(2);
   @$pb.TagNumber(3)
   void clearMessage() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get accountId => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set accountId($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAccountId() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAccountId() => $_clearField(4);
 }
 
 class InstallHarnessRequest extends $pb.GeneratedMessage {
@@ -1298,9 +1407,12 @@ class InstallHarnessResponse extends $pb.GeneratedMessage {
 class UninstallHarnessRequest extends $pb.GeneratedMessage {
   factory UninstallHarnessRequest({
     $core.String? providerId,
+    $core.bool? migrateConfigToSystem,
   }) {
     final result = UninstallHarnessRequest._();
     if (providerId != null) result.providerId = providerId;
+    if (migrateConfigToSystem != null)
+      result.migrateConfigToSystem = migrateConfigToSystem;
     return result;
   }
 
@@ -1318,6 +1430,7 @@ class UninstallHarnessRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: UninstallHarnessRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'providerId')
+    ..aOB(2, _omitFieldNames ? '' : 'migrateConfigToSystem')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1352,6 +1465,15 @@ class UninstallHarnessRequest extends $pb.GeneratedMessage {
   $core.bool hasProviderId() => $_has(0);
   @$pb.TagNumber(1)
   void clearProviderId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get migrateConfigToSystem => $_getBF(1);
+  @$pb.TagNumber(2)
+  set migrateConfigToSystem($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasMigrateConfigToSystem() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearMigrateConfigToSystem() => $_clearField(2);
 }
 
 class UninstallHarnessResponse extends $pb.GeneratedMessage {
@@ -1360,12 +1482,19 @@ class UninstallHarnessResponse extends $pb.GeneratedMessage {
     $core.bool? uninstalled,
     $core.String? fallbackSource,
     $core.String? message,
+    $core.bool? configMigrated,
+    $core.Iterable<$core.String>? migratedFields,
+    $core.bool? requiresReauthHint,
   }) {
     final result = UninstallHarnessResponse._();
     if (providerId != null) result.providerId = providerId;
     if (uninstalled != null) result.uninstalled = uninstalled;
     if (fallbackSource != null) result.fallbackSource = fallbackSource;
     if (message != null) result.message = message;
+    if (configMigrated != null) result.configMigrated = configMigrated;
+    if (migratedFields != null) result.migratedFields.addAll(migratedFields);
+    if (requiresReauthHint != null)
+      result.requiresReauthHint = requiresReauthHint;
     return result;
   }
 
@@ -1386,6 +1515,9 @@ class UninstallHarnessResponse extends $pb.GeneratedMessage {
     ..aOB(2, _omitFieldNames ? '' : 'uninstalled')
     ..aOS(3, _omitFieldNames ? '' : 'fallbackSource')
     ..aOS(4, _omitFieldNames ? '' : 'message')
+    ..aOB(5, _omitFieldNames ? '' : 'configMigrated')
+    ..pPS(6, _omitFieldNames ? '' : 'migratedFields')
+    ..aOB(7, _omitFieldNames ? '' : 'requiresReauthHint')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1448,6 +1580,27 @@ class UninstallHarnessResponse extends $pb.GeneratedMessage {
   $core.bool hasMessage() => $_has(3);
   @$pb.TagNumber(4)
   void clearMessage() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get configMigrated => $_getBF(4);
+  @$pb.TagNumber(5)
+  set configMigrated($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasConfigMigrated() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearConfigMigrated() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $pb.PbList<$core.String> get migratedFields => $_getList(5);
+
+  @$pb.TagNumber(7)
+  $core.bool get requiresReauthHint => $_getBF(6);
+  @$pb.TagNumber(7)
+  set requiresReauthHint($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasRequiresReauthHint() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearRequiresReauthHint() => $_clearField(7);
 }
 
 class CheckHarnessCatalogUpdatesRequest extends $pb.GeneratedMessage {

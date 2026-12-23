@@ -38,6 +38,10 @@ class HarnessCapabilities extends $pb.GeneratedMessage {
     $core.bool? supportsQueueControl,
     $core.bool? supportsStructuredUiPrompt,
     $core.bool? supportsConversationRollback,
+    $core.bool? daemonFollowUp,
+    $core.bool? supportsCrossProviderContinuation,
+    $core.bool? supportsNativeModelSwitch,
+    SteerCapability? steerCapability,
   }) {
     final result = HarnessCapabilities._();
     if (supportsSteer != null) result.supportsSteer = supportsSteer;
@@ -65,6 +69,13 @@ class HarnessCapabilities extends $pb.GeneratedMessage {
       result.supportsStructuredUiPrompt = supportsStructuredUiPrompt;
     if (supportsConversationRollback != null)
       result.supportsConversationRollback = supportsConversationRollback;
+    if (daemonFollowUp != null) result.daemonFollowUp = daemonFollowUp;
+    if (supportsCrossProviderContinuation != null)
+      result.supportsCrossProviderContinuation =
+          supportsCrossProviderContinuation;
+    if (supportsNativeModelSwitch != null)
+      result.supportsNativeModelSwitch = supportsNativeModelSwitch;
+    if (steerCapability != null) result.steerCapability = steerCapability;
     return result;
   }
 
@@ -95,6 +106,11 @@ class HarnessCapabilities extends $pb.GeneratedMessage {
     ..aOB(12, _omitFieldNames ? '' : 'supportsQueueControl')
     ..aOB(13, _omitFieldNames ? '' : 'supportsStructuredUiPrompt')
     ..aOB(16, _omitFieldNames ? '' : 'supportsConversationRollback')
+    ..aOB(17, _omitFieldNames ? '' : 'daemonFollowUp')
+    ..aOB(18, _omitFieldNames ? '' : 'supportsCrossProviderContinuation')
+    ..aOB(19, _omitFieldNames ? '' : 'supportsNativeModelSwitch')
+    ..aE<SteerCapability>(20, _omitFieldNames ? '' : 'steerCapability',
+        enumValues: SteerCapability.values)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -246,6 +262,46 @@ class HarnessCapabilities extends $pb.GeneratedMessage {
   $core.bool hasSupportsConversationRollback() => $_has(13);
   @$pb.TagNumber(16)
   void clearSupportsConversationRollback() => $_clearField(16);
+
+  /// Follow-ups are held by the session actor until the entire turn completes.
+  @$pb.TagNumber(17)
+  $core.bool get daemonFollowUp => $_getBF(14);
+  @$pb.TagNumber(17)
+  set daemonFollowUp($core.bool value) => $_setBool(14, value);
+  @$pb.TagNumber(17)
+  $core.bool hasDaemonFollowUp() => $_has(14);
+  @$pb.TagNumber(17)
+  void clearDaemonFollowUp() => $_clearField(17);
+
+  /// Field 18..19 reserved for cross-provider continuation (design/0050).
+  @$pb.TagNumber(18)
+  $core.bool get supportsCrossProviderContinuation => $_getBF(15);
+  @$pb.TagNumber(18)
+  set supportsCrossProviderContinuation($core.bool value) =>
+      $_setBool(15, value);
+  @$pb.TagNumber(18)
+  $core.bool hasSupportsCrossProviderContinuation() => $_has(15);
+  @$pb.TagNumber(18)
+  void clearSupportsCrossProviderContinuation() => $_clearField(18);
+
+  @$pb.TagNumber(19)
+  $core.bool get supportsNativeModelSwitch => $_getBF(16);
+  @$pb.TagNumber(19)
+  set supportsNativeModelSwitch($core.bool value) => $_setBool(16, value);
+  @$pb.TagNumber(19)
+  $core.bool hasSupportsNativeModelSwitch() => $_has(16);
+  @$pb.TagNumber(19)
+  void clearSupportsNativeModelSwitch() => $_clearField(19);
+
+  /// Explicit 4-tier steer capability classification (BUG 0096).
+  @$pb.TagNumber(20)
+  SteerCapability get steerCapability => $_getN(17);
+  @$pb.TagNumber(20)
+  set steerCapability(SteerCapability value) => $_setField(20, value);
+  @$pb.TagNumber(20)
+  $core.bool hasSteerCapability() => $_has(17);
+  @$pb.TagNumber(20)
+  void clearSteerCapability() => $_clearField(20);
 }
 
 /// HarnessAuthMethod describes an advertised ACP authentication method.
@@ -342,6 +398,237 @@ class HarnessAuthMethod extends $pb.GeneratedMessage {
   void clearType() => $_clearField(4);
 }
 
+/// HarnessAccountSummary exposes redacted non-secret metadata for one configured harness account.
+class HarnessAccountSummary extends $pb.GeneratedMessage {
+  factory HarnessAccountSummary({
+    $core.String? accountId,
+    $core.String? providerId,
+    $core.String? label,
+    HarnessAccountKind? kind,
+    $core.String? authMode,
+    $core.bool? enabled,
+    $core.bool? isDefault,
+    HarnessAuthState? authState,
+    $core.String? maskedIdentity,
+    $core.String? planLabel,
+    $core.Iterable<HarnessAuthMethod>? authMethods,
+    $core.bool? supportsLogout,
+    $core.Iterable<$core.String>? envKeys,
+    $core.String? authHint,
+    $fixnum.Int64? createdUnixMs,
+    $fixnum.Int64? lastUsedUnixMs,
+  }) {
+    final result = HarnessAccountSummary._();
+    if (accountId != null) result.accountId = accountId;
+    if (providerId != null) result.providerId = providerId;
+    if (label != null) result.label = label;
+    if (kind != null) result.kind = kind;
+    if (authMode != null) result.authMode = authMode;
+    if (enabled != null) result.enabled = enabled;
+    if (isDefault != null) result.isDefault = isDefault;
+    if (authState != null) result.authState = authState;
+    if (maskedIdentity != null) result.maskedIdentity = maskedIdentity;
+    if (planLabel != null) result.planLabel = planLabel;
+    if (authMethods != null) result.authMethods.addAll(authMethods);
+    if (supportsLogout != null) result.supportsLogout = supportsLogout;
+    if (envKeys != null) result.envKeys.addAll(envKeys);
+    if (authHint != null) result.authHint = authHint;
+    if (createdUnixMs != null) result.createdUnixMs = createdUnixMs;
+    if (lastUsedUnixMs != null) result.lastUsedUnixMs = lastUsedUnixMs;
+    return result;
+  }
+
+  HarnessAccountSummary._();
+
+  factory HarnessAccountSummary.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      HarnessAccountSummary()..mergeFromBuffer(data, registry);
+  factory HarnessAccountSummary.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      HarnessAccountSummary()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'HarnessAccountSummary',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: HarnessAccountSummary.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'accountId')
+    ..aOS(2, _omitFieldNames ? '' : 'providerId')
+    ..aOS(3, _omitFieldNames ? '' : 'label')
+    ..aE<HarnessAccountKind>(4, _omitFieldNames ? '' : 'kind',
+        enumValues: HarnessAccountKind.values)
+    ..aOS(5, _omitFieldNames ? '' : 'authMode')
+    ..aOB(6, _omitFieldNames ? '' : 'enabled')
+    ..aOB(7, _omitFieldNames ? '' : 'isDefault')
+    ..aE<HarnessAuthState>(8, _omitFieldNames ? '' : 'authState',
+        enumValues: HarnessAuthState.values)
+    ..aOS(9, _omitFieldNames ? '' : 'maskedIdentity')
+    ..aOS(10, _omitFieldNames ? '' : 'planLabel')
+    ..pPM<HarnessAuthMethod>(11, _omitFieldNames ? '' : 'authMethods',
+        subBuilder: HarnessAuthMethod.$_createMessage)
+    ..aOB(12, _omitFieldNames ? '' : 'supportsLogout')
+    ..pPS(13, _omitFieldNames ? '' : 'envKeys')
+    ..aOS(14, _omitFieldNames ? '' : 'authHint')
+    ..aInt64(15, _omitFieldNames ? '' : 'createdUnixMs')
+    ..aInt64(16, _omitFieldNames ? '' : 'lastUsedUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HarnessAccountSummary clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HarnessAccountSummary copyWith(
+          void Function(HarnessAccountSummary) updates) =>
+      super.copyWith((message) => updates(message as HarnessAccountSummary))
+          as HarnessAccountSummary;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use HarnessAccountSummary() / HarnessAccountSummary.new instead')
+  static HarnessAccountSummary create() => HarnessAccountSummary._();
+  static $pb.GeneratedMessage $_createMessage() => HarnessAccountSummary._();
+  @$core.override
+  HarnessAccountSummary createEmptyInstance() => HarnessAccountSummary._();
+  @$core.pragma('dart2js:noInline')
+  static HarnessAccountSummary getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<HarnessAccountSummary>(
+          HarnessAccountSummary.$_createMessage);
+  static HarnessAccountSummary? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get accountId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set accountId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasAccountId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearAccountId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get providerId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set providerId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasProviderId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearProviderId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get label => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set label($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasLabel() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearLabel() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  HarnessAccountKind get kind => $_getN(3);
+  @$pb.TagNumber(4)
+  set kind(HarnessAccountKind value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasKind() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearKind() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get authMode => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set authMode($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasAuthMode() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearAuthMode() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get enabled => $_getBF(5);
+  @$pb.TagNumber(6)
+  set enabled($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasEnabled() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearEnabled() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.bool get isDefault => $_getBF(6);
+  @$pb.TagNumber(7)
+  set isDefault($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasIsDefault() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearIsDefault() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  HarnessAuthState get authState => $_getN(7);
+  @$pb.TagNumber(8)
+  set authState(HarnessAuthState value) => $_setField(8, value);
+  @$pb.TagNumber(8)
+  $core.bool hasAuthState() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearAuthState() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get maskedIdentity => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set maskedIdentity($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasMaskedIdentity() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearMaskedIdentity() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get planLabel => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set planLabel($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasPlanLabel() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearPlanLabel() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $pb.PbList<HarnessAuthMethod> get authMethods => $_getList(10);
+
+  @$pb.TagNumber(12)
+  $core.bool get supportsLogout => $_getBF(11);
+  @$pb.TagNumber(12)
+  set supportsLogout($core.bool value) => $_setBool(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasSupportsLogout() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearSupportsLogout() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $pb.PbList<$core.String> get envKeys => $_getList(12);
+
+  @$pb.TagNumber(14)
+  $core.String get authHint => $_getSZ(13);
+  @$pb.TagNumber(14)
+  set authHint($core.String value) => $_setString(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasAuthHint() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearAuthHint() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $fixnum.Int64 get createdUnixMs => $_getI64(14);
+  @$pb.TagNumber(15)
+  set createdUnixMs($fixnum.Int64 value) => $_setInt64(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasCreatedUnixMs() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearCreatedUnixMs() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  $fixnum.Int64 get lastUsedUnixMs => $_getI64(15);
+  @$pb.TagNumber(16)
+  set lastUsedUnixMs($fixnum.Int64 value) => $_setInt64(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasLastUsedUnixMs() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearLastUsedUnixMs() => $_clearField(16);
+}
+
 /// HarnessInfo describes an available or probed harness driver on this Daemon node.
 class HarnessInfo extends $pb.GeneratedMessage {
   factory HarnessInfo({
@@ -371,6 +658,9 @@ class HarnessInfo extends $pb.GeneratedMessage {
     $core.String? managedVersion,
     $core.String? latestRegistryVersion,
     $core.bool? hasSystemBinary,
+    HarnessMultiAccountSupport? multiAccountSupport,
+    $core.String? defaultAccountId,
+    $core.Iterable<HarnessAccountSummary>? accounts,
   }) {
     final result = HarnessInfo._();
     if (kind != null) result.kind = kind;
@@ -402,6 +692,10 @@ class HarnessInfo extends $pb.GeneratedMessage {
     if (latestRegistryVersion != null)
       result.latestRegistryVersion = latestRegistryVersion;
     if (hasSystemBinary != null) result.hasSystemBinary = hasSystemBinary;
+    if (multiAccountSupport != null)
+      result.multiAccountSupport = multiAccountSupport;
+    if (defaultAccountId != null) result.defaultAccountId = defaultAccountId;
+    if (accounts != null) result.accounts.addAll(accounts);
     return result;
   }
 
@@ -451,6 +745,12 @@ class HarnessInfo extends $pb.GeneratedMessage {
     ..aOS(24, _omitFieldNames ? '' : 'managedVersion')
     ..aOS(25, _omitFieldNames ? '' : 'latestRegistryVersion')
     ..aOB(26, _omitFieldNames ? '' : 'hasSystemBinary')
+    ..aE<HarnessMultiAccountSupport>(
+        27, _omitFieldNames ? '' : 'multiAccountSupport',
+        enumValues: HarnessMultiAccountSupport.values)
+    ..aOS(28, _omitFieldNames ? '' : 'defaultAccountId')
+    ..pPM<HarnessAccountSummary>(29, _omitFieldNames ? '' : 'accounts',
+        subBuilder: HarnessAccountSummary.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -704,6 +1004,28 @@ class HarnessInfo extends $pb.GeneratedMessage {
   $core.bool hasHasSystemBinary() => $_has(25);
   @$pb.TagNumber(26)
   void clearHasSystemBinary() => $_clearField(26);
+
+  @$pb.TagNumber(27)
+  HarnessMultiAccountSupport get multiAccountSupport => $_getN(26);
+  @$pb.TagNumber(27)
+  set multiAccountSupport(HarnessMultiAccountSupport value) =>
+      $_setField(27, value);
+  @$pb.TagNumber(27)
+  $core.bool hasMultiAccountSupport() => $_has(26);
+  @$pb.TagNumber(27)
+  void clearMultiAccountSupport() => $_clearField(27);
+
+  @$pb.TagNumber(28)
+  $core.String get defaultAccountId => $_getSZ(27);
+  @$pb.TagNumber(28)
+  set defaultAccountId($core.String value) => $_setString(27, value);
+  @$pb.TagNumber(28)
+  $core.bool hasDefaultAccountId() => $_has(27);
+  @$pb.TagNumber(28)
+  void clearDefaultAccountId() => $_clearField(28);
+
+  @$pb.TagNumber(29)
+  $pb.PbList<HarnessAccountSummary> get accounts => $_getList(28);
 }
 
 /// InstructionSnapshotMeta carries non-sensitive metadata of a resolved instruction snapshot.
@@ -940,12 +1262,18 @@ class SessionConfigChoice extends $pb.GeneratedMessage {
     $core.String? label,
     $core.String? description,
     $core.String? group,
+    $core.Iterable<SessionConfigChoice>? effortChoices,
+    $core.String? defaultEffort,
+    $core.bool? effortProbed,
   }) {
     final result = SessionConfigChoice._();
     if (value != null) result.value = value;
     if (label != null) result.label = label;
     if (description != null) result.description = description;
     if (group != null) result.group = group;
+    if (effortChoices != null) result.effortChoices.addAll(effortChoices);
+    if (defaultEffort != null) result.defaultEffort = defaultEffort;
+    if (effortProbed != null) result.effortProbed = effortProbed;
     return result;
   }
 
@@ -966,6 +1294,10 @@ class SessionConfigChoice extends $pb.GeneratedMessage {
     ..aOS(2, _omitFieldNames ? '' : 'label')
     ..aOS(3, _omitFieldNames ? '' : 'description')
     ..aOS(4, _omitFieldNames ? '' : 'group')
+    ..pPM<SessionConfigChoice>(5, _omitFieldNames ? '' : 'effortChoices',
+        subBuilder: SessionConfigChoice.$_createMessage)
+    ..aOS(6, _omitFieldNames ? '' : 'defaultEffort')
+    ..aOB(7, _omitFieldNames ? '' : 'effortProbed')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1026,6 +1358,31 @@ class SessionConfigChoice extends $pb.GeneratedMessage {
   $core.bool hasGroup() => $_has(3);
   @$pb.TagNumber(4)
   void clearGroup() => $_clearField(4);
+
+  /// Optional model-scoped effort/thinking choices reported by the harness for this model choice.
+  @$pb.TagNumber(5)
+  $pb.PbList<SessionConfigChoice> get effortChoices => $_getList(4);
+
+  /// Optional default effort value for this model choice when effort_choices is populated.
+  @$pb.TagNumber(6)
+  $core.String get defaultEffort => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set defaultEffort($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasDefaultEffort() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearDefaultEffort() => $_clearField(6);
+
+  /// Distinguishes "harness explicitly reported effort capability (empty effort_choices means unsupported)"
+  /// from "not probed/unknown".
+  @$pb.TagNumber(7)
+  $core.bool get effortProbed => $_getBF(6);
+  @$pb.TagNumber(7)
+  set effortProbed($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasEffortProbed() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearEffortProbed() => $_clearField(7);
 }
 
 /// SessionConfigOption describes a runtime-hydrated session configuration item (e.g., model, thought_level, speed, mode).
@@ -1281,6 +1638,117 @@ class SlashCommandInfo extends $pb.GeneratedMessage {
   $core.bool hasSource() => $_has(5);
   @$pb.TagNumber(6)
   void clearSource() => $_clearField(6);
+}
+
+/// StreamRecoveryInfo carries authoritative replay window completeness and resync negotiation metadata.
+class StreamRecoveryInfo extends $pb.GeneratedMessage {
+  factory StreamRecoveryInfo({
+    $core.String? daemonEpoch,
+    $fixnum.Int64? earliestAvailableSeq,
+    $fixnum.Int64? latestSeq,
+    $core.bool? replayComplete,
+    $core.bool? snapshotRequired,
+  }) {
+    final result = StreamRecoveryInfo._();
+    if (daemonEpoch != null) result.daemonEpoch = daemonEpoch;
+    if (earliestAvailableSeq != null)
+      result.earliestAvailableSeq = earliestAvailableSeq;
+    if (latestSeq != null) result.latestSeq = latestSeq;
+    if (replayComplete != null) result.replayComplete = replayComplete;
+    if (snapshotRequired != null) result.snapshotRequired = snapshotRequired;
+    return result;
+  }
+
+  StreamRecoveryInfo._();
+
+  factory StreamRecoveryInfo.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      StreamRecoveryInfo()..mergeFromBuffer(data, registry);
+  factory StreamRecoveryInfo.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      StreamRecoveryInfo()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'StreamRecoveryInfo',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: StreamRecoveryInfo.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'daemonEpoch')
+    ..a<$fixnum.Int64>(
+        2, _omitFieldNames ? '' : 'earliestAvailableSeq', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        3, _omitFieldNames ? '' : 'latestSeq', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOB(4, _omitFieldNames ? '' : 'replayComplete')
+    ..aOB(5, _omitFieldNames ? '' : 'snapshotRequired')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  StreamRecoveryInfo clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  StreamRecoveryInfo copyWith(void Function(StreamRecoveryInfo) updates) =>
+      super.copyWith((message) => updates(message as StreamRecoveryInfo))
+          as StreamRecoveryInfo;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use StreamRecoveryInfo() / StreamRecoveryInfo.new instead')
+  static StreamRecoveryInfo create() => StreamRecoveryInfo._();
+  static $pb.GeneratedMessage $_createMessage() => StreamRecoveryInfo._();
+  @$core.override
+  StreamRecoveryInfo createEmptyInstance() => StreamRecoveryInfo._();
+  @$core.pragma('dart2js:noInline')
+  static StreamRecoveryInfo getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<StreamRecoveryInfo>(
+          StreamRecoveryInfo.$_createMessage);
+  static StreamRecoveryInfo? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get daemonEpoch => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set daemonEpoch($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasDaemonEpoch() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearDaemonEpoch() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get earliestAvailableSeq => $_getI64(1);
+  @$pb.TagNumber(2)
+  set earliestAvailableSeq($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasEarliestAvailableSeq() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearEarliestAvailableSeq() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get latestSeq => $_getI64(2);
+  @$pb.TagNumber(3)
+  set latestSeq($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasLatestSeq() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearLatestSeq() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get replayComplete => $_getBF(3);
+  @$pb.TagNumber(4)
+  set replayComplete($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasReplayComplete() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearReplayComplete() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get snapshotRequired => $_getBF(4);
+  @$pb.TagNumber(5)
+  set snapshotRequired($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSnapshotRequired() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSnapshotRequired() => $_clearField(5);
 }
 
 const $core.bool _omitFieldNames =

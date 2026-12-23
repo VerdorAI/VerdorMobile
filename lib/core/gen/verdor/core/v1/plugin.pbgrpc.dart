@@ -71,6 +71,15 @@ class PluginServiceClient extends $grpc.Client {
     return $createUnaryCall(_$readPluginAsset, request, options: options);
   }
 
+  /// ReadPluginBundleFile safely serves a read-only UTF-8 text document (README.md,
+  /// skills/*/SKILL.md, commands/*.md, agents/*.md, etc.) inside an installed plugin bundle.
+  $grpc.ResponseFuture<$0.ReadPluginBundleFileResponse> readPluginBundleFile(
+    $0.ReadPluginBundleFileRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$readPluginBundleFile, request, options: options);
+  }
+
   /// GetPluginView retrieves a plugin's SDUI ViewDocument with (layout_hash, data_rev)
   /// caching negotiation to avoid redundant re-renders on reconnect.
   $grpc.ResponseFuture<$0.GetPluginViewResponse> getPluginView(
@@ -223,6 +232,88 @@ class PluginServiceClient extends $grpc.Client {
     return $createUnaryCall(_$checkMarketUpdates, request, options: options);
   }
 
+  /// ListPendingPluginApprovals returns pending host-side plugin action approval requests.
+  $grpc.ResponseFuture<$0.ListPendingPluginApprovalsResponse>
+      listPendingPluginApprovals(
+    $0.ListPendingPluginApprovalsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listPendingPluginApprovals, request,
+        options: options);
+  }
+
+  /// ResolvePluginApproval approves or denies a pending host-side plugin action approval request.
+  $grpc.ResponseFuture<$0.ResolvePluginApprovalResponse> resolvePluginApproval(
+    $0.ResolvePluginApprovalRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$resolvePluginApproval, request, options: options);
+  }
+
+  /// ListPluginSlashCommands aggregates namespaced slash commands from enabled command.slash@v1 plugins.
+  $grpc.ResponseFuture<$0.ListPluginSlashCommandsResponse>
+      listPluginSlashCommands(
+    $0.ListPluginSlashCommandsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listPluginSlashCommands, request,
+        options: options);
+  }
+
+  /// InvokePluginSlashCommand executes a namespaced plugin slash command within the active scope.
+  $grpc.ResponseFuture<$0.InvokePluginSlashCommandResponse>
+      invokePluginSlashCommand(
+    $0.InvokePluginSlashCommandRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$invokePluginSlashCommand, request,
+        options: options);
+  }
+
+  /// CompletePluginMention aggregates @-mention candidates from enabled context.mention@v1 plugins.
+  $grpc.ResponseFuture<$0.CompletePluginMentionResponse> completePluginMention(
+    $0.CompletePluginMentionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$completePluginMention, request, options: options);
+  }
+
+  /// ResolvePluginMention expands a selected plugin @-mention candidate for preview before insertion.
+  $grpc.ResponseFuture<$0.ResolvePluginMentionResponse> resolvePluginMention(
+    $0.ResolvePluginMentionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$resolvePluginMention, request, options: options);
+  }
+
+  /// SuggestPluginCommitMessage requests a commit message draft from an enabled git.commit_message@v1 plugin.
+  $grpc.ResponseFuture<$0.SuggestPluginCommitMessageResponse>
+      suggestPluginCommitMessage(
+    $0.SuggestPluginCommitMessageRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$suggestPluginCommitMessage, request,
+        options: options);
+  }
+
+  /// GetPluginSecretStatus returns whether each secret:<key> declared in the plugin
+  /// manifest is currently configured (never returns plaintext secret values).
+  $grpc.ResponseFuture<$0.GetPluginSecretStatusResponse> getPluginSecretStatus(
+    $0.GetPluginSecretStatusRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getPluginSecretStatus, request, options: options);
+  }
+
+  /// SetPluginSecrets atomically updates or deletes declared secret:<key> entries
+  /// in ~/.verdor/daemon/plugin-data/<plugin-id>/secrets.json (0600, no symlinks).
+  $grpc.ResponseFuture<$0.SetPluginSecretsResponse> setPluginSecrets(
+    $0.SetPluginSecretsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$setPluginSecrets, request, options: options);
+  }
+
   // method descriptors
 
   static final _$previewLink =
@@ -245,6 +336,11 @@ class PluginServiceClient extends $grpc.Client {
           '/verdor.core.v1.PluginService/ReadPluginAsset',
           ($0.ReadPluginAssetRequest value) => value.writeToBuffer(),
           $0.ReadPluginAssetResponse.fromBuffer);
+  static final _$readPluginBundleFile = $grpc.ClientMethod<
+          $0.ReadPluginBundleFileRequest, $0.ReadPluginBundleFileResponse>(
+      '/verdor.core.v1.PluginService/ReadPluginBundleFile',
+      ($0.ReadPluginBundleFileRequest value) => value.writeToBuffer(),
+      $0.ReadPluginBundleFileResponse.fromBuffer);
   static final _$getPluginView =
       $grpc.ClientMethod<$0.GetPluginViewRequest, $0.GetPluginViewResponse>(
           '/verdor.core.v1.PluginService/GetPluginView',
@@ -336,6 +432,55 @@ class PluginServiceClient extends $grpc.Client {
       '/verdor.core.v1.PluginService/CheckMarketUpdates',
       ($0.CheckMarketUpdatesRequest value) => value.writeToBuffer(),
       $0.CheckMarketUpdatesResponse.fromBuffer);
+  static final _$listPendingPluginApprovals = $grpc.ClientMethod<
+          $0.ListPendingPluginApprovalsRequest,
+          $0.ListPendingPluginApprovalsResponse>(
+      '/verdor.core.v1.PluginService/ListPendingPluginApprovals',
+      ($0.ListPendingPluginApprovalsRequest value) => value.writeToBuffer(),
+      $0.ListPendingPluginApprovalsResponse.fromBuffer);
+  static final _$resolvePluginApproval = $grpc.ClientMethod<
+          $0.ResolvePluginApprovalRequest, $0.ResolvePluginApprovalResponse>(
+      '/verdor.core.v1.PluginService/ResolvePluginApproval',
+      ($0.ResolvePluginApprovalRequest value) => value.writeToBuffer(),
+      $0.ResolvePluginApprovalResponse.fromBuffer);
+  static final _$listPluginSlashCommands = $grpc.ClientMethod<
+          $0.ListPluginSlashCommandsRequest,
+          $0.ListPluginSlashCommandsResponse>(
+      '/verdor.core.v1.PluginService/ListPluginSlashCommands',
+      ($0.ListPluginSlashCommandsRequest value) => value.writeToBuffer(),
+      $0.ListPluginSlashCommandsResponse.fromBuffer);
+  static final _$invokePluginSlashCommand = $grpc.ClientMethod<
+          $0.InvokePluginSlashCommandRequest,
+          $0.InvokePluginSlashCommandResponse>(
+      '/verdor.core.v1.PluginService/InvokePluginSlashCommand',
+      ($0.InvokePluginSlashCommandRequest value) => value.writeToBuffer(),
+      $0.InvokePluginSlashCommandResponse.fromBuffer);
+  static final _$completePluginMention = $grpc.ClientMethod<
+          $0.CompletePluginMentionRequest, $0.CompletePluginMentionResponse>(
+      '/verdor.core.v1.PluginService/CompletePluginMention',
+      ($0.CompletePluginMentionRequest value) => value.writeToBuffer(),
+      $0.CompletePluginMentionResponse.fromBuffer);
+  static final _$resolvePluginMention = $grpc.ClientMethod<
+          $0.ResolvePluginMentionRequest, $0.ResolvePluginMentionResponse>(
+      '/verdor.core.v1.PluginService/ResolvePluginMention',
+      ($0.ResolvePluginMentionRequest value) => value.writeToBuffer(),
+      $0.ResolvePluginMentionResponse.fromBuffer);
+  static final _$suggestPluginCommitMessage = $grpc.ClientMethod<
+          $0.SuggestPluginCommitMessageRequest,
+          $0.SuggestPluginCommitMessageResponse>(
+      '/verdor.core.v1.PluginService/SuggestPluginCommitMessage',
+      ($0.SuggestPluginCommitMessageRequest value) => value.writeToBuffer(),
+      $0.SuggestPluginCommitMessageResponse.fromBuffer);
+  static final _$getPluginSecretStatus = $grpc.ClientMethod<
+          $0.GetPluginSecretStatusRequest, $0.GetPluginSecretStatusResponse>(
+      '/verdor.core.v1.PluginService/GetPluginSecretStatus',
+      ($0.GetPluginSecretStatusRequest value) => value.writeToBuffer(),
+      $0.GetPluginSecretStatusResponse.fromBuffer);
+  static final _$setPluginSecrets = $grpc.ClientMethod<
+          $0.SetPluginSecretsRequest, $0.SetPluginSecretsResponse>(
+      '/verdor.core.v1.PluginService/SetPluginSecrets',
+      ($0.SetPluginSecretsRequest value) => value.writeToBuffer(),
+      $0.SetPluginSecretsResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('verdor.core.v1.PluginService')
@@ -379,6 +524,15 @@ abstract class PluginServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.ReadPluginAssetRequest.fromBuffer(value),
         ($0.ReadPluginAssetResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ReadPluginBundleFileRequest,
+            $0.ReadPluginBundleFileResponse>(
+        'ReadPluginBundleFile',
+        readPluginBundleFile_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ReadPluginBundleFileRequest.fromBuffer(value),
+        ($0.ReadPluginBundleFileResponse value) => value.writeToBuffer()));
     $addMethod(
         $grpc.ServiceMethod<$0.GetPluginViewRequest, $0.GetPluginViewResponse>(
             'GetPluginView',
@@ -541,6 +695,89 @@ abstract class PluginServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.CheckMarketUpdatesRequest.fromBuffer(value),
         ($0.CheckMarketUpdatesResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ListPendingPluginApprovalsRequest,
+            $0.ListPendingPluginApprovalsResponse>(
+        'ListPendingPluginApprovals',
+        listPendingPluginApprovals_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ListPendingPluginApprovalsRequest.fromBuffer(value),
+        ($0.ListPendingPluginApprovalsResponse value) =>
+            value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ResolvePluginApprovalRequest,
+            $0.ResolvePluginApprovalResponse>(
+        'ResolvePluginApproval',
+        resolvePluginApproval_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ResolvePluginApprovalRequest.fromBuffer(value),
+        ($0.ResolvePluginApprovalResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ListPluginSlashCommandsRequest,
+            $0.ListPluginSlashCommandsResponse>(
+        'ListPluginSlashCommands',
+        listPluginSlashCommands_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ListPluginSlashCommandsRequest.fromBuffer(value),
+        ($0.ListPluginSlashCommandsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.InvokePluginSlashCommandRequest,
+            $0.InvokePluginSlashCommandResponse>(
+        'InvokePluginSlashCommand',
+        invokePluginSlashCommand_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.InvokePluginSlashCommandRequest.fromBuffer(value),
+        ($0.InvokePluginSlashCommandResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.CompletePluginMentionRequest,
+            $0.CompletePluginMentionResponse>(
+        'CompletePluginMention',
+        completePluginMention_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.CompletePluginMentionRequest.fromBuffer(value),
+        ($0.CompletePluginMentionResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ResolvePluginMentionRequest,
+            $0.ResolvePluginMentionResponse>(
+        'ResolvePluginMention',
+        resolvePluginMention_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ResolvePluginMentionRequest.fromBuffer(value),
+        ($0.ResolvePluginMentionResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SuggestPluginCommitMessageRequest,
+            $0.SuggestPluginCommitMessageResponse>(
+        'SuggestPluginCommitMessage',
+        suggestPluginCommitMessage_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.SuggestPluginCommitMessageRequest.fromBuffer(value),
+        ($0.SuggestPluginCommitMessageResponse value) =>
+            value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GetPluginSecretStatusRequest,
+            $0.GetPluginSecretStatusResponse>(
+        'GetPluginSecretStatus',
+        getPluginSecretStatus_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.GetPluginSecretStatusRequest.fromBuffer(value),
+        ($0.GetPluginSecretStatusResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SetPluginSecretsRequest,
+            $0.SetPluginSecretsResponse>(
+        'SetPluginSecrets',
+        setPluginSecrets_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.SetPluginSecretsRequest.fromBuffer(value),
+        ($0.SetPluginSecretsResponse value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.PreviewLinkResponse> previewLink_Pre($grpc.ServiceCall $call,
@@ -576,6 +813,15 @@ abstract class PluginServiceBase extends $grpc.Service {
 
   $async.Future<$0.ReadPluginAssetResponse> readPluginAsset(
       $grpc.ServiceCall call, $0.ReadPluginAssetRequest request);
+
+  $async.Future<$0.ReadPluginBundleFileResponse> readPluginBundleFile_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ReadPluginBundleFileRequest> $request) async {
+    return readPluginBundleFile($call, await $request);
+  }
+
+  $async.Future<$0.ReadPluginBundleFileResponse> readPluginBundleFile(
+      $grpc.ServiceCall call, $0.ReadPluginBundleFileRequest request);
 
   $async.Future<$0.GetPluginViewResponse> getPluginView_Pre(
       $grpc.ServiceCall $call,
@@ -738,4 +984,87 @@ abstract class PluginServiceBase extends $grpc.Service {
 
   $async.Future<$0.CheckMarketUpdatesResponse> checkMarketUpdates(
       $grpc.ServiceCall call, $0.CheckMarketUpdatesRequest request);
+
+  $async.Future<$0.ListPendingPluginApprovalsResponse>
+      listPendingPluginApprovals_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.ListPendingPluginApprovalsRequest> $request) async {
+    return listPendingPluginApprovals($call, await $request);
+  }
+
+  $async.Future<$0.ListPendingPluginApprovalsResponse>
+      listPendingPluginApprovals(
+          $grpc.ServiceCall call, $0.ListPendingPluginApprovalsRequest request);
+
+  $async.Future<$0.ResolvePluginApprovalResponse> resolvePluginApproval_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ResolvePluginApprovalRequest> $request) async {
+    return resolvePluginApproval($call, await $request);
+  }
+
+  $async.Future<$0.ResolvePluginApprovalResponse> resolvePluginApproval(
+      $grpc.ServiceCall call, $0.ResolvePluginApprovalRequest request);
+
+  $async.Future<$0.ListPluginSlashCommandsResponse> listPluginSlashCommands_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ListPluginSlashCommandsRequest> $request) async {
+    return listPluginSlashCommands($call, await $request);
+  }
+
+  $async.Future<$0.ListPluginSlashCommandsResponse> listPluginSlashCommands(
+      $grpc.ServiceCall call, $0.ListPluginSlashCommandsRequest request);
+
+  $async.Future<$0.InvokePluginSlashCommandResponse>
+      invokePluginSlashCommand_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.InvokePluginSlashCommandRequest> $request) async {
+    return invokePluginSlashCommand($call, await $request);
+  }
+
+  $async.Future<$0.InvokePluginSlashCommandResponse> invokePluginSlashCommand(
+      $grpc.ServiceCall call, $0.InvokePluginSlashCommandRequest request);
+
+  $async.Future<$0.CompletePluginMentionResponse> completePluginMention_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.CompletePluginMentionRequest> $request) async {
+    return completePluginMention($call, await $request);
+  }
+
+  $async.Future<$0.CompletePluginMentionResponse> completePluginMention(
+      $grpc.ServiceCall call, $0.CompletePluginMentionRequest request);
+
+  $async.Future<$0.ResolvePluginMentionResponse> resolvePluginMention_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ResolvePluginMentionRequest> $request) async {
+    return resolvePluginMention($call, await $request);
+  }
+
+  $async.Future<$0.ResolvePluginMentionResponse> resolvePluginMention(
+      $grpc.ServiceCall call, $0.ResolvePluginMentionRequest request);
+
+  $async.Future<$0.SuggestPluginCommitMessageResponse>
+      suggestPluginCommitMessage_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.SuggestPluginCommitMessageRequest> $request) async {
+    return suggestPluginCommitMessage($call, await $request);
+  }
+
+  $async.Future<$0.SuggestPluginCommitMessageResponse>
+      suggestPluginCommitMessage(
+          $grpc.ServiceCall call, $0.SuggestPluginCommitMessageRequest request);
+
+  $async.Future<$0.GetPluginSecretStatusResponse> getPluginSecretStatus_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.GetPluginSecretStatusRequest> $request) async {
+    return getPluginSecretStatus($call, await $request);
+  }
+
+  $async.Future<$0.GetPluginSecretStatusResponse> getPluginSecretStatus(
+      $grpc.ServiceCall call, $0.GetPluginSecretStatusRequest request);
+
+  $async.Future<$0.SetPluginSecretsResponse> setPluginSecrets_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.SetPluginSecretsRequest> $request) async {
+    return setPluginSecrets($call, await $request);
+  }
+
+  $async.Future<$0.SetPluginSecretsResponse> setPluginSecrets(
+      $grpc.ServiceCall call, $0.SetPluginSecretsRequest request);
 }

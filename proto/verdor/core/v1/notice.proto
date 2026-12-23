@@ -2,7 +2,9 @@ syntax = "proto3";
 
 package verdor.core.v1;
 
+import "verdor/core/v1/browser.proto";
 import "verdor/core/v1/common.proto";
+import "verdor/core/v1/computer.proto";
 import "verdor/core/v1/node.proto";
 import "verdor/core/v1/plugin.proto";
 
@@ -16,6 +18,7 @@ service NoticeService {
 
 message WatchNoticesRequest {
   uint64 after_notice_id = 1;
+  string expected_daemon_epoch = 2;
 }
 
 message NoticeFrame {
@@ -37,7 +40,34 @@ message NoticeFrame {
     DaemonUpdateNotice daemon_update = 22;
     RepoDescriptionNotice repo_description = 23;
     RepoRenameProposalNotice repo_rename_proposal = 24;
+    QuotaThresholdNotice quota_threshold = 25;
+    NoticeGapEvent notice_gap = 26;
+    ConfigChangedNotice config_changed = 27;
+    HarnessCatalogChangedNotice harness_catalog_changed = 28;
+    RepoLibraryChangedNotice repo_library_changed = 29;
+    BrowserControlStateNotice browser_control_state = 30;
+    PluginActionApprovalNotice plugin_action_approval = 31;
+    ComputerControlStateNotice computer_control_state = 32;
+    SessionRightSideChangedNotice session_right_side_changed = 33;
+    AutomationChangedNotice automation_changed = 34;
+    ArtifactChangedNotice artifact_changed = 35;
   }
+}
+
+message ConfigChangedNotice {
+  string scope = 1; // "settings" | "provider" | "harness" | "mcp" | "all"
+  uint64 revision = 2;
+}
+
+message HarnessCatalogChangedNotice {
+  string provider_id = 1;
+  string action = 2; // "auth_updated" | "logged_out" | "installed" | "uninstalled" | "custom_acp_updated" | "config_updated" | "account_updated"
+  string account_id = 3;
+}
+
+message RepoLibraryChangedNotice {
+  string repo_id = 1;
+  string action = 2; // "registered" | "updated" | "renamed" | "unregistered"
 }
 
 // Confirmation is a user action. The proposal ID is never returned to the model.
@@ -58,14 +88,35 @@ message RepoDescriptionNotice {
 
 message NoticeHeartbeat {
   string daemon_epoch = 1;
+  StreamRecoveryInfo recovery = 2;
+}
+
+message NoticeGapEvent {
+  uint64 requested_after_notice_id = 1;
+  uint64 earliest_available_notice_id = 2;
+  uint64 latest_notice_id = 3;
+  string reason = 4;
+  repeated string required_resync_domains = 5;
+  StreamRecoveryInfo recovery = 6;
 }
 
 message SessionChangedNotice {
   string session_id = 1;
-  string action = 2; // "created" | "updated" | "archived" | "unarchived" | "deleted"
+  string action = 2; // "created" | "updated" | "archived" | "unarchived" | "deleted" | "turn_settled"
   string title = 3;
   TurnStatus turn_status = 4;
   uint64 latest_seq = 5;
+  string spawned_by_session_id = 6;
+  string preview_summary = 7;
+  string error_summary = 8;
+  bool waiting_for_decision = 9;
+}
+
+message SessionRightSideChangedNotice {
+  string session_id = 1;
+  uint64 revision = 2;
+  string updated_by_client_id = 3;
+  int64 updated_unix_ms = 4;
 }
 
 message ApprovalPendingNotice {
@@ -80,6 +131,10 @@ message ApprovalPendingNotice {
   string subagent_id = 9;
   string subagent_title = 10;
   string interaction_kind = 11;
+  HarnessKind origin_harness_kind = 12;
+  string origin_model_id = 13;
+  string origin_title = 14;
+  string decision_context = 15;
 }
 
 message ApprovalResolvedNotice {
@@ -102,6 +157,8 @@ message DaemonStatusNotice {
   string daemon_epoch = 1;
   string level = 2;
   string message = 3;
+  string error_reason = 4;
+  map<string, string> error_metadata = 5;
 }
 
 message PluginStateChangedNotice {
@@ -112,6 +169,11 @@ message PluginStateChangedNotice {
   bool enabled = 5;
   string reason = 6;
   string manifest_hash = 7;
+  uint64 grant_revision = 8;
+}
+
+message PluginActionApprovalNotice {
+  PluginActionApprovalInfo approval = 1;
 }
 
 message PluginUiEffectNotice {
@@ -148,14 +210,18 @@ message ProjectTopologyChangedNotice {
   string active_target_path = 5;
   string active_worktree_branch = 6;
   string layout_mode = 7;
+  bool is_worktree = 8;
 }
 
 message SubSessionChangedNotice {
   string session_id = 1;
   string parent_session_id = 2;
-  string action = 3;           // "spawned" | "state_changed" | "scope_expanded" | "cancelled" | "deleted"
+  string action = 3;           // "spawned" | "state_changed" | "scope_expanded" | "cancelled" | "deleted" | "taken_over" | "control_released"
   string subsession_state = 4; // "running" | "waiting_approval" | "completed" | "failed" | "cancelled"
   string title = 5;
+  SessionControlMode control_mode = 6;
+  HarnessKind harness_kind = 7;
+  string model_id = 8;
 }
 
 message DaemonUpdateNotice {
@@ -164,4 +230,62 @@ message DaemonUpdateNotice {
   string target_version = 3;
   string triggered_by_client_id = 4;
   string message = 5;
+}
+
+// QuotaThresholdNotice notifies clients once per reset cycle when a provider window crosses warning/critical watermarks.
+message QuotaThresholdNotice {
+  string provider_id = 1;
+  string display_name = 2;
+  string window_id = 3;
+  double used_percent = 4;
+  int64 resets_at_unix_ms = 5;
+  string level = 6; // "warning" | "critical"
+  string account_id = 7;
+  string account_label = 8;
+}
+
+// BrowserControlStateNotice broadcasts privacy-minimized built-in browser control transitions.
+message BrowserControlStateNotice {
+  string session_id = 1;
+  string tab_id = 2;
+  BrowserControlState control_state = 3;
+  uint64 control_epoch = 4;
+  uint64 state_revision = 5;
+  string display_host = 6;
+  string pause_reason = 7;
+}
+
+// ComputerControlStateNotice broadcasts redacted metadata-only Computer Use lease transitions.
+message ComputerControlStateNotice {
+  string lease_id = 1;
+  string session_id = 2;
+  string turn_id = 3;
+  ComputerControlState state = 4;
+  uint64 control_epoch = 5;
+  string target_alias = 6;
+  string reason = 7;
+  uint64 state_revision = 8;
+}
+
+// AutomationChangedNotice broadcasts lightweight schedule/run state changes without prompt or secret payloads.
+message AutomationChangedNotice {
+  string schedule_id = 1;
+  string run_id = 2;
+  string action = 3; // "created" | "updated" | "deleted" | "run_changed" | "secret_rotated"
+  uint64 revision = 4;
+  string state = 5;
+  string schedule_title = 6;
+  string session_id = 7;
+}
+
+// ArtifactChangedNotice broadcasts lightweight artifact metadata/seen watermark changes without blob bytes.
+message ArtifactChangedNotice {
+  string artifact_id = 1;
+  string project_id = 2;
+  string session_id = 3;
+  string action = 4; // "created" | "updated" | "restored" | "renamed" | "deleted" | "undeleted" | "erased" | "seen" | "comment_changed"
+  string type_name = 5;
+  string title = 6;
+  uint64 head_version = 7;
+  uint64 seen_version = 8;
 }

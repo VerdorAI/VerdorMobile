@@ -211,6 +211,7 @@ const WarmupHarnessRequest$json = {
       '10': 'harnessOptions'
     },
     {'1': 'provider_id', '3': 4, '4': 1, '5': 9, '10': 'providerId'},
+    {'1': 'account_id', '3': 5, '4': 1, '5': 9, '10': 'accountId'},
   ],
   '3': [WarmupHarnessRequest_HarnessOptionsEntry$json],
 };
@@ -231,8 +232,9 @@ final $typed_data.Uint8List warmupHarnessRequestDescriptor = $convert.base64Deco
     '9yZS52MS5IYXJuZXNzS2luZFILaGFybmVzc0tpbmQSIwoNZm9yY2VfcmVmcmVzaBgCIAEoCFIM'
     'Zm9yY2VSZWZyZXNoEmEKD2hhcm5lc3Nfb3B0aW9ucxgDIAMoCzI4LnZlcmRvci5jb3JlLnYxLl'
     'dhcm11cEhhcm5lc3NSZXF1ZXN0Lkhhcm5lc3NPcHRpb25zRW50cnlSDmhhcm5lc3NPcHRpb25z'
-    'Eh8KC3Byb3ZpZGVyX2lkGAQgASgJUgpwcm92aWRlcklkGkEKE0hhcm5lc3NPcHRpb25zRW50cn'
-    'kSEAoDa2V5GAEgASgJUgNrZXkSFAoFdmFsdWUYAiABKAlSBXZhbHVlOgI4AQ==');
+    'Eh8KC3Byb3ZpZGVyX2lkGAQgASgJUgpwcm92aWRlcklkEh0KCmFjY291bnRfaWQYBSABKAlSCW'
+    'FjY291bnRJZBpBChNIYXJuZXNzT3B0aW9uc0VudHJ5EhAKA2tleRgBIAEoCVIDa2V5EhQKBXZh'
+    'bHVlGAIgASgJUgV2YWx1ZToCOAE=');
 
 @$core.Deprecated('Use warmupHarnessResponseDescriptor instead')
 const WarmupHarnessResponse$json = {
@@ -267,6 +269,7 @@ const WarmupHarnessResponse$json = {
       '6': '.verdor.core.v1.HarnessAuthMethod',
       '10': 'authMethods'
     },
+    {'1': 'account_id', '3': 9, '4': 1, '5': 9, '10': 'accountId'},
   ],
 };
 
@@ -279,7 +282,7 @@ final $typed_data.Uint8List warmupHarnessResponseDescriptor = $convert.base64Dec
     'djEuU2Vzc2lvbkNvbmZpZ09wdGlvblINY29uZmlnT3B0aW9ucxIdCgpmcm9tX2NhY2hlGAYgAS'
     'gIUglmcm9tQ2FjaGUSHwoLcHJvdmlkZXJfaWQYByABKAlSCnByb3ZpZGVySWQSRAoMYXV0aF9t'
     'ZXRob2RzGAggAygLMiEudmVyZG9yLmNvcmUudjEuSGFybmVzc0F1dGhNZXRob2RSC2F1dGhNZX'
-    'Rob2Rz');
+    'Rob2RzEh0KCmFjY291bnRfaWQYCSABKAlSCWFjY291bnRJZA==');
 
 @$core.Deprecated('Use startHarnessAuthRequestDescriptor instead')
 const StartHarnessAuthRequest$json = {
@@ -287,14 +290,15 @@ const StartHarnessAuthRequest$json = {
   '2': [
     {'1': 'provider_id', '3': 1, '4': 1, '5': 9, '10': 'providerId'},
     {'1': 'method_id', '3': 2, '4': 1, '5': 9, '10': 'methodId'},
+    {'1': 'account_id', '3': 3, '4': 1, '5': 9, '10': 'accountId'},
   ],
 };
 
 /// Descriptor for `StartHarnessAuthRequest`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List startHarnessAuthRequestDescriptor =
-    $convert.base64Decode(
-        'ChdTdGFydEhhcm5lc3NBdXRoUmVxdWVzdBIfCgtwcm92aWRlcl9pZBgBIAEoCVIKcHJvdmlkZX'
-        'JJZBIbCgltZXRob2RfaWQYAiABKAlSCG1ldGhvZElk');
+final $typed_data.Uint8List startHarnessAuthRequestDescriptor = $convert.base64Decode(
+    'ChdTdGFydEhhcm5lc3NBdXRoUmVxdWVzdBIfCgtwcm92aWRlcl9pZBgBIAEoCVIKcHJvdmlkZX'
+    'JJZBIbCgltZXRob2RfaWQYAiABKAlSCG1ldGhvZElkEh0KCmFjY291bnRfaWQYAyABKAlSCWFj'
+    'Y291bnRJZA==');
 
 @$core.Deprecated('Use startHarnessAuthResponseDescriptor instead')
 const StartHarnessAuthResponse$json = {
@@ -315,6 +319,16 @@ const StartHarnessAuthResponse$json = {
     {'1': 'pty_task_id', '3': 6, '4': 1, '5': 9, '10': 'ptyTaskId'},
     {'1': 'message', '3': 7, '4': 1, '5': 9, '10': 'message'},
     {'1': 'error_code', '3': 8, '4': 1, '5': 9, '10': 'errorCode'},
+    {'1': 'account_id', '3': 9, '4': 1, '5': 9, '10': 'accountId'},
+    {'1': 'masked_identity', '3': 10, '4': 1, '5': 9, '10': 'maskedIdentity'},
+    {'1': 'plan_label', '3': 11, '4': 1, '5': 9, '10': 'planLabel'},
+    {
+      '1': 'duplicate_of_account_label',
+      '3': 12,
+      '4': 1,
+      '5': 9,
+      '10': 'duplicateOfAccountLabel'
+    },
   ],
 };
 
@@ -325,20 +339,24 @@ final $typed_data.Uint8List startHarnessAuthResponseDescriptor = $convert.base64
     'dGFnZRIfCgttZXRob2RfdHlwZRgDIAEoCVIKbWV0aG9kVHlwZRIcCgljb21wbGV0ZWQYBCABKA'
     'hSCWNvbXBsZXRlZBIZCghhdXRoX3VybBgFIAEoCVIHYXV0aFVybBIeCgtwdHlfdGFza19pZBgG'
     'IAEoCVIJcHR5VGFza0lkEhgKB21lc3NhZ2UYByABKAlSB21lc3NhZ2USHQoKZXJyb3JfY29kZR'
-    'gIIAEoCVIJZXJyb3JDb2Rl');
+    'gIIAEoCVIJZXJyb3JDb2RlEh0KCmFjY291bnRfaWQYCSABKAlSCWFjY291bnRJZBInCg9tYXNr'
+    'ZWRfaWRlbnRpdHkYCiABKAlSDm1hc2tlZElkZW50aXR5Eh0KCnBsYW5fbGFiZWwYCyABKAlSCX'
+    'BsYW5MYWJlbBI7ChpkdXBsaWNhdGVfb2ZfYWNjb3VudF9sYWJlbBgMIAEoCVIXZHVwbGljYXRl'
+    'T2ZBY2NvdW50TGFiZWw=');
 
 @$core.Deprecated('Use logoutHarnessRequestDescriptor instead')
 const LogoutHarnessRequest$json = {
   '1': 'LogoutHarnessRequest',
   '2': [
     {'1': 'provider_id', '3': 1, '4': 1, '5': 9, '10': 'providerId'},
+    {'1': 'account_id', '3': 2, '4': 1, '5': 9, '10': 'accountId'},
   ],
 };
 
 /// Descriptor for `LogoutHarnessRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List logoutHarnessRequestDescriptor = $convert.base64Decode(
-    'ChRMb2dvdXRIYXJuZXNzUmVxdWVzdBIfCgtwcm92aWRlcl9pZBgBIAEoCVIKcHJvdmlkZXJJZA'
-    '==');
+    'ChRMb2dvdXRIYXJuZXNzUmVxdWVzdBIfCgtwcm92aWRlcl9pZBgBIAEoCVIKcHJvdmlkZXJJZB'
+    'IdCgphY2NvdW50X2lkGAIgASgJUglhY2NvdW50SWQ=');
 
 @$core.Deprecated('Use logoutHarnessResponseDescriptor instead')
 const LogoutHarnessResponse$json = {
@@ -347,6 +365,7 @@ const LogoutHarnessResponse$json = {
     {'1': 'provider_id', '3': 1, '4': 1, '5': 9, '10': 'providerId'},
     {'1': 'logged_out', '3': 2, '4': 1, '5': 8, '10': 'loggedOut'},
     {'1': 'message', '3': 3, '4': 1, '5': 9, '10': 'message'},
+    {'1': 'account_id', '3': 4, '4': 1, '5': 9, '10': 'accountId'},
   ],
 };
 
@@ -354,7 +373,7 @@ const LogoutHarnessResponse$json = {
 final $typed_data.Uint8List logoutHarnessResponseDescriptor = $convert.base64Decode(
     'ChVMb2dvdXRIYXJuZXNzUmVzcG9uc2USHwoLcHJvdmlkZXJfaWQYASABKAlSCnByb3ZpZGVySW'
     'QSHQoKbG9nZ2VkX291dBgCIAEoCFIJbG9nZ2VkT3V0EhgKB21lc3NhZ2UYAyABKAlSB21lc3Nh'
-    'Z2U=');
+    'Z2USHQoKYWNjb3VudF9pZBgEIAEoCVIJYWNjb3VudElk');
 
 @$core.Deprecated('Use installHarnessRequestDescriptor instead')
 const InstallHarnessRequest$json = {
@@ -408,14 +427,21 @@ const UninstallHarnessRequest$json = {
   '1': 'UninstallHarnessRequest',
   '2': [
     {'1': 'provider_id', '3': 1, '4': 1, '5': 9, '10': 'providerId'},
+    {
+      '1': 'migrate_config_to_system',
+      '3': 2,
+      '4': 1,
+      '5': 8,
+      '10': 'migrateConfigToSystem'
+    },
   ],
 };
 
 /// Descriptor for `UninstallHarnessRequest`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List uninstallHarnessRequestDescriptor =
-    $convert.base64Decode(
-        'ChdVbmluc3RhbGxIYXJuZXNzUmVxdWVzdBIfCgtwcm92aWRlcl9pZBgBIAEoCVIKcHJvdmlkZX'
-        'JJZA==');
+final $typed_data.Uint8List uninstallHarnessRequestDescriptor = $convert.base64Decode(
+    'ChdVbmluc3RhbGxIYXJuZXNzUmVxdWVzdBIfCgtwcm92aWRlcl9pZBgBIAEoCVIKcHJvdmlkZX'
+    'JJZBI3ChhtaWdyYXRlX2NvbmZpZ190b19zeXN0ZW0YAiABKAhSFW1pZ3JhdGVDb25maWdUb1N5'
+    'c3RlbQ==');
 
 @$core.Deprecated('Use uninstallHarnessResponseDescriptor instead')
 const UninstallHarnessResponse$json = {
@@ -425,6 +451,15 @@ const UninstallHarnessResponse$json = {
     {'1': 'uninstalled', '3': 2, '4': 1, '5': 8, '10': 'uninstalled'},
     {'1': 'fallback_source', '3': 3, '4': 1, '5': 9, '10': 'fallbackSource'},
     {'1': 'message', '3': 4, '4': 1, '5': 9, '10': 'message'},
+    {'1': 'config_migrated', '3': 5, '4': 1, '5': 8, '10': 'configMigrated'},
+    {'1': 'migrated_fields', '3': 6, '4': 3, '5': 9, '10': 'migratedFields'},
+    {
+      '1': 'requires_reauth_hint',
+      '3': 7,
+      '4': 1,
+      '5': 8,
+      '10': 'requiresReauthHint'
+    },
   ],
 };
 
@@ -432,7 +467,10 @@ const UninstallHarnessResponse$json = {
 final $typed_data.Uint8List uninstallHarnessResponseDescriptor = $convert.base64Decode(
     'ChhVbmluc3RhbGxIYXJuZXNzUmVzcG9uc2USHwoLcHJvdmlkZXJfaWQYASABKAlSCnByb3ZpZG'
     'VySWQSIAoLdW5pbnN0YWxsZWQYAiABKAhSC3VuaW5zdGFsbGVkEicKD2ZhbGxiYWNrX3NvdXJj'
-    'ZRgDIAEoCVIOZmFsbGJhY2tTb3VyY2USGAoHbWVzc2FnZRgEIAEoCVIHbWVzc2FnZQ==');
+    'ZRgDIAEoCVIOZmFsbGJhY2tTb3VyY2USGAoHbWVzc2FnZRgEIAEoCVIHbWVzc2FnZRInCg9jb2'
+    '5maWdfbWlncmF0ZWQYBSABKAhSDmNvbmZpZ01pZ3JhdGVkEicKD21pZ3JhdGVkX2ZpZWxkcxgG'
+    'IAMoCVIObWlncmF0ZWRGaWVsZHMSMAoUcmVxdWlyZXNfcmVhdXRoX2hpbnQYByABKAhSEnJlcX'
+    'VpcmVzUmVhdXRoSGludA==');
 
 @$core.Deprecated('Use checkHarnessCatalogUpdatesRequestDescriptor instead')
 const CheckHarnessCatalogUpdatesRequest$json = {

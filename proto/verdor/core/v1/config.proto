@@ -22,6 +22,7 @@ service ConfigService {
   rpc UpdateHarnessConfig(UpdateHarnessConfigRequest) returns (UpdateHarnessConfigResponse);
   rpc GetIdentity(GetIdentityRequest) returns (GetIdentityResponse);
   rpc GetDiagnostics(GetDiagnosticsRequest) returns (GetDiagnosticsResponse);
+  rpc ExportDiagnosticLogs(ExportDiagnosticLogsRequest) returns (ExportDiagnosticLogsResponse);
   rpc ResolveModelMetadata(ResolveModelMetadataRequest) returns (ResolveModelMetadataResponse);
   rpc DeleteModelProvider(DeleteModelProviderRequest) returns (DeleteModelProviderResponse);
   rpc FetchProviderModels(FetchProviderModelsRequest) returns (FetchProviderModelsResponse);
@@ -30,6 +31,19 @@ service ConfigService {
   rpc GetHubRelayStatus(GetHubRelayStatusRequest) returns (GetHubRelayStatusResponse);
   rpc UpsertCustomAcpProvider(UpsertCustomAcpProviderRequest) returns (UpsertCustomAcpProviderResponse);
   rpc DeleteCustomAcpProvider(DeleteCustomAcpProviderRequest) returns (DeleteCustomAcpProviderResponse);
+  rpc TestCapabilityModel(TestCapabilityModelRequest) returns (TestCapabilityModelResponse);
+  rpc GetPlatformAICapabilityStatus(GetPlatformAICapabilityStatusRequest) returns (GetPlatformAICapabilityStatusResponse);
+  rpc ListHarnessAccounts(ListHarnessAccountsRequest) returns (ListHarnessAccountsResponse);
+  rpc CreateHarnessAccount(CreateHarnessAccountRequest) returns (CreateHarnessAccountResponse);
+  rpc UpdateHarnessAccount(UpdateHarnessAccountRequest) returns (UpdateHarnessAccountResponse);
+  rpc DeleteHarnessAccount(DeleteHarnessAccountRequest) returns (DeleteHarnessAccountResponse);
+  rpc SetDefaultHarnessAccount(SetDefaultHarnessAccountRequest) returns (SetDefaultHarnessAccountResponse);
+  rpc GetHarnessThirdPartyModels(GetHarnessThirdPartyModelsRequest) returns (GetHarnessThirdPartyModelsResponse);
+  rpc SaveHarnessThirdPartyModels(SaveHarnessThirdPartyModelsRequest) returns (SaveHarnessThirdPartyModelsResponse);
+  rpc SearchModelCatalog(SearchModelCatalogRequest) returns (SearchModelCatalogResponse);
+  rpc ListModelRegistryOverview(ListModelRegistryOverviewRequest) returns (ListModelRegistryOverviewResponse);
+  rpc UpsertModelCatalogBinding(UpsertModelCatalogBindingRequest) returns (UpsertModelCatalogBindingResponse);
+  rpc DeleteModelCatalogBinding(DeleteModelCatalogBindingRequest) returns (DeleteModelCatalogBindingResponse);
 }
 
 message ModelCostConfig {
@@ -57,11 +71,15 @@ message ModelDefinition {
   uint64 input_limit = 15;
   string status = 16;
   string canonical_id = 17;
+  string catalog_ref = 18;
+  string match_source = 19;
+  uint64 cached_context_window = 20;
 }
 
 message ModelMetadataQuery {
   string provider_id = 1;
   string model_id = 2;
+  string account_id = 3;
 }
 
 message ResolvedModelMetadata {
@@ -70,6 +88,9 @@ message ResolvedModelMetadata {
   bool matched = 3;
   string matched_provider = 4;
   ModelDefinition model = 5;
+  string match_source = 6;
+  string catalog_ref = 7;
+  repeated ModelCatalogCandidate candidates = 8;
 }
 
 message ResolveModelMetadataRequest {
@@ -107,6 +128,7 @@ message BambooCapabilitiesConfig {
   string model_id = 3;
   string thinking_level = 4;
   map<string, bool> features = 5;
+  string output_locale = 6;
 }
 
 message HarnessConfigSummary {
@@ -118,6 +140,8 @@ message HarnessConfigSummary {
   map<string, string> options = 6;
   HarnessIsolationMode isolation_mode = 7;
   string provider_id = 8;
+  string default_account_id = 9;
+  uint32 account_count = 10;
 }
 
 // CustomAcpProviderSummary exposes non-secret metadata for a user-configured custom ACP provider.
@@ -130,6 +154,16 @@ message CustomAcpProviderSummary {
   repeated string env_keys = 6;
   bool allow_multiplexing = 7;
   bool enabled = 8;
+}
+
+// BrowserAllowedDomains wraps repeated hostnames to provide explicit presence on Settings updates.
+message BrowserAllowedDomains {
+  repeated string hosts = 1;
+}
+
+// ComputerAllowedApps wraps repeated normalized app identifiers granted for autonomous Computer Use.
+message ComputerAllowedApps {
+  repeated string app_ids = 1;
 }
 
 message GetConfigSummaryRequest {}
@@ -161,6 +195,21 @@ message GetConfigSummaryResponse {
   uint32 archived_worktree_max_count = 22;
   uint32 archived_worktree_ttl_days = 23;
   bool archive_supported = 24;
+  bool merge_steering = 25;
+  bool merge_follow_up = 26;
+  optional bool browser_use_enabled = 27;
+  optional bool enable_full_cdp_access = 28;
+  BrowserAllowedDomains browser_use_allowed_domains = 29;
+  optional bool computer_use_enabled = 30;
+  optional bool computer_use_images_enabled = 31;
+  ComputerAllowedApps computer_use_allowed_apps = 32;
+  // Supported platform built-in capability feature keys wired on this daemon.
+  repeated string supported_platform_capabilities = 33;
+  optional bool automation_enabled = 34;
+  optional bool automation_webhook_enabled = 35;
+  optional string automation_webhook_listen_addr = 36;
+  optional uint32 automation_max_concurrent_runs = 37;
+  string locale = 38;
 }
 
 message UpdateSettingsRequest {
@@ -178,10 +227,26 @@ message UpdateSettingsRequest {
   optional uint32 auto_archive_idle_days = 12;
   optional uint32 archived_worktree_max_count = 13;
   optional uint32 archived_worktree_ttl_days = 14;
+  optional bool merge_steering = 15;
+  optional bool merge_follow_up = 16;
+  optional bool browser_use_enabled = 17;
+  optional bool enable_full_cdp_access = 18;
+  BrowserAllowedDomains browser_use_allowed_domains = 19;
+  optional bool computer_use_enabled = 20;
+  optional bool computer_use_images_enabled = 21;
+  ComputerAllowedApps computer_use_allowed_apps = 22;
+  optional bool automation_enabled = 23;
+  optional bool automation_webhook_enabled = 24;
+  optional string automation_webhook_listen_addr = 25;
+  optional uint32 automation_max_concurrent_runs = 26;
+  optional string locale = 27;
 }
 
 message UpdateSettingsResponse {
   GetConfigSummaryResponse summary = 1;
+  bool applied = 2;
+  uint64 revision = 3;
+  string summary_warning = 4;
 }
 
 message UpsertModelProviderRequest {
@@ -193,6 +258,8 @@ message UpsertModelProviderRequest {
   string display_name = 6;
   string preset_id = 7;
   bool auth_optional = 8;
+  // Optional inline API key persisted atomically AFTER provider validation succeeds (BUG 0115).
+  ApiKeyAuthInput inline_api_key = 9;
 }
 
 message UpsertModelProviderResponse {
@@ -434,6 +501,36 @@ message GetDiagnosticsResponse {
   repeated DiagnosticCheck checks = 8;
 }
 
+message ExportDiagnosticLogsRequest {
+  int64 since_unix_ms = 1;
+  uint32 max_total_bytes = 2;
+  bool include_plugin_logs = 3;
+  bool include_diagnostics = 4;
+  bool mask_home_dir = 5;
+}
+
+message DiagnosticLogFile {
+  string name = 1;
+  string content = 2;
+  uint64 original_bytes = 3;
+  bool truncated = 4;
+  uint32 redaction_count = 5;
+  int64 modified_unix_ms = 6;
+}
+
+message ExportDiagnosticLogsResponse {
+  int64 generated_at_unix_ms = 1;
+  string daemon_id = 2;
+  string daemon_version = 3;
+  string daemon_epoch = 4;
+  string goos = 5;
+  string goarch = 6;
+  repeated DiagnosticLogFile files = 7;
+  GetDiagnosticsResponse diagnostics = 8;
+  repeated string warnings = 9;
+  uint32 total_redaction_count = 10;
+}
+
 message HubRelayEndpointStatus {
   string hub_endpoint = 1;
   bool configured = 2;
@@ -462,4 +559,262 @@ message GetHubRelayStatusResponse {
   string last_reason = 4;
   string token_prefix = 5;
   repeated HubRelayEndpointStatus hubs = 6;
+}
+
+message TestCapabilityModelRequest {
+  string provider_id = 1;
+  string model_id = 2;
+}
+
+message TestCapabilityModelResponse {
+  bool ok = 1;
+  int64 latency_ms = 2;
+  string provider_id = 3;
+  string model_id = 4;
+  string error_code = 5;
+  string message = 6;
+  string detail = 7;
+}
+
+message PlatformAIActivityEntry {
+  string id = 1;
+  string feature = 2;
+  string status = 3;
+  string trigger = 4;
+  string provider_id = 5;
+  string model_id = 6;
+  int64 latency_ms = 7;
+  uint64 input_tokens = 8;
+  uint64 output_tokens = 9;
+  string error_code = 10;
+  string message = 11;
+  int64 timestamp_unix_ms = 12;
+  // 单次对话整理调用实际涵盖的子能力键名列表（供设置页展示对应中文子能力微标）。
+  repeated string included_features = 13;
+}
+
+message GetPlatformAICapabilityStatusRequest {}
+
+message GetPlatformAICapabilityStatusResponse {
+  bool enabled = 1;
+  bool model_ready = 2;
+  string provider_id = 3;
+  string model_id = 4;
+  repeated string supported_features = 5;
+  repeated PlatformAIActivityEntry recent_activities = 6;
+}
+
+message ListHarnessAccountsRequest {
+  string provider_id = 1;
+}
+
+message ListHarnessAccountsResponse {
+  string provider_id = 1;
+  string default_account_id = 2;
+  repeated HarnessAccountSummary accounts = 3;
+}
+
+message CreateHarnessAccountRequest {
+  string provider_id = 1;
+  string label = 2;
+  HarnessAccountKind kind = 3;
+  string auth_mode = 4;
+  map<string, string> env = 5;
+  bool copy_models_template = 6;
+  bool set_as_default = 7;
+}
+
+message CreateHarnessAccountResponse {
+  HarnessAccountSummary account = 1;
+}
+
+message UpdateHarnessAccountRequest {
+  string provider_id = 1;
+  string account_id = 2;
+  optional string label = 3;
+  optional bool enabled = 4;
+  map<string, string> env = 5;
+  repeated string unset_env_keys = 6;
+}
+
+message UpdateHarnessAccountResponse {
+  HarnessAccountSummary account = 1;
+}
+
+message DeleteHarnessAccountRequest {
+  string provider_id = 1;
+  string account_id = 2;
+  bool acknowledge_history_sessions = 3;
+}
+
+message DeleteHarnessAccountResponse {
+  bool deleted = 1;
+  string fallback_default_account_id = 2;
+  uint32 affected_history_session_count = 3;
+}
+
+message SetDefaultHarnessAccountRequest {
+  string provider_id = 1;
+  string account_id = 2;
+}
+
+message SetDefaultHarnessAccountResponse {
+  string provider_id = 1;
+  string default_account_id = 2;
+}
+
+message GetHarnessThirdPartyModelsRequest {
+  string provider_id = 1;
+  string account_id = 2;
+}
+
+message HarnessThirdPartyProviderEntry {
+  string id = 1;
+  string display_name = 2;
+  string base_url = 3;
+  string env_key = 4;
+  string wire_api = 5;
+  bool requires_openai_auth = 6;
+  bool has_inline_token = 7;
+  string inline_token_hint = 8;
+  string inline_token = 9;
+  bool clear_inline_token = 10;
+}
+
+message HarnessThirdPartyModelEntry {
+  string model_id = 1;
+  string display_name = 2;
+  string provider_id = 3;
+  string profile_name = 4;
+  bool is_default = 5;
+  string reasoning_effort = 6;
+  string description = 7;
+  uint64 context_window = 8;
+  string catalog_ref = 9;
+  string match_source = 10;
+  uint64 effective_context_window = 11;
+  string cached_display_name = 12;
+}
+
+message ClaudeModelSlotOverrides {
+  string sonnet_model = 1;
+  string opus_model = 2;
+  string haiku_model = 3;
+  string small_fast_model = 4;
+  string custom_model_option = 5;
+  string custom_model_option_name = 6;
+}
+
+message HarnessThirdPartyModelsConfig {
+  string provider_id = 1;
+  string account_id = 2;
+  bool supported = 3;
+  string config_path = 4;
+  bool config_exists = 5;
+  string active_provider_id = 6;
+  string default_model = 7;
+  repeated HarnessThirdPartyProviderEntry providers = 8;
+  repeated HarnessThirdPartyModelEntry models = 9;
+  ClaudeModelSlotOverrides claude_slots = 10;
+  string auth_token_env_key = 11;
+  bool read_only = 12;
+  string warning = 13;
+}
+
+message GetHarnessThirdPartyModelsResponse {
+  HarnessThirdPartyModelsConfig config = 1;
+}
+
+message SaveHarnessThirdPartyModelsRequest {
+  string provider_id = 1;
+  string account_id = 2;
+  string active_provider_id = 3;
+  string default_model = 4;
+  repeated HarnessThirdPartyProviderEntry providers = 5;
+  repeated HarnessThirdPartyModelEntry models = 6;
+  ClaudeModelSlotOverrides claude_slots = 7;
+  string auth_token_env_key = 8;
+}
+
+message SaveHarnessThirdPartyModelsResponse {
+  HarnessThirdPartyModelsConfig config = 1;
+}
+
+message ModelCatalogCandidate {
+  string catalog_ref = 1;
+  string provider_id = 2;
+  string model_id = 3;
+  string display_name = 4;
+  uint64 context_window = 5;
+  uint64 max_tokens = 6;
+  bool reasoning = 7;
+  bool attachment = 8;
+  repeated string input = 9;
+  string canonical_id = 10;
+  string match_reason = 11;
+}
+
+message ModelCatalogBinding {
+  string binding_id = 1;
+  string scope_provider_id = 2;
+  string account_id = 3;
+  string model_id = 4;
+  string display_name = 5;
+  string catalog_ref = 6;
+  uint64 context_window = 7;
+  uint64 cached_context_window = 8;
+  uint64 cached_max_tokens = 9;
+  string cached_display_name = 10;
+  int64 updated_unix_ms = 11;
+  ModelDefinition resolved_preview = 12;
+}
+
+message UnregisteredModelEntry {
+  string model_id = 1;
+  string scope_provider_id = 2;
+  string account_id = 3;
+  repeated string source_labels = 4;
+  repeated ModelCatalogCandidate recommended = 5;
+  int64 last_seen_unix_ms = 6;
+}
+
+message ListModelRegistryOverviewRequest {}
+
+message ListModelRegistryOverviewResponse {
+  repeated UnregisteredModelEntry unregistered = 1;
+  repeated ModelCatalogBinding registered = 2;
+  uint32 total_catalog_models = 3;
+  int64 catalog_updated_unix_ms = 4;
+  bool catalog_ready = 5;
+}
+
+message SearchModelCatalogRequest {
+  string query = 1;
+  string hint_provider_id = 2;
+  string hint_model_id = 3;
+  uint32 limit = 4;
+}
+
+message SearchModelCatalogResponse {
+  repeated ModelCatalogCandidate recommended = 1;
+  repeated ModelCatalogCandidate items = 2;
+  uint32 total_catalog_models = 3;
+  int64 catalog_updated_unix_ms = 4;
+  bool catalog_ready = 5;
+}
+
+message UpsertModelCatalogBindingRequest {
+  ModelCatalogBinding binding = 1;
+}
+
+message UpsertModelCatalogBindingResponse {
+  ModelCatalogBinding binding = 1;
+}
+
+message DeleteModelCatalogBindingRequest {
+  string binding_id = 1;
+}
+
+message DeleteModelCatalogBindingResponse {
+  bool deleted = 1;
 }

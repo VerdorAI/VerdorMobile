@@ -75,6 +75,39 @@ class HarnessIsolationMode extends $pb.ProtobufEnum {
   const HarnessIsolationMode._(super.value, super.name);
 }
 
+/// SteerCapability declares the honest mid-turn steer capability tier of a harness.
+class SteerCapability extends $pb.ProtobufEnum {
+  static const SteerCapability STEER_CAPABILITY_UNSPECIFIED = SteerCapability._(
+      0, _omitEnumNames ? '' : 'STEER_CAPABILITY_UNSPECIFIED');
+  static const SteerCapability STEER_CAPABILITY_FOLLOW_UP_ONLY =
+      SteerCapability._(
+          1, _omitEnumNames ? '' : 'STEER_CAPABILITY_FOLLOW_UP_ONLY');
+  static const SteerCapability STEER_CAPABILITY_SEGMENT_RESUME =
+      SteerCapability._(
+          2, _omitEnumNames ? '' : 'STEER_CAPABILITY_SEGMENT_RESUME');
+  static const SteerCapability STEER_CAPABILITY_COOPERATIVE_BOUNDARY =
+      SteerCapability._(
+          3, _omitEnumNames ? '' : 'STEER_CAPABILITY_COOPERATIVE_BOUNDARY');
+  static const SteerCapability STEER_CAPABILITY_NATIVE_STEER =
+      SteerCapability._(
+          4, _omitEnumNames ? '' : 'STEER_CAPABILITY_NATIVE_STEER');
+
+  static const $core.List<SteerCapability> values = <SteerCapability>[
+    STEER_CAPABILITY_UNSPECIFIED,
+    STEER_CAPABILITY_FOLLOW_UP_ONLY,
+    STEER_CAPABILITY_SEGMENT_RESUME,
+    STEER_CAPABILITY_COOPERATIVE_BOUNDARY,
+    STEER_CAPABILITY_NATIVE_STEER,
+  ];
+
+  static final $core.List<SteerCapability?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 4);
+  static SteerCapability? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const SteerCapability._(super.value, super.name);
+}
+
 /// HarnessGroup categorizes providers for settings and CLI presentation (not used for protocol routing).
 class HarnessGroup extends $pb.ProtobufEnum {
   static const HarnessGroup HARNESS_GROUP_UNSPECIFIED =
@@ -287,6 +320,72 @@ class HarnessInstallStage extends $pb.ProtobufEnum {
   const HarnessInstallStage._(super.value, super.name);
 }
 
+/// HarnessMultiAccountSupport declares the verified multi-account isolation tier of a harness.
+class HarnessMultiAccountSupport extends $pb.ProtobufEnum {
+  static const HarnessMultiAccountSupport
+      HARNESS_MULTI_ACCOUNT_SUPPORT_UNSPECIFIED = HarnessMultiAccountSupport._(
+          0, _omitEnumNames ? '' : 'HARNESS_MULTI_ACCOUNT_SUPPORT_UNSPECIFIED');
+  static const HarnessMultiAccountSupport
+      HARNESS_MULTI_ACCOUNT_SUPPORT_UNSUPPORTED = HarnessMultiAccountSupport._(
+          1, _omitEnumNames ? '' : 'HARNESS_MULTI_ACCOUNT_SUPPORT_UNSUPPORTED');
+  static const HarnessMultiAccountSupport
+      HARNESS_MULTI_ACCOUNT_SUPPORT_NATIVE_ISOLATED_DIR =
+      HarnessMultiAccountSupport._(
+          2,
+          _omitEnumNames
+              ? ''
+              : 'HARNESS_MULTI_ACCOUNT_SUPPORT_NATIVE_ISOLATED_DIR');
+  static const HarnessMultiAccountSupport
+      HARNESS_MULTI_ACCOUNT_SUPPORT_ENV_OVERRIDE = HarnessMultiAccountSupport._(
+          3,
+          _omitEnumNames ? '' : 'HARNESS_MULTI_ACCOUNT_SUPPORT_ENV_OVERRIDE');
+
+  static const $core.List<HarnessMultiAccountSupport> values =
+      <HarnessMultiAccountSupport>[
+    HARNESS_MULTI_ACCOUNT_SUPPORT_UNSPECIFIED,
+    HARNESS_MULTI_ACCOUNT_SUPPORT_UNSUPPORTED,
+    HARNESS_MULTI_ACCOUNT_SUPPORT_NATIVE_ISOLATED_DIR,
+    HARNESS_MULTI_ACCOUNT_SUPPORT_ENV_OVERRIDE,
+  ];
+
+  static final $core.List<HarnessMultiAccountSupport?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 3);
+  static HarnessMultiAccountSupport? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const HarnessMultiAccountSupport._(super.value, super.name);
+}
+
+/// HarnessAccountKind distinguishes the implicit host default account from isolated managed accounts.
+class HarnessAccountKind extends $pb.ProtobufEnum {
+  static const HarnessAccountKind HARNESS_ACCOUNT_KIND_UNSPECIFIED =
+      HarnessAccountKind._(
+          0, _omitEnumNames ? '' : 'HARNESS_ACCOUNT_KIND_UNSPECIFIED');
+  static const HarnessAccountKind HARNESS_ACCOUNT_KIND_HOST_DEFAULT =
+      HarnessAccountKind._(
+          1, _omitEnumNames ? '' : 'HARNESS_ACCOUNT_KIND_HOST_DEFAULT');
+  static const HarnessAccountKind HARNESS_ACCOUNT_KIND_MANAGED_ISOLATED =
+      HarnessAccountKind._(
+          2, _omitEnumNames ? '' : 'HARNESS_ACCOUNT_KIND_MANAGED_ISOLATED');
+  static const HarnessAccountKind HARNESS_ACCOUNT_KIND_ENV_PROFILE =
+      HarnessAccountKind._(
+          3, _omitEnumNames ? '' : 'HARNESS_ACCOUNT_KIND_ENV_PROFILE');
+
+  static const $core.List<HarnessAccountKind> values = <HarnessAccountKind>[
+    HARNESS_ACCOUNT_KIND_UNSPECIFIED,
+    HARNESS_ACCOUNT_KIND_HOST_DEFAULT,
+    HARNESS_ACCOUNT_KIND_MANAGED_ISOLATED,
+    HARNESS_ACCOUNT_KIND_ENV_PROFILE,
+  ];
+
+  static final $core.List<HarnessAccountKind?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 3);
+  static HarnessAccountKind? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const HarnessAccountKind._(super.value, super.name);
+}
+
 /// WorktreeMode specifies Git worktree isolation strategy for a session.
 class WorktreeMode extends $pb.ProtobufEnum {
   static const WorktreeMode WORKTREE_MODE_UNSPECIFIED =
@@ -406,6 +505,36 @@ class TurnStatus extends $pb.ProtobufEnum {
   const TurnStatus._(super.value, super.name);
 }
 
+/// SessionControlMode governs who currently owns interactive input and orchestration control of a session.
+class SessionControlMode extends $pb.ProtobufEnum {
+  static const SessionControlMode SESSION_CONTROL_MODE_UNSPECIFIED =
+      SessionControlMode._(
+          0, _omitEnumNames ? '' : 'SESSION_CONTROL_MODE_UNSPECIFIED');
+  static const SessionControlMode SESSION_CONTROL_MODE_USER_STANDARD =
+      SessionControlMode._(
+          1, _omitEnumNames ? '' : 'SESSION_CONTROL_MODE_USER_STANDARD');
+  static const SessionControlMode SESSION_CONTROL_MODE_AI_MANAGED =
+      SessionControlMode._(
+          2, _omitEnumNames ? '' : 'SESSION_CONTROL_MODE_AI_MANAGED');
+  static const SessionControlMode SESSION_CONTROL_MODE_USER_TAKEN_OVER =
+      SessionControlMode._(
+          3, _omitEnumNames ? '' : 'SESSION_CONTROL_MODE_USER_TAKEN_OVER');
+
+  static const $core.List<SessionControlMode> values = <SessionControlMode>[
+    SESSION_CONTROL_MODE_UNSPECIFIED,
+    SESSION_CONTROL_MODE_USER_STANDARD,
+    SESSION_CONTROL_MODE_AI_MANAGED,
+    SESSION_CONTROL_MODE_USER_TAKEN_OVER,
+  ];
+
+  static final $core.List<SessionControlMode?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 3);
+  static SessionControlMode? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const SessionControlMode._(super.value, super.name);
+}
+
 /// TaskScope differentiates session-owned background tasks from workspace-owned user PTYs.
 class TaskScope extends $pb.ProtobufEnum {
   static const TaskScope TASK_SCOPE_UNSPECIFIED =
@@ -441,6 +570,12 @@ class TaskStatus extends $pb.ProtobufEnum {
       TaskStatus._(3, _omitEnumNames ? '' : 'TASK_STATUS_KILLED');
   static const TaskStatus TASK_STATUS_FAILED =
       TaskStatus._(4, _omitEnumNames ? '' : 'TASK_STATUS_FAILED');
+  static const TaskStatus TASK_STATUS_SCHEDULED =
+      TaskStatus._(5, _omitEnumNames ? '' : 'TASK_STATUS_SCHEDULED');
+  static const TaskStatus TASK_STATUS_CANCELLED =
+      TaskStatus._(6, _omitEnumNames ? '' : 'TASK_STATUS_CANCELLED');
+  static const TaskStatus TASK_STATUS_UNKNOWN =
+      TaskStatus._(7, _omitEnumNames ? '' : 'TASK_STATUS_UNKNOWN');
 
   static const $core.List<TaskStatus> values = <TaskStatus>[
     TASK_STATUS_UNSPECIFIED,
@@ -448,10 +583,13 @@ class TaskStatus extends $pb.ProtobufEnum {
     TASK_STATUS_EXITED,
     TASK_STATUS_KILLED,
     TASK_STATUS_FAILED,
+    TASK_STATUS_SCHEDULED,
+    TASK_STATUS_CANCELLED,
+    TASK_STATUS_UNKNOWN,
   ];
 
   static final $core.List<TaskStatus?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 4);
+      $pb.ProtobufEnum.$_initByValueList(values, 7);
   static TaskStatus? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

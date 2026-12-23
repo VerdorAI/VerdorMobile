@@ -15,18 +15,23 @@ import 'dart:core' as $core;
 import 'package:fixnum/fixnum.dart' as $fixnum;
 import 'package:protobuf/protobuf.dart' as $pb;
 
-import 'common.pbenum.dart' as $2;
+import 'browser.pbenum.dart' as $4;
+import 'common.pb.dart' as $1;
+import 'computer.pbenum.dart' as $5;
 import 'node.pbenum.dart' as $3;
-import 'plugin.pb.dart' as $1;
+import 'plugin.pb.dart' as $2;
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
 
 class WatchNoticesRequest extends $pb.GeneratedMessage {
   factory WatchNoticesRequest({
     $fixnum.Int64? afterNoticeId,
+    $core.String? expectedDaemonEpoch,
   }) {
     final result = WatchNoticesRequest._();
     if (afterNoticeId != null) result.afterNoticeId = afterNoticeId;
+    if (expectedDaemonEpoch != null)
+      result.expectedDaemonEpoch = expectedDaemonEpoch;
     return result;
   }
 
@@ -46,6 +51,7 @@ class WatchNoticesRequest extends $pb.GeneratedMessage {
     ..a<$fixnum.Int64>(
         1, _omitFieldNames ? '' : 'afterNoticeId', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOS(2, _omitFieldNames ? '' : 'expectedDaemonEpoch')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -79,6 +85,15 @@ class WatchNoticesRequest extends $pb.GeneratedMessage {
   $core.bool hasAfterNoticeId() => $_has(0);
   @$pb.TagNumber(1)
   void clearAfterNoticeId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get expectedDaemonEpoch => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set expectedDaemonEpoch($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasExpectedDaemonEpoch() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearExpectedDaemonEpoch() => $_clearField(2);
 }
 
 enum NoticeFrame_Payload {
@@ -97,6 +112,17 @@ enum NoticeFrame_Payload {
   daemonUpdate,
   repoDescription,
   repoRenameProposal,
+  quotaThreshold,
+  noticeGap,
+  configChanged,
+  harnessCatalogChanged,
+  repoLibraryChanged,
+  browserControlState,
+  pluginActionApproval,
+  computerControlState,
+  sessionRightSideChanged,
+  automationChanged,
+  artifactChanged,
   notSet
 }
 
@@ -119,6 +145,17 @@ class NoticeFrame extends $pb.GeneratedMessage {
     DaemonUpdateNotice? daemonUpdate,
     RepoDescriptionNotice? repoDescription,
     RepoRenameProposalNotice? repoRenameProposal,
+    QuotaThresholdNotice? quotaThreshold,
+    NoticeGapEvent? noticeGap,
+    ConfigChangedNotice? configChanged,
+    HarnessCatalogChangedNotice? harnessCatalogChanged,
+    RepoLibraryChangedNotice? repoLibraryChanged,
+    BrowserControlStateNotice? browserControlState,
+    PluginActionApprovalNotice? pluginActionApproval,
+    ComputerControlStateNotice? computerControlState,
+    SessionRightSideChangedNotice? sessionRightSideChanged,
+    AutomationChangedNotice? automationChanged,
+    ArtifactChangedNotice? artifactChanged,
   }) {
     final result = NoticeFrame._();
     if (noticeId != null) result.noticeId = noticeId;
@@ -142,6 +179,23 @@ class NoticeFrame extends $pb.GeneratedMessage {
     if (repoDescription != null) result.repoDescription = repoDescription;
     if (repoRenameProposal != null)
       result.repoRenameProposal = repoRenameProposal;
+    if (quotaThreshold != null) result.quotaThreshold = quotaThreshold;
+    if (noticeGap != null) result.noticeGap = noticeGap;
+    if (configChanged != null) result.configChanged = configChanged;
+    if (harnessCatalogChanged != null)
+      result.harnessCatalogChanged = harnessCatalogChanged;
+    if (repoLibraryChanged != null)
+      result.repoLibraryChanged = repoLibraryChanged;
+    if (browserControlState != null)
+      result.browserControlState = browserControlState;
+    if (pluginActionApproval != null)
+      result.pluginActionApproval = pluginActionApproval;
+    if (computerControlState != null)
+      result.computerControlState = computerControlState;
+    if (sessionRightSideChanged != null)
+      result.sessionRightSideChanged = sessionRightSideChanged;
+    if (automationChanged != null) result.automationChanged = automationChanged;
+    if (artifactChanged != null) result.artifactChanged = artifactChanged;
     return result;
   }
 
@@ -171,13 +225,51 @@ class NoticeFrame extends $pb.GeneratedMessage {
     22: NoticeFrame_Payload.daemonUpdate,
     23: NoticeFrame_Payload.repoDescription,
     24: NoticeFrame_Payload.repoRenameProposal,
+    25: NoticeFrame_Payload.quotaThreshold,
+    26: NoticeFrame_Payload.noticeGap,
+    27: NoticeFrame_Payload.configChanged,
+    28: NoticeFrame_Payload.harnessCatalogChanged,
+    29: NoticeFrame_Payload.repoLibraryChanged,
+    30: NoticeFrame_Payload.browserControlState,
+    31: NoticeFrame_Payload.pluginActionApproval,
+    32: NoticeFrame_Payload.computerControlState,
+    33: NoticeFrame_Payload.sessionRightSideChanged,
+    34: NoticeFrame_Payload.automationChanged,
+    35: NoticeFrame_Payload.artifactChanged,
     0: NoticeFrame_Payload.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'NoticeFrame',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: NoticeFrame.$_createMessage)
-    ..oo(0, [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24])
+    ..oo(0, [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ])
     ..a<$fixnum.Int64>(
         1, _omitFieldNames ? '' : 'noticeId', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
@@ -218,6 +310,35 @@ class NoticeFrame extends $pb.GeneratedMessage {
     ..aOM<RepoRenameProposalNotice>(
         24, _omitFieldNames ? '' : 'repoRenameProposal',
         subBuilder: RepoRenameProposalNotice.$_createMessage)
+    ..aOM<QuotaThresholdNotice>(25, _omitFieldNames ? '' : 'quotaThreshold',
+        subBuilder: QuotaThresholdNotice.$_createMessage)
+    ..aOM<NoticeGapEvent>(26, _omitFieldNames ? '' : 'noticeGap',
+        subBuilder: NoticeGapEvent.$_createMessage)
+    ..aOM<ConfigChangedNotice>(27, _omitFieldNames ? '' : 'configChanged',
+        subBuilder: ConfigChangedNotice.$_createMessage)
+    ..aOM<HarnessCatalogChangedNotice>(
+        28, _omitFieldNames ? '' : 'harnessCatalogChanged',
+        subBuilder: HarnessCatalogChangedNotice.$_createMessage)
+    ..aOM<RepoLibraryChangedNotice>(
+        29, _omitFieldNames ? '' : 'repoLibraryChanged',
+        subBuilder: RepoLibraryChangedNotice.$_createMessage)
+    ..aOM<BrowserControlStateNotice>(
+        30, _omitFieldNames ? '' : 'browserControlState',
+        subBuilder: BrowserControlStateNotice.$_createMessage)
+    ..aOM<PluginActionApprovalNotice>(
+        31, _omitFieldNames ? '' : 'pluginActionApproval',
+        subBuilder: PluginActionApprovalNotice.$_createMessage)
+    ..aOM<ComputerControlStateNotice>(
+        32, _omitFieldNames ? '' : 'computerControlState',
+        subBuilder: ComputerControlStateNotice.$_createMessage)
+    ..aOM<SessionRightSideChangedNotice>(
+        33, _omitFieldNames ? '' : 'sessionRightSideChanged',
+        subBuilder: SessionRightSideChangedNotice.$_createMessage)
+    ..aOM<AutomationChangedNotice>(
+        34, _omitFieldNames ? '' : 'automationChanged',
+        subBuilder: AutomationChangedNotice.$_createMessage)
+    ..aOM<ArtifactChangedNotice>(35, _omitFieldNames ? '' : 'artifactChanged',
+        subBuilder: ArtifactChangedNotice.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -257,6 +378,17 @@ class NoticeFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(22)
   @$pb.TagNumber(23)
   @$pb.TagNumber(24)
+  @$pb.TagNumber(25)
+  @$pb.TagNumber(26)
+  @$pb.TagNumber(27)
+  @$pb.TagNumber(28)
+  @$pb.TagNumber(29)
+  @$pb.TagNumber(30)
+  @$pb.TagNumber(31)
+  @$pb.TagNumber(32)
+  @$pb.TagNumber(33)
+  @$pb.TagNumber(34)
+  @$pb.TagNumber(35)
   NoticeFrame_Payload whichPayload() =>
       _NoticeFrame_PayloadByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(10)
@@ -274,6 +406,17 @@ class NoticeFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(22)
   @$pb.TagNumber(23)
   @$pb.TagNumber(24)
+  @$pb.TagNumber(25)
+  @$pb.TagNumber(26)
+  @$pb.TagNumber(27)
+  @$pb.TagNumber(28)
+  @$pb.TagNumber(29)
+  @$pb.TagNumber(30)
+  @$pb.TagNumber(31)
+  @$pb.TagNumber(32)
+  @$pb.TagNumber(33)
+  @$pb.TagNumber(34)
+  @$pb.TagNumber(35)
   void clearPayload() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -462,6 +605,364 @@ class NoticeFrame extends $pb.GeneratedMessage {
   void clearRepoRenameProposal() => $_clearField(24);
   @$pb.TagNumber(24)
   RepoRenameProposalNotice ensureRepoRenameProposal() => $_ensure(16);
+
+  @$pb.TagNumber(25)
+  QuotaThresholdNotice get quotaThreshold => $_getN(17);
+  @$pb.TagNumber(25)
+  set quotaThreshold(QuotaThresholdNotice value) => $_setField(25, value);
+  @$pb.TagNumber(25)
+  $core.bool hasQuotaThreshold() => $_has(17);
+  @$pb.TagNumber(25)
+  void clearQuotaThreshold() => $_clearField(25);
+  @$pb.TagNumber(25)
+  QuotaThresholdNotice ensureQuotaThreshold() => $_ensure(17);
+
+  @$pb.TagNumber(26)
+  NoticeGapEvent get noticeGap => $_getN(18);
+  @$pb.TagNumber(26)
+  set noticeGap(NoticeGapEvent value) => $_setField(26, value);
+  @$pb.TagNumber(26)
+  $core.bool hasNoticeGap() => $_has(18);
+  @$pb.TagNumber(26)
+  void clearNoticeGap() => $_clearField(26);
+  @$pb.TagNumber(26)
+  NoticeGapEvent ensureNoticeGap() => $_ensure(18);
+
+  @$pb.TagNumber(27)
+  ConfigChangedNotice get configChanged => $_getN(19);
+  @$pb.TagNumber(27)
+  set configChanged(ConfigChangedNotice value) => $_setField(27, value);
+  @$pb.TagNumber(27)
+  $core.bool hasConfigChanged() => $_has(19);
+  @$pb.TagNumber(27)
+  void clearConfigChanged() => $_clearField(27);
+  @$pb.TagNumber(27)
+  ConfigChangedNotice ensureConfigChanged() => $_ensure(19);
+
+  @$pb.TagNumber(28)
+  HarnessCatalogChangedNotice get harnessCatalogChanged => $_getN(20);
+  @$pb.TagNumber(28)
+  set harnessCatalogChanged(HarnessCatalogChangedNotice value) =>
+      $_setField(28, value);
+  @$pb.TagNumber(28)
+  $core.bool hasHarnessCatalogChanged() => $_has(20);
+  @$pb.TagNumber(28)
+  void clearHarnessCatalogChanged() => $_clearField(28);
+  @$pb.TagNumber(28)
+  HarnessCatalogChangedNotice ensureHarnessCatalogChanged() => $_ensure(20);
+
+  @$pb.TagNumber(29)
+  RepoLibraryChangedNotice get repoLibraryChanged => $_getN(21);
+  @$pb.TagNumber(29)
+  set repoLibraryChanged(RepoLibraryChangedNotice value) =>
+      $_setField(29, value);
+  @$pb.TagNumber(29)
+  $core.bool hasRepoLibraryChanged() => $_has(21);
+  @$pb.TagNumber(29)
+  void clearRepoLibraryChanged() => $_clearField(29);
+  @$pb.TagNumber(29)
+  RepoLibraryChangedNotice ensureRepoLibraryChanged() => $_ensure(21);
+
+  @$pb.TagNumber(30)
+  BrowserControlStateNotice get browserControlState => $_getN(22);
+  @$pb.TagNumber(30)
+  set browserControlState(BrowserControlStateNotice value) =>
+      $_setField(30, value);
+  @$pb.TagNumber(30)
+  $core.bool hasBrowserControlState() => $_has(22);
+  @$pb.TagNumber(30)
+  void clearBrowserControlState() => $_clearField(30);
+  @$pb.TagNumber(30)
+  BrowserControlStateNotice ensureBrowserControlState() => $_ensure(22);
+
+  @$pb.TagNumber(31)
+  PluginActionApprovalNotice get pluginActionApproval => $_getN(23);
+  @$pb.TagNumber(31)
+  set pluginActionApproval(PluginActionApprovalNotice value) =>
+      $_setField(31, value);
+  @$pb.TagNumber(31)
+  $core.bool hasPluginActionApproval() => $_has(23);
+  @$pb.TagNumber(31)
+  void clearPluginActionApproval() => $_clearField(31);
+  @$pb.TagNumber(31)
+  PluginActionApprovalNotice ensurePluginActionApproval() => $_ensure(23);
+
+  @$pb.TagNumber(32)
+  ComputerControlStateNotice get computerControlState => $_getN(24);
+  @$pb.TagNumber(32)
+  set computerControlState(ComputerControlStateNotice value) =>
+      $_setField(32, value);
+  @$pb.TagNumber(32)
+  $core.bool hasComputerControlState() => $_has(24);
+  @$pb.TagNumber(32)
+  void clearComputerControlState() => $_clearField(32);
+  @$pb.TagNumber(32)
+  ComputerControlStateNotice ensureComputerControlState() => $_ensure(24);
+
+  @$pb.TagNumber(33)
+  SessionRightSideChangedNotice get sessionRightSideChanged => $_getN(25);
+  @$pb.TagNumber(33)
+  set sessionRightSideChanged(SessionRightSideChangedNotice value) =>
+      $_setField(33, value);
+  @$pb.TagNumber(33)
+  $core.bool hasSessionRightSideChanged() => $_has(25);
+  @$pb.TagNumber(33)
+  void clearSessionRightSideChanged() => $_clearField(33);
+  @$pb.TagNumber(33)
+  SessionRightSideChangedNotice ensureSessionRightSideChanged() => $_ensure(25);
+
+  @$pb.TagNumber(34)
+  AutomationChangedNotice get automationChanged => $_getN(26);
+  @$pb.TagNumber(34)
+  set automationChanged(AutomationChangedNotice value) => $_setField(34, value);
+  @$pb.TagNumber(34)
+  $core.bool hasAutomationChanged() => $_has(26);
+  @$pb.TagNumber(34)
+  void clearAutomationChanged() => $_clearField(34);
+  @$pb.TagNumber(34)
+  AutomationChangedNotice ensureAutomationChanged() => $_ensure(26);
+
+  @$pb.TagNumber(35)
+  ArtifactChangedNotice get artifactChanged => $_getN(27);
+  @$pb.TagNumber(35)
+  set artifactChanged(ArtifactChangedNotice value) => $_setField(35, value);
+  @$pb.TagNumber(35)
+  $core.bool hasArtifactChanged() => $_has(27);
+  @$pb.TagNumber(35)
+  void clearArtifactChanged() => $_clearField(35);
+  @$pb.TagNumber(35)
+  ArtifactChangedNotice ensureArtifactChanged() => $_ensure(27);
+}
+
+class ConfigChangedNotice extends $pb.GeneratedMessage {
+  factory ConfigChangedNotice({
+    $core.String? scope,
+    $fixnum.Int64? revision,
+  }) {
+    final result = ConfigChangedNotice._();
+    if (scope != null) result.scope = scope;
+    if (revision != null) result.revision = revision;
+    return result;
+  }
+
+  ConfigChangedNotice._();
+
+  factory ConfigChangedNotice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ConfigChangedNotice()..mergeFromBuffer(data, registry);
+  factory ConfigChangedNotice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ConfigChangedNotice()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ConfigChangedNotice',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ConfigChangedNotice.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'scope')
+    ..a<$fixnum.Int64>(
+        2, _omitFieldNames ? '' : 'revision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ConfigChangedNotice clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ConfigChangedNotice copyWith(void Function(ConfigChangedNotice) updates) =>
+      super.copyWith((message) => updates(message as ConfigChangedNotice))
+          as ConfigChangedNotice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use ConfigChangedNotice() / ConfigChangedNotice.new instead')
+  static ConfigChangedNotice create() => ConfigChangedNotice._();
+  static $pb.GeneratedMessage $_createMessage() => ConfigChangedNotice._();
+  @$core.override
+  ConfigChangedNotice createEmptyInstance() => ConfigChangedNotice._();
+  @$core.pragma('dart2js:noInline')
+  static ConfigChangedNotice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ConfigChangedNotice>(
+          ConfigChangedNotice.$_createMessage);
+  static ConfigChangedNotice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get scope => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set scope($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasScope() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearScope() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get revision => $_getI64(1);
+  @$pb.TagNumber(2)
+  set revision($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRevision() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRevision() => $_clearField(2);
+}
+
+class HarnessCatalogChangedNotice extends $pb.GeneratedMessage {
+  factory HarnessCatalogChangedNotice({
+    $core.String? providerId,
+    $core.String? action,
+    $core.String? accountId,
+  }) {
+    final result = HarnessCatalogChangedNotice._();
+    if (providerId != null) result.providerId = providerId;
+    if (action != null) result.action = action;
+    if (accountId != null) result.accountId = accountId;
+    return result;
+  }
+
+  HarnessCatalogChangedNotice._();
+
+  factory HarnessCatalogChangedNotice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      HarnessCatalogChangedNotice()..mergeFromBuffer(data, registry);
+  factory HarnessCatalogChangedNotice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      HarnessCatalogChangedNotice()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'HarnessCatalogChangedNotice',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: HarnessCatalogChangedNotice.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'providerId')
+    ..aOS(2, _omitFieldNames ? '' : 'action')
+    ..aOS(3, _omitFieldNames ? '' : 'accountId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HarnessCatalogChangedNotice clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HarnessCatalogChangedNotice copyWith(
+          void Function(HarnessCatalogChangedNotice) updates) =>
+      super.copyWith(
+              (message) => updates(message as HarnessCatalogChangedNotice))
+          as HarnessCatalogChangedNotice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use HarnessCatalogChangedNotice() / HarnessCatalogChangedNotice.new instead')
+  static HarnessCatalogChangedNotice create() =>
+      HarnessCatalogChangedNotice._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      HarnessCatalogChangedNotice._();
+  @$core.override
+  HarnessCatalogChangedNotice createEmptyInstance() =>
+      HarnessCatalogChangedNotice._();
+  @$core.pragma('dart2js:noInline')
+  static HarnessCatalogChangedNotice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<HarnessCatalogChangedNotice>(
+          HarnessCatalogChangedNotice.$_createMessage);
+  static HarnessCatalogChangedNotice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get providerId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set providerId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProviderId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProviderId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get action => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set action($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAction() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAction() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get accountId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set accountId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasAccountId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearAccountId() => $_clearField(3);
+}
+
+class RepoLibraryChangedNotice extends $pb.GeneratedMessage {
+  factory RepoLibraryChangedNotice({
+    $core.String? repoId,
+    $core.String? action,
+  }) {
+    final result = RepoLibraryChangedNotice._();
+    if (repoId != null) result.repoId = repoId;
+    if (action != null) result.action = action;
+    return result;
+  }
+
+  RepoLibraryChangedNotice._();
+
+  factory RepoLibraryChangedNotice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RepoLibraryChangedNotice()..mergeFromBuffer(data, registry);
+  factory RepoLibraryChangedNotice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RepoLibraryChangedNotice()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RepoLibraryChangedNotice',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RepoLibraryChangedNotice.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'repoId')
+    ..aOS(2, _omitFieldNames ? '' : 'action')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RepoLibraryChangedNotice clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RepoLibraryChangedNotice copyWith(
+          void Function(RepoLibraryChangedNotice) updates) =>
+      super.copyWith((message) => updates(message as RepoLibraryChangedNotice))
+          as RepoLibraryChangedNotice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RepoLibraryChangedNotice() / RepoLibraryChangedNotice.new instead')
+  static RepoLibraryChangedNotice create() => RepoLibraryChangedNotice._();
+  static $pb.GeneratedMessage $_createMessage() => RepoLibraryChangedNotice._();
+  @$core.override
+  RepoLibraryChangedNotice createEmptyInstance() =>
+      RepoLibraryChangedNotice._();
+  @$core.pragma('dart2js:noInline')
+  static RepoLibraryChangedNotice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RepoLibraryChangedNotice>(
+          RepoLibraryChangedNotice.$_createMessage);
+  static RepoLibraryChangedNotice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get repoId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set repoId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRepoId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRepoId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get action => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set action($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAction() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAction() => $_clearField(2);
 }
 
 /// Confirmation is a user action. The proposal ID is never returned to the model.
@@ -673,9 +1174,11 @@ class RepoDescriptionNotice extends $pb.GeneratedMessage {
 class NoticeHeartbeat extends $pb.GeneratedMessage {
   factory NoticeHeartbeat({
     $core.String? daemonEpoch,
+    $1.StreamRecoveryInfo? recovery,
   }) {
     final result = NoticeHeartbeat._();
     if (daemonEpoch != null) result.daemonEpoch = daemonEpoch;
+    if (recovery != null) result.recovery = recovery;
     return result;
   }
 
@@ -693,6 +1196,8 @@ class NoticeHeartbeat extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: NoticeHeartbeat.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'daemonEpoch')
+    ..aOM<$1.StreamRecoveryInfo>(2, _omitFieldNames ? '' : 'recovery',
+        subBuilder: $1.StreamRecoveryInfo.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -725,6 +1230,140 @@ class NoticeHeartbeat extends $pb.GeneratedMessage {
   $core.bool hasDaemonEpoch() => $_has(0);
   @$pb.TagNumber(1)
   void clearDaemonEpoch() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $1.StreamRecoveryInfo get recovery => $_getN(1);
+  @$pb.TagNumber(2)
+  set recovery($1.StreamRecoveryInfo value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRecovery() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRecovery() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $1.StreamRecoveryInfo ensureRecovery() => $_ensure(1);
+}
+
+class NoticeGapEvent extends $pb.GeneratedMessage {
+  factory NoticeGapEvent({
+    $fixnum.Int64? requestedAfterNoticeId,
+    $fixnum.Int64? earliestAvailableNoticeId,
+    $fixnum.Int64? latestNoticeId,
+    $core.String? reason,
+    $core.Iterable<$core.String>? requiredResyncDomains,
+    $1.StreamRecoveryInfo? recovery,
+  }) {
+    final result = NoticeGapEvent._();
+    if (requestedAfterNoticeId != null)
+      result.requestedAfterNoticeId = requestedAfterNoticeId;
+    if (earliestAvailableNoticeId != null)
+      result.earliestAvailableNoticeId = earliestAvailableNoticeId;
+    if (latestNoticeId != null) result.latestNoticeId = latestNoticeId;
+    if (reason != null) result.reason = reason;
+    if (requiredResyncDomains != null)
+      result.requiredResyncDomains.addAll(requiredResyncDomains);
+    if (recovery != null) result.recovery = recovery;
+    return result;
+  }
+
+  NoticeGapEvent._();
+
+  factory NoticeGapEvent.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      NoticeGapEvent()..mergeFromBuffer(data, registry);
+  factory NoticeGapEvent.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      NoticeGapEvent()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'NoticeGapEvent',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: NoticeGapEvent.$_createMessage)
+    ..a<$fixnum.Int64>(
+        1, _omitFieldNames ? '' : 'requestedAfterNoticeId', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(2, _omitFieldNames ? '' : 'earliestAvailableNoticeId',
+        $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        3, _omitFieldNames ? '' : 'latestNoticeId', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOS(4, _omitFieldNames ? '' : 'reason')
+    ..pPS(5, _omitFieldNames ? '' : 'requiredResyncDomains')
+    ..aOM<$1.StreamRecoveryInfo>(6, _omitFieldNames ? '' : 'recovery',
+        subBuilder: $1.StreamRecoveryInfo.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NoticeGapEvent clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NoticeGapEvent copyWith(void Function(NoticeGapEvent) updates) =>
+      super.copyWith((message) => updates(message as NoticeGapEvent))
+          as NoticeGapEvent;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use NoticeGapEvent() / NoticeGapEvent.new instead')
+  static NoticeGapEvent create() => NoticeGapEvent._();
+  static $pb.GeneratedMessage $_createMessage() => NoticeGapEvent._();
+  @$core.override
+  NoticeGapEvent createEmptyInstance() => NoticeGapEvent._();
+  @$core.pragma('dart2js:noInline')
+  static NoticeGapEvent getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<NoticeGapEvent>(
+          NoticeGapEvent.$_createMessage);
+  static NoticeGapEvent? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $fixnum.Int64 get requestedAfterNoticeId => $_getI64(0);
+  @$pb.TagNumber(1)
+  set requestedAfterNoticeId($fixnum.Int64 value) => $_setInt64(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRequestedAfterNoticeId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRequestedAfterNoticeId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get earliestAvailableNoticeId => $_getI64(1);
+  @$pb.TagNumber(2)
+  set earliestAvailableNoticeId($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasEarliestAvailableNoticeId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearEarliestAvailableNoticeId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get latestNoticeId => $_getI64(2);
+  @$pb.TagNumber(3)
+  set latestNoticeId($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasLatestNoticeId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearLatestNoticeId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get reason => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set reason($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasReason() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearReason() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $pb.PbList<$core.String> get requiredResyncDomains => $_getList(4);
+
+  @$pb.TagNumber(6)
+  $1.StreamRecoveryInfo get recovery => $_getN(5);
+  @$pb.TagNumber(6)
+  set recovery($1.StreamRecoveryInfo value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasRecovery() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearRecovery() => $_clearField(6);
+  @$pb.TagNumber(6)
+  $1.StreamRecoveryInfo ensureRecovery() => $_ensure(5);
 }
 
 class SessionChangedNotice extends $pb.GeneratedMessage {
@@ -732,8 +1371,12 @@ class SessionChangedNotice extends $pb.GeneratedMessage {
     $core.String? sessionId,
     $core.String? action,
     $core.String? title,
-    $2.TurnStatus? turnStatus,
+    $1.TurnStatus? turnStatus,
     $fixnum.Int64? latestSeq,
+    $core.String? spawnedBySessionId,
+    $core.String? previewSummary,
+    $core.String? errorSummary,
+    $core.bool? waitingForDecision,
   }) {
     final result = SessionChangedNotice._();
     if (sessionId != null) result.sessionId = sessionId;
@@ -741,6 +1384,12 @@ class SessionChangedNotice extends $pb.GeneratedMessage {
     if (title != null) result.title = title;
     if (turnStatus != null) result.turnStatus = turnStatus;
     if (latestSeq != null) result.latestSeq = latestSeq;
+    if (spawnedBySessionId != null)
+      result.spawnedBySessionId = spawnedBySessionId;
+    if (previewSummary != null) result.previewSummary = previewSummary;
+    if (errorSummary != null) result.errorSummary = errorSummary;
+    if (waitingForDecision != null)
+      result.waitingForDecision = waitingForDecision;
     return result;
   }
 
@@ -760,11 +1409,15 @@ class SessionChangedNotice extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'sessionId')
     ..aOS(2, _omitFieldNames ? '' : 'action')
     ..aOS(3, _omitFieldNames ? '' : 'title')
-    ..aE<$2.TurnStatus>(4, _omitFieldNames ? '' : 'turnStatus',
-        enumValues: $2.TurnStatus.values)
+    ..aE<$1.TurnStatus>(4, _omitFieldNames ? '' : 'turnStatus',
+        enumValues: $1.TurnStatus.values)
     ..a<$fixnum.Int64>(
         5, _omitFieldNames ? '' : 'latestSeq', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOS(6, _omitFieldNames ? '' : 'spawnedBySessionId')
+    ..aOS(7, _omitFieldNames ? '' : 'previewSummary')
+    ..aOS(8, _omitFieldNames ? '' : 'errorSummary')
+    ..aOB(9, _omitFieldNames ? '' : 'waitingForDecision')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -818,9 +1471,9 @@ class SessionChangedNotice extends $pb.GeneratedMessage {
   void clearTitle() => $_clearField(3);
 
   @$pb.TagNumber(4)
-  $2.TurnStatus get turnStatus => $_getN(3);
+  $1.TurnStatus get turnStatus => $_getN(3);
   @$pb.TagNumber(4)
-  set turnStatus($2.TurnStatus value) => $_setField(4, value);
+  set turnStatus($1.TurnStatus value) => $_setField(4, value);
   @$pb.TagNumber(4)
   $core.bool hasTurnStatus() => $_has(3);
   @$pb.TagNumber(4)
@@ -834,6 +1487,143 @@ class SessionChangedNotice extends $pb.GeneratedMessage {
   $core.bool hasLatestSeq() => $_has(4);
   @$pb.TagNumber(5)
   void clearLatestSeq() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get spawnedBySessionId => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set spawnedBySessionId($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasSpawnedBySessionId() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearSpawnedBySessionId() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get previewSummary => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set previewSummary($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasPreviewSummary() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearPreviewSummary() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get errorSummary => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set errorSummary($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasErrorSummary() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearErrorSummary() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.bool get waitingForDecision => $_getBF(8);
+  @$pb.TagNumber(9)
+  set waitingForDecision($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasWaitingForDecision() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearWaitingForDecision() => $_clearField(9);
+}
+
+class SessionRightSideChangedNotice extends $pb.GeneratedMessage {
+  factory SessionRightSideChangedNotice({
+    $core.String? sessionId,
+    $fixnum.Int64? revision,
+    $core.String? updatedByClientId,
+    $fixnum.Int64? updatedUnixMs,
+  }) {
+    final result = SessionRightSideChangedNotice._();
+    if (sessionId != null) result.sessionId = sessionId;
+    if (revision != null) result.revision = revision;
+    if (updatedByClientId != null) result.updatedByClientId = updatedByClientId;
+    if (updatedUnixMs != null) result.updatedUnixMs = updatedUnixMs;
+    return result;
+  }
+
+  SessionRightSideChangedNotice._();
+
+  factory SessionRightSideChangedNotice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SessionRightSideChangedNotice()..mergeFromBuffer(data, registry);
+  factory SessionRightSideChangedNotice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SessionRightSideChangedNotice()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SessionRightSideChangedNotice',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SessionRightSideChangedNotice.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sessionId')
+    ..a<$fixnum.Int64>(
+        2, _omitFieldNames ? '' : 'revision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOS(3, _omitFieldNames ? '' : 'updatedByClientId')
+    ..aInt64(4, _omitFieldNames ? '' : 'updatedUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SessionRightSideChangedNotice clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SessionRightSideChangedNotice copyWith(
+          void Function(SessionRightSideChangedNotice) updates) =>
+      super.copyWith(
+              (message) => updates(message as SessionRightSideChangedNotice))
+          as SessionRightSideChangedNotice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SessionRightSideChangedNotice() / SessionRightSideChangedNotice.new instead')
+  static SessionRightSideChangedNotice create() =>
+      SessionRightSideChangedNotice._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SessionRightSideChangedNotice._();
+  @$core.override
+  SessionRightSideChangedNotice createEmptyInstance() =>
+      SessionRightSideChangedNotice._();
+  @$core.pragma('dart2js:noInline')
+  static SessionRightSideChangedNotice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SessionRightSideChangedNotice>(
+          SessionRightSideChangedNotice.$_createMessage);
+  static SessionRightSideChangedNotice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sessionId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sessionId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSessionId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSessionId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get revision => $_getI64(1);
+  @$pb.TagNumber(2)
+  set revision($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRevision() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRevision() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get updatedByClientId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set updatedByClientId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasUpdatedByClientId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearUpdatedByClientId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get updatedUnixMs => $_getI64(3);
+  @$pb.TagNumber(4)
+  set updatedUnixMs($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasUpdatedUnixMs() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearUpdatedUnixMs() => $_clearField(4);
 }
 
 class ApprovalPendingNotice extends $pb.GeneratedMessage {
@@ -849,6 +1639,10 @@ class ApprovalPendingNotice extends $pb.GeneratedMessage {
     $core.String? subagentId,
     $core.String? subagentTitle,
     $core.String? interactionKind,
+    $1.HarnessKind? originHarnessKind,
+    $core.String? originModelId,
+    $core.String? originTitle,
+    $core.String? decisionContext,
   }) {
     final result = ApprovalPendingNotice._();
     if (sessionId != null) result.sessionId = sessionId;
@@ -863,6 +1657,10 @@ class ApprovalPendingNotice extends $pb.GeneratedMessage {
     if (subagentId != null) result.subagentId = subagentId;
     if (subagentTitle != null) result.subagentTitle = subagentTitle;
     if (interactionKind != null) result.interactionKind = interactionKind;
+    if (originHarnessKind != null) result.originHarnessKind = originHarnessKind;
+    if (originModelId != null) result.originModelId = originModelId;
+    if (originTitle != null) result.originTitle = originTitle;
+    if (decisionContext != null) result.decisionContext = decisionContext;
     return result;
   }
 
@@ -890,6 +1688,11 @@ class ApprovalPendingNotice extends $pb.GeneratedMessage {
     ..aOS(9, _omitFieldNames ? '' : 'subagentId')
     ..aOS(10, _omitFieldNames ? '' : 'subagentTitle')
     ..aOS(11, _omitFieldNames ? '' : 'interactionKind')
+    ..aE<$1.HarnessKind>(12, _omitFieldNames ? '' : 'originHarnessKind',
+        enumValues: $1.HarnessKind.values)
+    ..aOS(13, _omitFieldNames ? '' : 'originModelId')
+    ..aOS(14, _omitFieldNames ? '' : 'originTitle')
+    ..aOS(15, _omitFieldNames ? '' : 'decisionContext')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1014,13 +1817,49 @@ class ApprovalPendingNotice extends $pb.GeneratedMessage {
   $core.bool hasInteractionKind() => $_has(10);
   @$pb.TagNumber(11)
   void clearInteractionKind() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $1.HarnessKind get originHarnessKind => $_getN(11);
+  @$pb.TagNumber(12)
+  set originHarnessKind($1.HarnessKind value) => $_setField(12, value);
+  @$pb.TagNumber(12)
+  $core.bool hasOriginHarnessKind() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearOriginHarnessKind() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.String get originModelId => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set originModelId($core.String value) => $_setString(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasOriginModelId() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearOriginModelId() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.String get originTitle => $_getSZ(13);
+  @$pb.TagNumber(14)
+  set originTitle($core.String value) => $_setString(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasOriginTitle() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearOriginTitle() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.String get decisionContext => $_getSZ(14);
+  @$pb.TagNumber(15)
+  set decisionContext($core.String value) => $_setString(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasDecisionContext() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearDecisionContext() => $_clearField(15);
 }
 
 class ApprovalResolvedNotice extends $pb.GeneratedMessage {
   factory ApprovalResolvedNotice({
     $core.String? sessionId,
     $core.String? approvalId,
-    $2.ApprovalDecisionKind? decision,
+    $1.ApprovalDecisionKind? decision,
     $core.String? resolvedByClientId,
   }) {
     final result = ApprovalResolvedNotice._();
@@ -1047,8 +1886,8 @@ class ApprovalResolvedNotice extends $pb.GeneratedMessage {
       createEmptyInstance: ApprovalResolvedNotice.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'sessionId')
     ..aOS(2, _omitFieldNames ? '' : 'approvalId')
-    ..aE<$2.ApprovalDecisionKind>(3, _omitFieldNames ? '' : 'decision',
-        enumValues: $2.ApprovalDecisionKind.values)
+    ..aE<$1.ApprovalDecisionKind>(3, _omitFieldNames ? '' : 'decision',
+        enumValues: $1.ApprovalDecisionKind.values)
     ..aOS(4, _omitFieldNames ? '' : 'resolvedByClientId')
     ..hasRequiredFields = false;
 
@@ -1095,9 +1934,9 @@ class ApprovalResolvedNotice extends $pb.GeneratedMessage {
   void clearApprovalId() => $_clearField(2);
 
   @$pb.TagNumber(3)
-  $2.ApprovalDecisionKind get decision => $_getN(2);
+  $1.ApprovalDecisionKind get decision => $_getN(2);
   @$pb.TagNumber(3)
-  set decision($2.ApprovalDecisionKind value) => $_setField(3, value);
+  set decision($1.ApprovalDecisionKind value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasDecision() => $_has(2);
   @$pb.TagNumber(3)
@@ -1118,8 +1957,8 @@ class BackgroundTaskNotice extends $pb.GeneratedMessage {
     $core.String? taskId,
     $core.String? sessionId,
     $core.String? workspaceRoot,
-    $2.TaskScope? scope,
-    $2.TaskStatus? status,
+    $1.TaskScope? scope,
+    $1.TaskStatus? status,
     $core.String? title,
   }) {
     final result = BackgroundTaskNotice._();
@@ -1148,10 +1987,10 @@ class BackgroundTaskNotice extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'taskId')
     ..aOS(2, _omitFieldNames ? '' : 'sessionId')
     ..aOS(3, _omitFieldNames ? '' : 'workspaceRoot')
-    ..aE<$2.TaskScope>(4, _omitFieldNames ? '' : 'scope',
-        enumValues: $2.TaskScope.values)
-    ..aE<$2.TaskStatus>(5, _omitFieldNames ? '' : 'status',
-        enumValues: $2.TaskStatus.values)
+    ..aE<$1.TaskScope>(4, _omitFieldNames ? '' : 'scope',
+        enumValues: $1.TaskScope.values)
+    ..aE<$1.TaskStatus>(5, _omitFieldNames ? '' : 'status',
+        enumValues: $1.TaskStatus.values)
     ..aOS(6, _omitFieldNames ? '' : 'title')
     ..hasRequiredFields = false;
 
@@ -1206,18 +2045,18 @@ class BackgroundTaskNotice extends $pb.GeneratedMessage {
   void clearWorkspaceRoot() => $_clearField(3);
 
   @$pb.TagNumber(4)
-  $2.TaskScope get scope => $_getN(3);
+  $1.TaskScope get scope => $_getN(3);
   @$pb.TagNumber(4)
-  set scope($2.TaskScope value) => $_setField(4, value);
+  set scope($1.TaskScope value) => $_setField(4, value);
   @$pb.TagNumber(4)
   $core.bool hasScope() => $_has(3);
   @$pb.TagNumber(4)
   void clearScope() => $_clearField(4);
 
   @$pb.TagNumber(5)
-  $2.TaskStatus get status => $_getN(4);
+  $1.TaskStatus get status => $_getN(4);
   @$pb.TagNumber(5)
-  set status($2.TaskStatus value) => $_setField(5, value);
+  set status($1.TaskStatus value) => $_setField(5, value);
   @$pb.TagNumber(5)
   $core.bool hasStatus() => $_has(4);
   @$pb.TagNumber(5)
@@ -1238,11 +2077,15 @@ class DaemonStatusNotice extends $pb.GeneratedMessage {
     $core.String? daemonEpoch,
     $core.String? level,
     $core.String? message,
+    $core.String? errorReason,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>? errorMetadata,
   }) {
     final result = DaemonStatusNotice._();
     if (daemonEpoch != null) result.daemonEpoch = daemonEpoch;
     if (level != null) result.level = level;
     if (message != null) result.message = message;
+    if (errorReason != null) result.errorReason = errorReason;
+    if (errorMetadata != null) result.errorMetadata.addEntries(errorMetadata);
     return result;
   }
 
@@ -1262,6 +2105,12 @@ class DaemonStatusNotice extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'daemonEpoch')
     ..aOS(2, _omitFieldNames ? '' : 'level')
     ..aOS(3, _omitFieldNames ? '' : 'message')
+    ..aOS(4, _omitFieldNames ? '' : 'errorReason')
+    ..m<$core.String, $core.String>(5, _omitFieldNames ? '' : 'errorMetadata',
+        entryClassName: 'DaemonStatusNotice.ErrorMetadataEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('verdor.core.v1'))
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1312,17 +2161,30 @@ class DaemonStatusNotice extends $pb.GeneratedMessage {
   $core.bool hasMessage() => $_has(2);
   @$pb.TagNumber(3)
   void clearMessage() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get errorReason => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set errorReason($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasErrorReason() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearErrorReason() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $pb.PbMap<$core.String, $core.String> get errorMetadata => $_getMap(4);
 }
 
 class PluginStateChangedNotice extends $pb.GeneratedMessage {
   factory PluginStateChangedNotice({
     $core.String? pluginId,
     $core.String? workspaceRoot,
-    $1.PluginLifecycleState? state,
+    $2.PluginLifecycleState? state,
     $core.bool? trusted,
     $core.bool? enabled,
     $core.String? reason,
     $core.String? manifestHash,
+    $fixnum.Int64? grantRevision,
   }) {
     final result = PluginStateChangedNotice._();
     if (pluginId != null) result.pluginId = pluginId;
@@ -1332,6 +2194,7 @@ class PluginStateChangedNotice extends $pb.GeneratedMessage {
     if (enabled != null) result.enabled = enabled;
     if (reason != null) result.reason = reason;
     if (manifestHash != null) result.manifestHash = manifestHash;
+    if (grantRevision != null) result.grantRevision = grantRevision;
     return result;
   }
 
@@ -1350,12 +2213,15 @@ class PluginStateChangedNotice extends $pb.GeneratedMessage {
       createEmptyInstance: PluginStateChangedNotice.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'pluginId')
     ..aOS(2, _omitFieldNames ? '' : 'workspaceRoot')
-    ..aE<$1.PluginLifecycleState>(3, _omitFieldNames ? '' : 'state',
-        enumValues: $1.PluginLifecycleState.values)
+    ..aE<$2.PluginLifecycleState>(3, _omitFieldNames ? '' : 'state',
+        enumValues: $2.PluginLifecycleState.values)
     ..aOB(4, _omitFieldNames ? '' : 'trusted')
     ..aOB(5, _omitFieldNames ? '' : 'enabled')
     ..aOS(6, _omitFieldNames ? '' : 'reason')
     ..aOS(7, _omitFieldNames ? '' : 'manifestHash')
+    ..a<$fixnum.Int64>(
+        8, _omitFieldNames ? '' : 'grantRevision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1402,9 +2268,9 @@ class PluginStateChangedNotice extends $pb.GeneratedMessage {
   void clearWorkspaceRoot() => $_clearField(2);
 
   @$pb.TagNumber(3)
-  $1.PluginLifecycleState get state => $_getN(2);
+  $2.PluginLifecycleState get state => $_getN(2);
   @$pb.TagNumber(3)
-  set state($1.PluginLifecycleState value) => $_setField(3, value);
+  set state($2.PluginLifecycleState value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasState() => $_has(2);
   @$pb.TagNumber(3)
@@ -1445,6 +2311,80 @@ class PluginStateChangedNotice extends $pb.GeneratedMessage {
   $core.bool hasManifestHash() => $_has(6);
   @$pb.TagNumber(7)
   void clearManifestHash() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $fixnum.Int64 get grantRevision => $_getI64(7);
+  @$pb.TagNumber(8)
+  set grantRevision($fixnum.Int64 value) => $_setInt64(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasGrantRevision() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearGrantRevision() => $_clearField(8);
+}
+
+class PluginActionApprovalNotice extends $pb.GeneratedMessage {
+  factory PluginActionApprovalNotice({
+    $2.PluginActionApprovalInfo? approval,
+  }) {
+    final result = PluginActionApprovalNotice._();
+    if (approval != null) result.approval = approval;
+    return result;
+  }
+
+  PluginActionApprovalNotice._();
+
+  factory PluginActionApprovalNotice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginActionApprovalNotice()..mergeFromBuffer(data, registry);
+  factory PluginActionApprovalNotice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginActionApprovalNotice()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginActionApprovalNotice',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginActionApprovalNotice.$_createMessage)
+    ..aOM<$2.PluginActionApprovalInfo>(1, _omitFieldNames ? '' : 'approval',
+        subBuilder: $2.PluginActionApprovalInfo.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginActionApprovalNotice clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginActionApprovalNotice copyWith(
+          void Function(PluginActionApprovalNotice) updates) =>
+      super.copyWith(
+              (message) => updates(message as PluginActionApprovalNotice))
+          as PluginActionApprovalNotice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginActionApprovalNotice() / PluginActionApprovalNotice.new instead')
+  static PluginActionApprovalNotice create() => PluginActionApprovalNotice._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      PluginActionApprovalNotice._();
+  @$core.override
+  PluginActionApprovalNotice createEmptyInstance() =>
+      PluginActionApprovalNotice._();
+  @$core.pragma('dart2js:noInline')
+  static PluginActionApprovalNotice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginActionApprovalNotice>(
+          PluginActionApprovalNotice.$_createMessage);
+  static PluginActionApprovalNotice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $2.PluginActionApprovalInfo get approval => $_getN(0);
+  @$pb.TagNumber(1)
+  set approval($2.PluginActionApprovalInfo value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasApproval() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearApproval() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $2.PluginActionApprovalInfo ensureApproval() => $_ensure(0);
 }
 
 class PluginUiEffectNotice extends $pb.GeneratedMessage {
@@ -1618,7 +2558,7 @@ class PluginViewPatchedNotice extends $pb.GeneratedMessage {
     $core.String? pluginId,
     $core.String? workspaceRoot,
     $core.String? viewId,
-    $core.Iterable<$1.PluginViewPatch>? patches,
+    $core.Iterable<$2.PluginViewPatch>? patches,
   }) {
     final result = PluginViewPatchedNotice._();
     if (pluginId != null) result.pluginId = pluginId;
@@ -1644,8 +2584,8 @@ class PluginViewPatchedNotice extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'pluginId')
     ..aOS(2, _omitFieldNames ? '' : 'workspaceRoot')
     ..aOS(3, _omitFieldNames ? '' : 'viewId')
-    ..pPM<$1.PluginViewPatch>(4, _omitFieldNames ? '' : 'patches',
-        subBuilder: $1.PluginViewPatch.$_createMessage)
+    ..pPM<$2.PluginViewPatch>(4, _omitFieldNames ? '' : 'patches',
+        subBuilder: $2.PluginViewPatch.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1700,7 +2640,7 @@ class PluginViewPatchedNotice extends $pb.GeneratedMessage {
   void clearViewId() => $_clearField(3);
 
   @$pb.TagNumber(4)
-  $pb.PbList<$1.PluginViewPatch> get patches => $_getList(3);
+  $pb.PbList<$2.PluginViewPatch> get patches => $_getList(3);
 }
 
 class WorkspaceFsChangedNotice extends $pb.GeneratedMessage {
@@ -1790,6 +2730,7 @@ class ProjectTopologyChangedNotice extends $pb.GeneratedMessage {
     $core.String? activeTargetPath,
     $core.String? activeWorktreeBranch,
     $core.String? layoutMode,
+    $core.bool? isWorktree,
   }) {
     final result = ProjectTopologyChangedNotice._();
     if (projectId != null) result.projectId = projectId;
@@ -1800,6 +2741,7 @@ class ProjectTopologyChangedNotice extends $pb.GeneratedMessage {
     if (activeWorktreeBranch != null)
       result.activeWorktreeBranch = activeWorktreeBranch;
     if (layoutMode != null) result.layoutMode = layoutMode;
+    if (isWorktree != null) result.isWorktree = isWorktree;
     return result;
   }
 
@@ -1823,6 +2765,7 @@ class ProjectTopologyChangedNotice extends $pb.GeneratedMessage {
     ..aOS(5, _omitFieldNames ? '' : 'activeTargetPath')
     ..aOS(6, _omitFieldNames ? '' : 'activeWorktreeBranch')
     ..aOS(7, _omitFieldNames ? '' : 'layoutMode')
+    ..aOB(8, _omitFieldNames ? '' : 'isWorktree')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1915,6 +2858,15 @@ class ProjectTopologyChangedNotice extends $pb.GeneratedMessage {
   $core.bool hasLayoutMode() => $_has(6);
   @$pb.TagNumber(7)
   void clearLayoutMode() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.bool get isWorktree => $_getBF(7);
+  @$pb.TagNumber(8)
+  set isWorktree($core.bool value) => $_setBool(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasIsWorktree() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearIsWorktree() => $_clearField(8);
 }
 
 class SubSessionChangedNotice extends $pb.GeneratedMessage {
@@ -1924,6 +2876,9 @@ class SubSessionChangedNotice extends $pb.GeneratedMessage {
     $core.String? action,
     $core.String? subsessionState,
     $core.String? title,
+    $1.SessionControlMode? controlMode,
+    $1.HarnessKind? harnessKind,
+    $core.String? modelId,
   }) {
     final result = SubSessionChangedNotice._();
     if (sessionId != null) result.sessionId = sessionId;
@@ -1931,6 +2886,9 @@ class SubSessionChangedNotice extends $pb.GeneratedMessage {
     if (action != null) result.action = action;
     if (subsessionState != null) result.subsessionState = subsessionState;
     if (title != null) result.title = title;
+    if (controlMode != null) result.controlMode = controlMode;
+    if (harnessKind != null) result.harnessKind = harnessKind;
+    if (modelId != null) result.modelId = modelId;
     return result;
   }
 
@@ -1952,6 +2910,11 @@ class SubSessionChangedNotice extends $pb.GeneratedMessage {
     ..aOS(3, _omitFieldNames ? '' : 'action')
     ..aOS(4, _omitFieldNames ? '' : 'subsessionState')
     ..aOS(5, _omitFieldNames ? '' : 'title')
+    ..aE<$1.SessionControlMode>(6, _omitFieldNames ? '' : 'controlMode',
+        enumValues: $1.SessionControlMode.values)
+    ..aE<$1.HarnessKind>(7, _omitFieldNames ? '' : 'harnessKind',
+        enumValues: $1.HarnessKind.values)
+    ..aOS(8, _omitFieldNames ? '' : 'modelId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2022,6 +2985,33 @@ class SubSessionChangedNotice extends $pb.GeneratedMessage {
   $core.bool hasTitle() => $_has(4);
   @$pb.TagNumber(5)
   void clearTitle() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $1.SessionControlMode get controlMode => $_getN(5);
+  @$pb.TagNumber(6)
+  set controlMode($1.SessionControlMode value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasControlMode() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearControlMode() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $1.HarnessKind get harnessKind => $_getN(6);
+  @$pb.TagNumber(7)
+  set harnessKind($1.HarnessKind value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasHarnessKind() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearHarnessKind() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get modelId => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set modelId($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasModelId() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearModelId() => $_clearField(8);
 }
 
 class DaemonUpdateNotice extends $pb.GeneratedMessage {
@@ -2129,6 +3119,722 @@ class DaemonUpdateNotice extends $pb.GeneratedMessage {
   $core.bool hasMessage() => $_has(4);
   @$pb.TagNumber(5)
   void clearMessage() => $_clearField(5);
+}
+
+/// QuotaThresholdNotice notifies clients once per reset cycle when a provider window crosses warning/critical watermarks.
+class QuotaThresholdNotice extends $pb.GeneratedMessage {
+  factory QuotaThresholdNotice({
+    $core.String? providerId,
+    $core.String? displayName,
+    $core.String? windowId,
+    $core.double? usedPercent,
+    $fixnum.Int64? resetsAtUnixMs,
+    $core.String? level,
+    $core.String? accountId,
+    $core.String? accountLabel,
+  }) {
+    final result = QuotaThresholdNotice._();
+    if (providerId != null) result.providerId = providerId;
+    if (displayName != null) result.displayName = displayName;
+    if (windowId != null) result.windowId = windowId;
+    if (usedPercent != null) result.usedPercent = usedPercent;
+    if (resetsAtUnixMs != null) result.resetsAtUnixMs = resetsAtUnixMs;
+    if (level != null) result.level = level;
+    if (accountId != null) result.accountId = accountId;
+    if (accountLabel != null) result.accountLabel = accountLabel;
+    return result;
+  }
+
+  QuotaThresholdNotice._();
+
+  factory QuotaThresholdNotice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      QuotaThresholdNotice()..mergeFromBuffer(data, registry);
+  factory QuotaThresholdNotice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      QuotaThresholdNotice()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'QuotaThresholdNotice',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: QuotaThresholdNotice.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'providerId')
+    ..aOS(2, _omitFieldNames ? '' : 'displayName')
+    ..aOS(3, _omitFieldNames ? '' : 'windowId')
+    ..aD(4, _omitFieldNames ? '' : 'usedPercent')
+    ..aInt64(5, _omitFieldNames ? '' : 'resetsAtUnixMs')
+    ..aOS(6, _omitFieldNames ? '' : 'level')
+    ..aOS(7, _omitFieldNames ? '' : 'accountId')
+    ..aOS(8, _omitFieldNames ? '' : 'accountLabel')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  QuotaThresholdNotice clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  QuotaThresholdNotice copyWith(void Function(QuotaThresholdNotice) updates) =>
+      super.copyWith((message) => updates(message as QuotaThresholdNotice))
+          as QuotaThresholdNotice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use QuotaThresholdNotice() / QuotaThresholdNotice.new instead')
+  static QuotaThresholdNotice create() => QuotaThresholdNotice._();
+  static $pb.GeneratedMessage $_createMessage() => QuotaThresholdNotice._();
+  @$core.override
+  QuotaThresholdNotice createEmptyInstance() => QuotaThresholdNotice._();
+  @$core.pragma('dart2js:noInline')
+  static QuotaThresholdNotice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<QuotaThresholdNotice>(
+          QuotaThresholdNotice.$_createMessage);
+  static QuotaThresholdNotice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get providerId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set providerId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProviderId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProviderId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get displayName => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set displayName($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasDisplayName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearDisplayName() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get windowId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set windowId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasWindowId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearWindowId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.double get usedPercent => $_getN(3);
+  @$pb.TagNumber(4)
+  set usedPercent($core.double value) => $_setDouble(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasUsedPercent() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearUsedPercent() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $fixnum.Int64 get resetsAtUnixMs => $_getI64(4);
+  @$pb.TagNumber(5)
+  set resetsAtUnixMs($fixnum.Int64 value) => $_setInt64(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasResetsAtUnixMs() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearResetsAtUnixMs() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get level => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set level($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasLevel() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearLevel() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get accountId => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set accountId($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasAccountId() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearAccountId() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get accountLabel => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set accountLabel($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasAccountLabel() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearAccountLabel() => $_clearField(8);
+}
+
+/// BrowserControlStateNotice broadcasts privacy-minimized built-in browser control transitions.
+class BrowserControlStateNotice extends $pb.GeneratedMessage {
+  factory BrowserControlStateNotice({
+    $core.String? sessionId,
+    $core.String? tabId,
+    $4.BrowserControlState? controlState,
+    $fixnum.Int64? controlEpoch,
+    $fixnum.Int64? stateRevision,
+    $core.String? displayHost,
+    $core.String? pauseReason,
+  }) {
+    final result = BrowserControlStateNotice._();
+    if (sessionId != null) result.sessionId = sessionId;
+    if (tabId != null) result.tabId = tabId;
+    if (controlState != null) result.controlState = controlState;
+    if (controlEpoch != null) result.controlEpoch = controlEpoch;
+    if (stateRevision != null) result.stateRevision = stateRevision;
+    if (displayHost != null) result.displayHost = displayHost;
+    if (pauseReason != null) result.pauseReason = pauseReason;
+    return result;
+  }
+
+  BrowserControlStateNotice._();
+
+  factory BrowserControlStateNotice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      BrowserControlStateNotice()..mergeFromBuffer(data, registry);
+  factory BrowserControlStateNotice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      BrowserControlStateNotice()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'BrowserControlStateNotice',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: BrowserControlStateNotice.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(2, _omitFieldNames ? '' : 'tabId')
+    ..aE<$4.BrowserControlState>(3, _omitFieldNames ? '' : 'controlState',
+        enumValues: $4.BrowserControlState.values)
+    ..a<$fixnum.Int64>(
+        4, _omitFieldNames ? '' : 'controlEpoch', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        5, _omitFieldNames ? '' : 'stateRevision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOS(6, _omitFieldNames ? '' : 'displayHost')
+    ..aOS(7, _omitFieldNames ? '' : 'pauseReason')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BrowserControlStateNotice clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BrowserControlStateNotice copyWith(
+          void Function(BrowserControlStateNotice) updates) =>
+      super.copyWith((message) => updates(message as BrowserControlStateNotice))
+          as BrowserControlStateNotice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use BrowserControlStateNotice() / BrowserControlStateNotice.new instead')
+  static BrowserControlStateNotice create() => BrowserControlStateNotice._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      BrowserControlStateNotice._();
+  @$core.override
+  BrowserControlStateNotice createEmptyInstance() =>
+      BrowserControlStateNotice._();
+  @$core.pragma('dart2js:noInline')
+  static BrowserControlStateNotice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<BrowserControlStateNotice>(
+          BrowserControlStateNotice.$_createMessage);
+  static BrowserControlStateNotice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sessionId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sessionId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSessionId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSessionId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get tabId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set tabId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTabId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTabId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $4.BrowserControlState get controlState => $_getN(2);
+  @$pb.TagNumber(3)
+  set controlState($4.BrowserControlState value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasControlState() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearControlState() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get controlEpoch => $_getI64(3);
+  @$pb.TagNumber(4)
+  set controlEpoch($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasControlEpoch() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearControlEpoch() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $fixnum.Int64 get stateRevision => $_getI64(4);
+  @$pb.TagNumber(5)
+  set stateRevision($fixnum.Int64 value) => $_setInt64(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasStateRevision() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearStateRevision() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get displayHost => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set displayHost($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasDisplayHost() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearDisplayHost() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get pauseReason => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set pauseReason($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasPauseReason() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearPauseReason() => $_clearField(7);
+}
+
+/// ComputerControlStateNotice broadcasts redacted metadata-only Computer Use lease transitions.
+class ComputerControlStateNotice extends $pb.GeneratedMessage {
+  factory ComputerControlStateNotice({
+    $core.String? leaseId,
+    $core.String? sessionId,
+    $core.String? turnId,
+    $5.ComputerControlState? state,
+    $fixnum.Int64? controlEpoch,
+    $core.String? targetAlias,
+    $core.String? reason,
+    $fixnum.Int64? stateRevision,
+  }) {
+    final result = ComputerControlStateNotice._();
+    if (leaseId != null) result.leaseId = leaseId;
+    if (sessionId != null) result.sessionId = sessionId;
+    if (turnId != null) result.turnId = turnId;
+    if (state != null) result.state = state;
+    if (controlEpoch != null) result.controlEpoch = controlEpoch;
+    if (targetAlias != null) result.targetAlias = targetAlias;
+    if (reason != null) result.reason = reason;
+    if (stateRevision != null) result.stateRevision = stateRevision;
+    return result;
+  }
+
+  ComputerControlStateNotice._();
+
+  factory ComputerControlStateNotice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ComputerControlStateNotice()..mergeFromBuffer(data, registry);
+  factory ComputerControlStateNotice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ComputerControlStateNotice()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ComputerControlStateNotice',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ComputerControlStateNotice.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'leaseId')
+    ..aOS(2, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(3, _omitFieldNames ? '' : 'turnId')
+    ..aE<$5.ComputerControlState>(4, _omitFieldNames ? '' : 'state',
+        enumValues: $5.ComputerControlState.values)
+    ..a<$fixnum.Int64>(
+        5, _omitFieldNames ? '' : 'controlEpoch', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOS(6, _omitFieldNames ? '' : 'targetAlias')
+    ..aOS(7, _omitFieldNames ? '' : 'reason')
+    ..a<$fixnum.Int64>(
+        8, _omitFieldNames ? '' : 'stateRevision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ComputerControlStateNotice clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ComputerControlStateNotice copyWith(
+          void Function(ComputerControlStateNotice) updates) =>
+      super.copyWith(
+              (message) => updates(message as ComputerControlStateNotice))
+          as ComputerControlStateNotice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ComputerControlStateNotice() / ComputerControlStateNotice.new instead')
+  static ComputerControlStateNotice create() => ComputerControlStateNotice._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ComputerControlStateNotice._();
+  @$core.override
+  ComputerControlStateNotice createEmptyInstance() =>
+      ComputerControlStateNotice._();
+  @$core.pragma('dart2js:noInline')
+  static ComputerControlStateNotice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ComputerControlStateNotice>(
+          ComputerControlStateNotice.$_createMessage);
+  static ComputerControlStateNotice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get leaseId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set leaseId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasLeaseId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearLeaseId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get sessionId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set sessionId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSessionId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSessionId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get turnId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set turnId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTurnId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTurnId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $5.ComputerControlState get state => $_getN(3);
+  @$pb.TagNumber(4)
+  set state($5.ComputerControlState value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasState() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearState() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $fixnum.Int64 get controlEpoch => $_getI64(4);
+  @$pb.TagNumber(5)
+  set controlEpoch($fixnum.Int64 value) => $_setInt64(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasControlEpoch() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearControlEpoch() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get targetAlias => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set targetAlias($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasTargetAlias() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearTargetAlias() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get reason => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set reason($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasReason() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearReason() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $fixnum.Int64 get stateRevision => $_getI64(7);
+  @$pb.TagNumber(8)
+  set stateRevision($fixnum.Int64 value) => $_setInt64(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasStateRevision() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearStateRevision() => $_clearField(8);
+}
+
+/// AutomationChangedNotice broadcasts lightweight schedule/run state changes without prompt or secret payloads.
+class AutomationChangedNotice extends $pb.GeneratedMessage {
+  factory AutomationChangedNotice({
+    $core.String? scheduleId,
+    $core.String? runId,
+    $core.String? action,
+    $fixnum.Int64? revision,
+    $core.String? state,
+    $core.String? scheduleTitle,
+    $core.String? sessionId,
+  }) {
+    final result = AutomationChangedNotice._();
+    if (scheduleId != null) result.scheduleId = scheduleId;
+    if (runId != null) result.runId = runId;
+    if (action != null) result.action = action;
+    if (revision != null) result.revision = revision;
+    if (state != null) result.state = state;
+    if (scheduleTitle != null) result.scheduleTitle = scheduleTitle;
+    if (sessionId != null) result.sessionId = sessionId;
+    return result;
+  }
+
+  AutomationChangedNotice._();
+
+  factory AutomationChangedNotice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AutomationChangedNotice()..mergeFromBuffer(data, registry);
+  factory AutomationChangedNotice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      AutomationChangedNotice()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'AutomationChangedNotice',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: AutomationChangedNotice.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'scheduleId')
+    ..aOS(2, _omitFieldNames ? '' : 'runId')
+    ..aOS(3, _omitFieldNames ? '' : 'action')
+    ..a<$fixnum.Int64>(
+        4, _omitFieldNames ? '' : 'revision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOS(5, _omitFieldNames ? '' : 'state')
+    ..aOS(6, _omitFieldNames ? '' : 'scheduleTitle')
+    ..aOS(7, _omitFieldNames ? '' : 'sessionId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AutomationChangedNotice clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  AutomationChangedNotice copyWith(
+          void Function(AutomationChangedNotice) updates) =>
+      super.copyWith((message) => updates(message as AutomationChangedNotice))
+          as AutomationChangedNotice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use AutomationChangedNotice() / AutomationChangedNotice.new instead')
+  static AutomationChangedNotice create() => AutomationChangedNotice._();
+  static $pb.GeneratedMessage $_createMessage() => AutomationChangedNotice._();
+  @$core.override
+  AutomationChangedNotice createEmptyInstance() => AutomationChangedNotice._();
+  @$core.pragma('dart2js:noInline')
+  static AutomationChangedNotice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<AutomationChangedNotice>(
+          AutomationChangedNotice.$_createMessage);
+  static AutomationChangedNotice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get scheduleId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set scheduleId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasScheduleId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearScheduleId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get runId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set runId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRunId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRunId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get action => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set action($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasAction() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearAction() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get revision => $_getI64(3);
+  @$pb.TagNumber(4)
+  set revision($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasRevision() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearRevision() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get state => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set state($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasState() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearState() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get scheduleTitle => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set scheduleTitle($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasScheduleTitle() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearScheduleTitle() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get sessionId => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set sessionId($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasSessionId() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearSessionId() => $_clearField(7);
+}
+
+/// ArtifactChangedNotice broadcasts lightweight artifact metadata/seen watermark changes without blob bytes.
+class ArtifactChangedNotice extends $pb.GeneratedMessage {
+  factory ArtifactChangedNotice({
+    $core.String? artifactId,
+    $core.String? projectId,
+    $core.String? sessionId,
+    $core.String? action,
+    $core.String? typeName,
+    $core.String? title,
+    $fixnum.Int64? headVersion,
+    $fixnum.Int64? seenVersion,
+  }) {
+    final result = ArtifactChangedNotice._();
+    if (artifactId != null) result.artifactId = artifactId;
+    if (projectId != null) result.projectId = projectId;
+    if (sessionId != null) result.sessionId = sessionId;
+    if (action != null) result.action = action;
+    if (typeName != null) result.typeName = typeName;
+    if (title != null) result.title = title;
+    if (headVersion != null) result.headVersion = headVersion;
+    if (seenVersion != null) result.seenVersion = seenVersion;
+    return result;
+  }
+
+  ArtifactChangedNotice._();
+
+  factory ArtifactChangedNotice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ArtifactChangedNotice()..mergeFromBuffer(data, registry);
+  factory ArtifactChangedNotice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ArtifactChangedNotice()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ArtifactChangedNotice',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ArtifactChangedNotice.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'artifactId')
+    ..aOS(2, _omitFieldNames ? '' : 'projectId')
+    ..aOS(3, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(4, _omitFieldNames ? '' : 'action')
+    ..aOS(5, _omitFieldNames ? '' : 'typeName')
+    ..aOS(6, _omitFieldNames ? '' : 'title')
+    ..a<$fixnum.Int64>(
+        7, _omitFieldNames ? '' : 'headVersion', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        8, _omitFieldNames ? '' : 'seenVersion', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ArtifactChangedNotice clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ArtifactChangedNotice copyWith(
+          void Function(ArtifactChangedNotice) updates) =>
+      super.copyWith((message) => updates(message as ArtifactChangedNotice))
+          as ArtifactChangedNotice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ArtifactChangedNotice() / ArtifactChangedNotice.new instead')
+  static ArtifactChangedNotice create() => ArtifactChangedNotice._();
+  static $pb.GeneratedMessage $_createMessage() => ArtifactChangedNotice._();
+  @$core.override
+  ArtifactChangedNotice createEmptyInstance() => ArtifactChangedNotice._();
+  @$core.pragma('dart2js:noInline')
+  static ArtifactChangedNotice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ArtifactChangedNotice>(
+          ArtifactChangedNotice.$_createMessage);
+  static ArtifactChangedNotice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get artifactId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set artifactId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasArtifactId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearArtifactId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get projectId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set projectId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasProjectId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearProjectId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get sessionId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set sessionId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSessionId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSessionId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get action => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set action($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAction() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAction() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get typeName => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set typeName($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasTypeName() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearTypeName() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get title => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set title($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasTitle() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearTitle() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get headVersion => $_getI64(6);
+  @$pb.TagNumber(7)
+  set headVersion($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasHeadVersion() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearHeadVersion() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $fixnum.Int64 get seenVersion => $_getI64(7);
+  @$pb.TagNumber(8)
+  set seenVersion($fixnum.Int64 value) => $_setInt64(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasSeenVersion() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearSeenVersion() => $_clearField(8);
 }
 
 const $core.bool _omitFieldNames =

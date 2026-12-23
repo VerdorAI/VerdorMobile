@@ -22,6 +22,15 @@ enum HarnessIsolationMode {
   HARNESS_ISOLATION_MODE_PASSTHROUGH = 2;
 }
 
+// SteerCapability declares the honest mid-turn steer capability tier of a harness.
+enum SteerCapability {
+  STEER_CAPABILITY_UNSPECIFIED = 0;
+  STEER_CAPABILITY_FOLLOW_UP_ONLY = 1;
+  STEER_CAPABILITY_SEGMENT_RESUME = 2;
+  STEER_CAPABILITY_COOPERATIVE_BOUNDARY = 3;
+  STEER_CAPABILITY_NATIVE_STEER = 4;
+}
+
 // HarnessCapabilities declares honest runtime capabilities of a harness.
 message HarnessCapabilities {
   bool supports_steer = 1;
@@ -39,6 +48,13 @@ message HarnessCapabilities {
   bool supports_structured_ui_prompt = 13;
   // Field 16 is reserved for zero-loss conversation rollback (design/0040).
   bool supports_conversation_rollback = 16;
+  // Follow-ups are held by the session actor until the entire turn completes.
+  bool daemon_follow_up = 17;
+  // Field 18..19 reserved for cross-provider continuation (design/0050).
+  bool supports_cross_provider_continuation = 18;
+  bool supports_native_model_switch = 19;
+  // Explicit 4-tier steer capability classification (BUG 0096).
+  SteerCapability steer_capability = 20;
 }
 
 // HarnessGroup categorizes providers for settings and CLI presentation (not used for protocol routing).
@@ -107,6 +123,42 @@ message HarnessAuthMethod {
   string type = 4;
 }
 
+// HarnessMultiAccountSupport declares the verified multi-account isolation tier of a harness.
+enum HarnessMultiAccountSupport {
+  HARNESS_MULTI_ACCOUNT_SUPPORT_UNSPECIFIED = 0;
+  HARNESS_MULTI_ACCOUNT_SUPPORT_UNSUPPORTED = 1;
+  HARNESS_MULTI_ACCOUNT_SUPPORT_NATIVE_ISOLATED_DIR = 2;
+  HARNESS_MULTI_ACCOUNT_SUPPORT_ENV_OVERRIDE = 3;
+}
+
+// HarnessAccountKind distinguishes the implicit host default account from isolated managed accounts.
+enum HarnessAccountKind {
+  HARNESS_ACCOUNT_KIND_UNSPECIFIED = 0;
+  HARNESS_ACCOUNT_KIND_HOST_DEFAULT = 1;
+  HARNESS_ACCOUNT_KIND_MANAGED_ISOLATED = 2;
+  HARNESS_ACCOUNT_KIND_ENV_PROFILE = 3;
+}
+
+// HarnessAccountSummary exposes redacted non-secret metadata for one configured harness account.
+message HarnessAccountSummary {
+  string account_id = 1;
+  string provider_id = 2;
+  string label = 3;
+  HarnessAccountKind kind = 4;
+  string auth_mode = 5;
+  bool enabled = 6;
+  bool is_default = 7;
+  HarnessAuthState auth_state = 8;
+  string masked_identity = 9;
+  string plan_label = 10;
+  repeated HarnessAuthMethod auth_methods = 11;
+  bool supports_logout = 12;
+  repeated string env_keys = 13;
+  string auth_hint = 14;
+  int64 created_unix_ms = 15;
+  int64 last_used_unix_ms = 16;
+}
+
 // HarnessInfo describes an available or probed harness driver on this Daemon node.
 message HarnessInfo {
   HarnessKind kind = 1;
@@ -135,6 +187,9 @@ message HarnessInfo {
   string managed_version = 24;
   string latest_registry_version = 25;
   bool has_system_binary = 26;
+  HarnessMultiAccountSupport multi_account_support = 27;
+  string default_account_id = 28;
+  repeated HarnessAccountSummary accounts = 29;
 }
 
 // WorktreeMode specifies Git worktree isolation strategy for a session.
@@ -171,6 +226,14 @@ enum TurnStatus {
   TURN_STATUS_FAILED = 4;
 }
 
+// SessionControlMode governs who currently owns interactive input and orchestration control of a session.
+enum SessionControlMode {
+  SESSION_CONTROL_MODE_UNSPECIFIED = 0;
+  SESSION_CONTROL_MODE_USER_STANDARD = 1;
+  SESSION_CONTROL_MODE_AI_MANAGED = 2;
+  SESSION_CONTROL_MODE_USER_TAKEN_OVER = 3;
+}
+
 // TaskScope differentiates session-owned background tasks from workspace-owned user PTYs.
 enum TaskScope {
   TASK_SCOPE_UNSPECIFIED = 0;
@@ -185,6 +248,9 @@ enum TaskStatus {
   TASK_STATUS_EXITED = 2;
   TASK_STATUS_KILLED = 3;
   TASK_STATUS_FAILED = 4;
+  TASK_STATUS_SCHEDULED = 5;
+  TASK_STATUS_CANCELLED = 6;
+  TASK_STATUS_UNKNOWN = 7;
 }
 
 // InstructionSource identifies which user-level global instruction file was selected.
@@ -220,6 +286,13 @@ message SessionConfigChoice {
   string label = 2;
   string description = 3;
   string group = 4;
+  // Optional model-scoped effort/thinking choices reported by the harness for this model choice.
+  repeated SessionConfigChoice effort_choices = 5;
+  // Optional default effort value for this model choice when effort_choices is populated.
+  string default_effort = 6;
+  // Distinguishes "harness explicitly reported effort capability (empty effort_choices means unsupported)"
+  // from "not probed/unknown".
+  bool effort_probed = 7;
 }
 
 // SessionConfigOption describes a runtime-hydrated session configuration item (e.g., model, thought_level, speed, mode).
@@ -241,4 +314,13 @@ message SlashCommandInfo {
   bool available = 4;
   string unavailable_reason = 5;
   string source = 6;
+}
+
+// StreamRecoveryInfo carries authoritative replay window completeness and resync negotiation metadata.
+message StreamRecoveryInfo {
+  string daemon_epoch = 1;
+  uint64 earliest_available_seq = 2;
+  uint64 latest_seq = 3;
+  bool replay_complete = 4;
+  bool snapshot_required = 5;
 }

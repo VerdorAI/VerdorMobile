@@ -52,6 +52,25 @@ final $typed_data.Uint8List harnessIsolationModeDescriptor = $convert.base64Deco
     'lGSUVEEAASKQolSEFSTkVTU19JU09MQVRJT05fTU9ERV9WRVJET1JfTUFOQUdFRBABEiYKIkhB'
     'Uk5FU1NfSVNPTEFUSU9OX01PREVfUEFTU1RIUk9VR0gQAg==');
 
+@$core.Deprecated('Use steerCapabilityDescriptor instead')
+const SteerCapability$json = {
+  '1': 'SteerCapability',
+  '2': [
+    {'1': 'STEER_CAPABILITY_UNSPECIFIED', '2': 0},
+    {'1': 'STEER_CAPABILITY_FOLLOW_UP_ONLY', '2': 1},
+    {'1': 'STEER_CAPABILITY_SEGMENT_RESUME', '2': 2},
+    {'1': 'STEER_CAPABILITY_COOPERATIVE_BOUNDARY', '2': 3},
+    {'1': 'STEER_CAPABILITY_NATIVE_STEER', '2': 4},
+  ],
+};
+
+/// Descriptor for `SteerCapability`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List steerCapabilityDescriptor = $convert.base64Decode(
+    'Cg9TdGVlckNhcGFiaWxpdHkSIAocU1RFRVJfQ0FQQUJJTElUWV9VTlNQRUNJRklFRBAAEiMKH1'
+    'NURUVSX0NBUEFCSUxJVFlfRk9MTE9XX1VQX09OTFkQARIjCh9TVEVFUl9DQVBBQklMSVRZX1NF'
+    'R01FTlRfUkVTVU1FEAISKQolU1RFRVJfQ0FQQUJJTElUWV9DT09QRVJBVElWRV9CT1VOREFSWR'
+    'ADEiEKHVNURUVSX0NBUEFCSUxJVFlfTkFUSVZFX1NURUVSEAQ=');
+
 @$core.Deprecated('Use harnessGroupDescriptor instead')
 const HarnessGroup$json = {
   '1': 'HarnessGroup',
@@ -172,6 +191,43 @@ final $typed_data.Uint8List harnessInstallStageDescriptor = $convert.base64Decod
     'X0lOU1RBTExfU1RBR0VfSU5TVEFMTElOR19QQUNLQUdFUxAFEh8KG0hBUk5FU1NfSU5TVEFMTF'
     '9TVEFHRV9SRUFEWRAGEiAKHEhBUk5FU1NfSU5TVEFMTF9TVEFHRV9GQUlMRUQQBw==');
 
+@$core.Deprecated('Use harnessMultiAccountSupportDescriptor instead')
+const HarnessMultiAccountSupport$json = {
+  '1': 'HarnessMultiAccountSupport',
+  '2': [
+    {'1': 'HARNESS_MULTI_ACCOUNT_SUPPORT_UNSPECIFIED', '2': 0},
+    {'1': 'HARNESS_MULTI_ACCOUNT_SUPPORT_UNSUPPORTED', '2': 1},
+    {'1': 'HARNESS_MULTI_ACCOUNT_SUPPORT_NATIVE_ISOLATED_DIR', '2': 2},
+    {'1': 'HARNESS_MULTI_ACCOUNT_SUPPORT_ENV_OVERRIDE', '2': 3},
+  ],
+};
+
+/// Descriptor for `HarnessMultiAccountSupport`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List harnessMultiAccountSupportDescriptor = $convert.base64Decode(
+    'ChpIYXJuZXNzTXVsdGlBY2NvdW50U3VwcG9ydBItCilIQVJORVNTX01VTFRJX0FDQ09VTlRfU1'
+    'VQUE9SVF9VTlNQRUNJRklFRBAAEi0KKUhBUk5FU1NfTVVMVElfQUNDT1VOVF9TVVBQT1JUX1VO'
+    'U1VQUE9SVEVEEAESNQoxSEFSTkVTU19NVUxUSV9BQ0NPVU5UX1NVUFBPUlRfTkFUSVZFX0lTT0'
+    'xBVEVEX0RJUhACEi4KKkhBUk5FU1NfTVVMVElfQUNDT1VOVF9TVVBQT1JUX0VOVl9PVkVSUklE'
+    'RRAD');
+
+@$core.Deprecated('Use harnessAccountKindDescriptor instead')
+const HarnessAccountKind$json = {
+  '1': 'HarnessAccountKind',
+  '2': [
+    {'1': 'HARNESS_ACCOUNT_KIND_UNSPECIFIED', '2': 0},
+    {'1': 'HARNESS_ACCOUNT_KIND_HOST_DEFAULT', '2': 1},
+    {'1': 'HARNESS_ACCOUNT_KIND_MANAGED_ISOLATED', '2': 2},
+    {'1': 'HARNESS_ACCOUNT_KIND_ENV_PROFILE', '2': 3},
+  ],
+};
+
+/// Descriptor for `HarnessAccountKind`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List harnessAccountKindDescriptor = $convert.base64Decode(
+    'ChJIYXJuZXNzQWNjb3VudEtpbmQSJAogSEFSTkVTU19BQ0NPVU5UX0tJTkRfVU5TUEVDSUZJRU'
+    'QQABIlCiFIQVJORVNTX0FDQ09VTlRfS0lORF9IT1NUX0RFRkFVTFQQARIpCiVIQVJORVNTX0FD'
+    'Q09VTlRfS0lORF9NQU5BR0VEX0lTT0xBVEVEEAISJAogSEFSTkVTU19BQ0NPVU5UX0tJTkRfRU'
+    '5WX1BST0ZJTEUQAw==');
+
 @$core.Deprecated('Use worktreeModeDescriptor instead')
 const WorktreeMode$json = {
   '1': 'WorktreeMode',
@@ -244,6 +300,24 @@ final $typed_data.Uint8List turnStatusDescriptor = $convert.base64Decode(
     'NfUlVOTklORxABEhkKFVRVUk5fU1RBVFVTX0NPTVBMRVRFRBACEhcKE1RVUk5fU1RBVFVTX0FC'
     'T1JURUQQAxIWChJUVVJOX1NUQVRVU19GQUlMRUQQBA==');
 
+@$core.Deprecated('Use sessionControlModeDescriptor instead')
+const SessionControlMode$json = {
+  '1': 'SessionControlMode',
+  '2': [
+    {'1': 'SESSION_CONTROL_MODE_UNSPECIFIED', '2': 0},
+    {'1': 'SESSION_CONTROL_MODE_USER_STANDARD', '2': 1},
+    {'1': 'SESSION_CONTROL_MODE_AI_MANAGED', '2': 2},
+    {'1': 'SESSION_CONTROL_MODE_USER_TAKEN_OVER', '2': 3},
+  ],
+};
+
+/// Descriptor for `SessionControlMode`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List sessionControlModeDescriptor = $convert.base64Decode(
+    'ChJTZXNzaW9uQ29udHJvbE1vZGUSJAogU0VTU0lPTl9DT05UUk9MX01PREVfVU5TUEVDSUZJRU'
+    'QQABImCiJTRVNTSU9OX0NPTlRST0xfTU9ERV9VU0VSX1NUQU5EQVJEEAESIwofU0VTU0lPTl9D'
+    'T05UUk9MX01PREVfQUlfTUFOQUdFRBACEigKJFNFU1NJT05fQ09OVFJPTF9NT0RFX1VTRVJfVE'
+    'FLRU5fT1ZFUhAD');
+
 @$core.Deprecated('Use taskScopeDescriptor instead')
 const TaskScope$json = {
   '1': 'TaskScope',
@@ -268,6 +342,9 @@ const TaskStatus$json = {
     {'1': 'TASK_STATUS_EXITED', '2': 2},
     {'1': 'TASK_STATUS_KILLED', '2': 3},
     {'1': 'TASK_STATUS_FAILED', '2': 4},
+    {'1': 'TASK_STATUS_SCHEDULED', '2': 5},
+    {'1': 'TASK_STATUS_CANCELLED', '2': 6},
+    {'1': 'TASK_STATUS_UNKNOWN', '2': 7},
   ],
 };
 
@@ -275,7 +352,8 @@ const TaskStatus$json = {
 final $typed_data.Uint8List taskStatusDescriptor = $convert.base64Decode(
     'CgpUYXNrU3RhdHVzEhsKF1RBU0tfU1RBVFVTX1VOU1BFQ0lGSUVEEAASFwoTVEFTS19TVEFUVV'
     'NfUlVOTklORxABEhYKElRBU0tfU1RBVFVTX0VYSVRFRBACEhYKElRBU0tfU1RBVFVTX0tJTExF'
-    'RBADEhYKElRBU0tfU1RBVFVTX0ZBSUxFRBAE');
+    'RBADEhYKElRBU0tfU1RBVFVTX0ZBSUxFRBAEEhkKFVRBU0tfU1RBVFVTX1NDSEVEVUxFRBAFEh'
+    'kKFVRBU0tfU1RBVFVTX0NBTkNFTExFRBAGEhcKE1RBU0tfU1RBVFVTX1VOS05PV04QBw==');
 
 @$core.Deprecated('Use instructionSourceDescriptor instead')
 const InstructionSource$json = {
@@ -392,6 +470,29 @@ const HarnessCapabilities$json = {
       '5': 8,
       '10': 'supportsConversationRollback'
     },
+    {'1': 'daemon_follow_up', '3': 17, '4': 1, '5': 8, '10': 'daemonFollowUp'},
+    {
+      '1': 'supports_cross_provider_continuation',
+      '3': 18,
+      '4': 1,
+      '5': 8,
+      '10': 'supportsCrossProviderContinuation'
+    },
+    {
+      '1': 'supports_native_model_switch',
+      '3': 19,
+      '4': 1,
+      '5': 8,
+      '10': 'supportsNativeModelSwitch'
+    },
+    {
+      '1': 'steer_capability',
+      '3': 20,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.SteerCapability',
+      '10': 'steerCapability'
+    },
   ],
 };
 
@@ -411,7 +512,11 @@ final $typed_data.Uint8List harnessCapabilitiesDescriptor = $convert.base64Decod
     '9xdWV1ZV9jb250cm9sGAwgASgIUhRzdXBwb3J0c1F1ZXVlQ29udHJvbBJBCh1zdXBwb3J0c19z'
     'dHJ1Y3R1cmVkX3VpX3Byb21wdBgNIAEoCFIac3VwcG9ydHNTdHJ1Y3R1cmVkVWlQcm9tcHQSRA'
     'oec3VwcG9ydHNfY29udmVyc2F0aW9uX3JvbGxiYWNrGBAgASgIUhxzdXBwb3J0c0NvbnZlcnNh'
-    'dGlvblJvbGxiYWNr');
+    'dGlvblJvbGxiYWNrEigKEGRhZW1vbl9mb2xsb3dfdXAYESABKAhSDmRhZW1vbkZvbGxvd1VwEk'
+    '8KJHN1cHBvcnRzX2Nyb3NzX3Byb3ZpZGVyX2NvbnRpbnVhdGlvbhgSIAEoCFIhc3VwcG9ydHND'
+    'cm9zc1Byb3ZpZGVyQ29udGludWF0aW9uEj8KHHN1cHBvcnRzX25hdGl2ZV9tb2RlbF9zd2l0Y2'
+    'gYEyABKAhSGXN1cHBvcnRzTmF0aXZlTW9kZWxTd2l0Y2gSSgoQc3RlZXJfY2FwYWJpbGl0eRgU'
+    'IAEoDjIfLnZlcmRvci5jb3JlLnYxLlN0ZWVyQ2FwYWJpbGl0eVIPc3RlZXJDYXBhYmlsaXR5');
 
 @$core.Deprecated('Use harnessAuthMethodDescriptor instead')
 const HarnessAuthMethod$json = {
@@ -428,6 +533,65 @@ const HarnessAuthMethod$json = {
 final $typed_data.Uint8List harnessAuthMethodDescriptor = $convert.base64Decode(
     'ChFIYXJuZXNzQXV0aE1ldGhvZBIOCgJpZBgBIAEoCVICaWQSEgoEbmFtZRgCIAEoCVIEbmFtZR'
     'IgCgtkZXNjcmlwdGlvbhgDIAEoCVILZGVzY3JpcHRpb24SEgoEdHlwZRgEIAEoCVIEdHlwZQ==');
+
+@$core.Deprecated('Use harnessAccountSummaryDescriptor instead')
+const HarnessAccountSummary$json = {
+  '1': 'HarnessAccountSummary',
+  '2': [
+    {'1': 'account_id', '3': 1, '4': 1, '5': 9, '10': 'accountId'},
+    {'1': 'provider_id', '3': 2, '4': 1, '5': 9, '10': 'providerId'},
+    {'1': 'label', '3': 3, '4': 1, '5': 9, '10': 'label'},
+    {
+      '1': 'kind',
+      '3': 4,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.HarnessAccountKind',
+      '10': 'kind'
+    },
+    {'1': 'auth_mode', '3': 5, '4': 1, '5': 9, '10': 'authMode'},
+    {'1': 'enabled', '3': 6, '4': 1, '5': 8, '10': 'enabled'},
+    {'1': 'is_default', '3': 7, '4': 1, '5': 8, '10': 'isDefault'},
+    {
+      '1': 'auth_state',
+      '3': 8,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.HarnessAuthState',
+      '10': 'authState'
+    },
+    {'1': 'masked_identity', '3': 9, '4': 1, '5': 9, '10': 'maskedIdentity'},
+    {'1': 'plan_label', '3': 10, '4': 1, '5': 9, '10': 'planLabel'},
+    {
+      '1': 'auth_methods',
+      '3': 11,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.HarnessAuthMethod',
+      '10': 'authMethods'
+    },
+    {'1': 'supports_logout', '3': 12, '4': 1, '5': 8, '10': 'supportsLogout'},
+    {'1': 'env_keys', '3': 13, '4': 3, '5': 9, '10': 'envKeys'},
+    {'1': 'auth_hint', '3': 14, '4': 1, '5': 9, '10': 'authHint'},
+    {'1': 'created_unix_ms', '3': 15, '4': 1, '5': 3, '10': 'createdUnixMs'},
+    {'1': 'last_used_unix_ms', '3': 16, '4': 1, '5': 3, '10': 'lastUsedUnixMs'},
+  ],
+};
+
+/// Descriptor for `HarnessAccountSummary`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List harnessAccountSummaryDescriptor = $convert.base64Decode(
+    'ChVIYXJuZXNzQWNjb3VudFN1bW1hcnkSHQoKYWNjb3VudF9pZBgBIAEoCVIJYWNjb3VudElkEh'
+    '8KC3Byb3ZpZGVyX2lkGAIgASgJUgpwcm92aWRlcklkEhQKBWxhYmVsGAMgASgJUgVsYWJlbBI2'
+    'CgRraW5kGAQgASgOMiIudmVyZG9yLmNvcmUudjEuSGFybmVzc0FjY291bnRLaW5kUgRraW5kEh'
+    'sKCWF1dGhfbW9kZRgFIAEoCVIIYXV0aE1vZGUSGAoHZW5hYmxlZBgGIAEoCFIHZW5hYmxlZBId'
+    'Cgppc19kZWZhdWx0GAcgASgIUglpc0RlZmF1bHQSPwoKYXV0aF9zdGF0ZRgIIAEoDjIgLnZlcm'
+    'Rvci5jb3JlLnYxLkhhcm5lc3NBdXRoU3RhdGVSCWF1dGhTdGF0ZRInCg9tYXNrZWRfaWRlbnRp'
+    'dHkYCSABKAlSDm1hc2tlZElkZW50aXR5Eh0KCnBsYW5fbGFiZWwYCiABKAlSCXBsYW5MYWJlbB'
+    'JECgxhdXRoX21ldGhvZHMYCyADKAsyIS52ZXJkb3IuY29yZS52MS5IYXJuZXNzQXV0aE1ldGhv'
+    'ZFILYXV0aE1ldGhvZHMSJwoPc3VwcG9ydHNfbG9nb3V0GAwgASgIUg5zdXBwb3J0c0xvZ291dB'
+    'IZCghlbnZfa2V5cxgNIAMoCVIHZW52S2V5cxIbCglhdXRoX2hpbnQYDiABKAlSCGF1dGhIaW50'
+    'EiYKD2NyZWF0ZWRfdW5peF9tcxgPIAEoA1INY3JlYXRlZFVuaXhNcxIpChFsYXN0X3VzZWRfdW'
+    '5peF9tcxgQIAEoA1IObGFzdFVzZWRVbml4TXM=');
 
 @$core.Deprecated('Use harnessInfoDescriptor instead')
 const HarnessInfo$json = {
@@ -538,6 +702,29 @@ const HarnessInfo$json = {
       '5': 8,
       '10': 'hasSystemBinary'
     },
+    {
+      '1': 'multi_account_support',
+      '3': 27,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.HarnessMultiAccountSupport',
+      '10': 'multiAccountSupport'
+    },
+    {
+      '1': 'default_account_id',
+      '3': 28,
+      '4': 1,
+      '5': 9,
+      '10': 'defaultAccountId'
+    },
+    {
+      '1': 'accounts',
+      '3': 29,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.HarnessAccountSummary',
+      '10': 'accounts'
+    },
   ],
 };
 
@@ -564,7 +751,11 @@ final $typed_data.Uint8List harnessInfoDescriptor = $convert.base64Decode(
     'bWFuYWdlZF9pbnN0YWxsGBcgASgIUhZzdXBwb3J0c01hbmFnZWRJbnN0YWxsEicKD21hbmFnZW'
     'RfdmVyc2lvbhgYIAEoCVIObWFuYWdlZFZlcnNpb24SNgoXbGF0ZXN0X3JlZ2lzdHJ5X3ZlcnNp'
     'b24YGSABKAlSFWxhdGVzdFJlZ2lzdHJ5VmVyc2lvbhIqChFoYXNfc3lzdGVtX2JpbmFyeRgaIA'
-    'EoCFIPaGFzU3lzdGVtQmluYXJ5');
+    'EoCFIPaGFzU3lzdGVtQmluYXJ5El4KFW11bHRpX2FjY291bnRfc3VwcG9ydBgbIAEoDjIqLnZl'
+    'cmRvci5jb3JlLnYxLkhhcm5lc3NNdWx0aUFjY291bnRTdXBwb3J0UhNtdWx0aUFjY291bnRTdX'
+    'Bwb3J0EiwKEmRlZmF1bHRfYWNjb3VudF9pZBgcIAEoCVIQZGVmYXVsdEFjY291bnRJZBJBCghh'
+    'Y2NvdW50cxgdIAMoCzIlLnZlcmRvci5jb3JlLnYxLkhhcm5lc3NBY2NvdW50U3VtbWFyeVIIYW'
+    'Njb3VudHM=');
 
 @$core.Deprecated('Use instructionSnapshotMetaDescriptor instead')
 const InstructionSnapshotMeta$json = {
@@ -625,6 +816,16 @@ const SessionConfigChoice$json = {
     {'1': 'label', '3': 2, '4': 1, '5': 9, '10': 'label'},
     {'1': 'description', '3': 3, '4': 1, '5': 9, '10': 'description'},
     {'1': 'group', '3': 4, '4': 1, '5': 9, '10': 'group'},
+    {
+      '1': 'effort_choices',
+      '3': 5,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.SessionConfigChoice',
+      '10': 'effortChoices'
+    },
+    {'1': 'default_effort', '3': 6, '4': 1, '5': 9, '10': 'defaultEffort'},
+    {'1': 'effort_probed', '3': 7, '4': 1, '5': 8, '10': 'effortProbed'},
   ],
 };
 
@@ -632,7 +833,9 @@ const SessionConfigChoice$json = {
 final $typed_data.Uint8List sessionConfigChoiceDescriptor = $convert.base64Decode(
     'ChNTZXNzaW9uQ29uZmlnQ2hvaWNlEhQKBXZhbHVlGAEgASgJUgV2YWx1ZRIUCgVsYWJlbBgCIA'
     'EoCVIFbGFiZWwSIAoLZGVzY3JpcHRpb24YAyABKAlSC2Rlc2NyaXB0aW9uEhQKBWdyb3VwGAQg'
-    'ASgJUgVncm91cA==');
+    'ASgJUgVncm91cBJKCg5lZmZvcnRfY2hvaWNlcxgFIAMoCzIjLnZlcmRvci5jb3JlLnYxLlNlc3'
+    'Npb25Db25maWdDaG9pY2VSDWVmZm9ydENob2ljZXMSJQoOZGVmYXVsdF9lZmZvcnQYBiABKAlS'
+    'DWRlZmF1bHRFZmZvcnQSIwoNZWZmb3J0X3Byb2JlZBgHIAEoCFIMZWZmb3J0UHJvYmVk');
 
 @$core.Deprecated('Use sessionConfigOptionDescriptor instead')
 const SessionConfigOption$json = {
@@ -689,3 +892,35 @@ final $typed_data.Uint8List slashCommandInfoDescriptor = $convert.base64Decode(
     'ABKAlSC2Rlc2NyaXB0aW9uEhQKBXVzYWdlGAMgASgJUgV1c2FnZRIcCglhdmFpbGFibGUYBCAB'
     'KAhSCWF2YWlsYWJsZRItChJ1bmF2YWlsYWJsZV9yZWFzb24YBSABKAlSEXVuYXZhaWxhYmxlUm'
     'Vhc29uEhYKBnNvdXJjZRgGIAEoCVIGc291cmNl');
+
+@$core.Deprecated('Use streamRecoveryInfoDescriptor instead')
+const StreamRecoveryInfo$json = {
+  '1': 'StreamRecoveryInfo',
+  '2': [
+    {'1': 'daemon_epoch', '3': 1, '4': 1, '5': 9, '10': 'daemonEpoch'},
+    {
+      '1': 'earliest_available_seq',
+      '3': 2,
+      '4': 1,
+      '5': 4,
+      '10': 'earliestAvailableSeq'
+    },
+    {'1': 'latest_seq', '3': 3, '4': 1, '5': 4, '10': 'latestSeq'},
+    {'1': 'replay_complete', '3': 4, '4': 1, '5': 8, '10': 'replayComplete'},
+    {
+      '1': 'snapshot_required',
+      '3': 5,
+      '4': 1,
+      '5': 8,
+      '10': 'snapshotRequired'
+    },
+  ],
+};
+
+/// Descriptor for `StreamRecoveryInfo`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List streamRecoveryInfoDescriptor = $convert.base64Decode(
+    'ChJTdHJlYW1SZWNvdmVyeUluZm8SIQoMZGFlbW9uX2Vwb2NoGAEgASgJUgtkYWVtb25FcG9jaB'
+    'I0ChZlYXJsaWVzdF9hdmFpbGFibGVfc2VxGAIgASgEUhRlYXJsaWVzdEF2YWlsYWJsZVNlcRId'
+    'CgpsYXRlc3Rfc2VxGAMgASgEUglsYXRlc3RTZXESJwoPcmVwbGF5X2NvbXBsZXRlGAQgASgIUg'
+    '5yZXBsYXlDb21wbGV0ZRIrChFzbmFwc2hvdF9yZXF1aXJlZBgFIAEoCFIQc25hcHNob3RSZXF1'
+    'aXJlZA==');

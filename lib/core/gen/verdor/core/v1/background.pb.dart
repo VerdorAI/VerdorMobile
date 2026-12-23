@@ -15,9 +15,389 @@ import 'dart:core' as $core;
 import 'package:fixnum/fixnum.dart' as $fixnum;
 import 'package:protobuf/protobuf.dart' as $pb;
 
+import 'background.pbenum.dart';
 import 'common.pbenum.dart' as $1;
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
+
+export 'background.pbenum.dart';
+
+class TaskCapabilities extends $pb.GeneratedMessage {
+  factory TaskCapabilities({
+    $core.bool? canWriteInput,
+    $core.bool? canResizeViewport,
+    $core.bool? canStopDirectly,
+    $core.bool? canRequestAgentStop,
+  }) {
+    final result = TaskCapabilities._();
+    if (canWriteInput != null) result.canWriteInput = canWriteInput;
+    if (canResizeViewport != null) result.canResizeViewport = canResizeViewport;
+    if (canStopDirectly != null) result.canStopDirectly = canStopDirectly;
+    if (canRequestAgentStop != null)
+      result.canRequestAgentStop = canRequestAgentStop;
+    return result;
+  }
+
+  TaskCapabilities._();
+
+  factory TaskCapabilities.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TaskCapabilities()..mergeFromBuffer(data, registry);
+  factory TaskCapabilities.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TaskCapabilities()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'TaskCapabilities',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: TaskCapabilities.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'canWriteInput')
+    ..aOB(2, _omitFieldNames ? '' : 'canResizeViewport')
+    ..aOB(3, _omitFieldNames ? '' : 'canStopDirectly')
+    ..aOB(4, _omitFieldNames ? '' : 'canRequestAgentStop')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TaskCapabilities clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TaskCapabilities copyWith(void Function(TaskCapabilities) updates) =>
+      super.copyWith((message) => updates(message as TaskCapabilities))
+          as TaskCapabilities;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TaskCapabilities() / TaskCapabilities.new instead')
+  static TaskCapabilities create() => TaskCapabilities._();
+  static $pb.GeneratedMessage $_createMessage() => TaskCapabilities._();
+  @$core.override
+  TaskCapabilities createEmptyInstance() => TaskCapabilities._();
+  @$core.pragma('dart2js:noInline')
+  static TaskCapabilities getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<TaskCapabilities>(
+          TaskCapabilities.$_createMessage);
+  static TaskCapabilities? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get canWriteInput => $_getBF(0);
+  @$pb.TagNumber(1)
+  set canWriteInput($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasCanWriteInput() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearCanWriteInput() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get canResizeViewport => $_getBF(1);
+  @$pb.TagNumber(2)
+  set canResizeViewport($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCanResizeViewport() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCanResizeViewport() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.bool get canStopDirectly => $_getBF(2);
+  @$pb.TagNumber(3)
+  set canStopDirectly($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasCanStopDirectly() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearCanStopDirectly() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get canRequestAgentStop => $_getBF(3);
+  @$pb.TagNumber(4)
+  set canRequestAgentStop($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasCanRequestAgentStop() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearCanRequestAgentStop() => $_clearField(4);
+}
+
+class TaskScheduleMeta extends $pb.GeneratedMessage {
+  factory TaskScheduleMeta({
+    $core.String? kind,
+    $core.String? expression,
+    $core.String? timezone,
+    $core.String? promptSummary,
+    $core.bool? recurring,
+    $core.bool? durable,
+    $fixnum.Int64? nextFireUnixMs,
+    $core.int? fireCount,
+    $core.int? maxIterations,
+    $core.String? automationId,
+  }) {
+    final result = TaskScheduleMeta._();
+    if (kind != null) result.kind = kind;
+    if (expression != null) result.expression = expression;
+    if (timezone != null) result.timezone = timezone;
+    if (promptSummary != null) result.promptSummary = promptSummary;
+    if (recurring != null) result.recurring = recurring;
+    if (durable != null) result.durable = durable;
+    if (nextFireUnixMs != null) result.nextFireUnixMs = nextFireUnixMs;
+    if (fireCount != null) result.fireCount = fireCount;
+    if (maxIterations != null) result.maxIterations = maxIterations;
+    if (automationId != null) result.automationId = automationId;
+    return result;
+  }
+
+  TaskScheduleMeta._();
+
+  factory TaskScheduleMeta.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TaskScheduleMeta()..mergeFromBuffer(data, registry);
+  factory TaskScheduleMeta.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TaskScheduleMeta()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'TaskScheduleMeta',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: TaskScheduleMeta.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'kind')
+    ..aOS(2, _omitFieldNames ? '' : 'expression')
+    ..aOS(3, _omitFieldNames ? '' : 'timezone')
+    ..aOS(4, _omitFieldNames ? '' : 'promptSummary')
+    ..aOB(5, _omitFieldNames ? '' : 'recurring')
+    ..aOB(6, _omitFieldNames ? '' : 'durable')
+    ..aInt64(7, _omitFieldNames ? '' : 'nextFireUnixMs')
+    ..aI(8, _omitFieldNames ? '' : 'fireCount', fieldType: $pb.PbFieldType.OU3)
+    ..aI(9, _omitFieldNames ? '' : 'maxIterations',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aOS(10, _omitFieldNames ? '' : 'automationId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TaskScheduleMeta clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TaskScheduleMeta copyWith(void Function(TaskScheduleMeta) updates) =>
+      super.copyWith((message) => updates(message as TaskScheduleMeta))
+          as TaskScheduleMeta;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TaskScheduleMeta() / TaskScheduleMeta.new instead')
+  static TaskScheduleMeta create() => TaskScheduleMeta._();
+  static $pb.GeneratedMessage $_createMessage() => TaskScheduleMeta._();
+  @$core.override
+  TaskScheduleMeta createEmptyInstance() => TaskScheduleMeta._();
+  @$core.pragma('dart2js:noInline')
+  static TaskScheduleMeta getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<TaskScheduleMeta>(
+          TaskScheduleMeta.$_createMessage);
+  static TaskScheduleMeta? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get kind => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set kind($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasKind() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearKind() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get expression => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set expression($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasExpression() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearExpression() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get timezone => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set timezone($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTimezone() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTimezone() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get promptSummary => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set promptSummary($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasPromptSummary() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearPromptSummary() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get recurring => $_getBF(4);
+  @$pb.TagNumber(5)
+  set recurring($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasRecurring() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearRecurring() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get durable => $_getBF(5);
+  @$pb.TagNumber(6)
+  set durable($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasDurable() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearDurable() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get nextFireUnixMs => $_getI64(6);
+  @$pb.TagNumber(7)
+  set nextFireUnixMs($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasNextFireUnixMs() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearNextFireUnixMs() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.int get fireCount => $_getIZ(7);
+  @$pb.TagNumber(8)
+  set fireCount($core.int value) => $_setUnsignedInt32(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasFireCount() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearFireCount() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.int get maxIterations => $_getIZ(8);
+  @$pb.TagNumber(9)
+  set maxIterations($core.int value) => $_setUnsignedInt32(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasMaxIterations() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearMaxIterations() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get automationId => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set automationId($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasAutomationId() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearAutomationId() => $_clearField(10);
+}
+
+class TaskTimelineEvent extends $pb.GeneratedMessage {
+  factory TaskTimelineEvent({
+    $core.String? eventId,
+    $core.String? kind,
+    $core.String? summary,
+    $core.String? detail,
+    $core.String? linkedSessionId,
+    $fixnum.Int64? timestampUnixMs,
+  }) {
+    final result = TaskTimelineEvent._();
+    if (eventId != null) result.eventId = eventId;
+    if (kind != null) result.kind = kind;
+    if (summary != null) result.summary = summary;
+    if (detail != null) result.detail = detail;
+    if (linkedSessionId != null) result.linkedSessionId = linkedSessionId;
+    if (timestampUnixMs != null) result.timestampUnixMs = timestampUnixMs;
+    return result;
+  }
+
+  TaskTimelineEvent._();
+
+  factory TaskTimelineEvent.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TaskTimelineEvent()..mergeFromBuffer(data, registry);
+  factory TaskTimelineEvent.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TaskTimelineEvent()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'TaskTimelineEvent',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: TaskTimelineEvent.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'eventId')
+    ..aOS(2, _omitFieldNames ? '' : 'kind')
+    ..aOS(3, _omitFieldNames ? '' : 'summary')
+    ..aOS(4, _omitFieldNames ? '' : 'detail')
+    ..aOS(5, _omitFieldNames ? '' : 'linkedSessionId')
+    ..aInt64(6, _omitFieldNames ? '' : 'timestampUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TaskTimelineEvent clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TaskTimelineEvent copyWith(void Function(TaskTimelineEvent) updates) =>
+      super.copyWith((message) => updates(message as TaskTimelineEvent))
+          as TaskTimelineEvent;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use TaskTimelineEvent() / TaskTimelineEvent.new instead')
+  static TaskTimelineEvent create() => TaskTimelineEvent._();
+  static $pb.GeneratedMessage $_createMessage() => TaskTimelineEvent._();
+  @$core.override
+  TaskTimelineEvent createEmptyInstance() => TaskTimelineEvent._();
+  @$core.pragma('dart2js:noInline')
+  static TaskTimelineEvent getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<TaskTimelineEvent>(
+          TaskTimelineEvent.$_createMessage);
+  static TaskTimelineEvent? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get eventId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set eventId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasEventId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearEventId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get kind => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set kind($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasKind() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearKind() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get summary => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set summary($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSummary() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSummary() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get detail => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set detail($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasDetail() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearDetail() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get linkedSessionId => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set linkedSessionId($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasLinkedSessionId() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearLinkedSessionId() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get timestampUnixMs => $_getI64(5);
+  @$pb.TagNumber(6)
+  set timestampUnixMs($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasTimestampUnixMs() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearTimestampUnixMs() => $_clearField(6);
+}
 
 class BackgroundTaskSummary extends $pb.GeneratedMessage {
   factory BackgroundTaskSummary({
@@ -35,6 +415,20 @@ class BackgroundTaskSummary extends $pb.GeneratedMessage {
     $core.String? viewportOwnerClientId,
     $fixnum.Int64? createdUnixMs,
     $fixnum.Int64? updatedUnixMs,
+    TaskCategory? category,
+    TaskLogFormat? logFormat,
+    TaskCapabilities? capabilities,
+    $core.String? sourceEngine,
+    $core.String? externalTaskId,
+    $core.String? toolCallId,
+    $core.String? subagentId,
+    $core.String? detectedLocalUrl,
+    TaskScheduleMeta? scheduleMeta,
+    $core.bool? hasExitCode_24,
+    $core.bool? logTruncated,
+    $fixnum.Int64? logSizeBytes,
+    $fixnum.Int64? finishedUnixMs,
+    $core.String? statusReason,
   }) {
     final result = BackgroundTaskSummary._();
     if (taskId != null) result.taskId = taskId;
@@ -52,6 +446,20 @@ class BackgroundTaskSummary extends $pb.GeneratedMessage {
       result.viewportOwnerClientId = viewportOwnerClientId;
     if (createdUnixMs != null) result.createdUnixMs = createdUnixMs;
     if (updatedUnixMs != null) result.updatedUnixMs = updatedUnixMs;
+    if (category != null) result.category = category;
+    if (logFormat != null) result.logFormat = logFormat;
+    if (capabilities != null) result.capabilities = capabilities;
+    if (sourceEngine != null) result.sourceEngine = sourceEngine;
+    if (externalTaskId != null) result.externalTaskId = externalTaskId;
+    if (toolCallId != null) result.toolCallId = toolCallId;
+    if (subagentId != null) result.subagentId = subagentId;
+    if (detectedLocalUrl != null) result.detectedLocalUrl = detectedLocalUrl;
+    if (scheduleMeta != null) result.scheduleMeta = scheduleMeta;
+    if (hasExitCode_24 != null) result.hasExitCode_24 = hasExitCode_24;
+    if (logTruncated != null) result.logTruncated = logTruncated;
+    if (logSizeBytes != null) result.logSizeBytes = logSizeBytes;
+    if (finishedUnixMs != null) result.finishedUnixMs = finishedUnixMs;
+    if (statusReason != null) result.statusReason = statusReason;
     return result;
   }
 
@@ -84,6 +492,26 @@ class BackgroundTaskSummary extends $pb.GeneratedMessage {
     ..aOS(12, _omitFieldNames ? '' : 'viewportOwnerClientId')
     ..aInt64(13, _omitFieldNames ? '' : 'createdUnixMs')
     ..aInt64(14, _omitFieldNames ? '' : 'updatedUnixMs')
+    ..aE<TaskCategory>(15, _omitFieldNames ? '' : 'category',
+        enumValues: TaskCategory.values)
+    ..aE<TaskLogFormat>(16, _omitFieldNames ? '' : 'logFormat',
+        enumValues: TaskLogFormat.values)
+    ..aOM<TaskCapabilities>(17, _omitFieldNames ? '' : 'capabilities',
+        subBuilder: TaskCapabilities.$_createMessage)
+    ..aOS(18, _omitFieldNames ? '' : 'sourceEngine')
+    ..aOS(19, _omitFieldNames ? '' : 'externalTaskId')
+    ..aOS(20, _omitFieldNames ? '' : 'toolCallId')
+    ..aOS(21, _omitFieldNames ? '' : 'subagentId')
+    ..aOS(22, _omitFieldNames ? '' : 'detectedLocalUrl')
+    ..aOM<TaskScheduleMeta>(23, _omitFieldNames ? '' : 'scheduleMeta',
+        subBuilder: TaskScheduleMeta.$_createMessage)
+    ..aOB(24, _omitFieldNames ? '' : 'hasExitCode')
+    ..aOB(25, _omitFieldNames ? '' : 'logTruncated')
+    ..a<$fixnum.Int64>(
+        26, _omitFieldNames ? '' : 'logSizeBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aInt64(27, _omitFieldNames ? '' : 'finishedUnixMs')
+    ..aOS(28, _omitFieldNames ? '' : 'statusReason')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -235,6 +663,136 @@ class BackgroundTaskSummary extends $pb.GeneratedMessage {
   $core.bool hasUpdatedUnixMs() => $_has(13);
   @$pb.TagNumber(14)
   void clearUpdatedUnixMs() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  TaskCategory get category => $_getN(14);
+  @$pb.TagNumber(15)
+  set category(TaskCategory value) => $_setField(15, value);
+  @$pb.TagNumber(15)
+  $core.bool hasCategory() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearCategory() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  TaskLogFormat get logFormat => $_getN(15);
+  @$pb.TagNumber(16)
+  set logFormat(TaskLogFormat value) => $_setField(16, value);
+  @$pb.TagNumber(16)
+  $core.bool hasLogFormat() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearLogFormat() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  TaskCapabilities get capabilities => $_getN(16);
+  @$pb.TagNumber(17)
+  set capabilities(TaskCapabilities value) => $_setField(17, value);
+  @$pb.TagNumber(17)
+  $core.bool hasCapabilities() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearCapabilities() => $_clearField(17);
+  @$pb.TagNumber(17)
+  TaskCapabilities ensureCapabilities() => $_ensure(16);
+
+  @$pb.TagNumber(18)
+  $core.String get sourceEngine => $_getSZ(17);
+  @$pb.TagNumber(18)
+  set sourceEngine($core.String value) => $_setString(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasSourceEngine() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearSourceEngine() => $_clearField(18);
+
+  @$pb.TagNumber(19)
+  $core.String get externalTaskId => $_getSZ(18);
+  @$pb.TagNumber(19)
+  set externalTaskId($core.String value) => $_setString(18, value);
+  @$pb.TagNumber(19)
+  $core.bool hasExternalTaskId() => $_has(18);
+  @$pb.TagNumber(19)
+  void clearExternalTaskId() => $_clearField(19);
+
+  @$pb.TagNumber(20)
+  $core.String get toolCallId => $_getSZ(19);
+  @$pb.TagNumber(20)
+  set toolCallId($core.String value) => $_setString(19, value);
+  @$pb.TagNumber(20)
+  $core.bool hasToolCallId() => $_has(19);
+  @$pb.TagNumber(20)
+  void clearToolCallId() => $_clearField(20);
+
+  @$pb.TagNumber(21)
+  $core.String get subagentId => $_getSZ(20);
+  @$pb.TagNumber(21)
+  set subagentId($core.String value) => $_setString(20, value);
+  @$pb.TagNumber(21)
+  $core.bool hasSubagentId() => $_has(20);
+  @$pb.TagNumber(21)
+  void clearSubagentId() => $_clearField(21);
+
+  @$pb.TagNumber(22)
+  $core.String get detectedLocalUrl => $_getSZ(21);
+  @$pb.TagNumber(22)
+  set detectedLocalUrl($core.String value) => $_setString(21, value);
+  @$pb.TagNumber(22)
+  $core.bool hasDetectedLocalUrl() => $_has(21);
+  @$pb.TagNumber(22)
+  void clearDetectedLocalUrl() => $_clearField(22);
+
+  @$pb.TagNumber(23)
+  TaskScheduleMeta get scheduleMeta => $_getN(22);
+  @$pb.TagNumber(23)
+  set scheduleMeta(TaskScheduleMeta value) => $_setField(23, value);
+  @$pb.TagNumber(23)
+  $core.bool hasScheduleMeta() => $_has(22);
+  @$pb.TagNumber(23)
+  void clearScheduleMeta() => $_clearField(23);
+  @$pb.TagNumber(23)
+  TaskScheduleMeta ensureScheduleMeta() => $_ensure(22);
+
+  @$pb.TagNumber(24)
+  $core.bool get hasExitCode_24 => $_getBF(23);
+  @$pb.TagNumber(24)
+  set hasExitCode_24($core.bool value) => $_setBool(23, value);
+  @$pb.TagNumber(24)
+  $core.bool hasHasExitCode_24() => $_has(23);
+  @$pb.TagNumber(24)
+  void clearHasExitCode_24() => $_clearField(24);
+
+  @$pb.TagNumber(25)
+  $core.bool get logTruncated => $_getBF(24);
+  @$pb.TagNumber(25)
+  set logTruncated($core.bool value) => $_setBool(24, value);
+  @$pb.TagNumber(25)
+  $core.bool hasLogTruncated() => $_has(24);
+  @$pb.TagNumber(25)
+  void clearLogTruncated() => $_clearField(25);
+
+  @$pb.TagNumber(26)
+  $fixnum.Int64 get logSizeBytes => $_getI64(25);
+  @$pb.TagNumber(26)
+  set logSizeBytes($fixnum.Int64 value) => $_setInt64(25, value);
+  @$pb.TagNumber(26)
+  $core.bool hasLogSizeBytes() => $_has(25);
+  @$pb.TagNumber(26)
+  void clearLogSizeBytes() => $_clearField(26);
+
+  @$pb.TagNumber(27)
+  $fixnum.Int64 get finishedUnixMs => $_getI64(26);
+  @$pb.TagNumber(27)
+  set finishedUnixMs($fixnum.Int64 value) => $_setInt64(26, value);
+  @$pb.TagNumber(27)
+  $core.bool hasFinishedUnixMs() => $_has(26);
+  @$pb.TagNumber(27)
+  void clearFinishedUnixMs() => $_clearField(27);
+
+  @$pb.TagNumber(28)
+  $core.String get statusReason => $_getSZ(27);
+  @$pb.TagNumber(28)
+  set statusReason($core.String value) => $_setString(27, value);
+  @$pb.TagNumber(28)
+  $core.bool hasStatusReason() => $_has(27);
+  @$pb.TagNumber(28)
+  void clearStatusReason() => $_clearField(28);
 }
 
 class CreateUserTerminalRequest extends $pb.GeneratedMessage {
@@ -416,11 +974,16 @@ class ListBackgroundTasksRequest extends $pb.GeneratedMessage {
     $core.String? sessionId,
     $core.String? workspaceRoot,
     $1.TaskScope? scope,
+    $core.bool? includeHistorical,
+    $core.bool? includeAutomations,
   }) {
     final result = ListBackgroundTasksRequest._();
     if (sessionId != null) result.sessionId = sessionId;
     if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
     if (scope != null) result.scope = scope;
+    if (includeHistorical != null) result.includeHistorical = includeHistorical;
+    if (includeAutomations != null)
+      result.includeAutomations = includeAutomations;
     return result;
   }
 
@@ -441,6 +1004,8 @@ class ListBackgroundTasksRequest extends $pb.GeneratedMessage {
     ..aOS(2, _omitFieldNames ? '' : 'workspaceRoot')
     ..aE<$1.TaskScope>(3, _omitFieldNames ? '' : 'scope',
         enumValues: $1.TaskScope.values)
+    ..aOB(4, _omitFieldNames ? '' : 'includeHistorical')
+    ..aOB(5, _omitFieldNames ? '' : 'includeAutomations')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -496,6 +1061,24 @@ class ListBackgroundTasksRequest extends $pb.GeneratedMessage {
   $core.bool hasScope() => $_has(2);
   @$pb.TagNumber(3)
   void clearScope() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get includeHistorical => $_getBF(3);
+  @$pb.TagNumber(4)
+  set includeHistorical($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasIncludeHistorical() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearIncludeHistorical() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get includeAutomations => $_getBF(4);
+  @$pb.TagNumber(5)
+  set includeAutomations($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasIncludeAutomations() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearIncludeAutomations() => $_clearField(5);
 }
 
 class ListBackgroundTasksResponse extends $pb.GeneratedMessage {
@@ -635,6 +1218,7 @@ enum BackgroundServerFrame_Event {
   taskStateChanged,
   viewportOwnerChanged,
   heartbeat,
+  taskTimelineEvent,
   notSet
 }
 
@@ -648,6 +1232,7 @@ class BackgroundServerFrame extends $pb.GeneratedMessage {
     TaskStateChangedEvent? taskStateChanged,
     ViewportOwnerChangedEvent? viewportOwnerChanged,
     BackgroundHeartbeatEvent? heartbeat,
+    TaskTimelineEvent? taskTimelineEvent,
   }) {
     final result = BackgroundServerFrame._();
     if (taskId != null) result.taskId = taskId;
@@ -659,6 +1244,7 @@ class BackgroundServerFrame extends $pb.GeneratedMessage {
     if (viewportOwnerChanged != null)
       result.viewportOwnerChanged = viewportOwnerChanged;
     if (heartbeat != null) result.heartbeat = heartbeat;
+    if (taskTimelineEvent != null) result.taskTimelineEvent = taskTimelineEvent;
     return result;
   }
 
@@ -678,13 +1264,14 @@ class BackgroundServerFrame extends $pb.GeneratedMessage {
     12: BackgroundServerFrame_Event.taskStateChanged,
     13: BackgroundServerFrame_Event.viewportOwnerChanged,
     14: BackgroundServerFrame_Event.heartbeat,
+    15: BackgroundServerFrame_Event.taskTimelineEvent,
     0: BackgroundServerFrame_Event.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'BackgroundServerFrame',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: BackgroundServerFrame.$_createMessage)
-    ..oo(0, [10, 11, 12, 13, 14])
+    ..oo(0, [10, 11, 12, 13, 14, 15])
     ..aOS(1, _omitFieldNames ? '' : 'taskId')
     ..a<$fixnum.Int64>(2, _omitFieldNames ? '' : 'offset', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
@@ -700,6 +1287,8 @@ class BackgroundServerFrame extends $pb.GeneratedMessage {
         subBuilder: ViewportOwnerChangedEvent.$_createMessage)
     ..aOM<BackgroundHeartbeatEvent>(14, _omitFieldNames ? '' : 'heartbeat',
         subBuilder: BackgroundHeartbeatEvent.$_createMessage)
+    ..aOM<TaskTimelineEvent>(15, _omitFieldNames ? '' : 'taskTimelineEvent',
+        subBuilder: TaskTimelineEvent.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -731,6 +1320,7 @@ class BackgroundServerFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(12)
   @$pb.TagNumber(13)
   @$pb.TagNumber(14)
+  @$pb.TagNumber(15)
   BackgroundServerFrame_Event whichEvent() =>
       _BackgroundServerFrame_EventByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(10)
@@ -738,6 +1328,7 @@ class BackgroundServerFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(12)
   @$pb.TagNumber(13)
   @$pb.TagNumber(14)
+  @$pb.TagNumber(15)
   void clearEvent() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -822,6 +1413,17 @@ class BackgroundServerFrame extends $pb.GeneratedMessage {
   void clearHeartbeat() => $_clearField(14);
   @$pb.TagNumber(14)
   BackgroundHeartbeatEvent ensureHeartbeat() => $_ensure(7);
+
+  @$pb.TagNumber(15)
+  TaskTimelineEvent get taskTimelineEvent => $_getN(8);
+  @$pb.TagNumber(15)
+  set taskTimelineEvent(TaskTimelineEvent value) => $_setField(15, value);
+  @$pb.TagNumber(15)
+  $core.bool hasTaskTimelineEvent() => $_has(8);
+  @$pb.TagNumber(15)
+  void clearTaskTimelineEvent() => $_clearField(15);
+  @$pb.TagNumber(15)
+  TaskTimelineEvent ensureTaskTimelineEvent() => $_ensure(8);
 }
 
 class PtyOutputEvent extends $pb.GeneratedMessage {
@@ -1696,6 +2298,406 @@ class ControlBackgroundResponse extends $pb.GeneratedMessage {
   void clearTask() => $_clearField(3);
   @$pb.TagNumber(3)
   BackgroundTaskSummary ensureTask() => $_ensure(2);
+}
+
+class GetBackgroundTaskHistoryRequest extends $pb.GeneratedMessage {
+  factory GetBackgroundTaskHistoryRequest({
+    $core.String? taskId,
+    $fixnum.Int64? tailBytes,
+    $fixnum.Int64? beforeOffset,
+    $fixnum.Int64? afterOffset,
+    $core.int? eventLimit,
+  }) {
+    final result = GetBackgroundTaskHistoryRequest._();
+    if (taskId != null) result.taskId = taskId;
+    if (tailBytes != null) result.tailBytes = tailBytes;
+    if (beforeOffset != null) result.beforeOffset = beforeOffset;
+    if (afterOffset != null) result.afterOffset = afterOffset;
+    if (eventLimit != null) result.eventLimit = eventLimit;
+    return result;
+  }
+
+  GetBackgroundTaskHistoryRequest._();
+
+  factory GetBackgroundTaskHistoryRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetBackgroundTaskHistoryRequest()..mergeFromBuffer(data, registry);
+  factory GetBackgroundTaskHistoryRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetBackgroundTaskHistoryRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetBackgroundTaskHistoryRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetBackgroundTaskHistoryRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'taskId')
+    ..a<$fixnum.Int64>(
+        2, _omitFieldNames ? '' : 'tailBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        3, _omitFieldNames ? '' : 'beforeOffset', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        4, _omitFieldNames ? '' : 'afterOffset', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aI(5, _omitFieldNames ? '' : 'eventLimit', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetBackgroundTaskHistoryRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetBackgroundTaskHistoryRequest copyWith(
+          void Function(GetBackgroundTaskHistoryRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as GetBackgroundTaskHistoryRequest))
+          as GetBackgroundTaskHistoryRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetBackgroundTaskHistoryRequest() / GetBackgroundTaskHistoryRequest.new instead')
+  static GetBackgroundTaskHistoryRequest create() =>
+      GetBackgroundTaskHistoryRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetBackgroundTaskHistoryRequest._();
+  @$core.override
+  GetBackgroundTaskHistoryRequest createEmptyInstance() =>
+      GetBackgroundTaskHistoryRequest._();
+  @$core.pragma('dart2js:noInline')
+  static GetBackgroundTaskHistoryRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetBackgroundTaskHistoryRequest>(
+          GetBackgroundTaskHistoryRequest.$_createMessage);
+  static GetBackgroundTaskHistoryRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get taskId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set taskId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTaskId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTaskId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get tailBytes => $_getI64(1);
+  @$pb.TagNumber(2)
+  set tailBytes($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTailBytes() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTailBytes() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get beforeOffset => $_getI64(2);
+  @$pb.TagNumber(3)
+  set beforeOffset($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasBeforeOffset() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearBeforeOffset() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get afterOffset => $_getI64(3);
+  @$pb.TagNumber(4)
+  set afterOffset($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAfterOffset() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAfterOffset() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get eventLimit => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set eventLimit($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasEventLimit() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearEventLimit() => $_clearField(5);
+}
+
+class GetBackgroundTaskHistoryResponse extends $pb.GeneratedMessage {
+  factory GetBackgroundTaskHistoryResponse({
+    BackgroundTaskSummary? task,
+    $core.List<$core.int>? logChunk,
+    $fixnum.Int64? startOffset,
+    $fixnum.Int64? endOffset,
+    $fixnum.Int64? earliestAvailableOffset,
+    $core.bool? hasMoreBefore,
+    $core.Iterable<TaskTimelineEvent>? events,
+  }) {
+    final result = GetBackgroundTaskHistoryResponse._();
+    if (task != null) result.task = task;
+    if (logChunk != null) result.logChunk = logChunk;
+    if (startOffset != null) result.startOffset = startOffset;
+    if (endOffset != null) result.endOffset = endOffset;
+    if (earliestAvailableOffset != null)
+      result.earliestAvailableOffset = earliestAvailableOffset;
+    if (hasMoreBefore != null) result.hasMoreBefore = hasMoreBefore;
+    if (events != null) result.events.addAll(events);
+    return result;
+  }
+
+  GetBackgroundTaskHistoryResponse._();
+
+  factory GetBackgroundTaskHistoryResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetBackgroundTaskHistoryResponse()..mergeFromBuffer(data, registry);
+  factory GetBackgroundTaskHistoryResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetBackgroundTaskHistoryResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetBackgroundTaskHistoryResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetBackgroundTaskHistoryResponse.$_createMessage)
+    ..aOM<BackgroundTaskSummary>(1, _omitFieldNames ? '' : 'task',
+        subBuilder: BackgroundTaskSummary.$_createMessage)
+    ..a<$core.List<$core.int>>(
+        2, _omitFieldNames ? '' : 'logChunk', $pb.PbFieldType.OY)
+    ..a<$fixnum.Int64>(
+        3, _omitFieldNames ? '' : 'startOffset', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        4, _omitFieldNames ? '' : 'endOffset', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(5, _omitFieldNames ? '' : 'earliestAvailableOffset',
+        $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOB(6, _omitFieldNames ? '' : 'hasMoreBefore')
+    ..pPM<TaskTimelineEvent>(7, _omitFieldNames ? '' : 'events',
+        subBuilder: TaskTimelineEvent.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetBackgroundTaskHistoryResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetBackgroundTaskHistoryResponse copyWith(
+          void Function(GetBackgroundTaskHistoryResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as GetBackgroundTaskHistoryResponse))
+          as GetBackgroundTaskHistoryResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetBackgroundTaskHistoryResponse() / GetBackgroundTaskHistoryResponse.new instead')
+  static GetBackgroundTaskHistoryResponse create() =>
+      GetBackgroundTaskHistoryResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetBackgroundTaskHistoryResponse._();
+  @$core.override
+  GetBackgroundTaskHistoryResponse createEmptyInstance() =>
+      GetBackgroundTaskHistoryResponse._();
+  @$core.pragma('dart2js:noInline')
+  static GetBackgroundTaskHistoryResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetBackgroundTaskHistoryResponse>(
+          GetBackgroundTaskHistoryResponse.$_createMessage);
+  static GetBackgroundTaskHistoryResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  BackgroundTaskSummary get task => $_getN(0);
+  @$pb.TagNumber(1)
+  set task(BackgroundTaskSummary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTask() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTask() => $_clearField(1);
+  @$pb.TagNumber(1)
+  BackgroundTaskSummary ensureTask() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $core.List<$core.int> get logChunk => $_getN(1);
+  @$pb.TagNumber(2)
+  set logChunk($core.List<$core.int> value) => $_setBytes(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLogChunk() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLogChunk() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get startOffset => $_getI64(2);
+  @$pb.TagNumber(3)
+  set startOffset($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasStartOffset() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearStartOffset() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get endOffset => $_getI64(3);
+  @$pb.TagNumber(4)
+  set endOffset($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasEndOffset() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearEndOffset() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $fixnum.Int64 get earliestAvailableOffset => $_getI64(4);
+  @$pb.TagNumber(5)
+  set earliestAvailableOffset($fixnum.Int64 value) => $_setInt64(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasEarliestAvailableOffset() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearEarliestAvailableOffset() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get hasMoreBefore => $_getBF(5);
+  @$pb.TagNumber(6)
+  set hasMoreBefore($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasHasMoreBefore() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearHasMoreBefore() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $pb.PbList<TaskTimelineEvent> get events => $_getList(6);
+}
+
+class DeleteBackgroundTaskHistoryRequest extends $pb.GeneratedMessage {
+  factory DeleteBackgroundTaskHistoryRequest({
+    $core.String? taskId,
+  }) {
+    final result = DeleteBackgroundTaskHistoryRequest._();
+    if (taskId != null) result.taskId = taskId;
+    return result;
+  }
+
+  DeleteBackgroundTaskHistoryRequest._();
+
+  factory DeleteBackgroundTaskHistoryRequest.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DeleteBackgroundTaskHistoryRequest()..mergeFromBuffer(data, registry);
+  factory DeleteBackgroundTaskHistoryRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DeleteBackgroundTaskHistoryRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DeleteBackgroundTaskHistoryRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DeleteBackgroundTaskHistoryRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'taskId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteBackgroundTaskHistoryRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteBackgroundTaskHistoryRequest copyWith(
+          void Function(DeleteBackgroundTaskHistoryRequest) updates) =>
+      super.copyWith((message) =>
+              updates(message as DeleteBackgroundTaskHistoryRequest))
+          as DeleteBackgroundTaskHistoryRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DeleteBackgroundTaskHistoryRequest() / DeleteBackgroundTaskHistoryRequest.new instead')
+  static DeleteBackgroundTaskHistoryRequest create() =>
+      DeleteBackgroundTaskHistoryRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      DeleteBackgroundTaskHistoryRequest._();
+  @$core.override
+  DeleteBackgroundTaskHistoryRequest createEmptyInstance() =>
+      DeleteBackgroundTaskHistoryRequest._();
+  @$core.pragma('dart2js:noInline')
+  static DeleteBackgroundTaskHistoryRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DeleteBackgroundTaskHistoryRequest>(
+          DeleteBackgroundTaskHistoryRequest.$_createMessage);
+  static DeleteBackgroundTaskHistoryRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get taskId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set taskId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTaskId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTaskId() => $_clearField(1);
+}
+
+class DeleteBackgroundTaskHistoryResponse extends $pb.GeneratedMessage {
+  factory DeleteBackgroundTaskHistoryResponse({
+    $core.bool? deleted,
+    $core.String? taskId,
+  }) {
+    final result = DeleteBackgroundTaskHistoryResponse._();
+    if (deleted != null) result.deleted = deleted;
+    if (taskId != null) result.taskId = taskId;
+    return result;
+  }
+
+  DeleteBackgroundTaskHistoryResponse._();
+
+  factory DeleteBackgroundTaskHistoryResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DeleteBackgroundTaskHistoryResponse()..mergeFromBuffer(data, registry);
+  factory DeleteBackgroundTaskHistoryResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DeleteBackgroundTaskHistoryResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DeleteBackgroundTaskHistoryResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DeleteBackgroundTaskHistoryResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'deleted')
+    ..aOS(2, _omitFieldNames ? '' : 'taskId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteBackgroundTaskHistoryResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DeleteBackgroundTaskHistoryResponse copyWith(
+          void Function(DeleteBackgroundTaskHistoryResponse) updates) =>
+      super.copyWith((message) =>
+              updates(message as DeleteBackgroundTaskHistoryResponse))
+          as DeleteBackgroundTaskHistoryResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DeleteBackgroundTaskHistoryResponse() / DeleteBackgroundTaskHistoryResponse.new instead')
+  static DeleteBackgroundTaskHistoryResponse create() =>
+      DeleteBackgroundTaskHistoryResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      DeleteBackgroundTaskHistoryResponse._();
+  @$core.override
+  DeleteBackgroundTaskHistoryResponse createEmptyInstance() =>
+      DeleteBackgroundTaskHistoryResponse._();
+  @$core.pragma('dart2js:noInline')
+  static DeleteBackgroundTaskHistoryResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
+              DeleteBackgroundTaskHistoryResponse>(
+          DeleteBackgroundTaskHistoryResponse.$_createMessage);
+  static DeleteBackgroundTaskHistoryResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get deleted => $_getBF(0);
+  @$pb.TagNumber(1)
+  set deleted($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasDeleted() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearDeleted() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get taskId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set taskId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTaskId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTaskId() => $_clearField(2);
 }
 
 const $core.bool _omitFieldNames =

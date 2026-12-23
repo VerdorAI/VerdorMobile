@@ -89,6 +89,20 @@ class WorkspaceServiceClient extends $grpc.Client {
     return $createUnaryCall(_$readSkillContent, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.ScanLocalSkillsResponse> scanLocalSkills(
+    $0.ScanLocalSkillsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$scanLocalSkills, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ImportSkillResponse> importSkill(
+    $0.ImportSkillRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$importSkill, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.ListCommandsResponse> listCommands(
     $0.ListCommandsRequest request, {
     $grpc.CallOptions? options,
@@ -126,6 +140,13 @@ class WorkspaceServiceClient extends $grpc.Client {
         options: options);
   }
 
+  $grpc.ResponseFuture<$0.SuggestCommitMessageResponse> suggestCommitMessage(
+    $0.SuggestCommitMessageRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$suggestCommitMessage, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.ListDirectoryResponse> listDirectory(
     $0.ListDirectoryRequest request, {
     $grpc.CallOptions? options,
@@ -140,6 +161,13 @@ class WorkspaceServiceClient extends $grpc.Client {
     return $createUnaryCall(_$readWorkspaceFile, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.WriteWorkspaceFileResponse> writeWorkspaceFile(
+    $0.WriteWorkspaceFileRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$writeWorkspaceFile, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.ReadExternalFileResponse> readExternalFile(
     $0.ReadExternalFileRequest request, {
     $grpc.CallOptions? options,
@@ -152,6 +180,27 @@ class WorkspaceServiceClient extends $grpc.Client {
     $grpc.CallOptions? options,
   }) {
     return $createUnaryCall(_$watchWorkspaceDirs, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ListGitCommitsResponse> listGitCommits(
+    $0.ListGitCommitsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listGitCommits, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.GetGitCommitDetailResponse> getGitCommitDetail(
+    $0.GetGitCommitDetailRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getGitCommitDetail, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.GetFileDiffResponse> getGitCommitFileDiff(
+    $0.GetGitCommitFileDiffRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getGitCommitFileDiff, request, options: options);
   }
 
   // method descriptors
@@ -196,6 +245,16 @@ class WorkspaceServiceClient extends $grpc.Client {
       '/verdor.core.v1.WorkspaceService/ReadSkillContent',
       ($0.ReadSkillContentRequest value) => value.writeToBuffer(),
       $0.ReadSkillContentResponse.fromBuffer);
+  static final _$scanLocalSkills =
+      $grpc.ClientMethod<$0.ScanLocalSkillsRequest, $0.ScanLocalSkillsResponse>(
+          '/verdor.core.v1.WorkspaceService/ScanLocalSkills',
+          ($0.ScanLocalSkillsRequest value) => value.writeToBuffer(),
+          $0.ScanLocalSkillsResponse.fromBuffer);
+  static final _$importSkill =
+      $grpc.ClientMethod<$0.ImportSkillRequest, $0.ImportSkillResponse>(
+          '/verdor.core.v1.WorkspaceService/ImportSkill',
+          ($0.ImportSkillRequest value) => value.writeToBuffer(),
+          $0.ImportSkillResponse.fromBuffer);
   static final _$listCommands =
       $grpc.ClientMethod<$0.ListCommandsRequest, $0.ListCommandsResponse>(
           '/verdor.core.v1.WorkspaceService/ListCommands',
@@ -221,6 +280,11 @@ class WorkspaceServiceClient extends $grpc.Client {
       '/verdor.core.v1.WorkspaceService/CommitWorkspaceChanges',
       ($0.CommitWorkspaceChangesRequest value) => value.writeToBuffer(),
       $0.CommitWorkspaceChangesResponse.fromBuffer);
+  static final _$suggestCommitMessage = $grpc.ClientMethod<
+          $0.SuggestCommitMessageRequest, $0.SuggestCommitMessageResponse>(
+      '/verdor.core.v1.WorkspaceService/SuggestCommitMessage',
+      ($0.SuggestCommitMessageRequest value) => value.writeToBuffer(),
+      $0.SuggestCommitMessageResponse.fromBuffer);
   static final _$listDirectory =
       $grpc.ClientMethod<$0.ListDirectoryRequest, $0.ListDirectoryResponse>(
           '/verdor.core.v1.WorkspaceService/ListDirectory',
@@ -231,6 +295,11 @@ class WorkspaceServiceClient extends $grpc.Client {
       '/verdor.core.v1.WorkspaceService/ReadWorkspaceFile',
       ($0.ReadWorkspaceFileRequest value) => value.writeToBuffer(),
       $0.ReadWorkspaceFileResponse.fromBuffer);
+  static final _$writeWorkspaceFile = $grpc.ClientMethod<
+          $0.WriteWorkspaceFileRequest, $0.WriteWorkspaceFileResponse>(
+      '/verdor.core.v1.WorkspaceService/WriteWorkspaceFile',
+      ($0.WriteWorkspaceFileRequest value) => value.writeToBuffer(),
+      $0.WriteWorkspaceFileResponse.fromBuffer);
   static final _$readExternalFile = $grpc.ClientMethod<
           $0.ReadExternalFileRequest, $0.ReadExternalFileResponse>(
       '/verdor.core.v1.WorkspaceService/ReadExternalFile',
@@ -241,6 +310,21 @@ class WorkspaceServiceClient extends $grpc.Client {
       '/verdor.core.v1.WorkspaceService/WatchWorkspaceDirs',
       ($0.WatchWorkspaceDirsRequest value) => value.writeToBuffer(),
       $0.WatchWorkspaceDirsResponse.fromBuffer);
+  static final _$listGitCommits =
+      $grpc.ClientMethod<$0.ListGitCommitsRequest, $0.ListGitCommitsResponse>(
+          '/verdor.core.v1.WorkspaceService/ListGitCommits',
+          ($0.ListGitCommitsRequest value) => value.writeToBuffer(),
+          $0.ListGitCommitsResponse.fromBuffer);
+  static final _$getGitCommitDetail = $grpc.ClientMethod<
+          $0.GetGitCommitDetailRequest, $0.GetGitCommitDetailResponse>(
+      '/verdor.core.v1.WorkspaceService/GetGitCommitDetail',
+      ($0.GetGitCommitDetailRequest value) => value.writeToBuffer(),
+      $0.GetGitCommitDetailResponse.fromBuffer);
+  static final _$getGitCommitFileDiff = $grpc.ClientMethod<
+          $0.GetGitCommitFileDiffRequest, $0.GetFileDiffResponse>(
+      '/verdor.core.v1.WorkspaceService/GetGitCommitFileDiff',
+      ($0.GetGitCommitFileDiffRequest value) => value.writeToBuffer(),
+      $0.GetFileDiffResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('verdor.core.v1.WorkspaceService')
@@ -318,6 +402,24 @@ abstract class WorkspaceServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.ReadSkillContentRequest.fromBuffer(value),
         ($0.ReadSkillContentResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ScanLocalSkillsRequest,
+            $0.ScanLocalSkillsResponse>(
+        'ScanLocalSkills',
+        scanLocalSkills_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ScanLocalSkillsRequest.fromBuffer(value),
+        ($0.ScanLocalSkillsResponse value) => value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.ImportSkillRequest, $0.ImportSkillResponse>(
+            'ImportSkill',
+            importSkill_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.ImportSkillRequest.fromBuffer(value),
+            ($0.ImportSkillResponse value) => value.writeToBuffer()));
     $addMethod(
         $grpc.ServiceMethod<$0.ListCommandsRequest, $0.ListCommandsResponse>(
             'ListCommands',
@@ -363,6 +465,15 @@ abstract class WorkspaceServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.CommitWorkspaceChangesRequest.fromBuffer(value),
         ($0.CommitWorkspaceChangesResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SuggestCommitMessageRequest,
+            $0.SuggestCommitMessageResponse>(
+        'SuggestCommitMessage',
+        suggestCommitMessage_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.SuggestCommitMessageRequest.fromBuffer(value),
+        ($0.SuggestCommitMessageResponse value) => value.writeToBuffer()));
     $addMethod(
         $grpc.ServiceMethod<$0.ListDirectoryRequest, $0.ListDirectoryResponse>(
             'ListDirectory',
@@ -381,6 +492,15 @@ abstract class WorkspaceServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.ReadWorkspaceFileRequest.fromBuffer(value),
         ($0.ReadWorkspaceFileResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.WriteWorkspaceFileRequest,
+            $0.WriteWorkspaceFileResponse>(
+        'WriteWorkspaceFile',
+        writeWorkspaceFile_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.WriteWorkspaceFileRequest.fromBuffer(value),
+        ($0.WriteWorkspaceFileResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.ReadExternalFileRequest,
             $0.ReadExternalFileResponse>(
         'ReadExternalFile',
@@ -399,6 +519,33 @@ abstract class WorkspaceServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.WatchWorkspaceDirsRequest.fromBuffer(value),
         ($0.WatchWorkspaceDirsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ListGitCommitsRequest,
+            $0.ListGitCommitsResponse>(
+        'ListGitCommits',
+        listGitCommits_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ListGitCommitsRequest.fromBuffer(value),
+        ($0.ListGitCommitsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GetGitCommitDetailRequest,
+            $0.GetGitCommitDetailResponse>(
+        'GetGitCommitDetail',
+        getGitCommitDetail_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.GetGitCommitDetailRequest.fromBuffer(value),
+        ($0.GetGitCommitDetailResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GetGitCommitFileDiffRequest,
+            $0.GetFileDiffResponse>(
+        'GetGitCommitFileDiff',
+        getGitCommitFileDiff_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.GetGitCommitFileDiffRequest.fromBuffer(value),
+        ($0.GetFileDiffResponse value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.CompleteMentionResponse> completeMention_Pre(
@@ -472,6 +619,23 @@ abstract class WorkspaceServiceBase extends $grpc.Service {
   $async.Future<$0.ReadSkillContentResponse> readSkillContent(
       $grpc.ServiceCall call, $0.ReadSkillContentRequest request);
 
+  $async.Future<$0.ScanLocalSkillsResponse> scanLocalSkills_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ScanLocalSkillsRequest> $request) async {
+    return scanLocalSkills($call, await $request);
+  }
+
+  $async.Future<$0.ScanLocalSkillsResponse> scanLocalSkills(
+      $grpc.ServiceCall call, $0.ScanLocalSkillsRequest request);
+
+  $async.Future<$0.ImportSkillResponse> importSkill_Pre($grpc.ServiceCall $call,
+      $async.Future<$0.ImportSkillRequest> $request) async {
+    return importSkill($call, await $request);
+  }
+
+  $async.Future<$0.ImportSkillResponse> importSkill(
+      $grpc.ServiceCall call, $0.ImportSkillRequest request);
+
   $async.Future<$0.ListCommandsResponse> listCommands_Pre(
       $grpc.ServiceCall $call,
       $async.Future<$0.ListCommandsRequest> $request) async {
@@ -516,6 +680,15 @@ abstract class WorkspaceServiceBase extends $grpc.Service {
   $async.Future<$0.CommitWorkspaceChangesResponse> commitWorkspaceChanges(
       $grpc.ServiceCall call, $0.CommitWorkspaceChangesRequest request);
 
+  $async.Future<$0.SuggestCommitMessageResponse> suggestCommitMessage_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.SuggestCommitMessageRequest> $request) async {
+    return suggestCommitMessage($call, await $request);
+  }
+
+  $async.Future<$0.SuggestCommitMessageResponse> suggestCommitMessage(
+      $grpc.ServiceCall call, $0.SuggestCommitMessageRequest request);
+
   $async.Future<$0.ListDirectoryResponse> listDirectory_Pre(
       $grpc.ServiceCall $call,
       $async.Future<$0.ListDirectoryRequest> $request) async {
@@ -534,6 +707,15 @@ abstract class WorkspaceServiceBase extends $grpc.Service {
   $async.Future<$0.ReadWorkspaceFileResponse> readWorkspaceFile(
       $grpc.ServiceCall call, $0.ReadWorkspaceFileRequest request);
 
+  $async.Future<$0.WriteWorkspaceFileResponse> writeWorkspaceFile_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.WriteWorkspaceFileRequest> $request) async {
+    return writeWorkspaceFile($call, await $request);
+  }
+
+  $async.Future<$0.WriteWorkspaceFileResponse> writeWorkspaceFile(
+      $grpc.ServiceCall call, $0.WriteWorkspaceFileRequest request);
+
   $async.Future<$0.ReadExternalFileResponse> readExternalFile_Pre(
       $grpc.ServiceCall $call,
       $async.Future<$0.ReadExternalFileRequest> $request) async {
@@ -551,4 +733,31 @@ abstract class WorkspaceServiceBase extends $grpc.Service {
 
   $async.Future<$0.WatchWorkspaceDirsResponse> watchWorkspaceDirs(
       $grpc.ServiceCall call, $0.WatchWorkspaceDirsRequest request);
+
+  $async.Future<$0.ListGitCommitsResponse> listGitCommits_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ListGitCommitsRequest> $request) async {
+    return listGitCommits($call, await $request);
+  }
+
+  $async.Future<$0.ListGitCommitsResponse> listGitCommits(
+      $grpc.ServiceCall call, $0.ListGitCommitsRequest request);
+
+  $async.Future<$0.GetGitCommitDetailResponse> getGitCommitDetail_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.GetGitCommitDetailRequest> $request) async {
+    return getGitCommitDetail($call, await $request);
+  }
+
+  $async.Future<$0.GetGitCommitDetailResponse> getGitCommitDetail(
+      $grpc.ServiceCall call, $0.GetGitCommitDetailRequest request);
+
+  $async.Future<$0.GetFileDiffResponse> getGitCommitFileDiff_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.GetGitCommitFileDiffRequest> $request) async {
+    return getGitCommitFileDiff($call, await $request);
+  }
+
+  $async.Future<$0.GetFileDiffResponse> getGitCommitFileDiff(
+      $grpc.ServiceCall call, $0.GetGitCommitFileDiffRequest request);
 }

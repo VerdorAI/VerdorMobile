@@ -1595,6 +1595,17 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           case noticev1.NoticeFrame_Payload.projectTopologyChanged:
           case noticev1.NoticeFrame_Payload.subSessionChanged:
           case noticev1.NoticeFrame_Payload.daemonUpdate:
+          case noticev1.NoticeFrame_Payload.quotaThreshold:
+          case noticev1.NoticeFrame_Payload.noticeGap:
+          case noticev1.NoticeFrame_Payload.configChanged:
+          case noticev1.NoticeFrame_Payload.harnessCatalogChanged:
+          case noticev1.NoticeFrame_Payload.repoLibraryChanged:
+          case noticev1.NoticeFrame_Payload.browserControlState:
+          case noticev1.NoticeFrame_Payload.pluginActionApproval:
+          case noticev1.NoticeFrame_Payload.computerControlState:
+          case noticev1.NoticeFrame_Payload.sessionRightSideChanged:
+          case noticev1.NoticeFrame_Payload.automationChanged:
+          case noticev1.NoticeFrame_Payload.artifactChanged:
           case noticev1.NoticeFrame_Payload.notSet:
             break;
         }
@@ -1772,6 +1783,12 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       case sessionv1.SessionServerFrame_Event.compactionUpdated:
       case sessionv1.SessionServerFrame_Event.availableCommandsUpdated:
       case sessionv1.SessionServerFrame_Event.sessionRedone:
+      case sessionv1.SessionServerFrame_Event.controlChanged:
+      case sessionv1.SessionServerFrame_Event.continuationUpdated:
+      case sessionv1.SessionServerFrame_Event.continuationCommitted:
+      case sessionv1.SessionServerFrame_Event.approvalExecutionChanged:
+      case sessionv1.SessionServerFrame_Event.runtimeStateChanged:
+      case sessionv1.SessionServerFrame_Event.backgroundTaskUpdated:
       case sessionv1.SessionServerFrame_Event.notSet:
         break;
     }

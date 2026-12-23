@@ -126,6 +126,9 @@ class PluginRuntimeKind extends $pb.ProtobufEnum {
   static const PluginRuntimeKind PLUGIN_RUNTIME_KIND_ASSETS =
       PluginRuntimeKind._(
           4, _omitEnumNames ? '' : 'PLUGIN_RUNTIME_KIND_ASSETS');
+  static const PluginRuntimeKind PLUGIN_RUNTIME_KIND_BUILTIN =
+      PluginRuntimeKind._(
+          5, _omitEnumNames ? '' : 'PLUGIN_RUNTIME_KIND_BUILTIN');
 
   static const $core.List<PluginRuntimeKind> values = <PluginRuntimeKind>[
     PLUGIN_RUNTIME_KIND_UNSPECIFIED,
@@ -133,10 +136,11 @@ class PluginRuntimeKind extends $pb.ProtobufEnum {
     PLUGIN_RUNTIME_KIND_WASM,
     PLUGIN_RUNTIME_KIND_MCP,
     PLUGIN_RUNTIME_KIND_ASSETS,
+    PLUGIN_RUNTIME_KIND_BUILTIN,
   ];
 
   static final $core.List<PluginRuntimeKind?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 4);
+      $pb.ProtobufEnum.$_initByValueList(values, 5);
   static PluginRuntimeKind? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
@@ -308,6 +312,44 @@ class ImportCompatibilityStatus extends $pb.ProtobufEnum {
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
   const ImportCompatibilityStatus._(super.value, super.name);
+}
+
+class PluginActionApprovalState extends $pb.ProtobufEnum {
+  static const PluginActionApprovalState
+      PLUGIN_ACTION_APPROVAL_STATE_UNSPECIFIED = PluginActionApprovalState._(
+          0, _omitEnumNames ? '' : 'PLUGIN_ACTION_APPROVAL_STATE_UNSPECIFIED');
+  static const PluginActionApprovalState PLUGIN_ACTION_APPROVAL_STATE_PENDING =
+      PluginActionApprovalState._(
+          1, _omitEnumNames ? '' : 'PLUGIN_ACTION_APPROVAL_STATE_PENDING');
+  static const PluginActionApprovalState PLUGIN_ACTION_APPROVAL_STATE_APPROVED =
+      PluginActionApprovalState._(
+          2, _omitEnumNames ? '' : 'PLUGIN_ACTION_APPROVAL_STATE_APPROVED');
+  static const PluginActionApprovalState PLUGIN_ACTION_APPROVAL_STATE_DENIED =
+      PluginActionApprovalState._(
+          3, _omitEnumNames ? '' : 'PLUGIN_ACTION_APPROVAL_STATE_DENIED');
+  static const PluginActionApprovalState PLUGIN_ACTION_APPROVAL_STATE_EXPIRED =
+      PluginActionApprovalState._(
+          4, _omitEnumNames ? '' : 'PLUGIN_ACTION_APPROVAL_STATE_EXPIRED');
+  static const PluginActionApprovalState PLUGIN_ACTION_APPROVAL_STATE_REVOKED =
+      PluginActionApprovalState._(
+          5, _omitEnumNames ? '' : 'PLUGIN_ACTION_APPROVAL_STATE_REVOKED');
+
+  static const $core.List<PluginActionApprovalState> values =
+      <PluginActionApprovalState>[
+    PLUGIN_ACTION_APPROVAL_STATE_UNSPECIFIED,
+    PLUGIN_ACTION_APPROVAL_STATE_PENDING,
+    PLUGIN_ACTION_APPROVAL_STATE_APPROVED,
+    PLUGIN_ACTION_APPROVAL_STATE_DENIED,
+    PLUGIN_ACTION_APPROVAL_STATE_EXPIRED,
+    PLUGIN_ACTION_APPROVAL_STATE_REVOKED,
+  ];
+
+  static final $core.List<PluginActionApprovalState?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 5);
+  static PluginActionApprovalState? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const PluginActionApprovalState._(super.value, super.name);
 }
 
 const $core.bool _omitEnumNames =

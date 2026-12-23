@@ -20,7 +20,8 @@ import 'background.pb.dart' as $0;
 
 export 'background.pb.dart';
 
-/// BackgroundService manages workspace user interactive PTYs and session-scoped background tasks.
+/// BackgroundService manages workspace user interactive PTYs, session-scoped background tasks,
+/// ACP hosted read-only terminals, external observed async tasks/schedules, and historical logs.
 @$pb.GrpcServiceName('verdor.core.v1.BackgroundService')
 class BackgroundServiceClient extends $grpc.Client {
   /// The hostname for this service.
@@ -64,6 +65,24 @@ class BackgroundServiceClient extends $grpc.Client {
     return $createUnaryCall(_$controlBackground, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.GetBackgroundTaskHistoryResponse>
+      getBackgroundTaskHistory(
+    $0.GetBackgroundTaskHistoryRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getBackgroundTaskHistory, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.DeleteBackgroundTaskHistoryResponse>
+      deleteBackgroundTaskHistory(
+    $0.DeleteBackgroundTaskHistoryRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$deleteBackgroundTaskHistory, request,
+        options: options);
+  }
+
   // method descriptors
 
   static final _$createUserTerminal = $grpc.ClientMethod<
@@ -86,6 +105,18 @@ class BackgroundServiceClient extends $grpc.Client {
       '/verdor.core.v1.BackgroundService/ControlBackground',
       ($0.ControlBackgroundRequest value) => value.writeToBuffer(),
       $0.ControlBackgroundResponse.fromBuffer);
+  static final _$getBackgroundTaskHistory = $grpc.ClientMethod<
+          $0.GetBackgroundTaskHistoryRequest,
+          $0.GetBackgroundTaskHistoryResponse>(
+      '/verdor.core.v1.BackgroundService/GetBackgroundTaskHistory',
+      ($0.GetBackgroundTaskHistoryRequest value) => value.writeToBuffer(),
+      $0.GetBackgroundTaskHistoryResponse.fromBuffer);
+  static final _$deleteBackgroundTaskHistory = $grpc.ClientMethod<
+          $0.DeleteBackgroundTaskHistoryRequest,
+          $0.DeleteBackgroundTaskHistoryResponse>(
+      '/verdor.core.v1.BackgroundService/DeleteBackgroundTaskHistory',
+      ($0.DeleteBackgroundTaskHistoryRequest value) => value.writeToBuffer(),
+      $0.DeleteBackgroundTaskHistoryResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('verdor.core.v1.BackgroundService')
@@ -129,6 +160,25 @@ abstract class BackgroundServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.ControlBackgroundRequest.fromBuffer(value),
         ($0.ControlBackgroundResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GetBackgroundTaskHistoryRequest,
+            $0.GetBackgroundTaskHistoryResponse>(
+        'GetBackgroundTaskHistory',
+        getBackgroundTaskHistory_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.GetBackgroundTaskHistoryRequest.fromBuffer(value),
+        ($0.GetBackgroundTaskHistoryResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.DeleteBackgroundTaskHistoryRequest,
+            $0.DeleteBackgroundTaskHistoryResponse>(
+        'DeleteBackgroundTaskHistory',
+        deleteBackgroundTaskHistory_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.DeleteBackgroundTaskHistoryRequest.fromBuffer(value),
+        ($0.DeleteBackgroundTaskHistoryResponse value) =>
+            value.writeToBuffer()));
   }
 
   $async.Future<$0.CreateUserTerminalResponse> createUserTerminal_Pre(
@@ -166,4 +216,23 @@ abstract class BackgroundServiceBase extends $grpc.Service {
 
   $async.Future<$0.ControlBackgroundResponse> controlBackground(
       $grpc.ServiceCall call, $0.ControlBackgroundRequest request);
+
+  $async.Future<$0.GetBackgroundTaskHistoryResponse>
+      getBackgroundTaskHistory_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.GetBackgroundTaskHistoryRequest> $request) async {
+    return getBackgroundTaskHistory($call, await $request);
+  }
+
+  $async.Future<$0.GetBackgroundTaskHistoryResponse> getBackgroundTaskHistory(
+      $grpc.ServiceCall call, $0.GetBackgroundTaskHistoryRequest request);
+
+  $async.Future<$0.DeleteBackgroundTaskHistoryResponse>
+      deleteBackgroundTaskHistory_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.DeleteBackgroundTaskHistoryRequest> $request) async {
+    return deleteBackgroundTaskHistory($call, await $request);
+  }
+
+  $async.Future<$0.DeleteBackgroundTaskHistoryResponse>
+      deleteBackgroundTaskHistory($grpc.ServiceCall call,
+          $0.DeleteBackgroundTaskHistoryRequest request);
 }

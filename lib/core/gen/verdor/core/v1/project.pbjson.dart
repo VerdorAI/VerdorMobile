@@ -41,6 +41,8 @@ const WorkspacePreset$json = {
     {'1': 'revision', '3': 4, '4': 1, '5': 4, '10': 'revision'},
     {'1': 'created_unix_ms', '3': 5, '4': 1, '5': 3, '10': 'createdUnixMs'},
     {'1': 'updated_unix_ms', '3': 6, '4': 1, '5': 3, '10': 'updatedUnixMs'},
+    {'1': 'description', '3': 7, '4': 1, '5': 9, '10': 'description'},
+    {'1': 'pinned', '3': 8, '4': 1, '5': 8, '10': 'pinned'},
   ],
 };
 
@@ -49,7 +51,8 @@ final $typed_data.Uint8List workspacePresetDescriptor = $convert.base64Decode(
     'Cg9Xb3Jrc3BhY2VQcmVzZXQSIQoMd29ya3NwYWNlX2lkGAEgASgJUgt3b3Jrc3BhY2VJZBISCg'
     'RuYW1lGAIgASgJUgRuYW1lEhkKCHJlcG9faWRzGAMgAygJUgdyZXBvSWRzEhoKCHJldmlzaW9u'
     'GAQgASgEUghyZXZpc2lvbhImCg9jcmVhdGVkX3VuaXhfbXMYBSABKANSDWNyZWF0ZWRVbml4TX'
-    'MSJgoPdXBkYXRlZF91bml4X21zGAYgASgDUg11cGRhdGVkVW5peE1z');
+    'MSJgoPdXBkYXRlZF91bml4X21zGAYgASgDUg11cGRhdGVkVW5peE1zEiAKC2Rlc2NyaXB0aW9u'
+    'GAcgASgJUgtkZXNjcmlwdGlvbhIWCgZwaW5uZWQYCCABKAhSBnBpbm5lZA==');
 
 @$core.Deprecated('Use listWorkspacePresetsRequestDescriptor instead')
 const ListWorkspacePresetsRequest$json = {
@@ -95,15 +98,17 @@ const SaveWorkspacePresetRequest$json = {
     },
     {'1': 'name', '3': 3, '4': 1, '5': 9, '10': 'name'},
     {'1': 'repo_ids', '3': 4, '4': 3, '5': 9, '10': 'repoIds'},
+    {'1': 'description', '3': 5, '4': 1, '5': 9, '10': 'description'},
+    {'1': 'pinned', '3': 6, '4': 1, '5': 8, '10': 'pinned'},
   ],
 };
 
 /// Descriptor for `SaveWorkspacePresetRequest`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List saveWorkspacePresetRequestDescriptor =
-    $convert.base64Decode(
-        'ChpTYXZlV29ya3NwYWNlUHJlc2V0UmVxdWVzdBIhCgx3b3Jrc3BhY2VfaWQYASABKAlSC3dvcm'
-        'tzcGFjZUlkEisKEWV4cGVjdGVkX3JldmlzaW9uGAIgASgEUhBleHBlY3RlZFJldmlzaW9uEhIK'
-        'BG5hbWUYAyABKAlSBG5hbWUSGQoIcmVwb19pZHMYBCADKAlSB3JlcG9JZHM=');
+final $typed_data.Uint8List saveWorkspacePresetRequestDescriptor = $convert.base64Decode(
+    'ChpTYXZlV29ya3NwYWNlUHJlc2V0UmVxdWVzdBIhCgx3b3Jrc3BhY2VfaWQYASABKAlSC3dvcm'
+    'tzcGFjZUlkEisKEWV4cGVjdGVkX3JldmlzaW9uGAIgASgEUhBleHBlY3RlZFJldmlzaW9uEhIK'
+    'BG5hbWUYAyABKAlSBG5hbWUSGQoIcmVwb19pZHMYBCADKAlSB3JlcG9JZHMSIAoLZGVzY3JpcH'
+    'Rpb24YBSABKAlSC2Rlc2NyaXB0aW9uEhYKBnBpbm5lZBgGIAEoCFIGcGlubmVk');
 
 @$core.Deprecated('Use saveWorkspacePresetResponseDescriptor instead')
 const SaveWorkspacePresetResponse$json = {
@@ -215,6 +220,41 @@ final $typed_data.Uint8List addWorkspaceToSessionResponseDescriptor = $convert.b
     'KAlSDGFkZGVkUmVwb0lkcxIqChFleGlzdGluZ19yZXBvX2lkcxgDIAMoCVIPZXhpc3RpbmdSZX'
     'BvSWRz');
 
+@$core.Deprecated('Use repoGitMetaDescriptor instead')
+const RepoGitMeta$json = {
+  '1': 'RepoGitMeta',
+  '2': [
+    {'1': 'is_git_repo', '3': 1, '4': 1, '5': 8, '10': 'isGitRepo'},
+    {'1': 'host_kind', '3': 2, '4': 1, '5': 9, '10': 'hostKind'},
+    {'1': 'remote_owner', '3': 3, '4': 1, '5': 9, '10': 'remoteOwner'},
+    {'1': 'remote_repo', '3': 4, '4': 1, '5': 9, '10': 'remoteRepo'},
+    {'1': 'remote_web_url', '3': 5, '4': 1, '5': 9, '10': 'remoteWebUrl'},
+    {'1': 'current_branch', '3': 6, '4': 1, '5': 9, '10': 'currentBranch'},
+  ],
+};
+
+/// Descriptor for `RepoGitMeta`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List repoGitMetaDescriptor = $convert.base64Decode(
+    'CgtSZXBvR2l0TWV0YRIeCgtpc19naXRfcmVwbxgBIAEoCFIJaXNHaXRSZXBvEhsKCWhvc3Rfa2'
+    'luZBgCIAEoCVIIaG9zdEtpbmQSIQoMcmVtb3RlX293bmVyGAMgASgJUgtyZW1vdGVPd25lchIf'
+    'CgtyZW1vdGVfcmVwbxgEIAEoCVIKcmVtb3RlUmVwbxIkCg5yZW1vdGVfd2ViX3VybBgFIAEoCV'
+    'IMcmVtb3RlV2ViVXJsEiUKDmN1cnJlbnRfYnJhbmNoGAYgASgJUg1jdXJyZW50QnJhbmNo');
+
+@$core.Deprecated('Use repoContextFileDescriptor instead')
+const RepoContextFile$json = {
+  '1': 'RepoContextFile',
+  '2': [
+    {'1': 'name', '3': 1, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'path', '3': 2, '4': 1, '5': 9, '10': 'path'},
+    {'1': 'size_bytes', '3': 3, '4': 1, '5': 3, '10': 'sizeBytes'},
+  ],
+};
+
+/// Descriptor for `RepoContextFile`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List repoContextFileDescriptor = $convert.base64Decode(
+    'Cg9SZXBvQ29udGV4dEZpbGUSEgoEbmFtZRgBIAEoCVIEbmFtZRISCgRwYXRoGAIgASgJUgRwYX'
+    'RoEh0KCnNpemVfYnl0ZXMYAyABKANSCXNpemVCeXRlcw==');
+
 @$core.Deprecated('Use registeredRepoDescriptor instead')
 const RegisteredRepo$json = {
   '1': 'RegisteredRepo',
@@ -227,6 +267,16 @@ const RegisteredRepo$json = {
     {'1': 'created_unix_ms', '3': 6, '4': 1, '5': 3, '10': 'createdUnixMs'},
     {'1': 'updated_unix_ms', '3': 7, '4': 1, '5': 3, '10': 'updatedUnixMs'},
     {'1': 'revision', '3': 8, '4': 1, '5': 4, '10': 'revision'},
+    {
+      '1': 'git_meta',
+      '3': 9,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.RepoGitMeta',
+      '10': 'gitMeta'
+    },
+    {'1': 'icon_data_url', '3': 10, '4': 1, '5': 9, '10': 'iconDataUrl'},
+    {'1': 'icon_source', '3': 11, '4': 1, '5': 9, '10': 'iconSource'},
   ],
 };
 
@@ -237,7 +287,56 @@ final $typed_data.Uint8List registeredRepoDescriptor = $convert.base64Decode(
     'b290UGF0aBIgCgtkZXNjcmlwdGlvbhgEIAEoCVILZGVzY3JpcHRpb24SEgoEdGFncxgFIAMoCV'
     'IEdGFncxImCg9jcmVhdGVkX3VuaXhfbXMYBiABKANSDWNyZWF0ZWRVbml4TXMSJgoPdXBkYXRl'
     'ZF91bml4X21zGAcgASgDUg11cGRhdGVkVW5peE1zEhoKCHJldmlzaW9uGAggASgEUghyZXZpc2'
-    'lvbg==');
+    'lvbhI2CghnaXRfbWV0YRgJIAEoCzIbLnZlcmRvci5jb3JlLnYxLlJlcG9HaXRNZXRhUgdnaXRN'
+    'ZXRhEiIKDWljb25fZGF0YV91cmwYCiABKAlSC2ljb25EYXRhVXJsEh8KC2ljb25fc291cmNlGA'
+    'sgASgJUgppY29uU291cmNl');
+
+@$core.Deprecated('Use inspectRegisteredRepoRequestDescriptor instead')
+const InspectRegisteredRepoRequest$json = {
+  '1': 'InspectRegisteredRepoRequest',
+  '2': [
+    {'1': 'repo_id', '3': 1, '4': 1, '5': 9, '10': 'repoId'},
+    {'1': 'refresh_icon', '3': 2, '4': 1, '5': 8, '10': 'refreshIcon'},
+  ],
+};
+
+/// Descriptor for `InspectRegisteredRepoRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List inspectRegisteredRepoRequestDescriptor =
+    $convert.base64Decode(
+        'ChxJbnNwZWN0UmVnaXN0ZXJlZFJlcG9SZXF1ZXN0EhcKB3JlcG9faWQYASABKAlSBnJlcG9JZB'
+        'IhCgxyZWZyZXNoX2ljb24YAiABKAhSC3JlZnJlc2hJY29u');
+
+@$core.Deprecated('Use inspectRegisteredRepoResponseDescriptor instead')
+const InspectRegisteredRepoResponse$json = {
+  '1': 'InspectRegisteredRepoResponse',
+  '2': [
+    {
+      '1': 'repo',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.RegisteredRepo',
+      '10': 'repo'
+    },
+    {'1': 'path_exists', '3': 2, '4': 1, '5': 8, '10': 'pathExists'},
+    {
+      '1': 'rule_files',
+      '3': 3,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.RepoContextFile',
+      '10': 'ruleFiles'
+    },
+    {'1': 'project_skills', '3': 4, '4': 3, '5': 9, '10': 'projectSkills'},
+  ],
+};
+
+/// Descriptor for `InspectRegisteredRepoResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List inspectRegisteredRepoResponseDescriptor = $convert.base64Decode(
+    'Ch1JbnNwZWN0UmVnaXN0ZXJlZFJlcG9SZXNwb25zZRIyCgRyZXBvGAEgASgLMh4udmVyZG9yLm'
+    'NvcmUudjEuUmVnaXN0ZXJlZFJlcG9SBHJlcG8SHwoLcGF0aF9leGlzdHMYAiABKAhSCnBhdGhF'
+    'eGlzdHMSPgoKcnVsZV9maWxlcxgDIAMoCzIfLnZlcmRvci5jb3JlLnYxLlJlcG9Db250ZXh0Rm'
+    'lsZVIJcnVsZUZpbGVzEiUKDnByb2plY3Rfc2tpbGxzGAQgAygJUg1wcm9qZWN0U2tpbGxz');
 
 @$core.Deprecated('Use projectMountDescriptor instead')
 const ProjectMount$json = {
@@ -914,3 +1013,39 @@ final $typed_data.Uint8List translateProjectPathsResponseDescriptor =
     $convert.base64Decode(
         'Ch1UcmFuc2xhdGVQcm9qZWN0UGF0aHNSZXNwb25zZRI9CgdlbnRyaWVzGAEgAygLMiMudmVyZG'
         '9yLmNvcmUudjEuVHJhbnNsYXRlZFBhdGhFbnRyeVIHZW50cmllcw==');
+
+@$core.Deprecated('Use suggestRepoDescriptionRequestDescriptor instead')
+const SuggestRepoDescriptionRequest$json = {
+  '1': 'SuggestRepoDescriptionRequest',
+  '2': [
+    {'1': 'repo_id', '3': 1, '4': 1, '5': 9, '10': 'repoId'},
+  ],
+};
+
+/// Descriptor for `SuggestRepoDescriptionRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List suggestRepoDescriptionRequestDescriptor =
+    $convert.base64Decode(
+        'Ch1TdWdnZXN0UmVwb0Rlc2NyaXB0aW9uUmVxdWVzdBIXCgdyZXBvX2lkGAEgASgJUgZyZXBvSW'
+        'Q=');
+
+@$core.Deprecated('Use suggestRepoDescriptionResponseDescriptor instead')
+const SuggestRepoDescriptionResponse$json = {
+  '1': 'SuggestRepoDescriptionResponse',
+  '2': [
+    {
+      '1': 'suggested_description',
+      '3': 1,
+      '4': 1,
+      '5': 9,
+      '10': 'suggestedDescription'
+    },
+    {'1': 'revision', '3': 2, '4': 1, '5': 4, '10': 'revision'},
+  ],
+};
+
+/// Descriptor for `SuggestRepoDescriptionResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List suggestRepoDescriptionResponseDescriptor =
+    $convert.base64Decode(
+        'Ch5TdWdnZXN0UmVwb0Rlc2NyaXB0aW9uUmVzcG9uc2USMwoVc3VnZ2VzdGVkX2Rlc2NyaXB0aW'
+        '9uGAEgASgJUhRzdWdnZXN0ZWREZXNjcmlwdGlvbhIaCghyZXZpc2lvbhgCIAEoBFIIcmV2aXNp'
+        'b24=');
