@@ -5,7 +5,7 @@ library;
 
 import 'package:flutter/widgets.dart';
 import 'package:verdor_mobile/domain/sdui/sdui_models.dart';
-import 'package:verdor_mobile/ui/theme/native_tokens.dart';
+import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
 /// 声明式扩展卡片渲染组件。
 class SduiCardRenderer extends StatefulWidget {
@@ -17,7 +17,7 @@ class SduiCardRenderer extends StatefulWidget {
   });
 
   /// 当前主题令牌。
-  final NativeTokens tokens;
+  final PaperInkTokens tokens;
 
   /// 声明式卡片数据模型。
   final SduiCardModel card;

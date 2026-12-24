@@ -3,7 +3,7 @@ library;
 
 import 'package:flutter/widgets.dart';
 import 'package:verdor_mobile/domain/sdui/sdui_models.dart';
-import 'package:verdor_mobile/ui/theme/native_tokens.dart';
+import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
 /// 三模态工作区与对话回退确认卡片。
 class RollbackSelectorRenderer extends StatefulWidget {
@@ -15,7 +15,7 @@ class RollbackSelectorRenderer extends StatefulWidget {
   });
 
   /// 当前主题令牌。
-  final NativeTokens tokens;
+  final PaperInkTokens tokens;
 
   /// 用户点击「确认回退」时的回调。
   final ValueChanged<RollbackMode>? onConfirm;

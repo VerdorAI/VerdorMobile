@@ -41,9 +41,7 @@
             ],
             "uris": [
               {
-                "scheme": "verdor",
-                "host": "oauth",
-                "path": "/callback"
+                "scheme": "verdor"
               }
             ]
           }

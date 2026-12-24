@@ -1,14 +1,15 @@
 /// 跨端统一流式 Markdown 与代码块渲染器（纯 `widgets.dart`，零 WebView）。
 ///
 /// 依据 `design/0018` 与 `design/0023`：
-/// - 正文无气泡直接流淌于画布，提供清晰层级标题、列表、加粗与行内代码/文件芯片；
-/// - 围栏代码块内置语言标题栏与「复制 / 已复制」即时剪贴板反馈；
-/// - 表格支持移动端流畅横向滚动，杜绝窄屏挤压换行错乱。
+/// - 正文无气泡直接流淌于纸墨轩画布，支持层级标题、列表、加粗、行内代码与可点击青金石文件芯片；
+/// - 围栏代码块采用 `MobileRadii.card` 圆角与「复制 / 已复制」即时剪贴板反馈；
+/// - 表格支持移动端流畅横向滚动，杜绝窄屏挤压错乱。
 library;
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:verdor_mobile/ui/theme/native_tokens.dart';
+import 'package:verdor_mobile/ui/icons/verdor_icons.dart';
+import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
 /// 无气泡流式 Markdown 内容渲染组件。
 class MarkdownRenderer extends StatelessWidget {
@@ -17,20 +18,24 @@ class MarkdownRenderer extends StatelessWidget {
     super.key,
     required this.tokens,
     required this.markdown,
+    this.onTapFileChip,
   });
 
   /// 当前主题令牌。
-  final NativeTokens tokens;
+  final PaperInkTokens tokens;
 
   /// 待渲染的 Markdown 文本。
   final String markdown;
+
+  /// 点击行内 `@file` 或代码路径芯片时的回调（用于平推进入全屏工作区定位 Diff）。
+  final ValueChanged<String>? onTapFileChip;
 
   @override
   Widget build(BuildContext context) {
     final blocks = _parseBlocks(markdown);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: blocks.map((block) => _buildBlock(block)).toList(growable: false),
+      children: blocks.map(_buildBlock).toList(growable: false),
     );
   }
 
@@ -45,7 +50,7 @@ class MarkdownRenderer extends StatelessWidget {
             fontSize: level == 1 ? 18 : (level == 2 ? 16 : 15),
             fontWeight: FontWeight.w700,
             height: 1.4,
-            color: t.textPrimary,
+            color: t.foreground,
           ),
         ),
       ),
@@ -54,9 +59,9 @@ class MarkdownRenderer extends StatelessWidget {
         child: Text.rich(
           TextSpan(children: _buildInlineSpans(text, t)),
           style: TextStyle(
-            fontSize: 15,
+            fontSize: 14.5,
             height: 1.65,
-            color: t.textPrimary,
+            color: t.foreground,
           ),
         ),
       ),
@@ -77,7 +82,7 @@ class MarkdownRenderer extends StatelessWidget {
                           width: 4.5,
                           height: 4.5,
                           decoration: BoxDecoration(
-                            color: t.textTertiary,
+                            color: t.mutedForeground,
                             shape: BoxShape.circle,
                           ),
                         ),
@@ -86,9 +91,9 @@ class MarkdownRenderer extends StatelessWidget {
                         child: Text.rich(
                           TextSpan(children: _buildInlineSpans(item, t)),
                           style: TextStyle(
-                            fontSize: 14.5,
+                            fontSize: 14,
                             height: 1.6,
-                            color: t.textPrimary,
+                            color: t.foreground,
                           ),
                         ),
                       ),
@@ -113,8 +118,9 @@ class MarkdownRenderer extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           child: Container(
             decoration: BoxDecoration(
-              color: t.surface,
-              borderRadius: BorderRadius.circular(14),
+              color: t.card,
+              borderRadius: BorderRadius.circular(MobileRadii.ctrl),
+              border: Border.all(color: t.border),
             ),
             padding: const EdgeInsets.all(10),
             child: Column(
@@ -133,9 +139,9 @@ class MarkdownRenderer extends StatelessWidget {
                             child: Text(
                               h,
                               style: TextStyle(
-                                fontSize: 12.5,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w600,
-                                color: t.textSecondary,
+                                color: t.mutedForeground,
                               ),
                             ),
                           ),
@@ -146,7 +152,7 @@ class MarkdownRenderer extends StatelessWidget {
                 Container(
                   height: 1,
                   width: headers.length * 118.0,
-                  color: t.hairline,
+                  color: t.border,
                 ),
                 ...rows.map(
                   (r) => Row(
@@ -162,8 +168,8 @@ class MarkdownRenderer extends StatelessWidget {
                               child: Text(
                                 cell,
                                 style: TextStyle(
-                                  fontSize: 13,
-                                  color: t.textPrimary,
+                                  fontSize: 12.5,
+                                  color: t.foreground,
                                 ),
                               ),
                             ),
@@ -180,9 +186,9 @@ class MarkdownRenderer extends StatelessWidget {
     };
   }
 
-  List<InlineSpan> _buildInlineSpans(String text, NativeTokens t) {
+  List<InlineSpan> _buildInlineSpans(String text, PaperInkTokens t) {
     final spans = <InlineSpan>[];
-    final pattern = RegExp(r'(`[^`]+`|\*\*[^*]+\*\*)');
+    final pattern = RegExp(r'(`[^`]+`|\*\*[^*]+\*\*|@[A-Za-z0-9_./-]+\.[A-Za-z0-9]+)');
     var cursor = 0;
 
     for (final match in pattern.allMatches(text)) {
@@ -190,24 +196,72 @@ class MarkdownRenderer extends StatelessWidget {
         spans.add(TextSpan(text: text.substring(cursor, match.start)));
       }
       final token = match.group(0)!;
-      if (token.startsWith('`')) {
-        final inner = token.substring(1, token.length - 1);
+      if (token.startsWith('@')) {
+        final filePath = token.substring(1);
         spans.add(
           WidgetSpan(
             alignment: PlaceholderAlignment.middle,
-            child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 2),
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
-              decoration: BoxDecoration(
-                color: t.surface,
-                borderRadius: BorderRadius.circular(6),
+            child: GestureDetector(
+              onTap: onTapFileChip == null ? null : () => onTapFileChip!(filePath),
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                decoration: BoxDecoration(
+                  color: t.lapisSoft,
+                  borderRadius: BorderRadius.circular(MobileRadii.micro),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    VerdorIcon(
+                      VerdorIconKind.fileCode,
+                      size: 11.5,
+                      color: t.lapis,
+                    ),
+                    const SizedBox(width: 3),
+                    Flexible(
+                      child: Text(
+                        token,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontFamily: 'monospace',
+                          fontWeight: FontWeight.w500,
+                          color: t.lapis,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              child: Text(
-                inner,
-                style: TextStyle(
-                  fontSize: 12.5,
-                  fontFamily: 'monospace',
-                  color: t.accentText,
+            ),
+          ),
+        );
+      } else if (token.startsWith('`')) {
+        final inner = token.substring(1, token.length - 1);
+        final looksLikeFile =
+            onTapFileChip != null &&
+            RegExp(r'^[A-Za-z0-9_./-]+\.[A-Za-z0-9]{1,8}$').hasMatch(inner);
+        spans.add(
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: GestureDetector(
+              onTap: looksLikeFile ? () => onTapFileChip!(inner) : null,
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                decoration: BoxDecoration(
+                  color: looksLikeFile ? t.lapisSoft : t.secondary,
+                  borderRadius: BorderRadius.circular(MobileRadii.micro),
+                ),
+                child: Text(
+                  inner,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontFamily: 'monospace',
+                    color: looksLikeFile ? t.lapis : t.primary,
+                  ),
                 ),
               ),
             ),
@@ -379,7 +433,7 @@ class _CopyableCodeBlock extends StatefulWidget {
     required this.code,
   });
 
-  final NativeTokens tokens;
+  final PaperInkTokens tokens;
   final String language;
   final String code;
 
@@ -408,36 +462,46 @@ class _CopyableCodeBlockState extends State<_CopyableCodeBlock> {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: t.codeBg,
-        borderRadius: BorderRadius.circular(16),
+        color: t.card,
+        borderRadius: BorderRadius.circular(MobileRadii.card),
+        border: Border.all(color: t.border),
       ),
+      clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: t.hairline)),
-            ),
+            color: t.sidebar,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
                 Text(
                   widget.language,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 11.5,
                     fontFamily: 'monospace',
-                    color: t.textSecondary,
+                    color: t.mutedForeground,
                   ),
                 ),
                 GestureDetector(
                   onTap: _copy,
-                  child: Text(
-                    _copied ? '已复制' : '复制',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: _copied ? t.accentText : t.textSecondary,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: _copied ? t.primarySoft : t.secondary,
+                      borderRadius: BorderRadius.circular(MobileRadii.micro),
+                    ),
+                    child: Text(
+                      _copied ? '已复制' : '复制',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w500,
+                        color: _copied ? t.primary : t.mutedForeground,
+                      ),
                     ),
                   ),
                 ),
@@ -446,14 +510,14 @@ class _CopyableCodeBlockState extends State<_CopyableCodeBlock> {
           ),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.all(13),
+            padding: const EdgeInsets.all(12),
             child: Text(
               widget.code,
               style: TextStyle(
                 fontSize: 12,
-                height: 1.6,
+                height: 1.55,
                 fontFamily: 'monospace',
-                color: t.textPrimary,
+                color: t.foreground,
               ),
             ),
           ),

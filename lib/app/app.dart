@@ -1,33 +1,33 @@
-/// VerdorMobile 根装配与应用路由入口（彻底零 MD3，全量采用 `WidgetsApp.router` + 真实状态驱动）。
+/// VerdorMobile 根装配、两段式直觉路由拓扑与全局安全/实况守卫（纯 `WidgetsApp.router`）。
 ///
-/// 依据 `design/0018` 与 `spec/0013`：
-/// - 根容器使用 Flutter 3.50 独立核心 `WidgetsApp.router`，完全移除 `material_ui`；
-/// - 尚未登录 `VerdorHub` 且无直连设备时，首页直接引导至真实 OAuth2 PKCE 登录门户；
-/// - 手机竖屏（`< 600dp`）采用原生 3-Tab，推入 `/chat/:sessionId` 隐藏底栏；
-/// - 折叠屏展开态 / 平板宽屏（`>= 600dp`）自动切换双栏并尊重折痕区；
-/// - 监听系统前后台生命周期，切回前台触发 `handleAppResumed()` 自动续传；
-/// - 若远端节点公钥/证书发生变更，自动弹出高危 TOFU 阻断对照面板。
+/// 依据 `design/0018`、`spec/0013`、`spec/0019` 与 `spec/0020`：
+/// - 彻底移除旧底部 3-Tab 与未登录整页拦截门，首页 `/` 直达 `HubScreen`；
+/// - `/machine/:deviceId` 进入三栏水平手势空间 `TriWorkspaceScreen`（左翼抽屉 ⇄ 中屏舞台 ⇄ 右翼 100% 全屏铺满工作区）；
+/// - `/projects`、`/usage`、`/settings` 独立承载于 `SubpageHost`；
+/// - 实时响应 `mobilePreferencesProvider` 的日和 / 墨竹 / 跟随系统三档纸墨轩主题与两档动效；
+/// - 全局监听前后台恢复 `handleAppResumed()`、TOFU 指纹变更阻断与系统/应用内实况胶囊。
 library;
 
 import 'dart:async';
-import 'dart:ui' show DisplayFeatureType;
 
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:verdor_mobile/core/config/app_config.dart';
-import 'package:verdor_mobile/features/auth_hub/hub_login_view.dart';
-import 'package:verdor_mobile/features/chat/chat_screen.dart';
+import 'package:verdor_mobile/domain/approval/approval_models.dart';
+import 'package:verdor_mobile/domain/workspace/mobile_domain_models.dart';
 import 'package:verdor_mobile/features/connection/connection_sheets.dart';
-import 'package:verdor_mobile/features/devices/devices_screen.dart';
-import 'package:verdor_mobile/features/sessions/sessions_screen.dart';
-import 'package:verdor_mobile/features/todo/todo_screen.dart';
+import 'package:verdor_mobile/features/hub/hub_screen.dart';
+import 'package:verdor_mobile/features/machine/tri_workspace_screen.dart';
+import 'package:verdor_mobile/features/state/preferences_state.dart';
+import 'package:verdor_mobile/features/subpages/subpage_host.dart';
 import 'package:verdor_mobile/features/workspace_state.dart';
+import 'package:verdor_mobile/ui/overlays/headless_popover.dart';
+import 'package:verdor_mobile/ui/overlays/in_app_live_capsule.dart';
 import 'package:verdor_mobile/ui/shell/adaptive_shell.dart';
-import 'package:verdor_mobile/ui/theme/native_tokens.dart';
+import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
 /// 幽篁移动端根组件。
-class VerdorMobileApp extends StatelessWidget {
+class VerdorMobileApp extends ConsumerStatefulWidget {
   /// 构造应用根组件，[shellStyleOverride] 可供测试固定平台壳层范式。
   const VerdorMobileApp({super.key, this.shellStyleOverride});
 
@@ -35,73 +35,216 @@ class VerdorMobileApp extends StatelessWidget {
   final AdaptiveShellStyle? shellStyleOverride;
 
   @override
-  Widget build(BuildContext context) {
-    final style = shellStyleOverride ?? resolveDefaultShellStyle();
-    final router = GoRouter(
+  ConsumerState<VerdorMobileApp> createState() => _VerdorMobileAppState();
+}
+
+class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
+  final GlobalKey<NavigatorState> _rootNavigatorKey =
+      GlobalKey<NavigatorState>();
+  late final GoRouter _router;
+  late final AppLifecycleListener _lifecycleListener;
+  String? _lastShownTofuDaemonId;
+
+  AdaptiveShellStyle get _shellStyle =>
+      widget.shellStyleOverride ?? resolveDefaultShellStyle();
+
+  @override
+  void initState() {
+    super.initState();
+    _router = _createRouter();
+    _lifecycleListener = AppLifecycleListener(
+      onResume: () {
+        unawaited(ref.read(mobileWorkspaceProvider.notifier).handleAppResumed());
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycleListener.dispose();
+    _router.dispose();
+    super.dispose();
+  }
+
+  PaperInkTokens _resolveTokens(BuildContext context) {
+    final prefs = ref.read(mobilePreferencesProvider);
+    final brightness = MediaQuery.platformBrightnessOf(context);
+    return PaperInkTokens.resolve(
+      preference: prefs.themePreference,
+      platformBrightness: brightness,
+    );
+  }
+
+  GoRouter _createRouter() {
+    return GoRouter(
+      navigatorKey: _rootNavigatorKey,
       initialLocation: '/',
       routes: <RouteBase>[
         GoRoute(
           path: '/',
           pageBuilder: (context, goState) => _adaptivePage(
             key: goState.pageKey,
-            style: style,
-            child: _RootTabHost(shellStyle: style),
+            child: Consumer(
+              builder: (ctx, ref, _) {
+                final prefs = ref.watch(mobilePreferencesProvider);
+                final tokens = PaperInkTokens.resolve(
+                  preference: prefs.themePreference,
+                  platformBrightness: MediaQuery.platformBrightnessOf(ctx),
+                );
+                return HubScreen(
+                  tokens: tokens,
+                  shellStyle: _shellStyle,
+                  onOpenMachine: (deviceId, {sessionId, pane}) {
+                    ctx.push(
+                      _buildMachineRoute(
+                        deviceId,
+                        sessionId: sessionId,
+                        pane: pane,
+                      ),
+                    );
+                  },
+                  onOpenSubpage: (routePath) => ctx.push(routePath),
+                );
+              },
+            ),
           ),
         ),
         GoRoute(
-          path: '/chat/:sessionId',
+          path: '/machine/:deviceId',
           pageBuilder: (context, goState) {
-            final sessionId = goState.pathParameters['sessionId'] ?? '';
-            final brightness = MediaQuery.platformBrightnessOf(context);
-            final tokens = NativeTokens.ofBrightness(brightness);
+            final deviceId = Uri.decodeComponent(
+              goState.pathParameters['deviceId'] ?? '',
+            );
+            final sessionId = goState.uri.queryParameters['sessionId'];
+            final pane = goState.uri.queryParameters['pane'];
             return _adaptivePage(
               key: goState.pageKey,
-              style: style,
-              child: DefaultTextStyle(
-                style: TextStyle(
-                  fontSize: 14,
-                  color: tokens.textPrimary,
-                  decoration: TextDecoration.none,
-                ),
-                child: ChatScreen(
-                  sessionId: sessionId,
-                  tokens: tokens,
-                  onBack: () => context.pop(),
-                ),
+              child: Consumer(
+                builder: (ctx, ref, _) {
+                  final prefs = ref.watch(mobilePreferencesProvider);
+                  final tokens = PaperInkTokens.resolve(
+                    preference: prefs.themePreference,
+                    platformBrightness: MediaQuery.platformBrightnessOf(ctx),
+                  );
+                  return TriWorkspaceScreen(
+                    tokens: tokens,
+                    deviceId: deviceId,
+                    initialSessionId: sessionId,
+                    initialPane: pane,
+                    motionPreference: prefs.motionPreference,
+                    onBackToHub: () {
+                      if (ctx.canPop()) {
+                        ctx.pop();
+                      } else {
+                        ctx.go('/');
+                      }
+                    },
+                    onSwitchDevice: (nextDeviceId) {
+                      ctx.go(_buildMachineRoute(nextDeviceId));
+                    },
+                    onOpenSubpage: (routePath) => ctx.push(routePath),
+                  );
+                },
               ),
             );
           },
         ),
+        GoRoute(
+          path: '/projects',
+          pageBuilder: (context, goState) => _buildSubpageRoute(
+            goState.pageKey,
+            SubpageSection.projects,
+          ),
+        ),
+        GoRoute(
+          path: '/usage',
+          pageBuilder: (context, goState) => _buildSubpageRoute(
+            goState.pageKey,
+            SubpageSection.usage,
+          ),
+        ),
+        GoRoute(
+          path: '/settings',
+          pageBuilder: (context, goState) => _buildSubpageRoute(
+            goState.pageKey,
+            SubpageSection.settings,
+          ),
+        ),
       ],
     );
+  }
 
-    final brightness = MediaQuery.platformBrightnessOf(context);
-    final tokens = NativeTokens.ofBrightness(brightness);
-
-    return WidgetsApp.router(
-      title: '幽篁',
-      debugShowCheckedModeBanner: false,
-      color: tokens.accent,
-      textStyle: TextStyle(
-        fontSize: 14,
-        color: tokens.textPrimary,
-        decoration: TextDecoration.none,
+  Page<void> _buildSubpageRoute(LocalKey key, SubpageSection section) {
+    return _adaptivePage(
+      key: key,
+      child: Consumer(
+        builder: (ctx, ref, _) {
+          final prefs = ref.watch(mobilePreferencesProvider);
+          final tokens = PaperInkTokens.resolve(
+            preference: prefs.themePreference,
+            platformBrightness: MediaQuery.platformBrightnessOf(ctx),
+          );
+          return SubpageHost(
+            tokens: tokens,
+            shellStyle: _shellStyle,
+            activeSection: section,
+            onSwitchSection: (next) {
+              final target = switch (next) {
+                SubpageSection.projects => '/projects',
+                SubpageSection.usage => '/usage',
+                SubpageSection.settings => '/settings',
+              };
+              ctx.replace(target);
+            },
+            onBack: () {
+              if (ctx.canPop()) {
+                ctx.pop();
+              } else {
+                ctx.go('/');
+              }
+            },
+            onOpenMachine: (deviceId, {sessionId}) {
+              ctx.go(_buildMachineRoute(deviceId, sessionId: sessionId));
+            },
+          );
+        },
       ),
-      routerConfig: router,
     );
+  }
+
+  String _buildMachineRoute(
+    String deviceId, {
+    String? sessionId,
+    String? pane,
+  }) {
+    final encoded = Uri.encodeComponent(deviceId);
+    final query = <String, String>{};
+    if (sessionId != null && sessionId.isNotEmpty) {
+      query['sessionId'] = sessionId;
+    }
+    if (pane != null && pane.isNotEmpty) {
+      query['pane'] = pane;
+    }
+    return Uri(
+      path: '/machine/$encoded',
+      queryParameters: query.isEmpty ? null : query,
+    ).toString();
   }
 
   Page<void> _adaptivePage({
     required LocalKey key,
-    required AdaptiveShellStyle style,
     required Widget child,
   }) {
-    if (style == AdaptiveShellStyle.cupertinoLiquid) {
+    final motion = ref.read(mobilePreferencesProvider).motionPreference;
+    if (_shellStyle == AdaptiveShellStyle.cupertinoLiquid &&
+        motion == MotionPreference.standard) {
       return CupertinoPage<void>(key: key, child: child);
     }
+    final duration = PaperInkTokens.motionDuration(240, motion);
     return CustomTransitionPage<void>(
       key: key,
-      transitionDuration: const Duration(milliseconds: 240),
+      transitionDuration: duration,
+      reverseTransitionDuration: duration,
       child: child,
       transitionsBuilder: (context, animation, _, pageChild) {
         final curved = CurvedAnimation(
@@ -119,56 +262,36 @@ class VerdorMobileApp extends StatelessWidget {
       },
     );
   }
-}
-
-class _RootTabHost extends ConsumerStatefulWidget {
-  const _RootTabHost({required this.shellStyle});
-
-  final AdaptiveShellStyle shellStyle;
-
-  @override
-  ConsumerState<_RootTabHost> createState() => _RootTabHostState();
-}
-
-class _RootTabHostState extends ConsumerState<_RootTabHost> {
-  MobileRootTab _activeTab = MobileRootTab.sessions;
-  bool _isDockCollapsed = false;
-  late final AppLifecycleListener _lifecycleListener;
-  String? _lastShownTofuDaemonId;
-
-  @override
-  void initState() {
-    super.initState();
-    _lifecycleListener = AppLifecycleListener(
-      onResume: () {
-        unawaited(ref.read(mobileWorkspaceProvider.notifier).handleAppResumed());
-      },
-    );
-  }
-
-  @override
-  void dispose() {
-    _lifecycleListener.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
+    final prefs = ref.watch(mobilePreferencesProvider);
+    final wsState = ref.watch(mobileWorkspaceProvider);
     final brightness = MediaQuery.platformBrightnessOf(context);
-    final tokens = NativeTokens.ofBrightness(brightness);
-    final state = ref.watch(mobileWorkspaceProvider);
-    final notifier = ref.read(mobileWorkspaceProvider.notifier);
+    final tokens = PaperInkTokens.resolve(
+      preference: prefs.themePreference,
+      platformBrightness: brightness,
+    );
 
+    // 监听全局 TOFU 安全指纹变更高危阻断与实况胶囊同步
     ref.listen<MobileWorkspaceState>(mobileWorkspaceProvider, (prev, next) {
       final tofu = next.pendingTofuChallenge;
-      if (tofu != null && tofu.daemonId != _lastShownTofuDaemonId && mounted) {
+      final navCtx = _rootNavigatorKey.currentContext;
+      if (tofu != null &&
+          tofu.daemonId != _lastShownTofuDaemonId &&
+          navCtx != null &&
+          navCtx.mounted) {
         _lastShownTofuDaemonId = tofu.daemonId;
+        final t = _resolveTokens(navCtx);
+        final notifier = ref.read(mobileWorkspaceProvider.notifier);
         unawaited(
-          showAdaptiveWorkspaceSheet(
-            context: context,
-            tokens: tokens,
+          showHeadlessPopover<void>(
+            context: navCtx,
+            tokens: t,
+            centered: true,
+            barrierDismissible: false,
             builder: (sheetCtx) => TofuMismatchBlockView(
-              tokens: tokens,
+              tokens: t,
               deviceName: tofu.deviceName,
               expectedFingerprint: tofu.expectedFingerprint,
               observedFingerprint: tofu.observedFingerprint,
@@ -186,211 +309,118 @@ class _RootTabHostState extends ConsumerState<_RootTabHost> {
           }),
         );
       }
+
+      if (prev?.pendingApprovalCount != next.pendingApprovalCount ||
+          prev?.activeTurnRunning != next.activeTurnRunning) {
+        unawaited(
+          ref
+              .read(mobileWorkspaceProvider.notifier)
+              .syncLiveActivity(
+                enabled: ref.read(mobilePreferencesProvider).liveCapsuleEnabled,
+              ),
+        );
+      }
     });
 
-    if (state.isBootstrapping) {
-      return ColoredBox(
-        color: tokens.canvas,
-        child: Center(
-          child: Text(
-            '正在初始化安全连接...',
-            style: TextStyle(fontSize: 13.5, color: tokens.textSecondary),
-          ),
-        ),
-      );
-    }
+    final pendingApprovals = wsState.approvals
+        .where((a) => a.state == ApprovalDecisionState.pending)
+        .toList(growable: false);
+    final showInAppCapsule =
+        !wsState.nativeLiveActivityActive &&
+        prefs.liveCapsuleEnabled &&
+        (pendingApprovals.isNotEmpty || wsState.activeTurnRunning);
 
-    if (state.needsHubLogin) {
-      return HubLoginView(tokens: tokens);
-    }
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final isWide = constraints.maxWidth >= AppConfig.compactBreakpoint;
-
-        Future<void> handleNewChat() async {
-          if (state.connectionStatus != DeviceConnectionStatus.connected) {
-            setState(() => _activeTab = MobileRootTab.devices);
-            return;
-          }
-          final createdId = await notifier.createNewSession();
-          if (createdId != null && context.mounted && !isWide) {
-            await context.push('/chat/$createdId');
-          }
-        }
-
-        final paneBody = switch (_activeTab) {
-          MobileRootTab.sessions => SessionsScreen(
-            tokens: tokens,
-            shellStyle: widget.shellStyle,
-            onJumpToTodo: () => setState(() => _activeTab = MobileRootTab.todo),
-            onJumpToDevices: () =>
-                setState(() => _activeTab = MobileRootTab.devices),
-            onOpenSession: (id) {
-              unawaited(notifier.selectSession(id));
-              if (!isWide) {
-                context.push('/chat/$id');
-              }
-            },
-            onNewChat: () => unawaited(handleNewChat()),
-          ),
-          MobileRootTab.todo => TodoScreen(tokens: tokens),
-          MobileRootTab.devices => DevicesScreen(
-            tokens: tokens,
-            shellStyle: widget.shellStyle,
-          ),
-        };
-
-        final scrolledPaneBody = NotificationListener<ScrollNotification>(
-          onNotification: _handleScrollNotification,
-          child: paneBody,
-        );
-
-        if (isWide) {
-          return _buildFoldableDualPane(
-            context: context,
-            tokens: tokens,
-            state: state,
-            leftPaneBody: scrolledPaneBody,
-            totalWidth: constraints.maxWidth,
-            onNewChat: handleNewChat,
-          );
-        }
-
-        final isRouteCurrent = ModalRoute.of(context)?.isCurrent ?? true;
-        return ValueListenableBuilder<int>(
-          valueListenable: activeModalSheetDepthNotifier,
-          builder: (context, sheetDepth, _) {
-            final dockVisible = isRouteCurrent && sheetDepth == 0;
-            return ColoredBox(
-              color: tokens.canvas,
-              child: Stack(
-                children: <Widget>[
-                  scrolledPaneBody,
+    return WidgetsApp.router(
+      title: '幽篁',
+      debugShowCheckedModeBanner: false,
+      color: tokens.primary,
+      textStyle: TextStyle(
+        fontSize: 14,
+        color: tokens.foreground,
+        decoration: TextDecoration.none,
+      ),
+      routerConfig: _router,
+      builder: (context, child) {
+        final topInset = MediaQuery.paddingOf(context).top;
+        return ColoredBox(
+          color: tokens.background,
+          child: DefaultTextStyle(
+            style: TextStyle(
+              fontSize: 14,
+              color: tokens.foreground,
+              decoration: TextDecoration.none,
+            ),
+            child: Stack(
+              fit: StackFit.expand,
+              children: <Widget>[
+                child ?? const SizedBox.shrink(),
+                if (showInAppCapsule)
                   Positioned(
+                    top: topInset + 6,
                     left: 0,
                     right: 0,
-                    bottom: 0,
-                    child: AdaptiveTabDock(
+                    child: _buildLiveCapsuleOverlay(
                       tokens: tokens,
-                      style: widget.shellStyle,
-                      activeTab: _activeTab,
-                      pendingApprovalCount: state.pendingApprovalCount,
-                      isCollapsed: _isDockCollapsed,
-                      isVisible: dockVisible,
-                      onSelectTab: _selectTab,
-                      onCollapsedChanged: (collapsed) =>
-                          setState(() => _isDockCollapsed = collapsed),
-                      onNewChat: () => unawaited(handleNewChat()),
+                      state: wsState,
+                      pendingApprovals: pendingApprovals,
+                      privacyMasked: prefs.privacyLockScreenEnabled,
                     ),
                   ),
-                ],
-              ),
-            );
-          },
+              ],
+            ),
+          ),
         );
       },
     );
   }
 
-  /// 折叠屏展开态 / 平板双栏布局（自动避让物理折痕 hinge 边界）。
-  Widget _buildFoldableDualPane({
-    required BuildContext context,
-    required NativeTokens tokens,
+  Widget _buildLiveCapsuleOverlay({
+    required PaperInkTokens tokens,
     required MobileWorkspaceState state,
-    required Widget leftPaneBody,
-    required double totalWidth,
-    required Future<void> Function() onNewChat,
+    required List<PendingApproval> pendingApprovals,
+    required bool privacyMasked,
   }) {
-    final features = MediaQuery.displayFeaturesOf(context);
-    double? hingeLeft;
-    double hingeWidth = 0;
-    for (final feature in features) {
-      if ((feature.type == DisplayFeatureType.hinge ||
-              feature.type == DisplayFeatureType.fold) &&
-          feature.bounds.left > 240 &&
-          feature.bounds.right < totalWidth - 280) {
-        hingeLeft = feature.bounds.left;
-        hingeWidth = feature.bounds.width;
-        break;
-      }
+    if (pendingApprovals.isNotEmpty) {
+      final first = pendingApprovals.first;
+      final targetDaemon = first.daemonId.isNotEmpty
+          ? first.daemonId
+          : state.activeDeviceId;
+      return InAppLiveCapsule(
+        tokens: tokens,
+        title: '${first.deviceName} · ${first.projectName}',
+        detail: privacyMasked
+            ? '有 ${pendingApprovals.length} 项高风险操作等待安全确认'
+            : '${first.title}：${first.commandPreview}',
+        badgeLabel: '${pendingApprovals.length} 项待确认',
+        isWarning: true,
+        onJump: () {
+          if (targetDaemon.isNotEmpty) {
+            _router.go(
+              _buildMachineRoute(targetDaemon, sessionId: first.sessionId),
+            );
+          }
+        },
+      );
     }
 
-    final leftWidth = hingeLeft ??
-        (totalWidth >= AppConfig.expandedBreakpoint ? 360.0 : 300.0);
-
-    return ColoredBox(
-      color: tokens.canvas,
-      child: Row(
-        children: <Widget>[
-          SizedBox(
-            width: leftWidth,
-            child: ValueListenableBuilder<int>(
-              valueListenable: activeModalSheetDepthNotifier,
-              builder: (context, sheetDepth, _) {
-                final routeActive = ModalRoute.of(context)?.isCurrent ?? true;
-                return Stack(
-                  children: <Widget>[
-                    leftPaneBody,
-                    Positioned(
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      child: AdaptiveTabDock(
-                        tokens: tokens,
-                        style: widget.shellStyle,
-                        activeTab: _activeTab,
-                        pendingApprovalCount: state.pendingApprovalCount,
-                        isCollapsed: _isDockCollapsed,
-                        isVisible: routeActive && sheetDepth == 0,
-                        onSelectTab: _selectTab,
-                        onCollapsedChanged: (collapsed) =>
-                            setState(() => _isDockCollapsed = collapsed),
-                        onNewChat: () => unawaited(onNewChat()),
-                      ),
-                    ),
-                  ],
-                );
-              },
-            ),
-          ),
-          Container(
-            width: hingeWidth > 0 ? hingeWidth : 1,
-            color: tokens.hairline,
-          ),
-          Expanded(
-            child: ChatScreen(
+    final devName = state.activeDevice?.displayName ?? '我的电脑';
+    final projName = state.activeSession?.projectName ?? '自由对话';
+    return InAppLiveCapsule(
+      tokens: tokens,
+      title: '$devName · $projName',
+      detail: '智能体正在远端电脑持续执行任务',
+      badgeLabel: '运行中',
+      isWarning: false,
+      onJump: () {
+        if (state.activeDeviceId.isNotEmpty) {
+          _router.go(
+            _buildMachineRoute(
+              state.activeDeviceId,
               sessionId: state.activeSessionId,
-              tokens: tokens,
-              showBackButton: false,
-              onBack: () {},
             ),
-          ),
-        ],
-      ),
+          );
+        }
+      },
     );
-  }
-
-  void _selectTab(MobileRootTab tab) {
-    setState(() {
-      _activeTab = tab;
-      _isDockCollapsed = false;
-    });
-  }
-
-  bool _handleScrollNotification(ScrollNotification notification) {
-    if (notification.depth != 0 || notification.metrics.axis != Axis.vertical) {
-      return false;
-    }
-    if (notification is ScrollUpdateNotification) {
-      final delta = notification.scrollDelta ?? 0;
-      if (delta > 6 && notification.metrics.pixels > 24 && !_isDockCollapsed) {
-        setState(() => _isDockCollapsed = true);
-      } else if ((delta < -6 || notification.metrics.pixels <= 8) &&
-          _isDockCollapsed) {
-        setState(() => _isDockCollapsed = false);
-      }
-    }
-    return false;
   }
 }

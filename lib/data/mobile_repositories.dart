@@ -4,9 +4,10 @@ library;
 import 'package:verdor_mobile/domain/approval/approval_models.dart';
 import 'package:verdor_mobile/domain/sdui/sdui_models.dart';
 import 'package:verdor_mobile/domain/timeline/timeline_models.dart';
+import 'package:verdor_mobile/domain/workspace/mobile_domain_models.dart';
 import 'package:verdor_mobile/transport/transport_contracts.dart';
 
-/// 首页会话列表中的单条会话概要。
+/// 会话列表与落地页中的单条会话概要。
 class SessionSummary {
   /// 构造会话概要。
   const SessionSummary({
@@ -20,12 +21,19 @@ class SessionSummary {
     required this.timeLabel,
     this.isRunning = false,
     this.hasPendingApproval = false,
+    this.waitingForDecision = false,
+    this.pinned = false,
+    this.latestSeq = 0,
+    this.lastReadSeq = 0,
+    this.archivedUnixMs = 0,
+    this.agentKind = 'bamboo',
+    this.modelId = '',
   });
 
   /// 会话唯一标识。
   final String sessionId;
 
-  /// 所属项目名称。
+  /// 所属项目名称（自由对话为空或「自由对话」）。
   final String projectName;
 
   /// 当前分支名。
@@ -43,7 +51,7 @@ class SessionSummary {
   /// 简洁进度副标。
   final String subtitle;
 
-  /// 时间或状态标签（如「进行中」「2 小时前」「待审批」）。
+  /// 时间或状态标签（如「执行中」「12 分钟前」「待审批」）。
   final String timeLabel;
 
   /// 是否正在后台生成或执行任务。
@@ -51,9 +59,91 @@ class SessionSummary {
 
   /// 是否存在待用户拍板的审批项。
   final bool hasPendingApproval;
+
+  /// 服务端标记是否正等待用户决策。
+  final bool waitingForDecision;
+
+  /// 是否已在侧栏置顶。
+  final bool pinned;
+
+  /// 服务端最新事件序号。
+  final int latestSeq;
+
+  /// 用户已读事件序号（用于计算青金石新完成书脊）。
+  final int lastReadSeq;
+
+  /// 归档时间戳（大于 `0` 表示已归档）。
+  final int archivedUnixMs;
+
+  /// 智能体徽标类型（`claude` / `codex` / `bamboo` / `pi`）。
+  final String agentKind;
+
+  /// 当前会话绑定的模型标识。
+  final String modelId;
+
+  /// 是否处于归档态。
+  bool get isArchived => archivedUnixMs > 0;
+
+  /// 是否存在未读新完成结果。
+  bool get hasUnreadCompletion =>
+      !isRunning &&
+      !hasPendingApproval &&
+      !waitingForDecision &&
+      latestSeq > lastReadSeq &&
+      lastReadSeq > 0;
+
+  /// 计算左侧 `2.5px` 语义书脊分类（优先级：待处理 > 运行中 > 新完成 > 空闲）。
+  SessionSpineKind get spineKind {
+    if (hasPendingApproval || waitingForDecision) {
+      return SessionSpineKind.actionRequired;
+    }
+    if (isRunning) {
+      return SessionSpineKind.running;
+    }
+    if (hasUnreadCompletion) {
+      return SessionSpineKind.newlyCompleted;
+    }
+    return SessionSpineKind.idle;
+  }
+
+  /// 生成局部更新后的会话概要副本。
+  SessionSummary copyWith({
+    String? title,
+    String? subtitle,
+    String? timeLabel,
+    bool? isRunning,
+    bool? hasPendingApproval,
+    bool? waitingForDecision,
+    bool? pinned,
+    int? latestSeq,
+    int? lastReadSeq,
+    int? archivedUnixMs,
+    String? agentKind,
+    String? modelId,
+  }) {
+    return SessionSummary(
+      sessionId: sessionId,
+      projectName: projectName,
+      branchName: branchName,
+      deviceId: deviceId,
+      workspaceRoot: workspaceRoot,
+      title: title ?? this.title,
+      subtitle: subtitle ?? this.subtitle,
+      timeLabel: timeLabel ?? this.timeLabel,
+      isRunning: isRunning ?? this.isRunning,
+      hasPendingApproval: hasPendingApproval ?? this.hasPendingApproval,
+      waitingForDecision: waitingForDecision ?? this.waitingForDecision,
+      pinned: pinned ?? this.pinned,
+      latestSeq: latestSeq ?? this.latestSeq,
+      lastReadSeq: lastReadSeq ?? this.lastReadSeq,
+      archivedUnixMs: archivedUnixMs ?? this.archivedUnixMs,
+      agentKind: agentKind ?? this.agentKind,
+      modelId: modelId ?? this.modelId,
+    );
+  }
 }
 
-/// 节点与会话只读/交互仓储接口（Wave 1 接入真实 gRPC Stub 实现）。
+/// 节点与会话只读/交互仓储接口。
 abstract interface class MobileWorkspaceRepository {
   /// 获取已配对设备档案列表。
   List<EndpointProfile> listDevices();

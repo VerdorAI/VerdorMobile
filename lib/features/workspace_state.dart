@@ -14,6 +14,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:verdor_mobile/core/errors/verdor_error.dart';
 import 'package:verdor_mobile/core/gen/verdor/core/v1/background.pb.dart'
     as bgv1;
+import 'package:verdor_mobile/core/gen/verdor/core/v1/common.pb.dart'
+    as commonpb;
 import 'package:verdor_mobile/core/gen/verdor/core/v1/common.pbenum.dart'
     as commonv1;
 import 'package:verdor_mobile/core/gen/verdor/core/v1/notice.pb.dart'
@@ -27,9 +29,12 @@ import 'package:verdor_mobile/core/gen/verdor/core/v1/workspace.pb.dart'
 import 'package:verdor_mobile/data/grpc_mobile_repositories.dart';
 import 'package:verdor_mobile/data/mobile_repositories.dart';
 import 'package:verdor_mobile/domain/approval/approval_models.dart';
+import 'package:verdor_mobile/domain/recovery/magic_link_parser.dart';
 import 'package:verdor_mobile/domain/recovery/session_recovery.dart';
 import 'package:verdor_mobile/domain/sdui/sdui_models.dart';
+import 'package:verdor_mobile/domain/timeline/plan_extractor.dart';
 import 'package:verdor_mobile/domain/timeline/timeline_models.dart';
+import 'package:verdor_mobile/domain/workspace/mobile_domain_models.dart';
 import 'package:verdor_mobile/platform/method_channel_ports.dart';
 import 'package:verdor_mobile/platform/platform_ports.dart';
 import 'package:verdor_mobile/transport/device_connection_manager.dart';
@@ -106,6 +111,7 @@ class MobileWorkspaceState {
     this.previewFileContent,
     this.liveCards = const <SduiCardModel>[],
     this.terminalLines = const <String>[],
+    this.terminalChunks = const <String>[],
     this.activeTerminalTaskId,
     this.inspectorLoading = false,
     this.isSendingPrompt = false,
@@ -113,6 +119,14 @@ class MobileWorkspaceState {
     this.followSystemTheme = true,
     this.lastRecoveryBanner,
     this.activeTurnRunning = false,
+    this.planSteps = const <PlanStepModel>[],
+    this.contextWindow,
+    this.configOptions = const <commonpb.SessionConfigOption>[],
+    this.availableHarnesses = const <commonpb.HarnessInfo>[],
+    this.availableSkills = const <wsv1.SkillInfo>[],
+    this.deviceSummaries = const <String, DeviceSummaryCacheEntry>{},
+    this.focusedDiffPath,
+    this.nativeLiveActivityActive = false,
   });
 
   /// 是否正在读取本地安全存储并还原启动态。
@@ -193,8 +207,11 @@ class MobileWorkspaceState {
   /// 后台实况任务卡片列表。
   final List<SduiCardModel> liveCards;
 
-  /// 真实远端终端 / 后台任务输出缓冲行。
+  /// 真实远端终端 / 后台任务输出缓冲行（兼容旧测试）。
   final List<String> terminalLines;
+
+  /// 原始 UTF-8 终端流分块（供持久 `xterm` 实例直接消费，保护 ANSI 转义序列）。
+  final List<String> terminalChunks;
 
   /// 当前挂载输出流的后台任务或交互 PTY ID。
   final String? activeTerminalTaskId;
@@ -216,6 +233,58 @@ class MobileWorkspaceState {
 
   /// 当前会话是否正在执行推理回合。
   final bool activeTurnRunning;
+
+  /// 当前会话实时归约出的计划步骤清单（供 `DockedRim` 托盘展示）。
+  final List<PlanStepModel> planSteps;
+
+  /// 当前会话最新上下文窗口占用快照（无真实分母时为 `null`）。
+  final ContextWindowSnapshot? contextWindow;
+
+  /// 当前会话动态可调配置项（模型、权限模式、思考强度等）。
+  final List<commonpb.SessionConfigOption> configOptions;
+
+  /// 当前已连接电脑上发现的智能体引擎列表。
+  final List<commonpb.HarnessInfo> availableHarnesses;
+
+  /// 当前工作区或会话可见的动态技能列表。
+  final List<wsv1.SkillInfo> availableSkills;
+
+  /// 按 `daemonId` 缓存的多机轻量摘要（供落地页展示跨机项目数、延迟与近期会话）。
+  final Map<String, DeviceSummaryCacheEntry> deviceSummaries;
+
+  /// 从对话行内青金石芯片跳转定位的目标 Diff 相对路径。
+  final String? focusedDiffPath;
+
+  /// 系统级实况窗/灵动岛是否已成功接管（为 `false` 时自动激活应用内顶部胶囊）。
+  final bool nativeLiveActivityActive;
+
+  /// 跨机聚合的近期会话摘要（优先汇总活跃连接与多机缓存）。
+  List<CachedSessionDigest> get crossDeviceRecentSessions {
+    final byKey = <String, CachedSessionDigest>{};
+    final activeDevName = activeDevice?.displayName ?? '当前电脑';
+    for (final s in sessions.where((s) => !s.isArchived)) {
+      byKey['${s.deviceId}:${s.sessionId}'] = CachedSessionDigest(
+        sessionId: s.sessionId,
+        daemonId: s.deviceId,
+        deviceName: activeDevName,
+        projectName: s.projectName,
+        title: s.title,
+        timeLabel: s.timeLabel,
+        agentKind: s.agentKind,
+        spineKind: s.spineKind,
+        pinned: s.pinned,
+      );
+    }
+    for (final entry in deviceSummaries.values) {
+      for (final digest in entry.recentSessionTitles) {
+        byKey.putIfAbsent(
+          '${digest.daemonId}:${digest.sessionId}',
+          () => digest,
+        );
+      }
+    }
+    return byKey.values.toList(growable: false);
+  }
 
   /// 当前是否尚未登录 Hub 且无任何本地直连设备（用于首屏展示 OAuth2 登录门户）。
   bool get needsHubLogin =>
@@ -286,6 +355,7 @@ class MobileWorkspaceState {
     bool clearPreviewFile = false,
     List<SduiCardModel>? liveCards,
     List<String>? terminalLines,
+    List<String>? terminalChunks,
     String? activeTerminalTaskId,
     bool clearTerminalTaskId = false,
     bool? inspectorLoading,
@@ -295,6 +365,16 @@ class MobileWorkspaceState {
     String? lastRecoveryBanner,
     bool clearRecoveryBanner = false,
     bool? activeTurnRunning,
+    List<PlanStepModel>? planSteps,
+    ContextWindowSnapshot? contextWindow,
+    bool clearContextWindow = false,
+    List<commonpb.SessionConfigOption>? configOptions,
+    List<commonpb.HarnessInfo>? availableHarnesses,
+    List<wsv1.SkillInfo>? availableSkills,
+    Map<String, DeviceSummaryCacheEntry>? deviceSummaries,
+    String? focusedDiffPath,
+    bool clearFocusedDiffPath = false,
+    bool? nativeLiveActivityActive,
   }) {
     return MobileWorkspaceState(
       isBootstrapping: isBootstrapping ?? this.isBootstrapping,
@@ -340,6 +420,7 @@ class MobileWorkspaceState {
           : (previewFileContent ?? this.previewFileContent),
       liveCards: liveCards ?? this.liveCards,
       terminalLines: terminalLines ?? this.terminalLines,
+      terminalChunks: terminalChunks ?? this.terminalChunks,
       activeTerminalTaskId: clearTerminalTaskId
           ? null
           : (activeTerminalTaskId ?? this.activeTerminalTaskId),
@@ -352,6 +433,19 @@ class MobileWorkspaceState {
           ? null
           : (lastRecoveryBanner ?? this.lastRecoveryBanner),
       activeTurnRunning: activeTurnRunning ?? this.activeTurnRunning,
+      planSteps: planSteps ?? this.planSteps,
+      contextWindow: clearContextWindow
+          ? null
+          : (contextWindow ?? this.contextWindow),
+      configOptions: configOptions ?? this.configOptions,
+      availableHarnesses: availableHarnesses ?? this.availableHarnesses,
+      availableSkills: availableSkills ?? this.availableSkills,
+      deviceSummaries: deviceSummaries ?? this.deviceSummaries,
+      focusedDiffPath: clearFocusedDiffPath
+          ? null
+          : (focusedDiffPath ?? this.focusedDiffPath),
+      nativeLiveActivityActive:
+          nativeLiveActivityActive ?? this.nativeLiveActivityActive,
     );
   }
 }
@@ -367,6 +461,8 @@ class MobileRuntimeServices {
       storage: storage,
       biometric: const MethodChannelBiometricPort(),
       systemLink: MethodChannelSystemLinkPort(),
+      liveActivity: MethodChannelLiveActivityPort(),
+      qrScanner: const MethodChannelQrScannerPort(),
       oauthService: oauth,
       trustStore: trust,
       connectionManager: DeviceConnectionManager(
@@ -381,6 +477,8 @@ class MobileRuntimeServices {
     required this.storage,
     required this.biometric,
     required this.systemLink,
+    this.liveActivity = const StubLiveActivityPort(),
+    this.qrScanner = const StubQrScannerPort(),
     required this.oauthService,
     required this.trustStore,
     required this.connectionManager,
@@ -395,6 +493,12 @@ class MobileRuntimeServices {
 
   /// 系统浏览器唤起与深度链接端口。
   final SystemLinkPort systemLink;
+
+  /// 系统级实况活动胶囊端口。
+  final LiveActivityPort liveActivity;
+
+  /// 原生二维码扫描端口。
+  final QrScannerPort qrScanner;
 
   /// Hub OAuth2 服务。
   final HubOAuthService oauthService;
@@ -416,6 +520,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
   static const String _keyDirectDevices = 'verdor.mobile.direct_devices.v1';
   static const String _keyLastHubUrl = 'verdor.mobile.last_hub_url.v1';
   static const String _keyPrefs = 'verdor.mobile.prefs.v1';
+  static const String _keyDeviceSummaries = 'verdor.mobile.device_summaries.v1';
 
   late MobileRuntimeServices _services;
   List<EndpointProfile> _directDevices = <EndpointProfile>[];
@@ -426,6 +531,17 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
   GrpcSessionRepository? _sessionRepo;
   GrpcNoticeRepository? _noticeRepo;
   GrpcWorkspaceRepository? _workspaceRepo;
+  GrpcUsageRepository? _usageRepo;
+  final List<PlanToolEvent> _sessionPlanEvents = <PlanToolEvent>[];
+
+  /// 向独立子状态切片暴露当前活跃节点仓储。
+  GrpcNodeRepository? get activeNodeRepo => _nodeRepo;
+
+  /// 向独立子状态切片暴露当前活跃用量仓储。
+  GrpcUsageRepository? get activeUsageRepo => _usageRepo;
+
+  /// 向独立子状态切片暴露当前活跃工作区仓储。
+  GrpcWorkspaceRepository? get activeWorkspaceRepo => _workspaceRepo;
 
   StreamSubscription<String>? _deepLinkSub;
   StreamSubscription<noticev1.NoticeFrame>? _noticeSub;
@@ -463,6 +579,24 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
             .map(EndpointProfile.fromJson)
             .where((d) => d.daemonId.isNotEmpty && d.endpoint.isNotEmpty)
             .toList(growable: false);
+      }
+
+      final cachedSummaries = <String, DeviceSummaryCacheEntry>{};
+      final summariesRaw = await _services.storage.read(_keyDeviceSummaries);
+      if (summariesRaw != null && summariesRaw.isNotEmpty) {
+        try {
+          final decoded = jsonDecode(summariesRaw) as Map<String, dynamic>;
+          for (final entry in decoded.entries) {
+            if (entry.value is Map<String, dynamic>) {
+              final parsed = DeviceSummaryCacheEntry.fromJson(
+                entry.value as Map<String, dynamic>,
+              );
+              if (parsed.daemonId.isNotEmpty) {
+                cachedSummaries[parsed.daemonId] = parsed;
+              }
+            }
+          }
+        } catch (_) {}
       }
 
       HubSessionRecord? hubSession;
@@ -503,6 +637,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
             : (hubSession?.hubUrl ?? 'https://hub.verdor.dev'),
         pendingOAuth: pendingOAuth,
         devices: _mergeDevices(),
+        deviceSummaries: cachedSummaries,
         biometricRequiredForHighRisk: biometricReq,
         followSystemTheme: followSysTheme,
       ));
@@ -947,27 +1082,43 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       _sessionRepo = GrpcSessionRepository(conn.channel);
       _noticeRepo = GrpcNoticeRepository(conn.channel);
       _workspaceRepo = GrpcWorkspaceRepository(conn.channel);
+      _usageRepo = GrpcUsageRepository(conn.channel);
 
       // 更新该设备的实时测速延迟。
       _updateDeviceLatency(daemonId, conn.latencyMs);
 
       final projects = await _safeListProjects();
+      final reposCount = await _safeCountRegisteredRepos(projects.length);
       final sessions = await _sessionRepo!.listSessions(deviceId: daemonId);
+      final harnesses = await _safeListHarnesses();
       if (!ref.mounted) {
         return;
       }
+      _updateDeviceProjectCount(daemonId, reposCount);
       final defaultRoot = sessions.isNotEmpty
           ? sessions.first.workspaceRoot
           : (projects.isNotEmpty ? _resolveProjectRoot(projects.first) : '');
+      final skills = await _safeListSkills(workspaceRoot: defaultRoot);
 
       _updateState((s) => s.copyWith(
         connectionStatus: DeviceConnectionStatus.connected,
         devices: _mergeDevices(),
         projects: projects,
         sessions: sessions,
+        availableHarnesses: harnesses,
+        availableSkills: skills,
         activeWorkspaceRoot: defaultRoot,
         clearConnectionError: true,
       ));
+      unawaited(
+        _updateCachedDeviceSummary(
+          daemonId: daemonId,
+          deviceName: profile.displayName,
+          latencyMs: conn.latencyMs,
+          projectCount: reposCount,
+          sessions: sessions,
+        ),
+      );
 
       _startNoticeStream();
 
@@ -1084,12 +1235,15 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     ));
 
     try {
+      final deviceId = state.activeDeviceId;
       final deviceName = state.activeDevice?.displayName ?? '我的电脑';
       final snapshot = await repo.getSessionSnapshot(
         sessionId: sessionId,
+        deviceId: deviceId,
         deviceName: deviceName,
       );
       _lastSessionSeq = snapshot.latestSeq;
+      _sessionPlanEvents.clear();
 
       final mergedApprovals = _mergeSessionApprovals(
         sessionId: sessionId,
@@ -1104,10 +1258,16 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         activeWorkspaceRoot: root,
         timeline: snapshot.timeline,
         approvals: mergedApprovals,
+        planSteps: snapshot.planSteps,
+        contextWindow: snapshot.contextWindow,
+        clearContextWindow: snapshot.contextWindow == null,
+        configOptions: snapshot.configOptions,
         activeTurnRunning:
             state.activeSession?.isRunning ?? false,
       ));
 
+      unawaited(markSessionRead(sessionId, latestSeq: snapshot.latestSeq));
+      unawaited(syncLiveActivity());
       _startSessionWatch(sessionId: sessionId, afterSeq: _lastSessionSeq);
     } on VerdorError catch (e) {
       _updateState((s) => s.copyWith(connectionError: e.userMessage));
@@ -1116,10 +1276,13 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     }
   }
 
-  /// 在当前连接的电脑上新建真实会话并自动切换进入。
+  /// 在当前连接的电脑上新建真实会话并自动切换进入（支持预选技能与模型）。
   Future<String?> createNewSession({
     String? workspaceRoot,
     String title = '',
+    commonv1.HarnessKind? harnessKind,
+    String modelId = '',
+    List<String> enabledSkills = const <String>[],
   }) async {
     final repo = _sessionRepo;
     if (repo == null) {
@@ -1140,7 +1303,17 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         deviceId: state.activeDeviceId,
         workspaceRoot: root,
         title: title,
+        harnessKind: harnessKind,
+        modelId: modelId,
       );
+      if (enabledSkills.isNotEmpty && _workspaceRepo != null) {
+        try {
+          await _workspaceRepo!.updateSessionSkills(
+            sessionId: created.sessionId,
+            enabledSkillNames: enabledSkills,
+          );
+        } catch (_) {}
+      }
       _updateState((s) => s.copyWith(
         sessions: <SessionSummary>[created, ...state.sessions],
         activeWorkspaceRoot: created.workspaceRoot,
@@ -1151,6 +1324,265 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       _updateState((s) => s.copyWith(connectionError: '新建对话失败：$e'));
       return null;
     }
+  }
+
+  /// 置顶或取消置顶指定会话。
+  Future<void> toggleSessionPinned(String sessionId) async {
+    final repo = _sessionRepo;
+    if (repo == null || state.activeDeviceId.isEmpty) {
+      return;
+    }
+    final target = state.sessions.where((s) => s.sessionId == sessionId).firstOrNull;
+    if (target == null) {
+      return;
+    }
+    final nextPinned = !target.pinned;
+    _updateState((s) => s.copyWith(
+      sessions: s.sessions
+          .map((item) => item.sessionId == sessionId ? item.copyWith(pinned: nextPinned) : item)
+          .toList(growable: false),
+    ));
+    try {
+      await repo.updateSessionMetadata(
+        deviceId: state.activeDeviceId,
+        sessionId: sessionId,
+        pinned: nextPinned,
+      );
+    } catch (_) {
+      unawaited(_refreshSessionsSilently());
+    }
+  }
+
+  /// 重命名指定会话标题。
+  Future<void> renameSession(String sessionId, String newTitle) async {
+    final repo = _sessionRepo;
+    final trimmed = newTitle.trim();
+    if (repo == null || trimmed.isEmpty || state.activeDeviceId.isEmpty) {
+      return;
+    }
+    try {
+      final updated = await repo.updateSessionMetadata(
+        deviceId: state.activeDeviceId,
+        sessionId: sessionId,
+        title: trimmed,
+      );
+      _updateState((s) => s.copyWith(
+        sessions: s.sessions
+            .map((item) => item.sessionId == sessionId ? updated : item)
+            .toList(growable: false),
+      ));
+    } catch (e) {
+      _updateState((s) => s.copyWith(connectionError: '重命名对话失败：$e'));
+    }
+  }
+
+  /// 归档指定会话并从活跃侧栏移除。
+  Future<void> archiveSession(String sessionId) async {
+    final repo = _sessionRepo;
+    if (repo == null) {
+      return;
+    }
+    try {
+      await repo.archiveSession(sessionId);
+      final remaining = state.sessions
+          .where((s) => s.sessionId != sessionId)
+          .toList(growable: false);
+      _updateState((s) => s.copyWith(
+        sessions: remaining,
+        activeSessionId:
+            state.activeSessionId == sessionId ? '' : state.activeSessionId,
+      ));
+    } catch (e) {
+      _updateState((s) => s.copyWith(connectionError: '归档对话失败：$e'));
+    }
+  }
+
+  /// 回写 `lastReadSeq` 消除会话列表中的青金石新完成书脊。
+  Future<void> markSessionRead(String sessionId, {int? latestSeq}) async {
+    final repo = _sessionRepo;
+    if (repo == null || sessionId.isEmpty || state.activeDeviceId.isEmpty) {
+      return;
+    }
+    final seq = latestSeq ??
+        state.sessions
+            .where((s) => s.sessionId == sessionId)
+            .map((s) => s.latestSeq)
+            .firstOrNull ??
+        0;
+    if (seq <= 0) {
+      return;
+    }
+    _updateState((s) => s.copyWith(
+      sessions: s.sessions
+          .map((item) => item.sessionId == sessionId
+              ? item.copyWith(lastReadSeq: seq)
+              : item)
+          .toList(growable: false),
+    ));
+    try {
+      await repo.updateSessionMetadata(
+        deviceId: state.activeDeviceId,
+        sessionId: sessionId,
+        lastReadSeq: seq,
+      );
+    } catch (_) {}
+  }
+
+  /// 切换当前活跃会话的同引擎配置项（模型或权限模式）。
+  Future<void> setSessionConfigOption({
+    required String optionId,
+    required String value,
+  }) async {
+    final repo = _sessionRepo;
+    final sid = state.activeSessionId;
+    if (repo == null || sid.isEmpty) {
+      return;
+    }
+    try {
+      await repo.setConfigOption(
+        sessionId: sid,
+        clientCmdId: 'cfg-${DateTime.now().microsecondsSinceEpoch}',
+        optionId: optionId,
+        value: value,
+      );
+    } catch (e) {
+      _updateState((s) => s.copyWith(connectionError: '切换运行配置失败：$e'));
+    }
+  }
+
+  /// 中断当前正在执行的推理回合。
+  Future<void> interruptActiveTurn() async {
+    final repo = _sessionRepo;
+    final sid = state.activeSessionId;
+    if (repo == null || sid.isEmpty) {
+      return;
+    }
+    try {
+      await repo.interruptTurn(
+        sessionId: sid,
+        clientCmdId: 'int-${DateTime.now().microsecondsSinceEpoch}',
+      );
+      _updateState((s) => s.copyWith(activeTurnRunning: false));
+    } catch (e) {
+      _updateState((s) => s.copyWith(connectionError: '停止生成失败：$e'));
+    }
+  }
+
+  /// 预热指定引擎以获取动态候选模型与模式清单。
+  Future<List<commonpb.SessionConfigOption>> warmupHarnessOptions(
+    commonv1.HarnessKind kind,
+  ) async {
+    final repo = _nodeRepo;
+    if (repo == null) {
+      return const <commonpb.SessionConfigOption>[];
+    }
+    try {
+      final resp = await repo.warmupHarness(kind: kind);
+      return resp.configOptions;
+    } catch (_) {
+      return const <commonpb.SessionConfigOption>[];
+    }
+  }
+
+  /// 记录从对话行内文件芯片点击定位的 Diff 相对路径。
+  void focusDiffFile(String relativePath) {
+    _updateState((s) => s.copyWith(focusedDiffPath: relativePath));
+  }
+
+  /// 清除已消费的 Diff 定位标记。
+  void clearFocusedDiffFile() {
+    _updateState((s) => s.copyWith(clearFocusedDiffPath: true));
+  }
+
+  /// 调起原生二维码扫描并经 `VerdorMagicLinkParser` 白名单校验分发。
+  Future<String?> scanPairingQrAndHandle() async {
+    final raw = await _services.qrScanner.scanPairingQr();
+    if (raw == null || raw.isEmpty) {
+      return null;
+    }
+    return handleMagicLinkInput(raw);
+  }
+
+  /// 解析并处理用户粘贴或扫描到的 `verdor://` 魔术地址（严守 `design/0047` 白名单）。
+  Future<String?> handleMagicLinkInput(String rawInput) async {
+    final parsed = VerdorMagicLinkParser.parse(rawInput);
+    switch (parsed) {
+      case OAuthCallbackMagicLink(:final rawUri):
+        await completeHubOAuthWithInput(rawUri);
+        return null;
+      case DirectConnectMagicLink(
+          :final endpoint,
+          :final fingerprint,
+          :final label,
+        ):
+        await addDevice(
+          EndpointProfile(
+            daemonId: 'direct-${endpoint.hashCode.toRadixString(16)}',
+            displayName: label,
+            routeMode: ConnectionRouteMode.directTls,
+            endpoint: endpoint,
+            pinnedFingerprintHex: fingerprint,
+          ),
+        );
+        return null;
+      case HubLoginMagicLink(:final hubUrl):
+        await startHubOAuthLogin(hubUrlInput: hubUrl);
+        return null;
+      case BlockedHubPairMagicLink(:final reason):
+        _updateState((s) => s.copyWith(connectionError: reason));
+        return reason;
+      case InvalidMagicLink(:final reason):
+        _updateState((s) => s.copyWith(connectionError: reason));
+        return reason;
+    }
+  }
+
+  /// 将当前待审批或运行中状态同步至系统级实况胶囊（不支持时记录降级标志）。
+  Future<void> syncLiveActivity({bool enabled = true}) async {
+    if (!enabled) {
+      await _services.liveActivity.end('verdor-mobile-live');
+      _updateState((s) => s.copyWith(nativeLiveActivityActive: false));
+      return;
+    }
+    final pending = state.approvals
+        .where((a) => a.state == ApprovalDecisionState.pending)
+        .toList(growable: false);
+    if (pending.isNotEmpty) {
+      final first = pending.first;
+      final ok = await _services.liveActivity.startOrUpdate(
+        LiveActivitySummary(
+          taskId: 'verdor-mobile-live',
+          daemonId: first.daemonId.isNotEmpty
+              ? first.daemonId
+              : state.activeDeviceId,
+          sessionId: first.sessionId,
+          title: '${first.deviceName} · ${first.projectName}',
+          detail: '有 ${pending.length} 项操作等待您的安全确认',
+          badgeLabel: '${pending.length} 项待确认',
+          isWarning: true,
+        ),
+      );
+      _updateState((s) => s.copyWith(nativeLiveActivityActive: ok));
+      return;
+    }
+    if (state.activeTurnRunning) {
+      final devName = state.activeDevice?.displayName ?? '我的电脑';
+      final projName = state.activeSession?.projectName ?? '进行中';
+      final ok = await _services.liveActivity.startOrUpdate(
+        LiveActivitySummary(
+          taskId: 'verdor-mobile-live',
+          daemonId: state.activeDeviceId,
+          sessionId: state.activeSessionId,
+          title: '$devName · $projName',
+          detail: '智能体正在远端电脑持续执行任务',
+          badgeLabel: '运行中',
+        ),
+      );
+      _updateState((s) => s.copyWith(nativeLiveActivityActive: ok));
+      return;
+    }
+    await _services.liveActivity.end('verdor-mobile-live');
+    _updateState((s) => s.copyWith(nativeLiveActivityActive: false));
   }
 
   /// 发送用户消息到远端电脑真实执行。
@@ -1318,26 +1750,30 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       }
 
       final liveCards = bgTasks
-          .map(
-            (t) => SduiCardModel(
+          .map((t) {
+            final (statusLabel, pct) = switch (t.status) {
+              commonv1.TaskStatus.TASK_STATUS_RUNNING => ('运行中', 65),
+              commonv1.TaskStatus.TASK_STATUS_SCHEDULED => ('定时待触发', 25),
+              commonv1.TaskStatus.TASK_STATUS_CANCELLED => ('已取消', 100),
+              commonv1.TaskStatus.TASK_STATUS_KILLED => ('已终止', 100),
+              commonv1.TaskStatus.TASK_STATUS_FAILED => ('失败 (${t.exitCode})', 100),
+              commonv1.TaskStatus.TASK_STATUS_EXITED => (
+                t.exitCode == 0 ? '已完成' : '已退出 (${t.exitCode})',
+                100,
+              ),
+              _ => ('状态未知', 0),
+            };
+            return SduiCardModel(
               id: t.taskId,
               title: t.title.isNotEmpty ? t.title : t.command,
-              progressPercent:
-                  t.status == commonv1.TaskStatus.TASK_STATUS_RUNNING
-                  ? 65
-                  : 100,
+              progressPercent: pct,
               metrics: <SduiMetric>[
-                SduiMetric(
-                  label: '状态',
-                  value: t.status == commonv1.TaskStatus.TASK_STATUS_RUNNING
-                      ? '运行中'
-                      : '已结束 (${t.exitCode})',
-                ),
+                SduiMetric(label: '状态', value: statusLabel),
                 SduiMetric(label: '类型', value: t.kind),
               ],
               logLines: <String>[if (t.command.isNotEmpty) '\$ ${t.command}'],
-            ),
-          )
+            );
+          })
           .toList(growable: false);
 
       _updateState((s) => s.copyWith(
@@ -1440,7 +1876,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     }
   }
 
-  /// 向当前挂载的远端交互终端发送命令行指令。
+  /// 向当前挂载的远端交互终端发送命令行指令（自动补回车）。
   Future<void> sendTerminalCommand(String command) async {
     final ws = _workspaceRepo;
     final taskId = state.activeTerminalTaskId;
@@ -1451,6 +1887,20 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       await ws.writePtyInput(taskId: taskId, input: '$command\n');
     } catch (e) {
       _updateState((s) => s.copyWith(connectionError: '发送终端命令失败：$e'));
+    }
+  }
+
+  /// 向当前挂载的远端交互终端发送原始控制字符或字节序列（如 `\x03`、`Tab`、方向键）。
+  Future<void> sendRawTerminalInput(String rawSequence) async {
+    final ws = _workspaceRepo;
+    final taskId = state.activeTerminalTaskId;
+    if (ws == null || taskId == null || rawSequence.isEmpty) {
+      return;
+    }
+    try {
+      await ws.writePtyInput(taskId: taskId, input: rawSequence);
+    } catch (e) {
+      _updateState((s) => s.copyWith(connectionError: '发送终端按键失败：$e'));
     }
   }
 
@@ -1532,13 +1982,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
   // ==========================================================================
 
   Future<void> _handleIncomingDeepLink(String rawUri) async {
-    final uri = Uri.tryParse(rawUri.trim());
-    if (uri == null || uri.scheme.toLowerCase() != 'verdor') {
-      return;
-    }
-    if (uri.host.toLowerCase() == 'oauth' && uri.path == '/callback') {
-      await completeHubOAuthWithInput(rawUri);
-    }
+    await handleMagicLinkInput(rawUri);
   }
 
   void _startNoticeStream() {
@@ -1559,6 +2003,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
               final next = PendingApproval(
                 approvalId: p.approvalId,
                 sessionId: p.sessionId,
+                daemonId: state.activeDeviceId,
                 deviceName: state.activeDevice?.displayName ?? '我的电脑',
                 projectName: p.subagentTitle.isNotEmpty
                     ? p.subagentTitle
@@ -1569,6 +2014,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
               _updateState((s) => s.copyWith(
                 approvals: <PendingApproval>[next, ...state.approvals],
               ));
+              unawaited(syncLiveActivity());
             }
           case noticev1.NoticeFrame_Payload.approvalResolved:
             final r = frame.approvalResolved;
@@ -1581,6 +2027,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                     : '其他已登录终端',
               ),
             ));
+            unawaited(syncLiveActivity());
           case noticev1.NoticeFrame_Payload.sessionChanged:
             unawaited(_refreshSessionsSilently());
           case noticev1.NoticeFrame_Payload.workspaceFsChanged:
@@ -1689,7 +2136,14 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         final groupId = frame.turnId.isNotEmpty
             ? 'trace-${frame.turnId}'
             : 'trace-${tc.toolCallId}';
+        _sessionPlanEvents.add(
+          PlanToolEvent(toolName: tc.toolName, inputJson: tc.inputJson),
+        );
+        final nextPlans = extractSessionPlanEntries(_sessionPlanEvents);
         _updateState((s) => s.copyWith(
+          planSteps: nextPlans.isNotEmpty || _sessionPlanEvents.isNotEmpty
+              ? nextPlans
+              : s.planSteps,
           timeline: TimelineReducer.upsertProcessStep(
             state.timeline,
             seq: seq,
@@ -1703,7 +2157,12 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         final groupId = frame.turnId.isNotEmpty
             ? 'trace-${frame.turnId}'
             : 'trace-${tc.toolCallId}';
+        _sessionPlanEvents.add(
+          PlanToolEvent(toolName: tc.toolName, output: tc.output),
+        );
+        final nextPlans = extractSessionPlanEntries(_sessionPlanEvents);
         _updateState((s) => s.copyWith(
+          planSteps: nextPlans,
           timeline: TimelineReducer.upsertProcessStep(
             state.timeline,
             seq: seq,
@@ -1715,6 +2174,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       case sessionv1.SessionServerFrame_Event.approvalRequested:
         final mapped = GrpcSessionRepository.mapPendingApproval(
           frame.approvalRequested.approval,
+          daemonId: state.activeDeviceId,
           deviceName: state.activeDevice?.displayName ?? '我的电脑',
           projectName: state.activeSession?.projectName ?? '当前项目',
         );
@@ -1725,6 +2185,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           _updateState((s) => s.copyWith(
             approvals: <PendingApproval>[mapped, ...state.approvals],
           ));
+          unawaited(syncLiveActivity());
         }
 
       case sessionv1.SessionServerFrame_Event.approvalResolved:
@@ -1738,11 +2199,39 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                 : '其他已登录终端',
           ),
         ));
+        unawaited(syncLiveActivity());
+
+      case sessionv1.SessionServerFrame_Event.usageUpdated:
+        if (frame.usageUpdated.hasContextWindow()) {
+          _updateState((s) => s.copyWith(
+            contextWindow: GrpcSessionRepository.mapContextWindow(
+              frame.usageUpdated.contextWindow,
+            ),
+          ));
+        }
 
       case sessionv1.SessionServerFrame_Event.turnSettled:
+        final settledCtx = frame.turnSettled.hasContextWindow()
+            ? GrpcSessionRepository.mapContextWindow(
+                frame.turnSettled.contextWindow,
+              )
+            : null;
+        _updateState((s) => s.copyWith(
+          activeTurnRunning: false,
+          contextWindow: settledCtx ?? s.contextWindow,
+        ));
+        unawaited(syncLiveActivity());
+        unawaited(_refreshSessionsSilently());
+
       case sessionv1.SessionServerFrame_Event.turnAborted:
         _updateState((s) => s.copyWith(activeTurnRunning: false));
+        unawaited(syncLiveActivity());
         unawaited(_refreshSessionsSilently());
+
+      case sessionv1.SessionServerFrame_Event.configOptionsUpdated:
+        _updateState((s) => s.copyWith(
+          configOptions: frame.configOptionsUpdated.configOptions,
+        ));
 
       case sessionv1.SessionServerFrame_Event.sessionRolledBack:
         unawaited(selectSession(sessionId));
@@ -1753,6 +2242,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
             .map(
               (a) => GrpcSessionRepository.mapPendingApproval(
                 a,
+                daemonId: state.activeDeviceId,
                 deviceName: state.activeDevice?.displayName ?? '我的电脑',
                 projectName: state.activeSession?.projectName ?? '当前项目',
               ),
@@ -1773,10 +2263,8 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       case sessionv1.SessionServerFrame_Event.followUpCommitted:
       case sessionv1.SessionServerFrame_Event.thinkingDelta:
       case sessionv1.SessionServerFrame_Event.toolCallDelta:
-      case sessionv1.SessionServerFrame_Event.usageUpdated:
       case sessionv1.SessionServerFrame_Event.slashCommandOutput:
       case sessionv1.SessionServerFrame_Event.systemNotice:
-      case sessionv1.SessionServerFrame_Event.configOptionsUpdated:
       case sessionv1.SessionServerFrame_Event.queueUpdated:
       case sessionv1.SessionServerFrame_Event.subagentUpdated:
       case sessionv1.SessionServerFrame_Event.subagentMessage:
@@ -1800,17 +2288,29 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       return;
     }
     unawaited(_terminalSub?.cancel());
-    _updateState((s) => s.copyWith(activeTerminalTaskId: taskId));
+    _updateState((s) => s.copyWith(
+      activeTerminalTaskId: taskId,
+      terminalChunks: const <String>[],
+    ));
     _terminalSub = ws.watchBackgroundOutput(taskId).listen((chunk) {
-      final newLines = const LineSplitter().convert(chunk);
-      if (newLines.isEmpty) {
+      if (chunk.isEmpty) {
         return;
       }
-      final combined = <String>[...state.terminalLines, ...newLines];
-      final trimmed = combined.length > 400
-          ? combined.sublist(combined.length - 400)
-          : combined;
-      _updateState((s) => s.copyWith(terminalLines: trimmed));
+      final nextChunks = <String>[...state.terminalChunks, chunk];
+      final trimmedChunks = nextChunks.length > 500
+          ? nextChunks.sublist(nextChunks.length - 500)
+          : nextChunks;
+      final newLines = const LineSplitter().convert(chunk);
+      final combinedLines = newLines.isEmpty
+          ? state.terminalLines
+          : <String>[...state.terminalLines, ...newLines];
+      final trimmedLines = combinedLines.length > 400
+          ? combinedLines.sublist(combinedLines.length - 400)
+          : combinedLines;
+      _updateState((s) => s.copyWith(
+        terminalChunks: trimmedChunks,
+        terminalLines: trimmedLines,
+      ));
     }, onError: (_) {});
   }
 
@@ -1835,6 +2335,128 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     } catch (_) {
       return const <projv1.ProjectSummary>[];
     }
+  }
+
+  Future<int> _safeCountRegisteredRepos(int fallbackCount) async {
+    final repo = _nodeRepo;
+    if (repo == null) {
+      return fallbackCount;
+    }
+    try {
+      final repos = await repo.listRegisteredRepos();
+      return repos.isNotEmpty ? repos.length : fallbackCount;
+    } catch (_) {
+      return fallbackCount;
+    }
+  }
+
+  Future<List<commonpb.HarnessInfo>> _safeListHarnesses() async {
+    final repo = _nodeRepo;
+    if (repo == null) {
+      return const <commonpb.HarnessInfo>[];
+    }
+    try {
+      return await repo.listHarnesses();
+    } catch (_) {
+      return const <commonpb.HarnessInfo>[];
+    }
+  }
+
+  Future<List<wsv1.SkillInfo>> _safeListSkills({
+    required String workspaceRoot,
+  }) async {
+    final repo = _workspaceRepo;
+    if (repo == null) {
+      return const <wsv1.SkillInfo>[];
+    }
+    try {
+      return await repo.listSkills(workspaceRoot: workspaceRoot);
+    } catch (_) {
+      return const <wsv1.SkillInfo>[];
+    }
+  }
+
+  void _updateDeviceProjectCount(String daemonId, int projectCount) {
+    _hubDevices = _hubDevices
+        .map(
+          (d) => d.daemonId == daemonId
+              ? EndpointProfile(
+                  daemonId: d.daemonId,
+                  displayName: d.displayName,
+                  routeMode: d.routeMode,
+                  endpoint: d.endpoint,
+                  pinnedFingerprintHex: d.pinnedFingerprintHex,
+                  latencyMs: d.latencyMs,
+                  projectCount: projectCount,
+                  online: d.online,
+                  osArch: d.osArch,
+                )
+              : d,
+        )
+        .toList(growable: false);
+    _directDevices = _directDevices
+        .map(
+          (d) => d.daemonId == daemonId
+              ? EndpointProfile(
+                  daemonId: d.daemonId,
+                  displayName: d.displayName,
+                  routeMode: d.routeMode,
+                  endpoint: d.endpoint,
+                  pinnedFingerprintHex: d.pinnedFingerprintHex,
+                  latencyMs: d.latencyMs,
+                  projectCount: projectCount,
+                  online: d.online,
+                  osArch: d.osArch,
+                )
+              : d,
+        )
+        .toList(growable: false);
+  }
+
+  Future<void> _updateCachedDeviceSummary({
+    required String daemonId,
+    required String deviceName,
+    required int latencyMs,
+    required int projectCount,
+    required List<SessionSummary> sessions,
+  }) async {
+    final digests = sessions
+        .where((s) => !s.isArchived)
+        .take(6)
+        .map(
+          (s) => CachedSessionDigest(
+            sessionId: s.sessionId,
+            daemonId: daemonId,
+            deviceName: deviceName,
+            projectName: s.projectName,
+            title: s.title,
+            timeLabel: s.timeLabel,
+            agentKind: s.agentKind,
+            spineKind: s.spineKind,
+            pinned: s.pinned,
+          ),
+        )
+        .toList(growable: false);
+    final entry = DeviceSummaryCacheEntry(
+      daemonId: daemonId,
+      latencyMs: latencyMs,
+      projectCount: projectCount,
+      runningSessionCount: sessions.where((s) => s.isRunning).length,
+      recentSessionTitles: digests,
+      updatedAtMs: DateTime.now().millisecondsSinceEpoch,
+    );
+    final nextMap = Map<String, DeviceSummaryCacheEntry>.from(
+      state.deviceSummaries,
+    )..[daemonId] = entry;
+    _updateState((s) => s.copyWith(deviceSummaries: nextMap));
+    try {
+      await _services.storage.write(
+        _keyDeviceSummaries,
+        jsonEncode(
+          nextMap.map((k, v) => MapEntry<String, dynamic>(k, v.toJson())),
+        ),
+      );
+    } catch (_) {}
   }
 
   Future<HubSessionRecord> _ensureValidHubSession(
@@ -1997,6 +2619,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     _sessionRepo = null;
     _noticeRepo = null;
     _workspaceRepo = null;
+    _usageRepo = null;
     final conn = _activeConnection;
     _activeConnection = null;
     if (conn != null) {

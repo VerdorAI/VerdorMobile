@@ -1,13 +1,14 @@
-/// 单行静默可折叠过程轨渲染器（纯 `widgets.dart`，跨三端 100% 一致）。
+/// 语义时间线左轨折叠过程组件（纯 `widgets.dart`，对齐 `design/0018` 与 `design/0052`）。
 ///
-/// 依据 `design/0018`：常规工具检索与思考过程默认收拢为单行静默轨，
-/// 点击后就地展开明细，不破坏主阅读流的呼吸感。
+/// 采用无厚重卡片的 `2px` 垂直语义左轨承接思考与工具过程步骤，
+/// 默认收起或按需展开，并支持附带检查点单行胶囊与增删行数微标。
 library;
 
 import 'package:flutter/widgets.dart';
-import 'package:verdor_mobile/ui/theme/native_tokens.dart';
+import 'package:verdor_mobile/ui/icons/verdor_icons.dart';
+import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
-/// 过程时间轴折叠摘要轨组件。
+/// 语义时间线左轨折叠摘要组件。
 class ProcessTraceRenderer extends StatefulWidget {
   /// 构造过程轨渲染器。
   const ProcessTraceRenderer({
@@ -15,27 +16,59 @@ class ProcessTraceRenderer extends StatefulWidget {
     required this.tokens,
     required this.summary,
     required this.steps,
+    this.initiallyExpanded = false,
+    this.diffAdditions = 0,
+    this.diffDeletions = 0,
+    this.checkpointLabel,
+    this.checkpointHash,
+    this.onTapCheckpoint,
   });
 
   /// 当前主题令牌。
-  final NativeTokens tokens;
+  final PaperInkTokens tokens;
 
-  /// 折叠态单行摘要（如「已查阅 3 个文件」）。
+  /// 折叠态单行摘要（如「过程步骤 · 3 项」）。
   final String summary;
 
-  /// 展开后的明细条目列表。
+  /// 展开后的步骤明细列表。
   final List<String> steps;
+
+  /// 初始是否展开。
+  final bool initiallyExpanded;
+
+  /// 可选改动新增行数。
+  final int diffAdditions;
+
+  /// 可选改动删除行数。
+  final int diffDeletions;
+
+  /// 可选检查点摘要文案。
+  final String? checkpointLabel;
+
+  /// 可选检查点短哈希。
+  final String? checkpointHash;
+
+  /// 点击检查点胶囊时的回调。
+  final VoidCallback? onTapCheckpoint;
 
   @override
   State<ProcessTraceRenderer> createState() => _ProcessTraceRendererState();
 }
 
 class _ProcessTraceRendererState extends State<ProcessTraceRenderer> {
-  bool _expanded = false;
+  late bool _expanded;
+
+  @override
+  void initState() {
+    super.initState();
+    _expanded = widget.initiallyExpanded;
+  }
 
   @override
   Widget build(BuildContext context) {
     final t = widget.tokens;
+    final hasDiff = widget.diffAdditions > 0 || widget.diffDeletions > 0;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -48,26 +81,51 @@ class _ProcessTraceRendererState extends State<ProcessTraceRenderer> {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 Container(
-                  width: 6,
-                  height: 6,
+                  width: 7,
+                  height: 7,
                   decoration: BoxDecoration(
-                    color: t.accent,
                     shape: BoxShape.circle,
+                    border: Border.all(color: t.primary, width: 1.6),
                   ),
                 ),
-                const SizedBox(width: 7),
+                const SizedBox(width: 8),
                 Text(
                   widget.summary,
                   style: TextStyle(
-                    fontSize: 13,
-                    color: t.textSecondary,
+                    fontSize: 12.5,
+                    color: t.foreground,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
+                if (hasDiff) ...<Widget>[
+                  const SizedBox(width: 6),
+                  Text(
+                    '+${widget.diffAdditions}',
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontFamily: 'monospace',
+                      fontWeight: FontWeight.w600,
+                      color: t.diffAddFg,
+                    ),
+                  ),
+                  const SizedBox(width: 3),
+                  Text(
+                    '-${widget.diffDeletions}',
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontFamily: 'monospace',
+                      fontWeight: FontWeight.w600,
+                      color: t.diffDelFg,
+                    ),
+                  ),
+                ],
                 const SizedBox(width: 4),
-                Text(
-                  _expanded ? '⌄' : '›',
-                  style: TextStyle(fontSize: 14, color: t.textTertiary),
+                VerdorIcon(
+                  _expanded
+                      ? VerdorIconKind.chevronDown
+                      : VerdorIconKind.chevronRight,
+                  size: 13,
+                  color: t.mutedForeground,
                 ),
               ],
             ),
@@ -75,31 +133,80 @@ class _ProcessTraceRendererState extends State<ProcessTraceRenderer> {
         ),
         if (_expanded)
           Container(
-            width: double.infinity,
-            margin: const EdgeInsets.only(top: 6),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            margin: const EdgeInsets.only(left: 3, top: 4, bottom: 4),
+            padding: const EdgeInsets.only(left: 12, top: 2, bottom: 2),
             decoration: BoxDecoration(
-              color: t.surface,
-              borderRadius: BorderRadius.circular(12),
+              border: Border(
+                left: BorderSide(color: t.border, width: 1.8),
+              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: widget.steps
                   .map(
                     (step) => Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 2),
+                      padding: const EdgeInsets.symmetric(vertical: 3),
                       child: Text(
-                        '• $step',
+                        step,
                         style: TextStyle(
                           fontSize: 12,
-                          height: 1.5,
-                          fontFamily: 'monospace',
-                          color: t.textSecondary,
+                          height: 1.45,
+                          color: t.mutedForeground,
                         ),
                       ),
                     ),
                   )
                   .toList(growable: false),
+            ),
+          ),
+        if (widget.checkpointLabel != null &&
+            widget.checkpointLabel!.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: GestureDetector(
+              onTap: widget.onTapCheckpoint,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: t.sidebar,
+                  borderRadius: BorderRadius.circular(MobileRadii.ctrl),
+                  border: Border.all(color: t.border),
+                ),
+                child: Row(
+                  children: <Widget>[
+                    VerdorIcon(
+                      VerdorIconKind.gitCommit,
+                      size: 13.5,
+                      color: t.primary,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        widget.checkpointLabel!,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: t.foreground,
+                        ),
+                      ),
+                    ),
+                    if (widget.checkpointHash != null &&
+                        widget.checkpointHash!.isNotEmpty)
+                      Text(
+                        widget.checkpointHash!,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontFamily: 'monospace',
+                          color: t.mutedForeground,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
             ),
           ),
       ],

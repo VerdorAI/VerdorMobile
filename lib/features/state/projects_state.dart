@@ -1,0 +1,184 @@
+/// 移动端「项目」二级页独立 Riverpod 状态切片（含按需懒加载详情）。
+///
+/// 依据 `design/0018` 与 `design/0076`：对接 `ProjectService.ListRegisteredRepos`，
+/// 展开单卡时按需并发调用 `InspectRegisteredRepo` 与 `WorkspaceService.ListWorktrees`。
+library;
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:verdor_mobile/domain/workspace/mobile_domain_models.dart';
+import 'package:verdor_mobile/features/workspace_state.dart';
+
+/// 项目列表与懒加载详情状态快照。
+class MobileProjectsState {
+  /// 构造项目页面状态。
+  const MobileProjectsState({
+    this.loading = false,
+    this.projects = const <ProjectDetailModel>[],
+    this.expandedRepoId = '',
+    this.errorMessage,
+  });
+
+  /// 是否正在拉取项目清单。
+  final bool loading;
+
+  /// 已登记项目详情列表。
+  final List<ProjectDetailModel> projects;
+
+  /// 当前展开的仓库 ID。
+  final String expandedRepoId;
+
+  /// 可选错误提示。
+  final String? errorMessage;
+
+  /// 生成局部更新副本。
+  MobileProjectsState copyWith({
+    bool? loading,
+    List<ProjectDetailModel>? projects,
+    String? expandedRepoId,
+    String? errorMessage,
+    bool clearError = false,
+  }) {
+    return MobileProjectsState(
+      loading: loading ?? this.loading,
+      projects: projects ?? this.projects,
+      expandedRepoId: expandedRepoId ?? this.expandedRepoId,
+      errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
+    );
+  }
+}
+
+/// 项目页面状态控制器。
+class MobileProjectsNotifier extends Notifier<MobileProjectsState> {
+  @override
+  MobileProjectsState build() => const MobileProjectsState();
+
+  /// 从当前已连接电脑拉取已登记项目库清单。
+  Future<void> load() async {
+    final wsNotifier = ref.read(mobileWorkspaceProvider.notifier);
+    final nodeRepo = wsNotifier.activeNodeRepo;
+    final deviceName =
+        ref.read(mobileWorkspaceProvider).activeDevice?.displayName ?? '当前电脑';
+    if (nodeRepo == null) {
+      state = const MobileProjectsState(
+        errorMessage: '请先选择并连接一台在线电脑，再浏览其已登记项目。',
+      );
+      return;
+    }
+
+    state = state.copyWith(loading: true, clearError: true);
+    try {
+      final repos = await nodeRepo.listRegisteredRepos();
+      if (!ref.mounted) {
+        return;
+      }
+      final mapped = repos
+          .map((r) {
+            final gm = r.hasGitMeta() ? r.gitMeta : null;
+            final slug = (gm != null &&
+                    gm.remoteOwner.isNotEmpty &&
+                    gm.remoteRepo.isNotEmpty)
+                ? '${gm.remoteOwner}/${gm.remoteRepo}'
+                : '';
+            return ProjectDetailModel(
+              repoId: r.repoId,
+              displayName: r.displayName.isNotEmpty
+                  ? r.displayName
+                  : r.originRootPath.split('/').last,
+              originRootPath: r.originRootPath,
+              machineName: deviceName,
+              branchName: (gm != null && gm.currentBranch.isNotEmpty)
+                  ? gm.currentBranch
+                  : 'main',
+              tags: r.tags.toList(growable: false),
+              isGitRepo: gm?.isGitRepo ?? false,
+              isGitHub: gm?.hostKind.toLowerCase() == 'github',
+              remoteSlug: slug,
+            );
+          })
+          .toList(growable: false);
+      state = state.copyWith(
+        loading: false,
+        projects: mapped,
+        expandedRepoId: mapped.isNotEmpty ? mapped.first.repoId : '',
+      );
+      if (mapped.isNotEmpty) {
+        await _ensureDetailsLoaded(mapped.first);
+      }
+    } catch (e) {
+      if (ref.mounted) {
+        state = state.copyWith(
+          loading: false,
+          errorMessage: '读取项目库失败：$e',
+        );
+      }
+    }
+  }
+
+  /// 展开或收起指定项目卡片，首次展开时按需懒加载规则文件与 Worktree 数。
+  Future<void> toggleExpand(String repoId) async {
+    if (state.expandedRepoId == repoId) {
+      state = state.copyWith(expandedRepoId: '');
+      return;
+    }
+    state = state.copyWith(expandedRepoId: repoId);
+    for (final p in state.projects) {
+      if (p.repoId == repoId) {
+        await _ensureDetailsLoaded(p);
+        break;
+      }
+    }
+  }
+
+  Future<void> _ensureDetailsLoaded(ProjectDetailModel target) async {
+    if (target.detailsLoaded) {
+      return;
+    }
+    final wsNotifier = ref.read(mobileWorkspaceProvider.notifier);
+    final nodeRepo = wsNotifier.activeNodeRepo;
+    final wsRepo = wsNotifier.activeWorkspaceRepo;
+    if (nodeRepo == null) {
+      return;
+    }
+
+    var ruleFiles = const <String>[];
+    var skillNames = const <String>[];
+    int? worktreeCount;
+
+    try {
+      final inspected = await nodeRepo.inspectRegisteredRepo(target.repoId);
+      ruleFiles = inspected.ruleFiles.map((f) => f.name).toList(growable: false);
+      skillNames = inspected.projectSkills.toList(growable: false);
+    } catch (_) {}
+
+    if (wsRepo != null && target.originRootPath.isNotEmpty) {
+      try {
+        final wts = await wsRepo.listWorktrees(target.originRootPath);
+        worktreeCount = wts.length;
+      } catch (_) {}
+    }
+
+    if (!ref.mounted) {
+      return;
+    }
+    state = state.copyWith(
+      projects: state.projects
+          .map(
+            (p) => p.repoId == target.repoId
+                ? p.copyWith(
+                    worktreeCount: worktreeCount,
+                    ruleFiles: ruleFiles,
+                    skillNames: skillNames,
+                    detailsLoaded: true,
+                  )
+                : p,
+          )
+          .toList(growable: false),
+    );
+  }
+}
+
+/// 移动端「项目」二级页状态 Provider。
+final mobileProjectsProvider =
+    NotifierProvider<MobileProjectsNotifier, MobileProjectsState>(
+      MobileProjectsNotifier.new,
+    );

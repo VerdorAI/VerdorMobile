@@ -1,29 +1,38 @@
 import { FlutterEngine, MethodCall, MethodChannel, MethodResult } from '@ohos/flutter_ohos';
 import { common, Want } from '@kit.AbilityKit';
 import { preferences } from '@kit.ArkData';
+import { util } from '@kit.ArkTS';
+import { asset } from '@kit.AssetStoreKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { liveViewManager } from '@kit.LiveViewKit';
+import { scanBarcode, scanCore } from '@kit.ScanKit';
 import { userAuth } from '@kit.UserAuthenticationKit';
-import { HarmonyTabsPlatformViewFactory } from './VerdorHarmonyTabsView';
 
 /**
- * 幽篁移动端 HarmonyOS NEXT 原生「三件套」与 ArkUI HdsTabs 视图桥接。
+ * 幽篁移动端 HarmonyOS NEXT 原生能力桥接：
+ * - 安全存储：`@kit.AssetStoreKit` 托管 32 字节 AES-256-GCM 主密钥（严守 1,024B 上限），
+ *   业务密文存 `@kit.ArkData` `preferences`，读取到旧版明文时执行一次性透明加密迁移；
+ * - 生物识别：`@kit.UserAuthenticationKit` 人脸/指纹认证；
+ * - 实况窗：`@kit.LiveViewKit` 脱敏进度实况（无权限或未开通权益时返回 `false` 降级应用内胶囊）；
+ * - 扫码配对：`@kit.ScanKit` 系统默认扫码界面；
+ * - 深度链接与外部浏览器：`verdor://` 全路由承接。
  *
- * 依据 design/0018：业务 UI 渲染保留于纯 Dart/Flutter；鸿蒙原生侧除「安全存储 / UserAuth / Push」三件套外，
- * 通过 PlatformViewFactory 向 Dart `OhosView` 提供原生 `@kit.UIDesignKit` `HdsTabs` 悬浮胶囊底栏。
+ * 依据 `design/0018`、`design/0047` 与 `spec/0019`：旧 `VerdorHarmonyTabsView` 已彻底退役。
  */
 export class VerdorNativePlugin {
   private static readonly STORE_NAME = 'verdor_mobile_secure_store';
+  private static readonly MASTER_KEY_ALIAS = 'verdor_mobile_aes256_master_v1';
+  private static readonly ENC_PREFIX = 'enc:v1:';
+  private static readonly LIVE_VIEW_ID = 8001;
+
   private static systemChannel: MethodChannel | null = null;
   private static pendingInitialDeepLink: string | null = null;
+  private static cachedMasterKey: Uint8Array | null = null;
+  private static liveViewActive = false;
+  private static liveViewSequence = 0;
 
   static register(context: common.UIAbilityContext, flutterEngine: FlutterEngine): void {
     const messenger = flutterEngine.dartExecutor.getBinaryMessenger();
-    flutterEngine
-      .getPlatformViewsController()
-      ?.getRegistry()
-      .registerViewFactory(
-        'dev.verdor.mobile/harmony_tabs_view',
-        new HarmonyTabsPlatformViewFactory(messenger),
-      );
 
     const storageChannel = new MethodChannel(messenger, 'dev.verdor.mobile/secure_storage');
     storageChannel.setMethodCallHandler({
@@ -36,11 +45,29 @@ export class VerdorNativePlugin {
         try {
           const pref = await preferences.getPreferences(context, VerdorNativePlugin.STORE_NAME);
           if (call.method === 'read') {
-            const val = await pref.get(key, '') as string;
-            result.success(val.length > 0 ? val : null);
+            const raw = (await pref.get(key, '')) as string;
+            if (raw.length === 0) {
+              result.success(null);
+              return;
+            }
+            if (raw.startsWith(VerdorNativePlugin.ENC_PREFIX)) {
+              const plain = await VerdorNativePlugin.decryptPayload(raw);
+              result.success(plain);
+              return;
+            }
+            // 一次性透明迁移旧版明文记录为 AES-256-GCM 密文，避免老用户掉登录或丢失 TOFU 指纹。
+            try {
+              const migrated = await VerdorNativePlugin.encryptPayload(raw);
+              await pref.put(key, migrated);
+              await pref.flush();
+            } catch (_) {
+              // 若当前运行环境加密服务不可用，仍向调用方返回已读明文以保障可用性。
+            }
+            result.success(raw);
           } else if (call.method === 'write') {
             const value = (call.argument('value') as string) ?? '';
-            await pref.put(key, value);
+            const encoded = await VerdorNativePlugin.encryptPayload(value);
+            await pref.put(key, encoded);
             await pref.flush();
             result.success(null);
           } else if (call.method === 'delete') {
@@ -60,21 +87,32 @@ export class VerdorNativePlugin {
     biometricChannel.setMethodCallHandler({
       onMethodCall: (call: MethodCall, result: MethodResult): void => {
         if (call.method === 'canAuthenticate') {
+          let available = false;
           try {
             userAuth.getAvailableStatus(
               userAuth.UserAuthType.FACE,
               userAuth.AuthTrustLevel.ATL2,
             );
-            result.success(true);
+            available = true;
           } catch (_) {
-            result.success(false);
+            try {
+              userAuth.getAvailableStatus(
+                userAuth.UserAuthType.FINGERPRINT,
+                userAuth.AuthTrustLevel.ATL2,
+              );
+              available = true;
+            } catch (_) {
+              available = false;
+            }
           }
+          result.success(available);
         } else if (call.method === 'authenticate') {
           const reason = (call.argument('reason') as string) ?? '确认高风险操作';
           try {
+            const challenge = cryptoFramework.createRandom().generateRandomSync(16).data;
             const authInstance = userAuth.getUserAuthInstance(
               {
-                challenge: new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]),
+                challenge: challenge,
                 authType: [userAuth.UserAuthType.FACE, userAuth.UserAuthType.FINGERPRINT],
                 authTrustLevel: userAuth.AuthTrustLevel.ATL2,
               },
@@ -95,11 +133,56 @@ export class VerdorNativePlugin {
       },
     });
 
+    const liveActivityChannel = new MethodChannel(messenger, 'dev.verdor.mobile/live_activity');
+    liveActivityChannel.setMethodCallHandler({
+      onMethodCall: async (call: MethodCall, result: MethodResult): Promise<void> => {
+        if (call.method === 'startOrUpdate') {
+          const title = (call.argument('title') as string) ?? '幽篁';
+          const detail = (call.argument('detail') as string) ?? '任务进行中';
+          const badge = (call.argument('badgeLabel') as string) ?? '运行中';
+          const isWarning = (call.argument('isWarning') as boolean) ?? false;
+          const ok = await VerdorNativePlugin.startOrUpdateLiveView(
+            title,
+            detail,
+            badge,
+            isWarning,
+          );
+          result.success(ok);
+        } else if (call.method === 'end') {
+          await VerdorNativePlugin.stopLiveViewIfActive();
+          result.success(null);
+        } else {
+          result.notImplemented();
+        }
+      },
+    });
+
+    const qrScannerChannel = new MethodChannel(messenger, 'dev.verdor.mobile/qr_scanner');
+    qrScannerChannel.setMethodCallHandler({
+      onMethodCall: async (call: MethodCall, result: MethodResult): Promise<void> => {
+        if (call.method !== 'scanPairingQr') {
+          result.notImplemented();
+          return;
+        }
+        try {
+          const options: scanBarcode.ScanOptions = {
+            scanTypes: [scanCore.ScanType.QR_CODE],
+            enableMultiMode: false,
+            enableAlbum: true,
+          };
+          const scanResult = await scanBarcode.startScanForResult(context, options);
+          const text = scanResult?.originalValue ?? '';
+          result.success(text.length > 0 ? text : null);
+        } catch (_) {
+          result.success(null);
+        }
+      },
+    });
+
     const pushChannel = new MethodChannel(messenger, 'dev.verdor.mobile/push');
     pushChannel.setMethodCallHandler({
       onMethodCall: (call: MethodCall, result: MethodResult): void => {
         if (call.method === 'getToken') {
-          // 二期随独立 PushGateway 接入 Push Kit getToken。
           result.success(null);
         } else {
           result.notImplemented();
@@ -147,6 +230,171 @@ export class VerdorNativePlugin {
       VerdorNativePlugin.systemChannel.invokeMethod('onDeepLink', uri);
     } else {
       VerdorNativePlugin.pendingInitialDeepLink = uri;
+    }
+  }
+
+  // ==========================================================================
+  // 私有实现：AssetStore 主密钥 + AES-256-GCM 密文封包与 LiveViewKit 实况窗
+  // ==========================================================================
+
+  private static async getOrCreateMasterKey(): Promise<Uint8Array> {
+    if (VerdorNativePlugin.cachedMasterKey !== null) {
+      return VerdorNativePlugin.cachedMasterKey;
+    }
+
+    const encoder = util.TextEncoder.create('utf-8');
+    const aliasBytes = encoder.encodeInto(VerdorNativePlugin.MASTER_KEY_ALIAS);
+
+    try {
+      const query: asset.AssetMap = new Map();
+      query.set(asset.Tag.ALIAS, aliasBytes);
+      query.set(asset.Tag.RETURN_TYPE, asset.ReturnType.ALL);
+      const list = await asset.query(query);
+      if (list.length > 0) {
+        const secret = list[0].get(asset.Tag.SECRET) as Uint8Array | undefined;
+        if (secret && secret.byteLength === 32) {
+          VerdorNativePlugin.cachedMasterKey = secret;
+          return secret;
+        }
+      }
+    } catch (_) {
+      // 尚未存在主密钥条目，继续创建。
+    }
+
+    const randomBlob = await cryptoFramework.createRandom().generateRandom(32);
+    const keyBytes = randomBlob.data;
+    try {
+      const attrs: asset.AssetMap = new Map();
+      attrs.set(asset.Tag.ALIAS, aliasBytes);
+      attrs.set(asset.Tag.SECRET, keyBytes);
+      attrs.set(asset.Tag.ACCESSIBILITY, asset.Accessibility.DEVICE_FIRST_UNLOCKED);
+      attrs.set(asset.Tag.SYNC_TYPE, asset.SyncType.NEVER);
+      attrs.set(asset.Tag.CONFLICT_RESOLUTION, asset.ConflictResolution.OVERWRITE);
+      await asset.add(attrs);
+    } catch (_) {
+      // 模拟器或无 ASSET 服务的环境下仅内存缓存并降级。
+    }
+    VerdorNativePlugin.cachedMasterKey = keyBytes;
+    return keyBytes;
+  }
+
+  private static async encryptPayload(plainText: string): Promise<string> {
+    const keyBytes = await VerdorNativePlugin.getOrCreateMasterKey();
+    const symKeyGen = cryptoFramework.createSymKeyGenerator('AES256');
+    const symKey = await symKeyGen.convertKey({ data: keyBytes });
+    const ivBlob = await cryptoFramework.createRandom().generateRandom(12);
+    const gcmSpec: cryptoFramework.GcmParamsSpec = {
+      iv: ivBlob,
+      aad: { data: new Uint8Array(0) },
+      authTag: { data: new Uint8Array(16) },
+      algName: 'GcmParamsSpec',
+    };
+    const cipher = cryptoFramework.createCipher('AES256|GCM|PKCS7');
+    await cipher.init(cryptoFramework.CryptoMode.ENCRYPT_MODE, symKey, gcmSpec);
+    const encoder = util.TextEncoder.create('utf-8');
+    const plainBytes = encoder.encodeInto(plainText);
+    const outBlob = await cipher.doFinal({ data: plainBytes });
+    const combined = new Uint8Array(ivBlob.data.byteLength + outBlob.data.byteLength);
+    combined.set(ivBlob.data, 0);
+    combined.set(outBlob.data, ivBlob.data.byteLength);
+    const base64 = new util.Base64Helper().encodeToStringSync(combined);
+    return `${VerdorNativePlugin.ENC_PREFIX}${base64}`;
+  }
+
+  private static async decryptPayload(encoded: string): Promise<string> {
+    const b64 = encoded.substring(VerdorNativePlugin.ENC_PREFIX.length);
+    const combined = new util.Base64Helper().decodeSync(b64);
+    if (combined.byteLength <= 28) {
+      return '';
+    }
+    const iv = combined.slice(0, 12);
+    const authTag = combined.slice(combined.byteLength - 16);
+    const cipherText = combined.slice(12, combined.byteLength - 16);
+
+    const keyBytes = await VerdorNativePlugin.getOrCreateMasterKey();
+    const symKeyGen = cryptoFramework.createSymKeyGenerator('AES256');
+    const symKey = await symKeyGen.convertKey({ data: keyBytes });
+    const gcmSpec: cryptoFramework.GcmParamsSpec = {
+      iv: { data: iv },
+      aad: { data: new Uint8Array(0) },
+      authTag: { data: authTag },
+      algName: 'GcmParamsSpec',
+    };
+    const cipher = cryptoFramework.createCipher('AES256|GCM|PKCS7');
+    await cipher.init(cryptoFramework.CryptoMode.DECRYPT_MODE, symKey, gcmSpec);
+    const plainBlob = await cipher.doFinal({ data: cipherText });
+    const decoder = util.TextDecoder.create('utf-8');
+    return decoder.decodeToString(plainBlob.data);
+  }
+
+  private static async startOrUpdateLiveView(
+    title: string,
+    detail: string,
+    badge: string,
+    isWarning: boolean,
+  ): Promise<boolean> {
+    try {
+      const enabled = await liveViewManager.isLiveViewEnabled();
+      if (!enabled) {
+        return false;
+      }
+      VerdorNativePlugin.liveViewSequence += 1;
+      const capsule: liveViewManager.TextCapsule = {
+        type: liveViewManager.CapsuleType.CAPSULE_TYPE_TEXT,
+        status: 1,
+        title: badge,
+        backgroundColor: isWarning ? '#FFA96E1A' : '#FF1E4D3B',
+      };
+      const liveView: liveViewManager.LiveView = {
+        id: VerdorNativePlugin.LIVE_VIEW_ID,
+        event: 'PROGRESS',
+        sequence: VerdorNativePlugin.liveViewSequence,
+        isMute: !isWarning,
+        liveViewData: {
+          primary: {
+            title: title,
+            content: [{ text: detail }],
+            keepTime: 0,
+          },
+          capsule: capsule,
+        },
+      };
+      if (VerdorNativePlugin.liveViewActive) {
+        await liveViewManager.updateLiveView(liveView);
+      } else {
+        await liveViewManager.startLiveView(liveView);
+        VerdorNativePlugin.liveViewActive = true;
+      }
+      return true;
+    } catch (_) {
+      VerdorNativePlugin.liveViewActive = false;
+      return false;
+    }
+  }
+
+  private static async stopLiveViewIfActive(): Promise<void> {
+    if (!VerdorNativePlugin.liveViewActive) {
+      return;
+    }
+    try {
+      VerdorNativePlugin.liveViewSequence += 1;
+      const liveView: liveViewManager.LiveView = {
+        id: VerdorNativePlugin.LIVE_VIEW_ID,
+        event: 'PROGRESS',
+        sequence: VerdorNativePlugin.liveViewSequence,
+        liveViewData: {
+          primary: {
+            title: '幽篁',
+            content: [{ text: '任务已结束' }],
+            keepTime: 0,
+          },
+        },
+      };
+      await liveViewManager.stopLiveView(liveView);
+    } catch (_) {
+      // 忽略停止异常
+    } finally {
+      VerdorNativePlugin.liveViewActive = false;
     }
   }
 }

@@ -8,12 +8,17 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:fixnum/fixnum.dart';
+import 'package:grpc/grpc.dart' as grpc;
 import 'package:grpc/service_api.dart' as grpc_api;
 import 'package:verdor_mobile/core/errors/verdor_error.dart';
 import 'package:verdor_mobile/core/gen/verdor/core/v1/background.pbgrpc.dart'
     as bgv1;
+import 'package:verdor_mobile/core/gen/verdor/core/v1/common.pb.dart'
+    as commonpb;
 import 'package:verdor_mobile/core/gen/verdor/core/v1/common.pbenum.dart'
     as commonv1;
+import 'package:verdor_mobile/core/gen/verdor/core/v1/config.pbgrpc.dart'
+    as configv1;
 import 'package:verdor_mobile/core/gen/verdor/core/v1/node.pbgrpc.dart'
     as nodev1;
 import 'package:verdor_mobile/core/gen/verdor/core/v1/notice.pbgrpc.dart'
@@ -22,27 +27,33 @@ import 'package:verdor_mobile/core/gen/verdor/core/v1/project.pbgrpc.dart'
     as projv1;
 import 'package:verdor_mobile/core/gen/verdor/core/v1/session.pbgrpc.dart'
     as sessionv1;
+import 'package:verdor_mobile/core/gen/verdor/core/v1/usage.pbgrpc.dart'
+    as usagev1;
 import 'package:verdor_mobile/core/gen/verdor/core/v1/workspace.pbgrpc.dart'
     as wsv1;
 import 'package:verdor_mobile/data/mobile_repositories.dart';
 import 'package:verdor_mobile/domain/approval/approval_models.dart';
 import 'package:verdor_mobile/domain/sdui/sdui_models.dart';
+import 'package:verdor_mobile/domain/timeline/plan_extractor.dart';
 import 'package:verdor_mobile/domain/timeline/timeline_models.dart';
+import 'package:verdor_mobile/domain/workspace/mobile_domain_models.dart';
 
-/// 节点握手、引擎发现与授权项目列举仓储。
+/// 节点握手、引擎发现、模型预热、配置与已登记仓库仓储。
 class GrpcNodeRepository {
   /// 使用统一 gRPC 通道构造节点仓储。
   GrpcNodeRepository(grpc_api.ClientChannel channel)
     : _node = nodev1.NodeServiceClient(channel),
-      _project = projv1.ProjectServiceClient(channel);
+      _project = projv1.ProjectServiceClient(channel),
+      _config = configv1.ConfigServiceClient(channel);
 
   final nodev1.NodeServiceClient _node;
   final projv1.ProjectServiceClient _project;
+  final configv1.ConfigServiceClient _config;
 
   /// 执行客户端握手，获取 Daemon 标识、版本与能力集。
   Future<nodev1.HandshakeResponse> handshake({
     required String clientId,
-    String clientVersion = '0.1.0',
+    String clientVersion = '0.2.0',
   }) {
     return _node.handshake(
       nodev1.HandshakeRequest(
@@ -54,14 +65,55 @@ class GrpcNodeRepository {
     );
   }
 
-  /// 列举远端电脑上已登记的项目列表。
+  /// 列举远端电脑上已发现与可用的智能体引擎。
+  Future<List<commonpb.HarnessInfo>> listHarnesses() async {
+    final resp = await _node.listHarnesses(nodev1.ListHarnessesRequest());
+    return resp.harnesses;
+  }
+
+  /// 预热指定引擎并返回动态模型、权限模式等 [commonpb.SessionConfigOption]。
+  Future<nodev1.WarmupHarnessResponse> warmupHarness({
+    required commonv1.HarnessKind kind,
+    String providerId = '',
+  }) {
+    return _node.warmupHarness(
+      nodev1.WarmupHarnessRequest(
+        harnessKind: kind,
+        providerId: providerId,
+      ),
+    );
+  }
+
+  /// 获取远端电脑当前配置摘要（含模型服务商与默认引擎配置）。
+  Future<configv1.GetConfigSummaryResponse> getConfigSummary() {
+    return _config.getConfigSummary(configv1.GetConfigSummaryRequest());
+  }
+
+  /// 列举远端电脑上已登记的项目列表（兼容既有项目空间接口）。
   Future<List<projv1.ProjectSummary>> listProjects() async {
     final resp = await _project.listProjects(projv1.ListProjectsRequest());
     return resp.projects;
   }
+
+  /// 列举远端电脑项目库中全部已登记本地仓库。
+  Future<List<projv1.RegisteredRepo>> listRegisteredRepos() async {
+    final resp = await _project.listRegisteredRepos(
+      projv1.ListRegisteredReposRequest(),
+    );
+    return resp.repos;
+  }
+
+  /// 按需巡检单个已登记仓库（返回规则文件与项目级技能清单）。
+  Future<projv1.InspectRegisteredRepoResponse> inspectRegisteredRepo(
+    String repoId,
+  ) {
+    return _project.inspectRegisteredRepo(
+      projv1.InspectRegisteredRepoRequest(repoId: repoId),
+    );
+  }
 }
 
-/// 会话快照水合、创建、增量流监听、发送消息、审批裁决与三模态回退仓储。
+/// 会话快照水合、创建、增量流监听、元数据操作、计划/上下文提取与三模态回退仓储。
 class GrpcSessionRepository {
   /// 使用统一 gRPC 通道构造会话仓储。
   GrpcSessionRepository(grpc_api.ClientChannel channel)
@@ -83,15 +135,62 @@ class GrpcSessionRepository {
     required String workspaceRoot,
     String title = '',
     String projectId = '',
+    commonv1.HarnessKind? harnessKind,
+    String modelId = '',
   }) async {
-    final resp = await _session.createSession(
-      sessionv1.CreateSessionRequest(
-        workspaceRoot: workspaceRoot,
-        title: title,
-        projectId: projectId,
+    final req = sessionv1.CreateSessionRequest(
+      workspaceRoot: workspaceRoot,
+      title: title,
+      projectId: projectId,
+      modelId: modelId,
+    );
+    if (harnessKind != null) {
+      req.harnessKind = harnessKind;
+    }
+    final resp = await _session.createSession(req);
+    return mapSessionSummary(resp.session, deviceId: deviceId);
+  }
+
+  /// 更新会话元数据（支持置顶、重命名及回写 `lastReadSeq` 消除未读青金石书脊）。
+  Future<SessionSummary> updateSessionMetadata({
+    required String deviceId,
+    required String sessionId,
+    String? title,
+    bool? pinned,
+    int? lastReadSeq,
+  }) async {
+    final req = sessionv1.UpdateSessionMetadataRequest(sessionId: sessionId);
+    if (title != null) {
+      req.title = title;
+    }
+    if (pinned != null) {
+      req.pinned = pinned;
+    }
+    if (lastReadSeq != null && lastReadSeq > 0) {
+      req.lastReadSeq = Int64(lastReadSeq);
+    }
+    final resp = await _session.updateSessionMetadata(req);
+    return mapSessionSummary(resp.session, deviceId: deviceId);
+  }
+
+  /// 归档指定会话。
+  Future<void> archiveSession(String sessionId) async {
+    await _session.archiveSession(
+      sessionv1.ArchiveSessionRequest(sessionId: sessionId),
+    );
+  }
+
+  /// 查询指定会话的回合文件检查点列表。
+  Future<List<sessionv1.TurnCheckpointSummary>> listTurnCheckpoints(
+    String sessionId,
+  ) async {
+    final resp = await _session.listTurnCheckpoints(
+      sessionv1.ListTurnCheckpointsRequest(
+        sessionId: sessionId,
+        includeFileList: true,
       ),
     );
-    return mapSessionSummary(resp.session, deviceId: deviceId);
+    return resp.checkpoints;
   }
 
   /// 将 Protobuf [sessionv1.SessionSummary] 映射为移动端领域摘要模型。
@@ -107,33 +206,56 @@ class GrpcSessionRepository {
     final root = s.workspaceRoot.isNotEmpty
         ? s.workspaceRoot
         : s.effectiveCwd;
+    final waiting = hasPendingApproval || s.waitingForDecision;
     return SessionSummary(
       sessionId: s.sessionId,
-      projectName: projectName.isNotEmpty ? projectName : '默认工作区',
+      projectName: projectName.isNotEmpty ? projectName : '自由对话',
       branchName: s.worktreeBranch.isNotEmpty ? s.worktreeBranch : 'main',
       deviceId: deviceId,
       workspaceRoot: root,
       title: s.title.isNotEmpty ? s.title : '新对话',
       subtitle: s.modelId.isNotEmpty ? s.modelId : root,
       timeLabel: isRunning
-          ? '进行中'
-          : (hasPendingApproval ? '待审批' : _formatUnixMs(s.updatedUnixMs.toInt())),
+          ? '执行中'
+          : (waiting ? '待审批' : _formatUnixMs(s.updatedUnixMs.toInt())),
       isRunning: isRunning,
       hasPendingApproval: hasPendingApproval,
+      waitingForDecision: s.waitingForDecision,
+      pinned: s.pinned,
+      latestSeq: s.latestSeq.toInt(),
+      lastReadSeq: s.lastReadSeq.toInt(),
+      archivedUnixMs: s.archivedUnixMs.toInt(),
+      agentKind: mapHarnessKindToAgentKind(s.harnessKind),
+      modelId: s.modelId,
     );
   }
 
-  /// 获取全量会话快照，并归并为单调有序的领域时间线与待决审批。
+  /// 将 Protobuf 枚举 [commonv1.HarnessKind] 转为官方徽标标识。
+  static String mapHarnessKindToAgentKind(commonv1.HarnessKind kind) {
+    return switch (kind) {
+      commonv1.HarnessKind.HARNESS_KIND_CLAUDE_CODE => 'claude',
+      commonv1.HarnessKind.HARNESS_KIND_CODEX => 'codex',
+      commonv1.HarnessKind.HARNESS_KIND_PI => 'pi',
+      commonv1.HarnessKind.HARNESS_KIND_BAMBOO => 'bamboo',
+      _ => 'verdor',
+    };
+  }
+
+  /// 获取全量会话快照，归并有序时间线、待决审批、计划步骤与最新上下文窗口指标。
   Future<
     ({
       int latestSeq,
       String workspaceRoot,
       List<TimelineItem> timeline,
       List<PendingApproval> approvals,
+      List<PlanStepModel> planSteps,
+      ContextWindowSnapshot? contextWindow,
+      List<commonpb.SessionConfigOption> configOptions,
     })
   >
   getSessionSnapshot({
     required String sessionId,
+    String deviceId = '',
     required String deviceName,
     String projectName = '',
   }) async {
@@ -146,6 +268,8 @@ class GrpcSessionRepository {
     );
 
     final items = <TimelineItem>[];
+    final planToolEvents = <PlanToolEvent>[];
+
     for (final msg in resp.messages) {
       final seq = msg.seq.toInt();
       final textBuf = StringBuffer();
@@ -156,8 +280,20 @@ class GrpcSessionRepository {
             textBuf.write(block.text.text);
           case sessionv1.ContentBlock_Block.toolUse:
             traceSteps.add('调用 ${block.toolUse.toolName}');
+            planToolEvents.add(
+              PlanToolEvent(
+                toolName: block.toolUse.toolName,
+                inputJson: block.toolUse.inputJson,
+              ),
+            );
           case sessionv1.ContentBlock_Block.toolResult:
             traceSteps.add('返回 ${block.toolResult.toolName}');
+            planToolEvents.add(
+              PlanToolEvent(
+                toolName: block.toolResult.toolName,
+                output: block.toolResult.output,
+              ),
+            );
           case sessionv1.ContentBlock_Block.thinking:
           case sessionv1.ContentBlock_Block.attachment:
           case sessionv1.ContentBlock_Block.notSet:
@@ -170,6 +306,8 @@ class GrpcSessionRepository {
             seq: seq,
             id: msg.messageId,
             text: textBuf.toString(),
+            turnId: msg.turnId,
+            timestampLabel: _formatTimeHm(msg.createdUnixMs.toInt()),
           ),
         );
       } else {
@@ -178,7 +316,7 @@ class GrpcSessionRepository {
             ProcessTraceGroupItem(
               seq: seq,
               id: '${msg.messageId}-trace',
-              summary: '已完成 ${traceSteps.length} 步工具操作',
+              summary: '过程步骤 · ${traceSteps.length} 项',
               steps: traceSteps,
             ),
           );
@@ -195,6 +333,39 @@ class GrpcSessionRepository {
       }
     }
 
+    ContextWindowSnapshot? contextWindow;
+    var configOptions = const <commonpb.SessionConfigOption>[];
+    for (final ev in resp.recentEvents) {
+      switch (ev.whichEvent()) {
+        case sessionv1.SessionServerFrame_Event.toolCallStarted:
+          planToolEvents.add(
+            PlanToolEvent(
+              toolName: ev.toolCallStarted.toolName,
+              inputJson: ev.toolCallStarted.inputJson,
+            ),
+          );
+        case sessionv1.SessionServerFrame_Event.toolCallCompleted:
+          planToolEvents.add(
+            PlanToolEvent(
+              toolName: ev.toolCallCompleted.toolName,
+              output: ev.toolCallCompleted.output,
+            ),
+          );
+        case sessionv1.SessionServerFrame_Event.usageUpdated:
+          if (ev.usageUpdated.hasContextWindow()) {
+            contextWindow = mapContextWindow(ev.usageUpdated.contextWindow);
+          }
+        case sessionv1.SessionServerFrame_Event.turnSettled:
+          if (ev.turnSettled.hasContextWindow()) {
+            contextWindow = mapContextWindow(ev.turnSettled.contextWindow);
+          }
+        case sessionv1.SessionServerFrame_Event.configOptionsUpdated:
+          configOptions = ev.configOptionsUpdated.configOptions;
+        default:
+          break;
+      }
+    }
+
     final resolvedProjectName = projectName.isNotEmpty
         ? projectName
         : (resp.session.projectId.isNotEmpty
@@ -205,6 +376,7 @@ class GrpcSessionRepository {
         .map(
           (a) => mapPendingApproval(
             a,
+            daemonId: deviceId,
             deviceName: deviceName,
             projectName: resolvedProjectName,
           ),
@@ -218,12 +390,26 @@ class GrpcSessionRepository {
           : resp.session.effectiveCwd,
       timeline: TimelineReducer.merge(const <TimelineItem>[], items),
       approvals: approvals,
+      planSteps: extractSessionPlanEntries(planToolEvents),
+      contextWindow: contextWindow,
+      configOptions: configOptions,
+    );
+  }
+
+  /// 将 Protobuf [sessionv1.ContextWindowMetrics] 映射为移动端上下文窗口快照。
+  static ContextWindowSnapshot mapContextWindow(
+    sessionv1.ContextWindowMetrics m,
+  ) {
+    return ContextWindowSnapshot(
+      usedTokens: m.usedTokens.toInt(),
+      contextWindowTokens: m.maxTokens.toInt(),
     );
   }
 
   /// 将 Protobuf [sessionv1.PendingApproval] 映射为移动端审批领域模型。
   static PendingApproval mapPendingApproval(
     sessionv1.PendingApproval a, {
+    String daemonId = '',
     required String deviceName,
     required String projectName,
   }) {
@@ -234,10 +420,12 @@ class GrpcSessionRepository {
         lowerTool.contains('exec') ||
         lowerTool.contains('terminal') ||
         lowerTool.contains('write') ||
-        lowerTool.contains('delete');
+        lowerTool.contains('delete') ||
+        lowerTool.contains('push');
     return PendingApproval(
       approvalId: a.approvalId,
       sessionId: a.sessionId,
+      daemonId: daemonId,
       deviceName: deviceName,
       projectName: projectName.isNotEmpty ? projectName : '当前项目',
       title: a.reason.isNotEmpty ? a.reason : '确认执行 ${a.toolName}',
@@ -284,7 +472,40 @@ class GrpcSessionRepository {
     );
   }
 
-  /// 发送权限审批裁决（支持一次允许 / 本会话允许 / 拒绝）。
+  /// 中断当前运行中的对话回合。
+  Future<sessionv1.SendSessionCommandResponse> interruptTurn({
+    required String sessionId,
+    required String clientCmdId,
+  }) {
+    return _session.sendSessionCommand(
+      sessionv1.SendSessionCommandRequest(
+        sessionId: sessionId,
+        clientCmdId: clientCmdId,
+        interrupt: sessionv1.InterruptCommand(),
+      ),
+    );
+  }
+
+  /// 切换当前引擎会话配置项（如模型或权限模式）。
+  Future<sessionv1.SendSessionCommandResponse> setConfigOption({
+    required String sessionId,
+    required String clientCmdId,
+    required String optionId,
+    required String value,
+  }) {
+    return _session.sendSessionCommand(
+      sessionv1.SendSessionCommandRequest(
+        sessionId: sessionId,
+        clientCmdId: clientCmdId,
+        setConfigOption: sessionv1.SetSessionConfigOptionCommand(
+          optionId: optionId,
+          value: value,
+        ),
+      ),
+    );
+  }
+
+  /// 发送权限审批裁决（支持一次允许 / 始终允许 / 拒绝）。
   Future<sessionv1.SendSessionCommandResponse> resolveApproval({
     required String sessionId,
     required String clientCmdId,
@@ -357,6 +578,16 @@ class GrpcSessionRepository {
     }
     return '${diff ~/ (24 * 60 * 60 * 1000)} 天前';
   }
+
+  static String _formatTimeHm(int unixMs) {
+    if (unixMs <= 0) {
+      return '';
+    }
+    final dt = DateTime.fromMillisecondsSinceEpoch(unixMs);
+    final hh = dt.hour.toString().padLeft(2, '0');
+    final mm = dt.minute.toString().padLeft(2, '0');
+    return '$hh:$mm';
+  }
 }
 
 /// 全局轻通知流仓储（用于跨会话待审批提醒与他端已裁决撤卡同步）。
@@ -375,7 +606,159 @@ class GrpcNoticeRepository {
   }
 }
 
-/// 工作区 Git 变更、Diff、目录浏览与后台 PTY 终端流仓储。
+/// 已登录智能体订阅配额与近 7 日消耗总览仓储（对齐 `design/0056`）。
+class GrpcUsageRepository {
+  /// 使用统一 gRPC 通道构造用量仓储。
+  GrpcUsageRepository(grpc_api.ClientChannel channel)
+    : _usage = usagev1.UsageServiceClient(channel);
+
+  final usagev1.UsageServiceClient _usage;
+
+  /// 拉取最近 7 日订阅配额与本地消耗总览；旧版 Daemon 缺 `UsageService` 时温和降级。
+  Future<UsageOverviewModel> getUsageOverview() async {
+    try {
+      final resp = await _usage.getUsageOverview(
+        usagev1.GetUsageOverviewRequest(
+          range: usagev1.UsageTimeRange.USAGE_TIME_RANGE_7D,
+          tzOffsetMinutes: DateTime.now().timeZoneOffset.inMinutes,
+          includeUnsignedProviders: false,
+        ),
+      );
+      return _mapOverview(resp);
+    } on grpc.GrpcError catch (e) {
+      if (e.code == grpc.StatusCode.unimplemented) {
+        return const UsageOverviewModel(unsupportedByDaemon: true);
+      }
+      return UsageOverviewModel(
+        errorMessage: '读取配额用量失败：${e.message ?? '请稍后重试'}',
+      );
+    } catch (e) {
+      return UsageOverviewModel(errorMessage: '读取配额用量失败：$e');
+    }
+  }
+
+  /// 主动触发一次带防抖冷却的配额刷新。
+  Future<void> refreshQuota({String providerId = ''}) async {
+    try {
+      await _usage.refreshProviderQuota(
+        usagev1.RefreshProviderQuotaRequest(providerId: providerId),
+      );
+    } on grpc.GrpcError catch (e) {
+      if (e.code == grpc.StatusCode.unimplemented) {
+        return;
+      }
+      rethrow;
+    }
+  }
+
+  static UsageOverviewModel _mapOverview(
+    usagev1.GetUsageOverviewResponse resp,
+  ) {
+    final providers = resp.providers
+        .map((p) {
+          final primaryWin = p.windows.isEmpty
+              ? null
+              : p.windows.firstWhere(
+                  (w) => w.isPrimary,
+                  orElse: () => p.windows.first,
+                );
+          final remaining = primaryWin == null
+              ? -1
+              : (100 - primaryWin.usedPercent).round().clamp(0, 100);
+          final resetSummary = primaryWin == null
+              ? (p.statusMessage.isNotEmpty ? p.statusMessage : '按本地记录统计')
+              : _formatResetTime(primaryWin.resetsAtUnixMs.toInt());
+          final subtitle = p.planLabel.isNotEmpty
+              ? '${p.planLabel} · 本周 ${p.rangeTurnCount} 轮对话'
+              : (p.statusMessage.isNotEmpty
+                    ? p.statusMessage
+                    : '本周 ${p.rangeTurnCount} 轮对话');
+
+          return ProviderQuotaModel(
+            providerId: p.providerId,
+            displayName: p.displayName.isNotEmpty
+                ? p.displayName
+                : p.providerId,
+            agentKind: GrpcSessionRepository.mapHarnessKindToAgentKind(
+              p.harnessKind,
+            ),
+            remainingPercent: remaining,
+            resetSummary: resetSummary,
+            subtitle: subtitle,
+            windows: p.windows
+                .map(
+                  (w) => UsageQuotaWindowModel(
+                    label: w.label.isNotEmpty ? w.label : w.windowId,
+                    remainingPercent: (100 - w.usedPercent).round().clamp(
+                      0,
+                      100,
+                    ),
+                    resetLabel: _formatResetTime(w.resetsAtUnixMs.toInt()),
+                  ),
+                )
+                .toList(growable: false),
+          );
+        })
+        .toList(growable: false);
+
+    final buckets = resp.dailyBuckets;
+    var maxTokens = 1;
+    for (final b in buckets) {
+      final sum = _totalBucketTokens(b);
+      if (sum > maxTokens) {
+        maxTokens = sum;
+      }
+    }
+    final dailyTrend = <DailyUsagePoint>[];
+    for (var i = 0; i < buckets.length; i++) {
+      final b = buckets[i];
+      final tokens = _totalBucketTokens(b);
+      final label = i == buckets.length - 1
+          ? '今日'
+          : (b.dayKey.length >= 5 ? b.dayKey.substring(b.dayKey.length - 5) : b.dayKey);
+      dailyTrend.add(
+        DailyUsagePoint(
+          dayLabel: label,
+          sessionsCount: b.turnCount,
+          totalTokens: tokens,
+          heightRatio: (tokens / maxTokens).clamp(0.12, 1.0),
+        ),
+      );
+    }
+
+    return UsageOverviewModel(providers: providers, dailyTrend: dailyTrend);
+  }
+
+  static int _totalBucketTokens(usagev1.UsageDailyBucket b) {
+    if (!b.hasTotal()) {
+      return 0;
+    }
+    return b.total.inputTokens.toInt() +
+        b.total.outputTokens.toInt() +
+        b.total.thoughtTokens.toInt();
+  }
+
+  static String _formatResetTime(int resetsAtUnixMs) {
+    if (resetsAtUnixMs <= 0) {
+      return '周期自动恢复';
+    }
+    final remainMs = resetsAtUnixMs - DateTime.now().millisecondsSinceEpoch;
+    if (remainMs <= 0) {
+      return '即将重置窗口';
+    }
+    final mins = remainMs ~/ (60 * 1000);
+    if (mins < 60) {
+      return '$mins 分钟后重置窗口';
+    }
+    final hours = mins ~/ 60;
+    if (hours < 24) {
+      return '$hours 小时 ${mins % 60} 分后重置窗口';
+    }
+    return '${hours ~/ 24} 天后重置周期';
+  }
+}
+
+/// 工作区 Git 变更、Diff、目录浏览、技能管理、Worktree 与后台 PTY 终端流仓储。
 class GrpcWorkspaceRepository {
   /// 使用统一 gRPC 通道构造工作区仓储。
   GrpcWorkspaceRepository(grpc_api.ClientChannel channel)
@@ -389,6 +772,43 @@ class GrpcWorkspaceRepository {
   Future<wsv1.GetGitStatusResponse> getGitStatus(String workspaceRoot) {
     return _ws.getGitStatus(
       wsv1.GetGitStatusRequest(workspaceRoot: workspaceRoot),
+    );
+  }
+
+  /// 列举指定工作区仓库的全部活跃 Worktree。
+  Future<List<wsv1.WorktreeInfo>> listWorktrees(String workspaceRoot) async {
+    final resp = await _ws.listWorktrees(
+      wsv1.ListWorktreesRequest(workspaceRoot: workspaceRoot),
+    );
+    return resp.worktrees;
+  }
+
+  /// 列举工作区或会话可见技能列表。
+  Future<List<wsv1.SkillInfo>> listSkills({
+    String workspaceRoot = '',
+    String sessionId = '',
+  }) async {
+    final resp = await _ws.listSkills(
+      wsv1.ListSkillsRequest(
+        workspaceRoot: workspaceRoot,
+        sessionId: sessionId,
+      ),
+    );
+    return resp.skills;
+  }
+
+  /// 更新指定会话启用的动态技能清单。
+  Future<void> updateSessionSkills({
+    required String sessionId,
+    required List<String> enabledSkillNames,
+    List<String> disabledSkillNames = const <String>[],
+  }) async {
+    await _ws.updateSessionSkills(
+      wsv1.UpdateSessionSkillsRequest(
+        sessionId: sessionId,
+        enabledSkillNames: enabledSkillNames,
+        disabledSkillNames: disabledSkillNames,
+      ),
     );
   }
 
@@ -467,7 +887,7 @@ class GrpcWorkspaceRepository {
     return resp.task;
   }
 
-  /// 向远端后台终端写入标准输入字节。
+  /// 向远端后台终端写入原始标准输入字节（支持 `\x03`、`Tab`、方向键与普通命令行）。
   Future<void> writePtyInput({
     required String taskId,
     required String input,
@@ -480,7 +900,7 @@ class GrpcWorkspaceRepository {
     );
   }
 
-  /// 订阅后台任务或终端 PTY 输出文本流。
+  /// 订阅后台任务或终端 PTY 原始 UTF-8 输出流（不按行切割以保护 ANSI 转义序列）。
   Stream<String> watchBackgroundOutput(String taskId) async* {
     final stream = _bg.watchBackground(
       bgv1.WatchBackgroundRequest(taskId: taskId),

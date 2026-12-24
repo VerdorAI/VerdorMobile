@@ -26,6 +26,8 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>用于在高危指令审批与设备信任确认时进行本机安全身份验证</string>
+	<key>NSCameraUsageDescription</key>
+	<string>用于扫描电脑端配对二维码以快速建立端到端安全连接</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

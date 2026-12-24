@@ -25,10 +25,18 @@ final class UserMessageItem extends TimelineItem {
     required super.seq,
     required super.id,
     required this.text,
+    this.turnId = '',
+    this.timestampLabel = '',
   });
 
   /// 消息正文。
   final String text;
+
+  /// 对应的服务端回合标识（用于定位检查点与消息级回退）。
+  final String turnId;
+
+  /// 可选时间短标签（如 `14:36`）。
+  final String timestampLabel;
 }
 
 /// 助手流式输出的无气泡 Markdown 正文块。
@@ -60,13 +68,29 @@ final class ProcessTraceGroupItem extends TimelineItem {
     required super.id,
     required this.summary,
     required this.steps,
+    this.checkpointLabel,
+    this.checkpointHash,
+    this.diffAdditions = 0,
+    this.diffDeletions = 0,
   });
 
-  /// 折叠态单行摘要（如「已查阅 3 个文件」）。
+  /// 折叠态单行摘要（如「过程步骤 · 3 项」）。
   final String summary;
 
   /// 展开后的步骤明细列表。
   final List<String> steps;
+
+  /// 可选检查点提交摘要（如 `已提交 · fix(payment)`）。
+  final String? checkpointLabel;
+
+  /// 可选检查点短哈希（如 `8f3c21a`）。
+  final String? checkpointHash;
+
+  /// 本组改动新增行数。
+  final int diffAdditions;
+
+  /// 本组改动删除行数。
+  final int diffDeletions;
 }
 
 /// 按 `seq` 单调去重并排序的时间线归并器。

@@ -25,6 +25,7 @@ class PendingApproval {
   const PendingApproval({
     required this.approvalId,
     required this.sessionId,
+    this.daemonId = '',
     required this.deviceName,
     required this.projectName,
     required this.title,
@@ -39,6 +40,9 @@ class PendingApproval {
 
   /// 所属会话标识。
   final String sessionId;
+
+  /// 所属远端设备唯一标识（用于落地页跨机直达目标机器路由）。
+  final String daemonId;
 
   /// 触发操作的设备名称（如「MacBook Pro」）。
   final String deviceName;
@@ -63,12 +67,14 @@ class PendingApproval {
 
   /// 返回更新状态后的新实例。
   PendingApproval copyWith({
+    String? daemonId,
     ApprovalDecisionState? state,
     String? resolvedByDevice,
   }) {
     return PendingApproval(
       approvalId: approvalId,
       sessionId: sessionId,
+      daemonId: daemonId ?? this.daemonId,
       deviceName: deviceName,
       projectName: projectName,
       title: title,

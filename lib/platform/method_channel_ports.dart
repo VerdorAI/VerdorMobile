@@ -1,9 +1,8 @@
-/// 三端原生「三件套」MethodChannel 实现与能力降级封装。
+/// 三端原生端口 `MethodChannel` 实现与能力降级封装。
 ///
-/// 依据 `design/0018` 与 `spec/0013`：通过三条固定通道
-/// (`dev.verdor.mobile/secure_storage`、`biometric`、`push`)
-/// 对接 iOS Swift / Android Kotlin / HarmonyOS ArkTS 原生桥接；
-/// 在无原生宿主的测试或桌面预览环境下自动平滑降级，零崩溃。
+/// 依据 `design/0018`、`spec/0013` 与 `spec/0019`：通过固定原生通道对接
+/// iOS Swift / Android Kotlin / HarmonyOS ArkTS 原生桥接；在无宿主测试环境
+/// 或低版本权限受限设备上自动平滑降级，零崩溃。
 library;
 
 import 'dart:async';
@@ -13,11 +12,17 @@ import 'package:verdor_mobile/platform/platform_ports.dart';
 
 /// 移动端统一原生桥接通道名常量。
 abstract final class VerdorPlatformChannels {
-  /// 安全存储通道名（Keychain / Android Keystore / HUKS）。
+  /// 安全存储通道名（Keychain / Android Keystore / AssetStore·HUKS）。
   static const String secureStorage = 'dev.verdor.mobile/secure_storage';
 
   /// 生物识别通道名（LAContext / BiometricPrompt / UserAuth Kit）。
   static const String biometric = 'dev.verdor.mobile/biometric';
+
+  /// 系统级实况活动胶囊通道名（ActivityKit / Live Updates / LiveViewKit）。
+  static const String liveActivity = 'dev.verdor.mobile/live_activity';
+
+  /// 原生扫码配对通道名（AVFoundation / 系统扫码器 / ScanKit）。
+  static const String qrScanner = 'dev.verdor.mobile/qr_scanner';
 
   /// 离线推送唤醒通道名（APNs / FCM / HarmonyOS Push Kit）。
   static const String push = 'dev.verdor.mobile/push';
@@ -103,6 +108,92 @@ class MethodChannelBiometricPort implements BiometricPort {
           false;
     } on MissingPluginException {
       return _fallback.authenticate(reason: reason);
+    }
+  }
+}
+
+/// 基于 [MethodChannel] 的系统级实时活动胶囊端口（不支持时安全返回 `false`）。
+class MethodChannelLiveActivityPort implements LiveActivityPort {
+  /// 构造实况活动通道端口。
+  MethodChannelLiveActivityPort() {
+    _channel.setMethodCallHandler((MethodCall call) async {
+      if (call.method == 'onTapAction') {
+        final target = call.arguments as String?;
+        if (target != null && target.isNotEmpty && !_tapController.isClosed) {
+          _tapController.add(target);
+        }
+      }
+    });
+  }
+
+  static const MethodChannel _channel = MethodChannel(
+    VerdorPlatformChannels.liveActivity,
+  );
+  final StreamController<String> _tapController =
+      StreamController<String>.broadcast();
+
+  @override
+  Future<bool> startOrUpdate(LiveActivitySummary summary) async {
+    try {
+      return await _channel.invokeMethod<bool>(
+            'startOrUpdate',
+            <String, Object>{
+              'taskId': summary.taskId,
+              'daemonId': summary.daemonId,
+              'sessionId': summary.sessionId,
+              'title': summary.title,
+              'detail': summary.detail,
+              'badgeLabel': summary.badgeLabel,
+              'isWarning': summary.isWarning,
+            },
+          ) ??
+          false;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
+    }
+  }
+
+  @override
+  Future<void> end(String taskId) async {
+    try {
+      await _channel.invokeMethod<void>('end', <String, String>{
+        'taskId': taskId,
+      });
+    } on MissingPluginException {
+      return;
+    } on PlatformException {
+      return;
+    }
+  }
+
+  @override
+  Stream<String> get onTapAction => _tapController.stream;
+
+  /// 关闭广播流控制器。
+  Future<void> dispose() => _tapController.close();
+}
+
+/// 基于 [MethodChannel] 的原生扫码配对端口。
+class MethodChannelQrScannerPort implements QrScannerPort {
+  /// 构造扫码端口。
+  const MethodChannelQrScannerPort();
+
+  static const MethodChannel _channel = MethodChannel(
+    VerdorPlatformChannels.qrScanner,
+  );
+
+  @override
+  Future<String?> scanPairingQr() async {
+    try {
+      final raw = await _channel.invokeMethod<String>('scanPairingQr');
+      final trimmed = raw?.trim();
+      return (trimmed == null || trimmed.isEmpty) ? null : trimmed;
+    } on MissingPluginException {
+      return null;
+    } on PlatformException {
+      return null;
     }
   }
 }

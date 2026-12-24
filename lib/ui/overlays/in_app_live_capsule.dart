@@ -1,0 +1,213 @@
+/// 应用内顶部实时进度降级胶囊组件（纯 `widgets.dart`）。
+///
+/// 依据 `design/0018` 与 `spec/0019`：当系统级灵动岛（iOS）、鸿蒙实况窗
+/// （HarmonyOS `@kit.LiveViewKit`）或 Android Live Updates 因权限、权益或系统版本
+/// 不可用时，由本组件无感承接顶部实时任务/待审批提醒与展开直达体验。
+library;
+
+import 'package:flutter/widgets.dart';
+import 'package:verdor_mobile/ui/icons/verdor_icons.dart';
+import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
+
+/// 应用内顶部实况降级胶囊。
+class InAppLiveCapsule extends StatefulWidget {
+  /// 构造应用内实况胶囊。
+  const InAppLiveCapsule({
+    super.key,
+    required this.tokens,
+    required this.title,
+    required this.detail,
+    required this.badgeLabel,
+    required this.isWarning,
+    required this.onJump,
+  });
+
+  /// 当前主题令牌。
+  final PaperInkTokens tokens;
+
+  /// 主标题（如「MacBook Pro · 幽篁后端」）。
+  final String title;
+
+  /// 展开态脱敏摘要文案。
+  final String detail;
+
+  /// 胶囊短徽标（如「1 项待确认」「运行中」）。
+  final String badgeLabel;
+
+  /// 是否为琥珀待确认告警态（否则为竹青执行态）。
+  final bool isWarning;
+
+  /// 点击「直达处理」回调。
+  final VoidCallback onJump;
+
+  @override
+  State<InAppLiveCapsule> createState() => _InAppLiveCapsuleState();
+}
+
+class _InAppLiveCapsuleState extends State<InAppLiveCapsule> {
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = widget.tokens;
+    final dotColor = widget.isWarning ? t.amber : t.primary;
+
+    if (!_expanded) {
+      return Center(
+        child: GestureDetector(
+          key: const ValueKey<String>('in_app_live_capsule_collapsed'),
+          onTap: () => setState(() => _expanded = true),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+            decoration: BoxDecoration(
+              color: const Color(0xFF141518),
+              borderRadius: BorderRadius.circular(MobileRadii.pill),
+              border: Border.all(color: const Color(0x26FFFFFF)),
+              boxShadow: t.composerShadow,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                const VerdorBrandBadge(kind: 'verdor', size: 15),
+                const SizedBox(width: 6),
+                Container(
+                  width: 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: dotColor,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: 5),
+                Text(
+                  widget.badgeLabel,
+                  style: const TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFFECECE9),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: Container(
+        key: const ValueKey<String>('in_app_live_capsule_expanded'),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: const Color(0xFF141518),
+          borderRadius: BorderRadius.circular(MobileRadii.float),
+          border: Border.all(color: const Color(0x26FFFFFF)),
+          boxShadow: t.floatShadow,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                const VerdorBrandBadge(kind: 'verdor', size: 22),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    widget.title,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFFECECE9),
+                    ),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: dotColor.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(MobileRadii.micro),
+                  ),
+                  child: Text(
+                    widget.badgeLabel,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: dotColor,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              widget.detail,
+              style: const TextStyle(
+                fontSize: 12,
+                color: Color(0xFFB5B8BE),
+                height: 1.45,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: <Widget>[
+                GestureDetector(
+                  onTap: () => setState(() => _expanded = false),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF23262C),
+                      borderRadius: BorderRadius.circular(MobileRadii.pill),
+                    ),
+                    child: const Text(
+                      '收起',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFFECECE9),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                GestureDetector(
+                  onTap: () {
+                    setState(() => _expanded = false);
+                    widget.onJump();
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF4A9976),
+                      borderRadius: BorderRadius.circular(MobileRadii.pill),
+                    ),
+                    child: const Text(
+                      '直达处理',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF0C1712),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

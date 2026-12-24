@@ -1,5 +1,9 @@
 FLUTTER ?= $(HOME)/fvm/versions/3.50.0-ohos-pre/bin/flutter
 DART ?= $(HOME)/fvm/versions/3.50.0-ohos-pre/bin/dart
+OHOS_TOOLS ?= $(HOME)/command-line-tools
+export HOS_SDK_HOME ?= $(OHOS_TOOLS)/sdk
+export DEVECO_SDK_HOME ?= $(OHOS_TOOLS)/sdk
+export PATH := $(dir $(FLUTTER)):$(HOME)/.pub-cache/bin:$(OHOS_TOOLS)/bin:$(PATH)
 
 .PHONY: pub-get analyze test test-unit test-integration test-widget check-boundaries gen-proto build-ios build-apk build-hap
 
@@ -26,6 +30,10 @@ check-boundaries:
 	@! grep -rnE "^(import|export)[[:space:]]+'package:flutter" lib/domain/
 	@echo "==> 校验 lib/ui/renderers/ 零 material_ui / cupertino_ui 耦合..."
 	@! grep -rnE "^(import|export)[[:space:]]+'package:(material_ui|cupertino_ui|flutter/material|flutter/cupertino)" lib/ui/renderers/
+	@echo "==> 校验 cupertino_ui 仅限 lib/app/ 与 lib/ui/shell/..."
+	@! grep -rnE "^(import|export)[[:space:]]+'package:cupertino_ui" lib/features/ lib/ui/theme/ lib/ui/icons/ lib/ui/overlays/ 2>/dev/null
+	@echo "==> 校验全仓零 package:xterm/(xterm|ui).dart 导入（仅允许 xterm/core.dart）..."
+	@! grep -rnE "^(import|export)[[:space:]]+'package:xterm/(xterm|ui)\.dart'" lib/
 	@echo "==> 校验全仓零已弃用内置 material / cupertino 与 MD3(material_ui) 导入..."
 	@! grep -rnE "^(import|export)[[:space:]]+'package:(material_ui|flutter/(material|cupertino)\.dart)'" lib/
 	@echo "==> 校验 lib/ui/ 零反向依赖 features/data/transport/platform..."

@@ -8,7 +8,7 @@ library;
 import 'dart:ui' show ColorFilter, ImageFilter, TileMode;
 
 import 'package:flutter/widgets.dart';
-import 'package:verdor_mobile/ui/theme/native_tokens.dart';
+import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
 /// iOS 液态玻璃自适应容器（支持圆角胶囊与正圆悬浮钮）。
 class LiquidGlassSurface extends StatelessWidget {
@@ -25,7 +25,7 @@ class LiquidGlassSurface extends StatelessWidget {
   });
 
   /// 当前明暗语义令牌。
-  final NativeTokens tokens;
+  final PaperInkTokens tokens;
 
   /// 内嵌内容组件。
   final Widget child;

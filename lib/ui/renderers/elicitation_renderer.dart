@@ -4,7 +4,7 @@
 library;
 
 import 'package:flutter/widgets.dart';
-import 'package:verdor_mobile/ui/theme/native_tokens.dart';
+import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
 /// 结构化多选胶囊提问卡渲染器。
 class ElicitationCardRenderer extends StatefulWidget {
@@ -19,7 +19,7 @@ class ElicitationCardRenderer extends StatefulWidget {
   });
 
   /// 当前主题令牌。
-  final NativeTokens tokens;
+  final PaperInkTokens tokens;
 
   /// 问题正文。
   final String question;

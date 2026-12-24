@@ -6,7 +6,7 @@ library;
 
 import 'package:flutter/widgets.dart';
 import 'package:verdor_mobile/domain/approval/approval_models.dart';
-import 'package:verdor_mobile/ui/theme/native_tokens.dart';
+import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
 /// 权限审批交互卡片渲染器。
 class ApprovalCardRenderer extends StatelessWidget {
@@ -19,7 +19,7 @@ class ApprovalCardRenderer extends StatelessWidget {
   });
 
   /// 当前主题令牌。
-  final NativeTokens tokens;
+  final PaperInkTokens tokens;
 
   /// 待展示的审批数据模型。
   final PendingApproval approval;
