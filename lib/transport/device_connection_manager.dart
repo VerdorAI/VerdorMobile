@@ -1,4 +1,11 @@
-/// 真实设备通道生命周期管理：按 [EndpointProfile] 拨通直连 TLS 或 Hub E2EE 隧道并验证握手。
+/// 真实设备通道生命周期管理：按 [EndpointProfile] 拨通直连 TLS 或 Hub E2EE 隧道并测量真实 RTT。
+///
+/// 依据 `design/0004`、`design/0018` 与 `BUG 0184`：
+/// - 严格拆分冷启动建连总耗时（[ActiveDaemonConnection.connectDurationMs]，仅作诊断）
+///   与面向用户展示的真实网络往返时延（[ActiveDaemonConnection.latencyMs]，由隧道建通后的
+///   纯净 Yamux Ping 或已建连直连探测测得）；
+/// - 按 `hubUrl` 复用长生命周期 [HubRelayClient]，消除每次拨号重建控制面 TCP+TLS 握手开销；
+/// - 将底层隧道的周期性 RTT 采样与意外断链回调透传至上层状态机，消除「假在线」。
 library;
 
 import 'dart:async';
@@ -13,6 +20,7 @@ import 'package:verdor_mobile/transport/hub_oauth_service.dart';
 import 'package:verdor_mobile/transport/hub_relay_client.dart';
 import 'package:verdor_mobile/transport/pure_dart_e2ee_tunnel.dart';
 import 'package:verdor_mobile/transport/transport_contracts.dart';
+import 'package:verdor_mobile/transport/yamux_codec.dart';
 
 /// 已验证连通的活跃远端电脑通道句柄。
 class ActiveDaemonConnection {
@@ -22,6 +30,7 @@ class ActiveDaemonConnection {
     required this.channel,
     required this.daemonVersion,
     required this.latencyMs,
+    this.connectDurationMs = 0,
     this.tunnel,
   });
 
@@ -34,11 +43,17 @@ class ActiveDaemonConnection {
   /// 目标电脑 Daemon 版本号。
   final String daemonVersion;
 
-  /// 首次握手测得的往返延迟（毫秒）。
+  /// 真实网络往返延迟（毫秒，中继由纯净 Yamux Ping 测得，直连由已建连轻量探测测得）。
   final int latencyMs;
 
-  /// 若走中继路线，持有加密隧道以便统一关闭回收。
+  /// 冷启动全流程建连总耗时（毫秒，含 OAuth/票据/反向拨号/握手，仅用于诊断）。
+  final int connectDurationMs;
+
+  /// 若走中继路线，持有加密隧道以便统一关闭回收与存活判定。
   final TunnelTransport? tunnel;
+
+  /// 当前底层通道是否仍存活（中继路径精准检查底层隧道状态）。
+  bool get isTransportAlive => tunnel == null || tunnel!.isConnected;
 
   /// 释放底层 gRPC 通道与中继隧道。
   Future<void> dispose() async {
@@ -52,12 +67,15 @@ class ActiveDaemonConnection {
   }
 }
 
-/// 统一设备拨号管理器（屏蔽直连 TLS 钉扎与 Hub 零知识隧道差异）。
+/// 统一设备拨号管理器（屏蔽直连 TLS 钉扎与 Hub 零知识隧道差异，并复用 Hub 控制面客户端）。
 class DeviceConnectionManager {
   /// 构造设备拨号管理器。
   DeviceConnectionManager({
     required this.trustStore,
     required this.oauthService,
+    this.hubClientFactory,
+    this.keepAliveInterval = YamuxProtocol.defaultKeepAliveInterval,
+    this.keepAliveTimeout = YamuxProtocol.defaultKeepAliveTimeout,
   });
 
   /// TOFU 公钥信任库。
@@ -66,14 +84,41 @@ class DeviceConnectionManager {
   /// Hub OAuth2 令牌与 URL 辅助服务。
   final HubOAuthService oauthService;
 
-  /// 拨通目标 [profile] 并完成 `NodeService.Handshake` 握手验证。
+  /// 中继隧道 Yamux 保活间隔（默认 25 秒）。
+  final Duration keepAliveInterval;
+
+  /// 中继隧道单次 Yamux Ping 超时上限（默认 45 秒）。
+  final Duration keepAliveTimeout;
+
+  /// 可选 `HubRelayClient` 构造覆写（测试注入自定义控制面客户端使用）。
+  final HubRelayClient Function(String hubUrl)? hubClientFactory;
+  final Map<String, HubRelayClient> _pooledHubClients =
+      <String, HubRelayClient>{};
+
+  /// 获取按归一化 `hubUrl` 复用的长生命周期 [HubRelayClient]。
+  HubRelayClient obtainHubClient(String hubUrl) {
+    final normalized = HubOAuthService.normalizeHubUri(hubUrl).toString();
+    final existing = _pooledHubClients[normalized];
+    if (existing != null) {
+      return existing;
+    }
+    final created =
+        hubClientFactory?.call(normalized) ??
+        HubRelayClient.connect(normalized);
+    _pooledHubClients[normalized] = created;
+    return created;
+  }
+
+  /// 拨通目标 [profile] 并完成真实 RTT 测量与 `NodeService.Handshake` 握手验证。
   Future<ActiveDaemonConnection> connect({
     required EndpointProfile profile,
     HubSessionRecord? hubSession,
     Future<void> Function(HubSessionRecord updated)? onHubSessionRefreshed,
+    void Function(int rttMs)? onPingRtt,
+    void Function(Object? reason)? onDisconnected,
     String clientId = 'verdor-mobile',
   }) async {
-    final sw = Stopwatch()..start();
+    final connectSw = Stopwatch()..start();
 
     if (profile.routeMode == ConnectionRouteMode.directTls) {
       final (host, port) = _parseHostPort(profile.endpoint);
@@ -87,12 +132,25 @@ class DeviceConnectionManager {
         final resp = await nodeRepo
             .handshake(clientId: clientId)
             .timeout(const Duration(seconds: 12));
-        sw.stop();
+        // 在已建好的 TLS + HTTP/2 连接上补测一次纯净 RPC 往返 RTT，剔除冷启动握手耗时。
+        final rttSw = Stopwatch()..start();
+        var rttMs = connectSw.elapsedMilliseconds;
+        try {
+          await nodeRepo
+              .handshake(clientId: clientId)
+              .timeout(const Duration(seconds: 4));
+          rttSw.stop();
+          rttMs = rttSw.elapsedMilliseconds;
+        } catch (_) {
+          rttSw.stop();
+        }
+        connectSw.stop();
         return ActiveDaemonConnection(
           profile: profile,
           channel: channel,
           daemonVersion: resp.daemonVersion,
-          latencyMs: sw.elapsedMilliseconds,
+          latencyMs: rttMs,
+          connectDurationMs: connectSw.elapsedMilliseconds,
         );
       } catch (_) {
         await channel.shutdown();
@@ -100,7 +158,7 @@ class DeviceConnectionManager {
       }
     }
 
-    // 中继隧道路径：确保 Hub 凭据有效 -> OpenRelaySession -> TOFU 钉扎 -> Noise NK + Yamux -> Handshake
+    // 中继隧道路径：复用 Hub 控制面 -> OpenRelaySession -> TOFU -> Noise NK + Yamux -> 纯净 Ping RTT -> Handshake
     if (hubSession == null) {
       throw const VerdorError(
         kind: VerdorErrorKind.unauthorized,
@@ -109,86 +167,114 @@ class DeviceConnectionManager {
     }
 
     var activeSession = hubSession;
-    final hubClient = HubRelayClient.connect(activeSession.hubUrl);
+    if (activeSession.isAccessExpiringSoon) {
+      activeSession = await oauthService.refreshOAuthSession(activeSession);
+      if (onHubSessionRefreshed != null) {
+        await onHubSessionRefreshed(activeSession);
+      }
+    }
+
+    final hubClient = obtainHubClient(activeSession.hubUrl);
+    final relay = await hubClient.openRelaySession(
+      accessToken: activeSession.accessToken,
+      daemonId: profile.daemonId,
+    );
+    if (relay.clientTicket.isEmpty || relay.daemonStaticPubkey.length != 32) {
+      throw const VerdorError(
+        kind: VerdorErrorKind.network,
+        userMessage: '中继节点暂未就绪，请确认对应电脑在线后重试。',
+      );
+    }
+
+    final wsUri = HubOAuthService.deriveRelayWsUri(
+      hubEndpoint: activeSession.hubUrl,
+      relayWsPath: relay.relayWsPath.isEmpty
+          ? '/bridge/v1/relay/client'
+          : relay.relayWsPath,
+      clientTicket: relay.clientTicket,
+    );
+
+    final tunnel = PureDartE2eeTunnel(
+      daemonId: profile.daemonId,
+      trustStore: trustStore,
+      keepAliveInterval: keepAliveInterval,
+      keepAliveTimeout: keepAliveTimeout,
+      onPingRtt: onPingRtt,
+      onDisconnected: onDisconnected,
+    );
+
+    final expectedPin = profile.pinnedFingerprintHex.isNotEmpty
+        ? _hexToBytesOrEmpty(
+            DirectTlsConnector.normalizeHexFingerprint(
+              profile.pinnedFingerprintHex,
+            ),
+          )
+        : const <int>[];
+
     try {
-      if (activeSession.isAccessExpiringSoon) {
-        activeSession = await oauthService.refreshOAuthSession(activeSession);
-        if (onHubSessionRefreshed != null) {
-          await onHubSessionRefreshed(activeSession);
-        }
-      }
-
-      final relay = await hubClient.openRelaySession(
-        accessToken: activeSession.accessToken,
-        daemonId: profile.daemonId,
+      await tunnel.connect(
+        relayWssUri: wsUri,
+        daemonStaticPubkey: relay.daemonStaticPubkey,
+        expectedPinSha256:
+            expectedPin.length == sha256.convert(const <int>[]).bytes.length
+            ? expectedPin
+            : const <int>[],
       );
-      if (relay.clientTicket.isEmpty || relay.daemonStaticPubkey.length != 32) {
-        throw const VerdorError(
-          kind: VerdorErrorKind.network,
-          userMessage: '中继节点暂未就绪，请确认对应电脑在线后重试。',
-        );
-      }
+    } catch (_) {
+      await tunnel.close();
+      rethrow;
+    }
 
-      final wsUri = HubOAuthService.deriveRelayWsUri(
-        hubEndpoint: activeSession.hubUrl,
-        relayWsPath: relay.relayWsPath.isEmpty
-            ? '/bridge/v1/relay/client'
-            : relay.relayWsPath,
-        clientTicket: relay.clientTicket,
+    // 隧道已就绪，通过单次纯净 Yamux Ping 测量真实往返 RTT（不含 OAuth/反向拨号/Noise 握手耗时）。
+    late final int measuredRttMs;
+    try {
+      measuredRttMs = await tunnel.measureRtt(
+        timeout: const Duration(seconds: 10),
       );
+    } catch (_) {
+      await tunnel.close();
+      rethrow;
+    }
 
-      final tunnel = PureDartE2eeTunnel(
-        daemonId: profile.daemonId,
-        trustStore: trustStore,
-      );
-
-      final expectedPin = profile.pinnedFingerprintHex.isNotEmpty
-          ? _hexToBytesOrEmpty(
-              DirectTlsConnector.normalizeHexFingerprint(
-                profile.pinnedFingerprintHex,
-              ),
-            )
-          : const <int>[];
-
-      try {
-        await tunnel.connect(
-          relayWssUri: wsUri,
-          daemonStaticPubkey: relay.daemonStaticPubkey,
-          expectedPinSha256: expectedPin.length == sha256.convert(const <int>[]).bytes.length
-              ? expectedPin
-              : const <int>[],
-        );
-      } catch (e) {
-        await tunnel.close();
-        rethrow;
-      }
-
-      final channel = GrpcChannelFactory.createTunnelChannel(
+    final channel = GrpcChannelFactory.createTunnelChannel(
+      tunnel: tunnel,
+      authority: '${profile.daemonId}.verdor.tunnel',
+    );
+    try {
+      final nodeRepo = GrpcNodeRepository(channel);
+      final resp = await nodeRepo
+          .handshake(clientId: clientId)
+          .timeout(const Duration(seconds: 15));
+      connectSw.stop();
+      return ActiveDaemonConnection(
+        profile: profile,
+        channel: channel,
+        daemonVersion: resp.daemonVersion,
+        latencyMs: measuredRttMs,
+        connectDurationMs: connectSw.elapsedMilliseconds,
         tunnel: tunnel,
-        authority: '${profile.daemonId}.verdor.tunnel',
       );
-      try {
-        final nodeRepo = GrpcNodeRepository(channel);
-        final resp = await nodeRepo
-            .handshake(clientId: clientId)
-            .timeout(const Duration(seconds: 15));
-        sw.stop();
-        return ActiveDaemonConnection(
-          profile: profile,
-          channel: channel,
-          daemonVersion: resp.daemonVersion,
-          latencyMs: sw.elapsedMilliseconds,
-          tunnel: tunnel,
-        );
-      } catch (_) {
-        await channel.shutdown();
-        await tunnel.close();
-        rethrow;
-      }
-    } finally {
-      await hubClient.close();
+    } catch (_) {
+      await channel.shutdown();
+      await tunnel.close();
+      rethrow;
     }
   }
+
+  /// 释放全部缓存的 Hub 控制面客户端资源。
+  Future<void> dispose() async {
+    final clients = _pooledHubClients.values.toList(growable: false);
+    _pooledHubClients.clear();
+    for (final c in clients) {
+      try {
+        await c.close();
+      } catch (_) {}
+    }
+  }
+
+  // ==========================================================================
+  // 私有地址与指纹解析辅助
+  // ==========================================================================
 
   static (String host, int port) _parseHostPort(String endpoint) {
     final trimmed = endpoint.trim();

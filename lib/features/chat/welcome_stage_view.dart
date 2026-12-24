@@ -789,7 +789,9 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
                           color: isConnected
                               ? t.primary
                               : (state.connectionStatus ==
-                                        DeviceConnectionStatus.connecting
+                                            DeviceConnectionStatus.connecting ||
+                                        state.connectionStatus ==
+                                            DeviceConnectionStatus.reconnecting
                                     ? t.amber
                                     : t.mutedForeground),
                           shape: BoxShape.circle,
@@ -913,7 +915,8 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
         t.primary,
         '$routeLabel · 在线${latency != null ? ' · ${latency}ms' : ''}',
       ),
-      DeviceConnectionStatus.connecting => (t.amber, '正在连接...'),
+      DeviceConnectionStatus.connecting => (t.amber, '正在连接…'),
+      DeviceConnectionStatus.reconnecting => (t.amber, '正在重新连接…'),
       DeviceConnectionStatus.error => (t.destructive, '连接异常 · 点击重试'),
       DeviceConnectionStatus.disconnected => (t.mutedForeground, '未连接'),
     };

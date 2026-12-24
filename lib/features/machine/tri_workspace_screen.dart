@@ -114,7 +114,10 @@ class _TriWorkspaceScreenState extends ConsumerState<TriWorkspaceScreen> {
     final notifier = ref.read(mobileWorkspaceProvider.notifier);
     if (widget.deviceId.isNotEmpty &&
         (state.activeDeviceId != widget.deviceId ||
-            state.connectionStatus != DeviceConnectionStatus.connected)) {
+            (state.connectionStatus != DeviceConnectionStatus.connected &&
+                state.connectionStatus != DeviceConnectionStatus.connecting &&
+                state.connectionStatus !=
+                    DeviceConnectionStatus.reconnecting))) {
       await notifier.connectToDevice(widget.deviceId);
     }
     if (!mounted) {

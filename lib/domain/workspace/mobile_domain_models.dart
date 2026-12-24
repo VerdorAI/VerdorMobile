@@ -312,7 +312,7 @@ class DeviceSummaryCacheEntry {
   /// 远端设备 ID。
   final String daemonId;
 
-  /// 最近一次实测 `Handshake` 往返延迟（毫秒）。
+  /// 最近一次实测真实往返延迟（毫秒，仅内存实时态，不落盘永久冻结）。
   final int? latencyMs;
 
   /// 该电脑已登记项目总数。
@@ -330,22 +330,41 @@ class DeviceSummaryCacheEntry {
   /// 最近一次刷新时间戳（毫秒）。
   final int updatedAtMs;
 
-  /// 序列化为 JSON 以便落入加密安全存储。
+  /// 生成局部更新后的新缓存条目。
+  DeviceSummaryCacheEntry copyWith({
+    int? latencyMs,
+    bool clearLatencyMs = false,
+    int? projectCount,
+    int? runningSessionCount,
+    List<PendingApproval>? pendingApprovals,
+    List<CachedSessionDigest>? recentSessionTitles,
+    int? updatedAtMs,
+  }) {
+    return DeviceSummaryCacheEntry(
+      daemonId: daemonId,
+      latencyMs: clearLatencyMs ? null : (latencyMs ?? this.latencyMs),
+      projectCount: projectCount ?? this.projectCount,
+      runningSessionCount: runningSessionCount ?? this.runningSessionCount,
+      pendingApprovals: pendingApprovals ?? this.pendingApprovals,
+      recentSessionTitles: recentSessionTitles ?? this.recentSessionTitles,
+      updatedAtMs: updatedAtMs ?? this.updatedAtMs,
+    );
+  }
+
+  /// 序列化为 JSON 以便落入加密安全存储（不持久化瞬时 [latencyMs]，避免跨会话残留过期延迟）。
   Map<String, dynamic> toJson() => <String, dynamic>{
     'daemonId': daemonId,
-    'latencyMs': latencyMs,
     'projectCount': projectCount,
     'runningSessionCount': runningSessionCount,
     'updatedAtMs': updatedAtMs,
     'recentSessionTitles': recentSessionTitles.map((e) => e.toJson()).toList(),
   };
 
-  /// 从 JSON 还原缓存条目。
+  /// 从 JSON 还原缓存条目（始终忽略旧版可能残留的静态延迟字段）。
   factory DeviceSummaryCacheEntry.fromJson(Map<String, dynamic> json) {
     final rawList = (json['recentSessionTitles'] as List<dynamic>?) ?? const [];
     return DeviceSummaryCacheEntry(
       daemonId: (json['daemonId'] as String? ?? '').trim(),
-      latencyMs: (json['latencyMs'] as num?)?.toInt(),
       projectCount: (json['projectCount'] as num?)?.toInt() ?? 0,
       runningSessionCount: (json['runningSessionCount'] as num?)?.toInt() ?? 0,
       updatedAtMs: (json['updatedAtMs'] as num?)?.toInt() ?? 0,

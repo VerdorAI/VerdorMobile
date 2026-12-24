@@ -116,6 +116,9 @@ class _InMemoryYamuxTunnel implements TunnelTransport {
   final YamuxSession _yamux;
 
   @override
+  bool get isConnected => !_yamux.isClosed;
+
+  @override
   Future<void> connect({
     required Uri relayWssUri,
     required List<int> daemonStaticPubkey,
@@ -124,6 +127,10 @@ class _InMemoryYamuxTunnel implements TunnelTransport {
 
   @override
   Future<TunnelByteStream> openStream() async => _yamux.openStream();
+
+  @override
+  Future<int> measureRtt({Duration timeout = const Duration(seconds: 10)}) =>
+      _yamux.ping(timeout: timeout);
 
   @override
   Future<void> close() => _yamux.close();

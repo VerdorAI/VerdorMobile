@@ -1,7 +1,11 @@
 /// 统一 gRPC 通道工厂与 `TunnelTransport` → `package:http2` / `package:grpc` 适配器。
 ///
-/// 依据 `design/0001` 与 `design/0018`：通过 `ClientTransportConnectorChannel`
-/// 统一收口直连 TLS 与零知识 E2EE 隧道，确保上层 `verdor.core.v1` 生成 Stub 零协议分叉。
+/// 依据 `design/0001`、`design/0018` 与 `BUG 0184`：
+/// - 通过 `ClientTransportConnectorChannel` 统一收口直连 TLS 与零知识 E2EE 隧道，
+///   确保上层 `verdor.core.v1` 生成 Stub 零协议分叉；
+/// - [TunnelClientTransportConnector] 严禁使用 `asBroadcastStream()`（保留单订阅流原生
+///   背压且杜绝首包竞态丢失），每次 `connect()` 绑定独立的双向生命周期 [done] 信号；
+/// - 隧道通道关闭 `package:grpc` 默认 5 分钟 `idleTimeout`，避免移动端空闲期误杀活跃流。
 library;
 
 import 'dart:async';
@@ -25,30 +29,49 @@ class TunnelClientTransportConnector extends ClientTransportConnector {
   @override
   final String authority;
 
-  final Completer<void> _doneCompleter = Completer<void>();
+  Completer<void> _activeDoneCompleter = Completer<void>();
 
   @override
   Future<ClientTransportConnection> connect() async {
     final stream = await tunnel.openStream();
     final sink = _TunnelByteStreamSink(stream);
-    final incoming = stream.incoming.asBroadcastStream();
-    unawaited(
-      sink.done.whenComplete(() {
-        if (!_doneCompleter.isCompleted) {
-          _doneCompleter.complete();
-        }
-      }),
+    final connDone = Completer<void>();
+    _activeDoneCompleter = connDone;
+
+    void markDone() {
+      if (!connDone.isCompleted) {
+        connDone.complete();
+      }
+    }
+
+    // 保留单订阅流原生背压（禁 asBroadcastStream），同时双向监听入站终止与本地写端关闭。
+    final incoming = stream.incoming.transform(
+      StreamTransformer<List<int>, List<int>>.fromHandlers(
+        handleData: (List<int> data, EventSink<List<int>> out) {
+          out.add(data);
+        },
+        handleError: (Object error, StackTrace st, EventSink<List<int>> out) {
+          markDone();
+          out.addError(error, st);
+        },
+        handleDone: (EventSink<List<int>> out) {
+          markDone();
+          out.close();
+        },
+      ),
     );
+
+    unawaited(sink.done.whenComplete(markDone));
     return ClientTransportConnection.viaStreams(incoming, sink);
   }
 
   @override
-  Future<void> get done => _doneCompleter.future;
+  Future<void> get done => _activeDoneCompleter.future;
 
   @override
   void shutdown() {
-    if (!_doneCompleter.isCompleted) {
-      _doneCompleter.complete();
+    if (!_activeDoneCompleter.isCompleted) {
+      _activeDoneCompleter.complete();
     }
     unawaited(tunnel.close());
   }
@@ -69,11 +92,17 @@ class GrpcChannelFactory {
     );
     return ClientTransportConnectorChannel(
       connector,
-      options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
+      options: const ChannelOptions(
+        credentials: ChannelCredentials.insecure(),
+        idleTimeout: null,
+      ),
     );
   }
 
   /// 创建经 [TunnelTransport] 零知识隧道承载的 gRPC 通道。
+  ///
+  /// 禁用 `package:grpc` 默认 5 分钟 `idleTimeout` 与最内层激进 HTTP/2 Keepalive，
+  /// 连接保活统一交由底层 Yamux（`25s / 45s`）与重连监督器承担（BUG 0184）。
   static ClientTransportConnectorChannel createTunnelChannel({
     required TunnelTransport tunnel,
     String authority = 'verdor-daemon.tunnel',
@@ -84,7 +113,10 @@ class GrpcChannelFactory {
     );
     return ClientTransportConnectorChannel(
       connector,
-      options: const ChannelOptions(credentials: ChannelCredentials.insecure()),
+      options: const ChannelOptions(
+        credentials: ChannelCredentials.insecure(),
+        idleTimeout: null,
+      ),
     );
   }
 
@@ -111,7 +143,7 @@ class GrpcChannelFactory {
         credentials: isSecure
             ? const ChannelCredentials.secure()
             : const ChannelCredentials.insecure(),
-        connectionTimeout: const Duration(seconds: 3),
+        connectTimeout: const Duration(seconds: 3),
         backoffStrategy: (_) => const Duration(milliseconds: 200),
       ),
     );

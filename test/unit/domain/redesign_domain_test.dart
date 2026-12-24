@@ -187,9 +187,12 @@ void main() {
         ],
       );
 
-      final restored = DeviceSummaryCacheEntry.fromJson(entry.toJson());
+      final json = entry.toJson();
+      expect(json.containsKey('latencyMs'), isFalse);
+      final restored = DeviceSummaryCacheEntry.fromJson(json);
       expect(restored.daemonId, 'mac-pro');
-      expect(restored.latencyMs, 18);
+      // BUG 0184：瞬时往返延迟严禁落盘永久冻结，恢复后应为空等待实时采样刷新。
+      expect(restored.latencyMs, isNull);
       expect(restored.projectCount, 4);
       expect(restored.recentSessionTitles, hasLength(1));
       expect(restored.recentSessionTitles.first.spineKind, SessionSpineKind.running);

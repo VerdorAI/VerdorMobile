@@ -13,6 +13,9 @@ class FfiE2eeTunnelStub implements TunnelTransport {
   const FfiE2eeTunnelStub();
 
   @override
+  bool get isConnected => false;
+
+  @override
   Future<void> connect({
     required Uri relayWssUri,
     required List<int> daemonStaticPubkey,
@@ -25,6 +28,11 @@ class FfiE2eeTunnelStub implements TunnelTransport {
 
   @override
   Future<TunnelByteStream> openStream() {
+    throw UnsupportedError('FfiE2eeTunnelStub 尚未启用。');
+  }
+
+  @override
+  Future<int> measureRtt({Duration timeout = const Duration(seconds: 10)}) {
     throw UnsupportedError('FfiE2eeTunnelStub 尚未启用。');
   }
 

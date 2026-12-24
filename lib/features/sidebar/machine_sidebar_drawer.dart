@@ -298,13 +298,17 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
     final name = device?.displayName ?? '当前电脑';
     final isOnline =
         device != null &&
-        (device.online ||
-            (device.daemonId == state.activeDeviceId &&
-                state.connectionStatus == DeviceConnectionStatus.connected));
+        ((device.daemonId == state.activeDeviceId &&
+                state.connectionStatus == DeviceConnectionStatus.connected) ||
+            (device.daemonId != state.activeDeviceId && device.online));
     final isConnecting =
         device != null &&
         device.daemonId == state.activeDeviceId &&
         state.connectionStatus == DeviceConnectionStatus.connecting;
+    final isReconnecting =
+        device != null &&
+        device.daemonId == state.activeDeviceId &&
+        state.connectionStatus == DeviceConnectionStatus.reconnecting;
     final routeLabel = device == null
         ? '未连接'
         : (device.routeMode == ConnectionRouteMode.directTls
@@ -313,9 +317,9 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
     final latency =
         device?.latencyMs ??
         (device != null ? state.deviceSummaries[device.daemonId]?.latencyMs : null);
-    final statusText = isConnecting
-        ? '连接中…'
-        : (isOnline ? '在线' : '离线');
+    final statusText = isReconnecting
+        ? '重连中…'
+        : (isConnecting ? '连接中…' : (isOnline ? '在线' : '离线'));
     final subtitle = <String>[
       routeLabel,
       if (device != null) statusText,

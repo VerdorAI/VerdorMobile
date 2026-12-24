@@ -591,7 +591,8 @@ class _HubScreenState extends ConsumerState<HubScreen> {
     final isOnline = _isDeviceOnline(device, state);
     final isConnecting =
         device.daemonId == state.activeDeviceId &&
-        state.connectionStatus == DeviceConnectionStatus.connecting;
+        (state.connectionStatus == DeviceConnectionStatus.connecting ||
+            state.connectionStatus == DeviceConnectionStatus.reconnecting);
     final latency = device.latencyMs ?? summary?.latencyMs;
     final projCount = device.projectCount > 0
         ? device.projectCount
@@ -1286,9 +1287,14 @@ class _HubScreenState extends ConsumerState<HubScreen> {
   }
 
   bool _isDeviceOnline(EndpointProfile device, MobileWorkspaceState state) {
-    if (device.daemonId == state.activeDeviceId &&
-        state.connectionStatus == DeviceConnectionStatus.connected) {
-      return true;
+    if (device.daemonId == state.activeDeviceId) {
+      if (state.connectionStatus == DeviceConnectionStatus.connected) {
+        return true;
+      }
+      if (state.connectionStatus == DeviceConnectionStatus.reconnecting ||
+          state.connectionStatus == DeviceConnectionStatus.error) {
+        return false;
+      }
     }
     return device.online;
   }

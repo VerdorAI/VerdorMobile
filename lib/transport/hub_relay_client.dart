@@ -1,9 +1,10 @@
-/// `VerdorHub` 控制面客户端（支持 gRPC h2 与 Connect JSON HTTP/1.1 自动回退）。
+/// `VerdorHub` 控制面客户端（支持 gRPC h2 与 Connect JSON HTTP/1.1 并发竞速回退与连接复用）。
 ///
-/// 依据 `design/0004`、`design/0033` 与 `design/0018`：
-/// - 若远端 Hub 或其前端反代支持 HTTP/2 gRPC，优先通过 `verdor.hub.v1` 生成 Stub 通信；
-/// - 若遇只代理 HTTP/1.1 的 Nginx/Cloudflare 反代导致 HTTP/2 建连失败，自动无缝切至
-///   `VerdorHub` 同端口原生支持的 Connect JSON（`POST /verdor.hub.v1.<Service>/<Method>`）。
+/// 依据 `design/0004`、`design/0033`、`design/0018` 与 `BUG 0184`：
+/// - 内部复用长生命周期 HTTP/2 `ClientChannel` 与 Keep-Alive `HttpClient`，消除反复建拆
+///   TCP+TLS 握手开销；
+/// - 首次面对未知反代环境采用 Happy Eyeballs 并发探测（h2 `220ms` 未返回即并发发起
+///   Connect JSON），彻底消除原有 `900ms` 串行超时硬惩罚，并支持持久化记忆偏好域名。
 library;
 
 import 'dart:async';
@@ -24,31 +25,34 @@ class HubRelayClient {
   HubRelayClient(
     grpc_api.ClientChannel channel, {
     this.httpFallbackBaseUri,
-    HttpClient Function()? httpClientFactory,
+    this.httpClientFactory,
+    this.connectRaceDelay = const Duration(milliseconds: 220),
   }) : _auth = hubv1.AuthServiceClient(channel),
        _mfa = hubv1.MfaServiceClient(channel),
        _directory = hubv1.NodeDirectoryServiceClient(channel),
-       _ownedChannel = null,
-       _httpClientFactory = httpClientFactory ?? HttpClient.new;
+       _ownedChannel = null;
 
-  /// 根据 `VerdorHub` 地址构造自适应客户端（gRPC HTTP/2 + Connect HTTP/1.1 自动回退）。
+  /// 根据 `VerdorHub` 地址构造自适应客户端（gRPC HTTP/2 + Connect HTTP/1.1 竞速回退）。
   factory HubRelayClient.connect(
     String hubEndpoint, {
     HttpClient Function()? httpClientFactory,
+    Duration connectRaceDelay = const Duration(milliseconds: 220),
   }) {
     final hubUri = HubOAuthService.normalizeHubUri(hubEndpoint);
     final channel = GrpcChannelFactory.createHubChannel(hubUri);
     return HubRelayClient._owned(
       channel: channel,
       httpFallbackBaseUri: hubUri,
-      httpClientFactory: httpClientFactory ?? HttpClient.new,
+      httpClientFactory: httpClientFactory,
+      connectRaceDelay: connectRaceDelay,
     );
   }
 
   HubRelayClient._owned({
     required ClientChannel channel,
     required Uri this.httpFallbackBaseUri,
-    required this._httpClientFactory,
+    required this.httpClientFactory,
+    required this.connectRaceDelay,
   }) : _auth = hubv1.AuthServiceClient(channel),
        _mfa = hubv1.MfaServiceClient(channel),
        _directory = hubv1.NodeDirectoryServiceClient(channel),
@@ -61,9 +65,40 @@ class HubRelayClient {
 
   /// Connect JSON HTTP/1.1 回退基地址（可为空）。
   final Uri? httpFallbackBaseUri;
-  final HttpClient Function() _httpClientFactory;
+
+  /// 未知 Hub 并发发起 Connect JSON 竞速前的 h2 领跑窗口（默认 `220ms`）。
+  final Duration connectRaceDelay;
+
+  /// 可选自定义 `HttpClient` 工厂（缺省使用内部 Keep-Alive 复用连接）。
+  final HttpClient Function()? httpClientFactory;
+  HttpClient? _reusableHttpClient;
+  bool _closed = false;
+
   static final Set<String> _connectPreferredHubs = <String>{};
+
+  /// 当探测确认某个 Hub 需要优先走 Connect HTTP/1.1 时的可选持久化回调。
+  static void Function(String normalizedHubUrl)? onConnectPreferredDetected;
+
   bool _preferConnectFallback = false;
+
+  /// 启动阶段预置历史已确认优先走 Connect HTTP/1.1 的 Hub 地址集合，冷启零探测惩罚。
+  static void seedConnectPreferredHubs(Iterable<String> hubUrls) {
+    for (final url in hubUrls) {
+      final trimmed = url.trim();
+      if (trimmed.isNotEmpty) {
+        _connectPreferredHubs.add(trimmed);
+      }
+    }
+  }
+
+  /// 导出当前已知优先走 Connect HTTP/1.1 的 Hub 地址快照。
+  static Set<String> exportConnectPreferredHubs() =>
+      Set<String>.unmodifiable(_connectPreferredHubs);
+
+  /// 清空内存中的 Connect 协议偏好缓存（仅供单测隔离使用）。
+  static void clearConnectPreferredHubsForTest() {
+    _connectPreferredHubs.clear();
+  }
 
   /// 查询 Hub 策略与 MFA 要求。
   Future<hubv1.GetServerPolicyResponse> getServerPolicy() async {
@@ -218,17 +253,25 @@ class HubRelayClient {
     );
   }
 
-  /// 关闭自持有的底层 gRPC 通道。
+  /// 关闭自持有的底层 gRPC 通道与复用 Keep-Alive HTTP 客户端。
   Future<void> close() async {
+    _closed = true;
+    final httpClient = _reusableHttpClient;
+    _reusableHttpClient = null;
+    httpClient?.close(force: true);
     final owned = _ownedChannel;
     if (owned != null) {
       await owned.shutdown();
     }
   }
 
+  // ==========================================================================
+  // 私有并发回退、Keep-Alive 连接复用与错误映射
+  // ==========================================================================
+
   CallOptions _rpcCallOptions({String? accessToken}) {
     final timeout = httpFallbackBaseUri != null
-        ? const Duration(milliseconds: 900)
+        ? const Duration(seconds: 4)
         : const Duration(seconds: 12);
     return CallOptions(
       timeout: timeout,
@@ -236,6 +279,13 @@ class HubRelayClient {
           ? null
           : <String, String>{'authorization': 'Bearer $accessToken'},
     );
+  }
+
+  void _markConnectPreferred(String hubKey) {
+    _preferConnectFallback = true;
+    if (_connectPreferredHubs.add(hubKey)) {
+      onConnectPreferredDetected?.call(hubKey);
+    }
   }
 
   Future<T> _callWithConnectFallback<T>({
@@ -247,8 +297,21 @@ class HubRelayClient {
     String? accessToken,
   }) async {
     final hubKey = httpFallbackBaseUri?.toString();
-    if (hubKey != null &&
-        (_preferConnectFallback || _connectPreferredHubs.contains(hubKey))) {
+    if (hubKey == null) {
+      try {
+        return await rpcCall();
+      } on GrpcError catch (e) {
+        throw _mapGrpcError(e);
+      } on SocketException catch (e) {
+        throw VerdorError(
+          kind: VerdorErrorKind.network,
+          userMessage: '无法连接中继服务器，请确认网络畅通后重试。',
+          detail: '$e',
+        );
+      }
+    }
+
+    if (_preferConnectFallback || _connectPreferredHubs.contains(hubKey)) {
       return _callConnectJson<T>(
         serviceName: serviceName,
         methodName: methodName,
@@ -257,29 +320,117 @@ class HubRelayClient {
         accessToken: accessToken,
       );
     }
-    try {
-      return await rpcCall();
-    } on GrpcError catch (e) {
-      if (hubKey != null && _shouldFallbackToConnect(e)) {
-        final result = await _callConnectJson<T>(
+
+    // Happy Eyeballs 并发回退：h2 优先领跑 connectRaceDelay（220ms），
+    // 若遇仅支持 HTTP/1.1 的反代或 h2 握手迟缓则立刻并发补发 Connect JSON，消除 900ms 串行等待。
+    final winner = Completer<T>();
+    Timer? raceTimer;
+    var connectStarted = false;
+    var grpcDone = false;
+    var connectDone = false;
+    Object? grpcFailure;
+    Object? connectFailure;
+
+    void finishErrorIfBothFailed() {
+      if (winner.isCompleted) {
+        return;
+      }
+      if (grpcDone && connectStarted && connectDone) {
+        winner.completeError(
+          connectFailure ??
+              grpcFailure ??
+              const VerdorError(
+                kind: VerdorErrorKind.network,
+                userMessage: '无法连接中继服务器，请确认网络畅通后重试。',
+              ),
+        );
+      }
+    }
+
+    void startConnect() {
+      if (connectStarted || winner.isCompleted) {
+        return;
+      }
+      connectStarted = true;
+      raceTimer?.cancel();
+      raceTimer = null;
+      unawaited(
+        _callConnectJson<T>(
           serviceName: serviceName,
           methodName: methodName,
           requestBody: requestBody,
           fromConnectJson: fromConnectJson,
           accessToken: accessToken,
-        );
-        _preferConnectFallback = true;
-        _connectPreferredHubs.add(hubKey);
-        return result;
-      }
-      throw _mapGrpcError(e);
-    } on SocketException catch (e) {
-      throw VerdorError(
-        kind: VerdorErrorKind.network,
-        userMessage: '无法连接中继服务器，请确认网络畅通后重试。',
-        detail: '$e',
+        ).then<void>(
+          (value) {
+            connectDone = true;
+            _markConnectPreferred(hubKey);
+            if (!winner.isCompleted) {
+              winner.complete(value);
+            }
+          },
+          onError: (Object err) {
+            connectDone = true;
+            connectFailure = err;
+            if (err is VerdorError &&
+                err.kind == VerdorErrorKind.unauthorized &&
+                !winner.isCompleted) {
+              _markConnectPreferred(hubKey);
+              winner.completeError(err);
+              return;
+            }
+            finishErrorIfBothFailed();
+          },
+        ),
       );
     }
+
+    raceTimer = Timer(connectRaceDelay, startConnect);
+
+    unawaited(
+      rpcCall().then<void>(
+        (value) {
+          grpcDone = true;
+          raceTimer?.cancel();
+          raceTimer = null;
+          if (!winner.isCompleted) {
+            winner.complete(value);
+          }
+        },
+        onError: (Object err) {
+          grpcDone = true;
+          if (err is GrpcError) {
+            if (_shouldFallbackToConnect(err)) {
+              grpcFailure = _mapGrpcError(err);
+              startConnect();
+              finishErrorIfBothFailed();
+              return;
+            }
+            raceTimer?.cancel();
+            raceTimer = null;
+            if (!winner.isCompleted) {
+              winner.completeError(_mapGrpcError(err));
+            }
+            return;
+          }
+          if (err is SocketException) {
+            grpcFailure = VerdorError(
+              kind: VerdorErrorKind.network,
+              userMessage: '无法连接中继服务器，请确认网络畅通后重试。',
+              detail: '$err',
+            );
+            startConnect();
+            finishErrorIfBothFailed();
+            return;
+          }
+          grpcFailure = err;
+          startConnect();
+          finishErrorIfBothFailed();
+        },
+      ),
+    );
+
+    return winner.future;
   }
 
   bool _shouldFallbackToConnect(GrpcError e) {
@@ -288,6 +439,20 @@ class HubRelayClient {
         e.code == StatusCode.unknown ||
         e.code == StatusCode.unimplemented ||
         e.code == StatusCode.internal;
+  }
+
+  HttpClient _obtainHttpClient() {
+    final existing = _reusableHttpClient;
+    if (existing != null) {
+      return existing;
+    }
+    final created = (httpClientFactory ?? HttpClient.new)()
+      ..connectionTimeout = const Duration(seconds: 12)
+      ..idleTimeout = const Duration(seconds: 60);
+    if (!_closed) {
+      _reusableHttpClient = created;
+    }
+    return created;
   }
 
   Future<T> _callConnectJson<T>({
@@ -300,8 +465,7 @@ class HubRelayClient {
     final base = httpFallbackBaseUri!;
     final basePath = base.path.isEmpty ? '' : base.path;
     final endpoint = base.replace(path: '$basePath/$serviceName/$methodName');
-    final client = _httpClientFactory()
-      ..connectionTimeout = const Duration(seconds: 12);
+    final client = _obtainHttpClient();
     try {
       final req = await client.postUrl(endpoint);
       req.headers.set(HttpHeaders.contentTypeHeader, 'application/json');
@@ -345,8 +509,6 @@ class HubRelayClient {
         userMessage: '无法连接中继服务器，请确认网络或服务器地址。',
         detail: '$e',
       );
-    } finally {
-      client.close(force: true);
     }
   }
 
@@ -359,7 +521,8 @@ class HubRelayClient {
         detail: '${e.codeName}: ${e.message}',
       );
     }
-    if (e.code == StatusCode.unavailable || e.code == StatusCode.deadlineExceeded) {
+    if (e.code == StatusCode.unavailable ||
+        e.code == StatusCode.deadlineExceeded) {
       return VerdorError(
         kind: VerdorErrorKind.network,
         userMessage: '当前无法连接到目标主机或中继服务器。',

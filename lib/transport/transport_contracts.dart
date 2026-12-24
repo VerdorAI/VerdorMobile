@@ -62,6 +62,31 @@ class EndpointProfile {
   /// 宿主机系统与架构（如 `darwin/arm64`）。
   final String osArch;
 
+  /// 生成局部更新后的新设备档案快照。
+  EndpointProfile copyWith({
+    String? displayName,
+    ConnectionRouteMode? routeMode,
+    String? endpoint,
+    String? pinnedFingerprintHex,
+    int? latencyMs,
+    bool clearLatencyMs = false,
+    int? projectCount,
+    bool? online,
+    String? osArch,
+  }) {
+    return EndpointProfile(
+      daemonId: daemonId,
+      displayName: displayName ?? this.displayName,
+      routeMode: routeMode ?? this.routeMode,
+      endpoint: endpoint ?? this.endpoint,
+      pinnedFingerprintHex: pinnedFingerprintHex ?? this.pinnedFingerprintHex,
+      latencyMs: clearLatencyMs ? null : (latencyMs ?? this.latencyMs),
+      projectCount: projectCount ?? this.projectCount,
+      online: online ?? this.online,
+      osArch: osArch ?? this.osArch,
+    );
+  }
+
   /// 序列化为 JSON（仅用于持久化直连设备档案）。
   Map<String, dynamic> toJson() => <String, dynamic>{
     'daemonId': daemonId,
@@ -105,6 +130,9 @@ abstract interface class TunnelByteStream {
 
 /// 端到端加密多路复用隧道抽象（屏蔽纯 Dart 一期主力与 Rust FFI 预留槽位）。
 abstract interface class TunnelTransport {
+  /// 当前底层加密隧道是否仍处于已连接存活状态。
+  bool get isConnected;
+
   /// 经中继票据拨通加密隧道并完成 TOFU 公钥校验。
   Future<void> connect({
     required Uri relayWssUri,
@@ -114,6 +142,9 @@ abstract interface class TunnelTransport {
 
   /// 在已建立的加密多路复用会话中开启一条逻辑双向流。
   Future<TunnelByteStream> openStream();
+
+  /// 发送一次纯净的会话级保活探测（Yamux Ping），返回真实往返延迟（毫秒）。
+  Future<int> measureRtt({Duration timeout = const Duration(seconds: 10)});
 
   /// 关闭整条隧道并释放底层资源。
   Future<void> close();
