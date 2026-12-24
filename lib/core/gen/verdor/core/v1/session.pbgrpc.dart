@@ -104,6 +104,13 @@ class SessionServiceClient extends $grpc.Client {
     return $createUnaryCall(_$listSessionMessages, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.PreviewArchiveSessionResponse> previewArchiveSession(
+    $0.PreviewArchiveSessionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$previewArchiveSession, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.ArchiveSessionResponse> archiveSession(
     $0.ArchiveSessionRequest request, {
     $grpc.CallOptions? options,
@@ -195,6 +202,31 @@ class SessionServiceClient extends $grpc.Client {
     $grpc.CallOptions? options,
   }) {
     return $createUnaryCall(_$deleteTagDefinition, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.BatchDeleteTagDefinitionsResponse>
+      batchDeleteTagDefinitions(
+    $0.BatchDeleteTagDefinitionsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$batchDeleteTagDefinitions, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.MergeTagDefinitionsResponse> mergeTagDefinitions(
+    $0.MergeTagDefinitionsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$mergeTagDefinitions, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.BatchUpdateSessionTagsResponse>
+      batchUpdateSessionTags(
+    $0.BatchUpdateSessionTagsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$batchUpdateSessionTags, request,
+        options: options);
   }
 
   $grpc.ResponseFuture<$0.ListSessionForkPointsResponse> listSessionForkPoints(
@@ -381,6 +413,11 @@ class SessionServiceClient extends $grpc.Client {
       '/verdor.core.v1.SessionService/ListSessionMessages',
       ($0.ListSessionMessagesRequest value) => value.writeToBuffer(),
       $0.ListSessionMessagesResponse.fromBuffer);
+  static final _$previewArchiveSession = $grpc.ClientMethod<
+          $0.PreviewArchiveSessionRequest, $0.PreviewArchiveSessionResponse>(
+      '/verdor.core.v1.SessionService/PreviewArchiveSession',
+      ($0.PreviewArchiveSessionRequest value) => value.writeToBuffer(),
+      $0.PreviewArchiveSessionResponse.fromBuffer);
   static final _$archiveSession =
       $grpc.ClientMethod<$0.ArchiveSessionRequest, $0.ArchiveSessionResponse>(
           '/verdor.core.v1.SessionService/ArchiveSession',
@@ -444,6 +481,22 @@ class SessionServiceClient extends $grpc.Client {
       '/verdor.core.v1.SessionService/DeleteTagDefinition',
       ($0.DeleteTagDefinitionRequest value) => value.writeToBuffer(),
       $0.DeleteTagDefinitionResponse.fromBuffer);
+  static final _$batchDeleteTagDefinitions = $grpc.ClientMethod<
+          $0.BatchDeleteTagDefinitionsRequest,
+          $0.BatchDeleteTagDefinitionsResponse>(
+      '/verdor.core.v1.SessionService/BatchDeleteTagDefinitions',
+      ($0.BatchDeleteTagDefinitionsRequest value) => value.writeToBuffer(),
+      $0.BatchDeleteTagDefinitionsResponse.fromBuffer);
+  static final _$mergeTagDefinitions = $grpc.ClientMethod<
+          $0.MergeTagDefinitionsRequest, $0.MergeTagDefinitionsResponse>(
+      '/verdor.core.v1.SessionService/MergeTagDefinitions',
+      ($0.MergeTagDefinitionsRequest value) => value.writeToBuffer(),
+      $0.MergeTagDefinitionsResponse.fromBuffer);
+  static final _$batchUpdateSessionTags = $grpc.ClientMethod<
+          $0.BatchUpdateSessionTagsRequest, $0.BatchUpdateSessionTagsResponse>(
+      '/verdor.core.v1.SessionService/BatchUpdateSessionTags',
+      ($0.BatchUpdateSessionTagsRequest value) => value.writeToBuffer(),
+      $0.BatchUpdateSessionTagsResponse.fromBuffer);
   static final _$listSessionForkPoints = $grpc.ClientMethod<
           $0.ListSessionForkPointsRequest, $0.ListSessionForkPointsResponse>(
       '/verdor.core.v1.SessionService/ListSessionForkPoints',
@@ -626,6 +679,15 @@ abstract class SessionServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.ListSessionMessagesRequest.fromBuffer(value),
         ($0.ListSessionMessagesResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.PreviewArchiveSessionRequest,
+            $0.PreviewArchiveSessionResponse>(
+        'PreviewArchiveSession',
+        previewArchiveSession_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.PreviewArchiveSessionRequest.fromBuffer(value),
+        ($0.PreviewArchiveSessionResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.ArchiveSessionRequest,
             $0.ArchiveSessionResponse>(
         'ArchiveSession',
@@ -734,6 +796,33 @@ abstract class SessionServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.DeleteTagDefinitionRequest.fromBuffer(value),
         ($0.DeleteTagDefinitionResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.BatchDeleteTagDefinitionsRequest,
+            $0.BatchDeleteTagDefinitionsResponse>(
+        'BatchDeleteTagDefinitions',
+        batchDeleteTagDefinitions_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.BatchDeleteTagDefinitionsRequest.fromBuffer(value),
+        ($0.BatchDeleteTagDefinitionsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.MergeTagDefinitionsRequest,
+            $0.MergeTagDefinitionsResponse>(
+        'MergeTagDefinitions',
+        mergeTagDefinitions_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.MergeTagDefinitionsRequest.fromBuffer(value),
+        ($0.MergeTagDefinitionsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.BatchUpdateSessionTagsRequest,
+            $0.BatchUpdateSessionTagsResponse>(
+        'BatchUpdateSessionTags',
+        batchUpdateSessionTags_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.BatchUpdateSessionTagsRequest.fromBuffer(value),
+        ($0.BatchUpdateSessionTagsResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.ListSessionForkPointsRequest,
             $0.ListSessionForkPointsResponse>(
         'ListSessionForkPoints',
@@ -981,6 +1070,15 @@ abstract class SessionServiceBase extends $grpc.Service {
   $async.Future<$0.ListSessionMessagesResponse> listSessionMessages(
       $grpc.ServiceCall call, $0.ListSessionMessagesRequest request);
 
+  $async.Future<$0.PreviewArchiveSessionResponse> previewArchiveSession_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.PreviewArchiveSessionRequest> $request) async {
+    return previewArchiveSession($call, await $request);
+  }
+
+  $async.Future<$0.PreviewArchiveSessionResponse> previewArchiveSession(
+      $grpc.ServiceCall call, $0.PreviewArchiveSessionRequest request);
+
   $async.Future<$0.ArchiveSessionResponse> archiveSession_Pre(
       $grpc.ServiceCall $call,
       $async.Future<$0.ArchiveSessionRequest> $request) async {
@@ -1087,6 +1185,33 @@ abstract class SessionServiceBase extends $grpc.Service {
 
   $async.Future<$0.DeleteTagDefinitionResponse> deleteTagDefinition(
       $grpc.ServiceCall call, $0.DeleteTagDefinitionRequest request);
+
+  $async.Future<$0.BatchDeleteTagDefinitionsResponse>
+      batchDeleteTagDefinitions_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.BatchDeleteTagDefinitionsRequest> $request) async {
+    return batchDeleteTagDefinitions($call, await $request);
+  }
+
+  $async.Future<$0.BatchDeleteTagDefinitionsResponse> batchDeleteTagDefinitions(
+      $grpc.ServiceCall call, $0.BatchDeleteTagDefinitionsRequest request);
+
+  $async.Future<$0.MergeTagDefinitionsResponse> mergeTagDefinitions_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.MergeTagDefinitionsRequest> $request) async {
+    return mergeTagDefinitions($call, await $request);
+  }
+
+  $async.Future<$0.MergeTagDefinitionsResponse> mergeTagDefinitions(
+      $grpc.ServiceCall call, $0.MergeTagDefinitionsRequest request);
+
+  $async.Future<$0.BatchUpdateSessionTagsResponse> batchUpdateSessionTags_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.BatchUpdateSessionTagsRequest> $request) async {
+    return batchUpdateSessionTags($call, await $request);
+  }
+
+  $async.Future<$0.BatchUpdateSessionTagsResponse> batchUpdateSessionTags(
+      $grpc.ServiceCall call, $0.BatchUpdateSessionTagsRequest request);
 
   $async.Future<$0.ListSessionForkPointsResponse> listSessionForkPoints_Pre(
       $grpc.ServiceCall $call,

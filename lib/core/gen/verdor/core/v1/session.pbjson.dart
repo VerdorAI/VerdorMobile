@@ -245,6 +245,43 @@ final $typed_data.Uint8List sessionArchiveFilterDescriptor = $convert.base64Deco
     'UkNISVZFX0ZJTFRFUl9JTkNMVURFEAISHwobU0VTU0lPTl9BUkNISVZFX0ZJTFRFUl9PTkxZEA'
     'M=');
 
+@$core.Deprecated('Use archiveRiskLevelDescriptor instead')
+const ArchiveRiskLevel$json = {
+  '1': 'ArchiveRiskLevel',
+  '2': [
+    {'1': 'ARCHIVE_RISK_LEVEL_UNSPECIFIED', '2': 0},
+    {'1': 'ARCHIVE_RISK_LEVEL_SAFE', '2': 1},
+    {'1': 'ARCHIVE_RISK_LEVEL_NOTICE', '2': 2},
+    {'1': 'ARCHIVE_RISK_LEVEL_WARNING', '2': 3},
+    {'1': 'ARCHIVE_RISK_LEVEL_DANGER', '2': 4},
+  ],
+};
+
+/// Descriptor for `ArchiveRiskLevel`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List archiveRiskLevelDescriptor = $convert.base64Decode(
+    'ChBBcmNoaXZlUmlza0xldmVsEiIKHkFSQ0hJVkVfUklTS19MRVZFTF9VTlNQRUNJRklFRBAAEh'
+    'sKF0FSQ0hJVkVfUklTS19MRVZFTF9TQUZFEAESHQoZQVJDSElWRV9SSVNLX0xFVkVMX05PVElD'
+    'RRACEh4KGkFSQ0hJVkVfUklTS19MRVZFTF9XQVJOSU5HEAMSHQoZQVJDSElWRV9SSVNLX0xFVk'
+    'VMX0RBTkdFUhAE');
+
+@$core.Deprecated('Use archiveWorktreeActionDescriptor instead')
+const ArchiveWorktreeAction$json = {
+  '1': 'ArchiveWorktreeAction',
+  '2': [
+    {'1': 'ARCHIVE_WORKTREE_ACTION_UNSPECIFIED', '2': 0},
+    {'1': 'ARCHIVE_WORKTREE_ACTION_SNAPSHOT_AND_REMOVE', '2': 1},
+    {'1': 'ARCHIVE_WORKTREE_ACTION_KEEP_WORKTREE', '2': 2},
+    {'1': 'ARCHIVE_WORKTREE_ACTION_FORCE_REMOVE_WITHOUT_SNAPSHOT', '2': 3},
+  ],
+};
+
+/// Descriptor for `ArchiveWorktreeAction`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List archiveWorktreeActionDescriptor = $convert.base64Decode(
+    'ChVBcmNoaXZlV29ya3RyZWVBY3Rpb24SJwojQVJDSElWRV9XT1JLVFJFRV9BQ1RJT05fVU5TUE'
+    'VDSUZJRUQQABIvCitBUkNISVZFX1dPUktUUkVFX0FDVElPTl9TTkFQU0hPVF9BTkRfUkVNT1ZF'
+    'EAESKQolQVJDSElWRV9XT1JLVFJFRV9BQ1RJT05fS0VFUF9XT1JLVFJFRRACEjkKNUFSQ0hJVk'
+    'VfV09SS1RSRUVfQUNUSU9OX0ZPUkNFX1JFTU9WRV9XSVRIT1VUX1NOQVBTSE9UEAM=');
+
 @$core.Deprecated('Use archiveWorktreeStateDescriptor instead')
 const ArchiveWorktreeState$json = {
   '1': 'ArchiveWorktreeState',
@@ -252,6 +289,8 @@ const ArchiveWorktreeState$json = {
     {'1': 'ARCHIVE_WORKTREE_STATE_UNSPECIFIED', '2': 0},
     {'1': 'ARCHIVE_WORKTREE_STATE_PRESENT', '2': 1},
     {'1': 'ARCHIVE_WORKTREE_STATE_RECLAIMED', '2': 2},
+    {'1': 'ARCHIVE_WORKTREE_STATE_REMOVED_WITHOUT_SNAPSHOT', '2': 3},
+    {'1': 'ARCHIVE_WORKTREE_STATE_SNAPSHOT_EXPIRED', '2': 4},
   ],
 };
 
@@ -259,7 +298,9 @@ const ArchiveWorktreeState$json = {
 final $typed_data.Uint8List archiveWorktreeStateDescriptor = $convert.base64Decode(
     'ChRBcmNoaXZlV29ya3RyZWVTdGF0ZRImCiJBUkNISVZFX1dPUktUUkVFX1NUQVRFX1VOU1BFQ0'
     'lGSUVEEAASIgoeQVJDSElWRV9XT1JLVFJFRV9TVEFURV9QUkVTRU5UEAESJAogQVJDSElWRV9X'
-    'T1JLVFJFRV9TVEFURV9SRUNMQUlNRUQQAg==');
+    'T1JLVFJFRV9TVEFURV9SRUNMQUlNRUQQAhIzCi9BUkNISVZFX1dPUktUUkVFX1NUQVRFX1JFTU'
+    '9WRURfV0lUSE9VVF9TTkFQU0hPVBADEisKJ0FSQ0hJVkVfV09SS1RSRUVfU1RBVEVfU05BUFNI'
+    'T1RfRVhQSVJFRBAE');
 
 @$core.Deprecated('Use archiveRecoveryModeDescriptor instead')
 const ArchiveRecoveryMode$json = {
@@ -1043,6 +1084,7 @@ const CreateSessionRequest$json = {
       '5': 8,
       '10': 'deferHarnessOpen'
     },
+    {'1': 'initial_tag_ids', '3': 21, '4': 3, '5': 9, '10': 'initialTagIds'},
   ],
   '3': [CreateSessionRequest_HarnessOptionsEntry$json],
 };
@@ -1076,8 +1118,9 @@ final $typed_data.Uint8List createSessionRequestDescriptor = $convert.base64Deco
     'aWRlcl9pZBgQIAEoCVIKcHJvdmlkZXJJZBIoChB0aXRsZV9pc19wcmV2aWV3GBEgASgIUg50aX'
     'RsZUlzUHJldmlldxIdCgphY2NvdW50X2lkGBIgASgJUglhY2NvdW50SWQSIQoMd29ya3NwYWNl'
     'X2lkGBMgASgJUgt3b3Jrc3BhY2VJZBIsChJkZWZlcl9oYXJuZXNzX29wZW4YFCABKAhSEGRlZm'
-    'VySGFybmVzc09wZW4aQQoTSGFybmVzc09wdGlvbnNFbnRyeRIQCgNrZXkYASABKAlSA2tleRIU'
-    'CgV2YWx1ZRgCIAEoCVIFdmFsdWU6AjgB');
+    'VySGFybmVzc09wZW4SJgoPaW5pdGlhbF90YWdfaWRzGBUgAygJUg1pbml0aWFsVGFnSWRzGkEK'
+    'E0hhcm5lc3NPcHRpb25zRW50cnkSEAoDa2V5GAEgASgJUgNrZXkSFAoFdmFsdWUYAiABKAlSBX'
+    'ZhbHVlOgI4AQ==');
 
 @$core.Deprecated('Use createSessionResponseDescriptor instead')
 const CreateSessionResponse$json = {
@@ -2303,6 +2346,21 @@ const SessionRuntimeState$json = {
       '6': '.verdor.core.v1.ApprovalExecution',
       '10': 'approvalExecutions'
     },
+    {
+      '1': 'turn_end_archive_pending',
+      '3': 12,
+      '4': 1,
+      '5': 8,
+      '10': 'turnEndArchivePending'
+    },
+    {
+      '1': 'turn_end_archive_action',
+      '3': 13,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.ArchiveWorktreeAction',
+      '10': 'turnEndArchiveAction'
+    },
   ],
 };
 
@@ -2319,7 +2377,9 @@ final $typed_data.Uint8List sessionRuntimeStateDescriptor = $convert.base64Decod
     'X3BlbmRpbmcYCSABKAhSEGludGVycnVwdFBlbmRpbmcSNwoFcXVldWUYCiABKAsyIS52ZXJkb3'
     'IuY29yZS52MS5RdWV1ZVVwZGF0ZWRFdmVudFIFcXVldWUSUgoTYXBwcm92YWxfZXhlY3V0aW9u'
     'cxgLIAMoCzIhLnZlcmRvci5jb3JlLnYxLkFwcHJvdmFsRXhlY3V0aW9uUhJhcHByb3ZhbEV4ZW'
-    'N1dGlvbnM=');
+    'N1dGlvbnMSNwoYdHVybl9lbmRfYXJjaGl2ZV9wZW5kaW5nGAwgASgIUhV0dXJuRW5kQXJjaGl2'
+    'ZVBlbmRpbmcSXAoXdHVybl9lbmRfYXJjaGl2ZV9hY3Rpb24YDSABKA4yJS52ZXJkb3IuY29yZS'
+    '52MS5BcmNoaXZlV29ya3RyZWVBY3Rpb25SFHR1cm5FbmRBcmNoaXZlQWN0aW9u');
 
 @$core.Deprecated('Use runtimeStateChangedEventDescriptor instead')
 const RuntimeStateChangedEvent$json = {
@@ -3439,6 +3499,15 @@ const SendSessionCommandRequest$json = {
       '9': 0,
       '10': 'deliverTurn'
     },
+    {
+      '1': 'cancel_pending_archive',
+      '3': 23,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.CancelPendingArchiveCommand',
+      '9': 0,
+      '10': 'cancelPendingArchive'
+    },
   ],
   '8': [
     {'1': 'command'},
@@ -3467,7 +3536,18 @@ final $typed_data.Uint8List sendSessionCommandRequestDescriptor = $convert.base6
     'gAUg90YWtlb3ZlclNlc3Npb24SZgoXcmVsZWFzZV9zZXNzaW9uX2NvbnRyb2wYFSABKAsyLC52'
     'ZXJkb3IuY29yZS52MS5SZWxlYXNlU2Vzc2lvbkNvbnRyb2xDb21tYW5kSABSFXJlbGVhc2VTZX'
     'NzaW9uQ29udHJvbBJHCgxkZWxpdmVyX3R1cm4YFiABKAsyIi52ZXJkb3IuY29yZS52MS5EZWxp'
-    'dmVyVHVybkNvbW1hbmRIAFILZGVsaXZlclR1cm5CCQoHY29tbWFuZA==');
+    'dmVyVHVybkNvbW1hbmRIAFILZGVsaXZlclR1cm4SYwoWY2FuY2VsX3BlbmRpbmdfYXJjaGl2ZR'
+    'gXIAEoCzIrLnZlcmRvci5jb3JlLnYxLkNhbmNlbFBlbmRpbmdBcmNoaXZlQ29tbWFuZEgAUhRj'
+    'YW5jZWxQZW5kaW5nQXJjaGl2ZUIJCgdjb21tYW5k');
+
+@$core.Deprecated('Use cancelPendingArchiveCommandDescriptor instead')
+const CancelPendingArchiveCommand$json = {
+  '1': 'CancelPendingArchiveCommand',
+};
+
+/// Descriptor for `CancelPendingArchiveCommand`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List cancelPendingArchiveCommandDescriptor =
+    $convert.base64Decode('ChtDYW5jZWxQZW5kaW5nQXJjaGl2ZUNvbW1hbmQ=');
 
 @$core.Deprecated('Use deliverTurnCommandDescriptor instead')
 const DeliverTurnCommand$json = {
@@ -3991,6 +4071,8 @@ const SessionTagDefinition$json = {
     {'1': 'color_token', '3': 4, '4': 1, '5': 9, '10': 'colorToken'},
     {'1': 'created_unix_ms', '3': 5, '4': 1, '5': 3, '10': 'createdUnixMs'},
     {'1': 'updated_unix_ms', '3': 6, '4': 1, '5': 3, '10': 'updatedUnixMs'},
+    {'1': 'session_count', '3': 7, '4': 1, '5': 13, '10': 'sessionCount'},
+    {'1': 'repo_count', '3': 8, '4': 1, '5': 13, '10': 'repoCount'},
   ],
 };
 
@@ -3999,7 +4081,8 @@ final $typed_data.Uint8List sessionTagDefinitionDescriptor = $convert.base64Deco
     'ChRTZXNzaW9uVGFnRGVmaW5pdGlvbhIVCgZ0YWdfaWQYASABKAlSBXRhZ0lkEhIKBG5hbWUYAi'
     'ABKAlSBG5hbWUSEgoEaWNvbhgDIAEoCVIEaWNvbhIfCgtjb2xvcl90b2tlbhgEIAEoCVIKY29s'
     'b3JUb2tlbhImCg9jcmVhdGVkX3VuaXhfbXMYBSABKANSDWNyZWF0ZWRVbml4TXMSJgoPdXBkYX'
-    'RlZF91bml4X21zGAYgASgDUg11cGRhdGVkVW5peE1z');
+    'RlZF91bml4X21zGAYgASgDUg11cGRhdGVkVW5peE1zEiMKDXNlc3Npb25fY291bnQYByABKA1S'
+    'DHNlc3Npb25Db3VudBIdCgpyZXBvX2NvdW50GAggASgNUglyZXBvQ291bnQ=');
 
 @$core.Deprecated('Use sessionTagBindingDescriptor instead')
 const SessionTagBinding$json = {
@@ -4185,6 +4268,150 @@ const DeleteTagDefinitionResponse$json = {
 /// Descriptor for `DeleteTagDefinitionResponse`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List deleteTagDefinitionResponseDescriptor =
     $convert.base64Decode('ChtEZWxldGVUYWdEZWZpbml0aW9uUmVzcG9uc2U=');
+
+@$core.Deprecated('Use batchDeleteTagDefinitionsRequestDescriptor instead')
+const BatchDeleteTagDefinitionsRequest$json = {
+  '1': 'BatchDeleteTagDefinitionsRequest',
+  '2': [
+    {'1': 'tag_ids', '3': 1, '4': 3, '5': 9, '10': 'tagIds'},
+  ],
+};
+
+/// Descriptor for `BatchDeleteTagDefinitionsRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List batchDeleteTagDefinitionsRequestDescriptor =
+    $convert.base64Decode(
+        'CiBCYXRjaERlbGV0ZVRhZ0RlZmluaXRpb25zUmVxdWVzdBIXCgd0YWdfaWRzGAEgAygJUgZ0YW'
+        'dJZHM=');
+
+@$core.Deprecated('Use batchDeleteTagDefinitionsResponseDescriptor instead')
+const BatchDeleteTagDefinitionsResponse$json = {
+  '1': 'BatchDeleteTagDefinitionsResponse',
+  '2': [
+    {'1': 'deleted_count', '3': 1, '4': 1, '5': 13, '10': 'deletedCount'},
+    {
+      '1': 'affected_session_count',
+      '3': 2,
+      '4': 1,
+      '5': 13,
+      '10': 'affectedSessionCount'
+    },
+    {
+      '1': 'affected_repo_count',
+      '3': 3,
+      '4': 1,
+      '5': 13,
+      '10': 'affectedRepoCount'
+    },
+  ],
+};
+
+/// Descriptor for `BatchDeleteTagDefinitionsResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List batchDeleteTagDefinitionsResponseDescriptor =
+    $convert.base64Decode(
+        'CiFCYXRjaERlbGV0ZVRhZ0RlZmluaXRpb25zUmVzcG9uc2USIwoNZGVsZXRlZF9jb3VudBgBIA'
+        'EoDVIMZGVsZXRlZENvdW50EjQKFmFmZmVjdGVkX3Nlc3Npb25fY291bnQYAiABKA1SFGFmZmVj'
+        'dGVkU2Vzc2lvbkNvdW50Ei4KE2FmZmVjdGVkX3JlcG9fY291bnQYAyABKA1SEWFmZmVjdGVkUm'
+        'Vwb0NvdW50');
+
+@$core.Deprecated('Use mergeTagDefinitionsRequestDescriptor instead')
+const MergeTagDefinitionsRequest$json = {
+  '1': 'MergeTagDefinitionsRequest',
+  '2': [
+    {'1': 'source_tag_ids', '3': 1, '4': 3, '5': 9, '10': 'sourceTagIds'},
+    {'1': 'target_tag_id', '3': 2, '4': 1, '5': 9, '10': 'targetTagId'},
+  ],
+};
+
+/// Descriptor for `MergeTagDefinitionsRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List mergeTagDefinitionsRequestDescriptor =
+    $convert.base64Decode(
+        'ChpNZXJnZVRhZ0RlZmluaXRpb25zUmVxdWVzdBIkCg5zb3VyY2VfdGFnX2lkcxgBIAMoCVIMc2'
+        '91cmNlVGFnSWRzEiIKDXRhcmdldF90YWdfaWQYAiABKAlSC3RhcmdldFRhZ0lk');
+
+@$core.Deprecated('Use mergeTagDefinitionsResponseDescriptor instead')
+const MergeTagDefinitionsResponse$json = {
+  '1': 'MergeTagDefinitionsResponse',
+  '2': [
+    {
+      '1': 'target_tag',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.SessionTagDefinition',
+      '10': 'targetTag'
+    },
+    {'1': 'merged_tag_count', '3': 2, '4': 1, '5': 13, '10': 'mergedTagCount'},
+    {
+      '1': 'affected_session_count',
+      '3': 3,
+      '4': 1,
+      '5': 13,
+      '10': 'affectedSessionCount'
+    },
+    {
+      '1': 'affected_repo_count',
+      '3': 4,
+      '4': 1,
+      '5': 13,
+      '10': 'affectedRepoCount'
+    },
+  ],
+};
+
+/// Descriptor for `MergeTagDefinitionsResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List mergeTagDefinitionsResponseDescriptor = $convert.base64Decode(
+    'ChtNZXJnZVRhZ0RlZmluaXRpb25zUmVzcG9uc2USQwoKdGFyZ2V0X3RhZxgBIAEoCzIkLnZlcm'
+    'Rvci5jb3JlLnYxLlNlc3Npb25UYWdEZWZpbml0aW9uUgl0YXJnZXRUYWcSKAoQbWVyZ2VkX3Rh'
+    'Z19jb3VudBgCIAEoDVIObWVyZ2VkVGFnQ291bnQSNAoWYWZmZWN0ZWRfc2Vzc2lvbl9jb3VudB'
+    'gDIAEoDVIUYWZmZWN0ZWRTZXNzaW9uQ291bnQSLgoTYWZmZWN0ZWRfcmVwb19jb3VudBgEIAEo'
+    'DVIRYWZmZWN0ZWRSZXBvQ291bnQ=');
+
+@$core.Deprecated('Use batchUpdateSessionTagsRequestDescriptor instead')
+const BatchUpdateSessionTagsRequest$json = {
+  '1': 'BatchUpdateSessionTagsRequest',
+  '2': [
+    {'1': 'session_ids', '3': 1, '4': 3, '5': 9, '10': 'sessionIds'},
+    {'1': 'add_tag_ids', '3': 2, '4': 3, '5': 9, '10': 'addTagIds'},
+    {'1': 'remove_tag_ids', '3': 3, '4': 3, '5': 9, '10': 'removeTagIds'},
+  ],
+};
+
+/// Descriptor for `BatchUpdateSessionTagsRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List batchUpdateSessionTagsRequestDescriptor =
+    $convert.base64Decode(
+        'Ch1CYXRjaFVwZGF0ZVNlc3Npb25UYWdzUmVxdWVzdBIfCgtzZXNzaW9uX2lkcxgBIAMoCVIKc2'
+        'Vzc2lvbklkcxIeCgthZGRfdGFnX2lkcxgCIAMoCVIJYWRkVGFnSWRzEiQKDnJlbW92ZV90YWdf'
+        'aWRzGAMgAygJUgxyZW1vdmVUYWdJZHM=');
+
+@$core.Deprecated('Use batchUpdateSessionTagsResponseDescriptor instead')
+const BatchUpdateSessionTagsResponse$json = {
+  '1': 'BatchUpdateSessionTagsResponse',
+  '2': [
+    {'1': 'updated_count', '3': 1, '4': 1, '5': 13, '10': 'updatedCount'},
+    {
+      '1': 'skipped_archived_count',
+      '3': 2,
+      '4': 1,
+      '5': 13,
+      '10': 'skippedArchivedCount'
+    },
+    {
+      '1': 'skipped_limit_count',
+      '3': 3,
+      '4': 1,
+      '5': 13,
+      '10': 'skippedLimitCount'
+    },
+  ],
+};
+
+/// Descriptor for `BatchUpdateSessionTagsResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List batchUpdateSessionTagsResponseDescriptor =
+    $convert.base64Decode(
+        'Ch5CYXRjaFVwZGF0ZVNlc3Npb25UYWdzUmVzcG9uc2USIwoNdXBkYXRlZF9jb3VudBgBIAEoDV'
+        'IMdXBkYXRlZENvdW50EjQKFnNraXBwZWRfYXJjaGl2ZWRfY291bnQYAiABKA1SFHNraXBwZWRB'
+        'cmNoaXZlZENvdW50Ei4KE3NraXBwZWRfbGltaXRfY291bnQYAyABKA1SEXNraXBwZWRMaW1pdE'
+        'NvdW50');
 
 @$core.Deprecated('Use sessionForkPointDescriptor instead')
 const SessionForkPoint$json = {
@@ -4825,6 +5052,27 @@ const ArchiveGitMountSnapshot$json = {
       '6': '.verdor.core.v1.ArchiveWorktreeState',
       '10': 'currentWorktreeState'
     },
+    {
+      '1': 'snapshot_expires_unix_ms',
+      '3': 24,
+      '4': 1,
+      '5': 3,
+      '10': 'snapshotExpiresUnixMs'
+    },
+    {
+      '1': 'snapshot_purged_unix_ms',
+      '3': 25,
+      '4': 1,
+      '5': 3,
+      '10': 'snapshotPurgedUnixMs'
+    },
+    {
+      '1': 'snapshot_skip_reason',
+      '3': 26,
+      '4': 1,
+      '5': 9,
+      '10': 'snapshotSkipReason'
+    },
   ],
 };
 
@@ -4848,7 +5096,264 @@ final $typed_data.Uint8List archiveGitMountSnapshotDescriptor = $convert.base64D
     'IiLnZlcmRvci5jb3JlLnYxLkFyY2hpdmVHaXRGaWxlU3RhdFIMY2hhbmdlZEZpbGVzEi4KE3Nr'
     'aXBwZWRfbGFyZ2VfZmlsZXMYFiADKAlSEXNraXBwZWRMYXJnZUZpbGVzEloKFmN1cnJlbnRfd2'
     '9ya3RyZWVfc3RhdGUYFyABKA4yJC52ZXJkb3IuY29yZS52MS5BcmNoaXZlV29ya3RyZWVTdGF0'
-    'ZVIUY3VycmVudFdvcmt0cmVlU3RhdGU=');
+    'ZVIUY3VycmVudFdvcmt0cmVlU3RhdGUSNwoYc25hcHNob3RfZXhwaXJlc191bml4X21zGBggAS'
+    'gDUhVzbmFwc2hvdEV4cGlyZXNVbml4TXMSNQoXc25hcHNob3RfcHVyZ2VkX3VuaXhfbXMYGSAB'
+    'KANSFHNuYXBzaG90UHVyZ2VkVW5peE1zEjAKFHNuYXBzaG90X3NraXBfcmVhc29uGBogASgJUh'
+    'JzbmFwc2hvdFNraXBSZWFzb24=');
+
+@$core.Deprecated('Use previewArchiveSessionRequestDescriptor instead')
+const PreviewArchiveSessionRequest$json = {
+  '1': 'PreviewArchiveSessionRequest',
+  '2': [
+    {'1': 'session_ids', '3': 1, '4': 3, '5': 9, '10': 'sessionIds'},
+  ],
+};
+
+/// Descriptor for `PreviewArchiveSessionRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List previewArchiveSessionRequestDescriptor =
+    $convert.base64Decode(
+        'ChxQcmV2aWV3QXJjaGl2ZVNlc3Npb25SZXF1ZXN0Eh8KC3Nlc3Npb25faWRzGAEgAygJUgpzZX'
+        'NzaW9uSWRz');
+
+@$core.Deprecated('Use archiveMainRepoNoticeDescriptor instead')
+const ArchiveMainRepoNotice$json = {
+  '1': 'ArchiveMainRepoNotice',
+  '2': [
+    {'1': 'mount_key', '3': 1, '4': 1, '5': 9, '10': 'mountKey'},
+    {'1': 'repo_id', '3': 2, '4': 1, '5': 9, '10': 'repoId'},
+    {'1': 'mount_alias', '3': 3, '4': 1, '5': 9, '10': 'mountAlias'},
+    {'1': 'origin_root_path', '3': 4, '4': 1, '5': 9, '10': 'originRootPath'},
+    {'1': 'current_branch', '3': 5, '4': 1, '5': 9, '10': 'currentBranch'},
+    {'1': 'is_dirty', '3': 6, '4': 1, '5': 8, '10': 'isDirty'},
+    {
+      '1': 'changed_file_count',
+      '3': 7,
+      '4': 1,
+      '5': 13,
+      '10': 'changedFileCount'
+    },
+    {
+      '1': 'untracked_file_count',
+      '3': 8,
+      '4': 1,
+      '5': 13,
+      '10': 'untrackedFileCount'
+    },
+    {
+      '1': 'status_unavailable',
+      '3': 9,
+      '4': 1,
+      '5': 8,
+      '10': 'statusUnavailable'
+    },
+  ],
+};
+
+/// Descriptor for `ArchiveMainRepoNotice`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List archiveMainRepoNoticeDescriptor = $convert.base64Decode(
+    'ChVBcmNoaXZlTWFpblJlcG9Ob3RpY2USGwoJbW91bnRfa2V5GAEgASgJUghtb3VudEtleRIXCg'
+    'dyZXBvX2lkGAIgASgJUgZyZXBvSWQSHwoLbW91bnRfYWxpYXMYAyABKAlSCm1vdW50QWxpYXMS'
+    'KAoQb3JpZ2luX3Jvb3RfcGF0aBgEIAEoCVIOb3JpZ2luUm9vdFBhdGgSJQoOY3VycmVudF9icm'
+    'FuY2gYBSABKAlSDWN1cnJlbnRCcmFuY2gSGQoIaXNfZGlydHkYBiABKAhSB2lzRGlydHkSLAoS'
+    'Y2hhbmdlZF9maWxlX2NvdW50GAcgASgNUhBjaGFuZ2VkRmlsZUNvdW50EjAKFHVudHJhY2tlZF'
+    '9maWxlX2NvdW50GAggASgNUhJ1bnRyYWNrZWRGaWxlQ291bnQSLQoSc3RhdHVzX3VuYXZhaWxh'
+    'YmxlGAkgASgIUhFzdGF0dXNVbmF2YWlsYWJsZQ==');
+
+@$core.Deprecated('Use archiveWorktreePreviewDescriptor instead')
+const ArchiveWorktreePreview$json = {
+  '1': 'ArchiveWorktreePreview',
+  '2': [
+    {'1': 'mount_key', '3': 1, '4': 1, '5': 9, '10': 'mountKey'},
+    {'1': 'repo_id', '3': 2, '4': 1, '5': 9, '10': 'repoId'},
+    {'1': 'mount_alias', '3': 3, '4': 1, '5': 9, '10': 'mountAlias'},
+    {'1': 'origin_root_path', '3': 4, '4': 1, '5': 9, '10': 'originRootPath'},
+    {'1': 'worktree_path', '3': 5, '4': 1, '5': 9, '10': 'worktreePath'},
+    {'1': 'worktree_branch', '3': 6, '4': 1, '5': 9, '10': 'worktreeBranch'},
+    {'1': 'main_branch', '3': 7, '4': 1, '5': 9, '10': 'mainBranch'},
+    {'1': 'ahead_count', '3': 8, '4': 1, '5': 5, '10': 'aheadCount'},
+    {'1': 'behind_count', '3': 9, '4': 1, '5': 5, '10': 'behindCount'},
+    {'1': 'is_dirty', '3': 10, '4': 1, '5': 8, '10': 'isDirty'},
+    {
+      '1': 'changed_file_count',
+      '3': 11,
+      '4': 1,
+      '5': 13,
+      '10': 'changedFileCount'
+    },
+    {
+      '1': 'untracked_file_count',
+      '3': 12,
+      '4': 1,
+      '5': 13,
+      '10': 'untrackedFileCount'
+    },
+    {'1': 'is_shared', '3': 13, '4': 1, '5': 8, '10': 'isShared'},
+    {'1': 'dir_missing', '3': 14, '4': 1, '5': 8, '10': 'dirMissing'},
+    {'1': 'can_snapshot', '3': 15, '4': 1, '5': 8, '10': 'canSnapshot'},
+    {'1': 'can_force_remove', '3': 16, '4': 1, '5': 8, '10': 'canForceRemove'},
+    {
+      '1': 'risk_level',
+      '3': 17,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.ArchiveRiskLevel',
+      '10': 'riskLevel'
+    },
+    {'1': 'risk_reason_code', '3': 18, '4': 1, '5': 9, '10': 'riskReasonCode'},
+    {'1': 'risk_detail', '3': 19, '4': 1, '5': 9, '10': 'riskDetail'},
+    {'1': 'skipped_entries', '3': 20, '4': 3, '5': 9, '10': 'skippedEntries'},
+    {
+      '1': 'recommended_action',
+      '3': 21,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.ArchiveWorktreeAction',
+      '10': 'recommendedAction'
+    },
+  ],
+};
+
+/// Descriptor for `ArchiveWorktreePreview`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List archiveWorktreePreviewDescriptor = $convert.base64Decode(
+    'ChZBcmNoaXZlV29ya3RyZWVQcmV2aWV3EhsKCW1vdW50X2tleRgBIAEoCVIIbW91bnRLZXkSFw'
+    'oHcmVwb19pZBgCIAEoCVIGcmVwb0lkEh8KC21vdW50X2FsaWFzGAMgASgJUgptb3VudEFsaWFz'
+    'EigKEG9yaWdpbl9yb290X3BhdGgYBCABKAlSDm9yaWdpblJvb3RQYXRoEiMKDXdvcmt0cmVlX3'
+    'BhdGgYBSABKAlSDHdvcmt0cmVlUGF0aBInCg93b3JrdHJlZV9icmFuY2gYBiABKAlSDndvcmt0'
+    'cmVlQnJhbmNoEh8KC21haW5fYnJhbmNoGAcgASgJUgptYWluQnJhbmNoEh8KC2FoZWFkX2NvdW'
+    '50GAggASgFUgphaGVhZENvdW50EiEKDGJlaGluZF9jb3VudBgJIAEoBVILYmVoaW5kQ291bnQS'
+    'GQoIaXNfZGlydHkYCiABKAhSB2lzRGlydHkSLAoSY2hhbmdlZF9maWxlX2NvdW50GAsgASgNUh'
+    'BjaGFuZ2VkRmlsZUNvdW50EjAKFHVudHJhY2tlZF9maWxlX2NvdW50GAwgASgNUhJ1bnRyYWNr'
+    'ZWRGaWxlQ291bnQSGwoJaXNfc2hhcmVkGA0gASgIUghpc1NoYXJlZBIfCgtkaXJfbWlzc2luZx'
+    'gOIAEoCFIKZGlyTWlzc2luZxIhCgxjYW5fc25hcHNob3QYDyABKAhSC2NhblNuYXBzaG90EigK'
+    'EGNhbl9mb3JjZV9yZW1vdmUYECABKAhSDmNhbkZvcmNlUmVtb3ZlEj8KCnJpc2tfbGV2ZWwYES'
+    'ABKA4yIC52ZXJkb3IuY29yZS52MS5BcmNoaXZlUmlza0xldmVsUglyaXNrTGV2ZWwSKAoQcmlz'
+    'a19yZWFzb25fY29kZRgSIAEoCVIOcmlza1JlYXNvbkNvZGUSHwoLcmlza19kZXRhaWwYEyABKA'
+    'lSCnJpc2tEZXRhaWwSJwoPc2tpcHBlZF9lbnRyaWVzGBQgAygJUg5za2lwcGVkRW50cmllcxJU'
+    'ChJyZWNvbW1lbmRlZF9hY3Rpb24YFSABKA4yJS52ZXJkb3IuY29yZS52MS5BcmNoaXZlV29ya3'
+    'RyZWVBY3Rpb25SEXJlY29tbWVuZGVkQWN0aW9u');
+
+@$core.Deprecated('Use archiveSessionPreviewItemDescriptor instead')
+const ArchiveSessionPreviewItem$json = {
+  '1': 'ArchiveSessionPreviewItem',
+  '2': [
+    {'1': 'session_id', '3': 1, '4': 1, '5': 9, '10': 'sessionId'},
+    {'1': 'title', '3': 2, '4': 1, '5': 9, '10': 'title'},
+    {'1': 'pinned', '3': 3, '4': 1, '5': 8, '10': 'pinned'},
+    {'1': 'already_archived', '3': 4, '4': 1, '5': 8, '10': 'alreadyArchived'},
+    {
+      '1': 'highest_risk',
+      '3': 5,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.ArchiveRiskLevel',
+      '10': 'highestRisk'
+    },
+    {'1': 'is_running', '3': 6, '4': 1, '5': 8, '10': 'isRunning'},
+    {
+      '1': 'active_subsession_count',
+      '3': 7,
+      '4': 1,
+      '5': 13,
+      '10': 'activeSubsessionCount'
+    },
+    {
+      '1': 'pending_approval_count',
+      '3': 8,
+      '4': 1,
+      '5': 13,
+      '10': 'pendingApprovalCount'
+    },
+    {
+      '1': 'pending_delivery_count',
+      '3': 9,
+      '4': 1,
+      '5': 13,
+      '10': 'pendingDeliveryCount'
+    },
+    {
+      '1': 'session_background_task_count',
+      '3': 10,
+      '4': 1,
+      '5': 13,
+      '10': 'sessionBackgroundTaskCount'
+    },
+    {
+      '1': 'total_subsession_count',
+      '3': 11,
+      '4': 1,
+      '5': 13,
+      '10': 'totalSubsessionCount'
+    },
+    {
+      '1': 'has_browser_session',
+      '3': 12,
+      '4': 1,
+      '5': 8,
+      '10': 'hasBrowserSession'
+    },
+    {
+      '1': 'main_repos',
+      '3': 13,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.ArchiveMainRepoNotice',
+      '10': 'mainRepos'
+    },
+    {
+      '1': 'worktrees',
+      '3': 14,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.ArchiveWorktreePreview',
+      '10': 'worktrees'
+    },
+  ],
+};
+
+/// Descriptor for `ArchiveSessionPreviewItem`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List archiveSessionPreviewItemDescriptor = $convert.base64Decode(
+    'ChlBcmNoaXZlU2Vzc2lvblByZXZpZXdJdGVtEh0KCnNlc3Npb25faWQYASABKAlSCXNlc3Npb2'
+    '5JZBIUCgV0aXRsZRgCIAEoCVIFdGl0bGUSFgoGcGlubmVkGAMgASgIUgZwaW5uZWQSKQoQYWxy'
+    'ZWFkeV9hcmNoaXZlZBgEIAEoCFIPYWxyZWFkeUFyY2hpdmVkEkMKDGhpZ2hlc3RfcmlzaxgFIA'
+    'EoDjIgLnZlcmRvci5jb3JlLnYxLkFyY2hpdmVSaXNrTGV2ZWxSC2hpZ2hlc3RSaXNrEh0KCmlz'
+    'X3J1bm5pbmcYBiABKAhSCWlzUnVubmluZxI2ChdhY3RpdmVfc3Vic2Vzc2lvbl9jb3VudBgHIA'
+    'EoDVIVYWN0aXZlU3Vic2Vzc2lvbkNvdW50EjQKFnBlbmRpbmdfYXBwcm92YWxfY291bnQYCCAB'
+    'KA1SFHBlbmRpbmdBcHByb3ZhbENvdW50EjQKFnBlbmRpbmdfZGVsaXZlcnlfY291bnQYCSABKA'
+    '1SFHBlbmRpbmdEZWxpdmVyeUNvdW50EkEKHXNlc3Npb25fYmFja2dyb3VuZF90YXNrX2NvdW50'
+    'GAogASgNUhpzZXNzaW9uQmFja2dyb3VuZFRhc2tDb3VudBI0ChZ0b3RhbF9zdWJzZXNzaW9uX2'
+    'NvdW50GAsgASgNUhR0b3RhbFN1YnNlc3Npb25Db3VudBIuChNoYXNfYnJvd3Nlcl9zZXNzaW9u'
+    'GAwgASgIUhFoYXNCcm93c2VyU2Vzc2lvbhJECgptYWluX3JlcG9zGA0gAygLMiUudmVyZG9yLm'
+    'NvcmUudjEuQXJjaGl2ZU1haW5SZXBvTm90aWNlUgltYWluUmVwb3MSRAoJd29ya3RyZWVzGA4g'
+    'AygLMiYudmVyZG9yLmNvcmUudjEuQXJjaGl2ZVdvcmt0cmVlUHJldmlld1IJd29ya3RyZWVz');
+
+@$core.Deprecated('Use previewArchiveSessionResponseDescriptor instead')
+const PreviewArchiveSessionResponse$json = {
+  '1': 'PreviewArchiveSessionResponse',
+  '2': [
+    {
+      '1': 'items',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.ArchiveSessionPreviewItem',
+      '10': 'items'
+    },
+    {
+      '1': 'snapshot_retention_days',
+      '3': 2,
+      '4': 1,
+      '5': 13,
+      '10': 'snapshotRetentionDays'
+    },
+  ],
+};
+
+/// Descriptor for `PreviewArchiveSessionResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List previewArchiveSessionResponseDescriptor =
+    $convert.base64Decode(
+        'Ch1QcmV2aWV3QXJjaGl2ZVNlc3Npb25SZXNwb25zZRI/CgVpdGVtcxgBIAMoCzIpLnZlcmRvci'
+        '5jb3JlLnYxLkFyY2hpdmVTZXNzaW9uUHJldmlld0l0ZW1SBWl0ZW1zEjYKF3NuYXBzaG90X3Jl'
+        'dGVudGlvbl9kYXlzGAIgASgNUhVzbmFwc2hvdFJldGVudGlvbkRheXM=');
 
 @$core.Deprecated('Use sessionArchiveSnapshotDescriptor instead')
 const SessionArchiveSnapshot$json = {
@@ -4891,6 +5396,28 @@ const SessionArchiveSnapshot$json = {
       '5': 13,
       '10': 'archivedSubsessionCount'
     },
+    {
+      '1': 'snapshot_expires_unix_ms',
+      '3': 12,
+      '4': 1,
+      '5': 3,
+      '10': 'snapshotExpiresUnixMs'
+    },
+    {
+      '1': 'snapshot_purged_unix_ms',
+      '3': 13,
+      '4': 1,
+      '5': 3,
+      '10': 'snapshotPurgedUnixMs'
+    },
+    {
+      '1': 'main_repo_notices',
+      '3': 14,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.ArchiveMainRepoNotice',
+      '10': 'mainRepoNotices'
+    },
   ],
 };
 
@@ -4905,7 +5432,11 @@ final $typed_data.Uint8List sessionArchiveSnapshotDescriptor = $convert.base64De
     'ZXJwdBJCCgtmcm96ZW5fdGFncxgJIAMoCzIhLnZlcmRvci5jb3JlLnYxLlNlc3Npb25UYWdCaW'
     '5kaW5nUgpmcm96ZW5UYWdzEkYKCmdpdF9tb3VudHMYCiADKAsyJy52ZXJkb3IuY29yZS52MS5B'
     'cmNoaXZlR2l0TW91bnRTbmFwc2hvdFIJZ2l0TW91bnRzEjoKGWFyY2hpdmVkX3N1YnNlc3Npb2'
-    '5fY291bnQYCyABKA1SF2FyY2hpdmVkU3Vic2Vzc2lvbkNvdW50');
+    '5fY291bnQYCyABKA1SF2FyY2hpdmVkU3Vic2Vzc2lvbkNvdW50EjcKGHNuYXBzaG90X2V4cGly'
+    'ZXNfdW5peF9tcxgMIAEoA1IVc25hcHNob3RFeHBpcmVzVW5peE1zEjUKF3NuYXBzaG90X3B1cm'
+    'dlZF91bml4X21zGA0gASgDUhRzbmFwc2hvdFB1cmdlZFVuaXhNcxJRChFtYWluX3JlcG9fbm90'
+    'aWNlcxgOIAMoCzIlLnZlcmRvci5jb3JlLnYxLkFyY2hpdmVNYWluUmVwb05vdGljZVIPbWFpbl'
+    'JlcG9Ob3RpY2Vz');
 
 @$core.Deprecated('Use archiveSessionRequestDescriptor instead')
 const ArchiveSessionRequest$json = {
@@ -4914,14 +5445,70 @@ const ArchiveSessionRequest$json = {
     {'1': 'session_id', '3': 1, '4': 1, '5': 9, '10': 'sessionId'},
     {'1': 'force', '3': 2, '4': 1, '5': 8, '10': 'force'},
     {'1': 'reclaim_worktree', '3': 3, '4': 1, '5': 8, '10': 'reclaimWorktree'},
+    {
+      '1': 'worktree_action',
+      '3': 4,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.ArchiveWorktreeAction',
+      '10': 'worktreeAction'
+    },
+    {
+      '1': 'confirm_discard_untracked_or_unsnapshotable',
+      '3': 5,
+      '4': 1,
+      '5': 8,
+      '10': 'confirmDiscardUntrackedOrUnsnapshotable'
+    },
+    {
+      '1': 'mount_worktree_actions',
+      '3': 6,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.ArchiveSessionRequest.MountWorktreeActionsEntry',
+      '10': 'mountWorktreeActions'
+    },
+    {
+      '1': 'clear_pending_deliveries',
+      '3': 7,
+      '4': 1,
+      '5': 8,
+      '10': 'clearPendingDeliveries'
+    },
   ],
+  '3': [ArchiveSessionRequest_MountWorktreeActionsEntry$json],
+};
+
+@$core.Deprecated('Use archiveSessionRequestDescriptor instead')
+const ArchiveSessionRequest_MountWorktreeActionsEntry$json = {
+  '1': 'MountWorktreeActionsEntry',
+  '2': [
+    {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
+    {
+      '1': 'value',
+      '3': 2,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.ArchiveWorktreeAction',
+      '10': 'value'
+    },
+  ],
+  '7': {'7': true},
 };
 
 /// Descriptor for `ArchiveSessionRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List archiveSessionRequestDescriptor = $convert.base64Decode(
     'ChVBcmNoaXZlU2Vzc2lvblJlcXVlc3QSHQoKc2Vzc2lvbl9pZBgBIAEoCVIJc2Vzc2lvbklkEh'
     'QKBWZvcmNlGAIgASgIUgVmb3JjZRIpChByZWNsYWltX3dvcmt0cmVlGAMgASgIUg9yZWNsYWlt'
-    'V29ya3RyZWU=');
+    'V29ya3RyZWUSTgoPd29ya3RyZWVfYWN0aW9uGAQgASgOMiUudmVyZG9yLmNvcmUudjEuQXJjaG'
+    'l2ZVdvcmt0cmVlQWN0aW9uUg53b3JrdHJlZUFjdGlvbhJcCitjb25maXJtX2Rpc2NhcmRfdW50'
+    'cmFja2VkX29yX3Vuc25hcHNob3RhYmxlGAUgASgIUidjb25maXJtRGlzY2FyZFVudHJhY2tlZE'
+    '9yVW5zbmFwc2hvdGFibGUSdQoWbW91bnRfd29ya3RyZWVfYWN0aW9ucxgGIAMoCzI/LnZlcmRv'
+    'ci5jb3JlLnYxLkFyY2hpdmVTZXNzaW9uUmVxdWVzdC5Nb3VudFdvcmt0cmVlQWN0aW9uc0VudH'
+    'J5UhRtb3VudFdvcmt0cmVlQWN0aW9ucxI4ChhjbGVhcl9wZW5kaW5nX2RlbGl2ZXJpZXMYByAB'
+    'KAhSFmNsZWFyUGVuZGluZ0RlbGl2ZXJpZXMabgoZTW91bnRXb3JrdHJlZUFjdGlvbnNFbnRyeR'
+    'IQCgNrZXkYASABKAlSA2tleRI7CgV2YWx1ZRgCIAEoDjIlLnZlcmRvci5jb3JlLnYxLkFyY2hp'
+    'dmVXb3JrdHJlZUFjdGlvblIFdmFsdWU6AjgB');
 
 @$core.Deprecated('Use archiveSessionResponseDescriptor instead')
 const ArchiveSessionResponse$json = {

@@ -966,6 +966,97 @@ class RepoContextFile extends $pb.GeneratedMessage {
   void clearSizeBytes() => $_clearField(3);
 }
 
+class RepoTagRef extends $pb.GeneratedMessage {
+  factory RepoTagRef({
+    $core.String? tagId,
+    $core.String? name,
+    $core.String? icon,
+    $core.String? colorToken,
+  }) {
+    final result = RepoTagRef._();
+    if (tagId != null) result.tagId = tagId;
+    if (name != null) result.name = name;
+    if (icon != null) result.icon = icon;
+    if (colorToken != null) result.colorToken = colorToken;
+    return result;
+  }
+
+  RepoTagRef._();
+
+  factory RepoTagRef.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RepoTagRef()..mergeFromBuffer(data, registry);
+  factory RepoTagRef.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RepoTagRef()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RepoTagRef',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RepoTagRef.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'tagId')
+    ..aOS(2, _omitFieldNames ? '' : 'name')
+    ..aOS(3, _omitFieldNames ? '' : 'icon')
+    ..aOS(4, _omitFieldNames ? '' : 'colorToken')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RepoTagRef clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RepoTagRef copyWith(void Function(RepoTagRef) updates) =>
+      super.copyWith((message) => updates(message as RepoTagRef)) as RepoTagRef;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use RepoTagRef() / RepoTagRef.new instead')
+  static RepoTagRef create() => RepoTagRef._();
+  static $pb.GeneratedMessage $_createMessage() => RepoTagRef._();
+  @$core.override
+  RepoTagRef createEmptyInstance() => RepoTagRef._();
+  @$core.pragma('dart2js:noInline')
+  static RepoTagRef getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RepoTagRef>(RepoTagRef.$_createMessage);
+  static RepoTagRef? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get tagId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set tagId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTagId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTagId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get name => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set name($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearName() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get icon => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set icon($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasIcon() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearIcon() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get colorToken => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set colorToken($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasColorToken() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearColorToken() => $_clearField(4);
+}
+
 class RegisteredRepo extends $pb.GeneratedMessage {
   factory RegisteredRepo({
     $core.String? repoId,
@@ -979,6 +1070,7 @@ class RegisteredRepo extends $pb.GeneratedMessage {
     RepoGitMeta? gitMeta,
     $core.String? iconDataUrl,
     $core.String? iconSource,
+    $core.Iterable<RepoTagRef>? tagRefs,
   }) {
     final result = RegisteredRepo._();
     if (repoId != null) result.repoId = repoId;
@@ -992,6 +1084,7 @@ class RegisteredRepo extends $pb.GeneratedMessage {
     if (gitMeta != null) result.gitMeta = gitMeta;
     if (iconDataUrl != null) result.iconDataUrl = iconDataUrl;
     if (iconSource != null) result.iconSource = iconSource;
+    if (tagRefs != null) result.tagRefs.addAll(tagRefs);
     return result;
   }
 
@@ -1022,6 +1115,8 @@ class RegisteredRepo extends $pb.GeneratedMessage {
         subBuilder: RepoGitMeta.$_createMessage)
     ..aOS(10, _omitFieldNames ? '' : 'iconDataUrl')
     ..aOS(11, _omitFieldNames ? '' : 'iconSource')
+    ..pPM<RepoTagRef>(12, _omitFieldNames ? '' : 'tagRefs',
+        subBuilder: RepoTagRef.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1140,6 +1235,9 @@ class RegisteredRepo extends $pb.GeneratedMessage {
   $core.bool hasIconSource() => $_has(10);
   @$pb.TagNumber(11)
   void clearIconSource() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $pb.PbList<RepoTagRef> get tagRefs => $_getList(11);
 }
 
 class InspectRegisteredRepoRequest extends $pb.GeneratedMessage {
@@ -1617,6 +1715,7 @@ class RegisterRepoRequest extends $pb.GeneratedMessage {
     $core.String? description,
     $core.Iterable<$core.String>? tags,
     $core.bool? generateDescription,
+    $core.Iterable<$core.String>? tagIds,
   }) {
     final result = RegisterRepoRequest._();
     if (originRootPath != null) result.originRootPath = originRootPath;
@@ -1625,6 +1724,7 @@ class RegisterRepoRequest extends $pb.GeneratedMessage {
     if (tags != null) result.tags.addAll(tags);
     if (generateDescription != null)
       result.generateDescription = generateDescription;
+    if (tagIds != null) result.tagIds.addAll(tagIds);
     return result;
   }
 
@@ -1646,6 +1746,7 @@ class RegisterRepoRequest extends $pb.GeneratedMessage {
     ..aOS(3, _omitFieldNames ? '' : 'description')
     ..pPS(4, _omitFieldNames ? '' : 'tags')
     ..aOB(5, _omitFieldNames ? '' : 'generateDescription')
+    ..pPS(6, _omitFieldNames ? '' : 'tagIds')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1709,6 +1810,9 @@ class RegisterRepoRequest extends $pb.GeneratedMessage {
   $core.bool hasGenerateDescription() => $_has(4);
   @$pb.TagNumber(5)
   void clearGenerateDescription() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $pb.PbList<$core.String> get tagIds => $_getList(5);
 }
 
 class RegisterRepoResponse extends $pb.GeneratedMessage {
@@ -2204,6 +2308,8 @@ class UpdateRegisteredRepoRequest extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? tags,
     $core.bool? updateTags,
     $fixnum.Int64? expectedRevision,
+    $core.Iterable<$core.String>? tagIds,
+    $core.bool? updateTagIds,
   }) {
     final result = UpdateRegisteredRepoRequest._();
     if (repoId != null) result.repoId = repoId;
@@ -2213,6 +2319,8 @@ class UpdateRegisteredRepoRequest extends $pb.GeneratedMessage {
     if (tags != null) result.tags.addAll(tags);
     if (updateTags != null) result.updateTags = updateTags;
     if (expectedRevision != null) result.expectedRevision = expectedRevision;
+    if (tagIds != null) result.tagIds.addAll(tagIds);
+    if (updateTagIds != null) result.updateTagIds = updateTagIds;
     return result;
   }
 
@@ -2238,6 +2346,8 @@ class UpdateRegisteredRepoRequest extends $pb.GeneratedMessage {
     ..a<$fixnum.Int64>(
         7, _omitFieldNames ? '' : 'expectedRevision', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
+    ..pPS(8, _omitFieldNames ? '' : 'tagIds')
+    ..aOB(9, _omitFieldNames ? '' : 'updateTagIds')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2324,6 +2434,18 @@ class UpdateRegisteredRepoRequest extends $pb.GeneratedMessage {
   $core.bool hasExpectedRevision() => $_has(6);
   @$pb.TagNumber(7)
   void clearExpectedRevision() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $pb.PbList<$core.String> get tagIds => $_getList(7);
+
+  @$pb.TagNumber(9)
+  $core.bool get updateTagIds => $_getBF(8);
+  @$pb.TagNumber(9)
+  set updateTagIds($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasUpdateTagIds() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearUpdateTagIds() => $_clearField(9);
 }
 
 class UpdateRegisteredRepoResponse extends $pb.GeneratedMessage {
@@ -2390,6 +2512,151 @@ class UpdateRegisteredRepoResponse extends $pb.GeneratedMessage {
   void clearRepo() => $_clearField(1);
   @$pb.TagNumber(1)
   RegisteredRepo ensureRepo() => $_ensure(0);
+}
+
+class BatchUpdateRepoTagsRequest extends $pb.GeneratedMessage {
+  factory BatchUpdateRepoTagsRequest({
+    $core.Iterable<$core.String>? repoIds,
+    $core.Iterable<$core.String>? addTagIds,
+    $core.Iterable<$core.String>? removeTagIds,
+  }) {
+    final result = BatchUpdateRepoTagsRequest._();
+    if (repoIds != null) result.repoIds.addAll(repoIds);
+    if (addTagIds != null) result.addTagIds.addAll(addTagIds);
+    if (removeTagIds != null) result.removeTagIds.addAll(removeTagIds);
+    return result;
+  }
+
+  BatchUpdateRepoTagsRequest._();
+
+  factory BatchUpdateRepoTagsRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      BatchUpdateRepoTagsRequest()..mergeFromBuffer(data, registry);
+  factory BatchUpdateRepoTagsRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      BatchUpdateRepoTagsRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'BatchUpdateRepoTagsRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: BatchUpdateRepoTagsRequest.$_createMessage)
+    ..pPS(1, _omitFieldNames ? '' : 'repoIds')
+    ..pPS(2, _omitFieldNames ? '' : 'addTagIds')
+    ..pPS(3, _omitFieldNames ? '' : 'removeTagIds')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BatchUpdateRepoTagsRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BatchUpdateRepoTagsRequest copyWith(
+          void Function(BatchUpdateRepoTagsRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as BatchUpdateRepoTagsRequest))
+          as BatchUpdateRepoTagsRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use BatchUpdateRepoTagsRequest() / BatchUpdateRepoTagsRequest.new instead')
+  static BatchUpdateRepoTagsRequest create() => BatchUpdateRepoTagsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      BatchUpdateRepoTagsRequest._();
+  @$core.override
+  BatchUpdateRepoTagsRequest createEmptyInstance() =>
+      BatchUpdateRepoTagsRequest._();
+  @$core.pragma('dart2js:noInline')
+  static BatchUpdateRepoTagsRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<BatchUpdateRepoTagsRequest>(
+          BatchUpdateRepoTagsRequest.$_createMessage);
+  static BatchUpdateRepoTagsRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<$core.String> get repoIds => $_getList(0);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<$core.String> get addTagIds => $_getList(1);
+
+  @$pb.TagNumber(3)
+  $pb.PbList<$core.String> get removeTagIds => $_getList(2);
+}
+
+class BatchUpdateRepoTagsResponse extends $pb.GeneratedMessage {
+  factory BatchUpdateRepoTagsResponse({
+    $core.int? updatedCount,
+    $core.int? skippedLimitCount,
+  }) {
+    final result = BatchUpdateRepoTagsResponse._();
+    if (updatedCount != null) result.updatedCount = updatedCount;
+    if (skippedLimitCount != null) result.skippedLimitCount = skippedLimitCount;
+    return result;
+  }
+
+  BatchUpdateRepoTagsResponse._();
+
+  factory BatchUpdateRepoTagsResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      BatchUpdateRepoTagsResponse()..mergeFromBuffer(data, registry);
+  factory BatchUpdateRepoTagsResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      BatchUpdateRepoTagsResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'BatchUpdateRepoTagsResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: BatchUpdateRepoTagsResponse.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'updatedCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'skippedLimitCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BatchUpdateRepoTagsResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  BatchUpdateRepoTagsResponse copyWith(
+          void Function(BatchUpdateRepoTagsResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as BatchUpdateRepoTagsResponse))
+          as BatchUpdateRepoTagsResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use BatchUpdateRepoTagsResponse() / BatchUpdateRepoTagsResponse.new instead')
+  static BatchUpdateRepoTagsResponse create() =>
+      BatchUpdateRepoTagsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      BatchUpdateRepoTagsResponse._();
+  @$core.override
+  BatchUpdateRepoTagsResponse createEmptyInstance() =>
+      BatchUpdateRepoTagsResponse._();
+  @$core.pragma('dart2js:noInline')
+  static BatchUpdateRepoTagsResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<BatchUpdateRepoTagsResponse>(
+          BatchUpdateRepoTagsResponse.$_createMessage);
+  static BatchUpdateRepoTagsResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get updatedCount => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set updatedCount($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasUpdatedCount() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearUpdatedCount() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get skippedLimitCount => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set skippedLimitCount($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSkippedLimitCount() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSkippedLimitCount() => $_clearField(2);
 }
 
 class UnregisterRepoRequest extends $pb.GeneratedMessage {

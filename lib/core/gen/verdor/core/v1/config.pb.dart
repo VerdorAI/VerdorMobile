@@ -1572,6 +1572,8 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
     $core.String? automationWebhookListenAddr,
     $core.int? automationMaxConcurrentRuns,
     $core.String? locale,
+    $core.int? archiveSnapshotRetentionDays,
+    $core.bool? archivePreviewSupported,
   }) {
     final result = GetConfigSummaryResponse._();
     if (defaultProvider != null) result.defaultProvider = defaultProvider;
@@ -1632,6 +1634,10 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
     if (automationMaxConcurrentRuns != null)
       result.automationMaxConcurrentRuns = automationMaxConcurrentRuns;
     if (locale != null) result.locale = locale;
+    if (archiveSnapshotRetentionDays != null)
+      result.archiveSnapshotRetentionDays = archiveSnapshotRetentionDays;
+    if (archivePreviewSupported != null)
+      result.archivePreviewSupported = archivePreviewSupported;
     return result;
   }
 
@@ -1703,6 +1709,9 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
     ..aI(37, _omitFieldNames ? '' : 'automationMaxConcurrentRuns',
         fieldType: $pb.PbFieldType.OU3)
     ..aOS(38, _omitFieldNames ? '' : 'locale')
+    ..aI(39, _omitFieldNames ? '' : 'archiveSnapshotRetentionDays',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aOB(40, _omitFieldNames ? '' : 'archivePreviewSupported')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2063,6 +2072,25 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
   $core.bool hasLocale() => $_has(37);
   @$pb.TagNumber(38)
   void clearLocale() => $_clearField(38);
+
+  @$pb.TagNumber(39)
+  $core.int get archiveSnapshotRetentionDays => $_getIZ(38);
+  @$pb.TagNumber(39)
+  set archiveSnapshotRetentionDays($core.int value) =>
+      $_setUnsignedInt32(38, value);
+  @$pb.TagNumber(39)
+  $core.bool hasArchiveSnapshotRetentionDays() => $_has(38);
+  @$pb.TagNumber(39)
+  void clearArchiveSnapshotRetentionDays() => $_clearField(39);
+
+  @$pb.TagNumber(40)
+  $core.bool get archivePreviewSupported => $_getBF(39);
+  @$pb.TagNumber(40)
+  set archivePreviewSupported($core.bool value) => $_setBool(39, value);
+  @$pb.TagNumber(40)
+  $core.bool hasArchivePreviewSupported() => $_has(39);
+  @$pb.TagNumber(40)
+  void clearArchivePreviewSupported() => $_clearField(40);
 }
 
 class UpdateSettingsRequest extends $pb.GeneratedMessage {
@@ -2094,6 +2122,7 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
     $core.String? automationWebhookListenAddr,
     $core.int? automationMaxConcurrentRuns,
     $core.String? locale,
+    $core.int? archiveSnapshotRetentionDays,
   }) {
     final result = UpdateSettingsRequest._();
     if (defaultProvider != null) result.defaultProvider = defaultProvider;
@@ -2138,6 +2167,8 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
     if (automationMaxConcurrentRuns != null)
       result.automationMaxConcurrentRuns = automationMaxConcurrentRuns;
     if (locale != null) result.locale = locale;
+    if (archiveSnapshotRetentionDays != null)
+      result.archiveSnapshotRetentionDays = archiveSnapshotRetentionDays;
     return result;
   }
 
@@ -2192,6 +2223,8 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
     ..aI(26, _omitFieldNames ? '' : 'automationMaxConcurrentRuns',
         fieldType: $pb.PbFieldType.OU3)
     ..aOS(27, _omitFieldNames ? '' : 'locale')
+    ..aI(28, _omitFieldNames ? '' : 'archiveSnapshotRetentionDays',
+        fieldType: $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2471,6 +2504,16 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
   $core.bool hasLocale() => $_has(26);
   @$pb.TagNumber(27)
   void clearLocale() => $_clearField(27);
+
+  @$pb.TagNumber(28)
+  $core.int get archiveSnapshotRetentionDays => $_getIZ(27);
+  @$pb.TagNumber(28)
+  set archiveSnapshotRetentionDays($core.int value) =>
+      $_setUnsignedInt32(27, value);
+  @$pb.TagNumber(28)
+  $core.bool hasArchiveSnapshotRetentionDays() => $_has(27);
+  @$pb.TagNumber(28)
+  void clearArchiveSnapshotRetentionDays() => $_clearField(28);
 }
 
 class UpdateSettingsResponse extends $pb.GeneratedMessage {

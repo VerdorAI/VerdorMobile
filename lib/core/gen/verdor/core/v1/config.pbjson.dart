@@ -682,6 +682,20 @@ const GetConfigSummaryResponse$json = {
       '17': true
     },
     {'1': 'locale', '3': 38, '4': 1, '5': 9, '10': 'locale'},
+    {
+      '1': 'archive_snapshot_retention_days',
+      '3': 39,
+      '4': 1,
+      '5': 13,
+      '10': 'archiveSnapshotRetentionDays'
+    },
+    {
+      '1': 'archive_preview_supported',
+      '3': 40,
+      '4': 1,
+      '5': 8,
+      '10': 'archivePreviewSupported'
+    },
   ],
   '8': [
     {'1': '_browser_use_enabled'},
@@ -737,11 +751,13 @@ final $typed_data.Uint8List getConfigSummaryResponseDescriptor = $convert.base64
     'dlYmhvb2tFbmFibGVkiAEBEkgKHmF1dG9tYXRpb25fd2ViaG9va19saXN0ZW5fYWRkchgkIAEo'
     'CUgGUhthdXRvbWF0aW9uV2ViaG9va0xpc3RlbkFkZHKIAQESSAoeYXV0b21hdGlvbl9tYXhfY2'
     '9uY3VycmVudF9ydW5zGCUgASgNSAdSG2F1dG9tYXRpb25NYXhDb25jdXJyZW50UnVuc4gBARIW'
-    'CgZsb2NhbGUYJiABKAlSBmxvY2FsZUIWChRfYnJvd3Nlcl91c2VfZW5hYmxlZEIZChdfZW5hYm'
-    'xlX2Z1bGxfY2RwX2FjY2Vzc0IXChVfY29tcHV0ZXJfdXNlX2VuYWJsZWRCHgocX2NvbXB1dGVy'
-    'X3VzZV9pbWFnZXNfZW5hYmxlZEIVChNfYXV0b21hdGlvbl9lbmFibGVkQh0KG19hdXRvbWF0aW'
-    '9uX3dlYmhvb2tfZW5hYmxlZEIhCh9fYXV0b21hdGlvbl93ZWJob29rX2xpc3Rlbl9hZGRyQiEK'
-    'H19hdXRvbWF0aW9uX21heF9jb25jdXJyZW50X3J1bnM=');
+    'CgZsb2NhbGUYJiABKAlSBmxvY2FsZRJFCh9hcmNoaXZlX3NuYXBzaG90X3JldGVudGlvbl9kYX'
+    'lzGCcgASgNUhxhcmNoaXZlU25hcHNob3RSZXRlbnRpb25EYXlzEjoKGWFyY2hpdmVfcHJldmll'
+    'd19zdXBwb3J0ZWQYKCABKAhSF2FyY2hpdmVQcmV2aWV3U3VwcG9ydGVkQhYKFF9icm93c2VyX3'
+    'VzZV9lbmFibGVkQhkKF19lbmFibGVfZnVsbF9jZHBfYWNjZXNzQhcKFV9jb21wdXRlcl91c2Vf'
+    'ZW5hYmxlZEIeChxfY29tcHV0ZXJfdXNlX2ltYWdlc19lbmFibGVkQhUKE19hdXRvbWF0aW9uX2'
+    'VuYWJsZWRCHQobX2F1dG9tYXRpb25fd2ViaG9va19lbmFibGVkQiEKH19hdXRvbWF0aW9uX3dl'
+    'Ymhvb2tfbGlzdGVuX2FkZHJCIQofX2F1dG9tYXRpb25fbWF4X2NvbmN1cnJlbnRfcnVucw==');
 
 @$core.Deprecated('Use updateSettingsRequestDescriptor instead')
 const UpdateSettingsRequest$json = {
@@ -987,6 +1003,15 @@ const UpdateSettingsRequest$json = {
       '10': 'locale',
       '17': true
     },
+    {
+      '1': 'archive_snapshot_retention_days',
+      '3': 28,
+      '4': 1,
+      '5': 13,
+      '9': 24,
+      '10': 'archiveSnapshotRetentionDays',
+      '17': true
+    },
   ],
   '8': [
     {'1': '_default_provider'},
@@ -1013,6 +1038,7 @@ const UpdateSettingsRequest$json = {
     {'1': '_automation_webhook_listen_addr'},
     {'1': '_automation_max_concurrent_runs'},
     {'1': '_locale'},
+    {'1': '_archive_snapshot_retention_days'},
   ],
 };
 
@@ -1047,18 +1073,20 @@ final $typed_data.Uint8List updateSettingsRequestDescriptor = $convert.base64Dec
     'bGVkiAEBEkgKHmF1dG9tYXRpb25fd2ViaG9va19saXN0ZW5fYWRkchgZIAEoCUgVUhthdXRvbW'
     'F0aW9uV2ViaG9va0xpc3RlbkFkZHKIAQESSAoeYXV0b21hdGlvbl9tYXhfY29uY3VycmVudF9y'
     'dW5zGBogASgNSBZSG2F1dG9tYXRpb25NYXhDb25jdXJyZW50UnVuc4gBARIbCgZsb2NhbGUYGy'
-    'ABKAlIF1IGbG9jYWxliAEBQhMKEV9kZWZhdWx0X3Byb3ZpZGVyQhAKDl9kZWZhdWx0X21vZGVs'
-    'QhkKF19kZWZhdWx0X3RoaW5raW5nX2xldmVsQhUKE19kaXJlY3RfbGlzdGVuX2FkZHJCEQoPX2'
-    'RpcmVjdF9lbmFibGVkQg8KDV9odWJfZW5kcG9pbnRCDgoMX3NvY2tldF9wYXRoQhEKD191cGRh'
-    'dGVfY2hhbm5lbEIbChlfbWF4X3JvbGxiYWNrX2NoZWNrcG9pbnRzQiEKH19hbGxvd19icm93c2'
-    'VyX2ludGVybmFsX2Nvb2tpZXNCGQoXX2F1dG9fYXJjaGl2ZV9pZGxlX2RheXNCHgocX2FyY2hp'
-    'dmVkX3dvcmt0cmVlX21heF9jb3VudEIdChtfYXJjaGl2ZWRfd29ya3RyZWVfdHRsX2RheXNCEQ'
-    'oPX21lcmdlX3N0ZWVyaW5nQhIKEF9tZXJnZV9mb2xsb3dfdXBCFgoUX2Jyb3dzZXJfdXNlX2Vu'
-    'YWJsZWRCGQoXX2VuYWJsZV9mdWxsX2NkcF9hY2Nlc3NCFwoVX2NvbXB1dGVyX3VzZV9lbmFibG'
-    'VkQh4KHF9jb21wdXRlcl91c2VfaW1hZ2VzX2VuYWJsZWRCFQoTX2F1dG9tYXRpb25fZW5hYmxl'
-    'ZEIdChtfYXV0b21hdGlvbl93ZWJob29rX2VuYWJsZWRCIQofX2F1dG9tYXRpb25fd2ViaG9va1'
-    '9saXN0ZW5fYWRkckIhCh9fYXV0b21hdGlvbl9tYXhfY29uY3VycmVudF9ydW5zQgkKB19sb2Nh'
-    'bGU=');
+    'ABKAlIF1IGbG9jYWxliAEBEkoKH2FyY2hpdmVfc25hcHNob3RfcmV0ZW50aW9uX2RheXMYHCAB'
+    'KA1IGFIcYXJjaGl2ZVNuYXBzaG90UmV0ZW50aW9uRGF5c4gBAUITChFfZGVmYXVsdF9wcm92aW'
+    'RlckIQCg5fZGVmYXVsdF9tb2RlbEIZChdfZGVmYXVsdF90aGlua2luZ19sZXZlbEIVChNfZGly'
+    'ZWN0X2xpc3Rlbl9hZGRyQhEKD19kaXJlY3RfZW5hYmxlZEIPCg1faHViX2VuZHBvaW50Qg4KDF'
+    '9zb2NrZXRfcGF0aEIRCg9fdXBkYXRlX2NoYW5uZWxCGwoZX21heF9yb2xsYmFja19jaGVja3Bv'
+    'aW50c0IhCh9fYWxsb3dfYnJvd3Nlcl9pbnRlcm5hbF9jb29raWVzQhkKF19hdXRvX2FyY2hpdm'
+    'VfaWRsZV9kYXlzQh4KHF9hcmNoaXZlZF93b3JrdHJlZV9tYXhfY291bnRCHQobX2FyY2hpdmVk'
+    'X3dvcmt0cmVlX3R0bF9kYXlzQhEKD19tZXJnZV9zdGVlcmluZ0ISChBfbWVyZ2VfZm9sbG93X3'
+    'VwQhYKFF9icm93c2VyX3VzZV9lbmFibGVkQhkKF19lbmFibGVfZnVsbF9jZHBfYWNjZXNzQhcK'
+    'FV9jb21wdXRlcl91c2VfZW5hYmxlZEIeChxfY29tcHV0ZXJfdXNlX2ltYWdlc19lbmFibGVkQh'
+    'UKE19hdXRvbWF0aW9uX2VuYWJsZWRCHQobX2F1dG9tYXRpb25fd2ViaG9va19lbmFibGVkQiEK'
+    'H19hdXRvbWF0aW9uX3dlYmhvb2tfbGlzdGVuX2FkZHJCIQofX2F1dG9tYXRpb25fbWF4X2Nvbm'
+    'N1cnJlbnRfcnVuc0IJCgdfbG9jYWxlQiIKIF9hcmNoaXZlX3NuYXBzaG90X3JldGVudGlvbl9k'
+    'YXlz');
 
 @$core.Deprecated('Use updateSettingsResponseDescriptor instead')
 const UpdateSettingsResponse$json = {

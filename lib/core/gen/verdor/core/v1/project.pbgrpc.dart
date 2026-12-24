@@ -92,6 +92,13 @@ class ProjectServiceClient extends $grpc.Client {
     return $createUnaryCall(_$unregisterRepo, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.BatchUpdateRepoTagsResponse> batchUpdateRepoTags(
+    $0.BatchUpdateRepoTagsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$batchUpdateRepoTags, request, options: options);
+  }
+
   /// 设备专属的项目清单；仅用户显式加入时改变已有会话的挂载。
   $grpc.ResponseFuture<$0.ListWorkspacePresetsResponse> listWorkspacePresets(
     $0.ListWorkspacePresetsRequest request, {
@@ -228,6 +235,11 @@ class ProjectServiceClient extends $grpc.Client {
           '/verdor.core.v1.ProjectService/UnregisterRepo',
           ($0.UnregisterRepoRequest value) => value.writeToBuffer(),
           $0.UnregisterRepoResponse.fromBuffer);
+  static final _$batchUpdateRepoTags = $grpc.ClientMethod<
+          $0.BatchUpdateRepoTagsRequest, $0.BatchUpdateRepoTagsResponse>(
+      '/verdor.core.v1.ProjectService/BatchUpdateRepoTags',
+      ($0.BatchUpdateRepoTagsRequest value) => value.writeToBuffer(),
+      $0.BatchUpdateRepoTagsResponse.fromBuffer);
   static final _$listWorkspacePresets = $grpc.ClientMethod<
           $0.ListWorkspacePresetsRequest, $0.ListWorkspacePresetsResponse>(
       '/verdor.core.v1.ProjectService/ListWorkspacePresets',
@@ -372,6 +384,15 @@ abstract class ProjectServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.UnregisterRepoRequest.fromBuffer(value),
         ($0.UnregisterRepoResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.BatchUpdateRepoTagsRequest,
+            $0.BatchUpdateRepoTagsResponse>(
+        'BatchUpdateRepoTags',
+        batchUpdateRepoTags_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.BatchUpdateRepoTagsRequest.fromBuffer(value),
+        ($0.BatchUpdateRepoTagsResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.ListWorkspacePresetsRequest,
             $0.ListWorkspacePresetsResponse>(
         'ListWorkspacePresets',
@@ -560,6 +581,15 @@ abstract class ProjectServiceBase extends $grpc.Service {
 
   $async.Future<$0.UnregisterRepoResponse> unregisterRepo(
       $grpc.ServiceCall call, $0.UnregisterRepoRequest request);
+
+  $async.Future<$0.BatchUpdateRepoTagsResponse> batchUpdateRepoTags_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.BatchUpdateRepoTagsRequest> $request) async {
+    return batchUpdateRepoTags($call, await $request);
+  }
+
+  $async.Future<$0.BatchUpdateRepoTagsResponse> batchUpdateRepoTags(
+      $grpc.ServiceCall call, $0.BatchUpdateRepoTagsRequest request);
 
   $async.Future<$0.ListWorkspacePresetsResponse> listWorkspacePresets_Pre(
       $grpc.ServiceCall $call,

@@ -255,6 +255,22 @@ final $typed_data.Uint8List repoContextFileDescriptor = $convert.base64Decode(
     'Cg9SZXBvQ29udGV4dEZpbGUSEgoEbmFtZRgBIAEoCVIEbmFtZRISCgRwYXRoGAIgASgJUgRwYX'
     'RoEh0KCnNpemVfYnl0ZXMYAyABKANSCXNpemVCeXRlcw==');
 
+@$core.Deprecated('Use repoTagRefDescriptor instead')
+const RepoTagRef$json = {
+  '1': 'RepoTagRef',
+  '2': [
+    {'1': 'tag_id', '3': 1, '4': 1, '5': 9, '10': 'tagId'},
+    {'1': 'name', '3': 2, '4': 1, '5': 9, '10': 'name'},
+    {'1': 'icon', '3': 3, '4': 1, '5': 9, '10': 'icon'},
+    {'1': 'color_token', '3': 4, '4': 1, '5': 9, '10': 'colorToken'},
+  ],
+};
+
+/// Descriptor for `RepoTagRef`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List repoTagRefDescriptor = $convert.base64Decode(
+    'CgpSZXBvVGFnUmVmEhUKBnRhZ19pZBgBIAEoCVIFdGFnSWQSEgoEbmFtZRgCIAEoCVIEbmFtZR'
+    'ISCgRpY29uGAMgASgJUgRpY29uEh8KC2NvbG9yX3Rva2VuGAQgASgJUgpjb2xvclRva2Vu');
+
 @$core.Deprecated('Use registeredRepoDescriptor instead')
 const RegisteredRepo$json = {
   '1': 'RegisteredRepo',
@@ -277,6 +293,14 @@ const RegisteredRepo$json = {
     },
     {'1': 'icon_data_url', '3': 10, '4': 1, '5': 9, '10': 'iconDataUrl'},
     {'1': 'icon_source', '3': 11, '4': 1, '5': 9, '10': 'iconSource'},
+    {
+      '1': 'tag_refs',
+      '3': 12,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.RepoTagRef',
+      '10': 'tagRefs'
+    },
   ],
 };
 
@@ -289,7 +313,8 @@ final $typed_data.Uint8List registeredRepoDescriptor = $convert.base64Decode(
     'ZF91bml4X21zGAcgASgDUg11cGRhdGVkVW5peE1zEhoKCHJldmlzaW9uGAggASgEUghyZXZpc2'
     'lvbhI2CghnaXRfbWV0YRgJIAEoCzIbLnZlcmRvci5jb3JlLnYxLlJlcG9HaXRNZXRhUgdnaXRN'
     'ZXRhEiIKDWljb25fZGF0YV91cmwYCiABKAlSC2ljb25EYXRhVXJsEh8KC2ljb25fc291cmNlGA'
-    'sgASgJUgppY29uU291cmNl');
+    'sgASgJUgppY29uU291cmNlEjUKCHRhZ19yZWZzGAwgAygLMhoudmVyZG9yLmNvcmUudjEuUmVw'
+    'b1RhZ1JlZlIHdGFnUmVmcw==');
 
 @$core.Deprecated('Use inspectRegisteredRepoRequestDescriptor instead')
 const InspectRegisteredRepoRequest$json = {
@@ -423,6 +448,7 @@ const RegisterRepoRequest$json = {
       '5': 8,
       '10': 'generateDescription'
     },
+    {'1': 'tag_ids', '3': 6, '4': 3, '5': 9, '10': 'tagIds'},
   ],
 };
 
@@ -431,7 +457,8 @@ final $typed_data.Uint8List registerRepoRequestDescriptor = $convert.base64Decod
     'ChNSZWdpc3RlclJlcG9SZXF1ZXN0EigKEG9yaWdpbl9yb290X3BhdGgYASABKAlSDm9yaWdpbl'
     'Jvb3RQYXRoEiEKDGRpc3BsYXlfbmFtZRgCIAEoCVILZGlzcGxheU5hbWUSIAoLZGVzY3JpcHRp'
     'b24YAyABKAlSC2Rlc2NyaXB0aW9uEhIKBHRhZ3MYBCADKAlSBHRhZ3MSMQoUZ2VuZXJhdGVfZG'
-    'VzY3JpcHRpb24YBSABKAhSE2dlbmVyYXRlRGVzY3JpcHRpb24=');
+    'VzY3JpcHRpb24YBSABKAhSE2dlbmVyYXRlRGVzY3JpcHRpb24SFwoHdGFnX2lkcxgGIAMoCVIG'
+    'dGFnSWRz');
 
 @$core.Deprecated('Use registerRepoResponseDescriptor instead')
 const RegisterRepoResponse$json = {
@@ -583,6 +610,8 @@ const UpdateRegisteredRepoRequest$json = {
       '5': 4,
       '10': 'expectedRevision'
     },
+    {'1': 'tag_ids', '3': 8, '4': 3, '5': 9, '10': 'tagIds'},
+    {'1': 'update_tag_ids', '3': 9, '4': 1, '5': 8, '10': 'updateTagIds'},
   ],
 };
 
@@ -592,7 +621,8 @@ final $typed_data.Uint8List updateRegisteredRepoRequestDescriptor = $convert.bas
     'EKDGRpc3BsYXlfbmFtZRgCIAEoCVILZGlzcGxheU5hbWUSKAoQb3JpZ2luX3Jvb3RfcGF0aBgD'
     'IAEoCVIOb3JpZ2luUm9vdFBhdGgSIAoLZGVzY3JpcHRpb24YBCABKAlSC2Rlc2NyaXB0aW9uEh'
     'IKBHRhZ3MYBSADKAlSBHRhZ3MSHwoLdXBkYXRlX3RhZ3MYBiABKAhSCnVwZGF0ZVRhZ3MSKwoR'
-    'ZXhwZWN0ZWRfcmV2aXNpb24YByABKARSEGV4cGVjdGVkUmV2aXNpb24=');
+    'ZXhwZWN0ZWRfcmV2aXNpb24YByABKARSEGV4cGVjdGVkUmV2aXNpb24SFwoHdGFnX2lkcxgIIA'
+    'MoCVIGdGFnSWRzEiQKDnVwZGF0ZV90YWdfaWRzGAkgASgIUgx1cGRhdGVUYWdJZHM=');
 
 @$core.Deprecated('Use updateRegisteredRepoResponseDescriptor instead')
 const UpdateRegisteredRepoResponse$json = {
@@ -614,6 +644,45 @@ final $typed_data.Uint8List updateRegisteredRepoResponseDescriptor =
     $convert.base64Decode(
         'ChxVcGRhdGVSZWdpc3RlcmVkUmVwb1Jlc3BvbnNlEjIKBHJlcG8YASABKAsyHi52ZXJkb3IuY2'
         '9yZS52MS5SZWdpc3RlcmVkUmVwb1IEcmVwbw==');
+
+@$core.Deprecated('Use batchUpdateRepoTagsRequestDescriptor instead')
+const BatchUpdateRepoTagsRequest$json = {
+  '1': 'BatchUpdateRepoTagsRequest',
+  '2': [
+    {'1': 'repo_ids', '3': 1, '4': 3, '5': 9, '10': 'repoIds'},
+    {'1': 'add_tag_ids', '3': 2, '4': 3, '5': 9, '10': 'addTagIds'},
+    {'1': 'remove_tag_ids', '3': 3, '4': 3, '5': 9, '10': 'removeTagIds'},
+  ],
+};
+
+/// Descriptor for `BatchUpdateRepoTagsRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List batchUpdateRepoTagsRequestDescriptor =
+    $convert.base64Decode(
+        'ChpCYXRjaFVwZGF0ZVJlcG9UYWdzUmVxdWVzdBIZCghyZXBvX2lkcxgBIAMoCVIHcmVwb0lkcx'
+        'IeCgthZGRfdGFnX2lkcxgCIAMoCVIJYWRkVGFnSWRzEiQKDnJlbW92ZV90YWdfaWRzGAMgAygJ'
+        'UgxyZW1vdmVUYWdJZHM=');
+
+@$core.Deprecated('Use batchUpdateRepoTagsResponseDescriptor instead')
+const BatchUpdateRepoTagsResponse$json = {
+  '1': 'BatchUpdateRepoTagsResponse',
+  '2': [
+    {'1': 'updated_count', '3': 1, '4': 1, '5': 13, '10': 'updatedCount'},
+    {
+      '1': 'skipped_limit_count',
+      '3': 2,
+      '4': 1,
+      '5': 13,
+      '10': 'skippedLimitCount'
+    },
+  ],
+};
+
+/// Descriptor for `BatchUpdateRepoTagsResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List batchUpdateRepoTagsResponseDescriptor =
+    $convert.base64Decode(
+        'ChtCYXRjaFVwZGF0ZVJlcG9UYWdzUmVzcG9uc2USIwoNdXBkYXRlZF9jb3VudBgBIAEoDVIMdX'
+        'BkYXRlZENvdW50Ei4KE3NraXBwZWRfbGltaXRfY291bnQYAiABKA1SEXNraXBwZWRMaW1pdENv'
+        'dW50');
 
 @$core.Deprecated('Use unregisterRepoRequestDescriptor instead')
 const UnregisterRepoRequest$json = {

@@ -407,6 +407,69 @@ class SessionArchiveFilter extends $pb.ProtobufEnum {
   const SessionArchiveFilter._(super.value, super.name);
 }
 
+class ArchiveRiskLevel extends $pb.ProtobufEnum {
+  static const ArchiveRiskLevel ARCHIVE_RISK_LEVEL_UNSPECIFIED =
+      ArchiveRiskLevel._(
+          0, _omitEnumNames ? '' : 'ARCHIVE_RISK_LEVEL_UNSPECIFIED');
+  static const ArchiveRiskLevel ARCHIVE_RISK_LEVEL_SAFE =
+      ArchiveRiskLevel._(1, _omitEnumNames ? '' : 'ARCHIVE_RISK_LEVEL_SAFE');
+  static const ArchiveRiskLevel ARCHIVE_RISK_LEVEL_NOTICE =
+      ArchiveRiskLevel._(2, _omitEnumNames ? '' : 'ARCHIVE_RISK_LEVEL_NOTICE');
+  static const ArchiveRiskLevel ARCHIVE_RISK_LEVEL_WARNING =
+      ArchiveRiskLevel._(3, _omitEnumNames ? '' : 'ARCHIVE_RISK_LEVEL_WARNING');
+  static const ArchiveRiskLevel ARCHIVE_RISK_LEVEL_DANGER =
+      ArchiveRiskLevel._(4, _omitEnumNames ? '' : 'ARCHIVE_RISK_LEVEL_DANGER');
+
+  static const $core.List<ArchiveRiskLevel> values = <ArchiveRiskLevel>[
+    ARCHIVE_RISK_LEVEL_UNSPECIFIED,
+    ARCHIVE_RISK_LEVEL_SAFE,
+    ARCHIVE_RISK_LEVEL_NOTICE,
+    ARCHIVE_RISK_LEVEL_WARNING,
+    ARCHIVE_RISK_LEVEL_DANGER,
+  ];
+
+  static final $core.List<ArchiveRiskLevel?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 4);
+  static ArchiveRiskLevel? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const ArchiveRiskLevel._(super.value, super.name);
+}
+
+class ArchiveWorktreeAction extends $pb.ProtobufEnum {
+  static const ArchiveWorktreeAction ARCHIVE_WORKTREE_ACTION_UNSPECIFIED =
+      ArchiveWorktreeAction._(
+          0, _omitEnumNames ? '' : 'ARCHIVE_WORKTREE_ACTION_UNSPECIFIED');
+  static const ArchiveWorktreeAction
+      ARCHIVE_WORKTREE_ACTION_SNAPSHOT_AND_REMOVE = ArchiveWorktreeAction._(1,
+          _omitEnumNames ? '' : 'ARCHIVE_WORKTREE_ACTION_SNAPSHOT_AND_REMOVE');
+  static const ArchiveWorktreeAction ARCHIVE_WORKTREE_ACTION_KEEP_WORKTREE =
+      ArchiveWorktreeAction._(
+          2, _omitEnumNames ? '' : 'ARCHIVE_WORKTREE_ACTION_KEEP_WORKTREE');
+  static const ArchiveWorktreeAction
+      ARCHIVE_WORKTREE_ACTION_FORCE_REMOVE_WITHOUT_SNAPSHOT =
+      ArchiveWorktreeAction._(
+          3,
+          _omitEnumNames
+              ? ''
+              : 'ARCHIVE_WORKTREE_ACTION_FORCE_REMOVE_WITHOUT_SNAPSHOT');
+
+  static const $core.List<ArchiveWorktreeAction> values =
+      <ArchiveWorktreeAction>[
+    ARCHIVE_WORKTREE_ACTION_UNSPECIFIED,
+    ARCHIVE_WORKTREE_ACTION_SNAPSHOT_AND_REMOVE,
+    ARCHIVE_WORKTREE_ACTION_KEEP_WORKTREE,
+    ARCHIVE_WORKTREE_ACTION_FORCE_REMOVE_WITHOUT_SNAPSHOT,
+  ];
+
+  static final $core.List<ArchiveWorktreeAction?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 3);
+  static ArchiveWorktreeAction? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const ArchiveWorktreeAction._(super.value, super.name);
+}
+
 class ArchiveWorktreeState extends $pb.ProtobufEnum {
   static const ArchiveWorktreeState ARCHIVE_WORKTREE_STATE_UNSPECIFIED =
       ArchiveWorktreeState._(
@@ -417,15 +480,26 @@ class ArchiveWorktreeState extends $pb.ProtobufEnum {
   static const ArchiveWorktreeState ARCHIVE_WORKTREE_STATE_RECLAIMED =
       ArchiveWorktreeState._(
           2, _omitEnumNames ? '' : 'ARCHIVE_WORKTREE_STATE_RECLAIMED');
+  static const ArchiveWorktreeState
+      ARCHIVE_WORKTREE_STATE_REMOVED_WITHOUT_SNAPSHOT = ArchiveWorktreeState._(
+          3,
+          _omitEnumNames
+              ? ''
+              : 'ARCHIVE_WORKTREE_STATE_REMOVED_WITHOUT_SNAPSHOT');
+  static const ArchiveWorktreeState ARCHIVE_WORKTREE_STATE_SNAPSHOT_EXPIRED =
+      ArchiveWorktreeState._(
+          4, _omitEnumNames ? '' : 'ARCHIVE_WORKTREE_STATE_SNAPSHOT_EXPIRED');
 
   static const $core.List<ArchiveWorktreeState> values = <ArchiveWorktreeState>[
     ARCHIVE_WORKTREE_STATE_UNSPECIFIED,
     ARCHIVE_WORKTREE_STATE_PRESENT,
     ARCHIVE_WORKTREE_STATE_RECLAIMED,
+    ARCHIVE_WORKTREE_STATE_REMOVED_WITHOUT_SNAPSHOT,
+    ARCHIVE_WORKTREE_STATE_SNAPSHOT_EXPIRED,
   ];
 
   static final $core.List<ArchiveWorktreeState?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 2);
+      $pb.ProtobufEnum.$_initByValueList(values, 4);
   static ArchiveWorktreeState? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
