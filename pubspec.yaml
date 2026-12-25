@@ -36,6 +36,7 @@ dependencies:
   # 多色矢量资产与纯 Dart 终端渲染
   flutter_svg: ^2.2.0
   xterm: ^4.0.0
+  fl_chart: ^1.3.2
 
 dev_dependencies:
   flutter_test:

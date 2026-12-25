@@ -1,8 +1,9 @@
 /// 移动端「用量」独立二级页（订阅配额余量与近 7 日消耗趋势）。
 ///
-/// 依据 `design/0018`、`design/0056` 与 `spec/0007`：
-/// 消费 [mobileUsageProvider] 展示各已登录智能体引擎的配额窗口与交互式 7 日柱状图；
-/// 当远端电脑服务版本尚未支持用量接口时，以温和纸墨卡片提示升级。
+/// 依据 `design/0018`、`design/0056`、`design/0083`、`spec/0007` 与 `spec/0013`：
+/// 消费 [mobileUsageProvider] 展示各已登录智能体引擎的配额窗口，并经共享渲染器
+/// [VerdorTrendChartRenderer]（单点收口 `fl_chart`）呈现支持按住横滑跟手的近 7 日双模（面积/柱图）趋势；
+/// 当远端电脑服务版本尚未支持用量接口时，以温和双配色四态卡片提示升级。
 library;
 
 import 'dart:async';
@@ -12,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:verdor_mobile/domain/workspace/mobile_domain_models.dart';
 import 'package:verdor_mobile/features/state/usage_state.dart';
 import 'package:verdor_mobile/ui/icons/verdor_icons.dart';
+import 'package:verdor_mobile/ui/renderers/verdor_chart_renderer.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
 /// 订阅配额与 7 日用量二级页面组件。
@@ -21,7 +23,7 @@ class UsagePage extends ConsumerStatefulWidget {
   /// 构造用量二级页面。
   const UsagePage({super.key, required this.tokens});
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前双配色四态（`design/0083`）主题令牌。
   final PaperInkTokens tokens;
 
   @override
@@ -33,6 +35,8 @@ class UsagePage extends ConsumerStatefulWidget {
 // ==============================
 
 class _UsagePageState extends ConsumerState<UsagePage> {
+  VerdorMobileChartMode _chartMode = VerdorMobileChartMode.area;
+
   @override
   void initState() {
     super.initState();
@@ -74,7 +78,7 @@ class _UsagePageState extends ConsumerState<UsagePage> {
                 height: 28,
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 decoration: BoxDecoration(
-                  color: usageState.loading ? t.primarySoft : t.secondary,
+                  color: usageState.loading ? t.emphasisSoft : t.secondary,
                   borderRadius: BorderRadius.circular(MobileRadii.pill),
                 ),
                 child: Row(
@@ -83,7 +87,9 @@ class _UsagePageState extends ConsumerState<UsagePage> {
                     VerdorIcon(
                       VerdorIconKind.rollback,
                       size: 13,
-                      color: usageState.loading ? t.primary : t.mutedForeground,
+                      color: usageState.loading
+                          ? t.emphasis
+                          : t.mutedForeground,
                     ),
                     const SizedBox(width: 5),
                     Text(
@@ -91,7 +97,7 @@ class _UsagePageState extends ConsumerState<UsagePage> {
                       style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w500,
-                        color: usageState.loading ? t.primary : t.foreground,
+                        color: usageState.loading ? t.emphasis : t.foreground,
                       ),
                     ),
                   ],
@@ -154,8 +160,9 @@ class _UsagePageState extends ConsumerState<UsagePage> {
     final hasPercent = provider.remainingPercent >= 0;
     final pct = provider.remainingPercent.clamp(0, 100);
     final healthy = pct >= 30;
-    final statusColor = healthy ? t.primary : t.amber;
-    final statusSoft = healthy ? t.primarySoft : t.amberSoft;
+    final badgeFg = healthy ? t.emphasis : t.amber;
+    final badgeBg = healthy ? t.emphasisSoft : t.amberSoft;
+    final barFillColor = healthy ? t.primary : t.amber;
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -202,7 +209,7 @@ class _UsagePageState extends ConsumerState<UsagePage> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                 decoration: BoxDecoration(
-                  color: hasPercent ? statusSoft : t.secondary,
+                  color: hasPercent ? badgeBg : t.secondary,
                   borderRadius: BorderRadius.circular(MobileRadii.pill),
                 ),
                 child: Text(
@@ -210,7 +217,7 @@ class _UsagePageState extends ConsumerState<UsagePage> {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: hasPercent ? statusColor : t.mutedForeground,
+                    color: hasPercent ? badgeFg : t.mutedForeground,
                   ),
                 ),
               ),
@@ -230,7 +237,7 @@ class _UsagePageState extends ConsumerState<UsagePage> {
                       alignment: Alignment.centerLeft,
                       child: FractionallySizedBox(
                         widthFactor: pct / 100.0,
-                        child: ColoredBox(color: statusColor),
+                        child: ColoredBox(color: barFillColor),
                       ),
                     ),
                   ],
@@ -251,7 +258,7 @@ class _UsagePageState extends ConsumerState<UsagePage> {
             const SizedBox(height: 8),
             ...provider.windows.map((window) {
               final wPct = window.remainingPercent.clamp(0, 100);
-              final wColor = wPct >= 30 ? t.primary : t.amber;
+              final wColor = wPct >= 30 ? t.emphasis : t.amber;
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(
@@ -307,8 +314,22 @@ class _UsagePageState extends ConsumerState<UsagePage> {
         ? selectedIndex
         : points.length - 1;
     final selectedPoint = points[safeIdx];
+    final compactSelectedTokens = formatCompactChartValue(
+      selectedPoint.totalTokens,
+    );
+    final chartData = points
+        .map(
+          (pt) => VerdorChartDatum(
+            label: pt.dayLabel,
+            value: pt.totalTokens.toDouble(),
+            tooltipHeader: '${pt.dayLabel} · ${pt.sessionsCount} 次对话',
+            tooltipDetail: '${formatCompactChartValue(pt.totalTokens)} 令牌',
+          ),
+        )
+        .toList(growable: false);
 
     return Container(
+      key: const ValueKey<String>('usage_daily_trend_card'),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: t.card,
@@ -320,95 +341,109 @@ class _UsagePageState extends ConsumerState<UsagePage> {
         children: <Widget>[
           Row(
             children: <Widget>[
-              Text(
-                '近 7 日活跃消耗',
-                style: TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w600,
-                  color: t.foreground,
+              Expanded(
+                child: Text(
+                  '近 7 日活跃消耗',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                    color: t.foreground,
+                  ),
                 ),
               ),
               const SizedBox(width: 8),
-              Expanded(
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 9,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: t.primarySoft,
-                      borderRadius: BorderRadius.circular(MobileRadii.pill),
-                    ),
-                    child: Text(
-                      '${selectedPoint.dayLabel} · ${selectedPoint.sessionsCount} 次对话 · ${selectedPoint.totalTokens} 令牌',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        color: t.primary,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+              _buildModeSegmentedToggle(t),
             ],
           ),
-          const SizedBox(height: 14),
-          SizedBox(
-            height: 110,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: List<Widget>.generate(points.length, (index) {
-                final point = points[index];
-                final active = index == safeIdx;
-                final ratio = point.heightRatio.clamp(0.08, 1.0);
-                return Expanded(
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => onSelectDay(index),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: <Widget>[
-                        Expanded(
-                          child: Align(
-                            alignment: Alignment.bottomCenter,
-                            child: FractionallySizedBox(
-                              heightFactor: ratio,
-                              child: Container(
-                                width: 22,
-                                decoration: BoxDecoration(
-                                  color: active ? t.primary : t.primarySoft,
-                                  borderRadius: const BorderRadius.vertical(
-                                    top: Radius.circular(6),
-                                    bottom: Radius.circular(3),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          point.dayLabel,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 10.5,
-                            fontWeight: active
-                                ? FontWeight.w600
-                                : FontWeight.w400,
-                            color: active ? t.primary : t.mutedForeground,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              }),
+          const SizedBox(height: 10),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Container(
+              key: const ValueKey<String>('usage_selected_day_summary'),
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+              decoration: BoxDecoration(
+                color: t.emphasisSoft,
+                borderRadius: BorderRadius.circular(MobileRadii.pill),
+              ),
+              child: Text(
+                '${selectedPoint.dayLabel} · ${selectedPoint.sessionsCount} 次对话 · $compactSelectedTokens 令牌',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: t.emphasis,
+                ),
+              ),
             ),
+          ),
+          const SizedBox(height: 10),
+          VerdorTrendChartRenderer(
+            tokens: t,
+            data: chartData,
+            selectedIndex: safeIdx,
+            onSelectIndex: onSelectDay,
+            mode: _chartMode,
+            height: 156,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildModeSegmentedToggle(PaperInkTokens t) {
+    Widget buildSegment({
+      required Key key,
+      required String label,
+      required VerdorMobileChartMode mode,
+    }) {
+      final active = _chartMode == mode;
+      return GestureDetector(
+        key: key,
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          if (_chartMode != mode) {
+            setState(() => _chartMode = mode);
+          }
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+          decoration: BoxDecoration(
+            color: active ? t.segThumb : const Color(0x00000000),
+            borderRadius: BorderRadius.circular(MobileRadii.micro + 2),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: active ? FontWeight.w600 : FontWeight.w500,
+              color: active ? t.foreground : t.mutedForeground,
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        color: t.segTrack,
+        borderRadius: BorderRadius.circular(MobileRadii.micro + 4),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          buildSegment(
+            key: const ValueKey<String>('usage_chart_mode_area'),
+            label: '面积',
+            mode: VerdorMobileChartMode.area,
+          ),
+          buildSegment(
+            key: const ValueKey<String>('usage_chart_mode_bar'),
+            label: '柱图',
+            mode: VerdorMobileChartMode.bar,
           ),
         ],
       ),

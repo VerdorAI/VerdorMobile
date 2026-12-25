@@ -34,6 +34,8 @@ check-boundaries:
 	@! grep -rnE "^(import|export)[[:space:]]+'package:cupertino_ui" lib/features/ lib/ui/theme/ lib/ui/icons/ lib/ui/overlays/ 2>/dev/null
 	@echo "==> 校验全仓零 package:xterm/(xterm|ui).dart 导入（仅允许 xterm/core.dart）..."
 	@! grep -rnE "^(import|export)[[:space:]]+'package:xterm/(xterm|ui)\.dart'" lib/
+	@echo "==> 校验 package:fl_chart 严格单点收口于 lib/ui/renderers/verdor_chart_renderer.dart..."
+	@! grep -rnE "^(import|export)[[:space:]]+'package:fl_chart/" lib/ | grep -v "^lib/ui/renderers/verdor_chart_renderer.dart:"
 	@echo "==> 校验全仓零已弃用内置 material / cupertino 与 MD3(material_ui) 导入..."
 	@! grep -rnE "^(import|export)[[:space:]]+'package:(material_ui|flutter/(material|cupertino)\.dart)'" lib/
 	@echo "==> 校验 lib/ui/ 零反向依赖 features/data/transport/platform..."
