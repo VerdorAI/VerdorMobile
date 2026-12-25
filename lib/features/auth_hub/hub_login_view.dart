@@ -1,7 +1,7 @@
 /// 幽篁中继授权登录主视图与账号密码/两步验证备选面板。
 ///
-/// 依据 `design/0018`、`design/0057` 与 `spec/0007`：
-/// - 全面采用纸墨轩语义令牌（[PaperInkTokens]）、[VerdorBrandBadge]、[VerdorWordmark]
+/// 依据 `design/0018`、`design/0057`、`design/0083` 与 `spec/0007`：
+/// - 全面采用双配色四态语义令牌（`design/0083`，[PaperInkTokens]）、[VerdorBrandBadge]、[VerdorWordmark]
 ///   与无头一体式浮层工艺，支持独立页面展示及内嵌无头浮层模态复用；
 /// - 主路径为浏览器安全授权登录（支持 `verdor://oauth/callback` 深链自动回跳、
 ///   本机回环回调与手动粘贴授权码兜底）；
@@ -26,7 +26,7 @@ class HubLoginView extends ConsumerStatefulWidget {
     this.isModal = false,
   });
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前双配色四态主题令牌（`design/0083`）。
   final PaperInkTokens tokens;
 
   /// 是否处于无头浮层内（启用右上关闭图标并在登录成功后自动关闭）。
@@ -231,16 +231,20 @@ class _HubLoginViewState extends ConsumerState<HubLoginView> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
-              color: t.sidebar,
+              color: _useLoopbackCallback ? t.emphasisSoft : t.sidebar,
               borderRadius: BorderRadius.circular(MobileRadii.ctrl),
-              border: Border.all(color: t.border),
+              border: Border.all(
+                color: _useLoopbackCallback
+                    ? t.emphasis.withValues(alpha: 0.35)
+                    : t.border,
+              ),
             ),
             child: Row(
               children: <Widget>[
                 VerdorIcon(
                   VerdorIconKind.globe,
                   size: 15,
-                  color: t.primary,
+                  color: t.emphasis,
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -253,8 +257,12 @@ class _HubLoginViewState extends ConsumerState<HubLoginView> {
                             : '使用应用深链自动回跳',
                         style: TextStyle(
                           fontSize: 13,
-                          fontWeight: FontWeight.w500,
-                          color: t.foreground,
+                          fontWeight: _useLoopbackCallback
+                              ? FontWeight.w600
+                              : FontWeight.w500,
+                          color: _useLoopbackCallback
+                              ? t.emphasis
+                              : t.foreground,
                         ),
                       ),
                       const SizedBox(height: 1),
@@ -275,7 +283,7 @@ class _HubLoginViewState extends ConsumerState<HubLoginView> {
                   style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w600,
-                    color: t.primary,
+                    color: t.emphasis,
                   ),
                 ),
               ],
@@ -351,14 +359,14 @@ class _HubLoginViewState extends ConsumerState<HubLoginView> {
                       style: TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
-                        color: t.primary,
+                        color: t.emphasis,
                       ),
                     ),
                     const SizedBox(width: 2),
                     VerdorIcon(
                       VerdorIconKind.chevronRight,
                       size: 13.5,
-                      color: t.primary,
+                      color: t.emphasis,
                     ),
                   ],
                 ),
@@ -516,9 +524,13 @@ class _HubLoginViewState extends ConsumerState<HubLoginView> {
                     height: 36,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: _copiedAuthorizeUrl ? t.primarySoft : t.card,
+                      color: _copiedAuthorizeUrl ? t.doneSoft : t.emphasisSoft,
                       borderRadius: BorderRadius.circular(MobileRadii.pill),
-                      border: Border.all(color: t.border),
+                      border: Border.all(
+                        color: _copiedAuthorizeUrl
+                            ? t.done.withValues(alpha: 0.35)
+                            : t.emphasis.withValues(alpha: 0.3),
+                      ),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -528,7 +540,7 @@ class _HubLoginViewState extends ConsumerState<HubLoginView> {
                               ? VerdorIconKind.check
                               : VerdorIconKind.copy,
                           size: 13.5,
-                          color: t.primary,
+                          color: _copiedAuthorizeUrl ? t.done : t.emphasis,
                         ),
                         const SizedBox(width: 5),
                         Text(
@@ -536,7 +548,7 @@ class _HubLoginViewState extends ConsumerState<HubLoginView> {
                           style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w500,
-                            color: t.primary,
+                            color: _copiedAuthorizeUrl ? t.done : t.emphasis,
                           ),
                         ),
                       ],
@@ -628,7 +640,7 @@ class _HubLoginViewState extends ConsumerState<HubLoginView> {
               VerdorIcon(
                 VerdorIconKind.shield,
                 size: 16,
-                color: t.primary,
+                color: t.emphasis,
               ),
               const SizedBox(width: 7),
               Text(
@@ -774,7 +786,7 @@ class _LabeledPaperInputState extends State<_LabeledPaperInput> {
                   style: TextStyle(fontSize: 13.5, color: t.foreground),
                   cursorColor: t.primary,
                   backgroundCursorColor: t.border,
-                  selectionColor: t.primarySoft,
+                  selectionColor: t.emphasisSoft,
                 ),
               ],
             ),

@@ -21,9 +21,9 @@ VerdorMobile/
 │   ├── data/                   # 强类型仓储与 GrpcUsage/Node/Session/Notice/Workspace 实现
 │   ├── domain/                 # 纯 Dart 领域状态机（零 Flutter 依赖：计划归约 / 魔术链 / 四态书脊）
 │   ├── ui/
-│   │   ├── theme/              # 纸墨轩双主题令牌（PaperInkTokens）与手机同心圆角阶梯（MobileRadii）
+│   │   ├── theme/              # 琴漆朱批 × 月下竹影双配色四态令牌（VerdorThemeTokens / PaperInkTokens）与手机同心圆角阶梯（MobileRadii）
 │   │   ├── icons/              # 1.75px 线性图标集、VerdorBrandBadge 与 VerdorWordmark
-│   │   ├── overlays/           # 无头一体式浮层（design/0057）与应用内实况降级胶囊
+│   │   ├── overlays/           # 无头一体式浮层（HeadlessPopoverShell）、双排主题配色选择器（appearance_pickers）与常驻暗底实况胶囊
 │   │   ├── shell/              # TriPaneGestureShell（右翼 100% 全屏铺满）与 AdaptiveSwitch
 │   │   └── renderers/          # 纯 widgets 渲染器（Markdown / 语义左轨 / DockedRim / Diff / xterm 终端）
 │   └── features/

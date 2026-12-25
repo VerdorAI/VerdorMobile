@@ -1,8 +1,9 @@
-/// 移动端「设置与设备」独立二级页（无框分节、外观预览、安全指纹与原生安全开关）。
+/// 移动端「设置与设备」独立二级页（无框分节、外观与配色预览、安全指纹与原生安全开关）。
 ///
-/// 依据 `design/0018`、`spec/0007`、`spec/0013` 与 `spec/0020`：
-/// 采用纸墨轩无框分节工艺，统一承载幽篁中继账号、已配对电脑与 4 组 SHA-256 指纹核对、
-/// 三联主题可视化预览、两档动效切换以及生物识别、实况胶囊与锁屏脱敏三项原生体验开关。
+/// 依据 `design/0018`、`design/0083`、`spec/0007`、`spec/0013` 与 `spec/0020`：
+/// 采用无框分节工艺，统一承载幽篁中继账号、已配对电脑与 4 组 SHA-256 指纹核对、
+/// 三联界面主题预览、琴漆朱批 × 月下竹影双配色方案选择、两档动效切换以及生物识别、
+/// 实况胶囊与锁屏脱敏三项原生体验开关。
 library;
 
 import 'dart:async';
@@ -18,6 +19,7 @@ import 'package:verdor_mobile/features/state/preferences_state.dart';
 import 'package:verdor_mobile/features/workspace_state.dart';
 import 'package:verdor_mobile/transport/transport_contracts.dart';
 import 'package:verdor_mobile/ui/icons/verdor_icons.dart';
+import 'package:verdor_mobile/ui/overlays/appearance_pickers.dart';
 import 'package:verdor_mobile/ui/overlays/headless_popover.dart';
 import 'package:verdor_mobile/ui/shell/adaptive_shell.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
@@ -35,7 +37,7 @@ class SettingsPage extends ConsumerWidget {
     required this.onOpenMachine,
   });
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前生效的主题令牌。
   final PaperInkTokens tokens;
 
   /// 当前平台壳层策略（用于 [AdaptiveSwitch] 自适应渲染）。
@@ -77,13 +79,13 @@ class SettingsPage extends ConsumerWidget {
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
-                          color: t.primary,
+                          color: t.emphasis,
                         ),
                       ),
                       VerdorIcon(
                         VerdorIconKind.rollback,
                         size: 14.5,
-                        color: t.primary,
+                        color: t.emphasis,
                       ),
                     ],
                   ),
@@ -124,7 +126,7 @@ class SettingsPage extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Row(
                   children: <Widget>[
-                    VerdorIcon(VerdorIconKind.plus, size: 16, color: t.primary),
+                    VerdorIcon(VerdorIconKind.plus, size: 16, color: t.emphasis),
                     const SizedBox(width: 9),
                     Expanded(
                       child: Column(
@@ -135,7 +137,7 @@ class SettingsPage extends ConsumerWidget {
                             style: TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w600,
-                              color: t.primary,
+                              color: t.emphasis,
                             ),
                           ),
                           const SizedBox(height: 1),
@@ -167,7 +169,51 @@ class SettingsPage extends ConsumerWidget {
           children: <Widget>[
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
-              child: _buildThemePreviewGrid(t, prefs, prefsNotifier),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Text(
+                    '界面主题',
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w500,
+                      color: t.foreground,
+                    ),
+                  ),
+                  const SizedBox(height: 9),
+                  MobileThemePickerGrid(
+                    tokens: t,
+                    value: prefs.themePreference,
+                    colorPalette: prefs.colorPalette,
+                    onChanged: (next) =>
+                        unawaited(prefsNotifier.setThemePreference(next)),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Text(
+                    '配色',
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w500,
+                      color: t.foreground,
+                    ),
+                  ),
+                  const SizedBox(height: 9),
+                  MobilePalettePickerGrid(
+                    tokens: t,
+                    value: prefs.colorPalette,
+                    effectiveBrightness: t.brightness,
+                    onChanged: (next) =>
+                        unawaited(prefsNotifier.setColorPalette(next)),
+                  ),
+                ],
+              ),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
@@ -411,7 +457,7 @@ class SettingsPage extends ConsumerWidget {
                                 vertical: 2,
                               ),
                               decoration: BoxDecoration(
-                                color: t.primarySoft,
+                                color: t.emphasisSoft,
                                 borderRadius: BorderRadius.circular(
                                   MobileRadii.micro,
                                 ),
@@ -421,7 +467,7 @@ class SettingsPage extends ConsumerWidget {
                                 style: TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w600,
-                                  color: t.primary,
+                                  color: t.emphasis,
                                 ),
                               ),
                             ),
@@ -450,7 +496,7 @@ class SettingsPage extends ConsumerWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: t.primarySoft,
+                    color: t.emphasisSoft,
                     borderRadius: BorderRadius.circular(MobileRadii.micro),
                   ),
                   child: Row(
@@ -459,7 +505,7 @@ class SettingsPage extends ConsumerWidget {
                       VerdorIcon(
                         VerdorIconKind.shield,
                         size: 12,
-                        color: t.primary,
+                        color: t.emphasis,
                       ),
                       const SizedBox(width: 4),
                       Text(
@@ -467,7 +513,7 @@ class SettingsPage extends ConsumerWidget {
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          color: t.primary,
+                          color: t.emphasis,
                         ),
                       ),
                     ],
@@ -528,133 +574,6 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ],
             ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildThemePreviewGrid(
-    PaperInkTokens t,
-    MobilePreferencesState prefs,
-    MobilePreferencesNotifier prefsNotifier,
-  ) {
-    const items = <(ThemePreference, String)>[
-      (ThemePreference.light, '日和浅色'),
-      (ThemePreference.dark, '墨竹暗色'),
-      (ThemePreference.system, '跟随系统'),
-    ];
-    return Row(
-      children: List<Widget>.generate(items.length, (index) {
-        final (pref, label) = items[index];
-        final active = prefs.themePreference == pref;
-        return Expanded(
-          child: Padding(
-            padding: EdgeInsets.only(right: index == items.length - 1 ? 0 : 8),
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => unawaited(prefsNotifier.setThemePreference(pref)),
-              child: Container(
-                padding: const EdgeInsets.all(7),
-                decoration: BoxDecoration(
-                  color: active ? t.primarySoft : t.sidebar,
-                  borderRadius: BorderRadius.circular(MobileRadii.ctrl),
-                  border: Border.all(
-                    color: active ? t.primary : t.border,
-                    width: active ? 1.5 : 1,
-                  ),
-                ),
-                child: Column(
-                  children: <Widget>[
-                    _buildThemeSwatch(pref),
-                    const SizedBox(height: 6),
-                    Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: active ? FontWeight.w600 : FontWeight.w500,
-                        color: active ? t.primary : t.foreground,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        );
-      }),
-    );
-  }
-
-  Widget _buildThemeSwatch(ThemePreference pref) {
-    if (pref == ThemePreference.system) {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(8),
-        child: Container(
-          height: 38,
-          decoration: BoxDecoration(
-            border: Border.all(color: const Color(0x2E808080)),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: const Row(
-            children: <Widget>[
-              Expanded(child: ColoredBox(color: Color(0xFFFAF9F5))),
-              Expanded(child: ColoredBox(color: Color(0xFF141518))),
-            ],
-          ),
-        ),
-      );
-    }
-
-    final isDark = pref == ThemePreference.dark;
-    final bg = isDark ? const Color(0xFF141518) : const Color(0xFFFAF9F5);
-    final card = isDark ? const Color(0xFF1B1D21) : const Color(0xFFFFFFFF);
-    final accent = isDark ? const Color(0xFF4A9976) : const Color(0xFF1E4D3B);
-    final line = isDark ? const Color(0xFF2A2D34) : const Color(0xFFE4E1D8);
-
-    return Container(
-      height: 38,
-      padding: const EdgeInsets.all(6),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: line),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Container(
-                width: 6,
-                height: 6,
-                decoration: BoxDecoration(
-                  color: accent,
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(width: 4),
-              Expanded(
-                child: Container(
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: line,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          Container(
-            height: 11,
-            decoration: BoxDecoration(
-              color: card,
-              borderRadius: BorderRadius.circular(4),
-              border: Border.all(color: line),
-            ),
           ),
         ],
       ),
@@ -927,7 +846,11 @@ class _FingerprintInspectorBodyState extends State<_FingerprintInspectorBody> {
             children: <Widget>[
               Row(
                 children: <Widget>[
-                  VerdorIcon(VerdorIconKind.shield, size: 16, color: t.primary),
+                  VerdorIcon(
+                    VerdorIconKind.shield,
+                    size: 16,
+                    color: t.emphasis,
+                  ),
                   const SizedBox(width: 7),
                   Text(
                     '核对端到端安全指纹',
@@ -1015,7 +938,7 @@ class _FingerprintInspectorBodyState extends State<_FingerprintInspectorBody> {
                         fontFamily: 'monospace',
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.8,
-                        color: t.primary,
+                        color: t.emphasis,
                       ),
                     ),
                   ),
@@ -1055,7 +978,7 @@ class _FingerprintInspectorBodyState extends State<_FingerprintInspectorBody> {
                       VerdorIcon(
                         _copied ? VerdorIconKind.check : VerdorIconKind.copy,
                         size: 13.5,
-                        color: t.primary,
+                        color: _copied ? t.done : t.emphasis,
                       ),
                       const SizedBox(width: 4),
                       Text(
@@ -1063,7 +986,7 @@ class _FingerprintInspectorBodyState extends State<_FingerprintInspectorBody> {
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: t.primary,
+                          color: _copied ? t.done : t.emphasis,
                         ),
                       ),
                     ],

@@ -1,7 +1,7 @@
 /// 移动端全屏工作区单栏 Unified Diff 渲染器（纯 `widgets.dart`，跨三端 100% 一致）。
 ///
-/// 依据 `design/0018`：采用纸墨轩配色、文件横向切换芯片、已审阅复合键微标、
-/// 可选自动换行切换（解决窄屏长行截断）以及「定位对话检查点 / 标记已审阅」底栏动作。
+/// 依据 `design/0018` 与 `design/0083`：采用双配色四态语义令牌、文件横向切换胶囊、
+/// 固定完成绿已审阅微标、可选自动换行切换以及「定位对话检查点 / 标记已审阅」底栏动作。
 library;
 
 import 'package:flutter/widgets.dart';
@@ -43,6 +43,10 @@ class UnifiedDiffRenderer extends StatefulWidget {
   @override
   State<UnifiedDiffRenderer> createState() => _UnifiedDiffRendererState();
 }
+
+// ==============================
+// 私有单栏 Diff 状态与行构建实现
+// ==============================
 
 class _UnifiedDiffRendererState extends State<UnifiedDiffRenderer> {
   int _selectedIndex = 0;
@@ -160,10 +164,10 @@ class _UnifiedDiffRendererState extends State<UnifiedDiffRenderer> {
                     vertical: 6,
                   ),
                   decoration: BoxDecoration(
-                    color: selected ? t.primarySoft : t.secondary,
+                    color: selected ? t.emphasisSoft : t.secondary,
                     borderRadius: BorderRadius.circular(MobileRadii.pill),
                     border: Border.all(
-                      color: selected ? t.primary : const Color(0x00000000),
+                      color: selected ? t.emphasis : const Color(0x00000000),
                     ),
                   ),
                   child: Row(
@@ -175,7 +179,7 @@ class _UnifiedDiffRendererState extends State<UnifiedDiffRenderer> {
                           child: VerdorIcon(
                             VerdorIconKind.check,
                             size: 12,
-                            color: t.primary,
+                            color: t.done,
                           ),
                         ),
                       Text(
@@ -184,7 +188,7 @@ class _UnifiedDiffRendererState extends State<UnifiedDiffRenderer> {
                           fontSize: 12,
                           fontFamily: 'monospace',
                           fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                          color: selected ? t.primary : t.foreground,
+                          color: selected ? t.emphasis : t.foreground,
                         ),
                       ),
                       const SizedBox(width: 5),
@@ -252,14 +256,14 @@ class _UnifiedDiffRendererState extends State<UnifiedDiffRenderer> {
                           vertical: 2,
                         ),
                         decoration: BoxDecoration(
-                          color: _softWrap ? t.primarySoft : t.secondary,
+                          color: _softWrap ? t.emphasisSoft : t.secondary,
                           borderRadius: BorderRadius.circular(MobileRadii.micro),
                         ),
                         child: Text(
                           _softWrap ? '已换行' : '换行',
                           style: TextStyle(
                             fontSize: 10.5,
-                            color: _softWrap ? t.primary : t.mutedForeground,
+                            color: _softWrap ? t.emphasis : t.mutedForeground,
                           ),
                         ),
                       ),
@@ -270,7 +274,7 @@ class _UnifiedDiffRendererState extends State<UnifiedDiffRenderer> {
                         vertical: 2,
                       ),
                       decoration: BoxDecoration(
-                        color: currentReviewed ? t.primarySoft : t.lapisSoft,
+                        color: currentReviewed ? t.doneSoft : t.lapisSoft,
                         borderRadius: BorderRadius.circular(MobileRadii.micro),
                       ),
                       child: Text(
@@ -278,7 +282,7 @@ class _UnifiedDiffRendererState extends State<UnifiedDiffRenderer> {
                         style: TextStyle(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w600,
-                          color: currentReviewed ? t.primary : t.lapis,
+                          color: currentReviewed ? t.done : t.lapis,
                         ),
                       ),
                     ),
@@ -355,7 +359,7 @@ class _UnifiedDiffRendererState extends State<UnifiedDiffRenderer> {
                       height: 36,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: t.primary,
+                        color: currentReviewed ? t.doneSoft : t.primary,
                         borderRadius: BorderRadius.circular(MobileRadii.ctrl),
                       ),
                       child: Row(
@@ -364,7 +368,9 @@ class _UnifiedDiffRendererState extends State<UnifiedDiffRenderer> {
                           VerdorIcon(
                             VerdorIconKind.check,
                             size: 14,
-                            color: t.primaryForeground,
+                            color: currentReviewed
+                                ? t.done
+                                : t.primaryForeground,
                           ),
                           const SizedBox(width: 6),
                           Text(
@@ -372,7 +378,9 @@ class _UnifiedDiffRendererState extends State<UnifiedDiffRenderer> {
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: t.primaryForeground,
+                              color: currentReviewed
+                                  ? t.done
+                                  : t.primaryForeground,
                             ),
                           ),
                         ],

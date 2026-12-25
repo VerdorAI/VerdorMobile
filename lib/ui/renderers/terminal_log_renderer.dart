@@ -1,9 +1,9 @@
 /// 基于 `xterm/core.dart` VT100/ANSI 状态机与纯 `widgets.dart` 的跨端持久流式终端渲染器。
 ///
-/// 依据 `design/0018` 与 `spec/0013`：
+/// 依据 `design/0018`、`design/0083` 与 `spec/0013`：
 /// - 仅导入 `package:xterm/core.dart`（严禁引入 `xterm/ui.dart` 规避 `TargetPlatform.ohos` 穷举崩溃）；
 /// - 通过 `didUpdateWidget` 增量写入原始 UTF-8 [chunks]（保护 ANSI 转义序列与 `\r` 进度条，不按行切碎）；
-/// - 内置移动端快捷按键条（`Ctrl+C`、`Tab`、`↑`/`↓`、常用命令、`清屏`）与命令输入行。
+/// - 终端视口内部按当前配色的暗态令牌（`qinqiDark` / `moonDark`）统一着色，内置移动端快捷按键条与命令输入行。
 library;
 
 import 'package:flutter/widgets.dart';
@@ -16,6 +16,7 @@ class TerminalLogRenderer extends StatefulWidget {
   const TerminalLogRenderer({
     super.key,
     required this.initialLines,
+    this.tokens = VerdorThemeTokens.qinqiDark,
     this.chunks = const <String>[],
     this.readOnly = true,
     this.height = 300,
@@ -25,6 +26,9 @@ class TerminalLogRenderer extends StatefulWidget {
 
   /// 兼容既有调用方的初始终端文本行列表（支持标准 ANSI 转义色彩）。
   final List<String> initialLines;
+
+  /// 当前主题令牌（终端视口内部固定解析同配色暗态令牌以保障 ANSI 对比度）。
+  final PaperInkTokens tokens;
 
   /// 原始 UTF-8 终端输出流分块（优先增量写入，不破坏 ANSI 转义序列）。
   final List<String> chunks;
@@ -44,6 +48,10 @@ class TerminalLogRenderer extends StatefulWidget {
   @override
   State<TerminalLogRenderer> createState() => _TerminalLogRendererState();
 }
+
+// ==============================
+// 私有终端缓冲区状态与 ANSI 渲染
+// ==============================
 
 class _TerminalLogRendererState extends State<TerminalLogRenderer> {
   late Terminal _terminal;
@@ -131,156 +139,176 @@ class _TerminalLogRendererState extends State<TerminalLogRenderer> {
 
   @override
   Widget build(BuildContext context) {
+    final dark = VerdorThemeTokens.of(
+      palette: widget.tokens.palette,
+      brightness: Brightness.dark,
+    );
     final buffer = _terminal.buffer;
     final lineCount = _effectiveLineCount(buffer);
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(MobileRadii.card),
-      child: Container(
-        width: double.infinity,
-        color: _paletteBg,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            SizedBox(
-              height: widget.height,
-              child: ListView.builder(
-                padding: const EdgeInsets.all(12),
-                itemCount: lineCount,
-                itemBuilder: (context, index) {
-                  final line = buffer.lines[index];
-                  return SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Text.rich(
-                      TextSpan(children: _buildLineSpans(line)),
-                      style: const TextStyle(
-                        fontSize: 12,
-                        height: 1.55,
-                        fontFamily: 'monospace',
-                        color: _paletteFg,
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-            if (!widget.readOnly) ...<Widget>[
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-                decoration: const BoxDecoration(
-                  color: Color(0xFF171A21),
-                  border: Border(top: BorderSide(color: Color(0xFF262A34))),
-                ),
-                child: SingleChildScrollView(
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: dark.background,
+        borderRadius: BorderRadius.circular(MobileRadii.card),
+        border: Border.all(color: dark.border),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          SizedBox(
+            height: widget.height,
+            child: ListView.builder(
+              padding: const EdgeInsets.all(12),
+              itemCount: lineCount,
+              itemBuilder: (context, index) {
+                final line = buffer.lines[index];
+                return SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: <Widget>[
-                      _termChip('Ctrl+C', () => widget.onSendRawInput?.call('\x03')),
-                      _termChip('Tab', () => widget.onSendRawInput?.call('\t')),
-                      _termChip('↑', () {
-                        if (_inputCtrl.text.isNotEmpty || _history.isNotEmpty) {
-                          _recallHistory(1);
-                        } else {
-                          widget.onSendRawInput?.call('\x1b[A');
-                        }
-                      }),
-                      _termChip('↓', () {
-                        if (_historyCursor >= 0) {
-                          _recallHistory(-1);
-                        } else {
-                          widget.onSendRawInput?.call('\x1b[B');
-                        }
-                      }),
-                      _termChip(
-                        'git status',
-                        () => widget.onSubmitCommand?.call('git status -sb'),
-                      ),
-                      _termChip(
-                        'go test',
-                        () => widget.onSubmitCommand?.call('go test ./...'),
-                      ),
-                      _termChip('清屏', _clearLocalScreen),
-                    ],
+                  child: Text.rich(
+                    TextSpan(children: _buildLineSpans(line, dark)),
+                    style: TextStyle(
+                      fontSize: 12,
+                      height: 1.55,
+                      fontFamily: 'monospace',
+                      color: dark.foreground,
+                    ),
                   ),
-                ),
+                );
+              },
+            ),
+          ),
+          if (!widget.readOnly) ...<Widget>[
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+              decoration: BoxDecoration(
+                color: dark.sidebar,
+                border: Border(top: BorderSide(color: dark.border)),
               ),
-              Container(
-                padding: const EdgeInsets.fromLTRB(10, 6, 10, 8),
-                color: const Color(0xFF14171D),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
                 child: Row(
                   children: <Widget>[
-                    const Text(
-                      '%',
-                      style: TextStyle(
-                        fontFamily: 'monospace',
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF6CC49B),
-                      ),
+                    _termChip(
+                      dark,
+                      'Ctrl+C',
+                      () => widget.onSendRawInput?.call('\x03'),
                     ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: EditableText(
-                        controller: _inputCtrl,
-                        focusNode: _inputFocus,
-                        style: const TextStyle(
-                          fontFamily: 'monospace',
-                          fontSize: 12.5,
-                          color: _paletteFg,
-                        ),
-                        cursorColor: const Color(0xFF6CC49B),
-                        backgroundCursorColor: const Color(0xFF262A34),
-                        onSubmitted: (_) => _submitInput(),
-                      ),
+                    _termChip(
+                      dark,
+                      'Tab',
+                      () => widget.onSendRawInput?.call('\t'),
                     ),
-                    const SizedBox(width: 8),
-                    GestureDetector(
-                      onTap: _submitInput,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 5,
-                        ),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF4A9976),
-                          borderRadius: BorderRadius.circular(MobileRadii.micro),
-                        ),
-                        child: const Text(
-                          '运行',
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFF0C1712),
-                          ),
-                        ),
-                      ),
+                    _termChip(dark, '↑', () {
+                      if (_inputCtrl.text.isNotEmpty || _history.isNotEmpty) {
+                        _recallHistory(1);
+                      } else {
+                        widget.onSendRawInput?.call('\x1b[A');
+                      }
+                    }),
+                    _termChip(dark, '↓', () {
+                      if (_historyCursor >= 0) {
+                        _recallHistory(-1);
+                      } else {
+                        widget.onSendRawInput?.call('\x1b[B');
+                      }
+                    }),
+                    _termChip(
+                      dark,
+                      'git status',
+                      () => widget.onSubmitCommand?.call('git status -sb'),
                     ),
+                    _termChip(
+                      dark,
+                      'go test',
+                      () => widget.onSubmitCommand?.call('go test ./...'),
+                    ),
+                    _termChip(dark, '清屏', _clearLocalScreen),
                   ],
                 ),
               ),
-            ],
+            ),
+            Container(
+              padding: const EdgeInsets.fromLTRB(10, 6, 10, 8),
+              decoration: BoxDecoration(
+                color: dark.card,
+                border: Border(top: BorderSide(color: dark.border)),
+              ),
+              child: Row(
+                children: <Widget>[
+                  Text(
+                    '%',
+                    style: TextStyle(
+                      fontFamily: 'monospace',
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: dark.emphasis,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: EditableText(
+                      controller: _inputCtrl,
+                      focusNode: _inputFocus,
+                      style: TextStyle(
+                        fontFamily: 'monospace',
+                        fontSize: 12.5,
+                        color: dark.foreground,
+                      ),
+                      cursorColor: dark.primary,
+                      backgroundCursorColor: dark.mutedForeground,
+                      selectionColor: dark.emphasisSoft,
+                      onSubmitted: (_) => _submitInput(),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  GestureDetector(
+                    onTap: _submitInput,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: dark.primary,
+                        borderRadius: BorderRadius.circular(MobileRadii.micro),
+                      ),
+                      child: Text(
+                        '运行',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                          color: dark.primaryForeground,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
-        ),
+        ],
       ),
     );
   }
 
-  Widget _termChip(String label, VoidCallback onTap) {
+  Widget _termChip(VerdorThemeTokens dark, String label, VoidCallback onTap) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
         margin: const EdgeInsets.only(right: 6),
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
         decoration: BoxDecoration(
-          color: const Color(0xFF232732),
+          color: dark.secondary,
           borderRadius: BorderRadius.circular(MobileRadii.micro),
         ),
         child: Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: 'monospace',
             fontSize: 11,
-            color: _paletteFg,
+            color: dark.foreground,
           ),
         ),
       ),
@@ -305,7 +333,7 @@ class _TerminalLogRendererState extends State<TerminalLogRenderer> {
     return true;
   }
 
-  List<InlineSpan> _buildLineSpans(BufferLine line) {
+  List<InlineSpan> _buildLineSpans(BufferLine line, VerdorThemeTokens dark) {
     var lastNonEmpty = -1;
     for (var i = line.length - 1; i >= 0; i--) {
       final cp = line.getCodePoint(i);
@@ -333,7 +361,7 @@ class _TerminalLogRendererState extends State<TerminalLogRenderer> {
         TextSpan(
           text: runBuf.toString(),
           style: TextStyle(
-            color: _resolveColor(runFg ?? 0),
+            color: _resolveColor(runFg ?? 0, dark),
             fontWeight: (flags & CellAttr.bold) != 0 ? FontWeight.w700 : null,
             fontStyle: (flags & CellAttr.italic) != 0 ? FontStyle.italic : null,
             decoration: (flags & CellAttr.underline) != 0
@@ -360,41 +388,42 @@ class _TerminalLogRendererState extends State<TerminalLogRenderer> {
     return spans;
   }
 
-  Color _resolveColor(int encoded) {
+  Color _resolveColor(int encoded, VerdorThemeTokens dark) {
     final type = encoded & CellColor.typeMask;
     final value = encoded & CellColor.valueMask;
     switch (type) {
       case CellColor.named:
-        return _ansi16[value.clamp(0, 15)];
+        return value == 0 ? dark.background : _ansi16[value.clamp(0, 15)];
       case CellColor.palette:
         if (value < 16) {
-          return _ansi16[value];
+          return value == 0 ? dark.background : _ansi16[value];
         }
-        return _paletteFg;
+        return dark.foreground;
       case CellColor.rgb:
         return Color(0xFF000000 | value);
       case CellColor.normal:
       default:
-        return _paletteFg;
+        return dark.foreground;
     }
   }
 }
 
-const Color _paletteBg = Color(0xFF111319);
-const Color _paletteFg = Color(0xFFE7E9EE);
+// ==============================
+// 标准 ANSI 16 色语法调色板
+// ==============================
 
 const List<Color> _ansi16 = <Color>[
-  Color(0xFF111319),
+  Color(0xFF141413),
   Color(0xFFE06666),
-  Color(0xFF6CC49B),
+  Color(0xFF56C46B),
   Color(0xFFD99B43),
   Color(0xFF6B9AE0),
   Color(0xFFC084FC),
   Color(0xFF56B6C2),
-  Color(0xFFE7E9EE),
+  Color(0xFFEAE8E3),
   Color(0xFF636875),
   Color(0xFFF09292),
-  Color(0xFF87D9B3),
+  Color(0xFF7CE38B),
   Color(0xFFE8B568),
   Color(0xFF8FB4EB),
   Color(0xFFD8B4FE),

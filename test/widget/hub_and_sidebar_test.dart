@@ -61,8 +61,19 @@ void main() {
     await tester.tap(find.text('设置'));
     await tester.pumpAndSettle();
     expect(find.text('外观与动效'), findsOneWidget);
-    expect(find.text('日和浅色'), findsOneWidget);
-    expect(find.text('墨竹暗色'), findsOneWidget);
+    expect(find.text('界面主题'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('theme_card_light')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey<String>('palette_card_qinqi')),
+      findsOneWidget,
+    );
+    expect(find.text('琴漆朱批'), findsOneWidget);
+    expect(find.text('月下竹影'), findsOneWidget);
+    expect(find.text('日和浅色'), findsNothing);
+    expect(find.text('墨竹暗色'), findsNothing);
   });
 
   testWidgets('MachineSidebarDrawer 按四态书脊分组并支持搜索过滤', (tester) async {

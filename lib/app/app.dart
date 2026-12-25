@@ -1,16 +1,19 @@
 /// VerdorMobile 根装配、两段式直觉路由拓扑与全局安全/实况守卫（纯 `WidgetsApp.router`）。
 ///
-/// 依据 `design/0018`、`spec/0013`、`spec/0019` 与 `spec/0020`：
+/// 依据 `design/0018`、`design/0083`、`spec/0013`、`spec/0019` 与 `spec/0020`：
 /// - 彻底移除旧底部 3-Tab 与未登录整页拦截门，首页 `/` 直达 `HubScreen`；
 /// - `/machine/:deviceId` 进入三栏水平手势空间 `TriWorkspaceScreen`（左翼抽屉 ⇄ 中屏舞台 ⇄ 右翼 100% 全屏铺满工作区）；
 /// - `/projects`、`/usage`、`/settings` 独立承载于 `SubpageHost`；
-/// - 实时响应 `mobilePreferencesProvider` 的日和 / 墨竹 / 跟随系统三档纸墨轩主题与两档动效；
+/// - 实时响应 `mobilePreferencesProvider` 的琴漆朱批 × 月下竹影双配色四态（`design/0083`）、
+///   三档明暗偏好、系统状态栏/导航栏反色同步与两档动效；
 /// - 全局监听前后台恢复 `handleAppResumed()`、TOFU 指纹变更阻断与系统/应用内实况胶囊。
 library;
 
 import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/services.dart'
+    show SystemChrome, SystemUiOverlayStyle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:verdor_mobile/domain/approval/approval_models.dart';
@@ -38,12 +41,17 @@ class VerdorMobileApp extends ConsumerStatefulWidget {
   ConsumerState<VerdorMobileApp> createState() => _VerdorMobileAppState();
 }
 
+// ==============================
+// 私有根路由、系统栏反色与全局守卫状态
+// ==============================
+
 class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
   final GlobalKey<NavigatorState> _rootNavigatorKey =
       GlobalKey<NavigatorState>();
   late final GoRouter _router;
   late final AppLifecycleListener _lifecycleListener;
   String? _lastShownTofuDaemonId;
+  Brightness? _lastOverlayBrightness;
 
   AdaptiveShellStyle get _shellStyle =>
       widget.shellStyleOverride ?? resolveDefaultShellStyle();
@@ -72,6 +80,30 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
     return PaperInkTokens.resolve(
       preference: prefs.themePreference,
       platformBrightness: brightness,
+      palette: prefs.colorPalette,
+    );
+  }
+
+  SystemUiOverlayStyle _buildSystemOverlayStyle(Brightness brightness) {
+    if (brightness == Brightness.light) {
+      return const SystemUiOverlayStyle(
+        statusBarColor: Color(0x00000000),
+        statusBarBrightness: Brightness.light,
+        statusBarIconBrightness: Brightness.dark,
+        systemStatusBarContrastEnforced: false,
+        systemNavigationBarColor: Color(0x00000000),
+        systemNavigationBarIconBrightness: Brightness.dark,
+        systemNavigationBarContrastEnforced: false,
+      );
+    }
+    return const SystemUiOverlayStyle(
+      statusBarColor: Color(0x00000000),
+      statusBarBrightness: Brightness.dark,
+      statusBarIconBrightness: Brightness.light,
+      systemStatusBarContrastEnforced: false,
+      systemNavigationBarColor: Color(0x00000000),
+      systemNavigationBarIconBrightness: Brightness.light,
+      systemNavigationBarContrastEnforced: false,
     );
   }
 
@@ -90,6 +122,7 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
                 final tokens = PaperInkTokens.resolve(
                   preference: prefs.themePreference,
                   platformBrightness: MediaQuery.platformBrightnessOf(ctx),
+                  palette: prefs.colorPalette,
                 );
                 return HubScreen(
                   tokens: tokens,
@@ -125,6 +158,7 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
                   final tokens = PaperInkTokens.resolve(
                     preference: prefs.themePreference,
                     platformBrightness: MediaQuery.platformBrightnessOf(ctx),
+                    palette: prefs.colorPalette,
                   );
                   return TriWorkspaceScreen(
                     tokens: tokens,
@@ -183,6 +217,7 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
           final tokens = PaperInkTokens.resolve(
             preference: prefs.themePreference,
             platformBrightness: MediaQuery.platformBrightnessOf(ctx),
+            palette: prefs.colorPalette,
           );
           return SubpageHost(
             tokens: tokens,
@@ -271,7 +306,15 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
     final tokens = PaperInkTokens.resolve(
       preference: prefs.themePreference,
       platformBrightness: brightness,
+      palette: prefs.colorPalette,
     );
+    final overlayStyle = _buildSystemOverlayStyle(tokens.brightness);
+    if (_lastOverlayBrightness != tokens.brightness) {
+      _lastOverlayBrightness = tokens.brightness;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        SystemChrome.setSystemUIOverlayStyle(overlayStyle);
+      });
+    }
 
     // 监听全局 TOFU 安全指纹变更高危阻断与实况胶囊同步
     ref.listen<MobileWorkspaceState>(mobileWorkspaceProvider, (prev, next) {
@@ -342,31 +385,34 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
       routerConfig: _router,
       builder: (context, child) {
         final topInset = MediaQuery.paddingOf(context).top;
-        return ColoredBox(
-          color: tokens.background,
-          child: DefaultTextStyle(
-            style: TextStyle(
-              fontSize: 14,
-              color: tokens.foreground,
-              decoration: TextDecoration.none,
-            ),
-            child: Stack(
-              fit: StackFit.expand,
-              children: <Widget>[
-                child ?? const SizedBox.shrink(),
-                if (showInAppCapsule)
-                  Positioned(
-                    top: topInset + 6,
-                    left: 0,
-                    right: 0,
-                    child: _buildLiveCapsuleOverlay(
-                      tokens: tokens,
-                      state: wsState,
-                      pendingApprovals: pendingApprovals,
-                      privacyMasked: prefs.privacyLockScreenEnabled,
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: overlayStyle,
+          child: ColoredBox(
+            color: tokens.background,
+            child: DefaultTextStyle(
+              style: TextStyle(
+                fontSize: 14,
+                color: tokens.foreground,
+                decoration: TextDecoration.none,
+              ),
+              child: Stack(
+                fit: StackFit.expand,
+                children: <Widget>[
+                  child ?? const SizedBox.shrink(),
+                  if (showInAppCapsule)
+                    Positioned(
+                      top: topInset + 6,
+                      left: 0,
+                      right: 0,
+                      child: _buildLiveCapsuleOverlay(
+                        tokens: tokens,
+                        state: wsState,
+                        pendingApprovals: pendingApprovals,
+                        privacyMasked: prefs.privacyLockScreenEnabled,
+                      ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
         );

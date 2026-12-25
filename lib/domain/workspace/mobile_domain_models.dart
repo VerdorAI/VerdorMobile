@@ -9,25 +9,34 @@ import 'package:verdor_mobile/domain/approval/approval_models.dart';
 
 /// 会话列表左侧 `2.5px` 语义书脊分类。
 enum SessionSpineKind {
-  /// 存在待审批或待确认项（琥珀色）。
+  /// 存在待审批或待确认项（待决金徽 / 柿漆色）。
   actionRequired,
 
-  /// 正在后台运行或流式生成（竹青色）。
+  /// 正在后台运行或流式生成（各配色主色）。
   running,
 
-  /// 有尚未阅读的新完成内容（青金石色）。
+  /// 有尚未阅读的新完成内容（全配色恒定固定完成绿）。
   newlyCompleted,
 
   /// 常规空闲历史会话（无书脊）。
   idle,
 }
 
-/// 纸墨轩三档外观主题偏好。
+/// 幽篁双配色方案偏好（对齐 `design/0083` 与桌面端 `DesktopPreferences.colorPalette`）。
+enum ColorPalette {
+  /// 琴漆朱批（默认）：素笺浓墨 / 漆夜象牙丝弦 + 黛色选中强调 + 朱批副色。
+  qinqi,
+
+  /// 月下竹影：月白黛色 / 夜黛月魄蓝 + 竹黄副色。
+  moon,
+}
+
+/// 三档明暗外观模式偏好（与 [ColorPalette] 正交组合）。
 enum ThemePreference {
-  /// 始终使用日和竹影浅色主题。
+  /// 始终使用浅色外观（素笺 / 月白）。
   light,
 
-  /// 始终使用墨竹夜露暗色主题。
+  /// 始终使用深色外观（漆夜 / 夜黛）。
   dark,
 
   /// 跟随系统明暗外观自动切换。

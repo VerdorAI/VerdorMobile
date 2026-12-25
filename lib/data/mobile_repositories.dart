@@ -69,7 +69,7 @@ class SessionSummary {
   /// 服务端最新事件序号。
   final int latestSeq;
 
-  /// 用户已读事件序号（用于计算青金石新完成书脊）。
+  /// 用户已读事件序号（用于计算固定绿新完成书脊）。
   final int lastReadSeq;
 
   /// 归档时间戳（大于 `0` 表示已归档）。

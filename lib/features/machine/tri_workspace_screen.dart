@@ -33,7 +33,7 @@ class TriWorkspaceScreen extends ConsumerStatefulWidget {
     this.initialPane,
   });
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前生效的双配色四态主题令牌。
   final PaperInkTokens tokens;
 
   /// 目标远端电脑 `daemonId`。

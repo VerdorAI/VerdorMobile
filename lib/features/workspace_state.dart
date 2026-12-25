@@ -259,7 +259,7 @@ class MobileWorkspaceState {
   /// 按 `daemonId` 缓存的多机轻量摘要（供落地页展示跨机项目数、延迟与近期会话）。
   final Map<String, DeviceSummaryCacheEntry> deviceSummaries;
 
-  /// 从对话行内青金石芯片跳转定位的目标 Diff 相对路径。
+  /// 从对话行内副色文件芯片跳转定位的目标 Diff 相对路径。
   final String? focusedDiffPath;
 
   /// 系统级实况窗/灵动岛是否已成功接管（为 `false` 时自动激活应用内顶部胶囊）。
@@ -1492,7 +1492,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     }
   }
 
-  /// 回写 `lastReadSeq` 消除会话列表中的青金石新完成书脊。
+  /// 回写 `lastReadSeq` 消除会话列表中的固定绿新完成书脊。
   Future<void> markSessionRead(String sessionId, {int? latestSeq}) async {
     final repo = _sessionRepo;
     if (repo == null || sessionId.isEmpty || state.activeDeviceId.isEmpty) {

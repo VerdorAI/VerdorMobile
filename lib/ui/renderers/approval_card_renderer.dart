@@ -1,11 +1,12 @@
 /// 权限审批渲染器（纯 `widgets.dart`，跨三端 100% 一致）。
 ///
-/// 依据 `design/0018` 与 `spec/0008`：无硬边框、无左侧双竖线，支持普通/高危
-/// 生物识别确认与 `First-Decision-Wins` 他端已裁决同步回执展示。
+/// 依据 `design/0018`、`design/0083` 与 `spec/0008`：采用标准卡片表面与柔和细描边、
+/// 无左侧双竖线，支持普通/高危生物识别确认与 `First-Decision-Wins` 他端已裁决同步回执展示。
 library;
 
 import 'package:flutter/widgets.dart';
 import 'package:verdor_mobile/domain/approval/approval_models.dart';
+import 'package:verdor_mobile/ui/icons/verdor_icons.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
 /// 权限审批交互卡片渲染器。
@@ -31,13 +32,14 @@ class ApprovalCardRenderer extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = tokens;
     final isPending = approval.state == ApprovalDecisionState.pending;
+    final isDenied = approval.state == ApprovalDecisionState.denied;
 
     return Container(
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: isPending ? t.surface : t.canvas,
-        borderRadius: BorderRadius.circular(20),
-        border: isPending ? null : Border.all(color: t.hairline),
+        color: t.card,
+        borderRadius: BorderRadius.circular(MobileRadii.card),
+        border: Border.all(color: t.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,7 +49,7 @@ class ApprovalCardRenderer extends StatelessWidget {
             children: <Widget>[
               Text(
                 '${approval.deviceName} · ${approval.projectName}',
-                style: TextStyle(fontSize: 12, color: t.textSecondary),
+                style: TextStyle(fontSize: 12, color: t.mutedForeground),
               ),
               if (approval.requiresBiometric && isPending)
                 Text(
@@ -55,7 +57,7 @@ class ApprovalCardRenderer extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color: t.amberText,
+                    color: t.amber,
                   ),
                 ),
             ],
@@ -66,7 +68,7 @@ class ApprovalCardRenderer extends StatelessWidget {
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w600,
-              color: t.textPrimary,
+              color: t.foreground,
             ),
           ),
           const SizedBox(height: 8),
@@ -74,8 +76,9 @@ class ApprovalCardRenderer extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
             decoration: BoxDecoration(
-              color: t.canvas,
+              color: t.sidebar,
               borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: t.border),
             ),
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -84,7 +87,7 @@ class ApprovalCardRenderer extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   fontFamily: 'monospace',
-                  color: t.textSecondary,
+                  color: t.mutedForeground,
                 ),
               ),
             ),
@@ -96,8 +99,8 @@ class ApprovalCardRenderer extends StatelessWidget {
                 Expanded(
                   child: _PillButton(
                     label: '拒绝',
-                    background: t.canvas,
-                    foreground: t.textPrimary,
+                    background: t.secondary,
+                    foreground: t.foreground,
                     onTap: () => onDecide(false),
                   ),
                 ),
@@ -106,8 +109,8 @@ class ApprovalCardRenderer extends StatelessWidget {
                   flex: 4,
                   child: _PillButton(
                     label: approval.requiresBiometric ? '验证并允许' : '允许',
-                    background: t.primaryActionBg,
-                    foreground: t.primaryActionFg,
+                    background: t.primary,
+                    foreground: t.primaryForeground,
                     bold: true,
                     onTap: () => onDecide(true),
                   ),
@@ -115,15 +118,25 @@ class ApprovalCardRenderer extends StatelessWidget {
               ],
             )
           else
-            Text(
-              _statusText(approval),
-              style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w600,
-                color: approval.state == ApprovalDecisionState.denied
-                    ? t.danger
-                    : t.accentText,
-              ),
+            Row(
+              children: <Widget>[
+                VerdorIcon(
+                  isDenied ? VerdorIconKind.close : VerdorIconKind.check,
+                  size: 14,
+                  color: isDenied ? t.destructive : t.done,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    _statusText(approval),
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
+                      color: isDenied ? t.destructive : t.done,
+                    ),
+                  ),
+                ),
+              ],
             ),
         ],
       ),
@@ -141,9 +154,9 @@ class ApprovalCardRenderer extends StatelessWidget {
   }
 }
 
-// ============================================================================
+// ==============================
 // 私有辅助组件
-// ============================================================================
+// ==============================
 
 class _PillButton extends StatelessWidget {
   const _PillButton({

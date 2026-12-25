@@ -1,8 +1,11 @@
 /// 应用内顶部实时进度降级胶囊组件（纯 `widgets.dart`）。
 ///
-/// 依据 `design/0018` 与 `spec/0019`：当系统级灵动岛（iOS）、鸿蒙实况窗
-/// （HarmonyOS `@kit.LiveViewKit`）或 Android Live Updates 因权限、权益或系统版本
-/// 不可用时，由本组件无感承接顶部实时任务/待审批提醒与展开直达体验。
+/// 依据 `design/0083`、`design/0018` 与 `spec/0019`：
+/// - 当系统级灵动岛（iOS）、鸿蒙实况窗（HarmonyOS `@kit.LiveViewKit`）或 Android Live Updates
+///   因权限、权益或系统版本不可用时，由本组件无感承接顶部实时任务/待审批提醒与展开直达体验；
+/// - 对齐桌面端灵动岛常驻暗底美学，内部固定采样当前配色的暗底基准令牌
+///   （`VerdorThemeTokens.of(palette: tokens.palette, brightness: Brightness.dark)`），
+///   彻底清退旧墨绿硬编码并杜绝浅色主题下黑底浓墨字碰撞。
 library;
 
 import 'package:flutter/widgets.dart';
@@ -22,7 +25,7 @@ class InAppLiveCapsule extends StatefulWidget {
     required this.onJump,
   });
 
-  /// 当前主题令牌。
+  /// 当前宿主生效主题令牌（用于读取当前 [VerdorThemeTokens.palette] 及外部阴影）。
   final PaperInkTokens tokens;
 
   /// 主标题（如「MacBook Pro · 幽篁后端」）。
@@ -34,7 +37,7 @@ class InAppLiveCapsule extends StatefulWidget {
   /// 胶囊短徽标（如「1 项待确认」「运行中」）。
   final String badgeLabel;
 
-  /// 是否为琥珀待确认告警态（否则为竹青执行态）。
+  /// 是否为待确认告警态（`true` 消费 `amber`，`false` 消费 `emphasis`）。
   final bool isWarning;
 
   /// 点击「直达处理」回调。
@@ -49,8 +52,12 @@ class _InAppLiveCapsuleState extends State<InAppLiveCapsule> {
 
   @override
   Widget build(BuildContext context) {
-    final t = widget.tokens;
-    final dotColor = widget.isWarning ? t.amber : t.primary;
+    final dark = VerdorThemeTokens.of(
+      palette: widget.tokens.palette,
+      brightness: Brightness.dark,
+    );
+    final dotColor = widget.isWarning ? dark.amber : dark.emphasis;
+    final badgeBg = widget.isWarning ? dark.amberSoft : dark.emphasisSoft;
 
     if (!_expanded) {
       return Center(
@@ -60,10 +67,10 @@ class _InAppLiveCapsuleState extends State<InAppLiveCapsule> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
             decoration: BoxDecoration(
-              color: const Color(0xFF141518),
+              color: dark.card,
               borderRadius: BorderRadius.circular(MobileRadii.pill),
-              border: Border.all(color: const Color(0x26FFFFFF)),
-              boxShadow: t.composerShadow,
+              border: Border.all(color: dark.border),
+              boxShadow: dark.composerShadow,
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -81,10 +88,10 @@ class _InAppLiveCapsuleState extends State<InAppLiveCapsule> {
                 const SizedBox(width: 5),
                 Text(
                   widget.badgeLabel,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFFECECE9),
+                    color: dark.foreground,
                   ),
                 ),
               ],
@@ -100,10 +107,10 @@ class _InAppLiveCapsuleState extends State<InAppLiveCapsule> {
         key: const ValueKey<String>('in_app_live_capsule_expanded'),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: const Color(0xFF141518),
+          color: dark.popover,
           borderRadius: BorderRadius.circular(MobileRadii.float),
-          border: Border.all(color: const Color(0x26FFFFFF)),
-          boxShadow: t.floatShadow,
+          border: Border.all(color: dark.border),
+          boxShadow: dark.floatShadow,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -117,10 +124,10 @@ class _InAppLiveCapsuleState extends State<InAppLiveCapsule> {
                   child: Text(
                     widget.title,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFFECECE9),
+                      color: dark.foreground,
                     ),
                   ),
                 ),
@@ -130,7 +137,7 @@ class _InAppLiveCapsuleState extends State<InAppLiveCapsule> {
                     vertical: 3,
                   ),
                   decoration: BoxDecoration(
-                    color: dotColor.withValues(alpha: 0.2),
+                    color: badgeBg,
                     borderRadius: BorderRadius.circular(MobileRadii.micro),
                   ),
                   child: Text(
@@ -147,9 +154,9 @@ class _InAppLiveCapsuleState extends State<InAppLiveCapsule> {
             const SizedBox(height: 8),
             Text(
               widget.detail,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
-                color: Color(0xFFB5B8BE),
+                color: dark.mutedForeground,
                 height: 1.45,
               ),
             ),
@@ -165,15 +172,15 @@ class _InAppLiveCapsuleState extends State<InAppLiveCapsule> {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF23262C),
+                      color: dark.secondary,
                       borderRadius: BorderRadius.circular(MobileRadii.pill),
                     ),
-                    child: const Text(
+                    child: Text(
                       '收起',
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xFFECECE9),
+                        color: dark.foreground,
                       ),
                     ),
                   ),
@@ -190,15 +197,15 @@ class _InAppLiveCapsuleState extends State<InAppLiveCapsule> {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF4A9976),
+                      color: dark.primary,
                       borderRadius: BorderRadius.circular(MobileRadii.pill),
                     ),
-                    child: const Text(
+                    child: Text(
                       '直达处理',
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF0C1712),
+                        color: dark.primaryForeground,
                       ),
                     ),
                   ),

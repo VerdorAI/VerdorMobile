@@ -1,9 +1,9 @@
 /// 右翼 100% 全屏铺满工作区面板（变更 / 文件 / 实况 / 终端）。
 ///
-/// 依据 `design/0018`、`spec/0007` 与 `spec/0013`：
+/// 依据 `design/0018`、`design/0083`、`spec/0007` 与 `spec/0013`：
 /// - 采用 100% 全屏铺满无框画布与对称 `16dp` 水平内边距，绝不渲染半模态外框或顶部把手；
 /// - 统一聚合 Git Diff 审阅（绑定复合已审阅键）、目录树与源码预览、后台任务实况卡片
-///   及持久流式交互终端，严格仅依赖 `package:flutter/widgets.dart` 与纸墨轩主题令牌。
+///   及持久流式交互终端，严格仅依赖 `package:flutter/widgets.dart` 与双配色四态（`design/0083`）主题令牌。
 library;
 
 import 'dart:async';
@@ -36,7 +36,7 @@ class FullScreenWorkspacePane extends ConsumerStatefulWidget {
     this.onJumpToConversationCheckpoint,
   });
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前双配色四态（`design/0083`）主题令牌。
   final PaperInkTokens tokens;
 
   /// 点击左上 `<` 返回中屏对话或欢迎舞台回调。
@@ -256,7 +256,7 @@ class _FullScreenWorkspacePaneState
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                       decoration: BoxDecoration(
                         color: state.inspectorLoading
-                            ? t.primarySoft
+                            ? t.emphasisSoft
                             : t.secondary,
                         borderRadius: BorderRadius.circular(MobileRadii.pill),
                       ),
@@ -267,7 +267,7 @@ class _FullScreenWorkspacePaneState
                             VerdorIconKind.rollback,
                             size: 14,
                             color: state.inspectorLoading
-                                ? t.primary
+                                ? t.emphasis
                                 : t.mutedForeground,
                           ),
                           const SizedBox(width: 5),
@@ -277,7 +277,7 @@ class _FullScreenWorkspacePaneState
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
                               color: state.inspectorLoading
-                                  ? t.primary
+                                  ? t.emphasis
                                   : t.foreground,
                             ),
                           ),
@@ -432,7 +432,7 @@ class _FullScreenWorkspacePaneState
                   VerdorIcon(
                     VerdorIconKind.chevronLeft,
                     size: 15,
-                    color: t.primary,
+                    color: t.emphasis,
                   ),
                   const SizedBox(width: 8),
                   Text(
@@ -441,13 +441,17 @@ class _FullScreenWorkspacePaneState
                       fontSize: 13,
                       fontFamily: 'monospace',
                       fontWeight: FontWeight.w700,
-                      color: t.primary,
+                      color: t.emphasis,
                     ),
                   ),
                   const SizedBox(width: 8),
                   Text(
                     '返回上一级目录',
-                    style: TextStyle(fontSize: 12.5, color: t.mutedForeground),
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w500,
+                      color: t.emphasis,
+                    ),
                   ),
                 ],
               ),
@@ -507,7 +511,7 @@ class _FullScreenWorkspacePaneState
                                   : VerdorIconKind.fileCode,
                               size: 16,
                               color: entry.isDir
-                                  ? t.primary
+                                  ? t.emphasis
                                   : (entry.isIgnored
                                         ? t.mutedForeground
                                         : t.sidebarForeground),
@@ -599,7 +603,7 @@ class _FullScreenWorkspacePaneState
                   fontWeight: segments.isEmpty
                       ? FontWeight.w600
                       : FontWeight.w500,
-                  color: segments.isEmpty ? t.foreground : t.primary,
+                  color: segments.isEmpty ? t.foreground : t.emphasis,
                 ),
               ),
             ),
@@ -629,7 +633,7 @@ class _FullScreenWorkspacePaneState
                     fontWeight: i == segments.length - 1
                         ? FontWeight.w600
                         : FontWeight.w500,
-                    color: i == segments.length - 1 ? t.foreground : t.primary,
+                    color: i == segments.length - 1 ? t.foreground : t.emphasis,
                   ),
                 ),
               ),
@@ -694,7 +698,7 @@ class _FullScreenWorkspacePaneState
                 height: 32,
                 padding: const EdgeInsets.symmetric(horizontal: 11),
                 decoration: BoxDecoration(
-                  color: _copiedPreview ? t.primarySoft : t.secondary,
+                  color: _copiedPreview ? t.doneSoft : t.secondary,
                   borderRadius: BorderRadius.circular(MobileRadii.pill),
                 ),
                 child: Row(
@@ -705,7 +709,7 @@ class _FullScreenWorkspacePaneState
                           ? VerdorIconKind.check
                           : VerdorIconKind.copy,
                       size: 13.5,
-                      color: _copiedPreview ? t.primary : t.foreground,
+                      color: _copiedPreview ? t.done : t.foreground,
                     ),
                     const SizedBox(width: 5),
                     Text(
@@ -713,7 +717,7 @@ class _FullScreenWorkspacePaneState
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: _copiedPreview ? t.primary : t.foreground,
+                        color: _copiedPreview ? t.done : t.foreground,
                       ),
                     ),
                   ],
@@ -823,7 +827,7 @@ class _FullScreenWorkspacePaneState
   Widget _buildGitStatusBadge(PaperInkTokens t, String status) {
     final code = status.trim().toUpperCase();
     final (bg, fg) = switch (code) {
-      'A' || '??' => (t.primarySoft, t.primary),
+      'A' || '??' => (t.diffAddBg, t.diffAddFg),
       'D' => (t.destructiveSoft, t.destructive),
       _ => (t.amberSoft, t.amber),
     };
@@ -893,7 +897,7 @@ class _FullScreenWorkspacePaneState
                 width: 8,
                 height: 8,
                 decoration: BoxDecoration(
-                  color: hasTerminal ? t.primary : t.mutedForeground,
+                  color: hasTerminal ? t.done : t.mutedForeground,
                   shape: BoxShape.circle,
                 ),
               ),
@@ -972,6 +976,7 @@ class _FullScreenWorkspacePaneState
         ),
         const SizedBox(height: 10),
         TerminalLogRenderer(
+          tokens: t,
           initialLines: state.terminalLines,
           chunks: state.terminalChunks,
           readOnly: false,

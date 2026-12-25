@@ -1,7 +1,7 @@
 /// 独立二级全屏页宿主（`/projects` · `/usage` · `/settings`）。
 ///
-/// 依据 `design/0018`、`design/0047`、`spec/0007` 与 `spec/0013`：
-/// 提供统一纸墨轩顶栏（左上返回、居中标题、右上扫码与配对入口）、三段式分栏切换器
+/// 依据 `design/0018`、`design/0047`、`design/0083`、`spec/0007` 与 `spec/0013`：
+/// 提供统一双配色四态（`design/0083`）顶栏（左上返回、居中标题、右上扫码与配对入口）、三段式分栏切换器
 /// 及 `PopScope` 返回兼容承载 [ProjectsPage]、[UsagePage] 与 [SettingsPage]。
 library;
 
@@ -47,7 +47,7 @@ class SubpageHost extends ConsumerWidget {
     required this.onOpenMachine,
   });
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前双配色四态（`design/0083`）主题令牌。
   final PaperInkTokens tokens;
 
   /// 当前平台壳层策略。
@@ -468,6 +468,7 @@ class _ScanAndPairPopoverState extends State<_ScanAndPairPopover> {
                           ),
                           cursorColor: t.primary,
                           backgroundCursorColor: t.border,
+                          selectionColor: t.emphasisSoft,
                           onSubmitted: (_) => unawaited(_submitMagicLink()),
                         ),
                       ],
@@ -531,7 +532,11 @@ class _ScanAndPairPopoverState extends State<_ScanAndPairPopover> {
               ),
               child: Row(
                 children: <Widget>[
-                  VerdorIcon(VerdorIconKind.laptop, size: 16, color: t.primary),
+                  VerdorIcon(
+                    VerdorIconKind.laptop,
+                    size: 16,
+                    color: t.emphasis,
+                  ),
                   const SizedBox(width: 9),
                   Expanded(
                     child: Column(

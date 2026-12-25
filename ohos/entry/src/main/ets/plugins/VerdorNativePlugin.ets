@@ -343,7 +343,7 @@ export class VerdorNativePlugin {
         type: liveViewManager.CapsuleType.CAPSULE_TYPE_TEXT,
         status: 1,
         title: badge,
-        backgroundColor: isWarning ? '#FFA96E1A' : '#FF1E4D3B',
+        backgroundColor: isWarning ? '#FF855712' : '#FF23211E',
       };
       const liveView: liveViewManager.LiveView = {
         id: VerdorNativePlugin.LIVE_VIEW_ID,

@@ -1,6 +1,6 @@
 /// 移动端「项目」独立二级页（已登记项目库与按需展开详情）。
 ///
-/// 依据 `design/0018`、`design/0076` 与 `spec/0007`：
+/// 依据 `design/0018`、`design/0076`、`design/0083` 与 `spec/0007`：
 /// 消费 [mobileProjectsProvider] 展示当前已连接电脑的已登记项目，展开卡片时按需加载
 /// 独立工作目录数量、项目规则与关联技能，并支持一键在目标项目发起新对话。
 library;
@@ -26,7 +26,7 @@ class ProjectsPage extends ConsumerStatefulWidget {
     required this.onOpenMachine,
   });
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前双配色四态（`design/0083`）主题令牌。
   final PaperInkTokens tokens;
 
   /// 新建项目对话后直达电脑工作区回调。
@@ -104,7 +104,7 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
                 height: 28,
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 decoration: BoxDecoration(
-                  color: projectsState.loading ? t.primarySoft : t.secondary,
+                  color: projectsState.loading ? t.emphasisSoft : t.secondary,
                   borderRadius: BorderRadius.circular(MobileRadii.pill),
                 ),
                 child: Row(
@@ -114,7 +114,7 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
                       VerdorIconKind.rollback,
                       size: 13,
                       color: projectsState.loading
-                          ? t.primary
+                          ? t.emphasis
                           : t.mutedForeground,
                     ),
                     const SizedBox(width: 5),
@@ -123,7 +123,9 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
                       style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w500,
-                        color: projectsState.loading ? t.primary : t.foreground,
+                        color: projectsState.loading
+                            ? t.emphasis
+                            : t.foreground,
                       ),
                     ),
                   ],
@@ -184,7 +186,7 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
         color: t.card,
         borderRadius: BorderRadius.circular(MobileRadii.card),
         border: Border.all(
-          color: expanded ? t.primary.withValues(alpha: 0.35) : t.border,
+          color: expanded ? t.emphasis.withValues(alpha: 0.38) : t.border,
         ),
       ),
       padding: const EdgeInsets.all(14),
@@ -223,7 +225,7 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
                               vertical: 3,
                             ),
                             decoration: BoxDecoration(
-                              color: t.primarySoft,
+                              color: t.emphasisSoft,
                               borderRadius: BorderRadius.circular(
                                 MobileRadii.pill,
                               ),
@@ -234,7 +236,7 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
                                 VerdorIcon(
                                   VerdorIconKind.gitBranch,
                                   size: 12,
-                                  color: t.primary,
+                                  color: t.emphasis,
                                 ),
                                 const SizedBox(width: 4),
                                 Text(
@@ -242,7 +244,7 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
                                   style: TextStyle(
                                     fontSize: 11.5,
                                     fontWeight: FontWeight.w600,
-                                    color: t.primary,
+                                    color: t.emphasis,
                                   ),
                                 ),
                               ],
@@ -270,8 +272,8 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
                             _buildChip(
                               t,
                               label: 'GitHub',
-                              bg: t.lapisSoft,
-                              fg: t.lapis,
+                              bg: t.emphasisSoft,
+                              fg: t.emphasis,
                             ),
                           for (final tag in project.tags)
                             _buildChip(
@@ -315,7 +317,7 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
               const SizedBox(height: 6),
               Row(
                 children: <Widget>[
-                  VerdorIcon(VerdorIconKind.globe, size: 13, color: t.lapis),
+                  VerdorIcon(VerdorIconKind.globe, size: 13, color: t.emphasis),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
@@ -325,7 +327,7 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: t.lapis,
+                        color: t.emphasis,
                       ),
                     ),
                   ),
@@ -405,8 +407,8 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
                         (skill) => _buildChip(
                           t,
                           label: skill,
-                          bg: t.lapisSoft,
-                          fg: t.lapis,
+                          bg: t.emphasisSoft,
+                          fg: t.emphasis,
                         ),
                       )
                       .toList(growable: false),

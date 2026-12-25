@@ -51,7 +51,7 @@ class VerdorWordmark extends StatelessWidget {
     this.height = 24,
   });
 
-  /// 字标填充颜色（跟随纸墨轩前景色）。
+  /// 字标填充颜色（跟随当前主题前景色）。
   final Color color;
 
   /// 目标高度（逻辑像素）。

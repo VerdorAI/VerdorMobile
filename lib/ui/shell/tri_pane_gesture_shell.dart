@@ -158,7 +158,7 @@ class TriPaneGestureShell extends StatefulWidget {
     this.enableRightPane = true,
   });
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前生效的双配色四态主题令牌。
   final PaperInkTokens tokens;
 
   /// 当前受控的三栏位置。

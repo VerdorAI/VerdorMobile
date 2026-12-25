@@ -1,9 +1,9 @@
 /// 进机沉浸对话中屏视图、顶沿融合托盘与素笺输入舱（纯 `package:flutter/widgets.dart`）。
 ///
-/// 依据 `design/0018`、`design/0043`、`design/0052`、`design/0075` 与 `spec/0007`：
+/// 依据 `design/0018`、`design/0043`、`design/0052`、`design/0075`、`design/0083` 与 `spec/0007`：
 /// - 顶栏提供侧栏开关（含待确认琥珀微点）、会话标题操作菜单与右侧 Diff 增删徽标入口；
 /// - 正文区承载右对齐素纸用户消息（长按或点击回退唤起三模态回退器）、语义时间线左轨与
-///   无气泡流式 Markdown（点击青金石文件芯片直跳全屏工作区 Diff）；
+///   无气泡流式 Markdown（点击文件引用芯片直跳全屏工作区 Diff）；
 /// - 底部停靠无缝融合式 [DockedRimTray]（待审批卡 / 计划步骤）、同引擎实时配置胶囊、
 ///   发送/中断按钮及底沿项目与上下文占用环（无真实总容量时绝不捏造分母）。
 library;
@@ -44,7 +44,7 @@ class ConversationStageView extends ConsumerStatefulWidget {
     required this.onStartWelcome,
   });
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前双配色四态主题令牌（`design/0083`）。
   final PaperInkTokens tokens;
 
   /// 当前会话唯一标识。
@@ -56,7 +56,7 @@ class ConversationStageView extends ConsumerStatefulWidget {
   /// 平推进入右翼 100% 全屏工作区回调。
   final VoidCallback onOpenWorkspace;
 
-  /// 点击行内青金石文件芯片后定位 Diff 并平推右翼工作区回调。
+  /// 点击行内文件引用芯片后定位 Diff 并平推右翼工作区回调。
   final ValueChanged<String> onOpenWorkspaceFile;
 
   /// 新建对话并退回欢迎舞台回调。
@@ -623,12 +623,12 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
-        color: t.primarySoft,
+        color: t.emphasisSoft,
         border: Border(bottom: BorderSide(color: t.borderSubtle)),
       ),
       child: Row(
         children: <Widget>[
-          VerdorIcon(VerdorIconKind.check, size: 14, color: t.primary),
+          VerdorIcon(VerdorIconKind.check, size: 14, color: t.emphasis),
           const SizedBox(width: 7),
           Expanded(
             child: Text(
@@ -636,7 +636,7 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
-                color: t.primary,
+                color: t.emphasis,
               ),
             ),
           ),
@@ -648,7 +648,7 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
               child: VerdorIcon(
                 VerdorIconKind.close,
                 size: 13.5,
-                color: t.primary,
+                color: t.emphasis,
               ),
             ),
           ),
@@ -924,7 +924,7 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
                     ),
                     cursorColor: t.primary,
                     backgroundCursorColor: t.border,
-                    selectionColor: t.primarySoft,
+                    selectionColor: t.emphasisSoft,
                   ),
                 ],
               ),
@@ -1236,7 +1236,7 @@ Color _contextRingColor(PaperInkTokens t, int percent) {
   if (percent >= 80) {
     return t.amber;
   }
-  return t.primary;
+  return t.emphasis;
 }
 
 String _formatTokenCount(int tokens) {

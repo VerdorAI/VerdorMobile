@@ -4,7 +4,7 @@
 /// - 旧底部 3-Tab（`AdaptiveTabDock` / `MobileRootTab`）已按桌面同构重设计方案彻底退役，
 ///   全端统一进入两段式直觉拓扑与 [TriPaneGestureShell] 三栏手势空间；
 /// - 本库仅保留平台壳层样式判定与自适应开关（iOS 使用 `CupertinoSwitch`，
-///   HarmonyOS / Android 使用纯 `widgets.dart` 纸墨轩胶囊开关），确保 `cupertino_ui`
+///   HarmonyOS / Android 使用纯 `widgets.dart` 双配色胶囊开关），确保 `cupertino_ui`
 ///   隔离于 `lib/ui/shell/` 内不外泄至业务层。
 library;
 
@@ -47,7 +47,7 @@ class AdaptiveSwitch extends StatelessWidget {
     required this.onChanged,
   });
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前生效的双配色四态主题令牌。
   final PaperInkTokens tokens;
 
   /// 平台壳层策略。
@@ -77,7 +77,7 @@ class AdaptiveSwitch extends StatelessWidget {
 }
 
 // ============================================================================
-// 私有实现：纯 widgets.dart 纸墨轩胶囊开关
+// 私有实现：纯 widgets.dart 双配色胶囊开关
 // ============================================================================
 
 class _CapsuleNativeToggle extends StatelessWidget {

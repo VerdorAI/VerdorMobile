@@ -1,4 +1,4 @@
-/// 语义时间线左轨折叠过程组件（纯 `widgets.dart`，对齐 `design/0018` 与 `design/0052`）。
+/// 语义时间线左轨折叠过程组件（纯 `widgets.dart`，对齐 `design/0018`、`design/0052` 与 `design/0083`）。
 ///
 /// 采用无厚重卡片的 `2px` 垂直语义左轨承接思考与工具过程步骤，
 /// 默认收起或按需展开，并支持附带检查点单行胶囊与增删行数微标。
@@ -54,6 +54,10 @@ class ProcessTraceRenderer extends StatefulWidget {
   @override
   State<ProcessTraceRenderer> createState() => _ProcessTraceRendererState();
 }
+
+// ==============================
+// 私有过程轨展开状态与节点构建
+// ==============================
 
 class _ProcessTraceRendererState extends State<ProcessTraceRenderer> {
   late bool _expanded;

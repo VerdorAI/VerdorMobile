@@ -1,7 +1,7 @@
-/// 移动端本地偏好持久化状态切片（三档主题、两档动效、原生安全开关与复合已审阅键）。
+/// 移动端本地偏好持久化状态切片（三档明暗、双套配色、两档动效、原生安全开关与复合已审阅键）。
 ///
-/// 依据 `design/0018` 与 `spec/0020`：将纯 UI/客户端本地偏好与 `workspace_state.dart`
-/// 解耦，独立持久化于安全存储并支持即时响应切换。
+/// 依据 `design/0083`、`design/0018` 与 `spec/0020`：将纯 UI/客户端本地偏好与 `workspace_state.dart`
+/// 解耦，独立持久化于安全存储（`verdor.mobile.ui_prefs.v2` 向前兼容扩展）并支持即时响应切换。
 library;
 
 import 'dart:async';
@@ -11,11 +11,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:verdor_mobile/domain/workspace/mobile_domain_models.dart';
 import 'package:verdor_mobile/features/workspace_state.dart';
 
-/// 移动端本地偏好快照。
+/// 移动端本地偏好不可变快照。
 class MobilePreferencesState {
   /// 构造默认偏好快照。
   const MobilePreferencesState({
     this.themePreference = ThemePreference.system,
+    this.colorPalette = ColorPalette.qinqi,
     this.motionPreference = MotionPreference.standard,
     this.biometricRequiredForHighRisk = true,
     this.liveCapsuleEnabled = true,
@@ -23,8 +24,11 @@ class MobilePreferencesState {
     this.reviewedFileKeys = const <String>{},
   });
 
-  /// 三档纸墨主题偏好（日和 / 墨竹 / 跟随系统）。
+  /// 三档明暗外观偏好（浅色 / 深色 / 跟随系统）。
   final ThemePreference themePreference;
+
+  /// 双套配色方案偏好（默认 `qinqi` 琴漆朱批 / `moon` 月下竹影）。
+  final ColorPalette colorPalette;
 
   /// 两档动效偏好（标准灵动 / 精简克制）。
   final MotionPreference motionPreference;
@@ -48,6 +52,7 @@ class MobilePreferencesState {
   /// 生成局部更新副本。
   MobilePreferencesState copyWith({
     ThemePreference? themePreference,
+    ColorPalette? colorPalette,
     MotionPreference? motionPreference,
     bool? biometricRequiredForHighRisk,
     bool? liveCapsuleEnabled,
@@ -56,6 +61,7 @@ class MobilePreferencesState {
   }) {
     return MobilePreferencesState(
       themePreference: themePreference ?? this.themePreference,
+      colorPalette: colorPalette ?? this.colorPalette,
       motionPreference: motionPreference ?? this.motionPreference,
       biometricRequiredForHighRisk:
           biometricRequiredForHighRisk ?? this.biometricRequiredForHighRisk,
@@ -77,13 +83,23 @@ class MobilePreferencesNotifier extends Notifier<MobilePreferencesState> {
     return const MobilePreferencesState();
   }
 
-  /// 切换三档外观主题偏好并落盘。
+  // ==============================
+  // 公开偏好变更控制方法
+  // ==============================
+
+  /// 切换三档明暗外观偏好并落盘。
   Future<void> setThemePreference(ThemePreference pref) async {
     state = state.copyWith(themePreference: pref);
     await _persist();
   }
 
-  /// 快捷在日和浅色与墨竹暗色之间切换。
+  /// 切换双套配色方案偏好（琴漆朱批 / 月下竹影）并落盘。
+  Future<void> setColorPalette(ColorPalette palette) async {
+    state = state.copyWith(colorPalette: palette);
+    await _persist();
+  }
+
+  /// 快捷在当前配色的浅色与深色之间一键翻转（不改变当前 [ColorPalette]）。
   Future<void> toggleLightDark(bool currentlyDark) async {
     await setThemePreference(
       currentlyDark ? ThemePreference.light : ThemePreference.dark,
@@ -125,9 +141,9 @@ class MobilePreferencesNotifier extends Notifier<MobilePreferencesState> {
     await _persist();
   }
 
-  // ==========================================================================
+  // ==============================
   // 私有持久化辅助逻辑
-  // ==========================================================================
+  // ==============================
 
   Future<void> _hydrate() async {
     try {
@@ -138,6 +154,7 @@ class MobilePreferencesNotifier extends Notifier<MobilePreferencesState> {
       }
       final map = jsonDecode(raw) as Map<String, dynamic>;
       final themeName = map['themePreference'] as String? ?? 'system';
+      final paletteName = map['colorPalette'] as String? ?? 'qinqi';
       final motionName = map['motionPreference'] as String? ?? 'standard';
       final reviewed = ((map['reviewedFileKeys'] as List<dynamic>?) ?? const [])
           .whereType<String>()
@@ -146,6 +163,10 @@ class MobilePreferencesNotifier extends Notifier<MobilePreferencesState> {
         themePreference: ThemePreference.values.firstWhere(
           (v) => v.name == themeName,
           orElse: () => ThemePreference.system,
+        ),
+        colorPalette: ColorPalette.values.firstWhere(
+          (v) => v.name == paletteName,
+          orElse: () => ColorPalette.qinqi,
         ),
         motionPreference: MotionPreference.values.firstWhere(
           (v) => v.name == motionName,
@@ -168,6 +189,7 @@ class MobilePreferencesNotifier extends Notifier<MobilePreferencesState> {
         _storageKey,
         jsonEncode(<String, dynamic>{
           'themePreference': state.themePreference.name,
+          'colorPalette': state.colorPalette.name,
           'motionPreference': state.motionPreference.name,
           'biometricRequiredForHighRisk': state.biometricRequiredForHighRisk,
           'liveCapsuleEnabled': state.liveCapsuleEnabled,

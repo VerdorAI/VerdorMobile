@@ -1,7 +1,10 @@
-/// 无头一体式浮层与原生长按上下文菜单原语（纯 `widgets.dart`，对齐 `design/0057`）。
+/// 无头一体式浮层外壳、单层玻璃容器与原生长按上下文菜单原语（纯 `widgets.dart`）。
 ///
-/// 依据 `design/0018` 与 `design/0057`：消除传统厚重页眉与底栏按钮条，
-/// 采用大圆角柔底浮层承载智能体/模型选型、机器快切、项目技能多选、扫码与长按操作。
+/// 依据 `design/0018`、`design/0057` 与 `design/0083`：
+/// - 消除传统厚重页眉与底栏按钮条，采用大圆角柔底浮层承载选型、快切与长按操作；
+/// - 抽离公开无状态组件 [HeadlessPopoverShell] 以支撑外观快选浮层在打开期间实时响应主题热切换，
+///   避免内外两层容器套娃产生白框残留；
+/// - 上下文菜单当前选中态严格消费 [VerdorThemeTokens.emphasis] 与 [VerdorThemeTokens.emphasisSoft]。
 library;
 
 import 'dart:ui' show ImageFilter;
@@ -38,14 +41,63 @@ class HeadlessMenuAction<T> {
   /// 可选尾随辅助文本。
   final String? trailingText;
 
-  /// 是否显示当前选中竹青勾选态。
+  /// 是否显示当前选中强调勾选态。
   final bool selected;
 
   /// 是否为高危红操作。
   final bool destructive;
 }
 
-/// 弹出纸墨轩无头一体式浮层（支持底部停靠或居中模态）。
+/// 单层无头磨砂玻璃浮层外壳原语（供静态弹层与实时换肤弹层复用，零套娃边框）。
+class HeadlessPopoverShell extends StatelessWidget {
+  /// 构造无头磨砂浮层外壳。
+  const HeadlessPopoverShell({
+    super.key,
+    required this.tokens,
+    required this.child,
+    this.padding = const EdgeInsets.all(12),
+  });
+
+  /// 当前生效的主题令牌。
+  final VerdorThemeTokens tokens;
+
+  /// 浮层内部子树。
+  final Widget child;
+
+  /// 内部滚动视口内边距（默认 `12dp`）。
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTextStyle(
+      style: TextStyle(
+        fontSize: 13.5,
+        color: tokens.foreground,
+        decoration: TextDecoration.none,
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(MobileRadii.float),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+          child: Container(
+            decoration: BoxDecoration(
+              color: tokens.popoverGlass,
+              borderRadius: BorderRadius.circular(MobileRadii.float),
+              border: Border.all(color: tokens.border),
+              boxShadow: tokens.floatShadow,
+            ),
+            child: SingleChildScrollView(
+              padding: padding,
+              child: child,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 弹出幽篁无头一体式浮层（支持底部停靠或居中模态）。
 Future<T?> showHeadlessPopover<T>({
   required BuildContext context,
   required PaperInkTokens tokens,
@@ -62,44 +114,23 @@ Future<T?> showHeadlessPopover<T>({
     pageBuilder: (dialogCtx, _, _) {
       final bottomInset = MediaQuery.viewInsetsOf(dialogCtx).bottom;
       final safeBottom = MediaQuery.paddingOf(dialogCtx).bottom;
-      return DefaultTextStyle(
-        style: TextStyle(
-          fontSize: 13.5,
-          color: tokens.foreground,
-          decoration: TextDecoration.none,
+      return Padding(
+        padding: EdgeInsets.fromLTRB(
+          14,
+          MediaQuery.paddingOf(dialogCtx).top + 16,
+          14,
+          (bottomInset > 0 ? bottomInset : safeBottom) + 14,
         ),
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(
-            14,
-            MediaQuery.paddingOf(dialogCtx).top + 16,
-            14,
-            (bottomInset > 0 ? bottomInset : safeBottom) + 14,
-          ),
-          child: Align(
-            alignment: centered ? Alignment.center : Alignment.bottomCenter,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: 440,
-                maxHeight: MediaQuery.sizeOf(dialogCtx).height * 0.82,
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(MobileRadii.float),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: tokens.popoverGlass,
-                      borderRadius: BorderRadius.circular(MobileRadii.float),
-                      border: Border.all(color: tokens.border),
-                      boxShadow: tokens.floatShadow,
-                    ),
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.all(12),
-                      child: builder(dialogCtx),
-                    ),
-                  ),
-                ),
-              ),
+        child: Align(
+          alignment: centered ? Alignment.center : Alignment.bottomCenter,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: 440,
+              maxHeight: MediaQuery.sizeOf(dialogCtx).height * 0.82,
+            ),
+            child: HeadlessPopoverShell(
+              tokens: tokens,
+              child: builder(dialogCtx),
             ),
           ),
         ),
@@ -157,7 +188,7 @@ Future<T?> showAdaptiveContextMenu<T>({
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
               decoration: BoxDecoration(
-                color: action.selected ? tokens.primarySoft : null,
+                color: action.selected ? tokens.emphasisSoft : null,
                 borderRadius: BorderRadius.circular(MobileRadii.ctrl),
               ),
               child: Row(
@@ -168,7 +199,9 @@ Future<T?> showAdaptiveContextMenu<T>({
                       size: 16,
                       color: action.destructive
                           ? tokens.destructive
-                          : (action.selected ? tokens.primary : tokens.mutedForeground),
+                          : (action.selected
+                                ? tokens.emphasis
+                                : tokens.mutedForeground),
                     ),
                     const SizedBox(width: 10),
                   ],
@@ -186,7 +219,7 @@ Future<T?> showAdaptiveContextMenu<T>({
                             color: action.destructive
                                 ? tokens.destructive
                                 : (action.selected
-                                      ? tokens.primary
+                                      ? tokens.emphasis
                                       : tokens.foreground),
                           ),
                         ),
@@ -222,7 +255,7 @@ Future<T?> showAdaptiveContextMenu<T>({
                       child: VerdorIcon(
                         VerdorIconKind.check,
                         size: 15,
-                        color: tokens.primary,
+                        color: tokens.emphasis,
                       ),
                     ),
                 ],

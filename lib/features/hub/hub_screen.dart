@@ -1,10 +1,10 @@
 /// 幽篁移动端启动落地页（`/`）。
 ///
-/// 依据 `design/0018`、`design/0047`、`spec/0007`、`spec/0008` 与 `spec/0015`：
-/// - 彻底取代旧底部三标签页与未登录整页拦截门，以纸墨轩双主题承接多机总览、
+/// 依据 `design/0018`、`design/0047`、`design/0083`、`spec/0007`、`spec/0008` 与 `spec/0015`：
+/// - 彻底取代旧底部三标签页与未登录整页拦截门，以琴漆朱批 × 月下竹影双配色四态承接多机总览、
 ///   跨机待确认审批与近期对话直达；
 /// - 顶栏仅保留静态 [VerdorWordmark] 字标与唯一右侧扫码配对入口（`hub_scan_button`），
-///   底部轻量条承载「项目 / 用量 / 设置 / 主题快切」；
+///   底部轻量条承载「项目 / 用量 / 设置 / 外观快切（单击切明暗，长按呼出配色浮层）」；
 /// - 全部数据直接来源于 [mobileWorkspaceProvider] 与 [mobilePreferencesProvider]，零模拟数据。
 library;
 
@@ -21,6 +21,7 @@ import 'package:verdor_mobile/features/state/preferences_state.dart';
 import 'package:verdor_mobile/features/workspace_state.dart';
 import 'package:verdor_mobile/transport/transport_contracts.dart';
 import 'package:verdor_mobile/ui/icons/verdor_icons.dart';
+import 'package:verdor_mobile/ui/overlays/appearance_pickers.dart';
 import 'package:verdor_mobile/ui/overlays/headless_popover.dart';
 import 'package:verdor_mobile/ui/shell/adaptive_shell.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
@@ -39,7 +40,7 @@ class HubScreen extends ConsumerStatefulWidget {
     required this.onOpenSubpage,
   });
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前生效的主题令牌。
   final PaperInkTokens tokens;
 
   /// 当前平台壳层策略。
@@ -153,7 +154,7 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                       ],
                     ),
             ),
-            _buildBottomLightBar(t, bottomInset),
+            _buildBottomLightBar(context, t, bottomInset),
           ],
         ),
       ),
@@ -236,8 +237,8 @@ class _HubScreenState extends ConsumerState<HubScreen> {
     required bool isError,
     required VoidCallback onDismiss,
   }) {
-    final bg = isError ? t.destructiveSoft : t.primarySoft;
-    final fg = isError ? t.destructive : t.primary;
+    final bg = isError ? t.destructiveSoft : t.emphasisSoft;
+    final fg = isError ? t.destructive : t.emphasis;
     final icon = isError ? VerdorIconKind.shield : VerdorIconKind.check;
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
@@ -443,7 +444,7 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                     vertical: 2,
                   ),
                   decoration: BoxDecoration(
-                    color: onlineCount > 0 ? t.primarySoft : t.secondary,
+                    color: onlineCount > 0 ? t.emphasisSoft : t.secondary,
                     borderRadius: BorderRadius.circular(MobileRadii.pill),
                   ),
                   child: Text(
@@ -451,7 +452,7 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                     style: TextStyle(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w600,
-                      color: onlineCount > 0 ? t.primary : t.mutedForeground,
+                      color: onlineCount > 0 ? t.emphasis : t.mutedForeground,
                     ),
                   ),
                 ),
@@ -476,7 +477,7 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: state.authBusy ? t.mutedForeground : t.primary,
+                        color: state.authBusy ? t.mutedForeground : t.emphasis,
                       ),
                     ),
                   ),
@@ -629,8 +630,8 @@ class _HubScreenState extends ConsumerState<HubScreen> {
     } else if (runningCount > 0) {
       trailingBadge = _buildMicroBadge(
         label: '运行中',
-        background: t.primarySoft,
-        foreground: t.primary,
+        background: t.emphasisSoft,
+        foreground: t.emphasis,
       );
     } else if (isConnecting) {
       trailingBadge = _buildMicroBadge(
@@ -672,13 +673,13 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                 height: 40,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: isOnline ? t.primarySoft : t.secondary,
+                  color: isOnline ? t.emphasisSoft : t.secondary,
                   borderRadius: BorderRadius.circular(MobileRadii.ctrl),
                 ),
                 child: VerdorIcon(
                   _deviceIconKind(device),
                   size: 19,
-                  color: isOnline ? t.primary : t.mutedForeground,
+                  color: isOnline ? t.emphasis : t.mutedForeground,
                 ),
               ),
               const SizedBox(width: 12),
@@ -969,13 +970,13 @@ class _HubScreenState extends ConsumerState<HubScreen> {
       ),
       SessionSpineKind.running => _buildMicroBadge(
         label: '运行中',
-        background: t.primarySoft,
-        foreground: t.primary,
+        background: t.emphasisSoft,
+        foreground: t.emphasis,
       ),
       SessionSpineKind.newlyCompleted => _buildMicroBadge(
         label: '新完成',
-        background: t.lapisSoft,
-        foreground: t.lapis,
+        background: t.doneSoft,
+        foreground: t.done,
       ),
       SessionSpineKind.idle => null,
     };
@@ -1029,7 +1030,7 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                               VerdorIcon(
                                 VerdorIconKind.pin,
                                 size: 12,
-                                color: t.primary,
+                                color: t.emphasis,
                               ),
                               const SizedBox(width: 4),
                             ],
@@ -1073,7 +1074,11 @@ class _HubScreenState extends ConsumerState<HubScreen> {
     );
   }
 
-  Widget _buildBottomLightBar(PaperInkTokens t, double bottomInset) {
+  Widget _buildBottomLightBar(
+    BuildContext context,
+    PaperInkTokens t,
+    double bottomInset,
+  ) {
     final isDark = t.brightness == Brightness.dark;
     return Container(
       padding: EdgeInsets.fromLTRB(12, 8, 12, bottomInset + 8),
@@ -1112,7 +1117,10 @@ class _HubScreenState extends ConsumerState<HubScreen> {
               key: const ValueKey<String>('hub_theme_toggle'),
               t: t,
               icon: isDark ? VerdorIconKind.sun : VerdorIconKind.moon,
-              label: isDark ? '日和' : '墨竹',
+              label: isDark ? '浅色' : '深色',
+              semanticsLabel: isDark
+                  ? '切换为浅色外观，长按选择配色'
+                  : '切换为深色外观，长按选择配色',
               onTap: () {
                 HapticFeedback.selectionClick();
                 unawaited(
@@ -1120,6 +1128,10 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                       .read(mobilePreferencesProvider.notifier)
                       .toggleLightDark(isDark),
                 );
+              },
+              onLongPress: () {
+                HapticFeedback.mediumImpact();
+                _openAppearanceQuickPopover(context, t);
               },
             ),
           ),
@@ -1133,15 +1145,18 @@ class _HubScreenState extends ConsumerState<HubScreen> {
     required PaperInkTokens t,
     required VerdorIconKind icon,
     required String label,
+    String? semanticsLabel,
     required VoidCallback onTap,
+    VoidCallback? onLongPress,
   }) {
     return Semantics(
       button: true,
-      label: label,
+      label: semanticsLabel ?? label,
       child: GestureDetector(
         key: key,
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
+        onLongPress: onLongPress,
         child: Container(
           height: 36,
           alignment: Alignment.center,
@@ -1164,6 +1179,39 @@ class _HubScreenState extends ConsumerState<HubScreen> {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  void _openAppearanceQuickPopover(
+    BuildContext context,
+    PaperInkTokens initialTokens,
+  ) {
+    unawaited(
+      showAppearanceQuickPopover(
+        context: context,
+        initialBarrierColor: initialTokens.scrim,
+        shellBuilder: (dialogCtx) => Consumer(
+          builder: (ctx, ref, _) {
+            final p = ref.watch(mobilePreferencesProvider);
+            final n = ref.read(mobilePreferencesProvider.notifier);
+            final liveTokens = PaperInkTokens.resolve(
+              preference: p.themePreference,
+              platformBrightness: MediaQuery.platformBrightnessOf(ctx),
+              palette: p.colorPalette,
+            );
+            return HeadlessPopoverShell(
+              tokens: liveTokens,
+              child: MobileAppearanceQuickPanel(
+                tokens: liveTokens,
+                themePreference: p.themePreference,
+                colorPalette: p.colorPalette,
+                onThemeChanged: (next) => unawaited(n.setThemePreference(next)),
+                onPaletteChanged: (next) => unawaited(n.setColorPalette(next)),
+              ),
+            );
+          },
         ),
       ),
     );
@@ -1513,7 +1561,7 @@ class _ScanPairPopoverContentState extends State<_ScanPairPopoverContent> {
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
-                          color: t.primary,
+                          color: t.emphasis,
                         ),
                       ),
                     ),
@@ -1561,7 +1609,7 @@ class _ScanPairPopoverContentState extends State<_ScanPairPopoverContent> {
                           style: TextStyle(fontSize: 12.5, color: t.foreground),
                           cursorColor: t.primary,
                           backgroundCursorColor: t.secondary,
-                          selectionColor: t.primarySoft,
+                          selectionColor: t.emphasisSoft,
                         ),
                       ],
                     ),

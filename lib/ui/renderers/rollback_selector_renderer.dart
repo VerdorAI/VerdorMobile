@@ -1,4 +1,4 @@
-/// 三模态回退确认渲染器（纯 `widgets.dart`，对齐 `design/0043`）。
+/// 三模态回退确认渲染器（纯 `widgets.dart`，对齐 `design/0043` 与 `design/0083`）。
 library;
 
 import 'package:flutter/widgets.dart';
@@ -25,6 +25,10 @@ class RollbackSelectorRenderer extends StatefulWidget {
       _RollbackSelectorRendererState();
 }
 
+// ==============================
+// 私有三模态选择状态与构建实现
+// ==============================
+
 class _RollbackSelectorRendererState extends State<RollbackSelectorRenderer> {
   RollbackMode _mode = RollbackMode.chatAndFiles;
   bool _confirmed = false;
@@ -41,8 +45,9 @@ class _RollbackSelectorRendererState extends State<RollbackSelectorRenderer> {
     return Container(
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: t.surface,
-        borderRadius: BorderRadius.circular(20),
+        color: t.card,
+        borderRadius: BorderRadius.circular(MobileRadii.card),
+        border: Border.all(color: t.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,7 +57,7 @@ class _RollbackSelectorRendererState extends State<RollbackSelectorRenderer> {
             style: TextStyle(
               fontSize: 14.5,
               fontWeight: FontWeight.w600,
-              color: t.textPrimary,
+              color: t.foreground,
             ),
           ),
           const SizedBox(height: 8),
@@ -71,8 +76,12 @@ class _RollbackSelectorRendererState extends State<RollbackSelectorRenderer> {
                   vertical: 9,
                 ),
                 decoration: BoxDecoration(
-                  color: selected ? t.canvas : const Color(0x00000000),
-                  borderRadius: BorderRadius.circular(12),
+                  color: selected ? t.emphasisSoft : const Color(0x00000000),
+                  borderRadius: BorderRadius.circular(MobileRadii.ctrl),
+                  border: Border.all(
+                    color: selected ? t.emphasis : t.border,
+                    width: selected ? 1.5 : 1,
+                  ),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -84,7 +93,7 @@ class _RollbackSelectorRendererState extends State<RollbackSelectorRenderer> {
                         fontWeight: selected
                             ? FontWeight.w600
                             : FontWeight.w400,
-                        color: t.textPrimary,
+                        color: selected ? t.emphasis : t.foreground,
                       ),
                     ),
                     Container(
@@ -94,7 +103,7 @@ class _RollbackSelectorRendererState extends State<RollbackSelectorRenderer> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: selected ? t.accent : t.textTertiary,
+                          color: selected ? t.emphasis : t.mutedForeground,
                           width: 1.5,
                         ),
                       ),
@@ -103,7 +112,7 @@ class _RollbackSelectorRendererState extends State<RollbackSelectorRenderer> {
                               width: 8,
                               height: 8,
                               decoration: BoxDecoration(
-                                color: t.accent,
+                                color: t.emphasis,
                                 shape: BoxShape.circle,
                               ),
                             )
@@ -125,15 +134,15 @@ class _RollbackSelectorRendererState extends State<RollbackSelectorRenderer> {
               height: 36,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: _confirmed ? t.accentSoft : t.canvas,
-                borderRadius: BorderRadius.circular(999),
+                color: _confirmed ? t.doneSoft : t.primary,
+                borderRadius: BorderRadius.circular(MobileRadii.pill),
               ),
               child: Text(
                 _confirmed ? '已恢复至所选检查点' : '确认回退',
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: _confirmed ? t.accentText : t.textPrimary,
+                  color: _confirmed ? t.done : t.primaryForeground,
                 ),
               ),
             ),

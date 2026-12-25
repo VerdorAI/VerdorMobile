@@ -1,11 +1,11 @@
 /// 进机三栏空间左翼幽篁侧栏抽屉。
 ///
-/// 依据 `design/0018`、`design/0057`、`spec/0007`、`spec/0008` 与 `spec/0015`：
+/// 依据 `design/0018`、`design/0057`、`design/0083`、`spec/0007`、`spec/0008` 与 `spec/0015`：
 /// - 顶部展示静态 [VerdorWordmark] 与 `< 全部机器` 返航胶囊及当前电脑快切卡；
-/// - 中部提供实时搜索、竹青主色「新对话」入口、双排类型/项目筛选胶囊，以及按
+/// - 中部提供实时搜索、实心主色「新对话」入口、双排类型/项目筛选胶囊，以及按
 ///   「需处理 / 进行中 / 已置顶 / 近期对话」分组的 `2.5px` 四态语义书脊会话列表；
 /// - 支持长按或点击尾随 `…` 唤起无头上下文菜单（置顶、重命名、查看项目、归档），
-///   底部固定提供「项目 / 用量 / 设置 / 主题快切」快捷条。
+///   底部固定提供「项目 / 用量 / 设置 / 外观快切（单击切明暗，长按呼出配色浮层）」快捷条。
 library;
 
 import 'dart:async';
@@ -19,6 +19,7 @@ import 'package:verdor_mobile/features/state/preferences_state.dart';
 import 'package:verdor_mobile/features/workspace_state.dart';
 import 'package:verdor_mobile/transport/transport_contracts.dart';
 import 'package:verdor_mobile/ui/icons/verdor_icons.dart';
+import 'package:verdor_mobile/ui/overlays/appearance_pickers.dart';
 import 'package:verdor_mobile/ui/overlays/headless_popover.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
@@ -39,7 +40,7 @@ class MachineSidebarDrawer extends ConsumerStatefulWidget {
     required this.onOpenSubpage,
   });
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前生效的主题令牌。
   final PaperInkTokens tokens;
 
   /// 当前所在远端电脑标识。
@@ -236,7 +237,7 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
                     ],
                   ),
           ),
-          _buildBottomQuickBar(t, bottomInset),
+          _buildBottomQuickBar(context, t, bottomInset),
         ],
       ),
     );
@@ -436,7 +437,7 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
                           style: TextStyle(fontSize: 12.5, color: t.foreground),
                           cursorColor: t.primary,
                           backgroundCursorColor: t.card,
-                          selectionColor: t.primarySoft,
+                          selectionColor: t.emphasisSoft,
                         ),
                       ],
                     ),
@@ -555,7 +556,7 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
             style: TextStyle(
               fontSize: 12,
               fontWeight: active ? FontWeight.w600 : FontWeight.w500,
-              color: active ? t.foreground : t.mutedForeground,
+              color: active ? t.emphasis : t.mutedForeground,
             ),
           ),
         ),
@@ -610,7 +611,7 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(
-          color: active ? t.primarySoft : t.secondary,
+          color: active ? t.emphasisSoft : t.secondary,
           borderRadius: BorderRadius.circular(MobileRadii.pill),
         ),
         child: Text(
@@ -620,7 +621,7 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
           style: TextStyle(
             fontSize: 11.5,
             fontWeight: active ? FontWeight.w600 : FontWeight.w500,
-            color: active ? t.primary : t.mutedForeground,
+            color: active ? t.emphasis : t.mutedForeground,
           ),
         ),
       ),
@@ -683,7 +684,7 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
     if (isActionRequired) {
       rowBg = t.amberSoft;
     } else if (isActive) {
-      rowBg = t.secondary;
+      rowBg = t.emphasisSoft;
     } else {
       rowBg = null;
     }
@@ -737,7 +738,7 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
                               VerdorIcon(
                                 VerdorIconKind.pin,
                                 size: 11,
-                                color: t.primary,
+                                color: t.emphasis,
                               ),
                               const SizedBox(width: 4),
                             ],
@@ -859,7 +860,11 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
     );
   }
 
-  Widget _buildBottomQuickBar(PaperInkTokens t, double bottomInset) {
+  Widget _buildBottomQuickBar(
+    BuildContext context,
+    PaperInkTokens t,
+    double bottomInset,
+  ) {
     final isDark = t.brightness == Brightness.dark;
     return Container(
       padding: EdgeInsets.fromLTRB(10, 8, 10, bottomInset + 8),
@@ -895,7 +900,7 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
           const SizedBox(width: 4),
           Semantics(
             button: true,
-            label: '切换明暗主题',
+            label: isDark ? '切换为浅色外观，长按选择配色' : '切换为深色外观，长按选择配色',
             child: GestureDetector(
               key: const ValueKey<String>('sidebar_theme_toggle'),
               behavior: HitTestBehavior.opaque,
@@ -906,6 +911,10 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
                       .read(mobilePreferencesProvider.notifier)
                       .toggleLightDark(isDark),
                 );
+              },
+              onLongPress: () {
+                HapticFeedback.mediumImpact();
+                _openAppearanceQuickPopover(context, t);
               },
               child: Container(
                 width: 34,
@@ -924,6 +933,39 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  void _openAppearanceQuickPopover(
+    BuildContext context,
+    PaperInkTokens initialTokens,
+  ) {
+    unawaited(
+      showAppearanceQuickPopover(
+        context: context,
+        initialBarrierColor: initialTokens.scrim,
+        shellBuilder: (dialogCtx) => Consumer(
+          builder: (ctx, ref, _) {
+            final p = ref.watch(mobilePreferencesProvider);
+            final n = ref.read(mobilePreferencesProvider.notifier);
+            final liveTokens = PaperInkTokens.resolve(
+              preference: p.themePreference,
+              platformBrightness: MediaQuery.platformBrightnessOf(ctx),
+              palette: p.colorPalette,
+            );
+            return HeadlessPopoverShell(
+              tokens: liveTokens,
+              child: MobileAppearanceQuickPanel(
+                tokens: liveTokens,
+                themePreference: p.themePreference,
+                colorPalette: p.colorPalette,
+                onThemeChanged: (next) => unawaited(n.setThemePreference(next)),
+                onPaletteChanged: (next) => unawaited(n.setColorPalette(next)),
+              ),
+            );
+          },
+        ),
       ),
     );
   }
@@ -1246,7 +1288,7 @@ class _RenameSessionPopoverState extends State<_RenameSessionPopover> {
                     style: TextStyle(fontSize: 13.5, color: t.foreground),
                     cursorColor: t.primary,
                     backgroundCursorColor: t.secondary,
-                    selectionColor: t.primarySoft,
+                    selectionColor: t.emphasisSoft,
                   ),
                 ],
               ),

@@ -1,3 +1,6 @@
+/// 移动端纯 Dart 领域模型、魔术链白名单与双配色正交枚举单测（`design/0018`、`design/0047`、`design/0083`）。
+library;
+
 import 'package:test/test.dart';
 import 'package:verdor_mobile/data/mobile_repositories.dart';
 import 'package:verdor_mobile/domain/recovery/magic_link_parser.dart';
@@ -14,7 +17,7 @@ void main() {
           {
             "steps": [
               {"title": "同步 15 份 Proto 契约", "status": "done"},
-              {"title": "落地纸墨轩双主题与手势全屏壳层", "status": "in_progress"},
+              {"title": "落地双配色四态主题与手势全屏壳层", "status": "in_progress"},
               {"title": "加固三端原生安全桥接", "status": "pending"},
               {"title": "旧版实验项", "status": "skipped"},
               {"title": "异常检测项", "status": "failed"}
@@ -197,6 +200,35 @@ void main() {
       expect(restored.recentSessionTitles, hasLength(1));
       expect(restored.recentSessionTitles.first.spineKind, SessionSpineKind.running);
       expect(restored.recentSessionTitles.first.pinned, isTrue);
+    });
+  });
+
+  group('ColorPalette 与 ThemePreference 正交枚举契约（design/0083）', () {
+    test('ColorPalette 枚举顺序锁定默认琴漆朱批首位与月下竹影次位且名称稳定', () {
+      expect(
+        ColorPalette.values,
+        equals(<ColorPalette>[ColorPalette.qinqi, ColorPalette.moon]),
+      );
+      expect(ColorPalette.qinqi.name, 'qinqi');
+      expect(ColorPalette.moon.name, 'moon');
+    });
+
+    test('ThemePreference 与 MotionPreference 与双配色保持正交枚举定义', () {
+      expect(
+        ThemePreference.values,
+        equals(<ThemePreference>[
+          ThemePreference.light,
+          ThemePreference.dark,
+          ThemePreference.system,
+        ]),
+      );
+      expect(
+        MotionPreference.values,
+        equals(<MotionPreference>[
+          MotionPreference.standard,
+          MotionPreference.reduced,
+        ]),
+      );
     });
   });
 }

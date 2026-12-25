@@ -151,7 +151,7 @@ class GrpcSessionRepository {
     return mapSessionSummary(resp.session, deviceId: deviceId);
   }
 
-  /// 更新会话元数据（支持置顶、重命名及回写 `lastReadSeq` 消除未读青金石书脊）。
+  /// 更新会话元数据（支持置顶、重命名及回写 `lastReadSeq` 消除未读新完成书脊）。
   Future<SessionSummary> updateSessionMetadata({
     required String deviceId,
     required String sessionId,

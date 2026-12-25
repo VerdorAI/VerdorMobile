@@ -1,9 +1,9 @@
 /// 进机默认中屏欢迎舞台与素笺输入舱（纯 `package:flutter/widgets.dart`）。
 ///
-/// 依据 `design/0018`、`design/0057` 与 `spec/0007`：
-/// - 以宣纸竹青 / 墨竹青金石径向光晕为底，承载顶栏三件套（侧栏开关、电脑快切胶囊、全屏工作区入口）；
+/// 依据 `design/0018`、`design/0057`、`design/0083` 与 `spec/0007`：
+/// - 以双配色四态（`design/0083`）微暖环境光晕为底，承载顶栏三件套（侧栏开关、电脑快切胶囊、全屏工作区入口）；
 /// - 中央舞台展示连接状态与延迟、分时段中文问候、项目与技能无头快选胶囊及快捷建议行；
-/// - 底部停靠纸墨轩「素笺输入舱」，支持经 `WarmupHarness` 动态拉取的智能体与模型选型，
+/// - 底部停靠「素笺输入舱」，支持经 `WarmupHarness` 动态拉取的智能体与模型选型，
 ///   发送首条消息时串行完成建会、关联预选技能并提交首轮提问。
 library;
 
@@ -43,7 +43,7 @@ class WelcomeStageView extends ConsumerStatefulWidget {
     required this.onSessionStarted,
   });
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前双配色四态主题令牌（`design/0083`）。
   final PaperInkTokens tokens;
 
   /// 当前所在电脑标识。
@@ -209,7 +209,7 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
             padding: const EdgeInsets.fromLTRB(6, 2, 6, 10),
             child: Row(
               children: <Widget>[
-                VerdorIcon(VerdorIconKind.folder, size: 15, color: t.primary),
+                VerdorIcon(VerdorIconKind.folder, size: 15, color: t.emphasis),
                 const SizedBox(width: 7),
                 Text(
                   '选择关联项目',
@@ -299,7 +299,7 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
           decoration: BoxDecoration(
-            color: selected ? t.primarySoft : const Color(0x00000000),
+            color: selected ? t.emphasisSoft : const Color(0x00000000),
             borderRadius: BorderRadius.circular(MobileRadii.ctrl),
           ),
           child: Row(
@@ -307,7 +307,7 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
               VerdorIcon(
                 VerdorIconKind.folder,
                 size: 15,
-                color: selected ? t.primary : t.mutedForeground,
+                color: selected ? t.emphasis : t.mutedForeground,
               ),
               const SizedBox(width: 9),
               Expanded(
@@ -322,7 +322,7 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
                         fontWeight: selected
                             ? FontWeight.w600
                             : FontWeight.w500,
-                        color: selected ? t.primary : t.foreground,
+                        color: selected ? t.emphasis : t.foreground,
                       ),
                     ),
                     if (subtitle.isNotEmpty)
@@ -338,7 +338,7 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
                 ),
               ),
               if (selected)
-                VerdorIcon(VerdorIconKind.check, size: 15, color: t.primary),
+                VerdorIcon(VerdorIconKind.check, size: 15, color: t.emphasis),
             ],
           ),
         ),
@@ -851,7 +851,7 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
                         vertical: 1,
                       ),
                       decoration: BoxDecoration(
-                        color: t.primarySoft,
+                        color: t.emphasisSoft,
                         borderRadius: BorderRadius.circular(MobileRadii.pill),
                       ),
                       child: Text(
@@ -859,7 +859,7 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          color: t.primary,
+                          color: t.emphasis,
                         ),
                       ),
                     ),
@@ -880,8 +880,8 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: t.primarySoft.withValues(alpha: 0.55),
-        border: Border.all(color: t.primary.withValues(alpha: 0.14)),
+        color: t.emphasisSoft.withValues(alpha: 0.55),
+        border: Border.all(color: t.emphasis.withValues(alpha: 0.14)),
       ),
       child: Container(
         width: 64,
@@ -985,10 +985,10 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
         constraints: const BoxConstraints(maxWidth: 210),
         padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
         decoration: BoxDecoration(
-          color: active ? t.primarySoft : t.card.withValues(alpha: 0.88),
+          color: active ? t.emphasisSoft : t.card.withValues(alpha: 0.88),
           borderRadius: BorderRadius.circular(MobileRadii.pill),
           border: Border.all(
-            color: active ? t.primary.withValues(alpha: 0.35) : t.border,
+            color: active ? t.emphasis.withValues(alpha: 0.35) : t.border,
           ),
         ),
         child: Row(
@@ -997,7 +997,7 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
             VerdorIcon(
               icon,
               size: 13.5,
-              color: active ? t.primary : t.mutedForeground,
+              color: active ? t.emphasis : t.mutedForeground,
             ),
             const SizedBox(width: 6),
             Flexible(
@@ -1007,7 +1007,7 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
                 style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w500,
-                  color: active ? t.primary : t.foreground,
+                  color: active ? t.emphasis : t.foreground,
                 ),
               ),
             ),
@@ -1015,7 +1015,7 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
             VerdorIcon(
               VerdorIconKind.chevronDown,
               size: 12.5,
-              color: active ? t.primary : t.mutedForeground,
+              color: active ? t.emphasis : t.mutedForeground,
             ),
           ],
         ),
@@ -1143,7 +1143,7 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
                     ),
                     cursorColor: t.primary,
                     backgroundCursorColor: t.border,
-                    selectionColor: t.primarySoft,
+                    selectionColor: t.emphasisSoft,
                   ),
                 ],
               ),
@@ -1339,7 +1339,7 @@ class _SkillsMultiPickerSheetState extends State<_SkillsMultiPickerSheet> {
           padding: const EdgeInsets.fromLTRB(6, 2, 6, 10),
           child: Row(
             children: <Widget>[
-              VerdorIcon(VerdorIconKind.sparkles, size: 15, color: t.primary),
+              VerdorIcon(VerdorIconKind.sparkles, size: 15, color: t.emphasis),
               const SizedBox(width: 7),
               Expanded(
                 child: Text(
@@ -1359,7 +1359,7 @@ class _SkillsMultiPickerSheetState extends State<_SkillsMultiPickerSheet> {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: t.primary,
+                    color: t.emphasis,
                   ),
                 ),
               ),
@@ -1394,7 +1394,7 @@ class _SkillsMultiPickerSheetState extends State<_SkillsMultiPickerSheet> {
                   ),
                   decoration: BoxDecoration(
                     color: _selected.contains(skill.name)
-                        ? t.primarySoft
+                        ? t.emphasisSoft
                         : const Color(0x00000000),
                     borderRadius: BorderRadius.circular(MobileRadii.ctrl),
                   ),
@@ -1412,7 +1412,7 @@ class _SkillsMultiPickerSheetState extends State<_SkillsMultiPickerSheet> {
                                     ? FontWeight.w600
                                     : FontWeight.w500,
                                 color: _selected.contains(skill.name)
-                                    ? t.primary
+                                    ? t.emphasis
                                     : t.foreground,
                               ),
                             ),
@@ -1438,7 +1438,7 @@ class _SkillsMultiPickerSheetState extends State<_SkillsMultiPickerSheet> {
                           child: VerdorIcon(
                             VerdorIconKind.check,
                             size: 15,
-                            color: t.primary,
+                            color: t.emphasis,
                           ),
                         ),
                     ],
@@ -1601,14 +1601,14 @@ class _HarnessModelPickerSheetState extends State<_HarnessModelPickerSheet> {
                         ),
                         decoration: BoxDecoration(
                           color: _viewingKind == h.kind
-                              ? t.primarySoft
+                              ? t.emphasisSoft
                               : t.sidebar,
                           borderRadius: BorderRadius.circular(
                             MobileRadii.pill,
                           ),
                           border: Border.all(
                             color: _viewingKind == h.kind
-                                ? t.primary.withValues(alpha: 0.4)
+                                ? t.emphasis.withValues(alpha: 0.4)
                                 : t.border,
                           ),
                         ),
@@ -1628,7 +1628,7 @@ class _HarnessModelPickerSheetState extends State<_HarnessModelPickerSheet> {
                                     ? FontWeight.w600
                                     : FontWeight.w500,
                                 color: _viewingKind == h.kind
-                                    ? t.primary
+                                    ? t.emphasis
                                     : t.foreground,
                               ),
                             ),
@@ -1730,7 +1730,7 @@ class _HarnessModelPickerSheetState extends State<_HarnessModelPickerSheet> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
           decoration: BoxDecoration(
-            color: selected ? t.primarySoft : const Color(0x00000000),
+            color: selected ? t.emphasisSoft : const Color(0x00000000),
             borderRadius: BorderRadius.circular(MobileRadii.ctrl),
           ),
           child: Row(
@@ -1746,7 +1746,7 @@ class _HarnessModelPickerSheetState extends State<_HarnessModelPickerSheet> {
                         fontWeight: selected
                             ? FontWeight.w600
                             : FontWeight.w500,
-                        color: selected ? t.primary : t.foreground,
+                        color: selected ? t.emphasis : t.foreground,
                       ),
                     ),
                     if (subtitle.isNotEmpty)
@@ -1766,7 +1766,7 @@ class _HarnessModelPickerSheetState extends State<_HarnessModelPickerSheet> {
                 ),
               ),
               if (selected)
-                VerdorIcon(VerdorIconKind.check, size: 15, color: t.primary),
+                VerdorIcon(VerdorIconKind.check, size: 15, color: t.emphasis),
             ],
           ),
         ),

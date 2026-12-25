@@ -1,8 +1,8 @@
 /// 跨端统一流式 Markdown 与代码块渲染器（纯 `widgets.dart`，零 WebView）。
 ///
-/// 依据 `design/0018` 与 `design/0023`：
-/// - 正文无气泡直接流淌于纸墨轩画布，支持层级标题、列表、加粗、行内代码与可点击青金石文件芯片；
-/// - 围栏代码块采用 `MobileRadii.card` 圆角与「复制 / 已复制」即时剪贴板反馈；
+/// 依据 `design/0018`、`design/0023` 与 `design/0083`：
+/// - 正文无气泡直接流淌于主画布，支持层级标题、列表、加粗、副色（朱批 / 竹黄）文件芯片与独立行内代码色（`design/0083`）；
+/// - 围栏代码块采用 [MobileRadii.card] 圆角与「复制 / 已复制」即时剪贴板反馈；
 /// - 表格支持移动端流畅横向滚动，杜绝窄屏挤压错乱。
 library;
 
@@ -252,7 +252,7 @@ class MarkdownRenderer extends StatelessWidget {
                 margin: const EdgeInsets.symmetric(horizontal: 2),
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
                 decoration: BoxDecoration(
-                  color: looksLikeFile ? t.lapisSoft : t.secondary,
+                  color: looksLikeFile ? t.lapisSoft : t.inlineCodeBg,
                   borderRadius: BorderRadius.circular(MobileRadii.micro),
                 ),
                 child: Text(
@@ -260,7 +260,7 @@ class MarkdownRenderer extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12.5,
                     fontFamily: 'monospace',
-                    color: looksLikeFile ? t.lapis : t.primary,
+                    color: looksLikeFile ? t.lapis : t.inlineCodeFg,
                   ),
                 ),
               ),
@@ -390,9 +390,9 @@ class MarkdownRenderer extends StatelessWidget {
   }
 }
 
-// ============================================================================
+// ==============================
 // 私有块模型与可复制代码块组件
-// ============================================================================
+// ==============================
 
 sealed class _MdBlock {
   const _MdBlock();
@@ -492,7 +492,7 @@ class _CopyableCodeBlockState extends State<_CopyableCodeBlock> {
                       vertical: 2,
                     ),
                     decoration: BoxDecoration(
-                      color: _copied ? t.primarySoft : t.secondary,
+                      color: _copied ? t.doneSoft : t.secondary,
                       borderRadius: BorderRadius.circular(MobileRadii.micro),
                     ),
                     child: Text(
@@ -500,7 +500,7 @@ class _CopyableCodeBlockState extends State<_CopyableCodeBlock> {
                       style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w500,
-                        color: _copied ? t.primary : t.mutedForeground,
+                        color: _copied ? t.done : t.mutedForeground,
                       ),
                     ),
                   ),

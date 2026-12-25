@@ -1,8 +1,8 @@
 /// 输入舱顶沿无缝融合式 `DockedRim` 托盘（纯 `widgets.dart`）。
 ///
-/// 依据 `design/0018`、`design/0038` 与 `design/0075`：
-/// 直接停靠于素笺输入舱顶沿，支持在「待审批卡」与「计划清单」之间平滑切换，
-/// 审批裁决通过后 `150ms` 内收敛为单行执行回执。
+/// 依据 `design/0018`、`design/0038`、`design/0075` 与 `design/0083`：
+/// 直接停靠于输入舱顶沿，支持在「待审批卡」与「计划清单」之间平滑切换，
+/// 审批裁决通过后 `150ms` 内收敛为固定完成绿单行执行回执。
 library;
 
 import 'package:flutter/widgets.dart';
@@ -20,7 +20,7 @@ enum DockedRimMode {
   plan,
 }
 
-/// 素笺输入舱顶沿融合式托盘组件。
+/// 输入舱顶沿融合式托盘组件。
 class DockedRimTray extends StatefulWidget {
   /// 构造顶沿融合托盘。
   const DockedRimTray({
@@ -51,6 +51,10 @@ class DockedRimTray extends StatefulWidget {
   @override
   State<DockedRimTray> createState() => _DockedRimTrayState();
 }
+
+// ==============================
+// 私有顶沿托盘模式切换与步骤构建
+// ==============================
 
 class _DockedRimTrayState extends State<DockedRimTray> {
   DockedRimMode _mode = DockedRimMode.approval;
@@ -126,7 +130,7 @@ class _DockedRimTrayState extends State<DockedRimTray> {
             size: 14,
             color: approval.state == ApprovalDecisionState.denied
                 ? t.destructive
-                : t.primary,
+                : t.done,
           ),
           const SizedBox(width: 6),
           Expanded(
@@ -137,7 +141,7 @@ class _DockedRimTrayState extends State<DockedRimTray> {
                 fontWeight: FontWeight.w600,
                 color: approval.state == ApprovalDecisionState.denied
                     ? t.destructive
-                    : t.primary,
+                    : t.done,
               ),
             ),
           ),
@@ -337,7 +341,7 @@ class _DockedRimTrayState extends State<DockedRimTray> {
           onTap: () => setState(() => _planExpanded = !_planExpanded),
           child: Row(
             children: <Widget>[
-              VerdorIcon(VerdorIconKind.layers, size: 13.5, color: t.primary),
+              VerdorIcon(VerdorIconKind.layers, size: 13.5, color: t.emphasis),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
@@ -365,6 +369,7 @@ class _DockedRimTrayState extends State<DockedRimTray> {
               _buildSwitchChip(
                 t,
                 label: '计划 $doneCount/${plans.length}',
+                active: _planExpanded,
                 onTap: () => setState(() => _planExpanded = !_planExpanded),
               ),
             ],
@@ -406,7 +411,7 @@ class _DockedRimTrayState extends State<DockedRimTray> {
       PlanStepStatus.completed => VerdorIcon(
         VerdorIconKind.check,
         size: 13,
-        color: t.primary,
+        color: t.done,
       ),
       PlanStepStatus.inProgress => Container(
         width: 8,
@@ -442,13 +447,19 @@ class _DockedRimTrayState extends State<DockedRimTray> {
     required String label,
     required VoidCallback onTap,
     bool highlightAmber = false,
+    bool active = false,
   }) {
+    final (bg, fg) = highlightAmber
+        ? (t.amberSoft, t.amber)
+        : active
+        ? (t.emphasisSoft, t.emphasis)
+        : (t.secondary, t.mutedForeground);
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
         decoration: BoxDecoration(
-          color: highlightAmber ? t.amberSoft : t.secondary,
+          color: bg,
           borderRadius: BorderRadius.circular(MobileRadii.pill),
         ),
         child: Text(
@@ -456,7 +467,7 @@ class _DockedRimTrayState extends State<DockedRimTray> {
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w600,
-            color: highlightAmber ? t.amber : t.mutedForeground,
+            color: fg,
           ),
         ),
       ),

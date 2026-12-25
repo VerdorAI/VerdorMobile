@@ -1,7 +1,7 @@
 /// 扫码与链接接入浮层、局域网直连配对、多机快切与 TOFU 安全指纹变更高危阻断视图。
 ///
-/// 依据 `design/0018`、`design/0047`、`design/0057` 与 `spec/0007`：
-/// - 全面采用纸墨轩无头一体式浮层工艺（[PaperInkTokens] + [MobileRadii]），零底部拖拽横条；
+/// 依据 `design/0018`、`design/0047`、`design/0057`、`design/0083` 与 `spec/0007`：
+/// - 全面采用双配色四态（`design/0083`）无头一体式浮层工艺（[PaperInkTokens] + [MobileRadii]），零底部拖拽横条；
 /// - 扫码与链接入口经 `VerdorMagicLinkParser` 白名单校验，拦截 `verdor://hub/pair` 防误销码；
 /// - 检测到已钉扎设备指纹发生变更时弹出高危阻断视图，清晰对照旧/新指纹并默认建议中止连接。
 library;
@@ -29,7 +29,7 @@ class ScanOrConnectPopover extends ConsumerStatefulWidget {
     this.onOpenHubLogin,
   });
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前双配色四态主题令牌（`design/0083`）。
   final PaperInkTokens tokens;
 
   /// 成功触发直连添加或中继授权后的可选回调。
@@ -43,7 +43,7 @@ class ScanOrConnectPopover extends ConsumerStatefulWidget {
       _ScanOrConnectPopoverState();
 }
 
-/// 添加或配对局域网直连电脑的纸墨轩表单组件。
+/// 添加或配对局域网直连电脑的表单组件。
 ///
 /// 当 [embedded] 为 `false` 时展示独立浮层标题与关闭按钮；为 `true` 时直接嵌入
 /// 上级面板（如 [ScanOrConnectPopover]）内，避免重复页眉。
@@ -56,7 +56,7 @@ class PairDeviceSheet extends StatefulWidget {
     this.embedded = false,
   });
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前双配色四态主题令牌（`design/0083`）。
   final PaperInkTokens tokens;
 
   /// 提交新设备档案回调。
@@ -81,7 +81,7 @@ class DeviceQuickPickerSheet extends StatelessWidget {
     required this.onOpenDevicesTab,
   });
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前双配色四态主题令牌（`design/0083`）。
   final PaperInkTokens tokens;
 
   /// 真实可用的远端电脑列表。
@@ -110,7 +110,7 @@ class DeviceQuickPickerSheet extends StatelessWidget {
               VerdorIcon(
                 VerdorIconKind.laptop,
                 size: 16,
-                color: t.primary,
+                color: t.emphasis,
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -142,14 +142,14 @@ class DeviceQuickPickerSheet extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w600,
-                          color: t.primary,
+                          color: t.emphasis,
                         ),
                       ),
                       const SizedBox(width: 2),
                       VerdorIcon(
                         VerdorIconKind.chevronRight,
                         size: 14,
-                        color: t.primary,
+                        color: t.emphasis,
                       ),
                     ],
                   ),
@@ -211,10 +211,10 @@ class DeviceQuickPickerSheet extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
           decoration: BoxDecoration(
-            color: active ? t.primarySoft : t.card,
+            color: active ? t.emphasisSoft : t.card,
             borderRadius: BorderRadius.circular(MobileRadii.card),
             border: Border.all(
-              color: active ? t.primary.withValues(alpha: 0.35) : t.border,
+              color: active ? t.emphasis.withValues(alpha: 0.35) : t.border,
             ),
           ),
           child: Row(
@@ -240,7 +240,7 @@ class DeviceQuickPickerSheet extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: t.foreground,
+                        color: active ? t.emphasis : t.foreground,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -259,7 +259,7 @@ class DeviceQuickPickerSheet extends StatelessWidget {
                 VerdorIcon(
                   VerdorIconKind.check,
                   size: 16,
-                  color: t.primary,
+                  color: t.emphasis,
                 ),
             ],
           ),
@@ -285,7 +285,7 @@ class TofuMismatchBlockView extends StatelessWidget {
     required this.onTrustNew,
   });
 
-  /// 当前纸墨轩主题令牌。
+  /// 当前双配色四态主题令牌（`design/0083`）。
   final PaperInkTokens tokens;
 
   /// 目标电脑展示名。
@@ -637,7 +637,7 @@ class _ScanOrConnectPopoverState extends ConsumerState<ScanOrConnectPopover> {
                   VerdorIcon(
                     VerdorIconKind.globe,
                     size: 14,
-                    color: t.primary,
+                    color: t.emphasis,
                   ),
                   const SizedBox(width: 6),
                   Text(
@@ -645,7 +645,7 @@ class _ScanOrConnectPopoverState extends ConsumerState<ScanOrConnectPopover> {
                     style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
-                      color: t.primary,
+                      color: t.emphasis,
                     ),
                   ),
                 ],
@@ -679,7 +679,7 @@ class _ScanOrConnectPopoverState extends ConsumerState<ScanOrConnectPopover> {
           style: TextStyle(
             fontSize: 12.5,
             fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-            color: selected ? t.foreground : t.mutedForeground,
+            color: selected ? t.emphasis : t.mutedForeground,
           ),
         ),
       ),
@@ -742,7 +742,7 @@ class _ScanOrConnectPopoverState extends ConsumerState<ScanOrConnectPopover> {
                   VerdorIcon(
                     VerdorIconKind.copy,
                     size: 13,
-                    color: t.primary,
+                    color: t.emphasis,
                   ),
                   const SizedBox(width: 4),
                   Text(
@@ -750,7 +750,7 @@ class _ScanOrConnectPopoverState extends ConsumerState<ScanOrConnectPopover> {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: t.primary,
+                      color: t.emphasis,
                     ),
                   ),
                 ],
@@ -887,7 +887,7 @@ class _PairDeviceSheetState extends State<PairDeviceSheet> {
                 VerdorIcon(
                   VerdorIconKind.server,
                   size: 16,
-                  color: t.primary,
+                  color: t.emphasis,
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -1074,7 +1074,7 @@ class _PaperInkInputRowState extends State<_PaperInkInputRow> {
                   style: TextStyle(fontSize: 13.5, color: t.foreground),
                   cursorColor: t.primary,
                   backgroundCursorColor: t.border,
-                  selectionColor: t.primarySoft,
+                  selectionColor: t.emphasisSoft,
                 ),
               ],
             ),
