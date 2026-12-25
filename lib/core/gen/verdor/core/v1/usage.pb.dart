@@ -369,6 +369,7 @@ class ProviderQuotaSnapshot extends $pb.GeneratedMessage {
     $core.String? accountId,
     $core.String? accountLabel,
     $core.bool? isDefaultAccount,
+    $core.String? accountIdentityHash,
   }) {
     final result = ProviderQuotaSnapshot._();
     if (providerId != null) result.providerId = providerId;
@@ -395,6 +396,8 @@ class ProviderQuotaSnapshot extends $pb.GeneratedMessage {
     if (accountId != null) result.accountId = accountId;
     if (accountLabel != null) result.accountLabel = accountLabel;
     if (isDefaultAccount != null) result.isDefaultAccount = isDefaultAccount;
+    if (accountIdentityHash != null)
+      result.accountIdentityHash = accountIdentityHash;
     return result;
   }
 
@@ -443,6 +446,7 @@ class ProviderQuotaSnapshot extends $pb.GeneratedMessage {
     ..aOS(21, _omitFieldNames ? '' : 'accountId')
     ..aOS(22, _omitFieldNames ? '' : 'accountLabel')
     ..aOB(23, _omitFieldNames ? '' : 'isDefaultAccount')
+    ..aOS(24, _omitFieldNames ? '' : 'accountIdentityHash')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -674,6 +678,16 @@ class ProviderQuotaSnapshot extends $pb.GeneratedMessage {
   $core.bool hasIsDefaultAccount() => $_has(22);
   @$pb.TagNumber(23)
   void clearIsDefaultAccount() => $_clearField(23);
+
+  /// Pre-redaction anonymous subject hash: SHA256("verdor-quota-subject-v1:" + provider_id + ":" + normalized_raw_identity)[:16] hex.
+  @$pb.TagNumber(24)
+  $core.String get accountIdentityHash => $_getSZ(23);
+  @$pb.TagNumber(24)
+  set accountIdentityHash($core.String value) => $_setString(23, value);
+  @$pb.TagNumber(24)
+  $core.bool hasAccountIdentityHash() => $_has(23);
+  @$pb.TagNumber(24)
+  void clearAccountIdentityHash() => $_clearField(24);
 }
 
 /// UsageDailyBucket aggregates local token and estimated cost totals for one calendar day.

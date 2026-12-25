@@ -22,15 +22,22 @@ const UsageTimeRange$json = {
     {'1': 'USAGE_TIME_RANGE_UNSPECIFIED', '2': 0},
     {'1': 'USAGE_TIME_RANGE_7D', '2': 1},
     {'1': 'USAGE_TIME_RANGE_30D', '2': 2},
-    {'1': 'USAGE_TIME_RANGE_ALL', '2': 3},
+    {'1': 'USAGE_TIME_RANGE_TODAY', '2': 4},
+    {'1': 'USAGE_TIME_RANGE_YESTERDAY', '2': 5},
+    {'1': 'USAGE_TIME_RANGE_24H', '2': 6},
   ],
+  '4': [
+    {'1': 3, '2': 3},
+  ],
+  '5': ['USAGE_TIME_RANGE_ALL'],
 };
 
 /// Descriptor for `UsageTimeRange`. Decode as a `google.protobuf.EnumDescriptorProto`.
 final $typed_data.Uint8List usageTimeRangeDescriptor = $convert.base64Decode(
     'Cg5Vc2FnZVRpbWVSYW5nZRIgChxVU0FHRV9USU1FX1JBTkdFX1VOU1BFQ0lGSUVEEAASFwoTVV'
-    'NBR0VfVElNRV9SQU5HRV83RBABEhgKFFVTQUdFX1RJTUVfUkFOR0VfMzBEEAISGAoUVVNBR0Vf'
-    'VElNRV9SQU5HRV9BTEwQAw==');
+    'NBR0VfVElNRV9SQU5HRV83RBABEhgKFFVTQUdFX1RJTUVfUkFOR0VfMzBEEAISGgoWVVNBR0Vf'
+    'VElNRV9SQU5HRV9UT0RBWRAEEh4KGlVTQUdFX1RJTUVfUkFOR0VfWUVTVEVSREFZEAUSGAoUVV'
+    'NBR0VfVElNRV9SQU5HRV8yNEgQBiIECAMQAyoUVVNBR0VfVElNRV9SQU5HRV9BTEw=');
 
 @$core.Deprecated('Use quotaSupportKindDescriptor instead')
 const QuotaSupportKind$json = {
@@ -280,6 +287,13 @@ const ProviderQuotaSnapshot$json = {
       '5': 8,
       '10': 'isDefaultAccount'
     },
+    {
+      '1': 'account_identity_hash',
+      '3': 24,
+      '4': 1,
+      '5': 9,
+      '10': 'accountIdentityHash'
+    },
   ],
   '8': [
     {'1': '_windows_complete'},
@@ -308,7 +322,8 @@ final $typed_data.Uint8List providerQuotaSnapshotDescriptor = $convert.base64Dec
     '9uQ291bnQSLgoQd2luZG93c19jb21wbGV0ZRgUIAEoCEgAUg93aW5kb3dzQ29tcGxldGWIAQES'
     'HQoKYWNjb3VudF9pZBgVIAEoCVIJYWNjb3VudElkEiMKDWFjY291bnRfbGFiZWwYFiABKAlSDG'
     'FjY291bnRMYWJlbBIsChJpc19kZWZhdWx0X2FjY291bnQYFyABKAhSEGlzRGVmYXVsdEFjY291'
-    'bnRCEwoRX3dpbmRvd3NfY29tcGxldGU=');
+    'bnQSMgoVYWNjb3VudF9pZGVudGl0eV9oYXNoGBggASgJUhNhY2NvdW50SWRlbnRpdHlIYXNoQh'
+    'MKEV93aW5kb3dzX2NvbXBsZXRl');
 
 @$core.Deprecated('Use usageDailyBucketDescriptor instead')
 const UsageDailyBucket$json = {

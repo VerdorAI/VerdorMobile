@@ -14,7 +14,7 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
-/// UsageTimeRange selects the local SQLite ledger aggregation window.
+/// UsageTimeRange selects the bounded local SQLite ledger aggregation window (unbounded full-table ALL is retired).
 class UsageTimeRange extends $pb.ProtobufEnum {
   static const UsageTimeRange USAGE_TIME_RANGE_UNSPECIFIED =
       UsageTimeRange._(0, _omitEnumNames ? '' : 'USAGE_TIME_RANGE_UNSPECIFIED');
@@ -22,18 +22,24 @@ class UsageTimeRange extends $pb.ProtobufEnum {
       UsageTimeRange._(1, _omitEnumNames ? '' : 'USAGE_TIME_RANGE_7D');
   static const UsageTimeRange USAGE_TIME_RANGE_30D =
       UsageTimeRange._(2, _omitEnumNames ? '' : 'USAGE_TIME_RANGE_30D');
-  static const UsageTimeRange USAGE_TIME_RANGE_ALL =
-      UsageTimeRange._(3, _omitEnumNames ? '' : 'USAGE_TIME_RANGE_ALL');
+  static const UsageTimeRange USAGE_TIME_RANGE_TODAY =
+      UsageTimeRange._(4, _omitEnumNames ? '' : 'USAGE_TIME_RANGE_TODAY');
+  static const UsageTimeRange USAGE_TIME_RANGE_YESTERDAY =
+      UsageTimeRange._(5, _omitEnumNames ? '' : 'USAGE_TIME_RANGE_YESTERDAY');
+  static const UsageTimeRange USAGE_TIME_RANGE_24H =
+      UsageTimeRange._(6, _omitEnumNames ? '' : 'USAGE_TIME_RANGE_24H');
 
   static const $core.List<UsageTimeRange> values = <UsageTimeRange>[
     USAGE_TIME_RANGE_UNSPECIFIED,
     USAGE_TIME_RANGE_7D,
     USAGE_TIME_RANGE_30D,
-    USAGE_TIME_RANGE_ALL,
+    USAGE_TIME_RANGE_TODAY,
+    USAGE_TIME_RANGE_YESTERDAY,
+    USAGE_TIME_RANGE_24H,
   ];
 
   static final $core.List<UsageTimeRange?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 3);
+      $pb.ProtobufEnum.$_initByValueList(values, 6);
   static UsageTimeRange? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
