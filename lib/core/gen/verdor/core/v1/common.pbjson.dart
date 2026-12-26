@@ -924,3 +924,44 @@ final $typed_data.Uint8List streamRecoveryInfoDescriptor = $convert.base64Decode
     'CgpsYXRlc3Rfc2VxGAMgASgEUglsYXRlc3RTZXESJwoPcmVwbGF5X2NvbXBsZXRlGAQgASgIUg'
     '5yZXBsYXlDb21wbGV0ZRIrChFzbmFwc2hvdF9yZXF1aXJlZBgFIAEoCFIQc25hcHNob3RSZXF1'
     'aXJlZA==');
+
+@$core.Deprecated('Use marketplaceLiveMetricsDescriptor instead')
+const MarketplaceLiveMetrics$json = {
+  '1': 'MarketplaceLiveMetrics',
+  '2': [
+    {'1': 'active_plugins', '3': 1, '4': 1, '5': 13, '10': 'activePlugins'},
+    {'1': 'active_mcps', '3': 2, '4': 1, '5': 13, '10': 'activeMcps'},
+    {'1': 'active_skills', '3': 3, '4': 1, '5': 13, '10': 'activeSkills'},
+    {'1': 'active_markets', '3': 4, '4': 1, '5': 13, '10': 'activeMarkets'},
+    {
+      '1': 'pending_approvals',
+      '3': 5,
+      '4': 1,
+      '5': 13,
+      '10': 'pendingApprovals'
+    },
+    {
+      '1': 'suppressed_duplicates',
+      '3': 6,
+      '4': 1,
+      '5': 13,
+      '10': 'suppressedDuplicates'
+    },
+    {
+      '1': 'last_scanned_unix_ms',
+      '3': 7,
+      '4': 1,
+      '5': 3,
+      '10': 'lastScannedUnixMs'
+    },
+  ],
+};
+
+/// Descriptor for `MarketplaceLiveMetrics`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List marketplaceLiveMetricsDescriptor = $convert.base64Decode(
+    'ChZNYXJrZXRwbGFjZUxpdmVNZXRyaWNzEiUKDmFjdGl2ZV9wbHVnaW5zGAEgASgNUg1hY3Rpdm'
+    'VQbHVnaW5zEh8KC2FjdGl2ZV9tY3BzGAIgASgNUgphY3RpdmVNY3BzEiMKDWFjdGl2ZV9za2ls'
+    'bHMYAyABKA1SDGFjdGl2ZVNraWxscxIlCg5hY3RpdmVfbWFya2V0cxgEIAEoDVINYWN0aXZlTW'
+    'Fya2V0cxIrChFwZW5kaW5nX2FwcHJvdmFscxgFIAEoDVIQcGVuZGluZ0FwcHJvdmFscxIzChVz'
+    'dXBwcmVzc2VkX2R1cGxpY2F0ZXMYBiABKA1SFHN1cHByZXNzZWREdXBsaWNhdGVzEi8KFGxhc3'
+    'Rfc2Nhbm5lZF91bml4X21zGAcgASgDUhFsYXN0U2Nhbm5lZFVuaXhNcw==');

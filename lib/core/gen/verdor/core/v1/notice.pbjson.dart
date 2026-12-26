@@ -733,7 +733,28 @@ const PluginStateChangedNotice$json = {
     {'1': 'reason', '3': 6, '4': 1, '5': 9, '10': 'reason'},
     {'1': 'manifest_hash', '3': 7, '4': 1, '5': 9, '10': 'manifestHash'},
     {'1': 'grant_revision', '3': 8, '4': 1, '5': 4, '10': 'grantRevision'},
+    {'1': 'severity', '3': 9, '4': 1, '5': 9, '10': 'severity'},
+    {'1': 'error_reason', '3': 10, '4': 1, '5': 9, '10': 'errorReason'},
+    {
+      '1': 'error_metadata',
+      '3': 11,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginStateChangedNotice.ErrorMetadataEntry',
+      '10': 'errorMetadata'
+    },
   ],
+  '3': [PluginStateChangedNotice_ErrorMetadataEntry$json],
+};
+
+@$core.Deprecated('Use pluginStateChangedNoticeDescriptor instead')
+const PluginStateChangedNotice_ErrorMetadataEntry$json = {
+  '1': 'ErrorMetadataEntry',
+  '2': [
+    {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
+    {'1': 'value', '3': 2, '4': 1, '5': 9, '10': 'value'},
+  ],
+  '7': {'7': true},
 };
 
 /// Descriptor for `PluginStateChangedNotice`. Decode as a `google.protobuf.DescriptorProto`.
@@ -743,7 +764,11 @@ final $typed_data.Uint8List pluginStateChangedNoticeDescriptor = $convert.base64
     'LnZlcmRvci5jb3JlLnYxLlBsdWdpbkxpZmVjeWNsZVN0YXRlUgVzdGF0ZRIYCgd0cnVzdGVkGA'
     'QgASgIUgd0cnVzdGVkEhgKB2VuYWJsZWQYBSABKAhSB2VuYWJsZWQSFgoGcmVhc29uGAYgASgJ'
     'UgZyZWFzb24SIwoNbWFuaWZlc3RfaGFzaBgHIAEoCVIMbWFuaWZlc3RIYXNoEiUKDmdyYW50X3'
-    'JldmlzaW9uGAggASgEUg1ncmFudFJldmlzaW9u');
+    'JldmlzaW9uGAggASgEUg1ncmFudFJldmlzaW9uEhoKCHNldmVyaXR5GAkgASgJUghzZXZlcml0'
+    'eRIhCgxlcnJvcl9yZWFzb24YCiABKAlSC2Vycm9yUmVhc29uEmIKDmVycm9yX21ldGFkYXRhGA'
+    'sgAygLMjsudmVyZG9yLmNvcmUudjEuUGx1Z2luU3RhdGVDaGFuZ2VkTm90aWNlLkVycm9yTWV0'
+    'YWRhdGFFbnRyeVINZXJyb3JNZXRhZGF0YRpAChJFcnJvck1ldGFkYXRhRW50cnkSEAoDa2V5GA'
+    'EgASgJUgNrZXkSFAoFdmFsdWUYAiABKAlSBXZhbHVlOgI4AQ==');
 
 @$core.Deprecated('Use pluginActionApprovalNoticeDescriptor instead')
 const PluginActionApprovalNotice$json = {

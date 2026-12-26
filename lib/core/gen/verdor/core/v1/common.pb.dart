@@ -1751,6 +1751,145 @@ class StreamRecoveryInfo extends $pb.GeneratedMessage {
   void clearSnapshotRequired() => $_clearField(5);
 }
 
+/// MarketplaceLiveMetrics summarizes currently effective capabilities, pending approvals,
+/// and deduplicated shadows for Settings -> Marketplace and immediate rescan results (design/0087).
+class MarketplaceLiveMetrics extends $pb.GeneratedMessage {
+  factory MarketplaceLiveMetrics({
+    $core.int? activePlugins,
+    $core.int? activeMcps,
+    $core.int? activeSkills,
+    $core.int? activeMarkets,
+    $core.int? pendingApprovals,
+    $core.int? suppressedDuplicates,
+    $fixnum.Int64? lastScannedUnixMs,
+  }) {
+    final result = MarketplaceLiveMetrics._();
+    if (activePlugins != null) result.activePlugins = activePlugins;
+    if (activeMcps != null) result.activeMcps = activeMcps;
+    if (activeSkills != null) result.activeSkills = activeSkills;
+    if (activeMarkets != null) result.activeMarkets = activeMarkets;
+    if (pendingApprovals != null) result.pendingApprovals = pendingApprovals;
+    if (suppressedDuplicates != null)
+      result.suppressedDuplicates = suppressedDuplicates;
+    if (lastScannedUnixMs != null) result.lastScannedUnixMs = lastScannedUnixMs;
+    return result;
+  }
+
+  MarketplaceLiveMetrics._();
+
+  factory MarketplaceLiveMetrics.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketplaceLiveMetrics()..mergeFromBuffer(data, registry);
+  factory MarketplaceLiveMetrics.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketplaceLiveMetrics()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MarketplaceLiveMetrics',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: MarketplaceLiveMetrics.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'activePlugins',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'activeMcps', fieldType: $pb.PbFieldType.OU3)
+    ..aI(3, _omitFieldNames ? '' : 'activeSkills',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'activeMarkets',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'pendingApprovals',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(6, _omitFieldNames ? '' : 'suppressedDuplicates',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aInt64(7, _omitFieldNames ? '' : 'lastScannedUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketplaceLiveMetrics clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketplaceLiveMetrics copyWith(
+          void Function(MarketplaceLiveMetrics) updates) =>
+      super.copyWith((message) => updates(message as MarketplaceLiveMetrics))
+          as MarketplaceLiveMetrics;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use MarketplaceLiveMetrics() / MarketplaceLiveMetrics.new instead')
+  static MarketplaceLiveMetrics create() => MarketplaceLiveMetrics._();
+  static $pb.GeneratedMessage $_createMessage() => MarketplaceLiveMetrics._();
+  @$core.override
+  MarketplaceLiveMetrics createEmptyInstance() => MarketplaceLiveMetrics._();
+  @$core.pragma('dart2js:noInline')
+  static MarketplaceLiveMetrics getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MarketplaceLiveMetrics>(
+          MarketplaceLiveMetrics.$_createMessage);
+  static MarketplaceLiveMetrics? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get activePlugins => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set activePlugins($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasActivePlugins() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearActivePlugins() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get activeMcps => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set activeMcps($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasActiveMcps() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearActiveMcps() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get activeSkills => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set activeSkills($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasActiveSkills() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearActiveSkills() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get activeMarkets => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set activeMarkets($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasActiveMarkets() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearActiveMarkets() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get pendingApprovals => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set pendingApprovals($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasPendingApprovals() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearPendingApprovals() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get suppressedDuplicates => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set suppressedDuplicates($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasSuppressedDuplicates() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearSuppressedDuplicates() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get lastScannedUnixMs => $_getI64(6);
+  @$pb.TagNumber(7)
+  set lastScannedUnixMs($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasLastScannedUnixMs() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearLastScannedUnixMs() => $_clearField(7);
+}
+
 const $core.bool _omitFieldNames =
     $core.bool.fromEnvironment('protobuf.omit_field_names');
 const $core.bool _omitMessageNames =

@@ -447,6 +447,368 @@ final $typed_data.Uint8List directAdvertiseAddrsDescriptor =
     $convert.base64Decode(
         'ChREaXJlY3RBZHZlcnRpc2VBZGRycxIUCgVhZGRycxgBIAMoCVIFYWRkcnM=');
 
+@$core.Deprecated('Use customDiscoveryDirsDescriptor instead')
+const CustomDiscoveryDirs$json = {
+  '1': 'CustomDiscoveryDirs',
+  '2': [
+    {'1': 'dirs', '3': 1, '4': 3, '5': 9, '10': 'dirs'},
+  ],
+};
+
+/// Descriptor for `CustomDiscoveryDirs`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List customDiscoveryDirsDescriptor = $convert
+    .base64Decode('ChNDdXN0b21EaXNjb3ZlcnlEaXJzEhIKBGRpcnMYASADKAlSBGRpcnM=');
+
+@$core.Deprecated('Use localMarketProvidersSummaryDescriptor instead')
+const LocalMarketProvidersSummary$json = {
+  '1': 'LocalMarketProvidersSummary',
+  '2': [
+    {'1': 'claude_code', '3': 1, '4': 1, '5': 8, '10': 'claudeCode'},
+    {'1': 'codex', '3': 2, '4': 1, '5': 8, '10': 'codex'},
+  ],
+};
+
+/// Descriptor for `LocalMarketProvidersSummary`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List localMarketProvidersSummaryDescriptor =
+    $convert.base64Decode(
+        'ChtMb2NhbE1hcmtldFByb3ZpZGVyc1N1bW1hcnkSHwoLY2xhdWRlX2NvZGUYASABKAhSCmNsYX'
+        'VkZUNvZGUSFAoFY29kZXgYAiABKAhSBWNvZGV4');
+
+@$core.Deprecated('Use localMarketProvidersPatchDescriptor instead')
+const LocalMarketProvidersPatch$json = {
+  '1': 'LocalMarketProvidersPatch',
+  '2': [
+    {
+      '1': 'claude_code',
+      '3': 1,
+      '4': 1,
+      '5': 8,
+      '9': 0,
+      '10': 'claudeCode',
+      '17': true
+    },
+    {'1': 'codex', '3': 2, '4': 1, '5': 8, '9': 1, '10': 'codex', '17': true},
+  ],
+  '8': [
+    {'1': '_claude_code'},
+    {'1': '_codex'},
+  ],
+};
+
+/// Descriptor for `LocalMarketProvidersPatch`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List localMarketProvidersPatchDescriptor = $convert.base64Decode(
+    'ChlMb2NhbE1hcmtldFByb3ZpZGVyc1BhdGNoEiQKC2NsYXVkZV9jb2RlGAEgASgISABSCmNsYX'
+    'VkZUNvZGWIAQESGQoFY29kZXgYAiABKAhIAVIFY29kZXiIAQFCDgoMX2NsYXVkZV9jb2RlQggK'
+    'Bl9jb2RleA==');
+
+@$core.Deprecated('Use ecosystemDiscoveryFlagsDescriptor instead')
+const EcosystemDiscoveryFlags$json = {
+  '1': 'EcosystemDiscoveryFlags',
+  '2': [
+    {'1': 'enabled', '3': 1, '4': 1, '5': 8, '10': 'enabled'},
+    {'1': 'skills', '3': 2, '4': 1, '5': 8, '10': 'skills'},
+    {'1': 'plugins', '3': 3, '4': 1, '5': 8, '10': 'plugins'},
+    {'1': 'mcp', '3': 4, '4': 1, '5': 8, '10': 'mcp'},
+  ],
+};
+
+/// Descriptor for `EcosystemDiscoveryFlags`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List ecosystemDiscoveryFlagsDescriptor = $convert.base64Decode(
+    'ChdFY29zeXN0ZW1EaXNjb3ZlcnlGbGFncxIYCgdlbmFibGVkGAEgASgIUgdlbmFibGVkEhYKBn'
+    'NraWxscxgCIAEoCFIGc2tpbGxzEhgKB3BsdWdpbnMYAyABKAhSB3BsdWdpbnMSEAoDbWNwGAQg'
+    'ASgIUgNtY3A=');
+
+@$core.Deprecated('Use ecosystemDiscoveryFlagsPatchDescriptor instead')
+const EcosystemDiscoveryFlagsPatch$json = {
+  '1': 'EcosystemDiscoveryFlagsPatch',
+  '2': [
+    {
+      '1': 'enabled',
+      '3': 1,
+      '4': 1,
+      '5': 8,
+      '9': 0,
+      '10': 'enabled',
+      '17': true
+    },
+    {'1': 'skills', '3': 2, '4': 1, '5': 8, '9': 1, '10': 'skills', '17': true},
+    {
+      '1': 'plugins',
+      '3': 3,
+      '4': 1,
+      '5': 8,
+      '9': 2,
+      '10': 'plugins',
+      '17': true
+    },
+    {'1': 'mcp', '3': 4, '4': 1, '5': 8, '9': 3, '10': 'mcp', '17': true},
+  ],
+  '8': [
+    {'1': '_enabled'},
+    {'1': '_skills'},
+    {'1': '_plugins'},
+    {'1': '_mcp'},
+  ],
+};
+
+/// Descriptor for `EcosystemDiscoveryFlagsPatch`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List ecosystemDiscoveryFlagsPatchDescriptor = $convert.base64Decode(
+    'ChxFY29zeXN0ZW1EaXNjb3ZlcnlGbGFnc1BhdGNoEh0KB2VuYWJsZWQYASABKAhIAFIHZW5hYm'
+    'xlZIgBARIbCgZza2lsbHMYAiABKAhIAVIGc2tpbGxziAEBEh0KB3BsdWdpbnMYAyABKAhIAlIH'
+    'cGx1Z2luc4gBARIVCgNtY3AYBCABKAhIA1IDbWNwiAEBQgoKCF9lbmFibGVkQgkKB19za2lsbH'
+    'NCCgoIX3BsdWdpbnNCBgoEX21jcA==');
+
+@$core.Deprecated('Use marketplaceSettingsSummaryDescriptor instead')
+const MarketplaceSettingsSummary$json = {
+  '1': 'MarketplaceSettingsSummary',
+  '2': [
+    {'1': 'plugins_enabled', '3': 1, '4': 1, '5': 8, '10': 'pluginsEnabled'},
+    {'1': 'auto_use_global', '3': 2, '4': 1, '5': 8, '10': 'autoUseGlobal'},
+    {
+      '1': 'discovery_trust_mode',
+      '3': 3,
+      '4': 1,
+      '5': 9,
+      '10': 'discoveryTrustMode'
+    },
+    {
+      '1': 'auto_discover_workspace',
+      '3': 4,
+      '4': 1,
+      '5': 8,
+      '10': 'autoDiscoverWorkspace'
+    },
+    {
+      '1': 'builtin_market_enabled',
+      '3': 5,
+      '4': 1,
+      '5': 8,
+      '10': 'builtinMarketEnabled'
+    },
+    {
+      '1': 'auto_local_markets',
+      '3': 6,
+      '4': 1,
+      '5': 8,
+      '10': 'autoLocalMarkets'
+    },
+    {
+      '1': 'local_market_providers',
+      '3': 7,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.LocalMarketProvidersSummary',
+      '10': 'localMarketProviders'
+    },
+    {
+      '1': 'auto_check_updates',
+      '3': 8,
+      '4': 1,
+      '5': 8,
+      '10': 'autoCheckUpdates'
+    },
+    {
+      '1': 'agents_ecosystem',
+      '3': 9,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.EcosystemDiscoveryFlags',
+      '10': 'agentsEcosystem'
+    },
+    {
+      '1': 'claude_ecosystem',
+      '3': 10,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.EcosystemDiscoveryFlags',
+      '10': 'claudeEcosystem'
+    },
+    {
+      '1': 'codex_ecosystem',
+      '3': 11,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.EcosystemDiscoveryFlags',
+      '10': 'codexEcosystem'
+    },
+    {
+      '1': 'custom_discovery_dirs',
+      '3': 12,
+      '4': 3,
+      '5': 9,
+      '10': 'customDiscoveryDirs'
+    },
+    {
+      '1': 'live_metrics',
+      '3': 13,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.MarketplaceLiveMetrics',
+      '10': 'liveMetrics'
+    },
+  ],
+};
+
+/// Descriptor for `MarketplaceSettingsSummary`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List marketplaceSettingsSummaryDescriptor = $convert.base64Decode(
+    'ChpNYXJrZXRwbGFjZVNldHRpbmdzU3VtbWFyeRInCg9wbHVnaW5zX2VuYWJsZWQYASABKAhSDn'
+    'BsdWdpbnNFbmFibGVkEiYKD2F1dG9fdXNlX2dsb2JhbBgCIAEoCFINYXV0b1VzZUdsb2JhbBIw'
+    'ChRkaXNjb3ZlcnlfdHJ1c3RfbW9kZRgDIAEoCVISZGlzY292ZXJ5VHJ1c3RNb2RlEjYKF2F1dG'
+    '9fZGlzY292ZXJfd29ya3NwYWNlGAQgASgIUhVhdXRvRGlzY292ZXJXb3Jrc3BhY2USNAoWYnVp'
+    'bHRpbl9tYXJrZXRfZW5hYmxlZBgFIAEoCFIUYnVpbHRpbk1hcmtldEVuYWJsZWQSLAoSYXV0b1'
+    '9sb2NhbF9tYXJrZXRzGAYgASgIUhBhdXRvTG9jYWxNYXJrZXRzEmEKFmxvY2FsX21hcmtldF9w'
+    'cm92aWRlcnMYByABKAsyKy52ZXJkb3IuY29yZS52MS5Mb2NhbE1hcmtldFByb3ZpZGVyc1N1bW'
+    '1hcnlSFGxvY2FsTWFya2V0UHJvdmlkZXJzEiwKEmF1dG9fY2hlY2tfdXBkYXRlcxgIIAEoCFIQ'
+    'YXV0b0NoZWNrVXBkYXRlcxJSChBhZ2VudHNfZWNvc3lzdGVtGAkgASgLMicudmVyZG9yLmNvcm'
+    'UudjEuRWNvc3lzdGVtRGlzY292ZXJ5RmxhZ3NSD2FnZW50c0Vjb3N5c3RlbRJSChBjbGF1ZGVf'
+    'ZWNvc3lzdGVtGAogASgLMicudmVyZG9yLmNvcmUudjEuRWNvc3lzdGVtRGlzY292ZXJ5RmxhZ3'
+    'NSD2NsYXVkZUVjb3N5c3RlbRJQCg9jb2RleF9lY29zeXN0ZW0YCyABKAsyJy52ZXJkb3IuY29y'
+    'ZS52MS5FY29zeXN0ZW1EaXNjb3ZlcnlGbGFnc1IOY29kZXhFY29zeXN0ZW0SMgoVY3VzdG9tX2'
+    'Rpc2NvdmVyeV9kaXJzGAwgAygJUhNjdXN0b21EaXNjb3ZlcnlEaXJzEkkKDGxpdmVfbWV0cmlj'
+    'cxgNIAEoCzImLnZlcmRvci5jb3JlLnYxLk1hcmtldHBsYWNlTGl2ZU1ldHJpY3NSC2xpdmVNZX'
+    'RyaWNz');
+
+@$core.Deprecated('Use marketplaceSettingsPatchDescriptor instead')
+const MarketplaceSettingsPatch$json = {
+  '1': 'MarketplaceSettingsPatch',
+  '2': [
+    {
+      '1': 'plugins_enabled',
+      '3': 1,
+      '4': 1,
+      '5': 8,
+      '9': 0,
+      '10': 'pluginsEnabled',
+      '17': true
+    },
+    {
+      '1': 'auto_use_global',
+      '3': 2,
+      '4': 1,
+      '5': 8,
+      '9': 1,
+      '10': 'autoUseGlobal',
+      '17': true
+    },
+    {
+      '1': 'discovery_trust_mode',
+      '3': 3,
+      '4': 1,
+      '5': 9,
+      '9': 2,
+      '10': 'discoveryTrustMode',
+      '17': true
+    },
+    {
+      '1': 'auto_discover_workspace',
+      '3': 4,
+      '4': 1,
+      '5': 8,
+      '9': 3,
+      '10': 'autoDiscoverWorkspace',
+      '17': true
+    },
+    {
+      '1': 'builtin_market_enabled',
+      '3': 5,
+      '4': 1,
+      '5': 8,
+      '9': 4,
+      '10': 'builtinMarketEnabled',
+      '17': true
+    },
+    {
+      '1': 'auto_local_markets',
+      '3': 6,
+      '4': 1,
+      '5': 8,
+      '9': 5,
+      '10': 'autoLocalMarkets',
+      '17': true
+    },
+    {
+      '1': 'local_market_providers',
+      '3': 7,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.LocalMarketProvidersPatch',
+      '10': 'localMarketProviders'
+    },
+    {
+      '1': 'auto_check_updates',
+      '3': 8,
+      '4': 1,
+      '5': 8,
+      '9': 6,
+      '10': 'autoCheckUpdates',
+      '17': true
+    },
+    {
+      '1': 'agents_ecosystem',
+      '3': 9,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.EcosystemDiscoveryFlagsPatch',
+      '10': 'agentsEcosystem'
+    },
+    {
+      '1': 'claude_ecosystem',
+      '3': 10,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.EcosystemDiscoveryFlagsPatch',
+      '10': 'claudeEcosystem'
+    },
+    {
+      '1': 'codex_ecosystem',
+      '3': 11,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.EcosystemDiscoveryFlagsPatch',
+      '10': 'codexEcosystem'
+    },
+    {
+      '1': 'custom_discovery_dirs',
+      '3': 12,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.CustomDiscoveryDirs',
+      '10': 'customDiscoveryDirs'
+    },
+  ],
+  '8': [
+    {'1': '_plugins_enabled'},
+    {'1': '_auto_use_global'},
+    {'1': '_discovery_trust_mode'},
+    {'1': '_auto_discover_workspace'},
+    {'1': '_builtin_market_enabled'},
+    {'1': '_auto_local_markets'},
+    {'1': '_auto_check_updates'},
+  ],
+};
+
+/// Descriptor for `MarketplaceSettingsPatch`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List marketplaceSettingsPatchDescriptor = $convert.base64Decode(
+    'ChhNYXJrZXRwbGFjZVNldHRpbmdzUGF0Y2gSLAoPcGx1Z2luc19lbmFibGVkGAEgASgISABSDn'
+    'BsdWdpbnNFbmFibGVkiAEBEisKD2F1dG9fdXNlX2dsb2JhbBgCIAEoCEgBUg1hdXRvVXNlR2xv'
+    'YmFsiAEBEjUKFGRpc2NvdmVyeV90cnVzdF9tb2RlGAMgASgJSAJSEmRpc2NvdmVyeVRydXN0TW'
+    '9kZYgBARI7ChdhdXRvX2Rpc2NvdmVyX3dvcmtzcGFjZRgEIAEoCEgDUhVhdXRvRGlzY292ZXJX'
+    'b3Jrc3BhY2WIAQESOQoWYnVpbHRpbl9tYXJrZXRfZW5hYmxlZBgFIAEoCEgEUhRidWlsdGluTW'
+    'Fya2V0RW5hYmxlZIgBARIxChJhdXRvX2xvY2FsX21hcmtldHMYBiABKAhIBVIQYXV0b0xvY2Fs'
+    'TWFya2V0c4gBARJfChZsb2NhbF9tYXJrZXRfcHJvdmlkZXJzGAcgASgLMikudmVyZG9yLmNvcm'
+    'UudjEuTG9jYWxNYXJrZXRQcm92aWRlcnNQYXRjaFIUbG9jYWxNYXJrZXRQcm92aWRlcnMSMQoS'
+    'YXV0b19jaGVja191cGRhdGVzGAggASgISAZSEGF1dG9DaGVja1VwZGF0ZXOIAQESVwoQYWdlbn'
+    'RzX2Vjb3N5c3RlbRgJIAEoCzIsLnZlcmRvci5jb3JlLnYxLkVjb3N5c3RlbURpc2NvdmVyeUZs'
+    'YWdzUGF0Y2hSD2FnZW50c0Vjb3N5c3RlbRJXChBjbGF1ZGVfZWNvc3lzdGVtGAogASgLMiwudm'
+    'VyZG9yLmNvcmUudjEuRWNvc3lzdGVtRGlzY292ZXJ5RmxhZ3NQYXRjaFIPY2xhdWRlRWNvc3lz'
+    'dGVtElUKD2NvZGV4X2Vjb3N5c3RlbRgLIAEoCzIsLnZlcmRvci5jb3JlLnYxLkVjb3N5c3RlbU'
+    'Rpc2NvdmVyeUZsYWdzUGF0Y2hSDmNvZGV4RWNvc3lzdGVtElcKFWN1c3RvbV9kaXNjb3Zlcnlf'
+    'ZGlycxgMIAEoCzIjLnZlcmRvci5jb3JlLnYxLkN1c3RvbURpc2NvdmVyeURpcnNSE2N1c3RvbU'
+    'Rpc2NvdmVyeURpcnNCEgoQX3BsdWdpbnNfZW5hYmxlZEISChBfYXV0b191c2VfZ2xvYmFsQhcK'
+    'FV9kaXNjb3ZlcnlfdHJ1c3RfbW9kZUIaChhfYXV0b19kaXNjb3Zlcl93b3Jrc3BhY2VCGQoXX2'
+    'J1aWx0aW5fbWFya2V0X2VuYWJsZWRCFQoTX2F1dG9fbG9jYWxfbWFya2V0c0IVChNfYXV0b19j'
+    'aGVja191cGRhdGVz');
+
 @$core.Deprecated('Use getConfigSummaryRequestDescriptor instead')
 const GetConfigSummaryRequest$json = {
   '1': 'GetConfigSummaryRequest',
@@ -751,6 +1113,14 @@ const GetConfigSummaryResponse$json = {
       '5': 9,
       '10': 'directEffectiveListenAddr'
     },
+    {
+      '1': 'marketplace',
+      '3': 47,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.MarketplaceSettingsSummary',
+      '10': 'marketplace'
+    },
   ],
   '8': [
     {'1': '_browser_use_enabled'},
@@ -815,11 +1185,12 @@ final $typed_data.Uint8List getConfigSummaryResponseDescriptor = $convert.base64
     'GWRpcmVjdF9sYW5fYmVhY29uX2VuYWJsZWQYLCABKAhSFmRpcmVjdExhbkJlYWNvbkVuYWJsZW'
     'QSNAoWZGlyZWN0X2FkdmVydGlzZV9hZGRycxgtIAMoCVIUZGlyZWN0QWR2ZXJ0aXNlQWRkcnMS'
     'PwocZGlyZWN0X2VmZmVjdGl2ZV9saXN0ZW5fYWRkchguIAEoCVIZZGlyZWN0RWZmZWN0aXZlTG'
-    'lzdGVuQWRkckIWChRfYnJvd3Nlcl91c2VfZW5hYmxlZEIZChdfZW5hYmxlX2Z1bGxfY2RwX2Fj'
-    'Y2Vzc0IXChVfY29tcHV0ZXJfdXNlX2VuYWJsZWRCHgocX2NvbXB1dGVyX3VzZV9pbWFnZXNfZW'
-    '5hYmxlZEIVChNfYXV0b21hdGlvbl9lbmFibGVkQh0KG19hdXRvbWF0aW9uX3dlYmhvb2tfZW5h'
-    'YmxlZEIhCh9fYXV0b21hdGlvbl93ZWJob29rX2xpc3Rlbl9hZGRyQiEKH19hdXRvbWF0aW9uX2'
-    '1heF9jb25jdXJyZW50X3J1bnM=');
+    'lzdGVuQWRkchJMCgttYXJrZXRwbGFjZRgvIAEoCzIqLnZlcmRvci5jb3JlLnYxLk1hcmtldHBs'
+    'YWNlU2V0dGluZ3NTdW1tYXJ5UgttYXJrZXRwbGFjZUIWChRfYnJvd3Nlcl91c2VfZW5hYmxlZE'
+    'IZChdfZW5hYmxlX2Z1bGxfY2RwX2FjY2Vzc0IXChVfY29tcHV0ZXJfdXNlX2VuYWJsZWRCHgoc'
+    'X2NvbXB1dGVyX3VzZV9pbWFnZXNfZW5hYmxlZEIVChNfYXV0b21hdGlvbl9lbmFibGVkQh0KG1'
+    '9hdXRvbWF0aW9uX3dlYmhvb2tfZW5hYmxlZEIhCh9fYXV0b21hdGlvbl93ZWJob29rX2xpc3Rl'
+    'bl9hZGRyQiEKH19hdXRvbWF0aW9uX21heF9jb25jdXJyZW50X3J1bnM=');
 
 @$core.Deprecated('Use updateSettingsRequestDescriptor instead')
 const UpdateSettingsRequest$json = {
@@ -1118,6 +1489,14 @@ const UpdateSettingsRequest$json = {
       '6': '.verdor.core.v1.DirectAdvertiseAddrs',
       '10': 'directAdvertiseAddrs'
     },
+    {
+      '1': 'marketplace',
+      '3': 34,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.MarketplaceSettingsPatch',
+      '10': 'marketplace'
+    },
   ],
   '8': [
     {'1': '_default_provider'},
@@ -1190,21 +1569,22 @@ final $typed_data.Uint8List updateSettingsRequestDescriptor = $convert.base64Dec
     'Rpc2VfZW5kcG9pbnRzX3RvX2h1YhgfIAEoCEgbUh1kaXJlY3RBZHZlcnRpc2VFbmRwb2ludHNU'
     'b0h1YogBARI+ChlkaXJlY3RfbGFuX2JlYWNvbl9lbmFibGVkGCAgASgISBxSFmRpcmVjdExhbk'
     'JlYWNvbkVuYWJsZWSIAQESWgoWZGlyZWN0X2FkdmVydGlzZV9hZGRycxghIAEoCzIkLnZlcmRv'
-    'ci5jb3JlLnYxLkRpcmVjdEFkdmVydGlzZUFkZHJzUhRkaXJlY3RBZHZlcnRpc2VBZGRyc0ITCh'
-    'FfZGVmYXVsdF9wcm92aWRlckIQCg5fZGVmYXVsdF9tb2RlbEIZChdfZGVmYXVsdF90aGlua2lu'
-    'Z19sZXZlbEIVChNfZGlyZWN0X2xpc3Rlbl9hZGRyQhEKD19kaXJlY3RfZW5hYmxlZEIPCg1faH'
-    'ViX2VuZHBvaW50Qg4KDF9zb2NrZXRfcGF0aEIRCg9fdXBkYXRlX2NoYW5uZWxCGwoZX21heF9y'
-    'b2xsYmFja19jaGVja3BvaW50c0IhCh9fYWxsb3dfYnJvd3Nlcl9pbnRlcm5hbF9jb29raWVzQh'
-    'kKF19hdXRvX2FyY2hpdmVfaWRsZV9kYXlzQh4KHF9hcmNoaXZlZF93b3JrdHJlZV9tYXhfY291'
-    'bnRCHQobX2FyY2hpdmVkX3dvcmt0cmVlX3R0bF9kYXlzQhEKD19tZXJnZV9zdGVlcmluZ0ISCh'
-    'BfbWVyZ2VfZm9sbG93X3VwQhYKFF9icm93c2VyX3VzZV9lbmFibGVkQhkKF19lbmFibGVfZnVs'
-    'bF9jZHBfYWNjZXNzQhcKFV9jb21wdXRlcl91c2VfZW5hYmxlZEIeChxfY29tcHV0ZXJfdXNlX2'
-    'ltYWdlc19lbmFibGVkQhUKE19hdXRvbWF0aW9uX2VuYWJsZWRCHQobX2F1dG9tYXRpb25fd2Vi'
-    'aG9va19lbmFibGVkQiEKH19hdXRvbWF0aW9uX3dlYmhvb2tfbGlzdGVuX2FkZHJCIQofX2F1dG'
-    '9tYXRpb25fbWF4X2NvbmN1cnJlbnRfcnVuc0IJCgdfbG9jYWxlQiIKIF9hcmNoaXZlX3NuYXBz'
-    'aG90X3JldGVudGlvbl9kYXlzQhYKFF9kaXJlY3RfYXV0b19lbmFibGVkQhoKGF9kaXJlY3RfYW'
-    'xsb3dfcHVibGljX3dhbkIkCiJfZGlyZWN0X2FkdmVydGlzZV9lbmRwb2ludHNfdG9faHViQhwK'
-    'Gl9kaXJlY3RfbGFuX2JlYWNvbl9lbmFibGVk');
+    'ci5jb3JlLnYxLkRpcmVjdEFkdmVydGlzZUFkZHJzUhRkaXJlY3RBZHZlcnRpc2VBZGRycxJKCg'
+    'ttYXJrZXRwbGFjZRgiIAEoCzIoLnZlcmRvci5jb3JlLnYxLk1hcmtldHBsYWNlU2V0dGluZ3NQ'
+    'YXRjaFILbWFya2V0cGxhY2VCEwoRX2RlZmF1bHRfcHJvdmlkZXJCEAoOX2RlZmF1bHRfbW9kZW'
+    'xCGQoXX2RlZmF1bHRfdGhpbmtpbmdfbGV2ZWxCFQoTX2RpcmVjdF9saXN0ZW5fYWRkckIRCg9f'
+    'ZGlyZWN0X2VuYWJsZWRCDwoNX2h1Yl9lbmRwb2ludEIOCgxfc29ja2V0X3BhdGhCEQoPX3VwZG'
+    'F0ZV9jaGFubmVsQhsKGV9tYXhfcm9sbGJhY2tfY2hlY2twb2ludHNCIQofX2FsbG93X2Jyb3dz'
+    'ZXJfaW50ZXJuYWxfY29va2llc0IZChdfYXV0b19hcmNoaXZlX2lkbGVfZGF5c0IeChxfYXJjaG'
+    'l2ZWRfd29ya3RyZWVfbWF4X2NvdW50Qh0KG19hcmNoaXZlZF93b3JrdHJlZV90dGxfZGF5c0IR'
+    'Cg9fbWVyZ2Vfc3RlZXJpbmdCEgoQX21lcmdlX2ZvbGxvd191cEIWChRfYnJvd3Nlcl91c2VfZW'
+    '5hYmxlZEIZChdfZW5hYmxlX2Z1bGxfY2RwX2FjY2Vzc0IXChVfY29tcHV0ZXJfdXNlX2VuYWJs'
+    'ZWRCHgocX2NvbXB1dGVyX3VzZV9pbWFnZXNfZW5hYmxlZEIVChNfYXV0b21hdGlvbl9lbmFibG'
+    'VkQh0KG19hdXRvbWF0aW9uX3dlYmhvb2tfZW5hYmxlZEIhCh9fYXV0b21hdGlvbl93ZWJob29r'
+    'X2xpc3Rlbl9hZGRyQiEKH19hdXRvbWF0aW9uX21heF9jb25jdXJyZW50X3J1bnNCCQoHX2xvY2'
+    'FsZUIiCiBfYXJjaGl2ZV9zbmFwc2hvdF9yZXRlbnRpb25fZGF5c0IWChRfZGlyZWN0X2F1dG9f'
+    'ZW5hYmxlZEIaChhfZGlyZWN0X2FsbG93X3B1YmxpY193YW5CJAoiX2RpcmVjdF9hZHZlcnRpc2'
+    'VfZW5kcG9pbnRzX3RvX2h1YkIcChpfZGlyZWN0X2xhbl9iZWFjb25fZW5hYmxlZA==');
 
 @$core.Deprecated('Use updateSettingsResponseDescriptor instead')
 const UpdateSettingsResponse$json = {
@@ -1719,6 +2099,25 @@ const McpServerSummary$json = {
       '6': '.verdor.core.v1.McpToolSummary',
       '10': 'tools'
     },
+    {'1': 'origin_ecosystem', '3': 12, '4': 1, '5': 9, '10': 'originEcosystem'},
+    {'1': 'origin_scope', '3': 13, '4': 1, '5': 9, '10': 'originScope'},
+    {
+      '1': 'readonly_external',
+      '3': 14,
+      '4': 1,
+      '5': 8,
+      '10': 'readonlyExternal'
+    },
+    {'1': 'approval_state', '3': 15, '4': 1, '5': 9, '10': 'approvalState'},
+    {'1': 'origin_key', '3': 16, '4': 1, '5': 9, '10': 'originKey'},
+    {'1': 'source_sha256', '3': 17, '4': 1, '5': 9, '10': 'sourceSha256'},
+    {
+      '1': 'shadowed_ecosystems',
+      '3': 18,
+      '4': 3,
+      '5': 9,
+      '10': 'shadowedEcosystems'
+    },
   ],
 };
 
@@ -1730,7 +2129,12 @@ final $typed_data.Uint8List mcpServerSummaryDescriptor = $convert.base64Decode(
     'IYBiABKAlSCWxhc3RFcnJvchIYCgdlbmFibGVkGAcgASgIUgdlbmFibGVkEhYKBnN0YXR1cxgI'
     'IAEoCVIGc3RhdHVzEh8KC29yaWdpbl9raW5kGAkgASgJUgpvcmlnaW5LaW5kEigKEHNvdXJjZV'
     '9wbHVnaW5faWQYCiABKAlSDnNvdXJjZVBsdWdpbklkEjQKBXRvb2xzGAsgAygLMh4udmVyZG9y'
-    'LmNvcmUudjEuTWNwVG9vbFN1bW1hcnlSBXRvb2xz');
+    'LmNvcmUudjEuTWNwVG9vbFN1bW1hcnlSBXRvb2xzEikKEG9yaWdpbl9lY29zeXN0ZW0YDCABKA'
+    'lSD29yaWdpbkVjb3N5c3RlbRIhCgxvcmlnaW5fc2NvcGUYDSABKAlSC29yaWdpblNjb3BlEisK'
+    'EXJlYWRvbmx5X2V4dGVybmFsGA4gASgIUhByZWFkb25seUV4dGVybmFsEiUKDmFwcHJvdmFsX3'
+    'N0YXRlGA8gASgJUg1hcHByb3ZhbFN0YXRlEh0KCm9yaWdpbl9rZXkYECABKAlSCW9yaWdpbktl'
+    'eRIjCg1zb3VyY2Vfc2hhMjU2GBEgASgJUgxzb3VyY2VTaGEyNTYSLwoTc2hhZG93ZWRfZWNvc3'
+    'lzdGVtcxgSIAMoCVISc2hhZG93ZWRFY29zeXN0ZW1z');
 
 @$core.Deprecated('Use listMcpServersRequestDescriptor instead')
 const ListMcpServersRequest$json = {

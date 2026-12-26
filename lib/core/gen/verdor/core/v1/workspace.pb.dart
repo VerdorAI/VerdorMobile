@@ -1252,6 +1252,13 @@ class SkillInfo extends $pb.GeneratedMessage {
     $core.bool? hasReferences,
     $core.String? sourcePluginId,
     $core.String? sourceMarketId,
+    $core.String? originEcosystem,
+    $core.bool? readonlyExternal,
+    $core.String? originKey,
+    $core.String? discoveryApprovalState,
+    $core.Iterable<$core.String>? shadowedEcosystems,
+    $core.String? sourceSha256,
+    $core.String? originScope,
   }) {
     final result = SkillInfo._();
     if (name != null) result.name = name;
@@ -1262,6 +1269,15 @@ class SkillInfo extends $pb.GeneratedMessage {
     if (hasReferences != null) result.hasReferences = hasReferences;
     if (sourcePluginId != null) result.sourcePluginId = sourcePluginId;
     if (sourceMarketId != null) result.sourceMarketId = sourceMarketId;
+    if (originEcosystem != null) result.originEcosystem = originEcosystem;
+    if (readonlyExternal != null) result.readonlyExternal = readonlyExternal;
+    if (originKey != null) result.originKey = originKey;
+    if (discoveryApprovalState != null)
+      result.discoveryApprovalState = discoveryApprovalState;
+    if (shadowedEcosystems != null)
+      result.shadowedEcosystems.addAll(shadowedEcosystems);
+    if (sourceSha256 != null) result.sourceSha256 = sourceSha256;
+    if (originScope != null) result.originScope = originScope;
     return result;
   }
 
@@ -1286,6 +1302,13 @@ class SkillInfo extends $pb.GeneratedMessage {
     ..aOB(6, _omitFieldNames ? '' : 'hasReferences')
     ..aOS(7, _omitFieldNames ? '' : 'sourcePluginId')
     ..aOS(8, _omitFieldNames ? '' : 'sourceMarketId')
+    ..aOS(9, _omitFieldNames ? '' : 'originEcosystem')
+    ..aOB(10, _omitFieldNames ? '' : 'readonlyExternal')
+    ..aOS(11, _omitFieldNames ? '' : 'originKey')
+    ..aOS(12, _omitFieldNames ? '' : 'discoveryApprovalState')
+    ..pPS(13, _omitFieldNames ? '' : 'shadowedEcosystems')
+    ..aOS(14, _omitFieldNames ? '' : 'sourceSha256')
+    ..aOS(15, _omitFieldNames ? '' : 'originScope')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1379,6 +1402,63 @@ class SkillInfo extends $pb.GeneratedMessage {
   $core.bool hasSourceMarketId() => $_has(7);
   @$pb.TagNumber(8)
   void clearSourceMarketId() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get originEcosystem => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set originEcosystem($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasOriginEcosystem() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearOriginEcosystem() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.bool get readonlyExternal => $_getBF(9);
+  @$pb.TagNumber(10)
+  set readonlyExternal($core.bool value) => $_setBool(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasReadonlyExternal() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearReadonlyExternal() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.String get originKey => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set originKey($core.String value) => $_setString(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasOriginKey() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearOriginKey() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.String get discoveryApprovalState => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set discoveryApprovalState($core.String value) => $_setString(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasDiscoveryApprovalState() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearDiscoveryApprovalState() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $pb.PbList<$core.String> get shadowedEcosystems => $_getList(12);
+
+  @$pb.TagNumber(14)
+  $core.String get sourceSha256 => $_getSZ(13);
+  @$pb.TagNumber(14)
+  set sourceSha256($core.String value) => $_setString(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasSourceSha256() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearSourceSha256() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.String get originScope => $_getSZ(14);
+  @$pb.TagNumber(15)
+  set originScope($core.String value) => $_setString(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasOriginScope() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearOriginScope() => $_clearField(15);
 }
 
 class ListSkillsRequest extends $pb.GeneratedMessage {

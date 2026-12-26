@@ -345,6 +345,28 @@ class PluginServiceClient extends $grpc.Client {
         options: options);
   }
 
+  /// RescanMarketplaceCapabilities triggers an immediate rescan of configured market sources
+  /// and standard-folder capabilities, returning fresh live counts (design/0087).
+  $grpc.ResponseFuture<$0.RescanMarketplaceCapabilitiesResponse>
+      rescanMarketplaceCapabilities(
+    $0.RescanMarketplaceCapabilitiesRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$rescanMarketplaceCapabilities, request,
+        options: options);
+  }
+
+  /// SetExternalCapabilityDecision records user approval (hash-pinned) or Verdor-side disablement
+  /// for a read-only externally discovered capability without modifying host files (design/0087).
+  $grpc.ResponseFuture<$0.SetExternalCapabilityDecisionResponse>
+      setExternalCapabilityDecision(
+    $0.SetExternalCapabilityDecisionRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$setExternalCapabilityDecision, request,
+        options: options);
+  }
+
   // method descriptors
 
   static final _$previewLink =
@@ -528,6 +550,18 @@ class PluginServiceClient extends $grpc.Client {
       '/verdor.core.v1.PluginService/UntrackPluginBoardStatus',
       ($0.UntrackPluginBoardStatusRequest value) => value.writeToBuffer(),
       $0.UntrackPluginBoardStatusResponse.fromBuffer);
+  static final _$rescanMarketplaceCapabilities = $grpc.ClientMethod<
+          $0.RescanMarketplaceCapabilitiesRequest,
+          $0.RescanMarketplaceCapabilitiesResponse>(
+      '/verdor.core.v1.PluginService/RescanMarketplaceCapabilities',
+      ($0.RescanMarketplaceCapabilitiesRequest value) => value.writeToBuffer(),
+      $0.RescanMarketplaceCapabilitiesResponse.fromBuffer);
+  static final _$setExternalCapabilityDecision = $grpc.ClientMethod<
+          $0.SetExternalCapabilityDecisionRequest,
+          $0.SetExternalCapabilityDecisionResponse>(
+      '/verdor.core.v1.PluginService/SetExternalCapabilityDecision',
+      ($0.SetExternalCapabilityDecisionRequest value) => value.writeToBuffer(),
+      $0.SetExternalCapabilityDecisionResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('verdor.core.v1.PluginService')
@@ -852,6 +886,26 @@ abstract class PluginServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.UntrackPluginBoardStatusRequest.fromBuffer(value),
         ($0.UntrackPluginBoardStatusResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.RescanMarketplaceCapabilitiesRequest,
+            $0.RescanMarketplaceCapabilitiesResponse>(
+        'RescanMarketplaceCapabilities',
+        rescanMarketplaceCapabilities_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.RescanMarketplaceCapabilitiesRequest.fromBuffer(value),
+        ($0.RescanMarketplaceCapabilitiesResponse value) =>
+            value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SetExternalCapabilityDecisionRequest,
+            $0.SetExternalCapabilityDecisionResponse>(
+        'SetExternalCapabilityDecision',
+        setExternalCapabilityDecision_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.SetExternalCapabilityDecisionRequest.fromBuffer(value),
+        ($0.SetExternalCapabilityDecisionResponse value) =>
+            value.writeToBuffer()));
   }
 
   $async.Future<$0.PreviewLinkResponse> previewLink_Pre($grpc.ServiceCall $call,
@@ -1168,4 +1222,28 @@ abstract class PluginServiceBase extends $grpc.Service {
 
   $async.Future<$0.UntrackPluginBoardStatusResponse> untrackPluginBoardStatus(
       $grpc.ServiceCall call, $0.UntrackPluginBoardStatusRequest request);
+
+  $async.Future<$0.RescanMarketplaceCapabilitiesResponse>
+      rescanMarketplaceCapabilities_Pre(
+          $grpc.ServiceCall $call,
+          $async.Future<$0.RescanMarketplaceCapabilitiesRequest>
+              $request) async {
+    return rescanMarketplaceCapabilities($call, await $request);
+  }
+
+  $async.Future<$0.RescanMarketplaceCapabilitiesResponse>
+      rescanMarketplaceCapabilities($grpc.ServiceCall call,
+          $0.RescanMarketplaceCapabilitiesRequest request);
+
+  $async.Future<$0.SetExternalCapabilityDecisionResponse>
+      setExternalCapabilityDecision_Pre(
+          $grpc.ServiceCall $call,
+          $async.Future<$0.SetExternalCapabilityDecisionRequest>
+              $request) async {
+    return setExternalCapabilityDecision($call, await $request);
+  }
+
+  $async.Future<$0.SetExternalCapabilityDecisionResponse>
+      setExternalCapabilityDecision($grpc.ServiceCall call,
+          $0.SetExternalCapabilityDecisionRequest request);
 }

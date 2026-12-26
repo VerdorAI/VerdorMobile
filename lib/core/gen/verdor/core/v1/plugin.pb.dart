@@ -15,6 +15,7 @@ import 'dart:core' as $core;
 import 'package:fixnum/fixnum.dart' as $fixnum;
 import 'package:protobuf/protobuf.dart' as $pb;
 
+import 'common.pb.dart' as $1;
 import 'plugin.pbenum.dart';
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
@@ -1589,6 +1590,13 @@ class PluginInfo extends $pb.GeneratedMessage {
     $core.Iterable<PluginBundleComponent>? bundleComponents,
     $core.String? readmeRelPath,
     $core.bool? supportsBoardTracking,
+    $core.String? originEcosystem,
+    $core.bool? readonlyExternal,
+    $core.String? originKey,
+    $core.String? discoveryApprovalState,
+    $core.Iterable<$core.String>? shadowedEcosystems,
+    $core.String? sourceSha256,
+    $core.bool? hasNativeHooks,
   }) {
     final result = PluginInfo._();
     if (pluginId != null) result.pluginId = pluginId;
@@ -1629,6 +1637,15 @@ class PluginInfo extends $pb.GeneratedMessage {
     if (readmeRelPath != null) result.readmeRelPath = readmeRelPath;
     if (supportsBoardTracking != null)
       result.supportsBoardTracking = supportsBoardTracking;
+    if (originEcosystem != null) result.originEcosystem = originEcosystem;
+    if (readonlyExternal != null) result.readonlyExternal = readonlyExternal;
+    if (originKey != null) result.originKey = originKey;
+    if (discoveryApprovalState != null)
+      result.discoveryApprovalState = discoveryApprovalState;
+    if (shadowedEcosystems != null)
+      result.shadowedEcosystems.addAll(shadowedEcosystems);
+    if (sourceSha256 != null) result.sourceSha256 = sourceSha256;
+    if (hasNativeHooks != null) result.hasNativeHooks = hasNativeHooks;
     return result;
   }
 
@@ -1689,6 +1706,13 @@ class PluginInfo extends $pb.GeneratedMessage {
         subBuilder: PluginBundleComponent.$_createMessage)
     ..aOS(30, _omitFieldNames ? '' : 'readmeRelPath')
     ..aOB(31, _omitFieldNames ? '' : 'supportsBoardTracking')
+    ..aOS(32, _omitFieldNames ? '' : 'originEcosystem')
+    ..aOB(33, _omitFieldNames ? '' : 'readonlyExternal')
+    ..aOS(34, _omitFieldNames ? '' : 'originKey')
+    ..aOS(35, _omitFieldNames ? '' : 'discoveryApprovalState')
+    ..pPS(36, _omitFieldNames ? '' : 'shadowedEcosystems')
+    ..aOS(37, _omitFieldNames ? '' : 'sourceSha256')
+    ..aOB(38, _omitFieldNames ? '' : 'hasNativeHooks')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1941,6 +1965,63 @@ class PluginInfo extends $pb.GeneratedMessage {
   $core.bool hasSupportsBoardTracking() => $_has(30);
   @$pb.TagNumber(31)
   void clearSupportsBoardTracking() => $_clearField(31);
+
+  @$pb.TagNumber(32)
+  $core.String get originEcosystem => $_getSZ(31);
+  @$pb.TagNumber(32)
+  set originEcosystem($core.String value) => $_setString(31, value);
+  @$pb.TagNumber(32)
+  $core.bool hasOriginEcosystem() => $_has(31);
+  @$pb.TagNumber(32)
+  void clearOriginEcosystem() => $_clearField(32);
+
+  @$pb.TagNumber(33)
+  $core.bool get readonlyExternal => $_getBF(32);
+  @$pb.TagNumber(33)
+  set readonlyExternal($core.bool value) => $_setBool(32, value);
+  @$pb.TagNumber(33)
+  $core.bool hasReadonlyExternal() => $_has(32);
+  @$pb.TagNumber(33)
+  void clearReadonlyExternal() => $_clearField(33);
+
+  @$pb.TagNumber(34)
+  $core.String get originKey => $_getSZ(33);
+  @$pb.TagNumber(34)
+  set originKey($core.String value) => $_setString(33, value);
+  @$pb.TagNumber(34)
+  $core.bool hasOriginKey() => $_has(33);
+  @$pb.TagNumber(34)
+  void clearOriginKey() => $_clearField(34);
+
+  @$pb.TagNumber(35)
+  $core.String get discoveryApprovalState => $_getSZ(34);
+  @$pb.TagNumber(35)
+  set discoveryApprovalState($core.String value) => $_setString(34, value);
+  @$pb.TagNumber(35)
+  $core.bool hasDiscoveryApprovalState() => $_has(34);
+  @$pb.TagNumber(35)
+  void clearDiscoveryApprovalState() => $_clearField(35);
+
+  @$pb.TagNumber(36)
+  $pb.PbList<$core.String> get shadowedEcosystems => $_getList(35);
+
+  @$pb.TagNumber(37)
+  $core.String get sourceSha256 => $_getSZ(36);
+  @$pb.TagNumber(37)
+  set sourceSha256($core.String value) => $_setString(36, value);
+  @$pb.TagNumber(37)
+  $core.bool hasSourceSha256() => $_has(36);
+  @$pb.TagNumber(37)
+  void clearSourceSha256() => $_clearField(37);
+
+  @$pb.TagNumber(38)
+  $core.bool get hasNativeHooks => $_getBF(37);
+  @$pb.TagNumber(38)
+  set hasNativeHooks($core.bool value) => $_setBool(37, value);
+  @$pb.TagNumber(38)
+  $core.bool hasHasNativeHooks() => $_has(37);
+  @$pb.TagNumber(38)
+  void clearHasNativeHooks() => $_clearField(38);
 }
 
 class ListPluginsRequest extends $pb.GeneratedMessage {
@@ -12510,6 +12591,413 @@ class SetPluginSecretsResponse extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(1)
   $pb.PbList<PluginSecretKeyStatus> get keys => $_getList(0);
+}
+
+class RescanMarketplaceCapabilitiesRequest extends $pb.GeneratedMessage {
+  factory RescanMarketplaceCapabilitiesRequest({
+    $core.String? workspaceRoot,
+    $core.bool? refreshRemoteMarkets,
+  }) {
+    final result = RescanMarketplaceCapabilitiesRequest._();
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (refreshRemoteMarkets != null)
+      result.refreshRemoteMarkets = refreshRemoteMarkets;
+    return result;
+  }
+
+  RescanMarketplaceCapabilitiesRequest._();
+
+  factory RescanMarketplaceCapabilitiesRequest.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RescanMarketplaceCapabilitiesRequest()..mergeFromBuffer(data, registry);
+  factory RescanMarketplaceCapabilitiesRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RescanMarketplaceCapabilitiesRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RescanMarketplaceCapabilitiesRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RescanMarketplaceCapabilitiesRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOB(2, _omitFieldNames ? '' : 'refreshRemoteMarkets')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RescanMarketplaceCapabilitiesRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RescanMarketplaceCapabilitiesRequest copyWith(
+          void Function(RescanMarketplaceCapabilitiesRequest) updates) =>
+      super.copyWith((message) =>
+              updates(message as RescanMarketplaceCapabilitiesRequest))
+          as RescanMarketplaceCapabilitiesRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RescanMarketplaceCapabilitiesRequest() / RescanMarketplaceCapabilitiesRequest.new instead')
+  static RescanMarketplaceCapabilitiesRequest create() =>
+      RescanMarketplaceCapabilitiesRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      RescanMarketplaceCapabilitiesRequest._();
+  @$core.override
+  RescanMarketplaceCapabilitiesRequest createEmptyInstance() =>
+      RescanMarketplaceCapabilitiesRequest._();
+  @$core.pragma('dart2js:noInline')
+  static RescanMarketplaceCapabilitiesRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
+              RescanMarketplaceCapabilitiesRequest>(
+          RescanMarketplaceCapabilitiesRequest.$_createMessage);
+  static RescanMarketplaceCapabilitiesRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get workspaceRoot => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set workspaceRoot($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWorkspaceRoot() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWorkspaceRoot() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get refreshRemoteMarkets => $_getBF(1);
+  @$pb.TagNumber(2)
+  set refreshRemoteMarkets($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRefreshRemoteMarkets() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRefreshRemoteMarkets() => $_clearField(2);
+}
+
+class RescanMarketplaceCapabilitiesResponse extends $pb.GeneratedMessage {
+  factory RescanMarketplaceCapabilitiesResponse({
+    $1.MarketplaceLiveMetrics? liveMetrics,
+    $core.Iterable<$core.String>? warnings,
+  }) {
+    final result = RescanMarketplaceCapabilitiesResponse._();
+    if (liveMetrics != null) result.liveMetrics = liveMetrics;
+    if (warnings != null) result.warnings.addAll(warnings);
+    return result;
+  }
+
+  RescanMarketplaceCapabilitiesResponse._();
+
+  factory RescanMarketplaceCapabilitiesResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RescanMarketplaceCapabilitiesResponse()..mergeFromBuffer(data, registry);
+  factory RescanMarketplaceCapabilitiesResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RescanMarketplaceCapabilitiesResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RescanMarketplaceCapabilitiesResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance:
+          RescanMarketplaceCapabilitiesResponse.$_createMessage)
+    ..aOM<$1.MarketplaceLiveMetrics>(1, _omitFieldNames ? '' : 'liveMetrics',
+        subBuilder: $1.MarketplaceLiveMetrics.$_createMessage)
+    ..pPS(2, _omitFieldNames ? '' : 'warnings')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RescanMarketplaceCapabilitiesResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RescanMarketplaceCapabilitiesResponse copyWith(
+          void Function(RescanMarketplaceCapabilitiesResponse) updates) =>
+      super.copyWith((message) =>
+              updates(message as RescanMarketplaceCapabilitiesResponse))
+          as RescanMarketplaceCapabilitiesResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RescanMarketplaceCapabilitiesResponse() / RescanMarketplaceCapabilitiesResponse.new instead')
+  static RescanMarketplaceCapabilitiesResponse create() =>
+      RescanMarketplaceCapabilitiesResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      RescanMarketplaceCapabilitiesResponse._();
+  @$core.override
+  RescanMarketplaceCapabilitiesResponse createEmptyInstance() =>
+      RescanMarketplaceCapabilitiesResponse._();
+  @$core.pragma('dart2js:noInline')
+  static RescanMarketplaceCapabilitiesResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
+              RescanMarketplaceCapabilitiesResponse>(
+          RescanMarketplaceCapabilitiesResponse.$_createMessage);
+  static RescanMarketplaceCapabilitiesResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $1.MarketplaceLiveMetrics get liveMetrics => $_getN(0);
+  @$pb.TagNumber(1)
+  set liveMetrics($1.MarketplaceLiveMetrics value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasLiveMetrics() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearLiveMetrics() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $1.MarketplaceLiveMetrics ensureLiveMetrics() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<$core.String> get warnings => $_getList(1);
+}
+
+class SetExternalCapabilityDecisionRequest extends $pb.GeneratedMessage {
+  factory SetExternalCapabilityDecisionRequest({
+    $core.String? originKey,
+    $core.String? workspaceRoot,
+    $core.String? capabilityKind,
+    $core.String? originEcosystem,
+    $core.String? expectedSourceSha256,
+    $core.bool? approved,
+    $core.bool? enabled,
+  }) {
+    final result = SetExternalCapabilityDecisionRequest._();
+    if (originKey != null) result.originKey = originKey;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (capabilityKind != null) result.capabilityKind = capabilityKind;
+    if (originEcosystem != null) result.originEcosystem = originEcosystem;
+    if (expectedSourceSha256 != null)
+      result.expectedSourceSha256 = expectedSourceSha256;
+    if (approved != null) result.approved = approved;
+    if (enabled != null) result.enabled = enabled;
+    return result;
+  }
+
+  SetExternalCapabilityDecisionRequest._();
+
+  factory SetExternalCapabilityDecisionRequest.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SetExternalCapabilityDecisionRequest()..mergeFromBuffer(data, registry);
+  factory SetExternalCapabilityDecisionRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SetExternalCapabilityDecisionRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SetExternalCapabilityDecisionRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SetExternalCapabilityDecisionRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'originKey')
+    ..aOS(2, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(3, _omitFieldNames ? '' : 'capabilityKind')
+    ..aOS(4, _omitFieldNames ? '' : 'originEcosystem')
+    ..aOS(5, _omitFieldNames ? '' : 'expectedSourceSha256')
+    ..aOB(6, _omitFieldNames ? '' : 'approved')
+    ..aOB(7, _omitFieldNames ? '' : 'enabled')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetExternalCapabilityDecisionRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetExternalCapabilityDecisionRequest copyWith(
+          void Function(SetExternalCapabilityDecisionRequest) updates) =>
+      super.copyWith((message) =>
+              updates(message as SetExternalCapabilityDecisionRequest))
+          as SetExternalCapabilityDecisionRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SetExternalCapabilityDecisionRequest() / SetExternalCapabilityDecisionRequest.new instead')
+  static SetExternalCapabilityDecisionRequest create() =>
+      SetExternalCapabilityDecisionRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SetExternalCapabilityDecisionRequest._();
+  @$core.override
+  SetExternalCapabilityDecisionRequest createEmptyInstance() =>
+      SetExternalCapabilityDecisionRequest._();
+  @$core.pragma('dart2js:noInline')
+  static SetExternalCapabilityDecisionRequest getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
+              SetExternalCapabilityDecisionRequest>(
+          SetExternalCapabilityDecisionRequest.$_createMessage);
+  static SetExternalCapabilityDecisionRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get originKey => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set originKey($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOriginKey() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOriginKey() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get workspaceRoot => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set workspaceRoot($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWorkspaceRoot() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWorkspaceRoot() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get capabilityKind => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set capabilityKind($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasCapabilityKind() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearCapabilityKind() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get originEcosystem => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set originEcosystem($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasOriginEcosystem() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearOriginEcosystem() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get expectedSourceSha256 => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set expectedSourceSha256($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasExpectedSourceSha256() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearExpectedSourceSha256() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get approved => $_getBF(5);
+  @$pb.TagNumber(6)
+  set approved($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasApproved() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearApproved() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.bool get enabled => $_getBF(6);
+  @$pb.TagNumber(7)
+  set enabled($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasEnabled() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearEnabled() => $_clearField(7);
+}
+
+class SetExternalCapabilityDecisionResponse extends $pb.GeneratedMessage {
+  factory SetExternalCapabilityDecisionResponse({
+    $core.String? originKey,
+    $core.String? approvalState,
+    $core.bool? approved,
+    $core.bool? enabled,
+    $fixnum.Int64? decisionRev,
+  }) {
+    final result = SetExternalCapabilityDecisionResponse._();
+    if (originKey != null) result.originKey = originKey;
+    if (approvalState != null) result.approvalState = approvalState;
+    if (approved != null) result.approved = approved;
+    if (enabled != null) result.enabled = enabled;
+    if (decisionRev != null) result.decisionRev = decisionRev;
+    return result;
+  }
+
+  SetExternalCapabilityDecisionResponse._();
+
+  factory SetExternalCapabilityDecisionResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SetExternalCapabilityDecisionResponse()..mergeFromBuffer(data, registry);
+  factory SetExternalCapabilityDecisionResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SetExternalCapabilityDecisionResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SetExternalCapabilityDecisionResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance:
+          SetExternalCapabilityDecisionResponse.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'originKey')
+    ..aOS(2, _omitFieldNames ? '' : 'approvalState')
+    ..aOB(3, _omitFieldNames ? '' : 'approved')
+    ..aOB(4, _omitFieldNames ? '' : 'enabled')
+    ..a<$fixnum.Int64>(
+        5, _omitFieldNames ? '' : 'decisionRev', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetExternalCapabilityDecisionResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetExternalCapabilityDecisionResponse copyWith(
+          void Function(SetExternalCapabilityDecisionResponse) updates) =>
+      super.copyWith((message) =>
+              updates(message as SetExternalCapabilityDecisionResponse))
+          as SetExternalCapabilityDecisionResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SetExternalCapabilityDecisionResponse() / SetExternalCapabilityDecisionResponse.new instead')
+  static SetExternalCapabilityDecisionResponse create() =>
+      SetExternalCapabilityDecisionResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SetExternalCapabilityDecisionResponse._();
+  @$core.override
+  SetExternalCapabilityDecisionResponse createEmptyInstance() =>
+      SetExternalCapabilityDecisionResponse._();
+  @$core.pragma('dart2js:noInline')
+  static SetExternalCapabilityDecisionResponse getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<
+              SetExternalCapabilityDecisionResponse>(
+          SetExternalCapabilityDecisionResponse.$_createMessage);
+  static SetExternalCapabilityDecisionResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get originKey => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set originKey($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOriginKey() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOriginKey() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get approvalState => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set approvalState($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasApprovalState() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearApprovalState() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.bool get approved => $_getBF(2);
+  @$pb.TagNumber(3)
+  set approved($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasApproved() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearApproved() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get enabled => $_getBF(3);
+  @$pb.TagNumber(4)
+  set enabled($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasEnabled() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearEnabled() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $fixnum.Int64 get decisionRev => $_getI64(4);
+  @$pb.TagNumber(5)
+  set decisionRev($fixnum.Int64 value) => $_setInt64(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasDecisionRev() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearDecisionRev() => $_clearField(5);
 }
 
 const $core.bool _omitFieldNames =

@@ -1541,6 +1541,849 @@ class DirectAdvertiseAddrs extends $pb.GeneratedMessage {
   $pb.PbList<$core.String> get addrs => $_getList(0);
 }
 
+/// CustomDiscoveryDirs wraps repeated custom read-only discovery directories for explicit clear semantics (design/0087).
+class CustomDiscoveryDirs extends $pb.GeneratedMessage {
+  factory CustomDiscoveryDirs({
+    $core.Iterable<$core.String>? dirs,
+  }) {
+    final result = CustomDiscoveryDirs._();
+    if (dirs != null) result.dirs.addAll(dirs);
+    return result;
+  }
+
+  CustomDiscoveryDirs._();
+
+  factory CustomDiscoveryDirs.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CustomDiscoveryDirs()..mergeFromBuffer(data, registry);
+  factory CustomDiscoveryDirs.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CustomDiscoveryDirs()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CustomDiscoveryDirs',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: CustomDiscoveryDirs.$_createMessage)
+    ..pPS(1, _omitFieldNames ? '' : 'dirs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CustomDiscoveryDirs clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CustomDiscoveryDirs copyWith(void Function(CustomDiscoveryDirs) updates) =>
+      super.copyWith((message) => updates(message as CustomDiscoveryDirs))
+          as CustomDiscoveryDirs;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use CustomDiscoveryDirs() / CustomDiscoveryDirs.new instead')
+  static CustomDiscoveryDirs create() => CustomDiscoveryDirs._();
+  static $pb.GeneratedMessage $_createMessage() => CustomDiscoveryDirs._();
+  @$core.override
+  CustomDiscoveryDirs createEmptyInstance() => CustomDiscoveryDirs._();
+  @$core.pragma('dart2js:noInline')
+  static CustomDiscoveryDirs getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CustomDiscoveryDirs>(
+          CustomDiscoveryDirs.$_createMessage);
+  static CustomDiscoveryDirs? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<$core.String> get dirs => $_getList(0);
+}
+
+/// LocalMarketProvidersSummary exposes per-ecosystem local external marketplace discovery toggles (design/0087).
+class LocalMarketProvidersSummary extends $pb.GeneratedMessage {
+  factory LocalMarketProvidersSummary({
+    $core.bool? claudeCode,
+    $core.bool? codex,
+  }) {
+    final result = LocalMarketProvidersSummary._();
+    if (claudeCode != null) result.claudeCode = claudeCode;
+    if (codex != null) result.codex = codex;
+    return result;
+  }
+
+  LocalMarketProvidersSummary._();
+
+  factory LocalMarketProvidersSummary.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      LocalMarketProvidersSummary()..mergeFromBuffer(data, registry);
+  factory LocalMarketProvidersSummary.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      LocalMarketProvidersSummary()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'LocalMarketProvidersSummary',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: LocalMarketProvidersSummary.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'claudeCode')
+    ..aOB(2, _omitFieldNames ? '' : 'codex')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LocalMarketProvidersSummary clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LocalMarketProvidersSummary copyWith(
+          void Function(LocalMarketProvidersSummary) updates) =>
+      super.copyWith(
+              (message) => updates(message as LocalMarketProvidersSummary))
+          as LocalMarketProvidersSummary;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use LocalMarketProvidersSummary() / LocalMarketProvidersSummary.new instead')
+  static LocalMarketProvidersSummary create() =>
+      LocalMarketProvidersSummary._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      LocalMarketProvidersSummary._();
+  @$core.override
+  LocalMarketProvidersSummary createEmptyInstance() =>
+      LocalMarketProvidersSummary._();
+  @$core.pragma('dart2js:noInline')
+  static LocalMarketProvidersSummary getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<LocalMarketProvidersSummary>(
+          LocalMarketProvidersSummary.$_createMessage);
+  static LocalMarketProvidersSummary? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get claudeCode => $_getBF(0);
+  @$pb.TagNumber(1)
+  set claudeCode($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasClaudeCode() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearClaudeCode() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get codex => $_getBF(1);
+  @$pb.TagNumber(2)
+  set codex($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCodex() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCodex() => $_clearField(2);
+}
+
+/// LocalMarketProvidersPatch partially updates per-ecosystem local external marketplace discovery toggles (design/0087).
+class LocalMarketProvidersPatch extends $pb.GeneratedMessage {
+  factory LocalMarketProvidersPatch({
+    $core.bool? claudeCode,
+    $core.bool? codex,
+  }) {
+    final result = LocalMarketProvidersPatch._();
+    if (claudeCode != null) result.claudeCode = claudeCode;
+    if (codex != null) result.codex = codex;
+    return result;
+  }
+
+  LocalMarketProvidersPatch._();
+
+  factory LocalMarketProvidersPatch.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      LocalMarketProvidersPatch()..mergeFromBuffer(data, registry);
+  factory LocalMarketProvidersPatch.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      LocalMarketProvidersPatch()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'LocalMarketProvidersPatch',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: LocalMarketProvidersPatch.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'claudeCode')
+    ..aOB(2, _omitFieldNames ? '' : 'codex')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LocalMarketProvidersPatch clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LocalMarketProvidersPatch copyWith(
+          void Function(LocalMarketProvidersPatch) updates) =>
+      super.copyWith((message) => updates(message as LocalMarketProvidersPatch))
+          as LocalMarketProvidersPatch;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use LocalMarketProvidersPatch() / LocalMarketProvidersPatch.new instead')
+  static LocalMarketProvidersPatch create() => LocalMarketProvidersPatch._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      LocalMarketProvidersPatch._();
+  @$core.override
+  LocalMarketProvidersPatch createEmptyInstance() =>
+      LocalMarketProvidersPatch._();
+  @$core.pragma('dart2js:noInline')
+  static LocalMarketProvidersPatch getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<LocalMarketProvidersPatch>(
+          LocalMarketProvidersPatch.$_createMessage);
+  static LocalMarketProvidersPatch? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get claudeCode => $_getBF(0);
+  @$pb.TagNumber(1)
+  set claudeCode($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasClaudeCode() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearClaudeCode() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get codex => $_getBF(1);
+  @$pb.TagNumber(2)
+  set codex($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCodex() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCodex() => $_clearField(2);
+}
+
+/// EcosystemDiscoveryFlags exposes runtime standard-folder auto-discovery switches for one ecosystem (design/0087).
+class EcosystemDiscoveryFlags extends $pb.GeneratedMessage {
+  factory EcosystemDiscoveryFlags({
+    $core.bool? enabled,
+    $core.bool? skills,
+    $core.bool? plugins,
+    $core.bool? mcp,
+  }) {
+    final result = EcosystemDiscoveryFlags._();
+    if (enabled != null) result.enabled = enabled;
+    if (skills != null) result.skills = skills;
+    if (plugins != null) result.plugins = plugins;
+    if (mcp != null) result.mcp = mcp;
+    return result;
+  }
+
+  EcosystemDiscoveryFlags._();
+
+  factory EcosystemDiscoveryFlags.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      EcosystemDiscoveryFlags()..mergeFromBuffer(data, registry);
+  factory EcosystemDiscoveryFlags.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      EcosystemDiscoveryFlags()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'EcosystemDiscoveryFlags',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: EcosystemDiscoveryFlags.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'enabled')
+    ..aOB(2, _omitFieldNames ? '' : 'skills')
+    ..aOB(3, _omitFieldNames ? '' : 'plugins')
+    ..aOB(4, _omitFieldNames ? '' : 'mcp')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  EcosystemDiscoveryFlags clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  EcosystemDiscoveryFlags copyWith(
+          void Function(EcosystemDiscoveryFlags) updates) =>
+      super.copyWith((message) => updates(message as EcosystemDiscoveryFlags))
+          as EcosystemDiscoveryFlags;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use EcosystemDiscoveryFlags() / EcosystemDiscoveryFlags.new instead')
+  static EcosystemDiscoveryFlags create() => EcosystemDiscoveryFlags._();
+  static $pb.GeneratedMessage $_createMessage() => EcosystemDiscoveryFlags._();
+  @$core.override
+  EcosystemDiscoveryFlags createEmptyInstance() => EcosystemDiscoveryFlags._();
+  @$core.pragma('dart2js:noInline')
+  static EcosystemDiscoveryFlags getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<EcosystemDiscoveryFlags>(
+          EcosystemDiscoveryFlags.$_createMessage);
+  static EcosystemDiscoveryFlags? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get enabled => $_getBF(0);
+  @$pb.TagNumber(1)
+  set enabled($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasEnabled() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearEnabled() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get skills => $_getBF(1);
+  @$pb.TagNumber(2)
+  set skills($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSkills() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSkills() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.bool get plugins => $_getBF(2);
+  @$pb.TagNumber(3)
+  set plugins($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasPlugins() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearPlugins() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get mcp => $_getBF(3);
+  @$pb.TagNumber(4)
+  set mcp($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasMcp() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearMcp() => $_clearField(4);
+}
+
+/// EcosystemDiscoveryFlagsPatch partially updates runtime standard-folder switches for one ecosystem (design/0087).
+class EcosystemDiscoveryFlagsPatch extends $pb.GeneratedMessage {
+  factory EcosystemDiscoveryFlagsPatch({
+    $core.bool? enabled,
+    $core.bool? skills,
+    $core.bool? plugins,
+    $core.bool? mcp,
+  }) {
+    final result = EcosystemDiscoveryFlagsPatch._();
+    if (enabled != null) result.enabled = enabled;
+    if (skills != null) result.skills = skills;
+    if (plugins != null) result.plugins = plugins;
+    if (mcp != null) result.mcp = mcp;
+    return result;
+  }
+
+  EcosystemDiscoveryFlagsPatch._();
+
+  factory EcosystemDiscoveryFlagsPatch.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      EcosystemDiscoveryFlagsPatch()..mergeFromBuffer(data, registry);
+  factory EcosystemDiscoveryFlagsPatch.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      EcosystemDiscoveryFlagsPatch()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'EcosystemDiscoveryFlagsPatch',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: EcosystemDiscoveryFlagsPatch.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'enabled')
+    ..aOB(2, _omitFieldNames ? '' : 'skills')
+    ..aOB(3, _omitFieldNames ? '' : 'plugins')
+    ..aOB(4, _omitFieldNames ? '' : 'mcp')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  EcosystemDiscoveryFlagsPatch clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  EcosystemDiscoveryFlagsPatch copyWith(
+          void Function(EcosystemDiscoveryFlagsPatch) updates) =>
+      super.copyWith(
+              (message) => updates(message as EcosystemDiscoveryFlagsPatch))
+          as EcosystemDiscoveryFlagsPatch;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use EcosystemDiscoveryFlagsPatch() / EcosystemDiscoveryFlagsPatch.new instead')
+  static EcosystemDiscoveryFlagsPatch create() =>
+      EcosystemDiscoveryFlagsPatch._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      EcosystemDiscoveryFlagsPatch._();
+  @$core.override
+  EcosystemDiscoveryFlagsPatch createEmptyInstance() =>
+      EcosystemDiscoveryFlagsPatch._();
+  @$core.pragma('dart2js:noInline')
+  static EcosystemDiscoveryFlagsPatch getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<EcosystemDiscoveryFlagsPatch>(
+          EcosystemDiscoveryFlagsPatch.$_createMessage);
+  static EcosystemDiscoveryFlagsPatch? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get enabled => $_getBF(0);
+  @$pb.TagNumber(1)
+  set enabled($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasEnabled() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearEnabled() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get skills => $_getBF(1);
+  @$pb.TagNumber(2)
+  set skills($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSkills() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSkills() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.bool get plugins => $_getBF(2);
+  @$pb.TagNumber(3)
+  set plugins($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasPlugins() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearPlugins() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get mcp => $_getBF(3);
+  @$pb.TagNumber(4)
+  set mcp($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasMcp() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearMcp() => $_clearField(4);
+}
+
+/// MarketplaceSettingsSummary exposes Settings -> Marketplace configuration and live discovery counts (design/0087).
+class MarketplaceSettingsSummary extends $pb.GeneratedMessage {
+  factory MarketplaceSettingsSummary({
+    $core.bool? pluginsEnabled,
+    $core.bool? autoUseGlobal,
+    $core.String? discoveryTrustMode,
+    $core.bool? autoDiscoverWorkspace,
+    $core.bool? builtinMarketEnabled,
+    $core.bool? autoLocalMarkets,
+    LocalMarketProvidersSummary? localMarketProviders,
+    $core.bool? autoCheckUpdates,
+    EcosystemDiscoveryFlags? agentsEcosystem,
+    EcosystemDiscoveryFlags? claudeEcosystem,
+    EcosystemDiscoveryFlags? codexEcosystem,
+    $core.Iterable<$core.String>? customDiscoveryDirs,
+    $1.MarketplaceLiveMetrics? liveMetrics,
+  }) {
+    final result = MarketplaceSettingsSummary._();
+    if (pluginsEnabled != null) result.pluginsEnabled = pluginsEnabled;
+    if (autoUseGlobal != null) result.autoUseGlobal = autoUseGlobal;
+    if (discoveryTrustMode != null)
+      result.discoveryTrustMode = discoveryTrustMode;
+    if (autoDiscoverWorkspace != null)
+      result.autoDiscoverWorkspace = autoDiscoverWorkspace;
+    if (builtinMarketEnabled != null)
+      result.builtinMarketEnabled = builtinMarketEnabled;
+    if (autoLocalMarkets != null) result.autoLocalMarkets = autoLocalMarkets;
+    if (localMarketProviders != null)
+      result.localMarketProviders = localMarketProviders;
+    if (autoCheckUpdates != null) result.autoCheckUpdates = autoCheckUpdates;
+    if (agentsEcosystem != null) result.agentsEcosystem = agentsEcosystem;
+    if (claudeEcosystem != null) result.claudeEcosystem = claudeEcosystem;
+    if (codexEcosystem != null) result.codexEcosystem = codexEcosystem;
+    if (customDiscoveryDirs != null)
+      result.customDiscoveryDirs.addAll(customDiscoveryDirs);
+    if (liveMetrics != null) result.liveMetrics = liveMetrics;
+    return result;
+  }
+
+  MarketplaceSettingsSummary._();
+
+  factory MarketplaceSettingsSummary.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketplaceSettingsSummary()..mergeFromBuffer(data, registry);
+  factory MarketplaceSettingsSummary.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketplaceSettingsSummary()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MarketplaceSettingsSummary',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: MarketplaceSettingsSummary.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'pluginsEnabled')
+    ..aOB(2, _omitFieldNames ? '' : 'autoUseGlobal')
+    ..aOS(3, _omitFieldNames ? '' : 'discoveryTrustMode')
+    ..aOB(4, _omitFieldNames ? '' : 'autoDiscoverWorkspace')
+    ..aOB(5, _omitFieldNames ? '' : 'builtinMarketEnabled')
+    ..aOB(6, _omitFieldNames ? '' : 'autoLocalMarkets')
+    ..aOM<LocalMarketProvidersSummary>(
+        7, _omitFieldNames ? '' : 'localMarketProviders',
+        subBuilder: LocalMarketProvidersSummary.$_createMessage)
+    ..aOB(8, _omitFieldNames ? '' : 'autoCheckUpdates')
+    ..aOM<EcosystemDiscoveryFlags>(9, _omitFieldNames ? '' : 'agentsEcosystem',
+        subBuilder: EcosystemDiscoveryFlags.$_createMessage)
+    ..aOM<EcosystemDiscoveryFlags>(10, _omitFieldNames ? '' : 'claudeEcosystem',
+        subBuilder: EcosystemDiscoveryFlags.$_createMessage)
+    ..aOM<EcosystemDiscoveryFlags>(11, _omitFieldNames ? '' : 'codexEcosystem',
+        subBuilder: EcosystemDiscoveryFlags.$_createMessage)
+    ..pPS(12, _omitFieldNames ? '' : 'customDiscoveryDirs')
+    ..aOM<$1.MarketplaceLiveMetrics>(13, _omitFieldNames ? '' : 'liveMetrics',
+        subBuilder: $1.MarketplaceLiveMetrics.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketplaceSettingsSummary clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketplaceSettingsSummary copyWith(
+          void Function(MarketplaceSettingsSummary) updates) =>
+      super.copyWith(
+              (message) => updates(message as MarketplaceSettingsSummary))
+          as MarketplaceSettingsSummary;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use MarketplaceSettingsSummary() / MarketplaceSettingsSummary.new instead')
+  static MarketplaceSettingsSummary create() => MarketplaceSettingsSummary._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      MarketplaceSettingsSummary._();
+  @$core.override
+  MarketplaceSettingsSummary createEmptyInstance() =>
+      MarketplaceSettingsSummary._();
+  @$core.pragma('dart2js:noInline')
+  static MarketplaceSettingsSummary getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MarketplaceSettingsSummary>(
+          MarketplaceSettingsSummary.$_createMessage);
+  static MarketplaceSettingsSummary? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get pluginsEnabled => $_getBF(0);
+  @$pb.TagNumber(1)
+  set pluginsEnabled($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginsEnabled() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginsEnabled() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get autoUseGlobal => $_getBF(1);
+  @$pb.TagNumber(2)
+  set autoUseGlobal($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAutoUseGlobal() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAutoUseGlobal() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get discoveryTrustMode => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set discoveryTrustMode($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasDiscoveryTrustMode() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearDiscoveryTrustMode() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get autoDiscoverWorkspace => $_getBF(3);
+  @$pb.TagNumber(4)
+  set autoDiscoverWorkspace($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAutoDiscoverWorkspace() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAutoDiscoverWorkspace() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get builtinMarketEnabled => $_getBF(4);
+  @$pb.TagNumber(5)
+  set builtinMarketEnabled($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasBuiltinMarketEnabled() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearBuiltinMarketEnabled() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get autoLocalMarkets => $_getBF(5);
+  @$pb.TagNumber(6)
+  set autoLocalMarkets($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasAutoLocalMarkets() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearAutoLocalMarkets() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  LocalMarketProvidersSummary get localMarketProviders => $_getN(6);
+  @$pb.TagNumber(7)
+  set localMarketProviders(LocalMarketProvidersSummary value) =>
+      $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasLocalMarketProviders() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearLocalMarketProviders() => $_clearField(7);
+  @$pb.TagNumber(7)
+  LocalMarketProvidersSummary ensureLocalMarketProviders() => $_ensure(6);
+
+  @$pb.TagNumber(8)
+  $core.bool get autoCheckUpdates => $_getBF(7);
+  @$pb.TagNumber(8)
+  set autoCheckUpdates($core.bool value) => $_setBool(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasAutoCheckUpdates() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearAutoCheckUpdates() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  EcosystemDiscoveryFlags get agentsEcosystem => $_getN(8);
+  @$pb.TagNumber(9)
+  set agentsEcosystem(EcosystemDiscoveryFlags value) => $_setField(9, value);
+  @$pb.TagNumber(9)
+  $core.bool hasAgentsEcosystem() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearAgentsEcosystem() => $_clearField(9);
+  @$pb.TagNumber(9)
+  EcosystemDiscoveryFlags ensureAgentsEcosystem() => $_ensure(8);
+
+  @$pb.TagNumber(10)
+  EcosystemDiscoveryFlags get claudeEcosystem => $_getN(9);
+  @$pb.TagNumber(10)
+  set claudeEcosystem(EcosystemDiscoveryFlags value) => $_setField(10, value);
+  @$pb.TagNumber(10)
+  $core.bool hasClaudeEcosystem() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearClaudeEcosystem() => $_clearField(10);
+  @$pb.TagNumber(10)
+  EcosystemDiscoveryFlags ensureClaudeEcosystem() => $_ensure(9);
+
+  @$pb.TagNumber(11)
+  EcosystemDiscoveryFlags get codexEcosystem => $_getN(10);
+  @$pb.TagNumber(11)
+  set codexEcosystem(EcosystemDiscoveryFlags value) => $_setField(11, value);
+  @$pb.TagNumber(11)
+  $core.bool hasCodexEcosystem() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearCodexEcosystem() => $_clearField(11);
+  @$pb.TagNumber(11)
+  EcosystemDiscoveryFlags ensureCodexEcosystem() => $_ensure(10);
+
+  @$pb.TagNumber(12)
+  $pb.PbList<$core.String> get customDiscoveryDirs => $_getList(11);
+
+  @$pb.TagNumber(13)
+  $1.MarketplaceLiveMetrics get liveMetrics => $_getN(12);
+  @$pb.TagNumber(13)
+  set liveMetrics($1.MarketplaceLiveMetrics value) => $_setField(13, value);
+  @$pb.TagNumber(13)
+  $core.bool hasLiveMetrics() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearLiveMetrics() => $_clearField(13);
+  @$pb.TagNumber(13)
+  $1.MarketplaceLiveMetrics ensureLiveMetrics() => $_ensure(12);
+}
+
+/// MarketplaceSettingsPatch partially updates Settings -> Marketplace configuration without zero-value overwrite (design/0087).
+class MarketplaceSettingsPatch extends $pb.GeneratedMessage {
+  factory MarketplaceSettingsPatch({
+    $core.bool? pluginsEnabled,
+    $core.bool? autoUseGlobal,
+    $core.String? discoveryTrustMode,
+    $core.bool? autoDiscoverWorkspace,
+    $core.bool? builtinMarketEnabled,
+    $core.bool? autoLocalMarkets,
+    LocalMarketProvidersPatch? localMarketProviders,
+    $core.bool? autoCheckUpdates,
+    EcosystemDiscoveryFlagsPatch? agentsEcosystem,
+    EcosystemDiscoveryFlagsPatch? claudeEcosystem,
+    EcosystemDiscoveryFlagsPatch? codexEcosystem,
+    CustomDiscoveryDirs? customDiscoveryDirs,
+  }) {
+    final result = MarketplaceSettingsPatch._();
+    if (pluginsEnabled != null) result.pluginsEnabled = pluginsEnabled;
+    if (autoUseGlobal != null) result.autoUseGlobal = autoUseGlobal;
+    if (discoveryTrustMode != null)
+      result.discoveryTrustMode = discoveryTrustMode;
+    if (autoDiscoverWorkspace != null)
+      result.autoDiscoverWorkspace = autoDiscoverWorkspace;
+    if (builtinMarketEnabled != null)
+      result.builtinMarketEnabled = builtinMarketEnabled;
+    if (autoLocalMarkets != null) result.autoLocalMarkets = autoLocalMarkets;
+    if (localMarketProviders != null)
+      result.localMarketProviders = localMarketProviders;
+    if (autoCheckUpdates != null) result.autoCheckUpdates = autoCheckUpdates;
+    if (agentsEcosystem != null) result.agentsEcosystem = agentsEcosystem;
+    if (claudeEcosystem != null) result.claudeEcosystem = claudeEcosystem;
+    if (codexEcosystem != null) result.codexEcosystem = codexEcosystem;
+    if (customDiscoveryDirs != null)
+      result.customDiscoveryDirs = customDiscoveryDirs;
+    return result;
+  }
+
+  MarketplaceSettingsPatch._();
+
+  factory MarketplaceSettingsPatch.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketplaceSettingsPatch()..mergeFromBuffer(data, registry);
+  factory MarketplaceSettingsPatch.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      MarketplaceSettingsPatch()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'MarketplaceSettingsPatch',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: MarketplaceSettingsPatch.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'pluginsEnabled')
+    ..aOB(2, _omitFieldNames ? '' : 'autoUseGlobal')
+    ..aOS(3, _omitFieldNames ? '' : 'discoveryTrustMode')
+    ..aOB(4, _omitFieldNames ? '' : 'autoDiscoverWorkspace')
+    ..aOB(5, _omitFieldNames ? '' : 'builtinMarketEnabled')
+    ..aOB(6, _omitFieldNames ? '' : 'autoLocalMarkets')
+    ..aOM<LocalMarketProvidersPatch>(
+        7, _omitFieldNames ? '' : 'localMarketProviders',
+        subBuilder: LocalMarketProvidersPatch.$_createMessage)
+    ..aOB(8, _omitFieldNames ? '' : 'autoCheckUpdates')
+    ..aOM<EcosystemDiscoveryFlagsPatch>(
+        9, _omitFieldNames ? '' : 'agentsEcosystem',
+        subBuilder: EcosystemDiscoveryFlagsPatch.$_createMessage)
+    ..aOM<EcosystemDiscoveryFlagsPatch>(
+        10, _omitFieldNames ? '' : 'claudeEcosystem',
+        subBuilder: EcosystemDiscoveryFlagsPatch.$_createMessage)
+    ..aOM<EcosystemDiscoveryFlagsPatch>(
+        11, _omitFieldNames ? '' : 'codexEcosystem',
+        subBuilder: EcosystemDiscoveryFlagsPatch.$_createMessage)
+    ..aOM<CustomDiscoveryDirs>(12, _omitFieldNames ? '' : 'customDiscoveryDirs',
+        subBuilder: CustomDiscoveryDirs.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketplaceSettingsPatch clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  MarketplaceSettingsPatch copyWith(
+          void Function(MarketplaceSettingsPatch) updates) =>
+      super.copyWith((message) => updates(message as MarketplaceSettingsPatch))
+          as MarketplaceSettingsPatch;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use MarketplaceSettingsPatch() / MarketplaceSettingsPatch.new instead')
+  static MarketplaceSettingsPatch create() => MarketplaceSettingsPatch._();
+  static $pb.GeneratedMessage $_createMessage() => MarketplaceSettingsPatch._();
+  @$core.override
+  MarketplaceSettingsPatch createEmptyInstance() =>
+      MarketplaceSettingsPatch._();
+  @$core.pragma('dart2js:noInline')
+  static MarketplaceSettingsPatch getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<MarketplaceSettingsPatch>(
+          MarketplaceSettingsPatch.$_createMessage);
+  static MarketplaceSettingsPatch? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get pluginsEnabled => $_getBF(0);
+  @$pb.TagNumber(1)
+  set pluginsEnabled($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginsEnabled() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginsEnabled() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get autoUseGlobal => $_getBF(1);
+  @$pb.TagNumber(2)
+  set autoUseGlobal($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAutoUseGlobal() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAutoUseGlobal() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get discoveryTrustMode => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set discoveryTrustMode($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasDiscoveryTrustMode() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearDiscoveryTrustMode() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get autoDiscoverWorkspace => $_getBF(3);
+  @$pb.TagNumber(4)
+  set autoDiscoverWorkspace($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAutoDiscoverWorkspace() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAutoDiscoverWorkspace() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get builtinMarketEnabled => $_getBF(4);
+  @$pb.TagNumber(5)
+  set builtinMarketEnabled($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasBuiltinMarketEnabled() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearBuiltinMarketEnabled() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get autoLocalMarkets => $_getBF(5);
+  @$pb.TagNumber(6)
+  set autoLocalMarkets($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasAutoLocalMarkets() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearAutoLocalMarkets() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  LocalMarketProvidersPatch get localMarketProviders => $_getN(6);
+  @$pb.TagNumber(7)
+  set localMarketProviders(LocalMarketProvidersPatch value) =>
+      $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasLocalMarketProviders() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearLocalMarketProviders() => $_clearField(7);
+  @$pb.TagNumber(7)
+  LocalMarketProvidersPatch ensureLocalMarketProviders() => $_ensure(6);
+
+  @$pb.TagNumber(8)
+  $core.bool get autoCheckUpdates => $_getBF(7);
+  @$pb.TagNumber(8)
+  set autoCheckUpdates($core.bool value) => $_setBool(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasAutoCheckUpdates() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearAutoCheckUpdates() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  EcosystemDiscoveryFlagsPatch get agentsEcosystem => $_getN(8);
+  @$pb.TagNumber(9)
+  set agentsEcosystem(EcosystemDiscoveryFlagsPatch value) =>
+      $_setField(9, value);
+  @$pb.TagNumber(9)
+  $core.bool hasAgentsEcosystem() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearAgentsEcosystem() => $_clearField(9);
+  @$pb.TagNumber(9)
+  EcosystemDiscoveryFlagsPatch ensureAgentsEcosystem() => $_ensure(8);
+
+  @$pb.TagNumber(10)
+  EcosystemDiscoveryFlagsPatch get claudeEcosystem => $_getN(9);
+  @$pb.TagNumber(10)
+  set claudeEcosystem(EcosystemDiscoveryFlagsPatch value) =>
+      $_setField(10, value);
+  @$pb.TagNumber(10)
+  $core.bool hasClaudeEcosystem() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearClaudeEcosystem() => $_clearField(10);
+  @$pb.TagNumber(10)
+  EcosystemDiscoveryFlagsPatch ensureClaudeEcosystem() => $_ensure(9);
+
+  @$pb.TagNumber(11)
+  EcosystemDiscoveryFlagsPatch get codexEcosystem => $_getN(10);
+  @$pb.TagNumber(11)
+  set codexEcosystem(EcosystemDiscoveryFlagsPatch value) =>
+      $_setField(11, value);
+  @$pb.TagNumber(11)
+  $core.bool hasCodexEcosystem() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearCodexEcosystem() => $_clearField(11);
+  @$pb.TagNumber(11)
+  EcosystemDiscoveryFlagsPatch ensureCodexEcosystem() => $_ensure(10);
+
+  @$pb.TagNumber(12)
+  CustomDiscoveryDirs get customDiscoveryDirs => $_getN(11);
+  @$pb.TagNumber(12)
+  set customDiscoveryDirs(CustomDiscoveryDirs value) => $_setField(12, value);
+  @$pb.TagNumber(12)
+  $core.bool hasCustomDiscoveryDirs() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearCustomDiscoveryDirs() => $_clearField(12);
+  @$pb.TagNumber(12)
+  CustomDiscoveryDirs ensureCustomDiscoveryDirs() => $_ensure(11);
+}
+
 class GetConfigSummaryRequest extends $pb.GeneratedMessage {
   factory GetConfigSummaryRequest() => GetConfigSummaryRequest._();
 
@@ -1633,6 +2476,7 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
     $core.bool? directLanBeaconEnabled,
     $core.Iterable<$core.String>? directAdvertiseAddrs,
     $core.String? directEffectiveListenAddr,
+    MarketplaceSettingsSummary? marketplace,
   }) {
     final result = GetConfigSummaryResponse._();
     if (defaultProvider != null) result.defaultProvider = defaultProvider;
@@ -1708,6 +2552,7 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
       result.directAdvertiseAddrs.addAll(directAdvertiseAddrs);
     if (directEffectiveListenAddr != null)
       result.directEffectiveListenAddr = directEffectiveListenAddr;
+    if (marketplace != null) result.marketplace = marketplace;
     return result;
   }
 
@@ -1788,6 +2633,8 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
     ..aOB(44, _omitFieldNames ? '' : 'directLanBeaconEnabled')
     ..pPS(45, _omitFieldNames ? '' : 'directAdvertiseAddrs')
     ..aOS(46, _omitFieldNames ? '' : 'directEffectiveListenAddr')
+    ..aOM<MarketplaceSettingsSummary>(47, _omitFieldNames ? '' : 'marketplace',
+        subBuilder: MarketplaceSettingsSummary.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2215,6 +3062,17 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
   $core.bool hasDirectEffectiveListenAddr() => $_has(45);
   @$pb.TagNumber(46)
   void clearDirectEffectiveListenAddr() => $_clearField(46);
+
+  @$pb.TagNumber(47)
+  MarketplaceSettingsSummary get marketplace => $_getN(46);
+  @$pb.TagNumber(47)
+  set marketplace(MarketplaceSettingsSummary value) => $_setField(47, value);
+  @$pb.TagNumber(47)
+  $core.bool hasMarketplace() => $_has(46);
+  @$pb.TagNumber(47)
+  void clearMarketplace() => $_clearField(47);
+  @$pb.TagNumber(47)
+  MarketplaceSettingsSummary ensureMarketplace() => $_ensure(46);
 }
 
 class UpdateSettingsRequest extends $pb.GeneratedMessage {
@@ -2252,6 +3110,7 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
     $core.bool? directAdvertiseEndpointsToHub,
     $core.bool? directLanBeaconEnabled,
     DirectAdvertiseAddrs? directAdvertiseAddrs,
+    MarketplaceSettingsPatch? marketplace,
   }) {
     final result = UpdateSettingsRequest._();
     if (defaultProvider != null) result.defaultProvider = defaultProvider;
@@ -2307,6 +3166,7 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
       result.directLanBeaconEnabled = directLanBeaconEnabled;
     if (directAdvertiseAddrs != null)
       result.directAdvertiseAddrs = directAdvertiseAddrs;
+    if (marketplace != null) result.marketplace = marketplace;
     return result;
   }
 
@@ -2370,6 +3230,8 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
     ..aOM<DirectAdvertiseAddrs>(
         33, _omitFieldNames ? '' : 'directAdvertiseAddrs',
         subBuilder: DirectAdvertiseAddrs.$_createMessage)
+    ..aOM<MarketplaceSettingsPatch>(34, _omitFieldNames ? '' : 'marketplace',
+        subBuilder: MarketplaceSettingsPatch.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2706,6 +3568,17 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
   void clearDirectAdvertiseAddrs() => $_clearField(33);
   @$pb.TagNumber(33)
   DirectAdvertiseAddrs ensureDirectAdvertiseAddrs() => $_ensure(32);
+
+  @$pb.TagNumber(34)
+  MarketplaceSettingsPatch get marketplace => $_getN(33);
+  @$pb.TagNumber(34)
+  set marketplace(MarketplaceSettingsPatch value) => $_setField(34, value);
+  @$pb.TagNumber(34)
+  $core.bool hasMarketplace() => $_has(33);
+  @$pb.TagNumber(34)
+  void clearMarketplace() => $_clearField(34);
+  @$pb.TagNumber(34)
+  MarketplaceSettingsPatch ensureMarketplace() => $_ensure(33);
 }
 
 class UpdateSettingsResponse extends $pb.GeneratedMessage {
@@ -4445,6 +5318,13 @@ class McpServerSummary extends $pb.GeneratedMessage {
     $core.String? originKind,
     $core.String? sourcePluginId,
     $core.Iterable<McpToolSummary>? tools,
+    $core.String? originEcosystem,
+    $core.String? originScope,
+    $core.bool? readonlyExternal,
+    $core.String? approvalState,
+    $core.String? originKey,
+    $core.String? sourceSha256,
+    $core.Iterable<$core.String>? shadowedEcosystems,
   }) {
     final result = McpServerSummary._();
     if (name != null) result.name = name;
@@ -4458,6 +5338,14 @@ class McpServerSummary extends $pb.GeneratedMessage {
     if (originKind != null) result.originKind = originKind;
     if (sourcePluginId != null) result.sourcePluginId = sourcePluginId;
     if (tools != null) result.tools.addAll(tools);
+    if (originEcosystem != null) result.originEcosystem = originEcosystem;
+    if (originScope != null) result.originScope = originScope;
+    if (readonlyExternal != null) result.readonlyExternal = readonlyExternal;
+    if (approvalState != null) result.approvalState = approvalState;
+    if (originKey != null) result.originKey = originKey;
+    if (sourceSha256 != null) result.sourceSha256 = sourceSha256;
+    if (shadowedEcosystems != null)
+      result.shadowedEcosystems.addAll(shadowedEcosystems);
     return result;
   }
 
@@ -4486,6 +5374,13 @@ class McpServerSummary extends $pb.GeneratedMessage {
     ..aOS(10, _omitFieldNames ? '' : 'sourcePluginId')
     ..pPM<McpToolSummary>(11, _omitFieldNames ? '' : 'tools',
         subBuilder: McpToolSummary.$_createMessage)
+    ..aOS(12, _omitFieldNames ? '' : 'originEcosystem')
+    ..aOS(13, _omitFieldNames ? '' : 'originScope')
+    ..aOB(14, _omitFieldNames ? '' : 'readonlyExternal')
+    ..aOS(15, _omitFieldNames ? '' : 'approvalState')
+    ..aOS(16, _omitFieldNames ? '' : 'originKey')
+    ..aOS(17, _omitFieldNames ? '' : 'sourceSha256')
+    ..pPS(18, _omitFieldNames ? '' : 'shadowedEcosystems')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -4602,6 +5497,63 @@ class McpServerSummary extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(11)
   $pb.PbList<McpToolSummary> get tools => $_getList(10);
+
+  @$pb.TagNumber(12)
+  $core.String get originEcosystem => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set originEcosystem($core.String value) => $_setString(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasOriginEcosystem() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearOriginEcosystem() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.String get originScope => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set originScope($core.String value) => $_setString(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasOriginScope() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearOriginScope() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.bool get readonlyExternal => $_getBF(13);
+  @$pb.TagNumber(14)
+  set readonlyExternal($core.bool value) => $_setBool(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasReadonlyExternal() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearReadonlyExternal() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.String get approvalState => $_getSZ(14);
+  @$pb.TagNumber(15)
+  set approvalState($core.String value) => $_setString(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasApprovalState() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearApprovalState() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  $core.String get originKey => $_getSZ(15);
+  @$pb.TagNumber(16)
+  set originKey($core.String value) => $_setString(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasOriginKey() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearOriginKey() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $core.String get sourceSha256 => $_getSZ(16);
+  @$pb.TagNumber(17)
+  set sourceSha256($core.String value) => $_setString(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasSourceSha256() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearSourceSha256() => $_clearField(17);
+
+  @$pb.TagNumber(18)
+  $pb.PbList<$core.String> get shadowedEcosystems => $_getList(17);
 }
 
 class ListMcpServersRequest extends $pb.GeneratedMessage {

@@ -2208,6 +2208,9 @@ class PluginStateChangedNotice extends $pb.GeneratedMessage {
     $core.String? reason,
     $core.String? manifestHash,
     $fixnum.Int64? grantRevision,
+    $core.String? severity,
+    $core.String? errorReason,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>? errorMetadata,
   }) {
     final result = PluginStateChangedNotice._();
     if (pluginId != null) result.pluginId = pluginId;
@@ -2218,6 +2221,9 @@ class PluginStateChangedNotice extends $pb.GeneratedMessage {
     if (reason != null) result.reason = reason;
     if (manifestHash != null) result.manifestHash = manifestHash;
     if (grantRevision != null) result.grantRevision = grantRevision;
+    if (severity != null) result.severity = severity;
+    if (errorReason != null) result.errorReason = errorReason;
+    if (errorMetadata != null) result.errorMetadata.addEntries(errorMetadata);
     return result;
   }
 
@@ -2245,6 +2251,13 @@ class PluginStateChangedNotice extends $pb.GeneratedMessage {
     ..a<$fixnum.Int64>(
         8, _omitFieldNames ? '' : 'grantRevision', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOS(9, _omitFieldNames ? '' : 'severity')
+    ..aOS(10, _omitFieldNames ? '' : 'errorReason')
+    ..m<$core.String, $core.String>(11, _omitFieldNames ? '' : 'errorMetadata',
+        entryClassName: 'PluginStateChangedNotice.ErrorMetadataEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('verdor.core.v1'))
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2343,6 +2356,27 @@ class PluginStateChangedNotice extends $pb.GeneratedMessage {
   $core.bool hasGrantRevision() => $_has(7);
   @$pb.TagNumber(8)
   void clearGrantRevision() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get severity => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set severity($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasSeverity() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearSeverity() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get errorReason => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set errorReason($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasErrorReason() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearErrorReason() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $pb.PbMap<$core.String, $core.String> get errorMetadata => $_getMap(10);
 }
 
 class PluginActionApprovalNotice extends $pb.GeneratedMessage {

@@ -317,6 +317,31 @@ const SkillInfo$json = {
     {'1': 'has_references', '3': 6, '4': 1, '5': 8, '10': 'hasReferences'},
     {'1': 'source_plugin_id', '3': 7, '4': 1, '5': 9, '10': 'sourcePluginId'},
     {'1': 'source_market_id', '3': 8, '4': 1, '5': 9, '10': 'sourceMarketId'},
+    {'1': 'origin_ecosystem', '3': 9, '4': 1, '5': 9, '10': 'originEcosystem'},
+    {
+      '1': 'readonly_external',
+      '3': 10,
+      '4': 1,
+      '5': 8,
+      '10': 'readonlyExternal'
+    },
+    {'1': 'origin_key', '3': 11, '4': 1, '5': 9, '10': 'originKey'},
+    {
+      '1': 'discovery_approval_state',
+      '3': 12,
+      '4': 1,
+      '5': 9,
+      '10': 'discoveryApprovalState'
+    },
+    {
+      '1': 'shadowed_ecosystems',
+      '3': 13,
+      '4': 3,
+      '5': 9,
+      '10': 'shadowedEcosystems'
+    },
+    {'1': 'source_sha256', '3': 14, '4': 1, '5': 9, '10': 'sourceSha256'},
+    {'1': 'origin_scope', '3': 15, '4': 1, '5': 9, '10': 'originScope'},
   ],
 };
 
@@ -326,7 +351,12 @@ final $typed_data.Uint8List skillInfoDescriptor = $convert.base64Decode(
     'VzY3JpcHRpb24SFAoFc2NvcGUYAyABKAlSBXNjb3BlEhIKBHBhdGgYBCABKAlSBHBhdGgSGAoH'
     'ZW5hYmxlZBgFIAEoCFIHZW5hYmxlZBIlCg5oYXNfcmVmZXJlbmNlcxgGIAEoCFINaGFzUmVmZX'
     'JlbmNlcxIoChBzb3VyY2VfcGx1Z2luX2lkGAcgASgJUg5zb3VyY2VQbHVnaW5JZBIoChBzb3Vy'
-    'Y2VfbWFya2V0X2lkGAggASgJUg5zb3VyY2VNYXJrZXRJZA==');
+    'Y2VfbWFya2V0X2lkGAggASgJUg5zb3VyY2VNYXJrZXRJZBIpChBvcmlnaW5fZWNvc3lzdGVtGA'
+    'kgASgJUg9vcmlnaW5FY29zeXN0ZW0SKwoRcmVhZG9ubHlfZXh0ZXJuYWwYCiABKAhSEHJlYWRv'
+    'bmx5RXh0ZXJuYWwSHQoKb3JpZ2luX2tleRgLIAEoCVIJb3JpZ2luS2V5EjgKGGRpc2NvdmVyeV'
+    '9hcHByb3ZhbF9zdGF0ZRgMIAEoCVIWZGlzY292ZXJ5QXBwcm92YWxTdGF0ZRIvChNzaGFkb3dl'
+    'ZF9lY29zeXN0ZW1zGA0gAygJUhJzaGFkb3dlZEVjb3N5c3RlbXMSIwoNc291cmNlX3NoYTI1Nh'
+    'gOIAEoCVIMc291cmNlU2hhMjU2EiEKDG9yaWdpbl9zY29wZRgPIAEoCVILb3JpZ2luU2NvcGU=');
 
 @$core.Deprecated('Use listSkillsRequestDescriptor instead')
 const ListSkillsRequest$json = {

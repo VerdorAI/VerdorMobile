@@ -763,6 +763,31 @@ const PluginInfo$json = {
       '5': 8,
       '10': 'supportsBoardTracking'
     },
+    {'1': 'origin_ecosystem', '3': 32, '4': 1, '5': 9, '10': 'originEcosystem'},
+    {
+      '1': 'readonly_external',
+      '3': 33,
+      '4': 1,
+      '5': 8,
+      '10': 'readonlyExternal'
+    },
+    {'1': 'origin_key', '3': 34, '4': 1, '5': 9, '10': 'originKey'},
+    {
+      '1': 'discovery_approval_state',
+      '3': 35,
+      '4': 1,
+      '5': 9,
+      '10': 'discoveryApprovalState'
+    },
+    {
+      '1': 'shadowed_ecosystems',
+      '3': 36,
+      '4': 3,
+      '5': 9,
+      '10': 'shadowedEcosystems'
+    },
+    {'1': 'source_sha256', '3': 37, '4': 1, '5': 9, '10': 'sourceSha256'},
+    {'1': 'has_native_hooks', '3': 38, '4': 1, '5': 8, '10': 'hasNativeHooks'},
   ],
 };
 
@@ -795,7 +820,13 @@ final $typed_data.Uint8List pluginInfoDescriptor = $convert.base64Decode(
     'HCABKAhSFXN1cHBvcnRzQ29tbWl0TWVzc2FnZRJSChFidW5kbGVfY29tcG9uZW50cxgdIAMoCz'
     'IlLnZlcmRvci5jb3JlLnYxLlBsdWdpbkJ1bmRsZUNvbXBvbmVudFIQYnVuZGxlQ29tcG9uZW50'
     'cxImCg9yZWFkbWVfcmVsX3BhdGgYHiABKAlSDXJlYWRtZVJlbFBhdGgSNgoXc3VwcG9ydHNfYm'
-    '9hcmRfdHJhY2tpbmcYHyABKAhSFXN1cHBvcnRzQm9hcmRUcmFja2luZw==');
+    '9hcmRfdHJhY2tpbmcYHyABKAhSFXN1cHBvcnRzQm9hcmRUcmFja2luZxIpChBvcmlnaW5fZWNv'
+    'c3lzdGVtGCAgASgJUg9vcmlnaW5FY29zeXN0ZW0SKwoRcmVhZG9ubHlfZXh0ZXJuYWwYISABKA'
+    'hSEHJlYWRvbmx5RXh0ZXJuYWwSHQoKb3JpZ2luX2tleRgiIAEoCVIJb3JpZ2luS2V5EjgKGGRp'
+    'c2NvdmVyeV9hcHByb3ZhbF9zdGF0ZRgjIAEoCVIWZGlzY292ZXJ5QXBwcm92YWxTdGF0ZRIvCh'
+    'NzaGFkb3dlZF9lY29zeXN0ZW1zGCQgAygJUhJzaGFkb3dlZEVjb3N5c3RlbXMSIwoNc291cmNl'
+    'X3NoYTI1NhglIAEoCVIMc291cmNlU2hhMjU2EigKEGhhc19uYXRpdmVfaG9va3MYJiABKAhSDm'
+    'hhc05hdGl2ZUhvb2tz');
 
 @$core.Deprecated('Use listPluginsRequestDescriptor instead')
 const ListPluginsRequest$json = {
@@ -3592,3 +3623,118 @@ final $typed_data.Uint8List setPluginSecretsResponseDescriptor =
     $convert.base64Decode(
         'ChhTZXRQbHVnaW5TZWNyZXRzUmVzcG9uc2USOQoEa2V5cxgBIAMoCzIlLnZlcmRvci5jb3JlLn'
         'YxLlBsdWdpblNlY3JldEtleVN0YXR1c1IEa2V5cw==');
+
+@$core.Deprecated('Use rescanMarketplaceCapabilitiesRequestDescriptor instead')
+const RescanMarketplaceCapabilitiesRequest$json = {
+  '1': 'RescanMarketplaceCapabilitiesRequest',
+  '2': [
+    {'1': 'workspace_root', '3': 1, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {
+      '1': 'refresh_remote_markets',
+      '3': 2,
+      '4': 1,
+      '5': 8,
+      '10': 'refreshRemoteMarkets'
+    },
+  ],
+};
+
+/// Descriptor for `RescanMarketplaceCapabilitiesRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List rescanMarketplaceCapabilitiesRequestDescriptor =
+    $convert.base64Decode(
+        'CiRSZXNjYW5NYXJrZXRwbGFjZUNhcGFiaWxpdGllc1JlcXVlc3QSJQoOd29ya3NwYWNlX3Jvb3'
+        'QYASABKAlSDXdvcmtzcGFjZVJvb3QSNAoWcmVmcmVzaF9yZW1vdGVfbWFya2V0cxgCIAEoCFIU'
+        'cmVmcmVzaFJlbW90ZU1hcmtldHM=');
+
+@$core.Deprecated('Use rescanMarketplaceCapabilitiesResponseDescriptor instead')
+const RescanMarketplaceCapabilitiesResponse$json = {
+  '1': 'RescanMarketplaceCapabilitiesResponse',
+  '2': [
+    {
+      '1': 'live_metrics',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.MarketplaceLiveMetrics',
+      '10': 'liveMetrics'
+    },
+    {'1': 'warnings', '3': 2, '4': 3, '5': 9, '10': 'warnings'},
+  ],
+};
+
+/// Descriptor for `RescanMarketplaceCapabilitiesResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List rescanMarketplaceCapabilitiesResponseDescriptor =
+    $convert.base64Decode(
+        'CiVSZXNjYW5NYXJrZXRwbGFjZUNhcGFiaWxpdGllc1Jlc3BvbnNlEkkKDGxpdmVfbWV0cmljcx'
+        'gBIAEoCzImLnZlcmRvci5jb3JlLnYxLk1hcmtldHBsYWNlTGl2ZU1ldHJpY3NSC2xpdmVNZXRy'
+        'aWNzEhoKCHdhcm5pbmdzGAIgAygJUgh3YXJuaW5ncw==');
+
+@$core.Deprecated('Use setExternalCapabilityDecisionRequestDescriptor instead')
+const SetExternalCapabilityDecisionRequest$json = {
+  '1': 'SetExternalCapabilityDecisionRequest',
+  '2': [
+    {'1': 'origin_key', '3': 1, '4': 1, '5': 9, '10': 'originKey'},
+    {'1': 'workspace_root', '3': 2, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {'1': 'capability_kind', '3': 3, '4': 1, '5': 9, '10': 'capabilityKind'},
+    {'1': 'origin_ecosystem', '3': 4, '4': 1, '5': 9, '10': 'originEcosystem'},
+    {
+      '1': 'expected_source_sha256',
+      '3': 5,
+      '4': 1,
+      '5': 9,
+      '10': 'expectedSourceSha256'
+    },
+    {
+      '1': 'approved',
+      '3': 6,
+      '4': 1,
+      '5': 8,
+      '9': 0,
+      '10': 'approved',
+      '17': true
+    },
+    {
+      '1': 'enabled',
+      '3': 7,
+      '4': 1,
+      '5': 8,
+      '9': 1,
+      '10': 'enabled',
+      '17': true
+    },
+  ],
+  '8': [
+    {'1': '_approved'},
+    {'1': '_enabled'},
+  ],
+};
+
+/// Descriptor for `SetExternalCapabilityDecisionRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List setExternalCapabilityDecisionRequestDescriptor = $convert.base64Decode(
+    'CiRTZXRFeHRlcm5hbENhcGFiaWxpdHlEZWNpc2lvblJlcXVlc3QSHQoKb3JpZ2luX2tleRgBIA'
+    'EoCVIJb3JpZ2luS2V5EiUKDndvcmtzcGFjZV9yb290GAIgASgJUg13b3Jrc3BhY2VSb290EicK'
+    'D2NhcGFiaWxpdHlfa2luZBgDIAEoCVIOY2FwYWJpbGl0eUtpbmQSKQoQb3JpZ2luX2Vjb3N5c3'
+    'RlbRgEIAEoCVIPb3JpZ2luRWNvc3lzdGVtEjQKFmV4cGVjdGVkX3NvdXJjZV9zaGEyNTYYBSAB'
+    'KAlSFGV4cGVjdGVkU291cmNlU2hhMjU2Eh8KCGFwcHJvdmVkGAYgASgISABSCGFwcHJvdmVkiA'
+    'EBEh0KB2VuYWJsZWQYByABKAhIAVIHZW5hYmxlZIgBAUILCglfYXBwcm92ZWRCCgoIX2VuYWJs'
+    'ZWQ=');
+
+@$core.Deprecated('Use setExternalCapabilityDecisionResponseDescriptor instead')
+const SetExternalCapabilityDecisionResponse$json = {
+  '1': 'SetExternalCapabilityDecisionResponse',
+  '2': [
+    {'1': 'origin_key', '3': 1, '4': 1, '5': 9, '10': 'originKey'},
+    {'1': 'approval_state', '3': 2, '4': 1, '5': 9, '10': 'approvalState'},
+    {'1': 'approved', '3': 3, '4': 1, '5': 8, '10': 'approved'},
+    {'1': 'enabled', '3': 4, '4': 1, '5': 8, '10': 'enabled'},
+    {'1': 'decision_rev', '3': 5, '4': 1, '5': 4, '10': 'decisionRev'},
+  ],
+};
+
+/// Descriptor for `SetExternalCapabilityDecisionResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List setExternalCapabilityDecisionResponseDescriptor =
+    $convert.base64Decode(
+        'CiVTZXRFeHRlcm5hbENhcGFiaWxpdHlEZWNpc2lvblJlc3BvbnNlEh0KCm9yaWdpbl9rZXkYAS'
+        'ABKAlSCW9yaWdpbktleRIlCg5hcHByb3ZhbF9zdGF0ZRgCIAEoCVINYXBwcm92YWxTdGF0ZRIa'
+        'CghhcHByb3ZlZBgDIAEoCFIIYXBwcm92ZWQSGAoHZW5hYmxlZBgEIAEoCFIHZW5hYmxlZBIhCg'
+        'xkZWNpc2lvbl9yZXYYBSABKARSC2RlY2lzaW9uUmV2');
