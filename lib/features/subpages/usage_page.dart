@@ -322,7 +322,7 @@ class _UsagePageState extends ConsumerState<UsagePage> {
           (pt) => VerdorChartDatum(
             label: pt.dayLabel,
             value: pt.totalTokens.toDouble(),
-            tooltipHeader: '${pt.dayLabel} · ${pt.sessionsCount} 次对话',
+            tooltipHeader: '${pt.dayLabel} · ${pt.sessionsCount} 轮对话',
             tooltipDetail: '${formatCompactChartValue(pt.totalTokens)} 令牌',
           ),
         )
@@ -368,7 +368,7 @@ class _UsagePageState extends ConsumerState<UsagePage> {
                 borderRadius: BorderRadius.circular(MobileRadii.pill),
               ),
               child: Text(
-                '${selectedPoint.dayLabel} · ${selectedPoint.sessionsCount} 次对话 · $compactSelectedTokens 令牌',
+                '${selectedPoint.dayLabel} · ${selectedPoint.sessionsCount} 轮对话 · $compactSelectedTokens 令牌',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(

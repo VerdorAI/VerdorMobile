@@ -944,8 +944,8 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
     unawaited(
       showAppearanceQuickPopover(
         context: context,
-        initialBarrierColor: initialTokens.scrim,
-        shellBuilder: (dialogCtx) => Consumer(
+        initialTokens: initialTokens,
+        builder: (dialogCtx, buildLiveModal) => Consumer(
           builder: (ctx, ref, _) {
             final p = ref.watch(mobilePreferencesProvider);
             final n = ref.read(mobilePreferencesProvider.notifier);
@@ -954,8 +954,8 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
               platformBrightness: MediaQuery.platformBrightnessOf(ctx),
               palette: p.colorPalette,
             );
-            return HeadlessPopoverShell(
-              tokens: liveTokens,
+            return buildLiveModal(
+              liveTokens: liveTokens,
               child: MobileAppearanceQuickPanel(
                 tokens: liveTokens,
                 themePreference: p.themePreference,

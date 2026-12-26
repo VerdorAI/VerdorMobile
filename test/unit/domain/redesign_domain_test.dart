@@ -6,6 +6,8 @@ import 'package:verdor_mobile/data/mobile_repositories.dart';
 import 'package:verdor_mobile/domain/recovery/magic_link_parser.dart';
 import 'package:verdor_mobile/domain/timeline/plan_extractor.dart';
 import 'package:verdor_mobile/domain/workspace/mobile_domain_models.dart';
+import 'package:verdor_mobile/platform/platform_ports.dart';
+import 'package:verdor_mobile/transport/transport_contracts.dart';
 
 void main() {
   group('extractSessionPlanEntries 计划归约与 M06 清空语义', () {
@@ -92,6 +94,92 @@ void main() {
       );
       expect(login, isA<HubLoginMagicLink>());
       expect((login as HubLoginMagicLink).hubUrl, 'https://hub.verdor.dev');
+    });
+
+    test('支持解析直连魔术链 token / pair_code / code 与 #fragment 凭据且 toString 严格脱敏', () {
+      final withToken =
+          VerdorMagicLinkParser.parse(
+                'verdor://connect?mode=direct&endpoint=192.168.1.20:4820&fp=aabbcc&token=vdir_secret_token_1',
+              )
+              as DirectConnectMagicLink;
+      expect(withToken.token, 'vdir_secret_token_1');
+      expect(withToken.isOneTimePairCode, isFalse);
+      expect(withToken.toString(), isNot(contains('vdir_secret_token_1')));
+
+      final withPairCode =
+          VerdorMagicLinkParser.parse(
+                'verdor://connect?mode=direct&endpoint=192.168.1.20:4820&fp=aabbcc&pair_code=vpair_once_987',
+              )
+              as DirectConnectMagicLink;
+      expect(withPairCode.token, 'vpair_once_987');
+      expect(withPairCode.isOneTimePairCode, isTrue);
+      expect(withPairCode.toString(), isNot(contains('vpair_once_987')));
+
+      final withCode =
+          VerdorMagicLinkParser.parse(
+                'verdor://connect?mode=direct&endpoint=10.0.0.5:4820&fp=1122&code=static_shared_key',
+              )
+              as DirectConnectMagicLink;
+      expect(withCode.token, 'static_shared_key');
+
+      final directPairUri =
+          VerdorMagicLinkParser.parse(
+                'verdor://direct/pair?id=daemon-lan-1&fp=ddeeff&addr=10.0.0.9:4820#vpair_frag_secret',
+              )
+              as DirectConnectMagicLink;
+      expect(directPairUri.daemonId, 'daemon-lan-1');
+      expect(directPairUri.endpoint, '10.0.0.9:4820');
+      expect(directPairUri.fingerprint, 'ddeeff');
+      expect(directPairUri.token, 'vpair_frag_secret');
+      expect(directPairUri.isOneTimePairCode, isTrue);
+      expect(directPairUri.toString(), isNot(contains('vpair_frag_secret')));
+    });
+
+    test('DirectCredentialStore 安全持久化令牌且 EndpointProfile JSON 绝不落明文凭据', () async {
+      final storage = InMemorySecureStorage();
+      final credStore = DirectCredentialStore(storage);
+      final profile = EndpointProfile(
+        daemonId: EndpointProfile.directDaemonIdForEndpoint('192.168.1.8:4820'),
+        displayName: '工作室 Mac',
+        routeMode: ConnectionRouteMode.directTls,
+        endpoint: '192.168.1.8:4820',
+        pinnedFingerprintHex: 'abcd1234',
+      );
+
+      final serialized = profile.toJson();
+      expect(serialized.containsKey('token'), isFalse);
+      expect(serialized.containsKey('bearerToken'), isFalse);
+
+      await credStore.writeToken(
+        daemonId: profile.daemonId,
+        endpoint: profile.endpoint,
+        token: 'vdir_persisted_99',
+        credentialId: 'cred-1',
+      );
+      expect(
+        await credStore.readToken(daemonId: profile.daemonId),
+        'vdir_persisted_99',
+      );
+      expect(
+        await credStore.readToken(
+          daemonId: 'other-id',
+          endpoint: '192.168.1.8:4820',
+        ),
+        'vdir_persisted_99',
+      );
+      expect(await credStore.readCredentialId(profile.daemonId), 'cred-1');
+
+      await credStore.deleteToken(
+        daemonId: profile.daemonId,
+        endpoint: profile.endpoint,
+      );
+      expect(
+        await credStore.readToken(
+          daemonId: profile.daemonId,
+          endpoint: profile.endpoint,
+        ),
+        isNull,
+      );
     });
 
     test('显式拦截 verdor://hub/pair 防误销一次性节点配对码', () {

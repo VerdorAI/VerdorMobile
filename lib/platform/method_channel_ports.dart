@@ -10,6 +10,12 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:verdor_mobile/platform/platform_ports.dart';
 
+/// 支持显式注销原生 `MethodChannel` 回调与内部广播流的可释放端口契约。
+abstract interface class DisposablePlatformPort {
+  /// 释放底层原生通道处理器与广播流控制器。
+  Future<void> dispose();
+}
+
 /// 移动端统一原生桥接通道名常量。
 abstract final class VerdorPlatformChannels {
   /// 安全存储通道名（Keychain / Android Keystore / AssetStore·HUKS）。
@@ -113,9 +119,11 @@ class MethodChannelBiometricPort implements BiometricPort {
 }
 
 /// 基于 [MethodChannel] 的系统级实时活动胶囊端口（不支持时安全返回 `false`）。
-class MethodChannelLiveActivityPort implements LiveActivityPort {
+class MethodChannelLiveActivityPort
+    implements LiveActivityPort, DisposablePlatformPort {
   /// 构造实况活动通道端口。
   MethodChannelLiveActivityPort() {
+    _activeOwner = this;
     _channel.setMethodCallHandler((MethodCall call) async {
       if (call.method == 'onTapAction') {
         final target = call.arguments as String?;
@@ -129,6 +137,7 @@ class MethodChannelLiveActivityPort implements LiveActivityPort {
   static const MethodChannel _channel = MethodChannel(
     VerdorPlatformChannels.liveActivity,
   );
+  static MethodChannelLiveActivityPort? _activeOwner;
   final StreamController<String> _tapController =
       StreamController<String>.broadcast();
 
@@ -171,8 +180,17 @@ class MethodChannelLiveActivityPort implements LiveActivityPort {
   @override
   Stream<String> get onTapAction => _tapController.stream;
 
-  /// 关闭广播流控制器。
-  Future<void> dispose() => _tapController.close();
+  /// 注销原生回调并关闭广播流控制器。
+  @override
+  Future<void> dispose() async {
+    if (identical(_activeOwner, this)) {
+      _activeOwner = null;
+      _channel.setMethodCallHandler(null);
+    }
+    if (!_tapController.isClosed) {
+      await _tapController.close();
+    }
+  }
 }
 
 /// 基于 [MethodChannel] 的原生扫码配对端口。
@@ -226,11 +244,13 @@ class MethodChannelPushPort implements PushPort {
 }
 
 /// 基于 [MethodChannel] 的外部浏览器唤起与 OAuth2 深链接收端口。
-class MethodChannelSystemLinkPort implements SystemLinkPort {
+class MethodChannelSystemLinkPort
+    implements SystemLinkPort, DisposablePlatformPort {
   /// 构造系统链接端口，可选注入测试回调覆写 [onOpenUrl]。
   MethodChannelSystemLinkPort({
     this.onOpenUrl,
   }) {
+    _activeOwner = this;
     _channel.setMethodCallHandler((MethodCall call) async {
       if (call.method == 'onDeepLink') {
         final uri = call.arguments as String?;
@@ -244,6 +264,7 @@ class MethodChannelSystemLinkPort implements SystemLinkPort {
   static const MethodChannel _channel = MethodChannel(
     VerdorPlatformChannels.system,
   );
+  static MethodChannelSystemLinkPort? _activeOwner;
 
   /// 可选外部浏览器拉起覆写回调。
   final Future<bool> Function(String url)? onOpenUrl;
@@ -279,6 +300,15 @@ class MethodChannelSystemLinkPort implements SystemLinkPort {
   @override
   Stream<String> get onDeepLink => _deepLinkController.stream;
 
-  /// 关闭深度链接广播流。
-  Future<void> dispose() => _deepLinkController.close();
+  /// 注销原生回调并关闭深度链接广播流。
+  @override
+  Future<void> dispose() async {
+    if (identical(_activeOwner, this)) {
+      _activeOwner = null;
+      _channel.setMethodCallHandler(null);
+    }
+    if (!_deepLinkController.isClosed) {
+      await _deepLinkController.close();
+    }
+  }
 }

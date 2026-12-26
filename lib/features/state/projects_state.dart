@@ -4,6 +4,8 @@
 /// 展开单卡时按需并发调用 `InspectRegisteredRepo` 与 `WorkspaceService.ListWorktrees`。
 library;
 
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:verdor_mobile/domain/workspace/mobile_domain_models.dart';
 import 'package:verdor_mobile/features/workspace_state.dart';
@@ -49,16 +51,59 @@ class MobileProjectsState {
 
 /// 项目页面状态控制器。
 class MobileProjectsNotifier extends Notifier<MobileProjectsState> {
+  int _loadGen = 0;
+  String _boundDeviceId = '';
+  bool _needsReloadOnConnect = false;
+
   @override
-  MobileProjectsState build() => const MobileProjectsState();
+  MobileProjectsState build() {
+    _loadGen = 0;
+    _needsReloadOnConnect = false;
+    _boundDeviceId = ref.read(mobileWorkspaceProvider).activeDeviceId;
+    ref.listen<(String, DeviceConnectionStatus)>(
+      mobileWorkspaceProvider.select(
+        (s) => (s.activeDeviceId, s.connectionStatus),
+      ),
+      (prev, next) {
+        final (nextDeviceId, nextStatus) = next;
+        final deviceChanged = nextDeviceId != _boundDeviceId;
+        final disconnected =
+            nextStatus == DeviceConnectionStatus.disconnected ||
+            nextDeviceId.isEmpty;
+        if (deviceChanged || disconnected) {
+          _boundDeviceId = nextDeviceId;
+          _loadGen++;
+          state = const MobileProjectsState();
+          if (nextDeviceId.isNotEmpty &&
+              nextStatus == DeviceConnectionStatus.connected) {
+            _needsReloadOnConnect = false;
+            unawaited(load());
+          } else {
+            _needsReloadOnConnect = nextDeviceId.isNotEmpty;
+          }
+        } else if (prev != null &&
+            prev.$2 != DeviceConnectionStatus.connected &&
+            nextStatus == DeviceConnectionStatus.connected &&
+            nextDeviceId.isNotEmpty &&
+            (_needsReloadOnConnect || state.errorMessage != null)) {
+          _needsReloadOnConnect = false;
+          unawaited(load());
+        }
+      },
+    );
+    return const MobileProjectsState();
+  }
 
   /// 从当前已连接电脑拉取已登记项目库清单。
   Future<void> load() async {
+    final myGen = ++_loadGen;
+    final wsState = ref.read(mobileWorkspaceProvider);
+    final targetDeviceId = wsState.activeDeviceId;
+    _boundDeviceId = targetDeviceId;
     final wsNotifier = ref.read(mobileWorkspaceProvider.notifier);
     final nodeRepo = wsNotifier.activeNodeRepo;
-    final deviceName =
-        ref.read(mobileWorkspaceProvider).activeDevice?.displayName ?? '当前电脑';
-    if (nodeRepo == null) {
+    final deviceName = wsState.activeDevice?.displayName ?? '当前电脑';
+    if (nodeRepo == null || targetDeviceId.isEmpty) {
       state = const MobileProjectsState(
         errorMessage: '请先选择并连接一台在线电脑，再浏览其已登记项目。',
       );
@@ -68,7 +113,9 @@ class MobileProjectsNotifier extends Notifier<MobileProjectsState> {
     state = state.copyWith(loading: true, clearError: true);
     try {
       final repos = await nodeRepo.listRegisteredRepos();
-      if (!ref.mounted) {
+      if (!ref.mounted ||
+          myGen != _loadGen ||
+          ref.read(mobileWorkspaceProvider).activeDeviceId != targetDeviceId) {
         return;
       }
       final mapped = repos
@@ -102,10 +149,16 @@ class MobileProjectsNotifier extends Notifier<MobileProjectsState> {
         expandedRepoId: mapped.isNotEmpty ? mapped.first.repoId : '',
       );
       if (mapped.isNotEmpty) {
-        await _ensureDetailsLoaded(mapped.first);
+        await _ensureDetailsLoaded(
+          mapped.first,
+          expectedGen: myGen,
+          expectedDeviceId: targetDeviceId,
+        );
       }
     } catch (e) {
-      if (ref.mounted) {
+      if (ref.mounted &&
+          myGen == _loadGen &&
+          ref.read(mobileWorkspaceProvider).activeDeviceId == targetDeviceId) {
         state = state.copyWith(
           loading: false,
           errorMessage: '读取项目库失败：$e',
@@ -120,16 +173,26 @@ class MobileProjectsNotifier extends Notifier<MobileProjectsState> {
       state = state.copyWith(expandedRepoId: '');
       return;
     }
+    final myGen = _loadGen;
+    final targetDeviceId = ref.read(mobileWorkspaceProvider).activeDeviceId;
     state = state.copyWith(expandedRepoId: repoId);
     for (final p in state.projects) {
       if (p.repoId == repoId) {
-        await _ensureDetailsLoaded(p);
+        await _ensureDetailsLoaded(
+          p,
+          expectedGen: myGen,
+          expectedDeviceId: targetDeviceId,
+        );
         break;
       }
     }
   }
 
-  Future<void> _ensureDetailsLoaded(ProjectDetailModel target) async {
+  Future<void> _ensureDetailsLoaded(
+    ProjectDetailModel target, {
+    required int expectedGen,
+    required String expectedDeviceId,
+  }) async {
     if (target.detailsLoaded) {
       return;
     }
@@ -150,6 +213,12 @@ class MobileProjectsNotifier extends Notifier<MobileProjectsState> {
       skillNames = inspected.projectSkills.toList(growable: false);
     } catch (_) {}
 
+    if (!ref.mounted ||
+        expectedGen != _loadGen ||
+        ref.read(mobileWorkspaceProvider).activeDeviceId != expectedDeviceId) {
+      return;
+    }
+
     if (wsRepo != null && target.originRootPath.isNotEmpty) {
       try {
         final wts = await wsRepo.listWorktrees(target.originRootPath);
@@ -157,7 +226,9 @@ class MobileProjectsNotifier extends Notifier<MobileProjectsState> {
       } catch (_) {}
     }
 
-    if (!ref.mounted) {
+    if (!ref.mounted ||
+        expectedGen != _loadGen ||
+        ref.read(mobileWorkspaceProvider).activeDeviceId != expectedDeviceId) {
       return;
     }
     state = state.copyWith(

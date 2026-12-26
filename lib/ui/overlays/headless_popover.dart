@@ -97,59 +97,90 @@ class HeadlessPopoverShell extends StatelessWidget {
   }
 }
 
-/// 弹出幽篁无头一体式浮层（支持底部停靠或居中模态）。
+/// 弹出幽篁无头一体式浮层（透明路由 barrier + 响应式 [PaperInkTokens] 动态遮罩与卡片，零旧色残留）。
+///
+/// 可传入传统 [builder] 或带实时令牌回调的 [themedBuilder]（二者至少提供其一）。
 Future<T?> showHeadlessPopover<T>({
   required BuildContext context,
   required PaperInkTokens tokens,
-  required WidgetBuilder builder,
+  WidgetBuilder? builder,
+  Widget Function(BuildContext dialogContext, PaperInkTokens liveTokens)?
+      themedBuilder,
   bool centered = false,
   bool barrierDismissible = true,
 }) {
+  assert(
+    builder != null || themedBuilder != null,
+    'builder 与 themedBuilder 须至少提供一项',
+  );
   return showGeneralDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
     barrierLabel: '关闭浮层',
-    barrierColor: tokens.scrim,
+    barrierColor: const Color(0x00000000),
     transitionDuration: const Duration(milliseconds: 220),
-    pageBuilder: (dialogCtx, _, _) {
+    pageBuilder: (dialogCtx, animation, _) {
+      final liveTokens = VerdorThemeScope.maybeOf(
+        dialogCtx,
+        fallback: tokens,
+      );
       final bottomInset = MediaQuery.viewInsetsOf(dialogCtx).bottom;
       final safeBottom = MediaQuery.paddingOf(dialogCtx).bottom;
-      return Padding(
-        padding: EdgeInsets.fromLTRB(
-          14,
-          MediaQuery.paddingOf(dialogCtx).top + 16,
-          14,
-          (bottomInset > 0 ? bottomInset : safeBottom) + 14,
-        ),
-        child: Align(
-          alignment: centered ? Alignment.center : Alignment.bottomCenter,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: 440,
-              maxHeight: MediaQuery.sizeOf(dialogCtx).height * 0.82,
-            ),
-            child: HeadlessPopoverShell(
-              tokens: tokens,
-              child: builder(dialogCtx),
-            ),
-          ),
-        ),
-      );
-    },
-    transitionBuilder: (_, animation, _, child) {
       final curved = CurvedAnimation(
         parent: animation,
         curve: Curves.easeOutCubic,
       );
-      return FadeTransition(
-        opacity: curved,
-        child: SlideTransition(
-          position: Tween<Offset>(
-            begin: centered ? const Offset(0, 0.04) : const Offset(0, 0.12),
-            end: Offset.zero,
-          ).animate(curved),
-          child: child,
-        ),
+      final content = themedBuilder != null
+          ? themedBuilder(dialogCtx, liveTokens)
+          : builder!(dialogCtx);
+
+      return Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          FadeTransition(
+            opacity: curved,
+            child: GestureDetector(
+              key: const ValueKey<String>('headless_popover_scrim'),
+              behavior: HitTestBehavior.opaque,
+              onTap: barrierDismissible
+                  ? () => Navigator.of(dialogCtx).maybePop()
+                  : null,
+              child: ColoredBox(color: liveTokens.scrim),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              14,
+              MediaQuery.paddingOf(dialogCtx).top + 16,
+              14,
+              (bottomInset > 0 ? bottomInset : safeBottom) + 14,
+            ),
+            child: Align(
+              alignment: centered ? Alignment.center : Alignment.bottomCenter,
+              child: FadeTransition(
+                opacity: curved,
+                child: SlideTransition(
+                  position: Tween<Offset>(
+                    begin: centered
+                        ? const Offset(0, 0.04)
+                        : const Offset(0, 0.12),
+                    end: Offset.zero,
+                  ).animate(curved),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: 440,
+                      maxHeight: MediaQuery.sizeOf(dialogCtx).height * 0.82,
+                    ),
+                    child: HeadlessPopoverShell(
+                      tokens: liveTokens,
+                      child: content,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       );
     },
   );
@@ -165,7 +196,7 @@ Future<T?> showAdaptiveContextMenu<T>({
   return showHeadlessPopover<T>(
     context: context,
     tokens: tokens,
-    builder: (ctx) => Column(
+    themedBuilder: (ctx, liveTokens) => Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -177,7 +208,7 @@ Future<T?> showAdaptiveContextMenu<T>({
               style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w600,
-                color: tokens.mutedForeground,
+                color: liveTokens.mutedForeground,
               ),
             ),
           ),
@@ -188,7 +219,7 @@ Future<T?> showAdaptiveContextMenu<T>({
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
               decoration: BoxDecoration(
-                color: action.selected ? tokens.emphasisSoft : null,
+                color: action.selected ? liveTokens.emphasisSoft : null,
                 borderRadius: BorderRadius.circular(MobileRadii.ctrl),
               ),
               child: Row(
@@ -198,10 +229,10 @@ Future<T?> showAdaptiveContextMenu<T>({
                       action.icon!,
                       size: 16,
                       color: action.destructive
-                          ? tokens.destructive
+                          ? liveTokens.destructive
                           : (action.selected
-                                ? tokens.emphasis
-                                : tokens.mutedForeground),
+                                ? liveTokens.emphasis
+                                : liveTokens.mutedForeground),
                     ),
                     const SizedBox(width: 10),
                   ],
@@ -217,10 +248,10 @@ Future<T?> showAdaptiveContextMenu<T>({
                                 ? FontWeight.w600
                                 : FontWeight.w500,
                             color: action.destructive
-                                ? tokens.destructive
+                                ? liveTokens.destructive
                                 : (action.selected
-                                      ? tokens.emphasis
-                                      : tokens.foreground),
+                                      ? liveTokens.emphasis
+                                      : liveTokens.foreground),
                           ),
                         ),
                         if (action.subtitle != null &&
@@ -231,7 +262,7 @@ Future<T?> showAdaptiveContextMenu<T>({
                               action.subtitle!,
                               style: TextStyle(
                                 fontSize: 11.5,
-                                color: tokens.mutedForeground,
+                                color: liveTokens.mutedForeground,
                               ),
                             ),
                           ),
@@ -245,7 +276,7 @@ Future<T?> showAdaptiveContextMenu<T>({
                         action.trailingText!,
                         style: TextStyle(
                           fontSize: 11.5,
-                          color: tokens.mutedForeground,
+                          color: liveTokens.mutedForeground,
                         ),
                       ),
                     ),
@@ -255,7 +286,7 @@ Future<T?> showAdaptiveContextMenu<T>({
                       child: VerdorIcon(
                         VerdorIconKind.check,
                         size: 15,
-                        color: tokens.emphasis,
+                        color: liveTokens.emphasis,
                       ),
                     ),
                 ],

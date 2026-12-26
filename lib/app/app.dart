@@ -333,8 +333,8 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
             tokens: t,
             centered: true,
             barrierDismissible: false,
-            builder: (sheetCtx) => TofuMismatchBlockView(
-              tokens: t,
+            themedBuilder: (sheetCtx, liveTokens) => TofuMismatchBlockView(
+              tokens: liveTokens,
               deviceName: tofu.deviceName,
               expectedFingerprint: tofu.expectedFingerprint,
               observedFingerprint: tofu.observedFingerprint,
@@ -385,33 +385,36 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
       routerConfig: _router,
       builder: (context, child) {
         final topInset = MediaQuery.paddingOf(context).top;
-        return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: overlayStyle,
-          child: ColoredBox(
-            color: tokens.background,
-            child: DefaultTextStyle(
-              style: TextStyle(
-                fontSize: 14,
-                color: tokens.foreground,
-                decoration: TextDecoration.none,
-              ),
-              child: Stack(
-                fit: StackFit.expand,
-                children: <Widget>[
-                  child ?? const SizedBox.shrink(),
-                  if (showInAppCapsule)
-                    Positioned(
-                      top: topInset + 6,
-                      left: 0,
-                      right: 0,
-                      child: _buildLiveCapsuleOverlay(
-                        tokens: tokens,
-                        state: wsState,
-                        pendingApprovals: pendingApprovals,
-                        privacyMasked: prefs.privacyLockScreenEnabled,
+        return VerdorThemeScope(
+          tokens: tokens,
+          child: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: overlayStyle,
+            child: ColoredBox(
+              color: tokens.background,
+              child: DefaultTextStyle(
+                style: TextStyle(
+                  fontSize: 14,
+                  color: tokens.foreground,
+                  decoration: TextDecoration.none,
+                ),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: <Widget>[
+                    child ?? const SizedBox.shrink(),
+                    if (showInAppCapsule)
+                      Positioned(
+                        top: topInset + 6,
+                        left: 0,
+                        right: 0,
+                        child: _buildLiveCapsuleOverlay(
+                          tokens: tokens,
+                          state: wsState,
+                          pendingApprovals: pendingApprovals,
+                          privacyMasked: prefs.privacyLockScreenEnabled,
+                        ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

@@ -11,6 +11,7 @@ library;
 import 'dart:async';
 
 import 'package:crypto/crypto.dart';
+import 'package:grpc/grpc.dart' as grpc;
 import 'package:grpc/service_api.dart' as grpc_api;
 import 'package:verdor_mobile/core/errors/verdor_error.dart';
 import 'package:verdor_mobile/data/grpc_mobile_repositories.dart';
@@ -58,7 +59,7 @@ class ActiveDaemonConnection {
   /// 释放底层 gRPC 通道与中继隧道。
   Future<void> dispose() async {
     try {
-      await channel.shutdown();
+      await channel.terminate();
     } catch (_) {}
     final activeTunnel = tunnel;
     if (activeTunnel != null) {
@@ -73,13 +74,18 @@ class DeviceConnectionManager {
   DeviceConnectionManager({
     required this.trustStore,
     required this.oauthService,
+    DirectCredentialStore? credentialStore,
     this.hubClientFactory,
     this.keepAliveInterval = YamuxProtocol.defaultKeepAliveInterval,
     this.keepAliveTimeout = YamuxProtocol.defaultKeepAliveTimeout,
-  });
+  }) : credentialStore =
+           credentialStore ?? DirectCredentialStore(trustStore.storage);
 
   /// TOFU 公钥信任库。
   final TofuTrustStore trustStore;
+
+  /// 直连 TLS Bearer 令牌与一次性配对码安全存储库。
+  final DirectCredentialStore credentialStore;
 
   /// Hub OAuth2 令牌与 URL 辅助服务。
   final HubOAuthService oauthService;
@@ -117,21 +123,81 @@ class DeviceConnectionManager {
     void Function(int rttMs)? onPingRtt,
     void Function(Object? reason)? onDisconnected,
     String clientId = 'verdor-mobile',
+    String clientDeviceName = '幽篁移动端',
+    String? directBearerToken,
   }) async {
     final connectSw = Stopwatch()..start();
 
     if (profile.routeMode == ConnectionRouteMode.directTls) {
+      final initialToken =
+          (directBearerToken != null && directBearerToken.trim().isNotEmpty)
+          ? directBearerToken.trim()
+          : ((await credentialStore.readToken(
+                  daemonId: profile.daemonId,
+                  endpoint: profile.endpoint,
+                ))
+                ?.trim() ??
+            '');
+      if (initialToken.isEmpty) {
+        throw const VerdorError(
+          kind: VerdorErrorKind.unauthorized,
+          userMessage: '缺少直连访问凭证，请在电脑端复制配对码或重新扫描配对二维码。',
+        );
+      }
+
+      var currentToken = initialToken;
+      var wasPairCode = initialToken.startsWith('vpair_');
       final (host, port) = _parseHostPort(profile.endpoint);
       final channel = GrpcChannelFactory.createDirectTlsChannel(
         host: host,
         port: port,
         expectedCertSha256: profile.pinnedFingerprintHex,
+        bearerTokenProvider: () => currentToken,
       );
       try {
         final nodeRepo = GrpcNodeRepository(channel);
+        if (wasPairCode) {
+          final issued = await nodeRepo
+              .issueDirectCredential(
+                clientId: clientId,
+                deviceName: clientDeviceName,
+              )
+              .timeout(const Duration(seconds: 12));
+          final exchangedToken = issued.bearerToken.trim();
+          if (exchangedToken.isEmpty) {
+            throw const VerdorError(
+              kind: VerdorErrorKind.unauthorized,
+              userMessage: '一次性配对码兑换未成功，请在电脑端重新生成配对二维码后重试。',
+            );
+          }
+          currentToken = exchangedToken;
+          wasPairCode = false;
+          await credentialStore.writeToken(
+            daemonId: profile.daemonId,
+            endpoint: profile.endpoint,
+            token: exchangedToken,
+            credentialId: issued.credentialId,
+          );
+        } else if (directBearerToken != null &&
+            directBearerToken.trim().isNotEmpty) {
+          await credentialStore.writeToken(
+            daemonId: profile.daemonId,
+            endpoint: profile.endpoint,
+            token: currentToken,
+          );
+        }
+
         final resp = await nodeRepo
             .handshake(clientId: clientId)
             .timeout(const Duration(seconds: 12));
+        if (resp.daemonId.trim().isNotEmpty &&
+            resp.daemonId.trim() != profile.daemonId) {
+          await credentialStore.writeToken(
+            daemonId: resp.daemonId.trim(),
+            endpoint: profile.endpoint,
+            token: currentToken,
+          );
+        }
         // 在已建好的 TLS + HTTP/2 连接上补测一次纯净 RPC 往返 RTT，剔除冷启动握手耗时。
         final rttSw = Stopwatch()..start();
         var rttMs = connectSw.elapsedMilliseconds;
@@ -151,6 +217,26 @@ class DeviceConnectionManager {
           daemonVersion: resp.daemonVersion,
           latencyMs: rttMs,
           connectDurationMs: connectSw.elapsedMilliseconds,
+        );
+      } on VerdorError {
+        await channel.shutdown();
+        rethrow;
+      } on grpc.GrpcError catch (e) {
+        await channel.shutdown();
+        if (e.code == grpc.StatusCode.unauthenticated ||
+            e.code == grpc.StatusCode.permissionDenied) {
+          throw VerdorError(
+            kind: VerdorErrorKind.unauthorized,
+            userMessage: wasPairCode
+                ? '一次性配对码无效或已过期，请在电脑端重新生成配对二维码。'
+                : '直连访问凭证无效或已被撤销，请重新扫码配对或更新访问凭证。',
+            detail: '${e.codeName}: ${e.message}',
+          );
+        }
+        throw VerdorError(
+          kind: VerdorErrorKind.network,
+          userMessage: '无法与直连电脑建立服务通信，请确认电脑端服务在线后重试。',
+          detail: '${e.codeName}: ${e.message}',
         );
       } catch (_) {
         await channel.shutdown();

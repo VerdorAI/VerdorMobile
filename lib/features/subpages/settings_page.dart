@@ -719,8 +719,12 @@ class SettingsPage extends ConsumerWidget {
       showHeadlessPopover<void>(
         context: context,
         tokens: tokens,
-        builder: (_) =>
-            PairDeviceSheet(tokens: tokens, onSubmit: wsNotifier.addDevice),
+        themedBuilder: (_, liveTokens) => PairDeviceSheet(
+          tokens: liveTokens,
+          onSubmit: (profile, credential) => unawaited(
+            wsNotifier.addDevice(profile, directCredential: credential),
+          ),
+        ),
       ),
     );
   }

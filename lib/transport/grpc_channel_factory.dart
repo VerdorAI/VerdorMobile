@@ -77,21 +77,63 @@ class TunnelClientTransportConnector extends ClientTransportConnector {
   }
 }
 
+/// 为直连 TLS 模式下的全部一元与流式 gRPC 调用自动注入 `authorization: Bearer <token>` 的拦截器。
+class DirectBearerAuthInterceptor extends ClientInterceptor {
+  /// 构造直连 Bearer 鉴权拦截器，[tokenProvider] 实时读取当前有效令牌（支持 `vpair_ -> vdir_` 原地轮换）。
+  DirectBearerAuthInterceptor(this._tokenProvider);
+
+  final String? Function() _tokenProvider;
+
+  CallOptions _injectBearer(CallOptions options) {
+    final token = _tokenProvider()?.trim() ?? '';
+    if (token.isEmpty) {
+      return options;
+    }
+    return options.mergedWith(
+      CallOptions(
+        metadata: <String, String>{'authorization': 'Bearer $token'},
+      ),
+    );
+  }
+
+  @override
+  ResponseFuture<R> interceptUnary<Q, R>(
+    ClientMethod<Q, R> method,
+    Q request,
+    CallOptions options,
+    ClientUnaryInvoker<Q, R> invoker,
+  ) {
+    return invoker(method, request, _injectBearer(options));
+  }
+
+  @override
+  ResponseStream<R> interceptStreaming<Q, R>(
+    ClientMethod<Q, R> method,
+    Stream<Q> requests,
+    CallOptions options,
+    ClientStreamingInvoker<Q, R> invoker,
+  ) {
+    return invoker(method, requests, _injectBearer(options));
+  }
+}
+
 /// 统一构建直连 TLS、Hub 零知识隧道或本地明文测试通道的工厂。
 class GrpcChannelFactory {
-  /// 创建直连 TLS（强制 `cert_sha256` 钉扎）的 gRPC 通道。
+  /// 创建直连 TLS（强制 `cert_sha256` 钉扎，可选自动注入 Bearer 鉴权元数据）的 gRPC 通道。
   static ClientTransportConnectorChannel createDirectTlsChannel({
     required String host,
     required int port,
     required String expectedCertSha256,
+    String? Function()? bearerTokenProvider,
   }) {
     final connector = DirectTlsConnector(
       host: host,
       port: port,
       expectedCertSha256: expectedCertSha256,
     );
-    return ClientTransportConnectorChannel(
+    return _AuthenticatedConnectorChannel(
       connector,
+      bearerTokenProvider: bearerTokenProvider,
       options: const ChannelOptions(
         credentials: ChannelCredentials.insecure(),
         idleTimeout: null,
@@ -151,8 +193,35 @@ class GrpcChannelFactory {
 }
 
 // ============================================================================
-// 私有适配器：将 TunnelByteStream 适配为 http2 所需的 StreamSink<List<int>>
+// 私有适配器：鉴权元数据注入通道与 TunnelByteStream Sink
 // ============================================================================
+
+class _AuthenticatedConnectorChannel extends ClientTransportConnectorChannel {
+  _AuthenticatedConnectorChannel(
+    super.connector, {
+    required super.options,
+    this.bearerTokenProvider,
+  });
+
+  final String? Function()? bearerTokenProvider;
+
+  @override
+  ClientCall<Q, R> createCall<Q, R>(
+    ClientMethod<Q, R> method,
+    Stream<Q> requests,
+    CallOptions options,
+  ) {
+    final token = bearerTokenProvider?.call()?.trim() ?? '';
+    final effectiveOptions = token.isEmpty
+        ? options
+        : options.mergedWith(
+            CallOptions(
+              metadata: <String, String>{'authorization': 'Bearer $token'},
+            ),
+          );
+    return super.createCall(method, requests, effectiveOptions);
+  }
+}
 
 class _TunnelByteStreamSink implements StreamSink<List<int>> {
   _TunnelByteStreamSink(this._stream);

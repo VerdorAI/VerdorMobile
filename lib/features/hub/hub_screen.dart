@@ -1191,8 +1191,8 @@ class _HubScreenState extends ConsumerState<HubScreen> {
     unawaited(
       showAppearanceQuickPopover(
         context: context,
-        initialBarrierColor: initialTokens.scrim,
-        shellBuilder: (dialogCtx) => Consumer(
+        initialTokens: initialTokens,
+        builder: (dialogCtx, buildLiveModal) => Consumer(
           builder: (ctx, ref, _) {
             final p = ref.watch(mobilePreferencesProvider);
             final n = ref.read(mobilePreferencesProvider.notifier);
@@ -1201,8 +1201,8 @@ class _HubScreenState extends ConsumerState<HubScreen> {
               platformBrightness: MediaQuery.platformBrightnessOf(ctx),
               palette: p.colorPalette,
             );
-            return HeadlessPopoverShell(
-              tokens: liveTokens,
+            return buildLiveModal(
+              liveTokens: liveTokens,
               child: MobileAppearanceQuickPanel(
                 tokens: liveTokens,
                 themePreference: p.themePreference,
@@ -1295,9 +1295,11 @@ class _HubScreenState extends ConsumerState<HubScreen> {
       await showHeadlessPopover<void>(
         context: context,
         tokens: widget.tokens,
-        builder: (_) => PairDeviceSheet(
-          tokens: widget.tokens,
-          onSubmit: notifier.addDevice,
+        themedBuilder: (_, liveTokens) => PairDeviceSheet(
+          tokens: liveTokens,
+          onSubmit: (profile, credential) => unawaited(
+            notifier.addDevice(profile, directCredential: credential),
+          ),
         ),
       );
     }

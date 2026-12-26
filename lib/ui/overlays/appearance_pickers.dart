@@ -396,55 +396,90 @@ class MobileAppearanceQuickPanel extends StatelessWidget {
   }
 }
 
-/// 弹出底栏长按触发的无头外观快选浮层（单层 [HeadlessPopoverShell] 支持实时热换肤）。
+/// 弹出底栏长按触发的无头外观快选浮层（透明路由 barrier + 实时响应 [PaperInkTokens] 动态遮罩与单层 [HeadlessPopoverShell]）。
 Future<void> showAppearanceQuickPopover({
   required BuildContext context,
-  required Color initialBarrierColor,
-  required Widget Function(BuildContext dialogContext) shellBuilder,
+  PaperInkTokens initialTokens = VerdorThemeTokens.qinqiLight,
+  required Widget Function(
+    BuildContext dialogContext,
+    Widget Function({
+      required PaperInkTokens liveTokens,
+      required Widget child,
+    })
+    buildLiveModal,
+  )
+  builder,
 }) {
   return showGeneralDialog<void>(
     context: context,
     barrierDismissible: true,
     barrierLabel: '关闭外观切换浮层',
-    barrierColor: initialBarrierColor,
+    barrierColor: const Color(0x00000000),
     transitionDuration: const Duration(milliseconds: 220),
-    pageBuilder: (dialogCtx, _, _) {
-      final bottomInset = MediaQuery.viewInsetsOf(dialogCtx).bottom;
-      final safeBottom = MediaQuery.paddingOf(dialogCtx).bottom;
-      return Padding(
-        padding: EdgeInsets.fromLTRB(
-          14,
-          MediaQuery.paddingOf(dialogCtx).top + 16,
-          14,
-          (bottomInset > 0 ? bottomInset : safeBottom) + 14,
-        ),
-        child: Align(
-          alignment: Alignment.bottomCenter,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: 440,
-              maxHeight: MediaQuery.sizeOf(dialogCtx).height * 0.82,
-            ),
-            child: shellBuilder(dialogCtx),
-          ),
-        ),
-      );
-    },
-    transitionBuilder: (_, animation, _, child) {
+    pageBuilder: (dialogCtx, animation, _) {
       final curved = CurvedAnimation(
         parent: animation,
         curve: Curves.easeOutCubic,
       );
-      return FadeTransition(
-        opacity: curved,
-        child: SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(0, 0.12),
-            end: Offset.zero,
-          ).animate(curved),
-          child: child,
-        ),
-      );
+      return builder(dialogCtx, ({
+        required PaperInkTokens liveTokens,
+        required Widget child,
+      }) {
+        final resolved = VerdorThemeScope.maybeOf(
+          dialogCtx,
+          fallback: liveTokens,
+        );
+        // 若宿主由外部状态流直接传入最新 liveTokens，优先采用宿主实时令牌以兼容无根作用域单测。
+        final effectiveTokens = liveTokens != initialTokens
+            ? liveTokens
+            : resolved;
+        final bottomInset = MediaQuery.viewInsetsOf(dialogCtx).bottom;
+        final safeBottom = MediaQuery.paddingOf(dialogCtx).bottom;
+        return Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            FadeTransition(
+              opacity: curved,
+              child: GestureDetector(
+                key: const ValueKey<String>('appearance_quick_popover_scrim'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () => Navigator.of(dialogCtx).maybePop(),
+                child: ColoredBox(color: effectiveTokens.scrim),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(
+                14,
+                MediaQuery.paddingOf(dialogCtx).top + 16,
+                14,
+                (bottomInset > 0 ? bottomInset : safeBottom) + 14,
+              ),
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: FadeTransition(
+                  opacity: curved,
+                  child: SlideTransition(
+                    position: Tween<Offset>(
+                      begin: const Offset(0, 0.12),
+                      end: Offset.zero,
+                    ).animate(curved),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: 440,
+                        maxHeight: MediaQuery.sizeOf(dialogCtx).height * 0.82,
+                      ),
+                      child: HeadlessPopoverShell(
+                        tokens: effectiveTokens,
+                        child: child,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      });
     },
   );
 }

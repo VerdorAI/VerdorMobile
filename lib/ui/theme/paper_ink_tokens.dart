@@ -565,3 +565,47 @@ class VerdorThemeTokens {
   /// 兼容旧 `NativeTokens.userBubbleBg`。
   Color get userBubbleBg => secondary;
 }
+
+/// 向全应用路由与顶层无头浮层实时广播当前生效 [VerdorThemeTokens] 的继承作用域。
+class VerdorThemeScope extends InheritedWidget {
+  /// 构造主题令牌作用域。
+  const VerdorThemeScope({
+    super.key,
+    required this.tokens,
+    required super.child,
+  });
+
+  /// 当前实时解析生效的四态主题令牌。
+  final VerdorThemeTokens tokens;
+
+  /// 响应式订阅最近的 [VerdorThemeScope]；若独立组件测试未挂载根作用域，
+  /// 则在系统平台明暗变化时按 [fallback] 的配色自动派生对应深浅色令牌。
+  static VerdorThemeTokens maybeOf(
+    BuildContext context, {
+    VerdorThemeTokens? fallback,
+  }) {
+    final scope =
+        context.dependOnInheritedWidgetOfExactType<VerdorThemeScope>();
+    if (scope != null) {
+      return scope.tokens;
+    }
+    if (fallback != null) {
+      final platformBrightness = MediaQuery.maybePlatformBrightnessOf(context);
+      if (platformBrightness != null &&
+          platformBrightness != fallback.brightness) {
+        return VerdorThemeTokens.of(
+          palette: fallback.palette,
+          brightness: platformBrightness,
+        );
+      }
+      return fallback;
+    }
+    final brightness =
+        MediaQuery.maybePlatformBrightnessOf(context) ?? Brightness.light;
+    return VerdorThemeTokens.ofBrightness(brightness);
+  }
+
+  @override
+  bool updateShouldNotify(VerdorThemeScope oldWidget) =>
+      tokens != oldWidget.tokens;
+}

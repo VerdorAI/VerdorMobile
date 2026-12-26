@@ -4,6 +4,8 @@
 /// 当远端 Daemon 尚未升级时以温和降级态呈现。
 library;
 
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:verdor_mobile/domain/workspace/mobile_domain_models.dart';
 import 'package:verdor_mobile/features/workspace_state.dart';
@@ -42,13 +44,56 @@ class MobileUsageState {
 
 /// 用量总览控制器。
 class MobileUsageNotifier extends Notifier<MobileUsageState> {
+  int _loadGen = 0;
+  String _boundDeviceId = '';
+  bool _needsReloadOnConnect = false;
+
   @override
-  MobileUsageState build() => const MobileUsageState();
+  MobileUsageState build() {
+    _loadGen = 0;
+    _needsReloadOnConnect = false;
+    _boundDeviceId = ref.read(mobileWorkspaceProvider).activeDeviceId;
+    ref.listen<(String, DeviceConnectionStatus)>(
+      mobileWorkspaceProvider.select(
+        (s) => (s.activeDeviceId, s.connectionStatus),
+      ),
+      (prev, next) {
+        final (nextDeviceId, nextStatus) = next;
+        final deviceChanged = nextDeviceId != _boundDeviceId;
+        final disconnected =
+            nextStatus == DeviceConnectionStatus.disconnected ||
+            nextDeviceId.isEmpty;
+        if (deviceChanged || disconnected) {
+          _boundDeviceId = nextDeviceId;
+          _loadGen++;
+          state = const MobileUsageState();
+          if (nextDeviceId.isNotEmpty &&
+              nextStatus == DeviceConnectionStatus.connected) {
+            _needsReloadOnConnect = false;
+            unawaited(load());
+          } else {
+            _needsReloadOnConnect = nextDeviceId.isNotEmpty;
+          }
+        } else if (prev != null &&
+            prev.$2 != DeviceConnectionStatus.connected &&
+            nextStatus == DeviceConnectionStatus.connected &&
+            nextDeviceId.isNotEmpty &&
+            (_needsReloadOnConnect || state.overview.errorMessage != null)) {
+          _needsReloadOnConnect = false;
+          unawaited(load());
+        }
+      },
+    );
+    return const MobileUsageState();
+  }
 
   /// 从当前已连接电脑拉取最新 7 日配额与消耗总览。
   Future<void> load({bool forceRefresh = false}) async {
+    final myGen = ++_loadGen;
+    final targetDeviceId = ref.read(mobileWorkspaceProvider).activeDeviceId;
+    _boundDeviceId = targetDeviceId;
     final repo = ref.read(mobileWorkspaceProvider.notifier).activeUsageRepo;
-    if (repo == null) {
+    if (repo == null || targetDeviceId.isEmpty) {
       state = const MobileUsageState(
         overview: UsageOverviewModel(
           errorMessage: '请先在首页选择并连接一台在线电脑，再查看订阅配额与用量。',
@@ -62,8 +107,15 @@ class MobileUsageNotifier extends Notifier<MobileUsageState> {
         await repo.refreshQuota();
       } catch (_) {}
     }
+    if (!ref.mounted ||
+        myGen != _loadGen ||
+        ref.read(mobileWorkspaceProvider).activeDeviceId != targetDeviceId) {
+      return;
+    }
     final overview = await repo.getUsageOverview();
-    if (!ref.mounted) {
+    if (!ref.mounted ||
+        myGen != _loadGen ||
+        ref.read(mobileWorkspaceProvider).activeDeviceId != targetDeviceId) {
       return;
     }
     state = state.copyWith(

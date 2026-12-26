@@ -65,6 +65,22 @@ class GrpcNodeRepository {
     );
   }
 
+  /// 使用一次性配对码（`vpair_*`）或待续期凭据签发持久直连访问令牌（`vdir_*`）。
+  Future<nodev1.IssueDirectCredentialResponse> issueDirectCredential({
+    required String clientId,
+    required String deviceName,
+    String renewCredentialId = '',
+  }) {
+    return _node.issueDirectCredential(
+      nodev1.IssueDirectCredentialRequest(
+        clientId: clientId,
+        deviceName: deviceName,
+        clientKind: 'mobile',
+        renewCredentialId: renewCredentialId,
+      ),
+    );
+  }
+
   /// 列举远端电脑上已发现与可用的智能体引擎。
   Future<List<commonpb.HarnessInfo>> listHarnesses() async {
     final resp = await _node.listHarnesses(nodev1.ListHarnessesRequest());
@@ -194,27 +210,31 @@ class GrpcSessionRepository {
   }
 
   /// 将 Protobuf [sessionv1.SessionSummary] 映射为移动端领域摘要模型。
+  ///
+  /// 严格遵守 `spec/0007`：绝不裸露内部 `projectId`（如 `proj_...` / UUID）或虚拟投影目录哈希
+  /// （`~/.verdor/daemon/p/<16hex>`），优先从 `mountedRepos` 提取可读仓库名，无挂载时回退为 `自由对话`。
   static SessionSummary mapSessionSummary(
     sessionv1.SessionSummary s, {
     required String deviceId,
     bool hasPendingApproval = false,
   }) {
     final isRunning = s.turnStatus == commonv1.TurnStatus.TURN_STATUS_RUNNING;
-    final projectName = s.projectId.isNotEmpty
-        ? s.projectId
-        : _basename(s.workspaceRoot);
+    final projectName = resolveSessionProjectName(s);
     final root = s.workspaceRoot.isNotEmpty
         ? s.workspaceRoot
         : s.effectiveCwd;
+    final subtitle = s.modelId.isNotEmpty
+        ? s.modelId
+        : (_isVirtualProjectionPath(root) || root.isEmpty ? projectName : root);
     final waiting = hasPendingApproval || s.waitingForDecision;
     return SessionSummary(
       sessionId: s.sessionId,
-      projectName: projectName.isNotEmpty ? projectName : '自由对话',
+      projectName: projectName,
       branchName: s.worktreeBranch.isNotEmpty ? s.worktreeBranch : 'main',
       deviceId: deviceId,
       workspaceRoot: root,
       title: s.title.isNotEmpty ? s.title : '新对话',
-      subtitle: s.modelId.isNotEmpty ? s.modelId : root,
+      subtitle: subtitle,
       timeLabel: isRunning
           ? '执行中'
           : (waiting ? '待审批' : _formatUnixMs(s.updatedUnixMs.toInt())),
@@ -228,6 +248,47 @@ class GrpcSessionRepository {
       agentKind: mapHarnessKindToAgentKind(s.harnessKind),
       modelId: s.modelId,
     );
+  }
+
+  /// 从 [sessionv1.SessionSummary] 中解析面向用户展示的可读项目名（零裸 ID / 投影哈希）。
+  static String resolveSessionProjectName(sessionv1.SessionSummary s) {
+    final repoNames = <String>[];
+    for (final mount in s.mountedRepos) {
+      final alias = mount.mountAlias.trim();
+      String candidate = '';
+      if (alias.isNotEmpty && !_isOpaqueIdentifier(alias)) {
+        candidate = alias;
+      } else if (mount.originRootPath.trim().isNotEmpty &&
+          !_isVirtualProjectionPath(mount.originRootPath)) {
+        candidate = _basename(mount.originRootPath);
+      } else if (mount.activeTargetPath.trim().isNotEmpty &&
+          !_isVirtualProjectionPath(mount.activeTargetPath)) {
+        candidate = _basename(mount.activeTargetPath);
+      }
+      candidate = candidate.trim();
+      if (candidate.isNotEmpty &&
+          !_isOpaqueIdentifier(candidate) &&
+          !repoNames.contains(candidate)) {
+        repoNames.add(candidate);
+      }
+    }
+    if (repoNames.length == 1) {
+      return repoNames.first;
+    }
+    if (repoNames.length > 1) {
+      return '${repoNames.first} 等 ${repoNames.length} 项';
+    }
+
+    final rawRoot = s.workspaceRoot.trim().isNotEmpty
+        ? s.workspaceRoot.trim()
+        : s.effectiveCwd.trim();
+    if (rawRoot.isNotEmpty && !_isVirtualProjectionPath(rawRoot)) {
+      final folder = _basename(rawRoot).trim();
+      if (folder.isNotEmpty && !_isOpaqueIdentifier(folder)) {
+        return folder;
+      }
+    }
+    return '自由对话';
   }
 
   /// 将 Protobuf 枚举 [commonv1.HarnessKind] 转为官方徽标标识。
@@ -300,36 +361,51 @@ class GrpcSessionRepository {
             break;
         }
       }
-      if (msg.role == sessionv1.MessageRole.MESSAGE_ROLE_USER) {
-        items.add(
-          UserMessageItem(
-            seq: seq,
-            id: msg.messageId,
-            text: textBuf.toString(),
-            turnId: msg.turnId,
-            timestampLabel: _formatTimeHm(msg.createdUnixMs.toInt()),
-          ),
-        );
-      } else {
-        if (traceSteps.isNotEmpty) {
+      switch (msg.role) {
+        case sessionv1.MessageRole.MESSAGE_ROLE_USER:
           items.add(
-            ProcessTraceGroupItem(
+            UserMessageItem(
               seq: seq,
-              id: '${msg.messageId}-trace',
-              summary: '过程步骤 · ${traceSteps.length} 项',
-              steps: traceSteps,
-            ),
-          );
-        }
-        if (textBuf.isNotEmpty) {
-          items.add(
-            AssistantMarkdownItem(
-              seq: traceSteps.isNotEmpty ? seq + 1 : seq,
               id: msg.messageId,
-              markdown: textBuf.toString(),
+              text: textBuf.toString(),
+              turnId: msg.turnId,
+              timestampLabel: _formatTimeHm(msg.createdUnixMs.toInt()),
             ),
           );
-        }
+        case sessionv1.MessageRole.MESSAGE_ROLE_ASSISTANT:
+          if (traceSteps.isNotEmpty) {
+            items.add(
+              ProcessTraceGroupItem(
+                seq: seq,
+                id: '${msg.messageId}-trace',
+                summary: '过程步骤 · ${traceSteps.length} 项',
+                steps: traceSteps,
+              ),
+            );
+          }
+          if (textBuf.isNotEmpty) {
+            items.add(
+              AssistantMarkdownItem(
+                seq: seq,
+                id: msg.messageId,
+                markdown: textBuf.toString(),
+              ),
+            );
+          }
+        case sessionv1.MessageRole.MESSAGE_ROLE_TOOL:
+          if (traceSteps.isNotEmpty) {
+            items.add(
+              ProcessTraceGroupItem(
+                seq: seq,
+                id: '${msg.messageId}-trace',
+                summary: '过程步骤 · ${traceSteps.length} 项',
+                steps: traceSteps,
+              ),
+            );
+          }
+        case sessionv1.MessageRole.MESSAGE_ROLE_SYSTEM:
+        case sessionv1.MessageRole.MESSAGE_ROLE_UNSPECIFIED:
+          break;
       }
     }
 
@@ -368,9 +444,7 @@ class GrpcSessionRepository {
 
     final resolvedProjectName = projectName.isNotEmpty
         ? projectName
-        : (resp.session.projectId.isNotEmpty
-              ? resp.session.projectId
-              : _basename(resp.session.workspaceRoot));
+        : resolveSessionProjectName(resp.session);
 
     final approvals = resp.pendingApprovals
         .map(
@@ -438,23 +512,25 @@ class GrpcSessionRepository {
   Stream<sessionv1.SessionServerFrame> watchSession({
     required String sessionId,
     required int afterSeq,
-  }) async* {
-    final stream = _session.watchSession(
-      sessionv1.WatchSessionRequest(
-        sessionId: sessionId,
-        afterSeq: Int64(afterSeq),
-      ),
-    );
-    await for (final frame in stream) {
-      if (frame.whichEvent() == sessionv1.SessionServerFrame_Event.streamGap) {
-        throw VerdorError(
-          kind: VerdorErrorKind.streamGap,
-          userMessage: '离线期间产生较多新记录，正在为您同步完整对话状态。',
-          detail: frame.streamGap.reason,
-        );
-      }
-      yield frame;
-    }
+  }) {
+    return _session
+        .watchSession(
+          sessionv1.WatchSessionRequest(
+            sessionId: sessionId,
+            afterSeq: Int64(afterSeq),
+          ),
+        )
+        .map((frame) {
+          if (frame.whichEvent() ==
+              sessionv1.SessionServerFrame_Event.streamGap) {
+            throw VerdorError(
+              kind: VerdorErrorKind.streamGap,
+              userMessage: '离线期间产生较多新记录，正在为您同步完整对话状态。',
+              detail: frame.streamGap.reason,
+            );
+          }
+          return frame;
+        });
   }
 
   /// 发送用户消息指令。
@@ -554,12 +630,38 @@ class GrpcSessionRepository {
   }
 
   static String _basename(String path) {
-    final clean = path.replaceAll(RegExp(r'/+$'), '');
-    if (clean.isEmpty) {
+    final normalized = path.replaceAll(r'\', '/').replaceAll(RegExp(r'/+$'), '');
+    if (normalized.isEmpty) {
       return '';
     }
-    final idx = clean.lastIndexOf('/');
-    return idx >= 0 ? clean.substring(idx + 1) : clean;
+    final idx = normalized.lastIndexOf('/');
+    return idx >= 0 ? normalized.substring(idx + 1) : normalized;
+  }
+
+  static final RegExp _virtualProjectionRegex = RegExp(
+    r'(^|/)\.verdor(/|$)|(^|/)daemon/p/[0-9a-fA-F]{8,64}(/|$)|(^|/)p/[0-9a-fA-F]{12,64}(/|$)',
+  );
+
+  static final RegExp _opaqueIdRegex = RegExp(
+    r'^(proj|sess|repo|ws|mnt|turn)_[a-zA-Z0-9_-]{4,}$'
+    r'|^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+    r'|^[0-9a-fA-F]{12,64}$',
+  );
+
+  static bool _isVirtualProjectionPath(String rawPath) {
+    final normalized = rawPath.trim().replaceAll(r'\', '/');
+    if (normalized.isEmpty) {
+      return false;
+    }
+    return _virtualProjectionRegex.hasMatch(normalized);
+  }
+
+  static bool _isOpaqueIdentifier(String raw) {
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) {
+      return false;
+    }
+    return _opaqueIdRegex.hasMatch(trimmed);
   }
 
   static String _formatUnixMs(int unixMs) {
@@ -624,7 +726,7 @@ class GrpcUsageRepository {
           includeUnsignedProviders: false,
         ),
       );
-      return _mapOverview(resp);
+      return mapOverviewResponse(resp);
     } on grpc.GrpcError catch (e) {
       if (e.code == grpc.StatusCode.unimplemented) {
         return const UsageOverviewModel(unsupportedByDaemon: true);
@@ -651,9 +753,11 @@ class GrpcUsageRepository {
     }
   }
 
-  static UsageOverviewModel _mapOverview(
-    usagev1.GetUsageOverviewResponse resp,
-  ) {
+  /// 将服务端用量响应映射为领域模型（防御非有限浮点数、补齐缓存 Token 并按本地今日匹配 `dayKey`）。
+  static UsageOverviewModel mapOverviewResponse(
+    usagev1.GetUsageOverviewResponse resp, {
+    DateTime? now,
+  }) {
     final providers = resp.providers
         .map((p) {
           final primaryWin = p.windows.isEmpty
@@ -662,9 +766,10 @@ class GrpcUsageRepository {
                   (w) => w.isPrimary,
                   orElse: () => p.windows.first,
                 );
-          final remaining = primaryWin == null
+          final remaining =
+              (primaryWin == null || !primaryWin.usedPercent.isFinite)
               ? -1
-              : (100 - primaryWin.usedPercent).round().clamp(0, 100);
+              : (100.0 - primaryWin.usedPercent).clamp(0.0, 100.0).round();
           final resetSummary = primaryWin == null
               ? (p.statusMessage.isNotEmpty ? p.statusMessage : '按本地记录统计')
               : _formatResetTime(primaryWin.resetsAtUnixMs.toInt());
@@ -689,10 +794,9 @@ class GrpcUsageRepository {
                 .map(
                   (w) => UsageQuotaWindowModel(
                     label: w.label.isNotEmpty ? w.label : w.windowId,
-                    remainingPercent: (100 - w.usedPercent).round().clamp(
-                      0,
-                      100,
-                    ),
+                    remainingPercent: w.usedPercent.isFinite
+                        ? (100.0 - w.usedPercent).clamp(0.0, 100.0).round()
+                        : 0,
                     resetLabel: _formatResetTime(w.resetsAtUnixMs.toInt()),
                   ),
                 )
@@ -700,6 +804,12 @@ class GrpcUsageRepository {
           );
         })
         .toList(growable: false);
+
+    final localNow = (now ?? DateTime.now()).toLocal();
+    final todayKey =
+        '${localNow.year.toString().padLeft(4, '0')}-'
+        '${localNow.month.toString().padLeft(2, '0')}-'
+        '${localNow.day.toString().padLeft(2, '0')}';
 
     final buckets = resp.dailyBuckets;
     var maxTokens = 1;
@@ -713,9 +823,12 @@ class GrpcUsageRepository {
     for (var i = 0; i < buckets.length; i++) {
       final b = buckets[i];
       final tokens = _totalBucketTokens(b);
-      final label = i == buckets.length - 1
+      final trimmedKey = b.dayKey.trim();
+      final label = trimmedKey == todayKey
           ? '今日'
-          : (b.dayKey.length >= 5 ? b.dayKey.substring(b.dayKey.length - 5) : b.dayKey);
+          : (trimmedKey.length >= 5
+                ? trimmedKey.substring(trimmedKey.length - 5)
+                : trimmedKey);
       dailyTrend.add(
         DailyUsagePoint(
           dayLabel: label,
@@ -733,9 +846,13 @@ class GrpcUsageRepository {
     if (!b.hasTotal()) {
       return 0;
     }
-    return b.total.inputTokens.toInt() +
+    final sum =
+        b.total.inputTokens.toInt() +
         b.total.outputTokens.toInt() +
-        b.total.thoughtTokens.toInt();
+        b.total.thoughtTokens.toInt() +
+        b.total.cacheReadTokens.toInt() +
+        b.total.cacheWriteTokens.toInt();
+    return sum < 0 ? 0 : sum;
   }
 
   static String _formatResetTime(int resetsAtUnixMs) {

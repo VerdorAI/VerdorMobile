@@ -63,6 +63,7 @@ class PureDartE2eeTunnel implements TunnelTransport {
   final Future<WebSocket> Function(Uri uri) _webSocketConnector;
 
   WebSocket? _ws;
+  StreamSubscription<dynamic>? _wsSub;
   YamuxSession? _yamux;
   StreamController<List<int>>? _decryptedRx;
   Future<void> _sendChain = Future<void>.value();
@@ -119,31 +120,42 @@ class PureDartE2eeTunnel implements TunnelTransport {
     final decryptedRx = StreamController<List<int>>();
     _decryptedRx = decryptedRx;
     NoiseTransportPair? transportPair;
+    final pendingEncryptedFrames = <Uint8List>[];
 
-    ws.listen(
+    void enqueueDecrypt(NoiseTransportPair pair, Uint8List cipherFrame) {
+      // 严格串行化入站解密与写入顺序，确保 Noise Nonce 与 Yamux 帧边界完全同步。
+      _recvChain = _recvChain.then((_) async {
+        if (_manualClose || decryptedRx.isClosed) {
+          return;
+        }
+        try {
+          final plain = await pair.decryptFrame(cipherFrame);
+          if (!decryptedRx.isClosed) {
+            decryptedRx.add(plain);
+          }
+        } catch (err) {
+          await _handleUnexpectedClose(err);
+        }
+      });
+    }
+
+    _wsSub = ws.listen(
       (dynamic rawFrame) {
         if (rawFrame is! List<int>) {
           return;
         }
+        final frameCopy = Uint8List.fromList(rawFrame);
         if (!msg2Completer.isCompleted) {
-          msg2Completer.complete(rawFrame);
+          msg2Completer.complete(frameCopy);
           return;
         }
         final pair = transportPair;
         if (pair == null) {
+          // msg2 已接收但 readMessage2 尚未完成异步密钥派生：暂存早到密文帧，严禁丢弃导致 Nonce 失步！
+          pendingEncryptedFrames.add(frameCopy);
           return;
         }
-        // 严格串行化入站解密与写入顺序，确保 Noise Nonce 与 Yamux 帧边界完全同步。
-        _recvChain = _recvChain.then((_) async {
-          try {
-            final plain = await pair.decryptFrame(rawFrame);
-            if (!decryptedRx.isClosed) {
-              decryptedRx.add(plain);
-            }
-          } catch (err) {
-            await _handleUnexpectedClose(err);
-          }
-        });
+        enqueueDecrypt(pair, frameCopy);
       },
       onError: (Object err) {
         if (!msg2Completer.isCompleted) {
@@ -170,8 +182,7 @@ class PureDartE2eeTunnel implements TunnelTransport {
     );
 
     final msg2 = await msg2Completer.future.timeout(handshakeTimeout);
-    transportPair = await handshake.readMessage2(msg2);
-    final activePair = transportPair;
+    final activePair = await handshake.readMessage2(msg2);
 
     _yamux = YamuxSession(
       isClient: true,
@@ -187,6 +198,13 @@ class PureDartE2eeTunnel implements TunnelTransport {
       sendBytes: (Uint8List frameBytes) =>
           _sendEncryptedWithBackpressure(activePair, frameBytes),
     );
+
+    // 在同一同步事件轮次内按严格到达顺序排空暂存密文帧并切换至实时传输态，零丢包、零乱序。
+    for (final buffered in pendingEncryptedFrames) {
+      enqueueDecrypt(activePair, buffered);
+    }
+    pendingEncryptedFrames.clear();
+    transportPair = activePair;
     _established = true;
   }
 
@@ -271,6 +289,13 @@ class PureDartE2eeTunnel implements TunnelTransport {
 
   Future<void> _closeResources({Object? error}) async {
     _established = false;
+    final wsSub = _wsSub;
+    _wsSub = null;
+    if (wsSub != null) {
+      try {
+        await wsSub.cancel();
+      } catch (_) {}
+    }
     final yamux = _yamux;
     _yamux = null;
     if (yamux != null) {
@@ -288,6 +313,8 @@ class PureDartE2eeTunnel implements TunnelTransport {
         await ws.close();
       } catch (_) {}
     }
+    _sendChain = Future<void>.value();
+    _recvChain = Future<void>.value();
   }
 
   static bool _bytesEqual(List<int> a, List<int> b) {

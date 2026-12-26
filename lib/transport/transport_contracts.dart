@@ -87,7 +87,16 @@ class EndpointProfile {
     );
   }
 
-  /// 序列化为 JSON（仅用于持久化直连设备档案）。
+  /// 根据直连地址 `host:port` 生成稳定规范的本地设备标识。
+  static String directDaemonIdForEndpoint(String endpoint) {
+    final normalized = endpoint.trim().replaceAll(
+      RegExp(r'[^a-zA-Z0-9._-]'),
+      '_',
+    );
+    return 'direct-$normalized';
+  }
+
+  /// 序列化为 JSON（仅用于持久化直连设备非敏感档案，严禁落盘明文访问令牌）。
   Map<String, dynamic> toJson() => <String, dynamic>{
     'daemonId': daemonId,
     'displayName': displayName,
@@ -161,6 +170,9 @@ class TofuTrustStore {
   static const String _keyPrefix = 'known_daemon_pin:';
   final SecureStoragePort _storage;
 
+  /// 暴露底层安全存储端口供同层直连凭据库共享。
+  SecureStoragePort get storage => _storage;
+
   /// 校验指定 [daemonId] 的远端公钥摘要 [observedSha256]。
   ///
   /// 首次连接自动钉扎并返回 `true`；已钉扎且一致返回 `false`；
@@ -198,5 +210,98 @@ class TofuTrustStore {
       '$_keyPrefix$daemonId',
       formatFingerprint(confirmedSha256),
     );
+  }
+}
+
+/// 直连 TLS（`DirectTls`）访问令牌与一次性配对码的硬件安全存储库。
+///
+/// 严格将敏感 Bearer 凭据（静态令牌、持久 `vdir_*` 或待换票一次性 `vpair_*`）
+/// 保存在 [SecureStoragePort] 中，按 `daemonId` 与归一化 `endpoint` 双键索引，
+/// 杜绝明文凭据混入普通设备列表或偏好 JSON。
+class DirectCredentialStore {
+  /// 使用 [SecureStoragePort] 构造直连凭据库。
+  const DirectCredentialStore(this._storage);
+
+  static const String _deviceKeyPrefix = 'direct_bearer_token:';
+  static const String _endpointKeyPrefix = 'direct_bearer_ep:';
+  static const String _credentialIdPrefix = 'direct_credential_id:';
+
+  final SecureStoragePort _storage;
+
+  static String _normalizeEndpoint(String endpoint) =>
+      endpoint.trim().toLowerCase();
+
+  /// 读取目标 [daemonId]（或回退匹配 [endpoint]）已保存的直连 Bearer 凭据。
+  Future<String?> readToken({
+    required String daemonId,
+    String endpoint = '',
+  }) async {
+    final cleanId = daemonId.trim();
+    if (cleanId.isNotEmpty) {
+      final byId = (await _storage.read('$_deviceKeyPrefix$cleanId'))?.trim();
+      if (byId != null && byId.isNotEmpty) {
+        return byId;
+      }
+    }
+    final cleanEp = _normalizeEndpoint(endpoint);
+    if (cleanEp.isNotEmpty) {
+      final byEp = (await _storage.read('$_endpointKeyPrefix$cleanEp'))?.trim();
+      if (byEp != null && byEp.isNotEmpty) {
+        return byEp;
+      }
+    }
+    return null;
+  }
+
+  /// 读取已换票持久化的服务端凭据 ID（供后续续期或吊销核对）。
+  Future<String?> readCredentialId(String daemonId) async {
+    final cleanId = daemonId.trim();
+    if (cleanId.isEmpty) {
+      return null;
+    }
+    return (await _storage.read('$_credentialIdPrefix$cleanId'))?.trim();
+  }
+
+  /// 将直连 Bearer 凭据安全写入指定设备与端点。
+  Future<void> writeToken({
+    required String daemonId,
+    required String token,
+    String endpoint = '',
+    String? credentialId,
+  }) async {
+    final cleanToken = token.trim();
+    if (cleanToken.isEmpty) {
+      return;
+    }
+    final cleanId = daemonId.trim();
+    if (cleanId.isNotEmpty) {
+      await _storage.write('$_deviceKeyPrefix$cleanId', cleanToken);
+      if (credentialId != null && credentialId.trim().isNotEmpty) {
+        await _storage.write(
+          '$_credentialIdPrefix$cleanId',
+          credentialId.trim(),
+        );
+      }
+    }
+    final cleanEp = _normalizeEndpoint(endpoint);
+    if (cleanEp.isNotEmpty) {
+      await _storage.write('$_endpointKeyPrefix$cleanEp', cleanToken);
+    }
+  }
+
+  /// 删除指定设备及关联端点的直连凭据。
+  Future<void> deleteToken({
+    required String daemonId,
+    String endpoint = '',
+  }) async {
+    final cleanId = daemonId.trim();
+    if (cleanId.isNotEmpty) {
+      await _storage.delete('$_deviceKeyPrefix$cleanId');
+      await _storage.delete('$_credentialIdPrefix$cleanId');
+    }
+    final cleanEp = _normalizeEndpoint(endpoint);
+    if (cleanEp.isNotEmpty) {
+      await _storage.delete('$_endpointKeyPrefix$cleanEp');
+    }
   }
 }

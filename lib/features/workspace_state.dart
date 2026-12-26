@@ -35,6 +35,7 @@ import 'package:verdor_mobile/domain/sdui/sdui_models.dart';
 import 'package:verdor_mobile/domain/timeline/plan_extractor.dart';
 import 'package:verdor_mobile/domain/timeline/timeline_models.dart';
 import 'package:verdor_mobile/domain/workspace/mobile_domain_models.dart';
+import 'package:verdor_mobile/features/state/preferences_state.dart';
 import 'package:verdor_mobile/platform/method_channel_ports.dart';
 import 'package:verdor_mobile/platform/platform_ports.dart';
 import 'package:verdor_mobile/transport/device_connection_manager.dart';
@@ -466,6 +467,7 @@ class MobileRuntimeServices {
     final storage = MethodChannelSecureStorage();
     final oauth = HubOAuthService();
     final trust = TofuTrustStore(storage);
+    final directCreds = DirectCredentialStore(storage);
     return MobileRuntimeServices(
       storage: storage,
       biometric: const MethodChannelBiometricPort(),
@@ -476,6 +478,7 @@ class MobileRuntimeServices {
       trustStore: trust,
       connectionManager: DeviceConnectionManager(
         trustStore: trust,
+        credentialStore: directCreds,
         oauthService: oauth,
       ),
     );
@@ -577,6 +580,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
   GrpcWorkspaceRepository? get activeWorkspaceRepo => _workspaceRepo;
 
   StreamSubscription<String>? _deepLinkSub;
+  StreamSubscription<String>? _liveActivityTapSub;
   StreamSubscription<noticev1.NoticeFrame>? _noticeSub;
   StreamSubscription<sessionv1.SessionServerFrame>? _sessionWatchSub;
   StreamSubscription<String>? _terminalSub;
@@ -584,9 +588,12 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
   Completer<void>? _reconnectWaitCompleter;
   Timer? _noticeResubscribeTimer;
   Timer? _sessionResubscribeTimer;
+  void Function(String)? _connectPreferredCallback;
   int _connectionGen = 0;
+  int _sessionSelectGen = 0;
   bool _isReconnecting = false;
   int _lastSessionSeq = 0;
+  int _lastNoticeId = 0;
 
   @override
   MobileWorkspaceState build() {
@@ -619,9 +626,13 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           );
         } catch (_) {}
       }
-      HubRelayClient.onConnectPreferredDetected = (_) {
-        unawaited(_persistHubConnectPrefs());
-      };
+      void onPreferredDetected(String _) {
+        if (!_disposed) {
+          unawaited(_persistHubConnectPrefs());
+        }
+      }
+      _connectPreferredCallback = onPreferredDetected;
+      HubRelayClient.onConnectPreferredDetected = onPreferredDetected;
 
       final directRaw = await _services.storage.read(_keyDirectDevices);
       if (directRaw != null && directRaw.isNotEmpty) {
@@ -1077,8 +1088,20 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     await connectToDevice(daemonId);
   }
 
-  /// 新增一台直连 TLS 电脑并立即尝试握手连接。
-  Future<void> addDevice(EndpointProfile profile) async {
+  /// 新增一台直连 TLS 电脑（可选将 [directCredential] 写入硬件级安全存储）并立即尝试握手连接。
+  Future<void> addDevice(
+    EndpointProfile profile, {
+    String? directCredential,
+  }) async {
+    if (profile.routeMode == ConnectionRouteMode.directTls &&
+        directCredential != null &&
+        directCredential.trim().isNotEmpty) {
+      await _services.connectionManager.credentialStore.writeToken(
+        daemonId: profile.daemonId,
+        endpoint: profile.endpoint,
+        token: directCredential.trim(),
+      );
+    }
     _directDevices = <EndpointProfile>[
       ..._directDevices.where((d) => d.daemonId != profile.daemonId),
       profile,
@@ -1091,20 +1114,29 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     await connectToDevice(profile.daemonId);
   }
 
-  /// 移除本地保存的一台直连主机。
+  /// 移除本地保存的一台直连主机及其安全存储中的访问凭证。
   Future<void> removeDirectDevice(String daemonId) async {
+    final removed = _directDevices
+        .where((d) => d.daemonId == daemonId)
+        .firstOrNull;
     _directDevices = _directDevices
         .where((d) => d.daemonId != daemonId)
         .toList(growable: false);
+    await _services.connectionManager.credentialStore.deleteToken(
+      daemonId: daemonId,
+      endpoint: removed?.endpoint ?? '',
+    );
     await _persistDirectDevices();
-    if (state.activeDeviceId == daemonId) {
+    final wasActive = state.activeDeviceId == daemonId;
+    if (wasActive) {
+      _lastNoticeId = 0;
       await _teardownActiveConnection(invalidateGeneration: true);
     }
     final merged = _mergeDevices();
     _updateState((s) => s.copyWith(
       devices: merged,
       activeDeviceId: merged.isNotEmpty ? merged.first.daemonId : '',
-      connectionStatus: state.activeDeviceId == daemonId
+      connectionStatus: wasActive
           ? DeviceConnectionStatus.disconnected
           : state.connectionStatus,
     ));
@@ -1118,6 +1150,8 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     }
 
     final myGen = ++_connectionGen;
+    _sessionSelectGen++;
+    _lastNoticeId = 0;
     _cancelPendingReconnect();
     await _teardownActiveConnection();
     _updateState((s) => s.copyWith(
@@ -1312,15 +1346,25 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
   // 真实会话、流式事件、跨端审批与工作区/终端控制
   // ==========================================================================
 
-  /// 切换活跃会话：拉取全量快照并开启 `WatchSession` 增量订阅。
+  /// 切换活跃会话：拉取全量快照并开启 `WatchSession` 增量订阅（带单调代次防慢回包串台）。
   Future<void> selectSession(String sessionId) async {
     final repo = _sessionRepo;
     if (repo == null || sessionId.isEmpty) {
       return;
     }
 
+    final mySelectGen = ++_sessionSelectGen;
+    final myConnGen = _connectionGen;
+    _sessionResubscribeTimer?.cancel();
+    _sessionResubscribeTimer = null;
     await _sessionWatchSub?.cancel();
     _sessionWatchSub = null;
+    if (_disposed ||
+        !ref.mounted ||
+        mySelectGen != _sessionSelectGen ||
+        myConnGen != _connectionGen) {
+      return;
+    }
     _lastSessionSeq = 0;
 
     _updateState((s) => s.copyWith(
@@ -1337,6 +1381,13 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         deviceId: deviceId,
         deviceName: deviceName,
       );
+      if (_disposed ||
+          !ref.mounted ||
+          mySelectGen != _sessionSelectGen ||
+          myConnGen != _connectionGen ||
+          state.activeSessionId != sessionId) {
+        return;
+      }
       _lastSessionSeq = snapshot.latestSeq;
       _sessionPlanEvents.clear();
 
@@ -1363,10 +1414,26 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
 
       unawaited(markSessionRead(sessionId, latestSeq: snapshot.latestSeq));
       unawaited(syncLiveActivity());
-      _startSessionWatch(sessionId: sessionId, afterSeq: _lastSessionSeq);
+      _startSessionWatch(
+        sessionId: sessionId,
+        afterSeq: _lastSessionSeq,
+        selectGen: mySelectGen,
+      );
     } on VerdorError catch (e) {
+      if (_disposed ||
+          !ref.mounted ||
+          mySelectGen != _sessionSelectGen ||
+          myConnGen != _connectionGen) {
+        return;
+      }
       _updateState((s) => s.copyWith(connectionError: e.userMessage));
     } catch (e) {
+      if (_disposed ||
+          !ref.mounted ||
+          mySelectGen != _sessionSelectGen ||
+          myConnGen != _connectionGen) {
+        return;
+      }
       _updateState((s) => s.copyWith(connectionError: '读取对话记录失败：$e'));
     }
   }
@@ -1471,7 +1538,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     }
   }
 
-  /// 归档指定会话并从活跃侧栏移除。
+  /// 归档指定会话并从活跃侧栏移除；若归档当前活跃会话则立即终止流监听与重订定时器。
   Future<void> archiveSession(String sessionId) async {
     final repo = _sessionRepo;
     if (repo == null) {
@@ -1479,13 +1546,26 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     }
     try {
       await repo.archiveSession(sessionId);
+      final isArchivingActive = state.activeSessionId == sessionId;
+      if (isArchivingActive) {
+        _sessionSelectGen++;
+        _sessionResubscribeTimer?.cancel();
+        _sessionResubscribeTimer = null;
+        await _sessionWatchSub?.cancel();
+        _sessionWatchSub = null;
+        _lastSessionSeq = 0;
+        _sessionPlanEvents.clear();
+      }
       final remaining = state.sessions
           .where((s) => s.sessionId != sessionId)
           .toList(growable: false);
       _updateState((s) => s.copyWith(
         sessions: remaining,
-        activeSessionId:
-            state.activeSessionId == sessionId ? '' : state.activeSessionId,
+        activeSessionId: isArchivingActive ? '' : s.activeSessionId,
+        timeline: isArchivingActive ? const <TimelineItem>[] : s.timeline,
+        planSteps: isArchivingActive ? const <PlanStepModel>[] : s.planSteps,
+        activeTurnRunning: isArchivingActive ? false : s.activeTurnRunning,
+        clearContextWindow: isArchivingActive,
       ));
     } catch (e) {
       _updateState((s) => s.copyWith(connectionError: '归档对话失败：$e'));
@@ -1609,15 +1689,20 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           :final endpoint,
           :final fingerprint,
           :final label,
+          :final token,
+          :final daemonId,
         ):
         await addDevice(
           EndpointProfile(
-            daemonId: 'direct-${endpoint.hashCode.toRadixString(16)}',
+            daemonId: daemonId.isNotEmpty
+                ? daemonId
+                : EndpointProfile.directDaemonIdForEndpoint(endpoint),
             displayName: label,
             routeMode: ConnectionRouteMode.directTls,
             endpoint: endpoint,
             pinnedFingerprintHex: fingerprint,
           ),
+          directCredential: token,
         );
         return null;
       case HubLoginMagicLink(:final hubUrl):
@@ -1749,7 +1834,8 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     }
 
     if (allow &&
-        (target.requiresBiometric || state.biometricRequiredForHighRisk)) {
+        target.requiresBiometric &&
+        ref.read(mobilePreferencesProvider).biometricRequiredForHighRisk) {
       final canBio = await _services.biometric.canAuthenticate();
       if (canBio) {
         final passed = await _services.biometric.authenticate(
@@ -2061,9 +2147,15 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     _updateState((s) => s.copyWith(clearRecoveryBanner: true));
   }
 
-  /// 切换高危操作生物识别确认开关。
+  /// 切换高危操作生物识别确认开关（同步收敛至 [mobilePreferencesProvider] 单一偏好真源）。
   Future<void> setBiometricRequired(bool value) async {
     _updateState((s) => s.copyWith(biometricRequiredForHighRisk: value));
+    if (ref.read(mobilePreferencesProvider).biometricRequiredForHighRisk !=
+        value) {
+      await ref
+          .read(mobilePreferencesProvider.notifier)
+          .setBiometricRequired(value);
+    }
     await _persistPrefs();
   }
 
@@ -2089,10 +2181,14 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     _noticeResubscribeTimer?.cancel();
     _noticeResubscribeTimer = null;
     unawaited(_noticeSub?.cancel());
-    _noticeSub = noticeRepo.watchNotices().listen(
+    _noticeSub = noticeRepo.watchNotices(afterNoticeId: _lastNoticeId).listen(
       (frame) {
         if (gen != _connectionGen) {
           return;
+        }
+        final incomingNoticeId = frame.noticeId.toInt();
+        if (incomingNoticeId > _lastNoticeId) {
+          _lastNoticeId = incomingNoticeId;
         }
         switch (frame.whichPayload()) {
           case noticev1.NoticeFrame_Payload.approvalPending:
@@ -2130,6 +2226,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
             ));
             unawaited(syncLiveActivity());
           case noticev1.NoticeFrame_Payload.sessionChanged:
+          case noticev1.NoticeFrame_Payload.noticeGap:
             unawaited(_refreshSessionsSilently());
           case noticev1.NoticeFrame_Payload.workspaceFsChanged:
           case noticev1.NoticeFrame_Payload.backgroundTask:
@@ -2144,7 +2241,6 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           case noticev1.NoticeFrame_Payload.subSessionChanged:
           case noticev1.NoticeFrame_Payload.daemonUpdate:
           case noticev1.NoticeFrame_Payload.quotaThreshold:
-          case noticev1.NoticeFrame_Payload.noticeGap:
           case noticev1.NoticeFrame_Payload.configChanged:
           case noticev1.NoticeFrame_Payload.harnessCatalogChanged:
           case noticev1.NoticeFrame_Payload.repoLibraryChanged:
@@ -2154,6 +2250,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           case noticev1.NoticeFrame_Payload.sessionRightSideChanged:
           case noticev1.NoticeFrame_Payload.automationChanged:
           case noticev1.NoticeFrame_Payload.artifactChanged:
+          case noticev1.NoticeFrame_Payload.directEndpointsChanged:
           case noticev1.NoticeFrame_Payload.notSet:
             break;
         }
@@ -2197,12 +2294,17 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     );
   }
 
-  void _startSessionWatch({required String sessionId, required int afterSeq}) {
+  void _startSessionWatch({
+    required String sessionId,
+    required int afterSeq,
+    int? selectGen,
+  }) {
     final repo = _sessionRepo;
     if (repo == null) {
       return;
     }
     final gen = _connectionGen;
+    final activeSelectGen = selectGen ?? _sessionSelectGen;
     final daemonId = state.activeDeviceId;
     _sessionResubscribeTimer?.cancel();
     _sessionResubscribeTimer = null;
@@ -2211,13 +2313,18 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         .watchSession(sessionId: sessionId, afterSeq: afterSeq)
         .listen(
           (frame) {
-            if (gen != _connectionGen) {
+            if (gen != _connectionGen ||
+                activeSelectGen != _sessionSelectGen ||
+                state.activeSessionId != sessionId) {
               return;
             }
             _applySessionFrame(sessionId, frame);
           },
           onError: (Object err) {
-            if (_disposed || !ref.mounted || gen != _connectionGen) {
+            if (_disposed ||
+                !ref.mounted ||
+                gen != _connectionGen ||
+                activeSelectGen != _sessionSelectGen) {
               return;
             }
             if (err is VerdorError && err.kind == VerdorErrorKind.streamGap) {
@@ -2234,6 +2341,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
             if (_disposed ||
                 !ref.mounted ||
                 gen != _connectionGen ||
+                activeSelectGen != _sessionSelectGen ||
                 state.activeSessionId != sessionId) {
               return;
             }
@@ -2253,6 +2361,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                 if (_disposed ||
                     !ref.mounted ||
                     gen != _connectionGen ||
+                    activeSelectGen != _sessionSelectGen ||
                     state.activeSessionId != sessionId ||
                     state.connectionStatus != DeviceConnectionStatus.connected) {
                   return;
@@ -2260,6 +2369,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                 _startSessionWatch(
                   sessionId: sessionId,
                   afterSeq: _lastSessionSeq,
+                  selectGen: activeSelectGen,
                 );
               },
             );
@@ -2427,14 +2537,15 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           ));
           return;
         }
-        if (e.kind == VerdorErrorKind.unauthorized &&
-            profile.routeMode == ConnectionRouteMode.hubZkRelay) {
+        if (e.kind == VerdorErrorKind.unauthorized) {
           _isReconnecting = false;
           _updateState((s) => s.copyWith(
             connectionStatus: DeviceConnectionStatus.error,
             reconnectAttempt: 0,
             connectionError: e.userMessage,
-            authError: e.userMessage,
+            authError: profile.routeMode == ConnectionRouteMode.hubZkRelay
+                ? e.userMessage
+                : s.authError,
           ));
           return;
         }
@@ -3010,8 +3121,10 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
   }) async {
     if (invalidateGeneration) {
       _connectionGen++;
+      _lastNoticeId = 0;
       _cancelPendingReconnect();
     }
+    _sessionSelectGen++;
     _noticeResubscribeTimer?.cancel();
     _noticeResubscribeTimer = null;
     _sessionResubscribeTimer?.cancel();
@@ -3047,8 +3160,27 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
   void _disposeResources() {
     _disposed = true;
     _connectionGen++;
+    _sessionSelectGen++;
     _cancelPendingReconnect();
-    unawaited(_deepLinkSub?.cancel());
+    if (identical(
+      HubRelayClient.onConnectPreferredDetected,
+      _connectPreferredCallback,
+    )) {
+      HubRelayClient.onConnectPreferredDetected = null;
+    }
+    _connectPreferredCallback = null;
+    final deepSub = _deepLinkSub;
+    _deepLinkSub = null;
+    unawaited(deepSub?.cancel());
+    final liveSub = _liveActivityTapSub;
+    _liveActivityTapSub = null;
+    unawaited(liveSub?.cancel());
+    if (_services.systemLink case final DisposablePlatformPort port) {
+      unawaited(port.dispose());
+    }
+    if (_services.liveActivity case final DisposablePlatformPort port) {
+      unawaited(port.dispose());
+    }
     unawaited(_services.oauthService.stopLoopbackListener());
     unawaited(_teardownActiveConnection());
     unawaited(_services.connectionManager.dispose());

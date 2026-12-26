@@ -26,6 +26,47 @@ void main() {
       expect((merged.last as UserMessageItem).text, '更新版本');
       expect(TimelineReducer.latestSeq(merged), 3);
     });
+
+    test('同 seq 拆分的过程轨与助手正文按 subOrder 稳定排序且绝不吞掉相邻 seq 消息', () {
+      const user1 = UserMessageItem(seq: 10, id: 'm-user-10', text: '修复并发锁');
+      const trace2 = ProcessTraceGroupItem(
+        seq: 11,
+        id: 'm-asst-11-trace',
+        summary: '过程步骤 · 2 项',
+        steps: <String>['调用 read_file', '调用 edit_file'],
+      );
+      const reply2 = AssistantMarkdownItem(
+        seq: 11,
+        id: 'm-asst-11',
+        markdown: '已完成互斥锁修复并通过回归验证。',
+      );
+      const toolNext = ProcessTraceGroupItem(
+        seq: 12,
+        id: 'm-tool-12-trace',
+        summary: '过程步骤 · 1 项',
+        steps: <String>['返回 go_test'],
+      );
+
+      // 故意乱序输入同 seq 的正文与过程轨，验证 ProcessTraceGroupItem 恒排在 AssistantMarkdownItem 之前且不占用 seq=12
+      final merged = TimelineReducer.merge(
+        const <TimelineItem>[],
+        const <TimelineItem>[toolNext, reply2, user1, trace2],
+      );
+
+      expect(merged, hasLength(4));
+      expect(merged[0].id, 'm-user-10');
+      expect(merged[1], isA<ProcessTraceGroupItem>());
+      expect(merged[1].id, 'm-asst-11-trace');
+      expect(merged[1].seq, 11);
+      expect(merged[2], isA<AssistantMarkdownItem>());
+      expect(
+        (merged[2] as AssistantMarkdownItem).markdown,
+        '已完成互斥锁修复并通过回归验证。',
+      );
+      expect(merged[2].seq, 11);
+      expect(merged[3].id, 'm-tool-12-trace');
+      expect(merged[3].seq, 12);
+    });
   });
 
   group('ApprovalCoordinator (First-Decision-Wins)', () {

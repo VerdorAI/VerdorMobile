@@ -77,8 +77,17 @@ class MobilePreferencesState {
 class MobilePreferencesNotifier extends Notifier<MobilePreferencesState> {
   static const String _storageKey = 'verdor.mobile.ui_prefs.v2';
 
+  final Set<String> _dirtyFields = <String>{};
+  final Set<String> _addedReviewedKeys = <String>{};
+  final Set<String> _removedReviewedKeys = <String>{};
+  int _mutationGen = 0;
+
   @override
   MobilePreferencesState build() {
+    _dirtyFields.clear();
+    _addedReviewedKeys.clear();
+    _removedReviewedKeys.clear();
+    _mutationGen = 0;
     unawaited(_hydrate());
     return const MobilePreferencesState();
   }
@@ -89,12 +98,16 @@ class MobilePreferencesNotifier extends Notifier<MobilePreferencesState> {
 
   /// 切换三档明暗外观偏好并落盘。
   Future<void> setThemePreference(ThemePreference pref) async {
+    _dirtyFields.add('themePreference');
+    _mutationGen++;
     state = state.copyWith(themePreference: pref);
     await _persist();
   }
 
   /// 切换双套配色方案偏好（琴漆朱批 / 月下竹影）并落盘。
   Future<void> setColorPalette(ColorPalette palette) async {
+    _dirtyFields.add('colorPalette');
+    _mutationGen++;
     state = state.copyWith(colorPalette: palette);
     await _persist();
   }
@@ -108,24 +121,32 @@ class MobilePreferencesNotifier extends Notifier<MobilePreferencesState> {
 
   /// 切换动效档位并落盘。
   Future<void> setMotionPreference(MotionPreference pref) async {
+    _dirtyFields.add('motionPreference');
+    _mutationGen++;
     state = state.copyWith(motionPreference: pref);
     await _persist();
   }
 
   /// 切换高危审批生物识别开关并落盘。
   Future<void> setBiometricRequired(bool enabled) async {
+    _dirtyFields.add('biometricRequiredForHighRisk');
+    _mutationGen++;
     state = state.copyWith(biometricRequiredForHighRisk: enabled);
     await _persist();
   }
 
   /// 切换系统实况胶囊开关并落盘。
   Future<void> setLiveCapsuleEnabled(bool enabled) async {
+    _dirtyFields.add('liveCapsuleEnabled');
+    _mutationGen++;
     state = state.copyWith(liveCapsuleEnabled: enabled);
     await _persist();
   }
 
   /// 切换锁屏脱敏保护开关并落盘。
   Future<void> setPrivacyLockScreenEnabled(bool enabled) async {
+    _dirtyFields.add('privacyLockScreenEnabled');
+    _mutationGen++;
     state = state.copyWith(privacyLockScreenEnabled: enabled);
     await _persist();
   }
@@ -134,9 +155,16 @@ class MobilePreferencesNotifier extends Notifier<MobilePreferencesState> {
   Future<void> toggleFileReviewed(ReviewedFileKey key) async {
     final k = key.toStorageKey();
     final next = Set<String>.from(state.reviewedFileKeys);
-    if (!next.remove(k)) {
+    if (next.remove(k)) {
+      _addedReviewedKeys.remove(k);
+      _removedReviewedKeys.add(k);
+    } else {
       next.add(k);
+      _removedReviewedKeys.remove(k);
+      _addedReviewedKeys.add(k);
     }
+    _dirtyFields.add('reviewedFileKeys');
+    _mutationGen++;
     state = state.copyWith(reviewedFileKeys: Set<String>.unmodifiable(next));
     await _persist();
   }
@@ -159,26 +187,47 @@ class MobilePreferencesNotifier extends Notifier<MobilePreferencesState> {
       final reviewed = ((map['reviewedFileKeys'] as List<dynamic>?) ?? const [])
           .whereType<String>()
           .toSet();
+      final mergedReviewed = <String>{
+        ...reviewed,
+        ..._addedReviewedKeys,
+      }..removeAll(_removedReviewedKeys);
+
+      // 仅水合用户尚未在冷启期间主动修改过的字段，杜绝迟到异步读取回滚用户即时切换操作。
       state = MobilePreferencesState(
-        themePreference: ThemePreference.values.firstWhere(
-          (v) => v.name == themeName,
-          orElse: () => ThemePreference.system,
-        ),
-        colorPalette: ColorPalette.values.firstWhere(
-          (v) => v.name == paletteName,
-          orElse: () => ColorPalette.qinqi,
-        ),
-        motionPreference: MotionPreference.values.firstWhere(
-          (v) => v.name == motionName,
-          orElse: () => MotionPreference.standard,
-        ),
+        themePreference: _dirtyFields.contains('themePreference')
+            ? state.themePreference
+            : ThemePreference.values.firstWhere(
+                (v) => v.name == themeName,
+                orElse: () => ThemePreference.system,
+              ),
+        colorPalette: _dirtyFields.contains('colorPalette')
+            ? state.colorPalette
+            : ColorPalette.values.firstWhere(
+                (v) => v.name == paletteName,
+                orElse: () => ColorPalette.qinqi,
+              ),
+        motionPreference: _dirtyFields.contains('motionPreference')
+            ? state.motionPreference
+            : MotionPreference.values.firstWhere(
+                (v) => v.name == motionName,
+                orElse: () => MotionPreference.standard,
+              ),
         biometricRequiredForHighRisk:
-            map['biometricRequiredForHighRisk'] as bool? ?? true,
-        liveCapsuleEnabled: map['liveCapsuleEnabled'] as bool? ?? true,
+            _dirtyFields.contains('biometricRequiredForHighRisk')
+            ? state.biometricRequiredForHighRisk
+            : (map['biometricRequiredForHighRisk'] as bool? ?? true),
+        liveCapsuleEnabled: _dirtyFields.contains('liveCapsuleEnabled')
+            ? state.liveCapsuleEnabled
+            : (map['liveCapsuleEnabled'] as bool? ?? true),
         privacyLockScreenEnabled:
-            map['privacyLockScreenEnabled'] as bool? ?? true,
-        reviewedFileKeys: Set<String>.unmodifiable(reviewed),
+            _dirtyFields.contains('privacyLockScreenEnabled')
+            ? state.privacyLockScreenEnabled
+            : (map['privacyLockScreenEnabled'] as bool? ?? true),
+        reviewedFileKeys: Set<String>.unmodifiable(mergedReviewed),
       );
+      if (_mutationGen > 0) {
+        await _persist();
+      }
     } catch (_) {}
   }
 

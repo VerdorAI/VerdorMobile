@@ -93,24 +93,62 @@ final class ProcessTraceGroupItem extends TimelineItem {
   final int diffDeletions;
 }
 
-/// 按 `seq` 单调去重并排序的时间线归并器。
+/// 按唯一 `id` 幂等去重并按 `(seq, subOrder)` 稳定排序的时间线归并器。
 class TimelineReducer {
-  /// 将新增事件 [incoming] 合并至现有列表 [current]，按 `seq` 升序且幂等去重。
+  /// 将新增事件 [incoming] 合并至现有列表 [current]，按唯一 `item.id` 去重（保留同 `id` 最新项），
+  /// 并按 `(item.seq, subOrder)` 稳定升序排列。
   ///
-  /// 当同一 `seq` 重复到达（例如断线重连重放）时，保留最新到达的条目内容。
+  /// 同一条助手消息拆分出的 [ProcessTraceGroupItem]（`subOrder = 1`）恒排在对应
+  /// [AssistantMarkdownItem]（`subOrder = 2`）之前，无需伪造 `seq + 1`，从而绝不挤占或吞掉下一条消息。
   static List<TimelineItem> merge(
     List<TimelineItem> current,
     Iterable<TimelineItem> incoming,
   ) {
-    final bySeq = <int, TimelineItem>{
-      for (final item in current) item.seq: item,
-    };
-    for (final item in incoming) {
-      bySeq[item.seq] = item;
+    final byKey = <String, _IndexedTimelineItem>{};
+    var orderCounter = 0;
+
+    void put(TimelineItem item) {
+      final key = item.id.isNotEmpty
+          ? item.id
+          : '${item.runtimeType}@${item.seq}#$orderCounter';
+      final prev = byKey[key];
+      byKey[key] = _IndexedTimelineItem(
+        item: item,
+        order: prev?.order ?? orderCounter++,
+      );
     }
-    final result = bySeq.values.toList()
-      ..sort((a, b) => compareSeq(a.seq, b.seq));
-    return List<TimelineItem>.unmodifiable(result);
+
+    for (final item in current) {
+      put(item);
+    }
+    for (final item in incoming) {
+      put(item);
+    }
+
+    final entries = byKey.values.toList()
+      ..sort((a, b) {
+        final seqCmp = compareSeq(a.item.seq, b.item.seq);
+        if (seqCmp != 0) {
+          return seqCmp;
+        }
+        final subCmp = _subOrder(a.item).compareTo(_subOrder(b.item));
+        if (subCmp != 0) {
+          return subCmp;
+        }
+        return a.order.compareTo(b.order);
+      });
+
+    return List<TimelineItem>.unmodifiable(
+      entries.map((e) => e.item),
+    );
+  }
+
+  static int _subOrder(TimelineItem item) {
+    return switch (item) {
+      UserMessageItem() => 0,
+      ProcessTraceGroupItem() => 1,
+      AssistantMarkdownItem() => 2,
+    };
   }
 
   /// 返回当前已落盘的最大 `seq`；空时间线返回 `0`。
@@ -186,4 +224,11 @@ class TimelineReducer {
       ),
     ]);
   }
+}
+
+class _IndexedTimelineItem {
+  const _IndexedTimelineItem({required this.item, required this.order});
+
+  final TimelineItem item;
+  final int order;
 }

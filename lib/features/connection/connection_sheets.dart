@@ -48,7 +48,7 @@ class ScanOrConnectPopover extends ConsumerStatefulWidget {
 /// 当 [embedded] 为 `false` 时展示独立浮层标题与关闭按钮；为 `true` 时直接嵌入
 /// 上级面板（如 [ScanOrConnectPopover]）内，避免重复页眉。
 class PairDeviceSheet extends StatefulWidget {
-  /// 构造直连配对表单，[onSubmit] 返回用户录入的设备档案。
+  /// 构造直连配对表单，[onSubmit] 返回用户录入的设备档案与敏感访问凭证/一次性配对码。
   const PairDeviceSheet({
     super.key,
     required this.tokens,
@@ -59,8 +59,8 @@ class PairDeviceSheet extends StatefulWidget {
   /// 当前双配色四态主题令牌（`design/0083`）。
   final PaperInkTokens tokens;
 
-  /// 提交新设备档案回调。
-  final ValueChanged<EndpointProfile> onSubmit;
+  /// 提交新设备档案与直连凭证回调（凭证仅落盘硬件级安全存储）。
+  final void Function(EndpointProfile profile, String credential) onSubmit;
 
   /// 是否以内嵌表单形式呈现（省略独立浮层标题行）。
   final bool embedded;
@@ -98,7 +98,7 @@ class DeviceQuickPickerSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = tokens;
+    final t = VerdorThemeScope.maybeOf(context, fallback: tokens);
     return Padding(
       padding: const EdgeInsets.all(4),
       child: Column(
@@ -305,7 +305,7 @@ class TofuMismatchBlockView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = tokens;
+    final t = VerdorThemeScope.maybeOf(context, fallback: tokens);
     return Padding(
       padding: const EdgeInsets.all(6),
       child: Column(
@@ -543,7 +543,7 @@ class _ScanOrConnectPopoverState extends ConsumerState<ScanOrConnectPopover> {
 
   @override
   Widget build(BuildContext context) {
-    final t = widget.tokens;
+    final t = VerdorThemeScope.maybeOf(context, fallback: widget.tokens);
     final notifier = ref.read(mobileWorkspaceProvider.notifier);
 
     return Padding(
@@ -616,8 +616,10 @@ class _ScanOrConnectPopoverState extends ConsumerState<ScanOrConnectPopover> {
             PairDeviceSheet(
               tokens: t,
               embedded: true,
-              onSubmit: (profile) {
-                unawaited(notifier.addDevice(profile));
+              onSubmit: (profile, credential) {
+                unawaited(
+                  notifier.addDevice(profile, directCredential: credential),
+                );
                 widget.onConnected?.call();
               },
             ),
@@ -841,6 +843,7 @@ class _PairDeviceSheetState extends State<PairDeviceSheet> {
   final TextEditingController _nameCtrl = TextEditingController();
   final TextEditingController _endpointCtrl = TextEditingController();
   final TextEditingController _pinCtrl = TextEditingController();
+  final TextEditingController _credentialCtrl = TextEditingController();
   String? _validationError;
 
   @override
@@ -848,6 +851,7 @@ class _PairDeviceSheetState extends State<PairDeviceSheet> {
     _nameCtrl.dispose();
     _endpointCtrl.dispose();
     _pinCtrl.dispose();
+    _credentialCtrl.dispose();
     super.dispose();
   }
 
@@ -855,26 +859,27 @@ class _PairDeviceSheetState extends State<PairDeviceSheet> {
     final name = _nameCtrl.text.trim();
     final endpoint = _endpointCtrl.text.trim();
     final pin = _pinCtrl.text.trim();
-    if (name.isEmpty || endpoint.isEmpty || pin.isEmpty) {
-      setState(() => _validationError = '请完整填写设备名称、直连地址与 TLS 安全指纹。');
+    final credential = _credentialCtrl.text.trim();
+    if (name.isEmpty || endpoint.isEmpty || pin.isEmpty || credential.isEmpty) {
+      setState(() => _validationError = '请完整填写设备名称、直连地址、安全指纹与访问凭证。');
       return;
     }
     widget.onSubmit(
       EndpointProfile(
-        daemonId:
-            'direct-${endpoint.replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_')}',
+        daemonId: EndpointProfile.directDaemonIdForEndpoint(endpoint),
         displayName: name,
         routeMode: ConnectionRouteMode.directTls,
         endpoint: endpoint,
         pinnedFingerprintHex: pin,
       ),
+      credential,
     );
     Navigator.of(context).pop();
   }
 
   @override
   Widget build(BuildContext context) {
-    final t = widget.tokens;
+    final t = VerdorThemeScope.maybeOf(context, fallback: widget.tokens);
     return Padding(
       padding: widget.embedded ? EdgeInsets.zero : const EdgeInsets.all(4),
       child: Column(
@@ -960,6 +965,14 @@ class _PairDeviceSheetState extends State<PairDeviceSheet> {
             placeholder: '在桌面端设置页复制 64 位安全指纹',
             controller: _pinCtrl,
           ),
+          const SizedBox(height: 10),
+          _PaperInkInputRow(
+            tokens: t,
+            label: '访问凭证或一次性配对码',
+            placeholder: '在电脑端复制一次性配对码或直连访问凭证',
+            controller: _credentialCtrl,
+            obscureText: true,
+          ),
           const SizedBox(height: 16),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -994,12 +1007,14 @@ class _PaperInkInputRow extends StatefulWidget {
     this.label,
     required this.placeholder,
     required this.controller,
+    this.obscureText = false,
   });
 
   final PaperInkTokens tokens;
   final String? label;
   final String placeholder;
   final TextEditingController controller;
+  final bool obscureText;
 
   @override
   State<_PaperInkInputRow> createState() => _PaperInkInputRowState();
@@ -1071,6 +1086,7 @@ class _PaperInkInputRowState extends State<_PaperInkInputRow> {
                 EditableText(
                   controller: widget.controller,
                   focusNode: _focusNode,
+                  obscureText: widget.obscureText,
                   style: TextStyle(fontSize: 13.5, color: t.foreground),
                   cursorColor: t.primary,
                   backgroundCursorColor: t.border,

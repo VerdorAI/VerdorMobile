@@ -240,9 +240,11 @@ class SubpageHost extends ConsumerWidget {
               showHeadlessPopover<void>(
                 context: hostContext,
                 tokens: tokens,
-                builder: (_) => PairDeviceSheet(
-                  tokens: tokens,
-                  onSubmit: notifier.addDevice,
+                themedBuilder: (_, liveTokens) => PairDeviceSheet(
+                  tokens: liveTokens,
+                  onSubmit: (profile, credential) => unawaited(
+                    notifier.addDevice(profile, directCredential: credential),
+                  ),
                 ),
               ),
             );

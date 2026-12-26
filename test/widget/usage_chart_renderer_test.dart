@@ -130,7 +130,7 @@ void main() {
       find.byKey(const ValueKey<String>('usage_daily_trend_card')),
       findsOneWidget,
     );
-    expect(find.text('12/25 · 5 次对话 · 2.1M 令牌'), findsOneWidget);
+    expect(find.text('12/25 · 5 轮对话 · 2.1M 令牌'), findsOneWidget);
 
     // 切换至柱图模式并验证零异常重绘
     await tester.tap(
@@ -140,5 +140,93 @@ void main() {
     expect(find.text('12/23'), findsOneWidget);
     expect(find.text('12/24'), findsOneWidget);
     expect(find.text('12/25'), findsOneWidget);
+  });
+
+  testWidgets('MOB-05：非有限值/极值防御钳制、单点面积图居中展开与多点横轴自适应步长防重叠', (
+    tester,
+  ) async {
+    // 1. NaN / Infinity / 负数 / 极小 subnormal / 超大极值与非法 height 零崩溃、零死循环
+    const extremeData = <VerdorChartDatum>[
+      VerdorChartDatum(label: '异常A', value: double.nan),
+      VerdorChartDatum(label: '异常B', value: double.infinity),
+      VerdorChartDatum(label: '异常C', value: -999),
+      VerdorChartDatum(label: '极小D', value: 1e-320),
+      VerdorChartDatum(label: '超大E', value: double.maxFinite),
+    ];
+
+    for (final mode in VerdorMobileChartMode.values) {
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: SizedBox(
+              width: 340,
+              child: VerdorTrendChartRenderer(
+                tokens: PaperInkTokens.light,
+                data: extremeData,
+                selectedIndex: 99,
+                height: double.nan,
+                mode: mode,
+                onSelectIndex: (_) {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+
+    // 2. 单点数据（data.length == 1）在面积图模式下居中展示刻度与基准面积
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(
+          child: SizedBox(
+            width: 340,
+            child: VerdorTrendChartRenderer(
+              tokens: PaperInkTokens.dark,
+              data: const <VerdorChartDatum>[
+                VerdorChartDatum(label: '今日', value: 18500),
+              ],
+              selectedIndex: 0,
+              mode: VerdorMobileChartMode.area,
+              onSelectIndex: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('今日'), findsOneWidget);
+
+    // 3. 15 个高密数据点启用自适应步长，避免全部 15 个相邻横轴标签同时堆叠
+    final denseData = List<VerdorChartDatum>.generate(
+      15,
+      (i) => VerdorChartDatum(label: 'D$i', value: (i + 1) * 1000.0),
+      growable: false,
+    );
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(
+          child: SizedBox(
+            width: 320,
+            child: VerdorTrendChartRenderer(
+              tokens: PaperInkTokens.light,
+              data: denseData,
+              selectedIndex: 14,
+              mode: VerdorMobileChartMode.area,
+              onSelectIndex: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('D0'), findsOneWidget);
+    expect(find.text('D14'), findsOneWidget);
+    expect(find.text('D1'), findsNothing);
+    expect(find.text('D13'), findsNothing);
   });
 }

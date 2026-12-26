@@ -23,13 +23,18 @@ final class OAuthCallbackMagicLink extends ParsedVerdorMagicLink {
   final String rawUri;
 }
 
-/// 直连电脑配对链接（`verdor://connect?mode=direct&endpoint=...&fingerprint=...`）。
+/// 直连电脑配对链接（`verdor://connect?mode=direct&...` 或 `verdor://direct/pair?...`）。
 final class DirectConnectMagicLink extends ParsedVerdorMagicLink {
   /// 构造直连配对结果。
+  ///
+  /// [token] 为可选直连访问凭证（持久 `vdir_*`、静态令牌）或一次性配对码（`vpair_*`），
+  /// 属于高敏凭据，[toString] 已强制脱敏，严禁明文写入日志。
   const DirectConnectMagicLink({
     required this.endpoint,
     required this.fingerprint,
     required this.label,
+    this.token = '',
+    this.daemonId = '',
   });
 
   /// 目标电脑 `host:port` 地址。
@@ -40,6 +45,20 @@ final class DirectConnectMagicLink extends ParsedVerdorMagicLink {
 
   /// 可选设备展示名。
   final String label;
+
+  /// 可选直连访问凭证或一次性配对码（`vpair_*` / `vdir_*` / 静态令牌）。
+  final String token;
+
+  /// 可选远端节点标识（由 `verdor://direct/pair?id=...` 携带）。
+  final String daemonId;
+
+  /// 当前携带的凭据是否为需首次换票的一次性配对码（`vpair_` 前缀）。
+  bool get isOneTimePairCode => token.startsWith('vpair_');
+
+  @override
+  String toString() =>
+      'DirectConnectMagicLink(endpoint: $endpoint, label: $label, '
+      'hasToken: ${token.isNotEmpty})';
 }
 
 /// 幽篁中继登录引导链接（`verdor://hub/login?hub=https://...`）。
@@ -118,26 +137,80 @@ class VerdorMagicLinkParser {
       return HubLoginMagicLink(hubUrl: hubUri.origin);
     }
 
-    if (host == 'connect') {
-      final mode = (uri.queryParameters['mode'] ?? 'direct').trim().toLowerCase();
-      if (mode != 'direct') {
-        return const InvalidMagicLink(reason: '暂仅支持直连模式配对链接。');
+    if (host == 'connect' || (host == 'direct' && (path == '/pair' || path.isEmpty))) {
+      if (host == 'connect') {
+        final mode =
+            (uri.queryParameters['mode'] ?? 'direct').trim().toLowerCase();
+        if (mode != 'direct') {
+          return const InvalidMagicLink(reason: '暂仅支持直连模式配对链接。');
+        }
       }
-      final endpoint = (uri.queryParameters['endpoint'] ?? '').trim();
+      final addrList = uri.queryParametersAll['addr'] ?? const <String>[];
+      var firstAddr = '';
+      for (final candidate in addrList) {
+        if (candidate.trim().isNotEmpty) {
+          firstAddr = candidate.trim();
+          break;
+        }
+      }
+      final endpoint = (uri.queryParameters['endpoint'] ?? firstAddr).trim();
       final fingerprint =
           (uri.queryParameters['fingerprint'] ?? uri.queryParameters['fp'] ?? '')
               .trim();
-      final label = (uri.queryParameters['label'] ?? '').trim();
+      final label =
+          (uri.queryParameters['label'] ?? uri.queryParameters['name'] ?? '')
+              .trim();
+      final daemonId =
+          (uri.queryParameters['daemon_id'] ?? uri.queryParameters['id'] ?? '')
+              .trim();
+      final token = _extractDirectCredential(uri);
       if (endpoint.isEmpty || !endpoint.contains(':')) {
         return const InvalidMagicLink(reason: '直连地址缺少有效的主机与端口信息。');
       }
+      final defaultLabel = endpoint.startsWith('[') && endpoint.contains(']')
+          ? endpoint.substring(1, endpoint.indexOf(']'))
+          : endpoint.split(':').first;
       return DirectConnectMagicLink(
         endpoint: endpoint,
         fingerprint: fingerprint,
-        label: label.isNotEmpty ? label : endpoint.split(':').first,
+        label: label.isNotEmpty ? label : defaultLabel,
+        token: token,
+        daemonId: daemonId,
       );
     }
 
     return const InvalidMagicLink(reason: '暂不支持该类型的幽篁链接。');
+  }
+
+  /// 从直连魔术链查询参数或 URI Fragment 中提取敏感访问令牌 / 一次性配对码。
+  static String _extractDirectCredential(Uri uri) {
+    final fromQuery = (uri.queryParameters['token'] ??
+            uri.queryParameters['pair_code'] ??
+            uri.queryParameters['pairCode'] ??
+            uri.queryParameters['code'] ??
+            '')
+        .trim();
+    if (fromQuery.isNotEmpty) {
+      return fromQuery;
+    }
+    final frag = uri.fragment.trim();
+    if (frag.isEmpty) {
+      return '';
+    }
+    if (frag.contains('=')) {
+      try {
+        final fragParams = Uri.splitQueryString(frag);
+        final parsed = (fragParams['token'] ??
+                fragParams['pair_code'] ??
+                fragParams['pairCode'] ??
+                fragParams['code'] ??
+                '')
+            .trim();
+        if (parsed.isNotEmpty) {
+          return parsed;
+        }
+      } catch (_) {}
+    }
+    return frag;
   }
 }
