@@ -1,0 +1,74 @@
+name: VerdorMobile CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-gates:
+    name: Architecture Boundaries & Proto Integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check architecture boundaries
+        run: make check-boundaries
+
+      - name: Verify proto contracts and generated Dart stubs integrity
+        run: |
+          set -euo pipefail
+          core_count=0
+          for proto_file in proto/verdor/core/v1/*.proto proto/verdor/hub/v1/*.proto; do
+            test -s "$proto_file"
+            rel="${proto_file#proto/}"
+            base="${rel%.proto}"
+            pb_file="lib/core/gen/${base}.pb.dart"
+            if [ ! -s "$pb_file" ]; then
+              echo "Missing generated protobuf stub: $pb_file for $proto_file" >&2
+              exit 1
+            fi
+            if grep -qE '^[[:space:]]*service[[:space:]]+[A-Za-z0-9_]+' "$proto_file"; then
+              grpc_file="lib/core/gen/${base}.pbgrpc.dart"
+              if [ ! -s "$grpc_file" ]; then
+                echo "Missing generated gRPC stub: $grpc_file for $proto_file" >&2
+                exit 1
+              fi
+            fi
+            case "$proto_file" in
+              proto/verdor/core/v1/*.proto) core_count=$((core_count + 1)) ;;
+            esac
+          done
+          if [ "$core_count" -lt 15 ]; then
+            echo "Expected at least 15 verdor.core.v1 proto files, found $core_count" >&2
+            exit 1
+          fi
+          grep -q "issueDirectCredential" lib/core/gen/verdor/core/v1/node.pbgrpc.dart
+          echo "✓ Verified $core_count core protos and generated stubs in lib/core/gen"
+
+      - name: Verify test anti-bloat guardrails (spec/0003)
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' f; do
+            lines=$(wc -l < "$f")
+            if [ "$lines" -gt 400 ]; then
+              echo "Test file exceeds 400 lines ($lines): $f" >&2
+              exit 1
+            fi
+            if grep -nE '\b(skip|solo)\s*:' "$f"; then
+              echo "Forbidden skip/solo found in test file: $f" >&2
+              exit 1
+            fi
+          done < <(find test -type f -name '*.dart' -print0)
+          echo "✓ All test files satisfy <= 400 lines and zero skip/solo"
