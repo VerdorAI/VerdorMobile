@@ -41,16 +41,15 @@
    - `lib/ui/` 禁止反向导入 `features/`、`data/`、`transport/`、`platform/`；
    - 严禁在移动端运行本地 `VerdorDaemon`、本地 Git CLI、嵌入式 HTML 插件 WebView、`.wasm` 或 `eval`。
 2. **依赖库治理硬门禁**：
-   - 严禁擅自修改 `pubspec.yaml` 引入未评审依赖，新增或调整任何第三方包前必须对照 [spec/0009](../VerdorDocument/engineering/spec/0009-stack-dependency-governance-and-oss-reuse.md) 与 [spec/0013](../VerdorDocument/engineering/spec/0013-stack-mobile-library-registry.md)（严禁引入 `material_ui` / `shadcn_ui` / `forui` / `getx` / `flutter_bloc` / `webview_flutter` / `dart_libp2p`）。
+   - 严禁擅自修改 `pubspec.yaml` 引入未评审依赖（严禁引入 `material_ui` / `shadcn_ui` / `forui` / `getx` / `flutter_bloc` / `webview_flutter` / `dart_libp2p`）；若涉及新增或调整第三方包，因关联团队技术选型与供应链决策，须先经核心维护团队评审。
 3. **测试与防膨胀规范**：
-   - 严格遵守 [spec/0003](../VerdorDocument/engineering/spec/0003-testing-unit-and-ai-anti-bloat.md)：每个测试文件严格 **`<= 400` 行**、**零 `.skip`**、**零模拟假业务数据**；
+   - 严格保持单测试文件 **`<= 400` 行**、**零 `.skip` / `.solo`**、**零模拟假业务数据**；
    - 静态分析遵循 `analysis_options.yaml`（`strict-casts`、`strict-inference`、`strict-raw-types` 与 linter 规则）。
-4. **文案、设计与原生合规规范**：
-   - 面向用户的界面文案与错误提示遵守 [spec/0007](../VerdorDocument/engineering/spec/0007-product-user-facing-interface-and-ux-writing.md)（自然简体中文、中文引号「」、零工程黑话、零 Emoji 功能图标）；
-   - 视觉、动效与圆角遵守 [design/0083](../VerdorDocument/engineering/design/0083-mobile-dual-palette-theme-system-and-switching-design.md)、[spec/0008](../VerdorDocument/engineering/spec/0008-product-ui-ux-motion-and-philosophy-sop.md)、[spec/0015](../VerdorDocument/engineering/spec/0015-product-border-radius-and-shape-system.md)、[spec/0018](../VerdorDocument/engineering/spec/0018-product-local-stitch-and-design-prototype-governance.md) 与 [spec/0020](../VerdorDocument/engineering/spec/0020-product-motion-spring-system-and-choreography-sop.md)；
-   - 三端原生能力桥接与权限合规遵守 [spec/0019](../VerdorDocument/engineering/spec/0019-mobile-native-sdk-integration-and-os-compliance.md)。
+4. **文案、视觉动效与原生合规基线**：
+   - 面向用户的界面文案与错误提示须保持自然简体中文、中文引号「」、零工程黑话与零 Emoji 功能图标；
+   - 视觉双配色四态、弹簧动效、同心圆角阶梯及 iOS / Android / HarmonyOS 原生桥接与权限合规改动均关联团队统一产品与架构决策，须经核心维护团队评审。
 5. **中文 Dartdoc 注释规范**：
-   - 遵循中央 `flutter-doc` 规范：使用中文 `///` 注释、补齐文件级 `library;` 入口文档、开放/私有分区注释与对应工程文档溯源。
+   - 公开 API 与核心模块保持清晰的中文 `///` Dartdoc 注释、文件级 `library;` 入口说明与开放/私有分区边界。
 
 ---
 
@@ -74,7 +73,7 @@ make test
 make build-hap
 ```
 
-4. 确认新增/修改的测试文件均满足 `<= 400` 行，且无未清理的临时 `.stitch/` 草稿文件；
+4. 确认新增/修改的测试文件均满足 `<= 400` 行，且无未清理的本地临时设计草稿或构建缓存；
 5. 提交 `Fix` Pull Request，清晰说明问题复现路径、根因、验证命令结果与影响范围。
 
 ---

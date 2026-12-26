@@ -41,16 +41,15 @@ All changes must satisfy these hard constraints:
    - `lib/ui/` must never reverse-import `features/`, `data/`, `transport/`, or `platform/`;
    - Strictly forbid running a local `VerdorDaemon`, local Git CLI, embedded HTML plugin WebViews, `.wasm`, or `eval` on mobile.
 2. **Dependency Governance Gate**:
-   - Never add unreviewed packages to `pubspec.yaml`; verify every dependency change against [spec/0009](../VerdorDocument/engineering/spec/0009-stack-dependency-governance-and-oss-reuse.md) and [spec/0013](../VerdorDocument/engineering/spec/0013-stack-mobile-library-registry.md) (strictly forbidding `material_ui`, `shadcn_ui`, `forui`, `getx`, `flutter_bloc`, `webview_flutter`, `dart_libp2p`).
+   - Never add unreviewed packages to `pubspec.yaml` (strictly forbidding `material_ui`, `shadcn_ui`, `forui`, `getx`, `flutter_bloc`, `webview_flutter`, `dart_libp2p`). Adding or changing third-party dependencies involves core team architecture and supply-chain decisions and requires maintainer review first.
 3. **Testing & Anti-Bloat Rules**:
-   - Follow [spec/0003](../VerdorDocument/engineering/spec/0003-testing-unit-and-ai-anti-bloat.md): every test file strictly **`<= 400` lines**, **zero `.skip`**, and **zero fake mock business data**;
+   - Keep every test file strictly **`<= 400` lines**, with **zero `.skip` / `.solo`** and **zero fake mock business data**;
    - Follow `analysis_options.yaml` (`strict-casts`, `strict-inference`, `strict-raw-types`, and lint rules).
-4. **Copy, Design & Native Compliance Specs**:
-   - User-facing copy & errors: [spec/0007](../VerdorDocument/engineering/spec/0007-product-user-facing-interface-and-ux-writing.md);
-   - Visuals, motion & radii: [design/0083](../VerdorDocument/engineering/design/0083-mobile-dual-palette-theme-system-and-switching-design.md), [spec/0008](../VerdorDocument/engineering/spec/0008-product-ui-ux-motion-and-philosophy-sop.md), [spec/0015](../VerdorDocument/engineering/spec/0015-product-border-radius-and-shape-system.md), [spec/0018](../VerdorDocument/engineering/spec/0018-product-local-stitch-and-design-prototype-governance.md), and [spec/0020](../VerdorDocument/engineering/spec/0020-product-motion-spring-system-and-choreography-sop.md);
-   - Native SDK & OS compliance: [spec/0019](../VerdorDocument/engineering/spec/0019-mobile-native-sdk-integration-and-os-compliance.md).
+4. **Copy, Visual Motion & Native Compliance Baselines**:
+   - User-facing copy and error messages must stay clear, jargon-free, and free of emoji functional icons;
+   - Changes to dual-palette themes, spring motion, border-radius tiers, or iOS / Android / HarmonyOS native bridges and OS permissions involve core team product and architecture decisions and require maintainer review.
 5. **Dartdoc Documentation Standard**:
-   - Follow the central `flutter-doc` standard (`///` doc comments, `library;` header docs, public/private section dividers, and engineering-doc traceability).
+   - Maintain clear `///` Dartdoc comments, file-level `library;` docs, and public/private section structure on exported APIs and core modules.
 
 ---
 
@@ -74,7 +73,7 @@ make test
 make build-hap
 ```
 
-4. Confirm every added or edited test file stays `<= 400` lines and no untracked `.stitch/` drafts remain;
+4. Confirm every added or edited test file stays `<= 400` lines and no untracked local design drafts or temporary files remain;
 5. Submit a `Fix` Pull Request detailing reproduction steps, root cause, verification output, and blast radius.
 
 ---
