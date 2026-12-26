@@ -1,3 +1,5 @@
+<!-- init-deep:synced@8bedd4a -->
+
 # VerdorMobile
 
 幽篁（Verdor）的移动三端客户端（iOS / Android / HarmonyOS NEXT），基于 `CPF-Flutter` 鸿蒙先锋同步线（`oh-3.50.0-preview` / `Flutter 3.50 / Dart 3.14`），采用「琴漆朱批 × 月下竹影双配色四态 × 桌面同构三栏手势壳层 × 纯 `widgets` 共享交互渲染器」架构，通过 `verdor.core.v1` / `verdor.hub.v1` gRPC 接入远端 `VerdorDaemon` 与 `VerdorHub`。
@@ -19,6 +21,7 @@
 
 ## 按需阅读
 
-- 仓级目录与代码地图：[项目知识索引](./INITDEEP.md)
+- 仓级目录与代码地图：[项目知识索引](./INITDEEP.md)。进入子模块时按需读取对应 `INITDEEP.md`（[platform](./lib/platform/INITDEEP.md) / [transport](./lib/transport/INITDEEP.md) / [data](./lib/data/INITDEEP.md) / [domain](./lib/domain/INITDEEP.md) / [ui](./lib/ui/INITDEEP.md) / [ui/renderers](./lib/ui/renderers/INITDEEP.md) / [features](./lib/features/INITDEEP.md) / [test](./test/INITDEEP.md)）。
 - 模块分层与跨层边界：[架构总览](./ARCHITECTURE.md)
+- 贡献与安全规范：[贡献指南](./CONTRIBUTING.md) · [安全策略](./SECURITY.md) · [行为准则](./CODE_OF_CONDUCT.md)
 - 权威设计稿与依赖规范：[design/0018](../VerdorDocument/engineering/design/0018-mobile-project-architecture.md) · [design/0083](../VerdorDocument/engineering/design/0083-mobile-dual-palette-theme-system-and-switching-design.md) · [spec/0013](../VerdorDocument/engineering/spec/0013-stack-mobile-library-registry.md) · [spec/0019](../VerdorDocument/engineering/spec/0019-mobile-native-sdk-integration-and-os-compliance.md)
