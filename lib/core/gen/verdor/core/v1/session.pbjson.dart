@@ -2361,6 +2361,20 @@ const SessionRuntimeState$json = {
       '6': '.verdor.core.v1.ArchiveWorktreeAction',
       '10': 'turnEndArchiveAction'
     },
+    {
+      '1': 'prompt_suggestion',
+      '3': 14,
+      '4': 1,
+      '5': 9,
+      '10': 'promptSuggestion'
+    },
+    {
+      '1': 'prompt_suggestion_turn_id',
+      '3': 15,
+      '4': 1,
+      '5': 9,
+      '10': 'promptSuggestionTurnId'
+    },
   ],
 };
 
@@ -2379,7 +2393,9 @@ final $typed_data.Uint8List sessionRuntimeStateDescriptor = $convert.base64Decod
     'cxgLIAMoCzIhLnZlcmRvci5jb3JlLnYxLkFwcHJvdmFsRXhlY3V0aW9uUhJhcHByb3ZhbEV4ZW'
     'N1dGlvbnMSNwoYdHVybl9lbmRfYXJjaGl2ZV9wZW5kaW5nGAwgASgIUhV0dXJuRW5kQXJjaGl2'
     'ZVBlbmRpbmcSXAoXdHVybl9lbmRfYXJjaGl2ZV9hY3Rpb24YDSABKA4yJS52ZXJkb3IuY29yZS'
-    '52MS5BcmNoaXZlV29ya3RyZWVBY3Rpb25SFHR1cm5FbmRBcmNoaXZlQWN0aW9u');
+    '52MS5BcmNoaXZlV29ya3RyZWVBY3Rpb25SFHR1cm5FbmRBcmNoaXZlQWN0aW9uEisKEXByb21w'
+    'dF9zdWdnZXN0aW9uGA4gASgJUhBwcm9tcHRTdWdnZXN0aW9uEjkKGXByb21wdF9zdWdnZXN0aW'
+    '9uX3R1cm5faWQYDyABKAlSFnByb21wdFN1Z2dlc3Rpb25UdXJuSWQ=');
 
 @$core.Deprecated('Use runtimeStateChangedEventDescriptor instead')
 const RuntimeStateChangedEvent$json = {

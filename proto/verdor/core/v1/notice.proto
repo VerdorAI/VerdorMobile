@@ -188,6 +188,9 @@ message PluginUiEffectNotice {
   string focus_item_id = 8;
   string toast_message = 9;
   string toast_level = 10;
+  PluginUiNavigateTarget navigate_target = 11;
+  bool refresh_board_status = 12;
+  string session_id = 13;
 }
 
 message PluginViewPatchedNotice {

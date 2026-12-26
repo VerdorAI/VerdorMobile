@@ -52,6 +52,14 @@ const BrowserClientHello$json = {
       '5': 4,
       '10': 'connectionGeneration'
     },
+    {
+      '1': 'initial_tabs',
+      '3': 7,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.BrowserTabBinding',
+      '10': 'initialTabs'
+    },
   ],
 };
 
@@ -61,7 +69,8 @@ final $typed_data.Uint8List browserClientHelloDescriptor = $convert.base64Decode
     'llbnRfa2luZBgCIAEoCVIKY2xpZW50S2luZBIqChFhY3RpdmVfc2Vzc2lvbl9pZBgDIAEoCVIP'
     'YWN0aXZlU2Vzc2lvbklkEiIKDGNhcGFiaWxpdGllcxgEIAMoCVIMY2FwYWJpbGl0aWVzEiEKDG'
     '1heF9zdXJmYWNlcxgFIAEoDVILbWF4U3VyZmFjZXMSMwoVY29ubmVjdGlvbl9nZW5lcmF0aW9u'
-    'GAYgASgEUhRjb25uZWN0aW9uR2VuZXJhdGlvbg==');
+    'GAYgASgEUhRjb25uZWN0aW9uR2VuZXJhdGlvbhJECgxpbml0aWFsX3RhYnMYByADKAsyIS52ZX'
+    'Jkb3IuY29yZS52MS5Ccm93c2VyVGFiQmluZGluZ1ILaW5pdGlhbFRhYnM=');
 
 @$core.Deprecated('Use browserClientHeartbeatDescriptor instead')
 const BrowserClientHeartbeat$json = {

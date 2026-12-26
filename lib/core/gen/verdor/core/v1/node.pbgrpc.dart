@@ -111,6 +111,36 @@ class NodeServiceClient extends $grpc.Client {
         options: options);
   }
 
+  $grpc.ResponseFuture<$0.IssueDirectCredentialResponse> issueDirectCredential(
+    $0.IssueDirectCredentialRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$issueDirectCredential, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.ListDirectCredentialsResponse> listDirectCredentials(
+    $0.ListDirectCredentialsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$listDirectCredentials, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.RevokeDirectCredentialResponse>
+      revokeDirectCredential(
+    $0.RevokeDirectCredentialRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$revokeDirectCredential, request,
+        options: options);
+  }
+
+  $grpc.ResponseFuture<$0.CreateDirectPairLinkResponse> createDirectPairLink(
+    $0.CreateDirectPairLinkRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$createDirectPairLink, request, options: options);
+  }
+
   // method descriptors
 
   static final _$handshake =
@@ -164,6 +194,26 @@ class NodeServiceClient extends $grpc.Client {
       '/verdor.core.v1.NodeService/CheckHarnessCatalogUpdates',
       ($0.CheckHarnessCatalogUpdatesRequest value) => value.writeToBuffer(),
       $0.CheckHarnessCatalogUpdatesResponse.fromBuffer);
+  static final _$issueDirectCredential = $grpc.ClientMethod<
+          $0.IssueDirectCredentialRequest, $0.IssueDirectCredentialResponse>(
+      '/verdor.core.v1.NodeService/IssueDirectCredential',
+      ($0.IssueDirectCredentialRequest value) => value.writeToBuffer(),
+      $0.IssueDirectCredentialResponse.fromBuffer);
+  static final _$listDirectCredentials = $grpc.ClientMethod<
+          $0.ListDirectCredentialsRequest, $0.ListDirectCredentialsResponse>(
+      '/verdor.core.v1.NodeService/ListDirectCredentials',
+      ($0.ListDirectCredentialsRequest value) => value.writeToBuffer(),
+      $0.ListDirectCredentialsResponse.fromBuffer);
+  static final _$revokeDirectCredential = $grpc.ClientMethod<
+          $0.RevokeDirectCredentialRequest, $0.RevokeDirectCredentialResponse>(
+      '/verdor.core.v1.NodeService/RevokeDirectCredential',
+      ($0.RevokeDirectCredentialRequest value) => value.writeToBuffer(),
+      $0.RevokeDirectCredentialResponse.fromBuffer);
+  static final _$createDirectPairLink = $grpc.ClientMethod<
+          $0.CreateDirectPairLinkRequest, $0.CreateDirectPairLinkResponse>(
+      '/verdor.core.v1.NodeService/CreateDirectPairLink',
+      ($0.CreateDirectPairLinkRequest value) => value.writeToBuffer(),
+      $0.CreateDirectPairLinkResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('verdor.core.v1.NodeService')
@@ -260,6 +310,42 @@ abstract class NodeServiceBase extends $grpc.Service {
             $0.CheckHarnessCatalogUpdatesRequest.fromBuffer(value),
         ($0.CheckHarnessCatalogUpdatesResponse value) =>
             value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.IssueDirectCredentialRequest,
+            $0.IssueDirectCredentialResponse>(
+        'IssueDirectCredential',
+        issueDirectCredential_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.IssueDirectCredentialRequest.fromBuffer(value),
+        ($0.IssueDirectCredentialResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ListDirectCredentialsRequest,
+            $0.ListDirectCredentialsResponse>(
+        'ListDirectCredentials',
+        listDirectCredentials_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ListDirectCredentialsRequest.fromBuffer(value),
+        ($0.ListDirectCredentialsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.RevokeDirectCredentialRequest,
+            $0.RevokeDirectCredentialResponse>(
+        'RevokeDirectCredential',
+        revokeDirectCredential_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.RevokeDirectCredentialRequest.fromBuffer(value),
+        ($0.RevokeDirectCredentialResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.CreateDirectPairLinkRequest,
+            $0.CreateDirectPairLinkResponse>(
+        'CreateDirectPairLink',
+        createDirectPairLink_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.CreateDirectPairLinkRequest.fromBuffer(value),
+        ($0.CreateDirectPairLinkResponse value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.HandshakeResponse> handshake_Pre($grpc.ServiceCall $call,
@@ -351,4 +437,40 @@ abstract class NodeServiceBase extends $grpc.Service {
   $async.Future<$0.CheckHarnessCatalogUpdatesResponse>
       checkHarnessCatalogUpdates(
           $grpc.ServiceCall call, $0.CheckHarnessCatalogUpdatesRequest request);
+
+  $async.Future<$0.IssueDirectCredentialResponse> issueDirectCredential_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.IssueDirectCredentialRequest> $request) async {
+    return issueDirectCredential($call, await $request);
+  }
+
+  $async.Future<$0.IssueDirectCredentialResponse> issueDirectCredential(
+      $grpc.ServiceCall call, $0.IssueDirectCredentialRequest request);
+
+  $async.Future<$0.ListDirectCredentialsResponse> listDirectCredentials_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ListDirectCredentialsRequest> $request) async {
+    return listDirectCredentials($call, await $request);
+  }
+
+  $async.Future<$0.ListDirectCredentialsResponse> listDirectCredentials(
+      $grpc.ServiceCall call, $0.ListDirectCredentialsRequest request);
+
+  $async.Future<$0.RevokeDirectCredentialResponse> revokeDirectCredential_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.RevokeDirectCredentialRequest> $request) async {
+    return revokeDirectCredential($call, await $request);
+  }
+
+  $async.Future<$0.RevokeDirectCredentialResponse> revokeDirectCredential(
+      $grpc.ServiceCall call, $0.RevokeDirectCredentialRequest request);
+
+  $async.Future<$0.CreateDirectPairLinkResponse> createDirectPairLink_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.CreateDirectPairLinkRequest> $request) async {
+    return createDirectPairLink($call, await $request);
+  }
+
+  $async.Future<$0.CreateDirectPairLinkResponse> createDirectPairLink(
+      $grpc.ServiceCall call, $0.CreateDirectPairLinkRequest request);
 }

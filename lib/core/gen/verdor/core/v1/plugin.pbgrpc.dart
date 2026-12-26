@@ -314,6 +314,37 @@ class PluginServiceClient extends $grpc.Client {
     return $createUnaryCall(_$setPluginSecrets, request, options: options);
   }
 
+  /// QueryPluginData fetches sliced plugin data by data_key (e.g. "pr:251:files",
+  /// "pr:251:diff:plugins/github/client.go") with ETag 304 negotiation.
+  $grpc.ResponseFuture<$0.QueryPluginDataResponse> queryPluginData(
+    $0.QueryPluginDataRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$queryPluginData, request, options: options);
+  }
+
+  /// TrackPluginBoardStatus tracks a plugin entity in the current session's LiveBoard
+  /// Status section (manual drag-to-track or explicit pin).
+  $grpc.ResponseFuture<$0.TrackPluginBoardStatusResponse>
+      trackPluginBoardStatus(
+    $0.TrackPluginBoardStatusRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$trackPluginBoardStatus, request,
+        options: options);
+  }
+
+  /// UntrackPluginBoardStatus removes a tracked item from the current session's LiveBoard
+  /// Status section (row action or drag-to-trash discard).
+  $grpc.ResponseFuture<$0.UntrackPluginBoardStatusResponse>
+      untrackPluginBoardStatus(
+    $0.UntrackPluginBoardStatusRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$untrackPluginBoardStatus, request,
+        options: options);
+  }
+
   // method descriptors
 
   static final _$previewLink =
@@ -481,6 +512,22 @@ class PluginServiceClient extends $grpc.Client {
       '/verdor.core.v1.PluginService/SetPluginSecrets',
       ($0.SetPluginSecretsRequest value) => value.writeToBuffer(),
       $0.SetPluginSecretsResponse.fromBuffer);
+  static final _$queryPluginData =
+      $grpc.ClientMethod<$0.QueryPluginDataRequest, $0.QueryPluginDataResponse>(
+          '/verdor.core.v1.PluginService/QueryPluginData',
+          ($0.QueryPluginDataRequest value) => value.writeToBuffer(),
+          $0.QueryPluginDataResponse.fromBuffer);
+  static final _$trackPluginBoardStatus = $grpc.ClientMethod<
+          $0.TrackPluginBoardStatusRequest, $0.TrackPluginBoardStatusResponse>(
+      '/verdor.core.v1.PluginService/TrackPluginBoardStatus',
+      ($0.TrackPluginBoardStatusRequest value) => value.writeToBuffer(),
+      $0.TrackPluginBoardStatusResponse.fromBuffer);
+  static final _$untrackPluginBoardStatus = $grpc.ClientMethod<
+          $0.UntrackPluginBoardStatusRequest,
+          $0.UntrackPluginBoardStatusResponse>(
+      '/verdor.core.v1.PluginService/UntrackPluginBoardStatus',
+      ($0.UntrackPluginBoardStatusRequest value) => value.writeToBuffer(),
+      $0.UntrackPluginBoardStatusResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('verdor.core.v1.PluginService')
@@ -778,6 +825,33 @@ abstract class PluginServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.SetPluginSecretsRequest.fromBuffer(value),
         ($0.SetPluginSecretsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.QueryPluginDataRequest,
+            $0.QueryPluginDataResponse>(
+        'QueryPluginData',
+        queryPluginData_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.QueryPluginDataRequest.fromBuffer(value),
+        ($0.QueryPluginDataResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.TrackPluginBoardStatusRequest,
+            $0.TrackPluginBoardStatusResponse>(
+        'TrackPluginBoardStatus',
+        trackPluginBoardStatus_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.TrackPluginBoardStatusRequest.fromBuffer(value),
+        ($0.TrackPluginBoardStatusResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.UntrackPluginBoardStatusRequest,
+            $0.UntrackPluginBoardStatusResponse>(
+        'UntrackPluginBoardStatus',
+        untrackPluginBoardStatus_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.UntrackPluginBoardStatusRequest.fromBuffer(value),
+        ($0.UntrackPluginBoardStatusResponse value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.PreviewLinkResponse> previewLink_Pre($grpc.ServiceCall $call,
@@ -1067,4 +1141,31 @@ abstract class PluginServiceBase extends $grpc.Service {
 
   $async.Future<$0.SetPluginSecretsResponse> setPluginSecrets(
       $grpc.ServiceCall call, $0.SetPluginSecretsRequest request);
+
+  $async.Future<$0.QueryPluginDataResponse> queryPluginData_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.QueryPluginDataRequest> $request) async {
+    return queryPluginData($call, await $request);
+  }
+
+  $async.Future<$0.QueryPluginDataResponse> queryPluginData(
+      $grpc.ServiceCall call, $0.QueryPluginDataRequest request);
+
+  $async.Future<$0.TrackPluginBoardStatusResponse> trackPluginBoardStatus_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.TrackPluginBoardStatusRequest> $request) async {
+    return trackPluginBoardStatus($call, await $request);
+  }
+
+  $async.Future<$0.TrackPluginBoardStatusResponse> trackPluginBoardStatus(
+      $grpc.ServiceCall call, $0.TrackPluginBoardStatusRequest request);
+
+  $async.Future<$0.UntrackPluginBoardStatusResponse>
+      untrackPluginBoardStatus_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.UntrackPluginBoardStatusRequest> $request) async {
+    return untrackPluginBoardStatus($call, await $request);
+  }
+
+  $async.Future<$0.UntrackPluginBoardStatusResponse> untrackPluginBoardStatus(
+      $grpc.ServiceCall call, $0.UntrackPluginBoardStatusRequest request);
 }

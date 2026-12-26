@@ -3061,6 +3061,75 @@ class ListMyNodesRequest extends $pb.GeneratedMessage {
   static ListMyNodesRequest? _defaultInstance;
 }
 
+class DirectEndpointHint extends $pb.GeneratedMessage {
+  factory DirectEndpointHint({
+    $core.String? kind,
+    $core.String? addr,
+  }) {
+    final result = DirectEndpointHint._();
+    if (kind != null) result.kind = kind;
+    if (addr != null) result.addr = addr;
+    return result;
+  }
+
+  DirectEndpointHint._();
+
+  factory DirectEndpointHint.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DirectEndpointHint()..mergeFromBuffer(data, registry);
+  factory DirectEndpointHint.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DirectEndpointHint()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DirectEndpointHint',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.hub.v1'),
+      createEmptyInstance: DirectEndpointHint.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'kind')
+    ..aOS(2, _omitFieldNames ? '' : 'addr')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DirectEndpointHint clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DirectEndpointHint copyWith(void Function(DirectEndpointHint) updates) =>
+      super.copyWith((message) => updates(message as DirectEndpointHint))
+          as DirectEndpointHint;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use DirectEndpointHint() / DirectEndpointHint.new instead')
+  static DirectEndpointHint create() => DirectEndpointHint._();
+  static $pb.GeneratedMessage $_createMessage() => DirectEndpointHint._();
+  @$core.override
+  DirectEndpointHint createEmptyInstance() => DirectEndpointHint._();
+  @$core.pragma('dart2js:noInline')
+  static DirectEndpointHint getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DirectEndpointHint>(
+          DirectEndpointHint.$_createMessage);
+  static DirectEndpointHint? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get kind => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set kind($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasKind() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearKind() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get addr => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set addr($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAddr() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAddr() => $_clearField(2);
+}
+
 class NodeInfo extends $pb.GeneratedMessage {
   factory NodeInfo({
     $core.String? daemonId,
@@ -3071,6 +3140,10 @@ class NodeInfo extends $pb.GeneratedMessage {
     $core.bool? online,
     $fixnum.Int64? lastSeenUnixMs,
     $core.String? relayTokenId,
+    $core.Iterable<DirectEndpointHint>? directEndpoints,
+    $core.String? directCertSha256,
+    $fixnum.Int64? directMetaTsMs,
+    $core.List<$core.int>? directMetaSig,
   }) {
     final result = NodeInfo._();
     if (daemonId != null) result.daemonId = daemonId;
@@ -3082,6 +3155,10 @@ class NodeInfo extends $pb.GeneratedMessage {
     if (online != null) result.online = online;
     if (lastSeenUnixMs != null) result.lastSeenUnixMs = lastSeenUnixMs;
     if (relayTokenId != null) result.relayTokenId = relayTokenId;
+    if (directEndpoints != null) result.directEndpoints.addAll(directEndpoints);
+    if (directCertSha256 != null) result.directCertSha256 = directCertSha256;
+    if (directMetaTsMs != null) result.directMetaTsMs = directMetaTsMs;
+    if (directMetaSig != null) result.directMetaSig = directMetaSig;
     return result;
   }
 
@@ -3107,6 +3184,12 @@ class NodeInfo extends $pb.GeneratedMessage {
     ..aOB(6, _omitFieldNames ? '' : 'online')
     ..aInt64(7, _omitFieldNames ? '' : 'lastSeenUnixMs')
     ..aOS(8, _omitFieldNames ? '' : 'relayTokenId')
+    ..pPM<DirectEndpointHint>(9, _omitFieldNames ? '' : 'directEndpoints',
+        subBuilder: DirectEndpointHint.$_createMessage)
+    ..aOS(10, _omitFieldNames ? '' : 'directCertSha256')
+    ..aInt64(11, _omitFieldNames ? '' : 'directMetaTsMs')
+    ..a<$core.List<$core.int>>(
+        12, _omitFieldNames ? '' : 'directMetaSig', $pb.PbFieldType.OY)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3200,6 +3283,36 @@ class NodeInfo extends $pb.GeneratedMessage {
   $core.bool hasRelayTokenId() => $_has(7);
   @$pb.TagNumber(8)
   void clearRelayTokenId() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $pb.PbList<DirectEndpointHint> get directEndpoints => $_getList(8);
+
+  @$pb.TagNumber(10)
+  $core.String get directCertSha256 => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set directCertSha256($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasDirectCertSha256() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearDirectCertSha256() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $fixnum.Int64 get directMetaTsMs => $_getI64(10);
+  @$pb.TagNumber(11)
+  set directMetaTsMs($fixnum.Int64 value) => $_setInt64(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasDirectMetaTsMs() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearDirectMetaTsMs() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.List<$core.int> get directMetaSig => $_getN(11);
+  @$pb.TagNumber(12)
+  set directMetaSig($core.List<$core.int> value) => $_setBytes(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasDirectMetaSig() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearDirectMetaSig() => $_clearField(12);
 }
 
 class ListMyNodesResponse extends $pb.GeneratedMessage {

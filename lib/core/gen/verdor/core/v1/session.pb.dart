@@ -5559,6 +5559,8 @@ class SessionRuntimeState extends $pb.GeneratedMessage {
     $core.Iterable<ApprovalExecution>? approvalExecutions,
     $core.bool? turnEndArchivePending,
     ArchiveWorktreeAction? turnEndArchiveAction,
+    $core.String? promptSuggestion,
+    $core.String? promptSuggestionTurnId,
   }) {
     final result = SessionRuntimeState._();
     if (revision != null) result.revision = revision;
@@ -5580,6 +5582,9 @@ class SessionRuntimeState extends $pb.GeneratedMessage {
       result.turnEndArchivePending = turnEndArchivePending;
     if (turnEndArchiveAction != null)
       result.turnEndArchiveAction = turnEndArchiveAction;
+    if (promptSuggestion != null) result.promptSuggestion = promptSuggestion;
+    if (promptSuggestionTurnId != null)
+      result.promptSuggestionTurnId = promptSuggestionTurnId;
     return result;
   }
 
@@ -5617,6 +5622,8 @@ class SessionRuntimeState extends $pb.GeneratedMessage {
     ..aE<ArchiveWorktreeAction>(
         13, _omitFieldNames ? '' : 'turnEndArchiveAction',
         enumValues: ArchiveWorktreeAction.values)
+    ..aOS(14, _omitFieldNames ? '' : 'promptSuggestion')
+    ..aOS(15, _omitFieldNames ? '' : 'promptSuggestionTurnId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5755,6 +5762,24 @@ class SessionRuntimeState extends $pb.GeneratedMessage {
   $core.bool hasTurnEndArchiveAction() => $_has(12);
   @$pb.TagNumber(13)
   void clearTurnEndArchiveAction() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.String get promptSuggestion => $_getSZ(13);
+  @$pb.TagNumber(14)
+  set promptSuggestion($core.String value) => $_setString(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasPromptSuggestion() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearPromptSuggestion() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.String get promptSuggestionTurnId => $_getSZ(14);
+  @$pb.TagNumber(15)
+  set promptSuggestionTurnId($core.String value) => $_setString(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasPromptSuggestionTurnId() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearPromptSuggestionTurnId() => $_clearField(15);
 }
 
 class RuntimeStateChangedEvent extends $pb.GeneratedMessage {

@@ -1488,6 +1488,59 @@ class ComputerAllowedApps extends $pb.GeneratedMessage {
   $pb.PbList<$core.String> get appIds => $_getList(0);
 }
 
+/// DirectAdvertiseAddrs wraps repeated custom advertise addresses for explicit clear semantics.
+class DirectAdvertiseAddrs extends $pb.GeneratedMessage {
+  factory DirectAdvertiseAddrs({
+    $core.Iterable<$core.String>? addrs,
+  }) {
+    final result = DirectAdvertiseAddrs._();
+    if (addrs != null) result.addrs.addAll(addrs);
+    return result;
+  }
+
+  DirectAdvertiseAddrs._();
+
+  factory DirectAdvertiseAddrs.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DirectAdvertiseAddrs()..mergeFromBuffer(data, registry);
+  factory DirectAdvertiseAddrs.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DirectAdvertiseAddrs()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DirectAdvertiseAddrs',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DirectAdvertiseAddrs.$_createMessage)
+    ..pPS(1, _omitFieldNames ? '' : 'addrs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DirectAdvertiseAddrs clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DirectAdvertiseAddrs copyWith(void Function(DirectAdvertiseAddrs) updates) =>
+      super.copyWith((message) => updates(message as DirectAdvertiseAddrs))
+          as DirectAdvertiseAddrs;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DirectAdvertiseAddrs() / DirectAdvertiseAddrs.new instead')
+  static DirectAdvertiseAddrs create() => DirectAdvertiseAddrs._();
+  static $pb.GeneratedMessage $_createMessage() => DirectAdvertiseAddrs._();
+  @$core.override
+  DirectAdvertiseAddrs createEmptyInstance() => DirectAdvertiseAddrs._();
+  @$core.pragma('dart2js:noInline')
+  static DirectAdvertiseAddrs getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DirectAdvertiseAddrs>(
+          DirectAdvertiseAddrs.$_createMessage);
+  static DirectAdvertiseAddrs? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<$core.String> get addrs => $_getList(0);
+}
+
 class GetConfigSummaryRequest extends $pb.GeneratedMessage {
   factory GetConfigSummaryRequest() => GetConfigSummaryRequest._();
 
@@ -1574,6 +1627,12 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
     $core.String? locale,
     $core.int? archiveSnapshotRetentionDays,
     $core.bool? archivePreviewSupported,
+    $core.bool? directAutoEnabled,
+    $core.bool? directAllowPublicWan,
+    $core.bool? directAdvertiseEndpointsToHub,
+    $core.bool? directLanBeaconEnabled,
+    $core.Iterable<$core.String>? directAdvertiseAddrs,
+    $core.String? directEffectiveListenAddr,
   }) {
     final result = GetConfigSummaryResponse._();
     if (defaultProvider != null) result.defaultProvider = defaultProvider;
@@ -1638,6 +1697,17 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
       result.archiveSnapshotRetentionDays = archiveSnapshotRetentionDays;
     if (archivePreviewSupported != null)
       result.archivePreviewSupported = archivePreviewSupported;
+    if (directAutoEnabled != null) result.directAutoEnabled = directAutoEnabled;
+    if (directAllowPublicWan != null)
+      result.directAllowPublicWan = directAllowPublicWan;
+    if (directAdvertiseEndpointsToHub != null)
+      result.directAdvertiseEndpointsToHub = directAdvertiseEndpointsToHub;
+    if (directLanBeaconEnabled != null)
+      result.directLanBeaconEnabled = directLanBeaconEnabled;
+    if (directAdvertiseAddrs != null)
+      result.directAdvertiseAddrs.addAll(directAdvertiseAddrs);
+    if (directEffectiveListenAddr != null)
+      result.directEffectiveListenAddr = directEffectiveListenAddr;
     return result;
   }
 
@@ -1712,6 +1782,12 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
     ..aI(39, _omitFieldNames ? '' : 'archiveSnapshotRetentionDays',
         fieldType: $pb.PbFieldType.OU3)
     ..aOB(40, _omitFieldNames ? '' : 'archivePreviewSupported')
+    ..aOB(41, _omitFieldNames ? '' : 'directAutoEnabled')
+    ..aOB(42, _omitFieldNames ? '' : 'directAllowPublicWan')
+    ..aOB(43, _omitFieldNames ? '' : 'directAdvertiseEndpointsToHub')
+    ..aOB(44, _omitFieldNames ? '' : 'directLanBeaconEnabled')
+    ..pPS(45, _omitFieldNames ? '' : 'directAdvertiseAddrs')
+    ..aOS(46, _omitFieldNames ? '' : 'directEffectiveListenAddr')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2091,6 +2167,54 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
   $core.bool hasArchivePreviewSupported() => $_has(39);
   @$pb.TagNumber(40)
   void clearArchivePreviewSupported() => $_clearField(40);
+
+  @$pb.TagNumber(41)
+  $core.bool get directAutoEnabled => $_getBF(40);
+  @$pb.TagNumber(41)
+  set directAutoEnabled($core.bool value) => $_setBool(40, value);
+  @$pb.TagNumber(41)
+  $core.bool hasDirectAutoEnabled() => $_has(40);
+  @$pb.TagNumber(41)
+  void clearDirectAutoEnabled() => $_clearField(41);
+
+  @$pb.TagNumber(42)
+  $core.bool get directAllowPublicWan => $_getBF(41);
+  @$pb.TagNumber(42)
+  set directAllowPublicWan($core.bool value) => $_setBool(41, value);
+  @$pb.TagNumber(42)
+  $core.bool hasDirectAllowPublicWan() => $_has(41);
+  @$pb.TagNumber(42)
+  void clearDirectAllowPublicWan() => $_clearField(42);
+
+  @$pb.TagNumber(43)
+  $core.bool get directAdvertiseEndpointsToHub => $_getBF(42);
+  @$pb.TagNumber(43)
+  set directAdvertiseEndpointsToHub($core.bool value) => $_setBool(42, value);
+  @$pb.TagNumber(43)
+  $core.bool hasDirectAdvertiseEndpointsToHub() => $_has(42);
+  @$pb.TagNumber(43)
+  void clearDirectAdvertiseEndpointsToHub() => $_clearField(43);
+
+  @$pb.TagNumber(44)
+  $core.bool get directLanBeaconEnabled => $_getBF(43);
+  @$pb.TagNumber(44)
+  set directLanBeaconEnabled($core.bool value) => $_setBool(43, value);
+  @$pb.TagNumber(44)
+  $core.bool hasDirectLanBeaconEnabled() => $_has(43);
+  @$pb.TagNumber(44)
+  void clearDirectLanBeaconEnabled() => $_clearField(44);
+
+  @$pb.TagNumber(45)
+  $pb.PbList<$core.String> get directAdvertiseAddrs => $_getList(44);
+
+  @$pb.TagNumber(46)
+  $core.String get directEffectiveListenAddr => $_getSZ(45);
+  @$pb.TagNumber(46)
+  set directEffectiveListenAddr($core.String value) => $_setString(45, value);
+  @$pb.TagNumber(46)
+  $core.bool hasDirectEffectiveListenAddr() => $_has(45);
+  @$pb.TagNumber(46)
+  void clearDirectEffectiveListenAddr() => $_clearField(46);
 }
 
 class UpdateSettingsRequest extends $pb.GeneratedMessage {
@@ -2123,6 +2247,11 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
     $core.int? automationMaxConcurrentRuns,
     $core.String? locale,
     $core.int? archiveSnapshotRetentionDays,
+    $core.bool? directAutoEnabled,
+    $core.bool? directAllowPublicWan,
+    $core.bool? directAdvertiseEndpointsToHub,
+    $core.bool? directLanBeaconEnabled,
+    DirectAdvertiseAddrs? directAdvertiseAddrs,
   }) {
     final result = UpdateSettingsRequest._();
     if (defaultProvider != null) result.defaultProvider = defaultProvider;
@@ -2169,6 +2298,15 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
     if (locale != null) result.locale = locale;
     if (archiveSnapshotRetentionDays != null)
       result.archiveSnapshotRetentionDays = archiveSnapshotRetentionDays;
+    if (directAutoEnabled != null) result.directAutoEnabled = directAutoEnabled;
+    if (directAllowPublicWan != null)
+      result.directAllowPublicWan = directAllowPublicWan;
+    if (directAdvertiseEndpointsToHub != null)
+      result.directAdvertiseEndpointsToHub = directAdvertiseEndpointsToHub;
+    if (directLanBeaconEnabled != null)
+      result.directLanBeaconEnabled = directLanBeaconEnabled;
+    if (directAdvertiseAddrs != null)
+      result.directAdvertiseAddrs = directAdvertiseAddrs;
     return result;
   }
 
@@ -2225,6 +2363,13 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
     ..aOS(27, _omitFieldNames ? '' : 'locale')
     ..aI(28, _omitFieldNames ? '' : 'archiveSnapshotRetentionDays',
         fieldType: $pb.PbFieldType.OU3)
+    ..aOB(29, _omitFieldNames ? '' : 'directAutoEnabled')
+    ..aOB(30, _omitFieldNames ? '' : 'directAllowPublicWan')
+    ..aOB(31, _omitFieldNames ? '' : 'directAdvertiseEndpointsToHub')
+    ..aOB(32, _omitFieldNames ? '' : 'directLanBeaconEnabled')
+    ..aOM<DirectAdvertiseAddrs>(
+        33, _omitFieldNames ? '' : 'directAdvertiseAddrs',
+        subBuilder: DirectAdvertiseAddrs.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2514,6 +2659,53 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
   $core.bool hasArchiveSnapshotRetentionDays() => $_has(27);
   @$pb.TagNumber(28)
   void clearArchiveSnapshotRetentionDays() => $_clearField(28);
+
+  @$pb.TagNumber(29)
+  $core.bool get directAutoEnabled => $_getBF(28);
+  @$pb.TagNumber(29)
+  set directAutoEnabled($core.bool value) => $_setBool(28, value);
+  @$pb.TagNumber(29)
+  $core.bool hasDirectAutoEnabled() => $_has(28);
+  @$pb.TagNumber(29)
+  void clearDirectAutoEnabled() => $_clearField(29);
+
+  @$pb.TagNumber(30)
+  $core.bool get directAllowPublicWan => $_getBF(29);
+  @$pb.TagNumber(30)
+  set directAllowPublicWan($core.bool value) => $_setBool(29, value);
+  @$pb.TagNumber(30)
+  $core.bool hasDirectAllowPublicWan() => $_has(29);
+  @$pb.TagNumber(30)
+  void clearDirectAllowPublicWan() => $_clearField(30);
+
+  @$pb.TagNumber(31)
+  $core.bool get directAdvertiseEndpointsToHub => $_getBF(30);
+  @$pb.TagNumber(31)
+  set directAdvertiseEndpointsToHub($core.bool value) => $_setBool(30, value);
+  @$pb.TagNumber(31)
+  $core.bool hasDirectAdvertiseEndpointsToHub() => $_has(30);
+  @$pb.TagNumber(31)
+  void clearDirectAdvertiseEndpointsToHub() => $_clearField(31);
+
+  @$pb.TagNumber(32)
+  $core.bool get directLanBeaconEnabled => $_getBF(31);
+  @$pb.TagNumber(32)
+  set directLanBeaconEnabled($core.bool value) => $_setBool(31, value);
+  @$pb.TagNumber(32)
+  $core.bool hasDirectLanBeaconEnabled() => $_has(31);
+  @$pb.TagNumber(32)
+  void clearDirectLanBeaconEnabled() => $_clearField(32);
+
+  @$pb.TagNumber(33)
+  DirectAdvertiseAddrs get directAdvertiseAddrs => $_getN(32);
+  @$pb.TagNumber(33)
+  set directAdvertiseAddrs(DirectAdvertiseAddrs value) => $_setField(33, value);
+  @$pb.TagNumber(33)
+  $core.bool hasDirectAdvertiseAddrs() => $_has(32);
+  @$pb.TagNumber(33)
+  void clearDirectAdvertiseAddrs() => $_clearField(33);
+  @$pb.TagNumber(33)
+  DirectAdvertiseAddrs ensureDirectAdvertiseAddrs() => $_ensure(32);
 }
 
 class UpdateSettingsResponse extends $pb.GeneratedMessage {

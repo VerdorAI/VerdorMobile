@@ -2431,6 +2431,836 @@ class UpdateDaemonResponse extends $pb.GeneratedMessage {
   void clearErrorCode() => $_clearField(9);
 }
 
+class DirectEndpointInfo extends $pb.GeneratedMessage {
+  factory DirectEndpointInfo({
+    $core.String? kind,
+    $core.String? addr,
+  }) {
+    final result = DirectEndpointInfo._();
+    if (kind != null) result.kind = kind;
+    if (addr != null) result.addr = addr;
+    return result;
+  }
+
+  DirectEndpointInfo._();
+
+  factory DirectEndpointInfo.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DirectEndpointInfo()..mergeFromBuffer(data, registry);
+  factory DirectEndpointInfo.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DirectEndpointInfo()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DirectEndpointInfo',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DirectEndpointInfo.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'kind')
+    ..aOS(2, _omitFieldNames ? '' : 'addr')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DirectEndpointInfo clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DirectEndpointInfo copyWith(void Function(DirectEndpointInfo) updates) =>
+      super.copyWith((message) => updates(message as DirectEndpointInfo))
+          as DirectEndpointInfo;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use DirectEndpointInfo() / DirectEndpointInfo.new instead')
+  static DirectEndpointInfo create() => DirectEndpointInfo._();
+  static $pb.GeneratedMessage $_createMessage() => DirectEndpointInfo._();
+  @$core.override
+  DirectEndpointInfo createEmptyInstance() => DirectEndpointInfo._();
+  @$core.pragma('dart2js:noInline')
+  static DirectEndpointInfo getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DirectEndpointInfo>(
+          DirectEndpointInfo.$_createMessage);
+  static DirectEndpointInfo? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get kind => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set kind($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasKind() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearKind() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get addr => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set addr($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAddr() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAddr() => $_clearField(2);
+}
+
+class IssueDirectCredentialRequest extends $pb.GeneratedMessage {
+  factory IssueDirectCredentialRequest({
+    $core.String? clientId,
+    $core.String? deviceName,
+    $core.String? clientKind,
+    $core.String? renewCredentialId,
+  }) {
+    final result = IssueDirectCredentialRequest._();
+    if (clientId != null) result.clientId = clientId;
+    if (deviceName != null) result.deviceName = deviceName;
+    if (clientKind != null) result.clientKind = clientKind;
+    if (renewCredentialId != null) result.renewCredentialId = renewCredentialId;
+    return result;
+  }
+
+  IssueDirectCredentialRequest._();
+
+  factory IssueDirectCredentialRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      IssueDirectCredentialRequest()..mergeFromBuffer(data, registry);
+  factory IssueDirectCredentialRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      IssueDirectCredentialRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'IssueDirectCredentialRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: IssueDirectCredentialRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'clientId')
+    ..aOS(2, _omitFieldNames ? '' : 'deviceName')
+    ..aOS(3, _omitFieldNames ? '' : 'clientKind')
+    ..aOS(4, _omitFieldNames ? '' : 'renewCredentialId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  IssueDirectCredentialRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  IssueDirectCredentialRequest copyWith(
+          void Function(IssueDirectCredentialRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as IssueDirectCredentialRequest))
+          as IssueDirectCredentialRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use IssueDirectCredentialRequest() / IssueDirectCredentialRequest.new instead')
+  static IssueDirectCredentialRequest create() =>
+      IssueDirectCredentialRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      IssueDirectCredentialRequest._();
+  @$core.override
+  IssueDirectCredentialRequest createEmptyInstance() =>
+      IssueDirectCredentialRequest._();
+  @$core.pragma('dart2js:noInline')
+  static IssueDirectCredentialRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<IssueDirectCredentialRequest>(
+          IssueDirectCredentialRequest.$_createMessage);
+  static IssueDirectCredentialRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get clientId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set clientId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasClientId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearClientId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get deviceName => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set deviceName($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasDeviceName() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearDeviceName() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get clientKind => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set clientKind($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasClientKind() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearClientKind() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get renewCredentialId => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set renewCredentialId($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasRenewCredentialId() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearRenewCredentialId() => $_clearField(4);
+}
+
+class IssueDirectCredentialResponse extends $pb.GeneratedMessage {
+  factory IssueDirectCredentialResponse({
+    $core.String? credentialId,
+    $core.String? bearerToken,
+    $core.String? tokenPrefix,
+    $core.String? certSha256,
+    $core.List<$core.int>? certSpkiDer,
+    $core.Iterable<DirectEndpointInfo>? directEndpoints,
+    $fixnum.Int64? expiresUnixMs,
+  }) {
+    final result = IssueDirectCredentialResponse._();
+    if (credentialId != null) result.credentialId = credentialId;
+    if (bearerToken != null) result.bearerToken = bearerToken;
+    if (tokenPrefix != null) result.tokenPrefix = tokenPrefix;
+    if (certSha256 != null) result.certSha256 = certSha256;
+    if (certSpkiDer != null) result.certSpkiDer = certSpkiDer;
+    if (directEndpoints != null) result.directEndpoints.addAll(directEndpoints);
+    if (expiresUnixMs != null) result.expiresUnixMs = expiresUnixMs;
+    return result;
+  }
+
+  IssueDirectCredentialResponse._();
+
+  factory IssueDirectCredentialResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      IssueDirectCredentialResponse()..mergeFromBuffer(data, registry);
+  factory IssueDirectCredentialResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      IssueDirectCredentialResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'IssueDirectCredentialResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: IssueDirectCredentialResponse.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'credentialId')
+    ..aOS(2, _omitFieldNames ? '' : 'bearerToken')
+    ..aOS(3, _omitFieldNames ? '' : 'tokenPrefix')
+    ..aOS(4, _omitFieldNames ? '' : 'certSha256')
+    ..a<$core.List<$core.int>>(
+        5, _omitFieldNames ? '' : 'certSpkiDer', $pb.PbFieldType.OY)
+    ..pPM<DirectEndpointInfo>(6, _omitFieldNames ? '' : 'directEndpoints',
+        subBuilder: DirectEndpointInfo.$_createMessage)
+    ..aInt64(7, _omitFieldNames ? '' : 'expiresUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  IssueDirectCredentialResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  IssueDirectCredentialResponse copyWith(
+          void Function(IssueDirectCredentialResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as IssueDirectCredentialResponse))
+          as IssueDirectCredentialResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use IssueDirectCredentialResponse() / IssueDirectCredentialResponse.new instead')
+  static IssueDirectCredentialResponse create() =>
+      IssueDirectCredentialResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      IssueDirectCredentialResponse._();
+  @$core.override
+  IssueDirectCredentialResponse createEmptyInstance() =>
+      IssueDirectCredentialResponse._();
+  @$core.pragma('dart2js:noInline')
+  static IssueDirectCredentialResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<IssueDirectCredentialResponse>(
+          IssueDirectCredentialResponse.$_createMessage);
+  static IssueDirectCredentialResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get credentialId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set credentialId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasCredentialId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearCredentialId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get bearerToken => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set bearerToken($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasBearerToken() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearBearerToken() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get tokenPrefix => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set tokenPrefix($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTokenPrefix() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTokenPrefix() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get certSha256 => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set certSha256($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasCertSha256() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearCertSha256() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.List<$core.int> get certSpkiDer => $_getN(4);
+  @$pb.TagNumber(5)
+  set certSpkiDer($core.List<$core.int> value) => $_setBytes(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasCertSpkiDer() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearCertSpkiDer() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $pb.PbList<DirectEndpointInfo> get directEndpoints => $_getList(5);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get expiresUnixMs => $_getI64(6);
+  @$pb.TagNumber(7)
+  set expiresUnixMs($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasExpiresUnixMs() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearExpiresUnixMs() => $_clearField(7);
+}
+
+class DirectCredentialSummary extends $pb.GeneratedMessage {
+  factory DirectCredentialSummary({
+    $core.String? credentialId,
+    $core.String? clientId,
+    $core.String? deviceName,
+    $core.String? clientKind,
+    $core.String? tokenPrefix,
+    $fixnum.Int64? createdUnixMs,
+    $fixnum.Int64? lastUsedUnixMs,
+    $fixnum.Int64? expiresUnixMs,
+  }) {
+    final result = DirectCredentialSummary._();
+    if (credentialId != null) result.credentialId = credentialId;
+    if (clientId != null) result.clientId = clientId;
+    if (deviceName != null) result.deviceName = deviceName;
+    if (clientKind != null) result.clientKind = clientKind;
+    if (tokenPrefix != null) result.tokenPrefix = tokenPrefix;
+    if (createdUnixMs != null) result.createdUnixMs = createdUnixMs;
+    if (lastUsedUnixMs != null) result.lastUsedUnixMs = lastUsedUnixMs;
+    if (expiresUnixMs != null) result.expiresUnixMs = expiresUnixMs;
+    return result;
+  }
+
+  DirectCredentialSummary._();
+
+  factory DirectCredentialSummary.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DirectCredentialSummary()..mergeFromBuffer(data, registry);
+  factory DirectCredentialSummary.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DirectCredentialSummary()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DirectCredentialSummary',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DirectCredentialSummary.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'credentialId')
+    ..aOS(2, _omitFieldNames ? '' : 'clientId')
+    ..aOS(3, _omitFieldNames ? '' : 'deviceName')
+    ..aOS(4, _omitFieldNames ? '' : 'clientKind')
+    ..aOS(5, _omitFieldNames ? '' : 'tokenPrefix')
+    ..aInt64(6, _omitFieldNames ? '' : 'createdUnixMs')
+    ..aInt64(7, _omitFieldNames ? '' : 'lastUsedUnixMs')
+    ..aInt64(8, _omitFieldNames ? '' : 'expiresUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DirectCredentialSummary clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DirectCredentialSummary copyWith(
+          void Function(DirectCredentialSummary) updates) =>
+      super.copyWith((message) => updates(message as DirectCredentialSummary))
+          as DirectCredentialSummary;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DirectCredentialSummary() / DirectCredentialSummary.new instead')
+  static DirectCredentialSummary create() => DirectCredentialSummary._();
+  static $pb.GeneratedMessage $_createMessage() => DirectCredentialSummary._();
+  @$core.override
+  DirectCredentialSummary createEmptyInstance() => DirectCredentialSummary._();
+  @$core.pragma('dart2js:noInline')
+  static DirectCredentialSummary getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DirectCredentialSummary>(
+          DirectCredentialSummary.$_createMessage);
+  static DirectCredentialSummary? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get credentialId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set credentialId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasCredentialId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearCredentialId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get clientId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set clientId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasClientId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearClientId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get deviceName => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set deviceName($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasDeviceName() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearDeviceName() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get clientKind => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set clientKind($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasClientKind() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearClientKind() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get tokenPrefix => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set tokenPrefix($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasTokenPrefix() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearTokenPrefix() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get createdUnixMs => $_getI64(5);
+  @$pb.TagNumber(6)
+  set createdUnixMs($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasCreatedUnixMs() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearCreatedUnixMs() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get lastUsedUnixMs => $_getI64(6);
+  @$pb.TagNumber(7)
+  set lastUsedUnixMs($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasLastUsedUnixMs() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearLastUsedUnixMs() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $fixnum.Int64 get expiresUnixMs => $_getI64(7);
+  @$pb.TagNumber(8)
+  set expiresUnixMs($fixnum.Int64 value) => $_setInt64(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasExpiresUnixMs() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearExpiresUnixMs() => $_clearField(8);
+}
+
+class ListDirectCredentialsRequest extends $pb.GeneratedMessage {
+  factory ListDirectCredentialsRequest() => ListDirectCredentialsRequest._();
+
+  ListDirectCredentialsRequest._();
+
+  factory ListDirectCredentialsRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListDirectCredentialsRequest()..mergeFromBuffer(data, registry);
+  factory ListDirectCredentialsRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListDirectCredentialsRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListDirectCredentialsRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ListDirectCredentialsRequest.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListDirectCredentialsRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListDirectCredentialsRequest copyWith(
+          void Function(ListDirectCredentialsRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as ListDirectCredentialsRequest))
+          as ListDirectCredentialsRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListDirectCredentialsRequest() / ListDirectCredentialsRequest.new instead')
+  static ListDirectCredentialsRequest create() =>
+      ListDirectCredentialsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ListDirectCredentialsRequest._();
+  @$core.override
+  ListDirectCredentialsRequest createEmptyInstance() =>
+      ListDirectCredentialsRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ListDirectCredentialsRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListDirectCredentialsRequest>(
+          ListDirectCredentialsRequest.$_createMessage);
+  static ListDirectCredentialsRequest? _defaultInstance;
+}
+
+class ListDirectCredentialsResponse extends $pb.GeneratedMessage {
+  factory ListDirectCredentialsResponse({
+    $core.Iterable<DirectCredentialSummary>? credentials,
+  }) {
+    final result = ListDirectCredentialsResponse._();
+    if (credentials != null) result.credentials.addAll(credentials);
+    return result;
+  }
+
+  ListDirectCredentialsResponse._();
+
+  factory ListDirectCredentialsResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListDirectCredentialsResponse()..mergeFromBuffer(data, registry);
+  factory ListDirectCredentialsResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ListDirectCredentialsResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ListDirectCredentialsResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ListDirectCredentialsResponse.$_createMessage)
+    ..pPM<DirectCredentialSummary>(1, _omitFieldNames ? '' : 'credentials',
+        subBuilder: DirectCredentialSummary.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListDirectCredentialsResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListDirectCredentialsResponse copyWith(
+          void Function(ListDirectCredentialsResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as ListDirectCredentialsResponse))
+          as ListDirectCredentialsResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ListDirectCredentialsResponse() / ListDirectCredentialsResponse.new instead')
+  static ListDirectCredentialsResponse create() =>
+      ListDirectCredentialsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ListDirectCredentialsResponse._();
+  @$core.override
+  ListDirectCredentialsResponse createEmptyInstance() =>
+      ListDirectCredentialsResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ListDirectCredentialsResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ListDirectCredentialsResponse>(
+          ListDirectCredentialsResponse.$_createMessage);
+  static ListDirectCredentialsResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<DirectCredentialSummary> get credentials => $_getList(0);
+}
+
+class RevokeDirectCredentialRequest extends $pb.GeneratedMessage {
+  factory RevokeDirectCredentialRequest({
+    $core.String? credentialId,
+  }) {
+    final result = RevokeDirectCredentialRequest._();
+    if (credentialId != null) result.credentialId = credentialId;
+    return result;
+  }
+
+  RevokeDirectCredentialRequest._();
+
+  factory RevokeDirectCredentialRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RevokeDirectCredentialRequest()..mergeFromBuffer(data, registry);
+  factory RevokeDirectCredentialRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RevokeDirectCredentialRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RevokeDirectCredentialRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RevokeDirectCredentialRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'credentialId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RevokeDirectCredentialRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RevokeDirectCredentialRequest copyWith(
+          void Function(RevokeDirectCredentialRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as RevokeDirectCredentialRequest))
+          as RevokeDirectCredentialRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RevokeDirectCredentialRequest() / RevokeDirectCredentialRequest.new instead')
+  static RevokeDirectCredentialRequest create() =>
+      RevokeDirectCredentialRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      RevokeDirectCredentialRequest._();
+  @$core.override
+  RevokeDirectCredentialRequest createEmptyInstance() =>
+      RevokeDirectCredentialRequest._();
+  @$core.pragma('dart2js:noInline')
+  static RevokeDirectCredentialRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RevokeDirectCredentialRequest>(
+          RevokeDirectCredentialRequest.$_createMessage);
+  static RevokeDirectCredentialRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get credentialId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set credentialId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasCredentialId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearCredentialId() => $_clearField(1);
+}
+
+class RevokeDirectCredentialResponse extends $pb.GeneratedMessage {
+  factory RevokeDirectCredentialResponse({
+    $core.bool? revoked,
+  }) {
+    final result = RevokeDirectCredentialResponse._();
+    if (revoked != null) result.revoked = revoked;
+    return result;
+  }
+
+  RevokeDirectCredentialResponse._();
+
+  factory RevokeDirectCredentialResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RevokeDirectCredentialResponse()..mergeFromBuffer(data, registry);
+  factory RevokeDirectCredentialResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RevokeDirectCredentialResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RevokeDirectCredentialResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RevokeDirectCredentialResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'revoked')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RevokeDirectCredentialResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RevokeDirectCredentialResponse copyWith(
+          void Function(RevokeDirectCredentialResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as RevokeDirectCredentialResponse))
+          as RevokeDirectCredentialResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RevokeDirectCredentialResponse() / RevokeDirectCredentialResponse.new instead')
+  static RevokeDirectCredentialResponse create() =>
+      RevokeDirectCredentialResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      RevokeDirectCredentialResponse._();
+  @$core.override
+  RevokeDirectCredentialResponse createEmptyInstance() =>
+      RevokeDirectCredentialResponse._();
+  @$core.pragma('dart2js:noInline')
+  static RevokeDirectCredentialResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RevokeDirectCredentialResponse>(
+          RevokeDirectCredentialResponse.$_createMessage);
+  static RevokeDirectCredentialResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get revoked => $_getBF(0);
+  @$pb.TagNumber(1)
+  set revoked($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRevoked() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRevoked() => $_clearField(1);
+}
+
+class CreateDirectPairLinkRequest extends $pb.GeneratedMessage {
+  factory CreateDirectPairLinkRequest({
+    $core.int? ttlSec,
+  }) {
+    final result = CreateDirectPairLinkRequest._();
+    if (ttlSec != null) result.ttlSec = ttlSec;
+    return result;
+  }
+
+  CreateDirectPairLinkRequest._();
+
+  factory CreateDirectPairLinkRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CreateDirectPairLinkRequest()..mergeFromBuffer(data, registry);
+  factory CreateDirectPairLinkRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CreateDirectPairLinkRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CreateDirectPairLinkRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: CreateDirectPairLinkRequest.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'ttlSec', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CreateDirectPairLinkRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CreateDirectPairLinkRequest copyWith(
+          void Function(CreateDirectPairLinkRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as CreateDirectPairLinkRequest))
+          as CreateDirectPairLinkRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CreateDirectPairLinkRequest() / CreateDirectPairLinkRequest.new instead')
+  static CreateDirectPairLinkRequest create() =>
+      CreateDirectPairLinkRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      CreateDirectPairLinkRequest._();
+  @$core.override
+  CreateDirectPairLinkRequest createEmptyInstance() =>
+      CreateDirectPairLinkRequest._();
+  @$core.pragma('dart2js:noInline')
+  static CreateDirectPairLinkRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CreateDirectPairLinkRequest>(
+          CreateDirectPairLinkRequest.$_createMessage);
+  static CreateDirectPairLinkRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get ttlSec => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set ttlSec($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTtlSec() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTtlSec() => $_clearField(1);
+}
+
+class CreateDirectPairLinkResponse extends $pb.GeneratedMessage {
+  factory CreateDirectPairLinkResponse({
+    $core.String? pairUri,
+    $fixnum.Int64? expiresUnixMs,
+    $core.String? certSha256,
+    $core.Iterable<DirectEndpointInfo>? directEndpoints,
+  }) {
+    final result = CreateDirectPairLinkResponse._();
+    if (pairUri != null) result.pairUri = pairUri;
+    if (expiresUnixMs != null) result.expiresUnixMs = expiresUnixMs;
+    if (certSha256 != null) result.certSha256 = certSha256;
+    if (directEndpoints != null) result.directEndpoints.addAll(directEndpoints);
+    return result;
+  }
+
+  CreateDirectPairLinkResponse._();
+
+  factory CreateDirectPairLinkResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CreateDirectPairLinkResponse()..mergeFromBuffer(data, registry);
+  factory CreateDirectPairLinkResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      CreateDirectPairLinkResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'CreateDirectPairLinkResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: CreateDirectPairLinkResponse.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'pairUri')
+    ..aInt64(2, _omitFieldNames ? '' : 'expiresUnixMs')
+    ..aOS(3, _omitFieldNames ? '' : 'certSha256')
+    ..pPM<DirectEndpointInfo>(4, _omitFieldNames ? '' : 'directEndpoints',
+        subBuilder: DirectEndpointInfo.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CreateDirectPairLinkResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CreateDirectPairLinkResponse copyWith(
+          void Function(CreateDirectPairLinkResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as CreateDirectPairLinkResponse))
+          as CreateDirectPairLinkResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use CreateDirectPairLinkResponse() / CreateDirectPairLinkResponse.new instead')
+  static CreateDirectPairLinkResponse create() =>
+      CreateDirectPairLinkResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      CreateDirectPairLinkResponse._();
+  @$core.override
+  CreateDirectPairLinkResponse createEmptyInstance() =>
+      CreateDirectPairLinkResponse._();
+  @$core.pragma('dart2js:noInline')
+  static CreateDirectPairLinkResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<CreateDirectPairLinkResponse>(
+          CreateDirectPairLinkResponse.$_createMessage);
+  static CreateDirectPairLinkResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get pairUri => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pairUri($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPairUri() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPairUri() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get expiresUnixMs => $_getI64(1);
+  @$pb.TagNumber(2)
+  set expiresUnixMs($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasExpiresUnixMs() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearExpiresUnixMs() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get certSha256 => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set certSha256($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasCertSha256() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearCertSha256() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $pb.PbList<DirectEndpointInfo> get directEndpoints => $_getList(3);
+}
+
 const $core.bool _omitFieldNames =
     $core.bool.fromEnvironment('protobuf.omit_field_names');
 const $core.bool _omitMessageNames =

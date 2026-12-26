@@ -695,3 +695,191 @@ final $typed_data.Uint8List updateDaemonResponseDescriptor = $convert.base64Deco
     'VubmluZ190YXNrX2NvdW50GAcgASgNUhBydW5uaW5nVGFza0NvdW50EisKEXJlc3RhcnRfc2No'
     'ZWR1bGVkGAggASgIUhByZXN0YXJ0U2NoZWR1bGVkEh0KCmVycm9yX2NvZGUYCSABKAlSCWVycm'
     '9yQ29kZQ==');
+
+@$core.Deprecated('Use directEndpointInfoDescriptor instead')
+const DirectEndpointInfo$json = {
+  '1': 'DirectEndpointInfo',
+  '2': [
+    {'1': 'kind', '3': 1, '4': 1, '5': 9, '10': 'kind'},
+    {'1': 'addr', '3': 2, '4': 1, '5': 9, '10': 'addr'},
+  ],
+};
+
+/// Descriptor for `DirectEndpointInfo`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List directEndpointInfoDescriptor = $convert.base64Decode(
+    'ChJEaXJlY3RFbmRwb2ludEluZm8SEgoEa2luZBgBIAEoCVIEa2luZBISCgRhZGRyGAIgASgJUg'
+    'RhZGRy');
+
+@$core.Deprecated('Use issueDirectCredentialRequestDescriptor instead')
+const IssueDirectCredentialRequest$json = {
+  '1': 'IssueDirectCredentialRequest',
+  '2': [
+    {'1': 'client_id', '3': 1, '4': 1, '5': 9, '10': 'clientId'},
+    {'1': 'device_name', '3': 2, '4': 1, '5': 9, '10': 'deviceName'},
+    {'1': 'client_kind', '3': 3, '4': 1, '5': 9, '10': 'clientKind'},
+    {
+      '1': 'renew_credential_id',
+      '3': 4,
+      '4': 1,
+      '5': 9,
+      '10': 'renewCredentialId'
+    },
+  ],
+};
+
+/// Descriptor for `IssueDirectCredentialRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List issueDirectCredentialRequestDescriptor = $convert.base64Decode(
+    'ChxJc3N1ZURpcmVjdENyZWRlbnRpYWxSZXF1ZXN0EhsKCWNsaWVudF9pZBgBIAEoCVIIY2xpZW'
+    '50SWQSHwoLZGV2aWNlX25hbWUYAiABKAlSCmRldmljZU5hbWUSHwoLY2xpZW50X2tpbmQYAyAB'
+    'KAlSCmNsaWVudEtpbmQSLgoTcmVuZXdfY3JlZGVudGlhbF9pZBgEIAEoCVIRcmVuZXdDcmVkZW'
+    '50aWFsSWQ=');
+
+@$core.Deprecated('Use issueDirectCredentialResponseDescriptor instead')
+const IssueDirectCredentialResponse$json = {
+  '1': 'IssueDirectCredentialResponse',
+  '2': [
+    {'1': 'credential_id', '3': 1, '4': 1, '5': 9, '10': 'credentialId'},
+    {'1': 'bearer_token', '3': 2, '4': 1, '5': 9, '10': 'bearerToken'},
+    {'1': 'token_prefix', '3': 3, '4': 1, '5': 9, '10': 'tokenPrefix'},
+    {'1': 'cert_sha256', '3': 4, '4': 1, '5': 9, '10': 'certSha256'},
+    {'1': 'cert_spki_der', '3': 5, '4': 1, '5': 12, '10': 'certSpkiDer'},
+    {
+      '1': 'direct_endpoints',
+      '3': 6,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.DirectEndpointInfo',
+      '10': 'directEndpoints'
+    },
+    {'1': 'expires_unix_ms', '3': 7, '4': 1, '5': 3, '10': 'expiresUnixMs'},
+  ],
+};
+
+/// Descriptor for `IssueDirectCredentialResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List issueDirectCredentialResponseDescriptor = $convert.base64Decode(
+    'Ch1Jc3N1ZURpcmVjdENyZWRlbnRpYWxSZXNwb25zZRIjCg1jcmVkZW50aWFsX2lkGAEgASgJUg'
+    'xjcmVkZW50aWFsSWQSIQoMYmVhcmVyX3Rva2VuGAIgASgJUgtiZWFyZXJUb2tlbhIhCgx0b2tl'
+    'bl9wcmVmaXgYAyABKAlSC3Rva2VuUHJlZml4Eh8KC2NlcnRfc2hhMjU2GAQgASgJUgpjZXJ0U2'
+    'hhMjU2EiIKDWNlcnRfc3BraV9kZXIYBSABKAxSC2NlcnRTcGtpRGVyEk0KEGRpcmVjdF9lbmRw'
+    'b2ludHMYBiADKAsyIi52ZXJkb3IuY29yZS52MS5EaXJlY3RFbmRwb2ludEluZm9SD2RpcmVjdE'
+    'VuZHBvaW50cxImCg9leHBpcmVzX3VuaXhfbXMYByABKANSDWV4cGlyZXNVbml4TXM=');
+
+@$core.Deprecated('Use directCredentialSummaryDescriptor instead')
+const DirectCredentialSummary$json = {
+  '1': 'DirectCredentialSummary',
+  '2': [
+    {'1': 'credential_id', '3': 1, '4': 1, '5': 9, '10': 'credentialId'},
+    {'1': 'client_id', '3': 2, '4': 1, '5': 9, '10': 'clientId'},
+    {'1': 'device_name', '3': 3, '4': 1, '5': 9, '10': 'deviceName'},
+    {'1': 'client_kind', '3': 4, '4': 1, '5': 9, '10': 'clientKind'},
+    {'1': 'token_prefix', '3': 5, '4': 1, '5': 9, '10': 'tokenPrefix'},
+    {'1': 'created_unix_ms', '3': 6, '4': 1, '5': 3, '10': 'createdUnixMs'},
+    {'1': 'last_used_unix_ms', '3': 7, '4': 1, '5': 3, '10': 'lastUsedUnixMs'},
+    {'1': 'expires_unix_ms', '3': 8, '4': 1, '5': 3, '10': 'expiresUnixMs'},
+  ],
+};
+
+/// Descriptor for `DirectCredentialSummary`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List directCredentialSummaryDescriptor = $convert.base64Decode(
+    'ChdEaXJlY3RDcmVkZW50aWFsU3VtbWFyeRIjCg1jcmVkZW50aWFsX2lkGAEgASgJUgxjcmVkZW'
+    '50aWFsSWQSGwoJY2xpZW50X2lkGAIgASgJUghjbGllbnRJZBIfCgtkZXZpY2VfbmFtZRgDIAEo'
+    'CVIKZGV2aWNlTmFtZRIfCgtjbGllbnRfa2luZBgEIAEoCVIKY2xpZW50S2luZBIhCgx0b2tlbl'
+    '9wcmVmaXgYBSABKAlSC3Rva2VuUHJlZml4EiYKD2NyZWF0ZWRfdW5peF9tcxgGIAEoA1INY3Jl'
+    'YXRlZFVuaXhNcxIpChFsYXN0X3VzZWRfdW5peF9tcxgHIAEoA1IObGFzdFVzZWRVbml4TXMSJg'
+    'oPZXhwaXJlc191bml4X21zGAggASgDUg1leHBpcmVzVW5peE1z');
+
+@$core.Deprecated('Use listDirectCredentialsRequestDescriptor instead')
+const ListDirectCredentialsRequest$json = {
+  '1': 'ListDirectCredentialsRequest',
+};
+
+/// Descriptor for `ListDirectCredentialsRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listDirectCredentialsRequestDescriptor =
+    $convert.base64Decode('ChxMaXN0RGlyZWN0Q3JlZGVudGlhbHNSZXF1ZXN0');
+
+@$core.Deprecated('Use listDirectCredentialsResponseDescriptor instead')
+const ListDirectCredentialsResponse$json = {
+  '1': 'ListDirectCredentialsResponse',
+  '2': [
+    {
+      '1': 'credentials',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.DirectCredentialSummary',
+      '10': 'credentials'
+    },
+  ],
+};
+
+/// Descriptor for `ListDirectCredentialsResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listDirectCredentialsResponseDescriptor =
+    $convert.base64Decode(
+        'Ch1MaXN0RGlyZWN0Q3JlZGVudGlhbHNSZXNwb25zZRJJCgtjcmVkZW50aWFscxgBIAMoCzInLn'
+        'ZlcmRvci5jb3JlLnYxLkRpcmVjdENyZWRlbnRpYWxTdW1tYXJ5UgtjcmVkZW50aWFscw==');
+
+@$core.Deprecated('Use revokeDirectCredentialRequestDescriptor instead')
+const RevokeDirectCredentialRequest$json = {
+  '1': 'RevokeDirectCredentialRequest',
+  '2': [
+    {'1': 'credential_id', '3': 1, '4': 1, '5': 9, '10': 'credentialId'},
+  ],
+};
+
+/// Descriptor for `RevokeDirectCredentialRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List revokeDirectCredentialRequestDescriptor =
+    $convert.base64Decode(
+        'Ch1SZXZva2VEaXJlY3RDcmVkZW50aWFsUmVxdWVzdBIjCg1jcmVkZW50aWFsX2lkGAEgASgJUg'
+        'xjcmVkZW50aWFsSWQ=');
+
+@$core.Deprecated('Use revokeDirectCredentialResponseDescriptor instead')
+const RevokeDirectCredentialResponse$json = {
+  '1': 'RevokeDirectCredentialResponse',
+  '2': [
+    {'1': 'revoked', '3': 1, '4': 1, '5': 8, '10': 'revoked'},
+  ],
+};
+
+/// Descriptor for `RevokeDirectCredentialResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List revokeDirectCredentialResponseDescriptor =
+    $convert.base64Decode(
+        'Ch5SZXZva2VEaXJlY3RDcmVkZW50aWFsUmVzcG9uc2USGAoHcmV2b2tlZBgBIAEoCFIHcmV2b2'
+        'tlZA==');
+
+@$core.Deprecated('Use createDirectPairLinkRequestDescriptor instead')
+const CreateDirectPairLinkRequest$json = {
+  '1': 'CreateDirectPairLinkRequest',
+  '2': [
+    {'1': 'ttl_sec', '3': 1, '4': 1, '5': 13, '10': 'ttlSec'},
+  ],
+};
+
+/// Descriptor for `CreateDirectPairLinkRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List createDirectPairLinkRequestDescriptor =
+    $convert.base64Decode(
+        'ChtDcmVhdGVEaXJlY3RQYWlyTGlua1JlcXVlc3QSFwoHdHRsX3NlYxgBIAEoDVIGdHRsU2Vj');
+
+@$core.Deprecated('Use createDirectPairLinkResponseDescriptor instead')
+const CreateDirectPairLinkResponse$json = {
+  '1': 'CreateDirectPairLinkResponse',
+  '2': [
+    {'1': 'pair_uri', '3': 1, '4': 1, '5': 9, '10': 'pairUri'},
+    {'1': 'expires_unix_ms', '3': 2, '4': 1, '5': 3, '10': 'expiresUnixMs'},
+    {'1': 'cert_sha256', '3': 3, '4': 1, '5': 9, '10': 'certSha256'},
+    {
+      '1': 'direct_endpoints',
+      '3': 4,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.DirectEndpointInfo',
+      '10': 'directEndpoints'
+    },
+  ],
+};
+
+/// Descriptor for `CreateDirectPairLinkResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List createDirectPairLinkResponseDescriptor = $convert.base64Decode(
+    'ChxDcmVhdGVEaXJlY3RQYWlyTGlua1Jlc3BvbnNlEhkKCHBhaXJfdXJpGAEgASgJUgdwYWlyVX'
+    'JpEiYKD2V4cGlyZXNfdW5peF9tcxgCIAEoA1INZXhwaXJlc1VuaXhNcxIfCgtjZXJ0X3NoYTI1'
+    'NhgDIAEoCVIKY2VydFNoYTI1NhJNChBkaXJlY3RfZW5kcG9pbnRzGAQgAygLMiIudmVyZG9yLm'
+    'NvcmUudjEuRGlyZWN0RW5kcG9pbnRJbmZvUg9kaXJlY3RFbmRwb2ludHM=');

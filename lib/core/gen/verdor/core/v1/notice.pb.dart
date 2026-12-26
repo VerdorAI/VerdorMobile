@@ -18,7 +18,7 @@ import 'package:protobuf/protobuf.dart' as $pb;
 import 'browser.pbenum.dart' as $4;
 import 'common.pb.dart' as $1;
 import 'computer.pbenum.dart' as $5;
-import 'node.pbenum.dart' as $3;
+import 'node.pb.dart' as $3;
 import 'plugin.pb.dart' as $2;
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
@@ -123,6 +123,7 @@ enum NoticeFrame_Payload {
   sessionRightSideChanged,
   automationChanged,
   artifactChanged,
+  directEndpointsChanged,
   notSet
 }
 
@@ -156,6 +157,7 @@ class NoticeFrame extends $pb.GeneratedMessage {
     SessionRightSideChangedNotice? sessionRightSideChanged,
     AutomationChangedNotice? automationChanged,
     ArtifactChangedNotice? artifactChanged,
+    DirectEndpointsChangedNotice? directEndpointsChanged,
   }) {
     final result = NoticeFrame._();
     if (noticeId != null) result.noticeId = noticeId;
@@ -196,6 +198,8 @@ class NoticeFrame extends $pb.GeneratedMessage {
       result.sessionRightSideChanged = sessionRightSideChanged;
     if (automationChanged != null) result.automationChanged = automationChanged;
     if (artifactChanged != null) result.artifactChanged = artifactChanged;
+    if (directEndpointsChanged != null)
+      result.directEndpointsChanged = directEndpointsChanged;
     return result;
   }
 
@@ -236,6 +240,7 @@ class NoticeFrame extends $pb.GeneratedMessage {
     33: NoticeFrame_Payload.sessionRightSideChanged,
     34: NoticeFrame_Payload.automationChanged,
     35: NoticeFrame_Payload.artifactChanged,
+    36: NoticeFrame_Payload.directEndpointsChanged,
     0: NoticeFrame_Payload.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -268,7 +273,8 @@ class NoticeFrame extends $pb.GeneratedMessage {
       32,
       33,
       34,
-      35
+      35,
+      36
     ])
     ..a<$fixnum.Int64>(
         1, _omitFieldNames ? '' : 'noticeId', $pb.PbFieldType.OU6,
@@ -339,6 +345,9 @@ class NoticeFrame extends $pb.GeneratedMessage {
         subBuilder: AutomationChangedNotice.$_createMessage)
     ..aOM<ArtifactChangedNotice>(35, _omitFieldNames ? '' : 'artifactChanged',
         subBuilder: ArtifactChangedNotice.$_createMessage)
+    ..aOM<DirectEndpointsChangedNotice>(
+        36, _omitFieldNames ? '' : 'directEndpointsChanged',
+        subBuilder: DirectEndpointsChangedNotice.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -389,6 +398,7 @@ class NoticeFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(33)
   @$pb.TagNumber(34)
   @$pb.TagNumber(35)
+  @$pb.TagNumber(36)
   NoticeFrame_Payload whichPayload() =>
       _NoticeFrame_PayloadByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(10)
@@ -417,6 +427,7 @@ class NoticeFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(33)
   @$pb.TagNumber(34)
   @$pb.TagNumber(35)
+  @$pb.TagNumber(36)
   void clearPayload() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -732,6 +743,18 @@ class NoticeFrame extends $pb.GeneratedMessage {
   void clearArtifactChanged() => $_clearField(35);
   @$pb.TagNumber(35)
   ArtifactChangedNotice ensureArtifactChanged() => $_ensure(27);
+
+  @$pb.TagNumber(36)
+  DirectEndpointsChangedNotice get directEndpointsChanged => $_getN(28);
+  @$pb.TagNumber(36)
+  set directEndpointsChanged(DirectEndpointsChangedNotice value) =>
+      $_setField(36, value);
+  @$pb.TagNumber(36)
+  $core.bool hasDirectEndpointsChanged() => $_has(28);
+  @$pb.TagNumber(36)
+  void clearDirectEndpointsChanged() => $_clearField(36);
+  @$pb.TagNumber(36)
+  DirectEndpointsChangedNotice ensureDirectEndpointsChanged() => $_ensure(28);
 }
 
 class ConfigChangedNotice extends $pb.GeneratedMessage {
@@ -2399,6 +2422,9 @@ class PluginUiEffectNotice extends $pb.GeneratedMessage {
     $core.String? focusItemId,
     $core.String? toastMessage,
     $core.String? toastLevel,
+    $2.PluginUiNavigateTarget? navigateTarget,
+    $core.bool? refreshBoardStatus,
+    $core.String? sessionId,
   }) {
     final result = PluginUiEffectNotice._();
     if (pluginId != null) result.pluginId = pluginId;
@@ -2411,6 +2437,10 @@ class PluginUiEffectNotice extends $pb.GeneratedMessage {
     if (focusItemId != null) result.focusItemId = focusItemId;
     if (toastMessage != null) result.toastMessage = toastMessage;
     if (toastLevel != null) result.toastLevel = toastLevel;
+    if (navigateTarget != null) result.navigateTarget = navigateTarget;
+    if (refreshBoardStatus != null)
+      result.refreshBoardStatus = refreshBoardStatus;
+    if (sessionId != null) result.sessionId = sessionId;
     return result;
   }
 
@@ -2437,6 +2467,11 @@ class PluginUiEffectNotice extends $pb.GeneratedMessage {
     ..aOS(8, _omitFieldNames ? '' : 'focusItemId')
     ..aOS(9, _omitFieldNames ? '' : 'toastMessage')
     ..aOS(10, _omitFieldNames ? '' : 'toastLevel')
+    ..aOM<$2.PluginUiNavigateTarget>(
+        11, _omitFieldNames ? '' : 'navigateTarget',
+        subBuilder: $2.PluginUiNavigateTarget.$_createMessage)
+    ..aOB(12, _omitFieldNames ? '' : 'refreshBoardStatus')
+    ..aOS(13, _omitFieldNames ? '' : 'sessionId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2551,6 +2586,35 @@ class PluginUiEffectNotice extends $pb.GeneratedMessage {
   $core.bool hasToastLevel() => $_has(9);
   @$pb.TagNumber(10)
   void clearToastLevel() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $2.PluginUiNavigateTarget get navigateTarget => $_getN(10);
+  @$pb.TagNumber(11)
+  set navigateTarget($2.PluginUiNavigateTarget value) => $_setField(11, value);
+  @$pb.TagNumber(11)
+  $core.bool hasNavigateTarget() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearNavigateTarget() => $_clearField(11);
+  @$pb.TagNumber(11)
+  $2.PluginUiNavigateTarget ensureNavigateTarget() => $_ensure(10);
+
+  @$pb.TagNumber(12)
+  $core.bool get refreshBoardStatus => $_getBF(11);
+  @$pb.TagNumber(12)
+  set refreshBoardStatus($core.bool value) => $_setBool(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasRefreshBoardStatus() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearRefreshBoardStatus() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.String get sessionId => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set sessionId($core.String value) => $_setString(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasSessionId() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearSessionId() => $_clearField(13);
 }
 
 class PluginViewPatchedNotice extends $pb.GeneratedMessage {
@@ -3835,6 +3899,89 @@ class ArtifactChangedNotice extends $pb.GeneratedMessage {
   $core.bool hasSeenVersion() => $_has(7);
   @$pb.TagNumber(8)
   void clearSeenVersion() => $_clearField(8);
+}
+
+/// DirectEndpointsChangedNotice broadcasts updated candidate direct endpoints and leaf cert fingerprint over E2EE.
+class DirectEndpointsChangedNotice extends $pb.GeneratedMessage {
+  factory DirectEndpointsChangedNotice({
+    $core.Iterable<$3.DirectEndpointInfo>? directEndpoints,
+    $core.String? certSha256,
+    $fixnum.Int64? updatedUnixMs,
+  }) {
+    final result = DirectEndpointsChangedNotice._();
+    if (directEndpoints != null) result.directEndpoints.addAll(directEndpoints);
+    if (certSha256 != null) result.certSha256 = certSha256;
+    if (updatedUnixMs != null) result.updatedUnixMs = updatedUnixMs;
+    return result;
+  }
+
+  DirectEndpointsChangedNotice._();
+
+  factory DirectEndpointsChangedNotice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DirectEndpointsChangedNotice()..mergeFromBuffer(data, registry);
+  factory DirectEndpointsChangedNotice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DirectEndpointsChangedNotice()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DirectEndpointsChangedNotice',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DirectEndpointsChangedNotice.$_createMessage)
+    ..pPM<$3.DirectEndpointInfo>(1, _omitFieldNames ? '' : 'directEndpoints',
+        subBuilder: $3.DirectEndpointInfo.$_createMessage)
+    ..aOS(2, _omitFieldNames ? '' : 'certSha256')
+    ..aInt64(3, _omitFieldNames ? '' : 'updatedUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DirectEndpointsChangedNotice clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DirectEndpointsChangedNotice copyWith(
+          void Function(DirectEndpointsChangedNotice) updates) =>
+      super.copyWith(
+              (message) => updates(message as DirectEndpointsChangedNotice))
+          as DirectEndpointsChangedNotice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DirectEndpointsChangedNotice() / DirectEndpointsChangedNotice.new instead')
+  static DirectEndpointsChangedNotice create() =>
+      DirectEndpointsChangedNotice._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      DirectEndpointsChangedNotice._();
+  @$core.override
+  DirectEndpointsChangedNotice createEmptyInstance() =>
+      DirectEndpointsChangedNotice._();
+  @$core.pragma('dart2js:noInline')
+  static DirectEndpointsChangedNotice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DirectEndpointsChangedNotice>(
+          DirectEndpointsChangedNotice.$_createMessage);
+  static DirectEndpointsChangedNotice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<$3.DirectEndpointInfo> get directEndpoints => $_getList(0);
+
+  @$pb.TagNumber(2)
+  $core.String get certSha256 => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set certSha256($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCertSha256() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCertSha256() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get updatedUnixMs => $_getI64(2);
+  @$pb.TagNumber(3)
+  set updatedUnixMs($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasUpdatedUnixMs() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearUpdatedUnixMs() => $_clearField(3);
 }
 
 const $core.bool _omitFieldNames =

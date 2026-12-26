@@ -29,6 +29,7 @@ class BrowserClientHello extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? capabilities,
     $core.int? maxSurfaces,
     $fixnum.Int64? connectionGeneration,
+    $core.Iterable<BrowserTabBinding>? initialTabs,
   }) {
     final result = BrowserClientHello._();
     if (clientId != null) result.clientId = clientId;
@@ -38,6 +39,7 @@ class BrowserClientHello extends $pb.GeneratedMessage {
     if (maxSurfaces != null) result.maxSurfaces = maxSurfaces;
     if (connectionGeneration != null)
       result.connectionGeneration = connectionGeneration;
+    if (initialTabs != null) result.initialTabs.addAll(initialTabs);
     return result;
   }
 
@@ -63,6 +65,8 @@ class BrowserClientHello extends $pb.GeneratedMessage {
     ..a<$fixnum.Int64>(
         6, _omitFieldNames ? '' : 'connectionGeneration', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
+    ..pPM<BrowserTabBinding>(7, _omitFieldNames ? '' : 'initialTabs',
+        subBuilder: BrowserTabBinding.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -134,6 +138,10 @@ class BrowserClientHello extends $pb.GeneratedMessage {
   $core.bool hasConnectionGeneration() => $_has(5);
   @$pb.TagNumber(6)
   void clearConnectionGeneration() => $_clearField(6);
+
+  /// Snapshot of active tabs belonging to this daemon carried on hot channel cutover for lossless handoff.
+  @$pb.TagNumber(7)
+  $pb.PbList<BrowserTabBinding> get initialTabs => $_getList(6);
 }
 
 class BrowserClientHeartbeat extends $pb.GeneratedMessage {

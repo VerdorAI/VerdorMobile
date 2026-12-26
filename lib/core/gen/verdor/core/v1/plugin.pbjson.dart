@@ -395,6 +395,8 @@ const LinkCard$json = {
       '6': '.verdor.core.v1.LinkCardCanvasSlot',
       '10': 'canvasSlot'
     },
+    {'1': 'open_view_id', '3': 18, '4': 1, '5': 9, '10': 'openViewId'},
+    {'1': 'open_sheet', '3': 19, '4': 1, '5': 8, '10': 'openSheet'},
   ],
 };
 
@@ -412,7 +414,8 @@ final $typed_data.Uint8List linkCardDescriptor = $convert.base64Decode(
     'ABKAlSDGNhbm9uaWNhbFVybBI2CgZhdXRob3IYDyABKAsyHi52ZXJkb3IuY29yZS52MS5MaW5r'
     'Q2FyZEF1dGhvclIGYXV0aG9yEkAKCmRpZmZfc3RhdHMYECABKAsyIS52ZXJkb3IuY29yZS52MS'
     '5MaW5rQ2FyZERpZmZTdGF0c1IJZGlmZlN0YXRzEkMKC2NhbnZhc19zbG90GBEgASgLMiIudmVy'
-    'ZG9yLmNvcmUudjEuTGlua0NhcmRDYW52YXNTbG90UgpjYW52YXNTbG90');
+    'ZG9yLmNvcmUudjEuTGlua0NhcmRDYW52YXNTbG90UgpjYW52YXNTbG90EiAKDG9wZW5fdmlld1'
+    '9pZBgSIAEoCVIKb3BlblZpZXdJZBIdCgpvcGVuX3NoZWV0GBMgASgIUglvcGVuU2hlZXQ=');
 
 @$core.Deprecated('Use previewLinkResponseDescriptor instead')
 const PreviewLinkResponse$json = {
@@ -471,6 +474,41 @@ final $typed_data.Uint8List previewLinkResponseDescriptor = $convert.base64Decod
     'ZXRhZGF0YRpAChJFcnJvck1ldGFkYXRhRW50cnkSEAoDa2V5GAEgASgJUgNrZXkSFAoFdmFsdW'
     'UYAiABKAlSBXZhbHVlOgI4AQ==');
 
+@$core.Deprecated('Use pluginRegisteredViewDescriptor instead')
+const PluginRegisteredView$json = {
+  '1': 'PluginRegisteredView',
+  '2': [
+    {'1': 'view_id', '3': 1, '4': 1, '5': 9, '10': 'viewId'},
+    {'1': 'slot', '3': 2, '4': 1, '5': 9, '10': 'slot'},
+    {'1': 'title', '3': 3, '4': 1, '5': 9, '10': 'title'},
+    {'1': 'skeleton_kind', '3': 4, '4': 1, '5': 9, '10': 'skeletonKind'},
+    {'1': 'stale_after_ms', '3': 5, '4': 1, '5': 13, '10': 'staleAfterMs'},
+    {
+      '1': 'optimistic_title_template',
+      '3': 6,
+      '4': 1,
+      '5': 9,
+      '10': 'optimisticTitleTemplate'
+    },
+    {
+      '1': 'optimistic_subtitle_template',
+      '3': 7,
+      '4': 1,
+      '5': 9,
+      '10': 'optimisticSubtitleTemplate'
+    },
+  ],
+};
+
+/// Descriptor for `PluginRegisteredView`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pluginRegisteredViewDescriptor = $convert.base64Decode(
+    'ChRQbHVnaW5SZWdpc3RlcmVkVmlldxIXCgd2aWV3X2lkGAEgASgJUgZ2aWV3SWQSEgoEc2xvdB'
+    'gCIAEoCVIEc2xvdBIUCgV0aXRsZRgDIAEoCVIFdGl0bGUSIwoNc2tlbGV0b25fa2luZBgEIAEo'
+    'CVIMc2tlbGV0b25LaW5kEiQKDnN0YWxlX2FmdGVyX21zGAUgASgNUgxzdGFsZUFmdGVyTXMSOg'
+    'oZb3B0aW1pc3RpY190aXRsZV90ZW1wbGF0ZRgGIAEoCVIXb3B0aW1pc3RpY1RpdGxlVGVtcGxh'
+    'dGUSQAocb3B0aW1pc3RpY19zdWJ0aXRsZV90ZW1wbGF0ZRgHIAEoCVIab3B0aW1pc3RpY1N1Yn'
+    'RpdGxlVGVtcGxhdGU=');
+
 @$core.Deprecated('Use pluginRightSideInfoDescriptor instead')
 const PluginRightSideInfo$json = {
   '1': 'PluginRightSideInfo',
@@ -491,6 +529,16 @@ const PluginRightSideInfo$json = {
     },
     {'1': 'mobile_fallback', '3': 9, '4': 1, '5': 9, '10': 'mobileFallback'},
     {'1': 'tui_fallback', '3': 10, '4': 1, '5': 9, '10': 'tuiFallback'},
+    {'1': 'chrome_mode', '3': 11, '4': 1, '5': 9, '10': 'chromeMode'},
+    {'1': 'keep_alive', '3': 12, '4': 1, '5': 8, '10': 'keepAlive'},
+    {
+      '1': 'registered_views',
+      '3': 13,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginRegisteredView',
+      '10': 'registeredViews'
+    },
   ],
 };
 
@@ -502,7 +550,9 @@ final $typed_data.Uint8List pluginRightSideInfoDescriptor = $convert.base64Decod
     'V0RW5hYmxlZBIhCgxzaGVldF9wb2xpY3kYByABKAlSC3NoZWV0UG9saWN5Ei4KE2RlZmF1bHRf'
     'd2lkdGhfcmF0aW8YCCABKAFSEWRlZmF1bHRXaWR0aFJhdGlvEicKD21vYmlsZV9mYWxsYmFjax'
     'gJIAEoCVIObW9iaWxlRmFsbGJhY2sSIQoMdHVpX2ZhbGxiYWNrGAogASgJUgt0dWlGYWxsYmFj'
-    'aw==');
+    'axIfCgtjaHJvbWVfbW9kZRgLIAEoCVIKY2hyb21lTW9kZRIdCgprZWVwX2FsaXZlGAwgASgIUg'
+    'lrZWVwQWxpdmUSTwoQcmVnaXN0ZXJlZF92aWV3cxgNIAMoCzIkLnZlcmRvci5jb3JlLnYxLlBs'
+    'dWdpblJlZ2lzdGVyZWRWaWV3Ug9yZWdpc3RlcmVkVmlld3M=');
 
 @$core.Deprecated('Use pluginToolInfoDescriptor instead')
 const PluginToolInfo$json = {
@@ -536,13 +586,23 @@ const PluginLinkRuleInfo$json = {
     {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
     {'1': 'patterns', '3': 2, '4': 3, '5': 9, '10': 'patterns'},
     {'1': 'icon', '3': 3, '4': 1, '5': 9, '10': 'icon'},
+    {
+      '1': 'open_view_id_template',
+      '3': 4,
+      '4': 1,
+      '5': 9,
+      '10': 'openViewIdTemplate'
+    },
+    {'1': 'open_sheet', '3': 5, '4': 1, '5': 8, '10': 'openSheet'},
   ],
 };
 
 /// Descriptor for `PluginLinkRuleInfo`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List pluginLinkRuleInfoDescriptor = $convert.base64Decode(
     'ChJQbHVnaW5MaW5rUnVsZUluZm8SDgoCaWQYASABKAlSAmlkEhoKCHBhdHRlcm5zGAIgAygJUg'
-    'hwYXR0ZXJucxISCgRpY29uGAMgASgJUgRpY29u');
+    'hwYXR0ZXJucxISCgRpY29uGAMgASgJUgRpY29uEjEKFW9wZW5fdmlld19pZF90ZW1wbGF0ZRgE'
+    'IAEoCVISb3BlblZpZXdJZFRlbXBsYXRlEh0KCm9wZW5fc2hlZXQYBSABKAhSCW9wZW5TaGVldA'
+    '==');
 
 @$core.Deprecated('Use pluginBundleComponentDescriptor instead')
 const PluginBundleComponent$json = {
@@ -696,6 +756,13 @@ const PluginInfo$json = {
       '10': 'bundleComponents'
     },
     {'1': 'readme_rel_path', '3': 30, '4': 1, '5': 9, '10': 'readmeRelPath'},
+    {
+      '1': 'supports_board_tracking',
+      '3': 31,
+      '4': 1,
+      '5': 8,
+      '10': 'supportsBoardTracking'
+    },
   ],
 };
 
@@ -727,7 +794,8 @@ final $typed_data.Uint8List pluginInfoDescriptor = $convert.base64Decode(
     '50aW9uGBsgASgIUg9zdXBwb3J0c01lbnRpb24SNgoXc3VwcG9ydHNfY29tbWl0X21lc3NhZ2UY'
     'HCABKAhSFXN1cHBvcnRzQ29tbWl0TWVzc2FnZRJSChFidW5kbGVfY29tcG9uZW50cxgdIAMoCz'
     'IlLnZlcmRvci5jb3JlLnYxLlBsdWdpbkJ1bmRsZUNvbXBvbmVudFIQYnVuZGxlQ29tcG9uZW50'
-    'cxImCg9yZWFkbWVfcmVsX3BhdGgYHiABKAlSDXJlYWRtZVJlbFBhdGg=');
+    'cxImCg9yZWFkbWVfcmVsX3BhdGgYHiABKAlSDXJlYWRtZVJlbFBhdGgSNgoXc3VwcG9ydHNfYm'
+    '9hcmRfdHJhY2tpbmcYHyABKAhSFXN1cHBvcnRzQm9hcmRUcmFja2luZw==');
 
 @$core.Deprecated('Use listPluginsRequestDescriptor instead')
 const ListPluginsRequest$json = {
@@ -912,6 +980,16 @@ const PluginViewNode$json = {
       '6': '.verdor.core.v1.PluginViewNode',
       '10': 'children'
     },
+    {'1': 'client_only', '3': 15, '4': 1, '5': 8, '10': 'clientOnly'},
+    {'1': 'link_target_id', '3': 16, '4': 1, '5': 9, '10': 'linkTargetId'},
+    {
+      '1': 'optimistic_sheet_json',
+      '3': 17,
+      '4': 1,
+      '5': 9,
+      '10': 'optimisticSheetJson'
+    },
+    {'1': 'data_key', '3': 18, '4': 1, '5': 9, '10': 'dataKey'},
   ],
 };
 
@@ -924,7 +1002,10 @@ final $typed_data.Uint8List pluginViewNodeDescriptor = $convert.base64Decode(
     'CSABKAlSDGRpc2FibGVkV2hlbhIbCglhY3Rpb25faWQYCiABKAlSCGFjdGlvbklkEh8KC2FjdG'
     'lvbl9raW5kGAsgASgJUgphY3Rpb25LaW5kEi4KE2FjdGlvbl9wYXlsb2FkX2pzb24YDCABKAlS'
     'EWFjdGlvblBheWxvYWRKc29uEh0KCnByb3BzX2pzb24YDSABKAlSCXByb3BzSnNvbhI6CghjaG'
-    'lsZHJlbhgOIAMoCzIeLnZlcmRvci5jb3JlLnYxLlBsdWdpblZpZXdOb2RlUghjaGlsZHJlbg==');
+    'lsZHJlbhgOIAMoCzIeLnZlcmRvci5jb3JlLnYxLlBsdWdpblZpZXdOb2RlUghjaGlsZHJlbhIf'
+    'CgtjbGllbnRfb25seRgPIAEoCFIKY2xpZW50T25seRIkCg5saW5rX3RhcmdldF9pZBgQIAEoCV'
+    'IMbGlua1RhcmdldElkEjIKFW9wdGltaXN0aWNfc2hlZXRfanNvbhgRIAEoCVITb3B0aW1pc3Rp'
+    'Y1NoZWV0SnNvbhIZCghkYXRhX2tleRgSIAEoCVIHZGF0YUtleQ==');
 
 @$core.Deprecated('Use pluginViewDocumentDescriptor instead')
 const PluginViewDocument$json = {
@@ -952,6 +1033,15 @@ const PluginViewDocument$json = {
       '6': '.verdor.core.v1.PluginViewNode',
       '10': 'footerActions'
     },
+    {'1': 'chrome_mode', '3': 9, '4': 1, '5': 9, '10': 'chromeMode'},
+    {'1': 'stale_after_ms', '3': 10, '4': 1, '5': 13, '10': 'staleAfterMs'},
+    {
+      '1': 'revalidating_hint',
+      '3': 11,
+      '4': 1,
+      '5': 8,
+      '10': 'revalidatingHint'
+    },
   ],
 };
 
@@ -962,7 +1052,9 @@ final $typed_data.Uint8List pluginViewDocumentDescriptor = $convert.base64Decode
     'dGxlGAQgASgJUgV0aXRsZRIaCghzdWJ0aXRsZRgFIAEoCVIIc3VidGl0bGUSHQoKc3RhdGVfan'
     'NvbhgGIAEoCVIJc3RhdGVKc29uEjIKBHJvb3QYByABKAsyHi52ZXJkb3IuY29yZS52MS5QbHVn'
     'aW5WaWV3Tm9kZVIEcm9vdBJFCg5mb290ZXJfYWN0aW9ucxgIIAMoCzIeLnZlcmRvci5jb3JlLn'
-    'YxLlBsdWdpblZpZXdOb2RlUg1mb290ZXJBY3Rpb25z');
+    'YxLlBsdWdpblZpZXdOb2RlUg1mb290ZXJBY3Rpb25zEh8KC2Nocm9tZV9tb2RlGAkgASgJUgpj'
+    'aHJvbWVNb2RlEiQKDnN0YWxlX2FmdGVyX21zGAogASgNUgxzdGFsZUFmdGVyTXMSKwoRcmV2YW'
+    'xpZGF0aW5nX2hpbnQYCyABKAhSEHJldmFsaWRhdGluZ0hpbnQ=');
 
 @$core.Deprecated('Use pluginViewPatchDescriptor instead')
 const PluginViewPatch$json = {
@@ -1076,6 +1168,24 @@ final $typed_data.Uint8List invokePluginActionRequestDescriptor = $convert.base6
     'dGVfanNvbhgHIAEoCVIJc3RhdGVKc29uEhYKBmN1cnNvchgIIAEoCVIGY3Vyc29yEhsKCXBhZ2'
     'Vfc2l6ZRgJIAEoDVIIcGFnZVNpemU=');
 
+@$core.Deprecated('Use pluginUiNavigateTargetDescriptor instead')
+const PluginUiNavigateTarget$json = {
+  '1': 'PluginUiNavigateTarget',
+  '2': [
+    {'1': 'module', '3': 1, '4': 1, '5': 9, '10': 'module'},
+    {'1': 'mount_id', '3': 2, '4': 1, '5': 9, '10': 'mountId'},
+    {'1': 'relative_path', '3': 3, '4': 1, '5': 9, '10': 'relativePath'},
+    {'1': 'line', '3': 4, '4': 1, '5': 13, '10': 'line'},
+    {'1': 'staged', '3': 5, '4': 1, '5': 8, '10': 'staged'},
+  ],
+};
+
+/// Descriptor for `PluginUiNavigateTarget`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pluginUiNavigateTargetDescriptor = $convert.base64Decode(
+    'ChZQbHVnaW5VaU5hdmlnYXRlVGFyZ2V0EhYKBm1vZHVsZRgBIAEoCVIGbW9kdWxlEhkKCG1vdW'
+    '50X2lkGAIgASgJUgdtb3VudElkEiMKDXJlbGF0aXZlX3BhdGgYAyABKAlSDHJlbGF0aXZlUGF0'
+    'aBISCgRsaW5lGAQgASgNUgRsaW5lEhYKBnN0YWdlZBgFIAEoCFIGc3RhZ2Vk');
+
 @$core.Deprecated('Use invokePluginActionResponseDescriptor instead')
 const InvokePluginActionResponse$json = {
   '1': 'InvokePluginActionResponse',
@@ -1112,6 +1222,14 @@ const InvokePluginActionResponse$json = {
       '6': '.verdor.core.v1.InvokePluginActionResponse.ErrorMetadataEntry',
       '10': 'errorMetadata'
     },
+    {
+      '1': 'navigate_target',
+      '3': 12,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginUiNavigateTarget',
+      '10': 'navigateTarget'
+    },
   ],
   '3': [InvokePluginActionResponse_ErrorMetadataEntry$json],
 };
@@ -1137,8 +1255,73 @@ final $typed_data.Uint8List invokePluginActionResponseDescriptor = $convert.base
     'ZXQYCCABKAhSCmNsb3NlU2hlZXQSIgoNZm9jdXNfaXRlbV9pZBgJIAEoCVILZm9jdXNJdGVtSW'
     'QSIQoMZXJyb3JfcmVhc29uGAogASgJUgtlcnJvclJlYXNvbhJkCg5lcnJvcl9tZXRhZGF0YRgL'
     'IAMoCzI9LnZlcmRvci5jb3JlLnYxLkludm9rZVBsdWdpbkFjdGlvblJlc3BvbnNlLkVycm9yTW'
-    'V0YWRhdGFFbnRyeVINZXJyb3JNZXRhZGF0YRpAChJFcnJvck1ldGFkYXRhRW50cnkSEAoDa2V5'
-    'GAEgASgJUgNrZXkSFAoFdmFsdWUYAiABKAlSBXZhbHVlOgI4AQ==');
+    'V0YWRhdGFFbnRyeVINZXJyb3JNZXRhZGF0YRJPCg9uYXZpZ2F0ZV90YXJnZXQYDCABKAsyJi52'
+    'ZXJkb3IuY29yZS52MS5QbHVnaW5VaU5hdmlnYXRlVGFyZ2V0Ug5uYXZpZ2F0ZVRhcmdldBpACh'
+    'JFcnJvck1ldGFkYXRhRW50cnkSEAoDa2V5GAEgASgJUgNrZXkSFAoFdmFsdWUYAiABKAlSBXZh'
+    'bHVlOgI4AQ==');
+
+@$core.Deprecated('Use queryPluginDataRequestDescriptor instead')
+const QueryPluginDataRequest$json = {
+  '1': 'QueryPluginDataRequest',
+  '2': [
+    {'1': 'plugin_id', '3': 1, '4': 1, '5': 9, '10': 'pluginId'},
+    {'1': 'workspace_root', '3': 2, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {'1': 'session_id', '3': 3, '4': 1, '5': 9, '10': 'sessionId'},
+    {'1': 'data_key', '3': 4, '4': 1, '5': 9, '10': 'dataKey'},
+    {'1': 'params_json', '3': 5, '4': 1, '5': 9, '10': 'paramsJson'},
+    {'1': 'known_etag', '3': 6, '4': 1, '5': 9, '10': 'knownEtag'},
+    {'1': 'locale', '3': 7, '4': 1, '5': 9, '10': 'locale'},
+  ],
+};
+
+/// Descriptor for `QueryPluginDataRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List queryPluginDataRequestDescriptor = $convert.base64Decode(
+    'ChZRdWVyeVBsdWdpbkRhdGFSZXF1ZXN0EhsKCXBsdWdpbl9pZBgBIAEoCVIIcGx1Z2luSWQSJQ'
+    'oOd29ya3NwYWNlX3Jvb3QYAiABKAlSDXdvcmtzcGFjZVJvb3QSHQoKc2Vzc2lvbl9pZBgDIAEo'
+    'CVIJc2Vzc2lvbklkEhkKCGRhdGFfa2V5GAQgASgJUgdkYXRhS2V5Eh8KC3BhcmFtc19qc29uGA'
+    'UgASgJUgpwYXJhbXNKc29uEh0KCmtub3duX2V0YWcYBiABKAlSCWtub3duRXRhZxIWCgZsb2Nh'
+    'bGUYByABKAlSBmxvY2FsZQ==');
+
+@$core.Deprecated('Use queryPluginDataResponseDescriptor instead')
+const QueryPluginDataResponse$json = {
+  '1': 'QueryPluginDataResponse',
+  '2': [
+    {'1': 'not_modified', '3': 1, '4': 1, '5': 8, '10': 'notModified'},
+    {'1': 'etag', '3': 2, '4': 1, '5': 9, '10': 'etag'},
+    {'1': 'payload_json', '3': 3, '4': 1, '5': 9, '10': 'payloadJson'},
+    {'1': 'stale_after_ms', '3': 4, '4': 1, '5': 13, '10': 'staleAfterMs'},
+    {'1': 'error_reason', '3': 5, '4': 1, '5': 9, '10': 'errorReason'},
+    {
+      '1': 'error_metadata',
+      '3': 6,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.QueryPluginDataResponse.ErrorMetadataEntry',
+      '10': 'errorMetadata'
+    },
+  ],
+  '3': [QueryPluginDataResponse_ErrorMetadataEntry$json],
+};
+
+@$core.Deprecated('Use queryPluginDataResponseDescriptor instead')
+const QueryPluginDataResponse_ErrorMetadataEntry$json = {
+  '1': 'ErrorMetadataEntry',
+  '2': [
+    {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
+    {'1': 'value', '3': 2, '4': 1, '5': 9, '10': 'value'},
+  ],
+  '7': {'7': true},
+};
+
+/// Descriptor for `QueryPluginDataResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List queryPluginDataResponseDescriptor = $convert.base64Decode(
+    'ChdRdWVyeVBsdWdpbkRhdGFSZXNwb25zZRIhCgxub3RfbW9kaWZpZWQYASABKAhSC25vdE1vZG'
+    'lmaWVkEhIKBGV0YWcYAiABKAlSBGV0YWcSIQoMcGF5bG9hZF9qc29uGAMgASgJUgtwYXlsb2Fk'
+    'SnNvbhIkCg5zdGFsZV9hZnRlcl9tcxgEIAEoDVIMc3RhbGVBZnRlck1zEiEKDGVycm9yX3JlYX'
+    'NvbhgFIAEoCVILZXJyb3JSZWFzb24SYQoOZXJyb3JfbWV0YWRhdGEYBiADKAsyOi52ZXJkb3Iu'
+    'Y29yZS52MS5RdWVyeVBsdWdpbkRhdGFSZXNwb25zZS5FcnJvck1ldGFkYXRhRW50cnlSDWVycm'
+    '9yTWV0YWRhdGEaQAoSRXJyb3JNZXRhZGF0YUVudHJ5EhAKA2tleRgBIAEoCVIDa2V5EhQKBXZh'
+    'bHVlGAIgASgJUgV2YWx1ZToCOAE=');
 
 @$core.Deprecated('Use renderPluginTuiRequestDescriptor instead')
 const RenderPluginTuiRequest$json = {
@@ -1215,6 +1398,21 @@ const PluginBoardStatusItem$json = {
     {'1': 'tone', '3': 5, '4': 1, '5': 9, '10': 'tone'},
     {'1': 'detail', '3': 6, '4': 1, '5': 9, '10': 'detail'},
     {'1': 'action_id', '3': 7, '4': 1, '5': 9, '10': 'actionId'},
+    {
+      '1': 'plugin_display_name',
+      '3': 8,
+      '4': 1,
+      '5': 9,
+      '10': 'pluginDisplayName'
+    },
+    {'1': 'lifecycle', '3': 9, '4': 1, '5': 9, '10': 'lifecycle'},
+    {'1': 'track_source', '3': 10, '4': 1, '5': 9, '10': 'trackSource'},
+    {'1': 'canonical_url', '3': 11, '4': 1, '5': 9, '10': 'canonicalUrl'},
+    {'1': 'open_view_id', '3': 12, '4': 1, '5': 9, '10': 'openViewId'},
+    {'1': 'open_sheet', '3': 13, '4': 1, '5': 8, '10': 'openSheet'},
+    {'1': 'removable', '3': 14, '4': 1, '5': 8, '10': 'removable'},
+    {'1': 'icon', '3': 15, '4': 1, '5': 9, '10': 'icon'},
+    {'1': 'updated_unix_ms', '3': 16, '4': 1, '5': 3, '10': 'updatedUnixMs'},
   ],
 };
 
@@ -1223,13 +1421,19 @@ final $typed_data.Uint8List pluginBoardStatusItemDescriptor = $convert.base64Dec
     'ChVQbHVnaW5Cb2FyZFN0YXR1c0l0ZW0SGwoJcGx1Z2luX2lkGAEgASgJUghwbHVnaW5JZBIOCg'
     'JpZBgCIAEoCVICaWQSFAoFbGFiZWwYAyABKAlSBWxhYmVsEhQKBXZhbHVlGAQgASgJUgV2YWx1'
     'ZRISCgR0b25lGAUgASgJUgR0b25lEhYKBmRldGFpbBgGIAEoCVIGZGV0YWlsEhsKCWFjdGlvbl'
-    '9pZBgHIAEoCVIIYWN0aW9uSWQ=');
+    '9pZBgHIAEoCVIIYWN0aW9uSWQSLgoTcGx1Z2luX2Rpc3BsYXlfbmFtZRgIIAEoCVIRcGx1Z2lu'
+    'RGlzcGxheU5hbWUSHAoJbGlmZWN5Y2xlGAkgASgJUglsaWZlY3ljbGUSIQoMdHJhY2tfc291cm'
+    'NlGAogASgJUgt0cmFja1NvdXJjZRIjCg1jYW5vbmljYWxfdXJsGAsgASgJUgxjYW5vbmljYWxV'
+    'cmwSIAoMb3Blbl92aWV3X2lkGAwgASgJUgpvcGVuVmlld0lkEh0KCm9wZW5fc2hlZXQYDSABKA'
+    'hSCW9wZW5TaGVldBIcCglyZW1vdmFibGUYDiABKAhSCXJlbW92YWJsZRISCgRpY29uGA8gASgJ'
+    'UgRpY29uEiYKD3VwZGF0ZWRfdW5peF9tcxgQIAEoA1INdXBkYXRlZFVuaXhNcw==');
 
 @$core.Deprecated('Use listPluginBoardStatusRequestDescriptor instead')
 const ListPluginBoardStatusRequest$json = {
   '1': 'ListPluginBoardStatusRequest',
   '2': [
     {'1': 'workspace_root', '3': 1, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {'1': 'session_id', '3': 2, '4': 1, '5': 9, '10': 'sessionId'},
   ],
 };
 
@@ -1237,7 +1441,7 @@ const ListPluginBoardStatusRequest$json = {
 final $typed_data.Uint8List listPluginBoardStatusRequestDescriptor =
     $convert.base64Decode(
         'ChxMaXN0UGx1Z2luQm9hcmRTdGF0dXNSZXF1ZXN0EiUKDndvcmtzcGFjZV9yb290GAEgASgJUg'
-        '13b3Jrc3BhY2VSb290');
+        '13b3Jrc3BhY2VSb290Eh0KCnNlc3Npb25faWQYAiABKAlSCXNlc3Npb25JZA==');
 
 @$core.Deprecated('Use listPluginBoardStatusResponseDescriptor instead')
 const ListPluginBoardStatusResponse$json = {
@@ -1259,6 +1463,173 @@ final $typed_data.Uint8List listPluginBoardStatusResponseDescriptor =
     $convert.base64Decode(
         'Ch1MaXN0UGx1Z2luQm9hcmRTdGF0dXNSZXNwb25zZRI7CgVpdGVtcxgBIAMoCzIlLnZlcmRvci'
         '5jb3JlLnYxLlBsdWdpbkJvYXJkU3RhdHVzSXRlbVIFaXRlbXM=');
+
+@$core.Deprecated('Use trackPluginBoardStatusRequestDescriptor instead')
+const TrackPluginBoardStatusRequest$json = {
+  '1': 'TrackPluginBoardStatusRequest',
+  '2': [
+    {'1': 'plugin_id', '3': 1, '4': 1, '5': 9, '10': 'pluginId'},
+    {'1': 'workspace_root', '3': 2, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {'1': 'session_id', '3': 3, '4': 1, '5': 9, '10': 'sessionId'},
+    {'1': 'target_key', '3': 4, '4': 1, '5': 9, '10': 'targetKey'},
+    {'1': 'canonical_url', '3': 5, '4': 1, '5': 9, '10': 'canonicalUrl'},
+    {'1': 'rule_id', '3': 6, '4': 1, '5': 9, '10': 'ruleId'},
+    {
+      '1': 'params',
+      '3': 7,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.TrackPluginBoardStatusRequest.ParamsEntry',
+      '10': 'params'
+    },
+    {'1': 'display_hint', '3': 8, '4': 1, '5': 9, '10': 'displayHint'},
+    {'1': 'source', '3': 9, '4': 1, '5': 9, '10': 'source'},
+    {'1': 'locale', '3': 10, '4': 1, '5': 9, '10': 'locale'},
+  ],
+  '3': [TrackPluginBoardStatusRequest_ParamsEntry$json],
+};
+
+@$core.Deprecated('Use trackPluginBoardStatusRequestDescriptor instead')
+const TrackPluginBoardStatusRequest_ParamsEntry$json = {
+  '1': 'ParamsEntry',
+  '2': [
+    {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
+    {'1': 'value', '3': 2, '4': 1, '5': 9, '10': 'value'},
+  ],
+  '7': {'7': true},
+};
+
+/// Descriptor for `TrackPluginBoardStatusRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List trackPluginBoardStatusRequestDescriptor = $convert.base64Decode(
+    'Ch1UcmFja1BsdWdpbkJvYXJkU3RhdHVzUmVxdWVzdBIbCglwbHVnaW5faWQYASABKAlSCHBsdW'
+    'dpbklkEiUKDndvcmtzcGFjZV9yb290GAIgASgJUg13b3Jrc3BhY2VSb290Eh0KCnNlc3Npb25f'
+    'aWQYAyABKAlSCXNlc3Npb25JZBIdCgp0YXJnZXRfa2V5GAQgASgJUgl0YXJnZXRLZXkSIwoNY2'
+    'Fub25pY2FsX3VybBgFIAEoCVIMY2Fub25pY2FsVXJsEhcKB3J1bGVfaWQYBiABKAlSBnJ1bGVJ'
+    'ZBJRCgZwYXJhbXMYByADKAsyOS52ZXJkb3IuY29yZS52MS5UcmFja1BsdWdpbkJvYXJkU3RhdH'
+    'VzUmVxdWVzdC5QYXJhbXNFbnRyeVIGcGFyYW1zEiEKDGRpc3BsYXlfaGludBgIIAEoCVILZGlz'
+    'cGxheUhpbnQSFgoGc291cmNlGAkgASgJUgZzb3VyY2USFgoGbG9jYWxlGAogASgJUgZsb2NhbG'
+    'UaOQoLUGFyYW1zRW50cnkSEAoDa2V5GAEgASgJUgNrZXkSFAoFdmFsdWUYAiABKAlSBXZhbHVl'
+    'OgI4AQ==');
+
+@$core.Deprecated('Use trackPluginBoardStatusResponseDescriptor instead')
+const TrackPluginBoardStatusResponse$json = {
+  '1': 'TrackPluginBoardStatusResponse',
+  '2': [
+    {'1': 'ok', '3': 1, '4': 1, '5': 8, '10': 'ok'},
+    {
+      '1': 'item',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginBoardStatusItem',
+      '10': 'item'
+    },
+    {
+      '1': 'items',
+      '3': 3,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginBoardStatusItem',
+      '10': 'items'
+    },
+    {'1': 'error_reason', '3': 4, '4': 1, '5': 9, '10': 'errorReason'},
+    {
+      '1': 'error_metadata',
+      '3': 5,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.TrackPluginBoardStatusResponse.ErrorMetadataEntry',
+      '10': 'errorMetadata'
+    },
+  ],
+  '3': [TrackPluginBoardStatusResponse_ErrorMetadataEntry$json],
+};
+
+@$core.Deprecated('Use trackPluginBoardStatusResponseDescriptor instead')
+const TrackPluginBoardStatusResponse_ErrorMetadataEntry$json = {
+  '1': 'ErrorMetadataEntry',
+  '2': [
+    {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
+    {'1': 'value', '3': 2, '4': 1, '5': 9, '10': 'value'},
+  ],
+  '7': {'7': true},
+};
+
+/// Descriptor for `TrackPluginBoardStatusResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List trackPluginBoardStatusResponseDescriptor = $convert.base64Decode(
+    'Ch5UcmFja1BsdWdpbkJvYXJkU3RhdHVzUmVzcG9uc2USDgoCb2sYASABKAhSAm9rEjkKBGl0ZW'
+    '0YAiABKAsyJS52ZXJkb3IuY29yZS52MS5QbHVnaW5Cb2FyZFN0YXR1c0l0ZW1SBGl0ZW0SOwoF'
+    'aXRlbXMYAyADKAsyJS52ZXJkb3IuY29yZS52MS5QbHVnaW5Cb2FyZFN0YXR1c0l0ZW1SBWl0ZW'
+    '1zEiEKDGVycm9yX3JlYXNvbhgEIAEoCVILZXJyb3JSZWFzb24SaAoOZXJyb3JfbWV0YWRhdGEY'
+    'BSADKAsyQS52ZXJkb3IuY29yZS52MS5UcmFja1BsdWdpbkJvYXJkU3RhdHVzUmVzcG9uc2UuRX'
+    'Jyb3JNZXRhZGF0YUVudHJ5Ug1lcnJvck1ldGFkYXRhGkAKEkVycm9yTWV0YWRhdGFFbnRyeRIQ'
+    'CgNrZXkYASABKAlSA2tleRIUCgV2YWx1ZRgCIAEoCVIFdmFsdWU6AjgB');
+
+@$core.Deprecated('Use untrackPluginBoardStatusRequestDescriptor instead')
+const UntrackPluginBoardStatusRequest$json = {
+  '1': 'UntrackPluginBoardStatusRequest',
+  '2': [
+    {'1': 'plugin_id', '3': 1, '4': 1, '5': 9, '10': 'pluginId'},
+    {'1': 'workspace_root', '3': 2, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {'1': 'session_id', '3': 3, '4': 1, '5': 9, '10': 'sessionId'},
+    {'1': 'item_id', '3': 4, '4': 1, '5': 9, '10': 'itemId'},
+    {'1': 'locale', '3': 5, '4': 1, '5': 9, '10': 'locale'},
+  ],
+};
+
+/// Descriptor for `UntrackPluginBoardStatusRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List untrackPluginBoardStatusRequestDescriptor =
+    $convert.base64Decode(
+        'Ch9VbnRyYWNrUGx1Z2luQm9hcmRTdGF0dXNSZXF1ZXN0EhsKCXBsdWdpbl9pZBgBIAEoCVIIcG'
+        'x1Z2luSWQSJQoOd29ya3NwYWNlX3Jvb3QYAiABKAlSDXdvcmtzcGFjZVJvb3QSHQoKc2Vzc2lv'
+        'bl9pZBgDIAEoCVIJc2Vzc2lvbklkEhcKB2l0ZW1faWQYBCABKAlSBml0ZW1JZBIWCgZsb2NhbG'
+        'UYBSABKAlSBmxvY2FsZQ==');
+
+@$core.Deprecated('Use untrackPluginBoardStatusResponseDescriptor instead')
+const UntrackPluginBoardStatusResponse$json = {
+  '1': 'UntrackPluginBoardStatusResponse',
+  '2': [
+    {'1': 'ok', '3': 1, '4': 1, '5': 8, '10': 'ok'},
+    {
+      '1': 'items',
+      '3': 2,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginBoardStatusItem',
+      '10': 'items'
+    },
+    {'1': 'error_reason', '3': 3, '4': 1, '5': 9, '10': 'errorReason'},
+    {
+      '1': 'error_metadata',
+      '3': 4,
+      '4': 3,
+      '5': 11,
+      '6':
+          '.verdor.core.v1.UntrackPluginBoardStatusResponse.ErrorMetadataEntry',
+      '10': 'errorMetadata'
+    },
+  ],
+  '3': [UntrackPluginBoardStatusResponse_ErrorMetadataEntry$json],
+};
+
+@$core.Deprecated('Use untrackPluginBoardStatusResponseDescriptor instead')
+const UntrackPluginBoardStatusResponse_ErrorMetadataEntry$json = {
+  '1': 'ErrorMetadataEntry',
+  '2': [
+    {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
+    {'1': 'value', '3': 2, '4': 1, '5': 9, '10': 'value'},
+  ],
+  '7': {'7': true},
+};
+
+/// Descriptor for `UntrackPluginBoardStatusResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List untrackPluginBoardStatusResponseDescriptor = $convert.base64Decode(
+    'CiBVbnRyYWNrUGx1Z2luQm9hcmRTdGF0dXNSZXNwb25zZRIOCgJvaxgBIAEoCFICb2sSOwoFaX'
+    'RlbXMYAiADKAsyJS52ZXJkb3IuY29yZS52MS5QbHVnaW5Cb2FyZFN0YXR1c0l0ZW1SBWl0ZW1z'
+    'EiEKDGVycm9yX3JlYXNvbhgDIAEoCVILZXJyb3JSZWFzb24SagoOZXJyb3JfbWV0YWRhdGEYBC'
+    'ADKAsyQy52ZXJkb3IuY29yZS52MS5VbnRyYWNrUGx1Z2luQm9hcmRTdGF0dXNSZXNwb25zZS5F'
+    'cnJvck1ldGFkYXRhRW50cnlSDWVycm9yTWV0YWRhdGEaQAoSRXJyb3JNZXRhZGF0YUVudHJ5Eh'
+    'AKA2tleRgBIAEoCVIDa2V5EhQKBXZhbHVlGAIgASgJUgV2YWx1ZToCOAE=');
 
 @$core.Deprecated('Use importedPluginOriginDescriptor instead')
 const ImportedPluginOrigin$json = {
@@ -3130,6 +3501,9 @@ const PluginSecretKeyStatus$json = {
     {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
     {'1': 'configured', '3': 2, '4': 1, '5': 8, '10': 'configured'},
     {'1': 'updated_unix_ms', '3': 3, '4': 1, '5': 3, '10': 'updatedUnixMs'},
+    {'1': 'auth_method', '3': 4, '4': 1, '5': 9, '10': 'authMethod'},
+    {'1': 'account_login', '3': 5, '4': 1, '5': 9, '10': 'accountLogin'},
+    {'1': 'account_host', '3': 6, '4': 1, '5': 9, '10': 'accountHost'},
   ],
 };
 
@@ -3137,7 +3511,8 @@ const PluginSecretKeyStatus$json = {
 final $typed_data.Uint8List pluginSecretKeyStatusDescriptor = $convert.base64Decode(
     'ChVQbHVnaW5TZWNyZXRLZXlTdGF0dXMSEAoDa2V5GAEgASgJUgNrZXkSHgoKY29uZmlndXJlZB'
     'gCIAEoCFIKY29uZmlndXJlZBImCg91cGRhdGVkX3VuaXhfbXMYAyABKANSDXVwZGF0ZWRVbml4'
-    'TXM=');
+    'TXMSHwoLYXV0aF9tZXRob2QYBCABKAlSCmF1dGhNZXRob2QSIwoNYWNjb3VudF9sb2dpbhgFIA'
+    'EoCVIMYWNjb3VudExvZ2luEiEKDGFjY291bnRfaG9zdBgGIAEoCVILYWNjb3VudEhvc3Q=');
 
 @$core.Deprecated('Use getPluginSecretStatusResponseDescriptor instead')
 const GetPluginSecretStatusResponse$json = {

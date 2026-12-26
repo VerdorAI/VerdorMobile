@@ -528,6 +528,8 @@ class LinkCard extends $pb.GeneratedMessage {
     LinkCardAuthor? author,
     LinkCardDiffStats? diffStats,
     LinkCardCanvasSlot? canvasSlot,
+    $core.String? openViewId,
+    $core.bool? openSheet,
   }) {
     final result = LinkCard._();
     if (template != null) result.template = template;
@@ -547,6 +549,8 @@ class LinkCard extends $pb.GeneratedMessage {
     if (author != null) result.author = author;
     if (diffStats != null) result.diffStats = diffStats;
     if (canvasSlot != null) result.canvasSlot = canvasSlot;
+    if (openViewId != null) result.openViewId = openViewId;
+    if (openSheet != null) result.openSheet = openSheet;
     return result;
   }
 
@@ -588,6 +592,8 @@ class LinkCard extends $pb.GeneratedMessage {
         subBuilder: LinkCardDiffStats.$_createMessage)
     ..aOM<LinkCardCanvasSlot>(17, _omitFieldNames ? '' : 'canvasSlot',
         subBuilder: LinkCardCanvasSlot.$_createMessage)
+    ..aOS(18, _omitFieldNames ? '' : 'openViewId')
+    ..aOB(19, _omitFieldNames ? '' : 'openSheet')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -756,6 +762,24 @@ class LinkCard extends $pb.GeneratedMessage {
   void clearCanvasSlot() => $_clearField(17);
   @$pb.TagNumber(17)
   LinkCardCanvasSlot ensureCanvasSlot() => $_ensure(16);
+
+  @$pb.TagNumber(18)
+  $core.String get openViewId => $_getSZ(17);
+  @$pb.TagNumber(18)
+  set openViewId($core.String value) => $_setString(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasOpenViewId() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearOpenViewId() => $_clearField(18);
+
+  @$pb.TagNumber(19)
+  $core.bool get openSheet => $_getBF(18);
+  @$pb.TagNumber(19)
+  set openSheet($core.bool value) => $_setBool(18, value);
+  @$pb.TagNumber(19)
+  $core.bool hasOpenSheet() => $_has(18);
+  @$pb.TagNumber(19)
+  void clearOpenSheet() => $_clearField(19);
 }
 
 class PreviewLinkResponse extends $pb.GeneratedMessage {
@@ -890,6 +914,139 @@ class PreviewLinkResponse extends $pb.GeneratedMessage {
   $pb.PbMap<$core.String, $core.String> get errorMetadata => $_getMap(6);
 }
 
+class PluginRegisteredView extends $pb.GeneratedMessage {
+  factory PluginRegisteredView({
+    $core.String? viewId,
+    $core.String? slot,
+    $core.String? title,
+    $core.String? skeletonKind,
+    $core.int? staleAfterMs,
+    $core.String? optimisticTitleTemplate,
+    $core.String? optimisticSubtitleTemplate,
+  }) {
+    final result = PluginRegisteredView._();
+    if (viewId != null) result.viewId = viewId;
+    if (slot != null) result.slot = slot;
+    if (title != null) result.title = title;
+    if (skeletonKind != null) result.skeletonKind = skeletonKind;
+    if (staleAfterMs != null) result.staleAfterMs = staleAfterMs;
+    if (optimisticTitleTemplate != null)
+      result.optimisticTitleTemplate = optimisticTitleTemplate;
+    if (optimisticSubtitleTemplate != null)
+      result.optimisticSubtitleTemplate = optimisticSubtitleTemplate;
+    return result;
+  }
+
+  PluginRegisteredView._();
+
+  factory PluginRegisteredView.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginRegisteredView()..mergeFromBuffer(data, registry);
+  factory PluginRegisteredView.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginRegisteredView()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginRegisteredView',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginRegisteredView.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'viewId')
+    ..aOS(2, _omitFieldNames ? '' : 'slot')
+    ..aOS(3, _omitFieldNames ? '' : 'title')
+    ..aOS(4, _omitFieldNames ? '' : 'skeletonKind')
+    ..aI(5, _omitFieldNames ? '' : 'staleAfterMs',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aOS(6, _omitFieldNames ? '' : 'optimisticTitleTemplate')
+    ..aOS(7, _omitFieldNames ? '' : 'optimisticSubtitleTemplate')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginRegisteredView clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginRegisteredView copyWith(void Function(PluginRegisteredView) updates) =>
+      super.copyWith((message) => updates(message as PluginRegisteredView))
+          as PluginRegisteredView;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginRegisteredView() / PluginRegisteredView.new instead')
+  static PluginRegisteredView create() => PluginRegisteredView._();
+  static $pb.GeneratedMessage $_createMessage() => PluginRegisteredView._();
+  @$core.override
+  PluginRegisteredView createEmptyInstance() => PluginRegisteredView._();
+  @$core.pragma('dart2js:noInline')
+  static PluginRegisteredView getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginRegisteredView>(
+          PluginRegisteredView.$_createMessage);
+  static PluginRegisteredView? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get viewId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set viewId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasViewId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearViewId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get slot => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set slot($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSlot() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSlot() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get title => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set title($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTitle() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTitle() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get skeletonKind => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set skeletonKind($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasSkeletonKind() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearSkeletonKind() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get staleAfterMs => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set staleAfterMs($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasStaleAfterMs() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearStaleAfterMs() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get optimisticTitleTemplate => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set optimisticTitleTemplate($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasOptimisticTitleTemplate() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearOptimisticTitleTemplate() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get optimisticSubtitleTemplate => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set optimisticSubtitleTemplate($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasOptimisticSubtitleTemplate() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearOptimisticSubtitleTemplate() => $_clearField(7);
+}
+
 class PluginRightSideInfo extends $pb.GeneratedMessage {
   factory PluginRightSideInfo({
     $core.bool? register,
@@ -902,6 +1059,9 @@ class PluginRightSideInfo extends $pb.GeneratedMessage {
     $core.double? defaultWidthRatio,
     $core.String? mobileFallback,
     $core.String? tuiFallback,
+    $core.String? chromeMode,
+    $core.bool? keepAlive,
+    $core.Iterable<PluginRegisteredView>? registeredViews,
   }) {
     final result = PluginRightSideInfo._();
     if (register != null) result.register = register;
@@ -914,6 +1074,9 @@ class PluginRightSideInfo extends $pb.GeneratedMessage {
     if (defaultWidthRatio != null) result.defaultWidthRatio = defaultWidthRatio;
     if (mobileFallback != null) result.mobileFallback = mobileFallback;
     if (tuiFallback != null) result.tuiFallback = tuiFallback;
+    if (chromeMode != null) result.chromeMode = chromeMode;
+    if (keepAlive != null) result.keepAlive = keepAlive;
+    if (registeredViews != null) result.registeredViews.addAll(registeredViews);
     return result;
   }
 
@@ -940,6 +1103,10 @@ class PluginRightSideInfo extends $pb.GeneratedMessage {
     ..aD(8, _omitFieldNames ? '' : 'defaultWidthRatio')
     ..aOS(9, _omitFieldNames ? '' : 'mobileFallback')
     ..aOS(10, _omitFieldNames ? '' : 'tuiFallback')
+    ..aOS(11, _omitFieldNames ? '' : 'chromeMode')
+    ..aOB(12, _omitFieldNames ? '' : 'keepAlive')
+    ..pPM<PluginRegisteredView>(13, _omitFieldNames ? '' : 'registeredViews',
+        subBuilder: PluginRegisteredView.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1054,6 +1221,27 @@ class PluginRightSideInfo extends $pb.GeneratedMessage {
   $core.bool hasTuiFallback() => $_has(9);
   @$pb.TagNumber(10)
   void clearTuiFallback() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.String get chromeMode => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set chromeMode($core.String value) => $_setString(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasChromeMode() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearChromeMode() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.bool get keepAlive => $_getBF(11);
+  @$pb.TagNumber(12)
+  set keepAlive($core.bool value) => $_setBool(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasKeepAlive() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearKeepAlive() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $pb.PbList<PluginRegisteredView> get registeredViews => $_getList(12);
 }
 
 class PluginToolInfo extends $pb.GeneratedMessage {
@@ -1166,11 +1354,16 @@ class PluginLinkRuleInfo extends $pb.GeneratedMessage {
     $core.String? id,
     $core.Iterable<$core.String>? patterns,
     $core.String? icon,
+    $core.String? openViewIdTemplate,
+    $core.bool? openSheet,
   }) {
     final result = PluginLinkRuleInfo._();
     if (id != null) result.id = id;
     if (patterns != null) result.patterns.addAll(patterns);
     if (icon != null) result.icon = icon;
+    if (openViewIdTemplate != null)
+      result.openViewIdTemplate = openViewIdTemplate;
+    if (openSheet != null) result.openSheet = openSheet;
     return result;
   }
 
@@ -1190,6 +1383,8 @@ class PluginLinkRuleInfo extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'id')
     ..pPS(2, _omitFieldNames ? '' : 'patterns')
     ..aOS(3, _omitFieldNames ? '' : 'icon')
+    ..aOS(4, _omitFieldNames ? '' : 'openViewIdTemplate')
+    ..aOB(5, _omitFieldNames ? '' : 'openSheet')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1234,6 +1429,24 @@ class PluginLinkRuleInfo extends $pb.GeneratedMessage {
   $core.bool hasIcon() => $_has(2);
   @$pb.TagNumber(3)
   void clearIcon() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get openViewIdTemplate => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set openViewIdTemplate($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasOpenViewIdTemplate() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearOpenViewIdTemplate() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get openSheet => $_getBF(4);
+  @$pb.TagNumber(5)
+  set openSheet($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasOpenSheet() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearOpenSheet() => $_clearField(5);
 }
 
 class PluginBundleComponent extends $pb.GeneratedMessage {
@@ -1375,6 +1588,7 @@ class PluginInfo extends $pb.GeneratedMessage {
     $core.bool? supportsCommitMessage,
     $core.Iterable<PluginBundleComponent>? bundleComponents,
     $core.String? readmeRelPath,
+    $core.bool? supportsBoardTracking,
   }) {
     final result = PluginInfo._();
     if (pluginId != null) result.pluginId = pluginId;
@@ -1413,6 +1627,8 @@ class PluginInfo extends $pb.GeneratedMessage {
     if (bundleComponents != null)
       result.bundleComponents.addAll(bundleComponents);
     if (readmeRelPath != null) result.readmeRelPath = readmeRelPath;
+    if (supportsBoardTracking != null)
+      result.supportsBoardTracking = supportsBoardTracking;
     return result;
   }
 
@@ -1472,6 +1688,7 @@ class PluginInfo extends $pb.GeneratedMessage {
     ..pPM<PluginBundleComponent>(29, _omitFieldNames ? '' : 'bundleComponents',
         subBuilder: PluginBundleComponent.$_createMessage)
     ..aOS(30, _omitFieldNames ? '' : 'readmeRelPath')
+    ..aOB(31, _omitFieldNames ? '' : 'supportsBoardTracking')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1715,6 +1932,15 @@ class PluginInfo extends $pb.GeneratedMessage {
   $core.bool hasReadmeRelPath() => $_has(29);
   @$pb.TagNumber(30)
   void clearReadmeRelPath() => $_clearField(30);
+
+  @$pb.TagNumber(31)
+  $core.bool get supportsBoardTracking => $_getBF(30);
+  @$pb.TagNumber(31)
+  set supportsBoardTracking($core.bool value) => $_setBool(30, value);
+  @$pb.TagNumber(31)
+  $core.bool hasSupportsBoardTracking() => $_has(30);
+  @$pb.TagNumber(31)
+  void clearSupportsBoardTracking() => $_clearField(31);
 }
 
 class ListPluginsRequest extends $pb.GeneratedMessage {
@@ -2408,6 +2634,10 @@ class PluginViewNode extends $pb.GeneratedMessage {
     $core.String? actionPayloadJson,
     $core.String? propsJson,
     $core.Iterable<PluginViewNode>? children,
+    $core.bool? clientOnly,
+    $core.String? linkTargetId,
+    $core.String? optimisticSheetJson,
+    $core.String? dataKey,
   }) {
     final result = PluginViewNode._();
     if (id != null) result.id = id;
@@ -2424,6 +2654,11 @@ class PluginViewNode extends $pb.GeneratedMessage {
     if (actionPayloadJson != null) result.actionPayloadJson = actionPayloadJson;
     if (propsJson != null) result.propsJson = propsJson;
     if (children != null) result.children.addAll(children);
+    if (clientOnly != null) result.clientOnly = clientOnly;
+    if (linkTargetId != null) result.linkTargetId = linkTargetId;
+    if (optimisticSheetJson != null)
+      result.optimisticSheetJson = optimisticSheetJson;
+    if (dataKey != null) result.dataKey = dataKey;
     return result;
   }
 
@@ -2455,6 +2690,10 @@ class PluginViewNode extends $pb.GeneratedMessage {
     ..aOS(13, _omitFieldNames ? '' : 'propsJson')
     ..pPM<PluginViewNode>(14, _omitFieldNames ? '' : 'children',
         subBuilder: PluginViewNode.$_createMessage)
+    ..aOB(15, _omitFieldNames ? '' : 'clientOnly')
+    ..aOS(16, _omitFieldNames ? '' : 'linkTargetId')
+    ..aOS(17, _omitFieldNames ? '' : 'optimisticSheetJson')
+    ..aOS(18, _omitFieldNames ? '' : 'dataKey')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2598,6 +2837,42 @@ class PluginViewNode extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(14)
   $pb.PbList<PluginViewNode> get children => $_getList(13);
+
+  @$pb.TagNumber(15)
+  $core.bool get clientOnly => $_getBF(14);
+  @$pb.TagNumber(15)
+  set clientOnly($core.bool value) => $_setBool(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasClientOnly() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearClientOnly() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  $core.String get linkTargetId => $_getSZ(15);
+  @$pb.TagNumber(16)
+  set linkTargetId($core.String value) => $_setString(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasLinkTargetId() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearLinkTargetId() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $core.String get optimisticSheetJson => $_getSZ(16);
+  @$pb.TagNumber(17)
+  set optimisticSheetJson($core.String value) => $_setString(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasOptimisticSheetJson() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearOptimisticSheetJson() => $_clearField(17);
+
+  @$pb.TagNumber(18)
+  $core.String get dataKey => $_getSZ(17);
+  @$pb.TagNumber(18)
+  set dataKey($core.String value) => $_setString(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasDataKey() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearDataKey() => $_clearField(18);
 }
 
 class PluginViewDocument extends $pb.GeneratedMessage {
@@ -2610,6 +2885,9 @@ class PluginViewDocument extends $pb.GeneratedMessage {
     $core.String? stateJson,
     PluginViewNode? root,
     $core.Iterable<PluginViewNode>? footerActions,
+    $core.String? chromeMode,
+    $core.int? staleAfterMs,
+    $core.bool? revalidatingHint,
   }) {
     final result = PluginViewDocument._();
     if (viewId != null) result.viewId = viewId;
@@ -2620,6 +2898,9 @@ class PluginViewDocument extends $pb.GeneratedMessage {
     if (stateJson != null) result.stateJson = stateJson;
     if (root != null) result.root = root;
     if (footerActions != null) result.footerActions.addAll(footerActions);
+    if (chromeMode != null) result.chromeMode = chromeMode;
+    if (staleAfterMs != null) result.staleAfterMs = staleAfterMs;
+    if (revalidatingHint != null) result.revalidatingHint = revalidatingHint;
     return result;
   }
 
@@ -2647,6 +2928,10 @@ class PluginViewDocument extends $pb.GeneratedMessage {
         subBuilder: PluginViewNode.$_createMessage)
     ..pPM<PluginViewNode>(8, _omitFieldNames ? '' : 'footerActions',
         subBuilder: PluginViewNode.$_createMessage)
+    ..aOS(9, _omitFieldNames ? '' : 'chromeMode')
+    ..aI(10, _omitFieldNames ? '' : 'staleAfterMs',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aOB(11, _omitFieldNames ? '' : 'revalidatingHint')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2738,6 +3023,33 @@ class PluginViewDocument extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(8)
   $pb.PbList<PluginViewNode> get footerActions => $_getList(7);
+
+  @$pb.TagNumber(9)
+  $core.String get chromeMode => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set chromeMode($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasChromeMode() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearChromeMode() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.int get staleAfterMs => $_getIZ(9);
+  @$pb.TagNumber(10)
+  set staleAfterMs($core.int value) => $_setUnsignedInt32(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasStaleAfterMs() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearStaleAfterMs() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.bool get revalidatingHint => $_getBF(10);
+  @$pb.TagNumber(11)
+  set revalidatingHint($core.bool value) => $_setBool(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasRevalidatingHint() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearRevalidatingHint() => $_clearField(11);
 }
 
 class PluginViewPatch extends $pb.GeneratedMessage {
@@ -3279,6 +3591,113 @@ class InvokePluginActionRequest extends $pb.GeneratedMessage {
   void clearPageSize() => $_clearField(9);
 }
 
+class PluginUiNavigateTarget extends $pb.GeneratedMessage {
+  factory PluginUiNavigateTarget({
+    $core.String? module,
+    $core.String? mountId,
+    $core.String? relativePath,
+    $core.int? line,
+    $core.bool? staged,
+  }) {
+    final result = PluginUiNavigateTarget._();
+    if (module != null) result.module = module;
+    if (mountId != null) result.mountId = mountId;
+    if (relativePath != null) result.relativePath = relativePath;
+    if (line != null) result.line = line;
+    if (staged != null) result.staged = staged;
+    return result;
+  }
+
+  PluginUiNavigateTarget._();
+
+  factory PluginUiNavigateTarget.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginUiNavigateTarget()..mergeFromBuffer(data, registry);
+  factory PluginUiNavigateTarget.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginUiNavigateTarget()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginUiNavigateTarget',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginUiNavigateTarget.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'module')
+    ..aOS(2, _omitFieldNames ? '' : 'mountId')
+    ..aOS(3, _omitFieldNames ? '' : 'relativePath')
+    ..aI(4, _omitFieldNames ? '' : 'line', fieldType: $pb.PbFieldType.OU3)
+    ..aOB(5, _omitFieldNames ? '' : 'staged')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginUiNavigateTarget clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginUiNavigateTarget copyWith(
+          void Function(PluginUiNavigateTarget) updates) =>
+      super.copyWith((message) => updates(message as PluginUiNavigateTarget))
+          as PluginUiNavigateTarget;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginUiNavigateTarget() / PluginUiNavigateTarget.new instead')
+  static PluginUiNavigateTarget create() => PluginUiNavigateTarget._();
+  static $pb.GeneratedMessage $_createMessage() => PluginUiNavigateTarget._();
+  @$core.override
+  PluginUiNavigateTarget createEmptyInstance() => PluginUiNavigateTarget._();
+  @$core.pragma('dart2js:noInline')
+  static PluginUiNavigateTarget getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginUiNavigateTarget>(
+          PluginUiNavigateTarget.$_createMessage);
+  static PluginUiNavigateTarget? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get module => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set module($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasModule() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearModule() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get mountId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set mountId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasMountId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearMountId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get relativePath => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set relativePath($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasRelativePath() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearRelativePath() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get line => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set line($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasLine() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearLine() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get staged => $_getBF(4);
+  @$pb.TagNumber(5)
+  set staged($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasStaged() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearStaged() => $_clearField(5);
+}
+
 class InvokePluginActionResponse extends $pb.GeneratedMessage {
   factory InvokePluginActionResponse({
     $core.bool? ok,
@@ -3292,6 +3711,7 @@ class InvokePluginActionResponse extends $pb.GeneratedMessage {
     $core.String? focusItemId,
     $core.String? errorReason,
     $core.Iterable<$core.MapEntry<$core.String, $core.String>>? errorMetadata,
+    PluginUiNavigateTarget? navigateTarget,
   }) {
     final result = InvokePluginActionResponse._();
     if (ok != null) result.ok = ok;
@@ -3305,6 +3725,7 @@ class InvokePluginActionResponse extends $pb.GeneratedMessage {
     if (focusItemId != null) result.focusItemId = focusItemId;
     if (errorReason != null) result.errorReason = errorReason;
     if (errorMetadata != null) result.errorMetadata.addEntries(errorMetadata);
+    if (navigateTarget != null) result.navigateTarget = navigateTarget;
     return result;
   }
 
@@ -3338,6 +3759,8 @@ class InvokePluginActionResponse extends $pb.GeneratedMessage {
         keyFieldType: $pb.PbFieldType.OS,
         valueFieldType: $pb.PbFieldType.OS,
         packageName: const $pb.PackageName('verdor.core.v1'))
+    ..aOM<PluginUiNavigateTarget>(12, _omitFieldNames ? '' : 'navigateTarget',
+        subBuilder: PluginUiNavigateTarget.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3455,6 +3878,266 @@ class InvokePluginActionResponse extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(11)
   $pb.PbMap<$core.String, $core.String> get errorMetadata => $_getMap(10);
+
+  @$pb.TagNumber(12)
+  PluginUiNavigateTarget get navigateTarget => $_getN(11);
+  @$pb.TagNumber(12)
+  set navigateTarget(PluginUiNavigateTarget value) => $_setField(12, value);
+  @$pb.TagNumber(12)
+  $core.bool hasNavigateTarget() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearNavigateTarget() => $_clearField(12);
+  @$pb.TagNumber(12)
+  PluginUiNavigateTarget ensureNavigateTarget() => $_ensure(11);
+}
+
+class QueryPluginDataRequest extends $pb.GeneratedMessage {
+  factory QueryPluginDataRequest({
+    $core.String? pluginId,
+    $core.String? workspaceRoot,
+    $core.String? sessionId,
+    $core.String? dataKey,
+    $core.String? paramsJson,
+    $core.String? knownEtag,
+    $core.String? locale,
+  }) {
+    final result = QueryPluginDataRequest._();
+    if (pluginId != null) result.pluginId = pluginId;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (sessionId != null) result.sessionId = sessionId;
+    if (dataKey != null) result.dataKey = dataKey;
+    if (paramsJson != null) result.paramsJson = paramsJson;
+    if (knownEtag != null) result.knownEtag = knownEtag;
+    if (locale != null) result.locale = locale;
+    return result;
+  }
+
+  QueryPluginDataRequest._();
+
+  factory QueryPluginDataRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      QueryPluginDataRequest()..mergeFromBuffer(data, registry);
+  factory QueryPluginDataRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      QueryPluginDataRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'QueryPluginDataRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: QueryPluginDataRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(2, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(3, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(4, _omitFieldNames ? '' : 'dataKey')
+    ..aOS(5, _omitFieldNames ? '' : 'paramsJson')
+    ..aOS(6, _omitFieldNames ? '' : 'knownEtag')
+    ..aOS(7, _omitFieldNames ? '' : 'locale')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  QueryPluginDataRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  QueryPluginDataRequest copyWith(
+          void Function(QueryPluginDataRequest) updates) =>
+      super.copyWith((message) => updates(message as QueryPluginDataRequest))
+          as QueryPluginDataRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use QueryPluginDataRequest() / QueryPluginDataRequest.new instead')
+  static QueryPluginDataRequest create() => QueryPluginDataRequest._();
+  static $pb.GeneratedMessage $_createMessage() => QueryPluginDataRequest._();
+  @$core.override
+  QueryPluginDataRequest createEmptyInstance() => QueryPluginDataRequest._();
+  @$core.pragma('dart2js:noInline')
+  static QueryPluginDataRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<QueryPluginDataRequest>(
+          QueryPluginDataRequest.$_createMessage);
+  static QueryPluginDataRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get pluginId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pluginId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get workspaceRoot => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set workspaceRoot($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWorkspaceRoot() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWorkspaceRoot() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get sessionId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set sessionId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSessionId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSessionId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get dataKey => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set dataKey($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasDataKey() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearDataKey() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get paramsJson => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set paramsJson($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasParamsJson() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearParamsJson() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get knownEtag => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set knownEtag($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasKnownEtag() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearKnownEtag() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get locale => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set locale($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasLocale() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearLocale() => $_clearField(7);
+}
+
+class QueryPluginDataResponse extends $pb.GeneratedMessage {
+  factory QueryPluginDataResponse({
+    $core.bool? notModified,
+    $core.String? etag,
+    $core.String? payloadJson,
+    $core.int? staleAfterMs,
+    $core.String? errorReason,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>? errorMetadata,
+  }) {
+    final result = QueryPluginDataResponse._();
+    if (notModified != null) result.notModified = notModified;
+    if (etag != null) result.etag = etag;
+    if (payloadJson != null) result.payloadJson = payloadJson;
+    if (staleAfterMs != null) result.staleAfterMs = staleAfterMs;
+    if (errorReason != null) result.errorReason = errorReason;
+    if (errorMetadata != null) result.errorMetadata.addEntries(errorMetadata);
+    return result;
+  }
+
+  QueryPluginDataResponse._();
+
+  factory QueryPluginDataResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      QueryPluginDataResponse()..mergeFromBuffer(data, registry);
+  factory QueryPluginDataResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      QueryPluginDataResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'QueryPluginDataResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: QueryPluginDataResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'notModified')
+    ..aOS(2, _omitFieldNames ? '' : 'etag')
+    ..aOS(3, _omitFieldNames ? '' : 'payloadJson')
+    ..aI(4, _omitFieldNames ? '' : 'staleAfterMs',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aOS(5, _omitFieldNames ? '' : 'errorReason')
+    ..m<$core.String, $core.String>(6, _omitFieldNames ? '' : 'errorMetadata',
+        entryClassName: 'QueryPluginDataResponse.ErrorMetadataEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('verdor.core.v1'))
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  QueryPluginDataResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  QueryPluginDataResponse copyWith(
+          void Function(QueryPluginDataResponse) updates) =>
+      super.copyWith((message) => updates(message as QueryPluginDataResponse))
+          as QueryPluginDataResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use QueryPluginDataResponse() / QueryPluginDataResponse.new instead')
+  static QueryPluginDataResponse create() => QueryPluginDataResponse._();
+  static $pb.GeneratedMessage $_createMessage() => QueryPluginDataResponse._();
+  @$core.override
+  QueryPluginDataResponse createEmptyInstance() => QueryPluginDataResponse._();
+  @$core.pragma('dart2js:noInline')
+  static QueryPluginDataResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<QueryPluginDataResponse>(
+          QueryPluginDataResponse.$_createMessage);
+  static QueryPluginDataResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get notModified => $_getBF(0);
+  @$pb.TagNumber(1)
+  set notModified($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasNotModified() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearNotModified() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get etag => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set etag($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasEtag() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearEtag() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get payloadJson => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set payloadJson($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasPayloadJson() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearPayloadJson() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get staleAfterMs => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set staleAfterMs($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasStaleAfterMs() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearStaleAfterMs() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get errorReason => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set errorReason($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasErrorReason() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearErrorReason() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $pb.PbMap<$core.String, $core.String> get errorMetadata => $_getMap(5);
 }
 
 class RenderPluginTuiRequest extends $pb.GeneratedMessage {
@@ -3784,6 +4467,15 @@ class PluginBoardStatusItem extends $pb.GeneratedMessage {
     $core.String? tone,
     $core.String? detail,
     $core.String? actionId,
+    $core.String? pluginDisplayName,
+    $core.String? lifecycle,
+    $core.String? trackSource,
+    $core.String? canonicalUrl,
+    $core.String? openViewId,
+    $core.bool? openSheet,
+    $core.bool? removable,
+    $core.String? icon,
+    $fixnum.Int64? updatedUnixMs,
   }) {
     final result = PluginBoardStatusItem._();
     if (pluginId != null) result.pluginId = pluginId;
@@ -3793,6 +4485,15 @@ class PluginBoardStatusItem extends $pb.GeneratedMessage {
     if (tone != null) result.tone = tone;
     if (detail != null) result.detail = detail;
     if (actionId != null) result.actionId = actionId;
+    if (pluginDisplayName != null) result.pluginDisplayName = pluginDisplayName;
+    if (lifecycle != null) result.lifecycle = lifecycle;
+    if (trackSource != null) result.trackSource = trackSource;
+    if (canonicalUrl != null) result.canonicalUrl = canonicalUrl;
+    if (openViewId != null) result.openViewId = openViewId;
+    if (openSheet != null) result.openSheet = openSheet;
+    if (removable != null) result.removable = removable;
+    if (icon != null) result.icon = icon;
+    if (updatedUnixMs != null) result.updatedUnixMs = updatedUnixMs;
     return result;
   }
 
@@ -3816,6 +4517,15 @@ class PluginBoardStatusItem extends $pb.GeneratedMessage {
     ..aOS(5, _omitFieldNames ? '' : 'tone')
     ..aOS(6, _omitFieldNames ? '' : 'detail')
     ..aOS(7, _omitFieldNames ? '' : 'actionId')
+    ..aOS(8, _omitFieldNames ? '' : 'pluginDisplayName')
+    ..aOS(9, _omitFieldNames ? '' : 'lifecycle')
+    ..aOS(10, _omitFieldNames ? '' : 'trackSource')
+    ..aOS(11, _omitFieldNames ? '' : 'canonicalUrl')
+    ..aOS(12, _omitFieldNames ? '' : 'openViewId')
+    ..aOB(13, _omitFieldNames ? '' : 'openSheet')
+    ..aOB(14, _omitFieldNames ? '' : 'removable')
+    ..aOS(15, _omitFieldNames ? '' : 'icon')
+    ..aInt64(16, _omitFieldNames ? '' : 'updatedUnixMs')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3904,14 +4614,97 @@ class PluginBoardStatusItem extends $pb.GeneratedMessage {
   $core.bool hasActionId() => $_has(6);
   @$pb.TagNumber(7)
   void clearActionId() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get pluginDisplayName => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set pluginDisplayName($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasPluginDisplayName() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearPluginDisplayName() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get lifecycle => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set lifecycle($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasLifecycle() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearLifecycle() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get trackSource => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set trackSource($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasTrackSource() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearTrackSource() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.String get canonicalUrl => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set canonicalUrl($core.String value) => $_setString(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasCanonicalUrl() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearCanonicalUrl() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.String get openViewId => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set openViewId($core.String value) => $_setString(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasOpenViewId() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearOpenViewId() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.bool get openSheet => $_getBF(12);
+  @$pb.TagNumber(13)
+  set openSheet($core.bool value) => $_setBool(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasOpenSheet() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearOpenSheet() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.bool get removable => $_getBF(13);
+  @$pb.TagNumber(14)
+  set removable($core.bool value) => $_setBool(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasRemovable() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearRemovable() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.String get icon => $_getSZ(14);
+  @$pb.TagNumber(15)
+  set icon($core.String value) => $_setString(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasIcon() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearIcon() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  $fixnum.Int64 get updatedUnixMs => $_getI64(15);
+  @$pb.TagNumber(16)
+  set updatedUnixMs($fixnum.Int64 value) => $_setInt64(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasUpdatedUnixMs() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearUpdatedUnixMs() => $_clearField(16);
 }
 
 class ListPluginBoardStatusRequest extends $pb.GeneratedMessage {
   factory ListPluginBoardStatusRequest({
     $core.String? workspaceRoot,
+    $core.String? sessionId,
   }) {
     final result = ListPluginBoardStatusRequest._();
     if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (sessionId != null) result.sessionId = sessionId;
     return result;
   }
 
@@ -3929,6 +4722,7 @@ class ListPluginBoardStatusRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: ListPluginBoardStatusRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(2, _omitFieldNames ? '' : 'sessionId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3967,6 +4761,15 @@ class ListPluginBoardStatusRequest extends $pb.GeneratedMessage {
   $core.bool hasWorkspaceRoot() => $_has(0);
   @$pb.TagNumber(1)
   void clearWorkspaceRoot() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get sessionId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set sessionId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSessionId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSessionId() => $_clearField(2);
 }
 
 class ListPluginBoardStatusResponse extends $pb.GeneratedMessage {
@@ -4025,6 +4828,486 @@ class ListPluginBoardStatusResponse extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(1)
   $pb.PbList<PluginBoardStatusItem> get items => $_getList(0);
+}
+
+class TrackPluginBoardStatusRequest extends $pb.GeneratedMessage {
+  factory TrackPluginBoardStatusRequest({
+    $core.String? pluginId,
+    $core.String? workspaceRoot,
+    $core.String? sessionId,
+    $core.String? targetKey,
+    $core.String? canonicalUrl,
+    $core.String? ruleId,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>? params,
+    $core.String? displayHint,
+    $core.String? source,
+    $core.String? locale,
+  }) {
+    final result = TrackPluginBoardStatusRequest._();
+    if (pluginId != null) result.pluginId = pluginId;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (sessionId != null) result.sessionId = sessionId;
+    if (targetKey != null) result.targetKey = targetKey;
+    if (canonicalUrl != null) result.canonicalUrl = canonicalUrl;
+    if (ruleId != null) result.ruleId = ruleId;
+    if (params != null) result.params.addEntries(params);
+    if (displayHint != null) result.displayHint = displayHint;
+    if (source != null) result.source = source;
+    if (locale != null) result.locale = locale;
+    return result;
+  }
+
+  TrackPluginBoardStatusRequest._();
+
+  factory TrackPluginBoardStatusRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TrackPluginBoardStatusRequest()..mergeFromBuffer(data, registry);
+  factory TrackPluginBoardStatusRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TrackPluginBoardStatusRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'TrackPluginBoardStatusRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: TrackPluginBoardStatusRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(2, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(3, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(4, _omitFieldNames ? '' : 'targetKey')
+    ..aOS(5, _omitFieldNames ? '' : 'canonicalUrl')
+    ..aOS(6, _omitFieldNames ? '' : 'ruleId')
+    ..m<$core.String, $core.String>(7, _omitFieldNames ? '' : 'params',
+        entryClassName: 'TrackPluginBoardStatusRequest.ParamsEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('verdor.core.v1'))
+    ..aOS(8, _omitFieldNames ? '' : 'displayHint')
+    ..aOS(9, _omitFieldNames ? '' : 'source')
+    ..aOS(10, _omitFieldNames ? '' : 'locale')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TrackPluginBoardStatusRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TrackPluginBoardStatusRequest copyWith(
+          void Function(TrackPluginBoardStatusRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as TrackPluginBoardStatusRequest))
+          as TrackPluginBoardStatusRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use TrackPluginBoardStatusRequest() / TrackPluginBoardStatusRequest.new instead')
+  static TrackPluginBoardStatusRequest create() =>
+      TrackPluginBoardStatusRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      TrackPluginBoardStatusRequest._();
+  @$core.override
+  TrackPluginBoardStatusRequest createEmptyInstance() =>
+      TrackPluginBoardStatusRequest._();
+  @$core.pragma('dart2js:noInline')
+  static TrackPluginBoardStatusRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<TrackPluginBoardStatusRequest>(
+          TrackPluginBoardStatusRequest.$_createMessage);
+  static TrackPluginBoardStatusRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get pluginId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pluginId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get workspaceRoot => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set workspaceRoot($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWorkspaceRoot() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWorkspaceRoot() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get sessionId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set sessionId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSessionId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSessionId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get targetKey => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set targetKey($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasTargetKey() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearTargetKey() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get canonicalUrl => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set canonicalUrl($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasCanonicalUrl() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearCanonicalUrl() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get ruleId => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set ruleId($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasRuleId() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearRuleId() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $pb.PbMap<$core.String, $core.String> get params => $_getMap(6);
+
+  @$pb.TagNumber(8)
+  $core.String get displayHint => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set displayHint($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasDisplayHint() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearDisplayHint() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get source => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set source($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasSource() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearSource() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get locale => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set locale($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasLocale() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearLocale() => $_clearField(10);
+}
+
+class TrackPluginBoardStatusResponse extends $pb.GeneratedMessage {
+  factory TrackPluginBoardStatusResponse({
+    $core.bool? ok,
+    PluginBoardStatusItem? item,
+    $core.Iterable<PluginBoardStatusItem>? items,
+    $core.String? errorReason,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>? errorMetadata,
+  }) {
+    final result = TrackPluginBoardStatusResponse._();
+    if (ok != null) result.ok = ok;
+    if (item != null) result.item = item;
+    if (items != null) result.items.addAll(items);
+    if (errorReason != null) result.errorReason = errorReason;
+    if (errorMetadata != null) result.errorMetadata.addEntries(errorMetadata);
+    return result;
+  }
+
+  TrackPluginBoardStatusResponse._();
+
+  factory TrackPluginBoardStatusResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TrackPluginBoardStatusResponse()..mergeFromBuffer(data, registry);
+  factory TrackPluginBoardStatusResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TrackPluginBoardStatusResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'TrackPluginBoardStatusResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: TrackPluginBoardStatusResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'ok')
+    ..aOM<PluginBoardStatusItem>(2, _omitFieldNames ? '' : 'item',
+        subBuilder: PluginBoardStatusItem.$_createMessage)
+    ..pPM<PluginBoardStatusItem>(3, _omitFieldNames ? '' : 'items',
+        subBuilder: PluginBoardStatusItem.$_createMessage)
+    ..aOS(4, _omitFieldNames ? '' : 'errorReason')
+    ..m<$core.String, $core.String>(5, _omitFieldNames ? '' : 'errorMetadata',
+        entryClassName: 'TrackPluginBoardStatusResponse.ErrorMetadataEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('verdor.core.v1'))
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TrackPluginBoardStatusResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TrackPluginBoardStatusResponse copyWith(
+          void Function(TrackPluginBoardStatusResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as TrackPluginBoardStatusResponse))
+          as TrackPluginBoardStatusResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use TrackPluginBoardStatusResponse() / TrackPluginBoardStatusResponse.new instead')
+  static TrackPluginBoardStatusResponse create() =>
+      TrackPluginBoardStatusResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      TrackPluginBoardStatusResponse._();
+  @$core.override
+  TrackPluginBoardStatusResponse createEmptyInstance() =>
+      TrackPluginBoardStatusResponse._();
+  @$core.pragma('dart2js:noInline')
+  static TrackPluginBoardStatusResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<TrackPluginBoardStatusResponse>(
+          TrackPluginBoardStatusResponse.$_createMessage);
+  static TrackPluginBoardStatusResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get ok => $_getBF(0);
+  @$pb.TagNumber(1)
+  set ok($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOk() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOk() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  PluginBoardStatusItem get item => $_getN(1);
+  @$pb.TagNumber(2)
+  set item(PluginBoardStatusItem value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasItem() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearItem() => $_clearField(2);
+  @$pb.TagNumber(2)
+  PluginBoardStatusItem ensureItem() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $pb.PbList<PluginBoardStatusItem> get items => $_getList(2);
+
+  @$pb.TagNumber(4)
+  $core.String get errorReason => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set errorReason($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasErrorReason() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearErrorReason() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $pb.PbMap<$core.String, $core.String> get errorMetadata => $_getMap(4);
+}
+
+class UntrackPluginBoardStatusRequest extends $pb.GeneratedMessage {
+  factory UntrackPluginBoardStatusRequest({
+    $core.String? pluginId,
+    $core.String? workspaceRoot,
+    $core.String? sessionId,
+    $core.String? itemId,
+    $core.String? locale,
+  }) {
+    final result = UntrackPluginBoardStatusRequest._();
+    if (pluginId != null) result.pluginId = pluginId;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (sessionId != null) result.sessionId = sessionId;
+    if (itemId != null) result.itemId = itemId;
+    if (locale != null) result.locale = locale;
+    return result;
+  }
+
+  UntrackPluginBoardStatusRequest._();
+
+  factory UntrackPluginBoardStatusRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UntrackPluginBoardStatusRequest()..mergeFromBuffer(data, registry);
+  factory UntrackPluginBoardStatusRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UntrackPluginBoardStatusRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'UntrackPluginBoardStatusRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: UntrackPluginBoardStatusRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(2, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(3, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(4, _omitFieldNames ? '' : 'itemId')
+    ..aOS(5, _omitFieldNames ? '' : 'locale')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UntrackPluginBoardStatusRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UntrackPluginBoardStatusRequest copyWith(
+          void Function(UntrackPluginBoardStatusRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as UntrackPluginBoardStatusRequest))
+          as UntrackPluginBoardStatusRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UntrackPluginBoardStatusRequest() / UntrackPluginBoardStatusRequest.new instead')
+  static UntrackPluginBoardStatusRequest create() =>
+      UntrackPluginBoardStatusRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      UntrackPluginBoardStatusRequest._();
+  @$core.override
+  UntrackPluginBoardStatusRequest createEmptyInstance() =>
+      UntrackPluginBoardStatusRequest._();
+  @$core.pragma('dart2js:noInline')
+  static UntrackPluginBoardStatusRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<UntrackPluginBoardStatusRequest>(
+          UntrackPluginBoardStatusRequest.$_createMessage);
+  static UntrackPluginBoardStatusRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get pluginId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pluginId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get workspaceRoot => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set workspaceRoot($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWorkspaceRoot() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWorkspaceRoot() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get sessionId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set sessionId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSessionId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSessionId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get itemId => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set itemId($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasItemId() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearItemId() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get locale => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set locale($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasLocale() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearLocale() => $_clearField(5);
+}
+
+class UntrackPluginBoardStatusResponse extends $pb.GeneratedMessage {
+  factory UntrackPluginBoardStatusResponse({
+    $core.bool? ok,
+    $core.Iterable<PluginBoardStatusItem>? items,
+    $core.String? errorReason,
+    $core.Iterable<$core.MapEntry<$core.String, $core.String>>? errorMetadata,
+  }) {
+    final result = UntrackPluginBoardStatusResponse._();
+    if (ok != null) result.ok = ok;
+    if (items != null) result.items.addAll(items);
+    if (errorReason != null) result.errorReason = errorReason;
+    if (errorMetadata != null) result.errorMetadata.addEntries(errorMetadata);
+    return result;
+  }
+
+  UntrackPluginBoardStatusResponse._();
+
+  factory UntrackPluginBoardStatusResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UntrackPluginBoardStatusResponse()..mergeFromBuffer(data, registry);
+  factory UntrackPluginBoardStatusResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      UntrackPluginBoardStatusResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'UntrackPluginBoardStatusResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: UntrackPluginBoardStatusResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'ok')
+    ..pPM<PluginBoardStatusItem>(2, _omitFieldNames ? '' : 'items',
+        subBuilder: PluginBoardStatusItem.$_createMessage)
+    ..aOS(3, _omitFieldNames ? '' : 'errorReason')
+    ..m<$core.String, $core.String>(4, _omitFieldNames ? '' : 'errorMetadata',
+        entryClassName: 'UntrackPluginBoardStatusResponse.ErrorMetadataEntry',
+        keyFieldType: $pb.PbFieldType.OS,
+        valueFieldType: $pb.PbFieldType.OS,
+        packageName: const $pb.PackageName('verdor.core.v1'))
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UntrackPluginBoardStatusResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UntrackPluginBoardStatusResponse copyWith(
+          void Function(UntrackPluginBoardStatusResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as UntrackPluginBoardStatusResponse))
+          as UntrackPluginBoardStatusResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use UntrackPluginBoardStatusResponse() / UntrackPluginBoardStatusResponse.new instead')
+  static UntrackPluginBoardStatusResponse create() =>
+      UntrackPluginBoardStatusResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      UntrackPluginBoardStatusResponse._();
+  @$core.override
+  UntrackPluginBoardStatusResponse createEmptyInstance() =>
+      UntrackPluginBoardStatusResponse._();
+  @$core.pragma('dart2js:noInline')
+  static UntrackPluginBoardStatusResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<UntrackPluginBoardStatusResponse>(
+          UntrackPluginBoardStatusResponse.$_createMessage);
+  static UntrackPluginBoardStatusResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get ok => $_getBF(0);
+  @$pb.TagNumber(1)
+  set ok($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOk() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOk() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<PluginBoardStatusItem> get items => $_getList(1);
+
+  @$pb.TagNumber(3)
+  $core.String get errorReason => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set errorReason($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasErrorReason() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearErrorReason() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $pb.PbMap<$core.String, $core.String> get errorMetadata => $_getMap(3);
 }
 
 class ImportedPluginOrigin extends $pb.GeneratedMessage {
@@ -10915,11 +12198,17 @@ class PluginSecretKeyStatus extends $pb.GeneratedMessage {
     $core.String? key,
     $core.bool? configured,
     $fixnum.Int64? updatedUnixMs,
+    $core.String? authMethod,
+    $core.String? accountLogin,
+    $core.String? accountHost,
   }) {
     final result = PluginSecretKeyStatus._();
     if (key != null) result.key = key;
     if (configured != null) result.configured = configured;
     if (updatedUnixMs != null) result.updatedUnixMs = updatedUnixMs;
+    if (authMethod != null) result.authMethod = authMethod;
+    if (accountLogin != null) result.accountLogin = accountLogin;
+    if (accountHost != null) result.accountHost = accountHost;
     return result;
   }
 
@@ -10939,6 +12228,9 @@ class PluginSecretKeyStatus extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'key')
     ..aOB(2, _omitFieldNames ? '' : 'configured')
     ..aInt64(3, _omitFieldNames ? '' : 'updatedUnixMs')
+    ..aOS(4, _omitFieldNames ? '' : 'authMethod')
+    ..aOS(5, _omitFieldNames ? '' : 'accountLogin')
+    ..aOS(6, _omitFieldNames ? '' : 'accountHost')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -10991,6 +12283,33 @@ class PluginSecretKeyStatus extends $pb.GeneratedMessage {
   $core.bool hasUpdatedUnixMs() => $_has(2);
   @$pb.TagNumber(3)
   void clearUpdatedUnixMs() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get authMethod => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set authMethod($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAuthMethod() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAuthMethod() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get accountLogin => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set accountLogin($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasAccountLogin() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearAccountLogin() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get accountHost => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set accountHost($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasAccountHost() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearAccountHost() => $_clearField(6);
 }
 
 class GetPluginSecretStatusResponse extends $pb.GeneratedMessage {

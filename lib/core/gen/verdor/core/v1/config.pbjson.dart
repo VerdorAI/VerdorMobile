@@ -434,6 +434,19 @@ final $typed_data.Uint8List computerAllowedAppsDescriptor =
     $convert.base64Decode(
         'ChNDb21wdXRlckFsbG93ZWRBcHBzEhcKB2FwcF9pZHMYASADKAlSBmFwcElkcw==');
 
+@$core.Deprecated('Use directAdvertiseAddrsDescriptor instead')
+const DirectAdvertiseAddrs$json = {
+  '1': 'DirectAdvertiseAddrs',
+  '2': [
+    {'1': 'addrs', '3': 1, '4': 3, '5': 9, '10': 'addrs'},
+  ],
+};
+
+/// Descriptor for `DirectAdvertiseAddrs`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List directAdvertiseAddrsDescriptor =
+    $convert.base64Decode(
+        'ChREaXJlY3RBZHZlcnRpc2VBZGRycxIUCgVhZGRycxgBIAMoCVIFYWRkcnM=');
+
 @$core.Deprecated('Use getConfigSummaryRequestDescriptor instead')
 const GetConfigSummaryRequest$json = {
   '1': 'GetConfigSummaryRequest',
@@ -696,6 +709,48 @@ const GetConfigSummaryResponse$json = {
       '5': 8,
       '10': 'archivePreviewSupported'
     },
+    {
+      '1': 'direct_auto_enabled',
+      '3': 41,
+      '4': 1,
+      '5': 8,
+      '10': 'directAutoEnabled'
+    },
+    {
+      '1': 'direct_allow_public_wan',
+      '3': 42,
+      '4': 1,
+      '5': 8,
+      '10': 'directAllowPublicWan'
+    },
+    {
+      '1': 'direct_advertise_endpoints_to_hub',
+      '3': 43,
+      '4': 1,
+      '5': 8,
+      '10': 'directAdvertiseEndpointsToHub'
+    },
+    {
+      '1': 'direct_lan_beacon_enabled',
+      '3': 44,
+      '4': 1,
+      '5': 8,
+      '10': 'directLanBeaconEnabled'
+    },
+    {
+      '1': 'direct_advertise_addrs',
+      '3': 45,
+      '4': 3,
+      '5': 9,
+      '10': 'directAdvertiseAddrs'
+    },
+    {
+      '1': 'direct_effective_listen_addr',
+      '3': 46,
+      '4': 1,
+      '5': 9,
+      '10': 'directEffectiveListenAddr'
+    },
   ],
   '8': [
     {'1': '_browser_use_enabled'},
@@ -753,11 +808,18 @@ final $typed_data.Uint8List getConfigSummaryResponseDescriptor = $convert.base64
     '9uY3VycmVudF9ydW5zGCUgASgNSAdSG2F1dG9tYXRpb25NYXhDb25jdXJyZW50UnVuc4gBARIW'
     'CgZsb2NhbGUYJiABKAlSBmxvY2FsZRJFCh9hcmNoaXZlX3NuYXBzaG90X3JldGVudGlvbl9kYX'
     'lzGCcgASgNUhxhcmNoaXZlU25hcHNob3RSZXRlbnRpb25EYXlzEjoKGWFyY2hpdmVfcHJldmll'
-    'd19zdXBwb3J0ZWQYKCABKAhSF2FyY2hpdmVQcmV2aWV3U3VwcG9ydGVkQhYKFF9icm93c2VyX3'
-    'VzZV9lbmFibGVkQhkKF19lbmFibGVfZnVsbF9jZHBfYWNjZXNzQhcKFV9jb21wdXRlcl91c2Vf'
-    'ZW5hYmxlZEIeChxfY29tcHV0ZXJfdXNlX2ltYWdlc19lbmFibGVkQhUKE19hdXRvbWF0aW9uX2'
-    'VuYWJsZWRCHQobX2F1dG9tYXRpb25fd2ViaG9va19lbmFibGVkQiEKH19hdXRvbWF0aW9uX3dl'
-    'Ymhvb2tfbGlzdGVuX2FkZHJCIQofX2F1dG9tYXRpb25fbWF4X2NvbmN1cnJlbnRfcnVucw==');
+    'd19zdXBwb3J0ZWQYKCABKAhSF2FyY2hpdmVQcmV2aWV3U3VwcG9ydGVkEi4KE2RpcmVjdF9hdX'
+    'RvX2VuYWJsZWQYKSABKAhSEWRpcmVjdEF1dG9FbmFibGVkEjUKF2RpcmVjdF9hbGxvd19wdWJs'
+    'aWNfd2FuGCogASgIUhRkaXJlY3RBbGxvd1B1YmxpY1dhbhJICiFkaXJlY3RfYWR2ZXJ0aXNlX2'
+    'VuZHBvaW50c190b19odWIYKyABKAhSHWRpcmVjdEFkdmVydGlzZUVuZHBvaW50c1RvSHViEjkK'
+    'GWRpcmVjdF9sYW5fYmVhY29uX2VuYWJsZWQYLCABKAhSFmRpcmVjdExhbkJlYWNvbkVuYWJsZW'
+    'QSNAoWZGlyZWN0X2FkdmVydGlzZV9hZGRycxgtIAMoCVIUZGlyZWN0QWR2ZXJ0aXNlQWRkcnMS'
+    'PwocZGlyZWN0X2VmZmVjdGl2ZV9saXN0ZW5fYWRkchguIAEoCVIZZGlyZWN0RWZmZWN0aXZlTG'
+    'lzdGVuQWRkckIWChRfYnJvd3Nlcl91c2VfZW5hYmxlZEIZChdfZW5hYmxlX2Z1bGxfY2RwX2Fj'
+    'Y2Vzc0IXChVfY29tcHV0ZXJfdXNlX2VuYWJsZWRCHgocX2NvbXB1dGVyX3VzZV9pbWFnZXNfZW'
+    '5hYmxlZEIVChNfYXV0b21hdGlvbl9lbmFibGVkQh0KG19hdXRvbWF0aW9uX3dlYmhvb2tfZW5h'
+    'YmxlZEIhCh9fYXV0b21hdGlvbl93ZWJob29rX2xpc3Rlbl9hZGRyQiEKH19hdXRvbWF0aW9uX2'
+    '1heF9jb25jdXJyZW50X3J1bnM=');
 
 @$core.Deprecated('Use updateSettingsRequestDescriptor instead')
 const UpdateSettingsRequest$json = {
@@ -1012,6 +1074,50 @@ const UpdateSettingsRequest$json = {
       '10': 'archiveSnapshotRetentionDays',
       '17': true
     },
+    {
+      '1': 'direct_auto_enabled',
+      '3': 29,
+      '4': 1,
+      '5': 8,
+      '9': 25,
+      '10': 'directAutoEnabled',
+      '17': true
+    },
+    {
+      '1': 'direct_allow_public_wan',
+      '3': 30,
+      '4': 1,
+      '5': 8,
+      '9': 26,
+      '10': 'directAllowPublicWan',
+      '17': true
+    },
+    {
+      '1': 'direct_advertise_endpoints_to_hub',
+      '3': 31,
+      '4': 1,
+      '5': 8,
+      '9': 27,
+      '10': 'directAdvertiseEndpointsToHub',
+      '17': true
+    },
+    {
+      '1': 'direct_lan_beacon_enabled',
+      '3': 32,
+      '4': 1,
+      '5': 8,
+      '9': 28,
+      '10': 'directLanBeaconEnabled',
+      '17': true
+    },
+    {
+      '1': 'direct_advertise_addrs',
+      '3': 33,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.DirectAdvertiseAddrs',
+      '10': 'directAdvertiseAddrs'
+    },
   ],
   '8': [
     {'1': '_default_provider'},
@@ -1039,6 +1145,10 @@ const UpdateSettingsRequest$json = {
     {'1': '_automation_max_concurrent_runs'},
     {'1': '_locale'},
     {'1': '_archive_snapshot_retention_days'},
+    {'1': '_direct_auto_enabled'},
+    {'1': '_direct_allow_public_wan'},
+    {'1': '_direct_advertise_endpoints_to_hub'},
+    {'1': '_direct_lan_beacon_enabled'},
   ],
 };
 
@@ -1074,19 +1184,27 @@ final $typed_data.Uint8List updateSettingsRequestDescriptor = $convert.base64Dec
     'F0aW9uV2ViaG9va0xpc3RlbkFkZHKIAQESSAoeYXV0b21hdGlvbl9tYXhfY29uY3VycmVudF9y'
     'dW5zGBogASgNSBZSG2F1dG9tYXRpb25NYXhDb25jdXJyZW50UnVuc4gBARIbCgZsb2NhbGUYGy'
     'ABKAlIF1IGbG9jYWxliAEBEkoKH2FyY2hpdmVfc25hcHNob3RfcmV0ZW50aW9uX2RheXMYHCAB'
-    'KA1IGFIcYXJjaGl2ZVNuYXBzaG90UmV0ZW50aW9uRGF5c4gBAUITChFfZGVmYXVsdF9wcm92aW'
-    'RlckIQCg5fZGVmYXVsdF9tb2RlbEIZChdfZGVmYXVsdF90aGlua2luZ19sZXZlbEIVChNfZGly'
-    'ZWN0X2xpc3Rlbl9hZGRyQhEKD19kaXJlY3RfZW5hYmxlZEIPCg1faHViX2VuZHBvaW50Qg4KDF'
-    '9zb2NrZXRfcGF0aEIRCg9fdXBkYXRlX2NoYW5uZWxCGwoZX21heF9yb2xsYmFja19jaGVja3Bv'
-    'aW50c0IhCh9fYWxsb3dfYnJvd3Nlcl9pbnRlcm5hbF9jb29raWVzQhkKF19hdXRvX2FyY2hpdm'
-    'VfaWRsZV9kYXlzQh4KHF9hcmNoaXZlZF93b3JrdHJlZV9tYXhfY291bnRCHQobX2FyY2hpdmVk'
-    'X3dvcmt0cmVlX3R0bF9kYXlzQhEKD19tZXJnZV9zdGVlcmluZ0ISChBfbWVyZ2VfZm9sbG93X3'
-    'VwQhYKFF9icm93c2VyX3VzZV9lbmFibGVkQhkKF19lbmFibGVfZnVsbF9jZHBfYWNjZXNzQhcK'
-    'FV9jb21wdXRlcl91c2VfZW5hYmxlZEIeChxfY29tcHV0ZXJfdXNlX2ltYWdlc19lbmFibGVkQh'
-    'UKE19hdXRvbWF0aW9uX2VuYWJsZWRCHQobX2F1dG9tYXRpb25fd2ViaG9va19lbmFibGVkQiEK'
-    'H19hdXRvbWF0aW9uX3dlYmhvb2tfbGlzdGVuX2FkZHJCIQofX2F1dG9tYXRpb25fbWF4X2Nvbm'
-    'N1cnJlbnRfcnVuc0IJCgdfbG9jYWxlQiIKIF9hcmNoaXZlX3NuYXBzaG90X3JldGVudGlvbl9k'
-    'YXlz');
+    'KA1IGFIcYXJjaGl2ZVNuYXBzaG90UmV0ZW50aW9uRGF5c4gBARIzChNkaXJlY3RfYXV0b19lbm'
+    'FibGVkGB0gASgISBlSEWRpcmVjdEF1dG9FbmFibGVkiAEBEjoKF2RpcmVjdF9hbGxvd19wdWJs'
+    'aWNfd2FuGB4gASgISBpSFGRpcmVjdEFsbG93UHVibGljV2FuiAEBEk0KIWRpcmVjdF9hZHZlcn'
+    'Rpc2VfZW5kcG9pbnRzX3RvX2h1YhgfIAEoCEgbUh1kaXJlY3RBZHZlcnRpc2VFbmRwb2ludHNU'
+    'b0h1YogBARI+ChlkaXJlY3RfbGFuX2JlYWNvbl9lbmFibGVkGCAgASgISBxSFmRpcmVjdExhbk'
+    'JlYWNvbkVuYWJsZWSIAQESWgoWZGlyZWN0X2FkdmVydGlzZV9hZGRycxghIAEoCzIkLnZlcmRv'
+    'ci5jb3JlLnYxLkRpcmVjdEFkdmVydGlzZUFkZHJzUhRkaXJlY3RBZHZlcnRpc2VBZGRyc0ITCh'
+    'FfZGVmYXVsdF9wcm92aWRlckIQCg5fZGVmYXVsdF9tb2RlbEIZChdfZGVmYXVsdF90aGlua2lu'
+    'Z19sZXZlbEIVChNfZGlyZWN0X2xpc3Rlbl9hZGRyQhEKD19kaXJlY3RfZW5hYmxlZEIPCg1faH'
+    'ViX2VuZHBvaW50Qg4KDF9zb2NrZXRfcGF0aEIRCg9fdXBkYXRlX2NoYW5uZWxCGwoZX21heF9y'
+    'b2xsYmFja19jaGVja3BvaW50c0IhCh9fYWxsb3dfYnJvd3Nlcl9pbnRlcm5hbF9jb29raWVzQh'
+    'kKF19hdXRvX2FyY2hpdmVfaWRsZV9kYXlzQh4KHF9hcmNoaXZlZF93b3JrdHJlZV9tYXhfY291'
+    'bnRCHQobX2FyY2hpdmVkX3dvcmt0cmVlX3R0bF9kYXlzQhEKD19tZXJnZV9zdGVlcmluZ0ISCh'
+    'BfbWVyZ2VfZm9sbG93X3VwQhYKFF9icm93c2VyX3VzZV9lbmFibGVkQhkKF19lbmFibGVfZnVs'
+    'bF9jZHBfYWNjZXNzQhcKFV9jb21wdXRlcl91c2VfZW5hYmxlZEIeChxfY29tcHV0ZXJfdXNlX2'
+    'ltYWdlc19lbmFibGVkQhUKE19hdXRvbWF0aW9uX2VuYWJsZWRCHQobX2F1dG9tYXRpb25fd2Vi'
+    'aG9va19lbmFibGVkQiEKH19hdXRvbWF0aW9uX3dlYmhvb2tfbGlzdGVuX2FkZHJCIQofX2F1dG'
+    '9tYXRpb25fbWF4X2NvbmN1cnJlbnRfcnVuc0IJCgdfbG9jYWxlQiIKIF9hcmNoaXZlX3NuYXBz'
+    'aG90X3JldGVudGlvbl9kYXlzQhYKFF9kaXJlY3RfYXV0b19lbmFibGVkQhoKGF9kaXJlY3RfYW'
+    'xsb3dfcHVibGljX3dhbkIkCiJfZGlyZWN0X2FkdmVydGlzZV9lbmRwb2ludHNfdG9faHViQhwK'
+    'Gl9kaXJlY3RfbGFuX2JlYWNvbl9lbmFibGVk');
 
 @$core.Deprecated('Use updateSettingsResponseDescriptor instead')
 const UpdateSettingsResponse$json = {

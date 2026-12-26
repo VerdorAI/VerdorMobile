@@ -276,6 +276,15 @@ const NoticeFrame$json = {
       '9': 0,
       '10': 'artifactChanged'
     },
+    {
+      '1': 'direct_endpoints_changed',
+      '3': 36,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.DirectEndpointsChangedNotice',
+      '9': 0,
+      '10': 'directEndpointsChanged'
+    },
   ],
   '8': [
     {'1': 'payload'},
@@ -326,7 +335,9 @@ final $typed_data.Uint8List noticeFrameDescriptor = $convert.base64Decode(
     'ROb3RpY2VIAFIXc2Vzc2lvblJpZ2h0U2lkZUNoYW5nZWQSWAoSYXV0b21hdGlvbl9jaGFuZ2Vk'
     'GCIgASgLMicudmVyZG9yLmNvcmUudjEuQXV0b21hdGlvbkNoYW5nZWROb3RpY2VIAFIRYXV0b2'
     '1hdGlvbkNoYW5nZWQSUgoQYXJ0aWZhY3RfY2hhbmdlZBgjIAEoCzIlLnZlcmRvci5jb3JlLnYx'
-    'LkFydGlmYWN0Q2hhbmdlZE5vdGljZUgAUg9hcnRpZmFjdENoYW5nZWRCCQoHcGF5bG9hZA==');
+    'LkFydGlmYWN0Q2hhbmdlZE5vdGljZUgAUg9hcnRpZmFjdENoYW5nZWQSaAoYZGlyZWN0X2VuZH'
+    'BvaW50c19jaGFuZ2VkGCQgASgLMiwudmVyZG9yLmNvcmUudjEuRGlyZWN0RW5kcG9pbnRzQ2hh'
+    'bmdlZE5vdGljZUgAUhZkaXJlY3RFbmRwb2ludHNDaGFuZ2VkQgkKB3BheWxvYWQ=');
 
 @$core.Deprecated('Use configChangedNoticeDescriptor instead')
 const ConfigChangedNotice$json = {
@@ -769,6 +780,22 @@ const PluginUiEffectNotice$json = {
     {'1': 'focus_item_id', '3': 8, '4': 1, '5': 9, '10': 'focusItemId'},
     {'1': 'toast_message', '3': 9, '4': 1, '5': 9, '10': 'toastMessage'},
     {'1': 'toast_level', '3': 10, '4': 1, '5': 9, '10': 'toastLevel'},
+    {
+      '1': 'navigate_target',
+      '3': 11,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginUiNavigateTarget',
+      '10': 'navigateTarget'
+    },
+    {
+      '1': 'refresh_board_status',
+      '3': 12,
+      '4': 1,
+      '5': 8,
+      '10': 'refreshBoardStatus'
+    },
+    {'1': 'session_id', '3': 13, '4': 1, '5': 9, '10': 'sessionId'},
   ],
 };
 
@@ -780,7 +807,10 @@ final $typed_data.Uint8List pluginUiEffectNoticeDescriptor = $convert.base64Deco
     'VuU2hlZXQSHwoLY2xvc2Vfc2hlZXQYBiABKAhSCmNsb3NlU2hlZXQSIQoMcmVmcmVzaF92aWV3'
     'GAcgASgIUgtyZWZyZXNoVmlldxIiCg1mb2N1c19pdGVtX2lkGAggASgJUgtmb2N1c0l0ZW1JZB'
     'IjCg10b2FzdF9tZXNzYWdlGAkgASgJUgx0b2FzdE1lc3NhZ2USHwoLdG9hc3RfbGV2ZWwYCiAB'
-    'KAlSCnRvYXN0TGV2ZWw=');
+    'KAlSCnRvYXN0TGV2ZWwSTwoPbmF2aWdhdGVfdGFyZ2V0GAsgASgLMiYudmVyZG9yLmNvcmUudj'
+    'EuUGx1Z2luVWlOYXZpZ2F0ZVRhcmdldFIObmF2aWdhdGVUYXJnZXQSMAoUcmVmcmVzaF9ib2Fy'
+    'ZF9zdGF0dXMYDCABKAhSEnJlZnJlc2hCb2FyZFN0YXR1cxIdCgpzZXNzaW9uX2lkGA0gASgJUg'
+    'lzZXNzaW9uSWQ=');
 
 @$core.Deprecated('Use pluginViewPatchedNoticeDescriptor instead')
 const PluginViewPatchedNotice$json = {
@@ -1060,3 +1090,27 @@ final $typed_data.Uint8List artifactChangedNoticeDescriptor = $convert.base64Dec
     'c3Npb25JZBIWCgZhY3Rpb24YBCABKAlSBmFjdGlvbhIbCgl0eXBlX25hbWUYBSABKAlSCHR5cG'
     'VOYW1lEhQKBXRpdGxlGAYgASgJUgV0aXRsZRIhCgxoZWFkX3ZlcnNpb24YByABKARSC2hlYWRW'
     'ZXJzaW9uEiEKDHNlZW5fdmVyc2lvbhgIIAEoBFILc2VlblZlcnNpb24=');
+
+@$core.Deprecated('Use directEndpointsChangedNoticeDescriptor instead')
+const DirectEndpointsChangedNotice$json = {
+  '1': 'DirectEndpointsChangedNotice',
+  '2': [
+    {
+      '1': 'direct_endpoints',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.DirectEndpointInfo',
+      '10': 'directEndpoints'
+    },
+    {'1': 'cert_sha256', '3': 2, '4': 1, '5': 9, '10': 'certSha256'},
+    {'1': 'updated_unix_ms', '3': 3, '4': 1, '5': 3, '10': 'updatedUnixMs'},
+  ],
+};
+
+/// Descriptor for `DirectEndpointsChangedNotice`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List directEndpointsChangedNoticeDescriptor = $convert.base64Decode(
+    'ChxEaXJlY3RFbmRwb2ludHNDaGFuZ2VkTm90aWNlEk0KEGRpcmVjdF9lbmRwb2ludHMYASADKA'
+    'syIi52ZXJkb3IuY29yZS52MS5EaXJlY3RFbmRwb2ludEluZm9SD2RpcmVjdEVuZHBvaW50cxIf'
+    'CgtjZXJ0X3NoYTI1NhgCIAEoCVIKY2VydFNoYTI1NhImCg91cGRhdGVkX3VuaXhfbXMYAyABKA'
+    'NSDXVwZGF0ZWRVbml4TXM=');

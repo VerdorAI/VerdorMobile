@@ -823,6 +823,20 @@ const ListMyNodesRequest$json = {
 final $typed_data.Uint8List listMyNodesRequestDescriptor =
     $convert.base64Decode('ChJMaXN0TXlOb2Rlc1JlcXVlc3Q=');
 
+@$core.Deprecated('Use directEndpointHintDescriptor instead')
+const DirectEndpointHint$json = {
+  '1': 'DirectEndpointHint',
+  '2': [
+    {'1': 'kind', '3': 1, '4': 1, '5': 9, '10': 'kind'},
+    {'1': 'addr', '3': 2, '4': 1, '5': 9, '10': 'addr'},
+  ],
+};
+
+/// Descriptor for `DirectEndpointHint`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List directEndpointHintDescriptor = $convert.base64Decode(
+    'ChJEaXJlY3RFbmRwb2ludEhpbnQSEgoEa2luZBgBIAEoCVIEa2luZBISCgRhZGRyGAIgASgJUg'
+    'RhZGRy');
+
 @$core.Deprecated('Use nodeInfoDescriptor instead')
 const NodeInfo$json = {
   '1': 'NodeInfo',
@@ -847,6 +861,23 @@ const NodeInfo$json = {
     {'1': 'online', '3': 6, '4': 1, '5': 8, '10': 'online'},
     {'1': 'last_seen_unix_ms', '3': 7, '4': 1, '5': 3, '10': 'lastSeenUnixMs'},
     {'1': 'relay_token_id', '3': 8, '4': 1, '5': 9, '10': 'relayTokenId'},
+    {
+      '1': 'direct_endpoints',
+      '3': 9,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.hub.v1.DirectEndpointHint',
+      '10': 'directEndpoints'
+    },
+    {
+      '1': 'direct_cert_sha256',
+      '3': 10,
+      '4': 1,
+      '5': 9,
+      '10': 'directCertSha256'
+    },
+    {'1': 'direct_meta_ts_ms', '3': 11, '4': 1, '5': 3, '10': 'directMetaTsMs'},
+    {'1': 'direct_meta_sig', '3': 12, '4': 1, '5': 12, '10': 'directMetaSig'},
   ],
 };
 
@@ -857,7 +888,11 @@ final $typed_data.Uint8List nodeInfoDescriptor = $convert.base64Decode(
     'dWJrZXkYBCABKAxSEmRhZW1vblN0YXRpY1B1YmtleRItChJwdWJrZXlfZmluZ2VycHJpbnQYBS'
     'ABKAlSEXB1YmtleUZpbmdlcnByaW50EhYKBm9ubGluZRgGIAEoCFIGb25saW5lEikKEWxhc3Rf'
     'c2Vlbl91bml4X21zGAcgASgDUg5sYXN0U2VlblVuaXhNcxIkCg5yZWxheV90b2tlbl9pZBgIIA'
-    'EoCVIMcmVsYXlUb2tlbklk');
+    'EoCVIMcmVsYXlUb2tlbklkEkwKEGRpcmVjdF9lbmRwb2ludHMYCSADKAsyIS52ZXJkb3IuaHVi'
+    'LnYxLkRpcmVjdEVuZHBvaW50SGludFIPZGlyZWN0RW5kcG9pbnRzEiwKEmRpcmVjdF9jZXJ0X3'
+    'NoYTI1NhgKIAEoCVIQZGlyZWN0Q2VydFNoYTI1NhIpChFkaXJlY3RfbWV0YV90c19tcxgLIAEo'
+    'A1IOZGlyZWN0TWV0YVRzTXMSJgoPZGlyZWN0X21ldGFfc2lnGAwgASgMUg1kaXJlY3RNZXRhU2'
+    'ln');
 
 @$core.Deprecated('Use listMyNodesResponseDescriptor instead')
 const ListMyNodesResponse$json = {
