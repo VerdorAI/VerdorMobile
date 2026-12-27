@@ -17,7 +17,8 @@ lib/ui/
 ├── overlays/
 │   ├── headless_popover.dart       # HeadlessPopoverShell、HeadlessMenuAction、showHeadlessPopover、showAdaptiveContextMenu
 │   ├── appearance_pickers.dart     # MobileThemePickerGrid、MobilePalettePickerGrid、MobileAppearanceQuickPanel、showAppearanceQuickPopover
-│   └── in_app_live_capsule.dart    # InAppLiveCapsule（系统实况窗不可用时的常驻暗底顶部降级胶囊）
+│   ├── in_app_live_capsule.dart    # InAppLiveCapsule（系统实况窗不可用时的常驻暗底顶部降级胶囊）
+│   └── plugin_overlay_host.dart    # PluginOverlayHost（前景安全区可拖拽贴边弹簧浮标，避让键盘与 DockedRimTray，多插件长按轮换，纯回调上报）
 ├── shell/
 │   ├── tri_pane_gesture_shell.dart # TriPaneGestureShell、TriPanePosition、TriPaneLayoutMath（三栏水平手势 + 宽屏折痕避让）
 │   ├── adaptive_shell.dart         # AdaptiveShellStyle、resolveDefaultShellStyle、AdaptiveSwitch（唯一引入 cupertino_ui 的 UI 文件）
@@ -34,6 +35,7 @@ lib/ui/
 | 调整无头浮层磨砂外壳、遮罩或上下文菜单样式 | `overlays/headless_popover.dart` | 单层 `HeadlessPopoverShell`，经 `VerdorThemeScope.maybeOf` 实时响应主题切换 |
 | 修改主题/配色缩略图选择卡或底栏长按外观浮层 | `overlays/appearance_pickers.dart` | `MobileThemePickerGrid`（跟随系统对角斜切）、`MobilePalettePickerGrid`、`showAppearanceQuickPopover` |
 | 调整应用内实况降级胶囊样式 | `overlays/in_app_live_capsule.dart` | 固定采样当前配色暗态令牌（`Brightness.dark`），杜绝浅色模式下黑底浓墨字冲突 |
+| 修改前景安全区插件悬浮贴边浮标 | `overlays/plugin_overlay_host.dart` | 纯 `widgets.dart` 贴边弹簧吸附、避让软键盘与 `DockedRimTray`，退后台停帧零刷新 |
 | 调整三栏手势物理参数、右翼全屏行为或宽屏折痕布局 | `shell/tri_pane_gesture_shell.dart` | `TriPaneLayoutMath` 确定性纯函数与 `TriPaneGestureShell` |
 | 修改平台自适应开关或壳层判定策略 | `shell/adaptive_shell.dart` | iOS/macOS 走 `CupertinoSwitch`，HarmonyOS/Android 走纯 `widgets.dart` 胶囊开关 |
 | 修改 Markdown、过程轨、顶沿托盘、Diff、终端或趋势图 | `./renderers/INITDEEP.md` | 详见下层渲染器知识索引 |

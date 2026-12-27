@@ -367,6 +367,26 @@ class PluginServiceClient extends $grpc.Client {
         options: options);
   }
 
+  /// ReadPluginAssetChunk streams static assets under a plugin's sandboxed ui/ root (or read-only
+  /// external allowlist) in <= 1 MiB unary chunks up to 64 MiB with SHA-256 and ETag negotiation (design/0091).
+  $grpc.ResponseFuture<$0.ReadPluginAssetChunkResponse> readPluginAssetChunk(
+    $0.ReadPluginAssetChunkRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$readPluginAssetChunk, request, options: options);
+  }
+
+  /// ReportPluginWindowState reports redacted metadata of open plugin-owned independent windows
+  /// from a client host back to VerdorDaemon for host.window@v1 ListPluginWindows (design/0091).
+  $grpc.ResponseFuture<$0.ReportPluginWindowStateResponse>
+      reportPluginWindowState(
+    $0.ReportPluginWindowStateRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$reportPluginWindowState, request,
+        options: options);
+  }
+
   // method descriptors
 
   static final _$previewLink =
@@ -562,6 +582,17 @@ class PluginServiceClient extends $grpc.Client {
       '/verdor.core.v1.PluginService/SetExternalCapabilityDecision',
       ($0.SetExternalCapabilityDecisionRequest value) => value.writeToBuffer(),
       $0.SetExternalCapabilityDecisionResponse.fromBuffer);
+  static final _$readPluginAssetChunk = $grpc.ClientMethod<
+          $0.ReadPluginAssetChunkRequest, $0.ReadPluginAssetChunkResponse>(
+      '/verdor.core.v1.PluginService/ReadPluginAssetChunk',
+      ($0.ReadPluginAssetChunkRequest value) => value.writeToBuffer(),
+      $0.ReadPluginAssetChunkResponse.fromBuffer);
+  static final _$reportPluginWindowState = $grpc.ClientMethod<
+          $0.ReportPluginWindowStateRequest,
+          $0.ReportPluginWindowStateResponse>(
+      '/verdor.core.v1.PluginService/ReportPluginWindowState',
+      ($0.ReportPluginWindowStateRequest value) => value.writeToBuffer(),
+      $0.ReportPluginWindowStateResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('verdor.core.v1.PluginService')
@@ -906,6 +937,24 @@ abstract class PluginServiceBase extends $grpc.Service {
             $0.SetExternalCapabilityDecisionRequest.fromBuffer(value),
         ($0.SetExternalCapabilityDecisionResponse value) =>
             value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ReadPluginAssetChunkRequest,
+            $0.ReadPluginAssetChunkResponse>(
+        'ReadPluginAssetChunk',
+        readPluginAssetChunk_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ReadPluginAssetChunkRequest.fromBuffer(value),
+        ($0.ReadPluginAssetChunkResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ReportPluginWindowStateRequest,
+            $0.ReportPluginWindowStateResponse>(
+        'ReportPluginWindowState',
+        reportPluginWindowState_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.ReportPluginWindowStateRequest.fromBuffer(value),
+        ($0.ReportPluginWindowStateResponse value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.PreviewLinkResponse> previewLink_Pre($grpc.ServiceCall $call,
@@ -1246,4 +1295,22 @@ abstract class PluginServiceBase extends $grpc.Service {
   $async.Future<$0.SetExternalCapabilityDecisionResponse>
       setExternalCapabilityDecision($grpc.ServiceCall call,
           $0.SetExternalCapabilityDecisionRequest request);
+
+  $async.Future<$0.ReadPluginAssetChunkResponse> readPluginAssetChunk_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ReadPluginAssetChunkRequest> $request) async {
+    return readPluginAssetChunk($call, await $request);
+  }
+
+  $async.Future<$0.ReadPluginAssetChunkResponse> readPluginAssetChunk(
+      $grpc.ServiceCall call, $0.ReadPluginAssetChunkRequest request);
+
+  $async.Future<$0.ReportPluginWindowStateResponse> reportPluginWindowState_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.ReportPluginWindowStateRequest> $request) async {
+    return reportPluginWindowState($call, await $request);
+  }
+
+  $async.Future<$0.ReportPluginWindowStateResponse> reportPluginWindowState(
+      $grpc.ServiceCall call, $0.ReportPluginWindowStateRequest request);
 }

@@ -832,6 +832,14 @@ const PluginInfo$json = {
       '6': '.verdor.core.v1.PluginEnabledMode',
       '10': 'enabledMode'
     },
+    {
+      '1': 'windows',
+      '3': 42,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginWindowBlueprintInfo',
+      '10': 'windows'
+    },
   ],
 };
 
@@ -872,7 +880,9 @@ final $typed_data.Uint8List pluginInfoDescriptor = $convert.base64Decode(
     'X3NoYTI1NhglIAEoCVIMc291cmNlU2hhMjU2EigKEGhhc19uYXRpdmVfaG9va3MYJiABKAhSDm'
     'hhc05hdGl2ZUhvb2tzEiMKDXJlbGVhc2Vfc3RhZ2UYJyABKAlSDHJlbGVhc2VTdGFnZRInCg9k'
     'ZWZhdWx0X2VuYWJsZWQYKCABKAhSDmRlZmF1bHRFbmFibGVkEkQKDGVuYWJsZWRfbW9kZRgpIA'
-    'EoDjIhLnZlcmRvci5jb3JlLnYxLlBsdWdpbkVuYWJsZWRNb2RlUgtlbmFibGVkTW9kZQ==');
+    'EoDjIhLnZlcmRvci5jb3JlLnYxLlBsdWdpbkVuYWJsZWRNb2RlUgtlbmFibGVkTW9kZRJDCgd3'
+    'aW5kb3dzGCogAygLMikudmVyZG9yLmNvcmUudjEuUGx1Z2luV2luZG93Qmx1ZXByaW50SW5mb1'
+    'IHd2luZG93cw==');
 
 @$core.Deprecated('Use listPluginsRequestDescriptor instead')
 const ListPluginsRequest$json = {
@@ -1128,6 +1138,14 @@ const PluginViewDocument$json = {
       '5': 8,
       '10': 'revalidatingHint'
     },
+    {
+      '1': 'window_summary',
+      '3': 12,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginWindowSummary',
+      '10': 'windowSummary'
+    },
   ],
 };
 
@@ -1140,7 +1158,9 @@ final $typed_data.Uint8List pluginViewDocumentDescriptor = $convert.base64Decode
     'aW5WaWV3Tm9kZVIEcm9vdBJFCg5mb290ZXJfYWN0aW9ucxgIIAMoCzIeLnZlcmRvci5jb3JlLn'
     'YxLlBsdWdpblZpZXdOb2RlUg1mb290ZXJBY3Rpb25zEh8KC2Nocm9tZV9tb2RlGAkgASgJUgpj'
     'aHJvbWVNb2RlEiQKDnN0YWxlX2FmdGVyX21zGAogASgNUgxzdGFsZUFmdGVyTXMSKwoRcmV2YW'
-    'xpZGF0aW5nX2hpbnQYCyABKAhSEHJldmFsaWRhdGluZ0hpbnQ=');
+    'xpZGF0aW5nX2hpbnQYCyABKAhSEHJldmFsaWRhdGluZ0hpbnQSSgoOd2luZG93X3N1bW1hcnkY'
+    'DCABKAsyIy52ZXJkb3IuY29yZS52MS5QbHVnaW5XaW5kb3dTdW1tYXJ5Ug13aW5kb3dTdW1tYX'
+    'J5');
 
 @$core.Deprecated('Use pluginViewPatchDescriptor instead')
 const PluginViewPatch$json = {
@@ -3793,3 +3813,262 @@ final $typed_data.Uint8List setExternalCapabilityDecisionResponseDescriptor =
         'ABKAlSCW9yaWdpbktleRIlCg5hcHByb3ZhbF9zdGF0ZRgCIAEoCVINYXBwcm92YWxTdGF0ZRIa'
         'CghhcHByb3ZlZBgDIAEoCFIIYXBwcm92ZWQSGAoHZW5hYmxlZBgEIAEoCFIHZW5hYmxlZBIhCg'
         'xkZWNpc2lvbl9yZXYYBSABKARSC2RlY2lzaW9uUmV2');
+
+@$core.Deprecated('Use pluginWindowPopoverInfoDescriptor instead')
+const PluginWindowPopoverInfo$json = {
+  '1': 'PluginWindowPopoverInfo',
+  '2': [
+    {'1': 'enabled', '3': 1, '4': 1, '5': 8, '10': 'enabled'},
+    {'1': 'view_id', '3': 2, '4': 1, '5': 9, '10': 'viewId'},
+    {'1': 'max_width', '3': 3, '4': 1, '5': 13, '10': 'maxWidth'},
+    {'1': 'max_height', '3': 4, '4': 1, '5': 13, '10': 'maxHeight'},
+  ],
+};
+
+/// Descriptor for `PluginWindowPopoverInfo`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pluginWindowPopoverInfoDescriptor = $convert.base64Decode(
+    'ChdQbHVnaW5XaW5kb3dQb3BvdmVySW5mbxIYCgdlbmFibGVkGAEgASgIUgdlbmFibGVkEhcKB3'
+    'ZpZXdfaWQYAiABKAlSBnZpZXdJZBIbCgltYXhfd2lkdGgYAyABKA1SCG1heFdpZHRoEh0KCm1h'
+    'eF9oZWlnaHQYBCABKA1SCW1heEhlaWdodA==');
+
+@$core.Deprecated('Use pluginWindowPlatformInfoDescriptor instead')
+const PluginWindowPlatformInfo$json = {
+  '1': 'PluginWindowPlatformInfo',
+  '2': [
+    {'1': 'mode', '3': 1, '4': 1, '5': 9, '10': 'mode'},
+    {'1': 'view_id', '3': 2, '4': 1, '5': 9, '10': 'viewId'},
+    {'1': 'static_view_path', '3': 3, '4': 1, '5': 9, '10': 'staticViewPath'},
+    {'1': 'live_capsule_sync', '3': 4, '4': 1, '5': 8, '10': 'liveCapsuleSync'},
+  ],
+};
+
+/// Descriptor for `PluginWindowPlatformInfo`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pluginWindowPlatformInfoDescriptor = $convert.base64Decode(
+    'ChhQbHVnaW5XaW5kb3dQbGF0Zm9ybUluZm8SEgoEbW9kZRgBIAEoCVIEbW9kZRIXCgd2aWV3X2'
+    'lkGAIgASgJUgZ2aWV3SWQSKAoQc3RhdGljX3ZpZXdfcGF0aBgDIAEoCVIOc3RhdGljVmlld1Bh'
+    'dGgSKgoRbGl2ZV9jYXBzdWxlX3N5bmMYBCABKAhSD2xpdmVDYXBzdWxlU3luYw==');
+
+@$core.Deprecated('Use pluginWindowBlueprintInfoDescriptor instead')
+const PluginWindowBlueprintInfo$json = {
+  '1': 'PluginWindowBlueprintInfo',
+  '2': [
+    {'1': 'window_key', '3': 1, '4': 1, '5': 9, '10': 'windowKey'},
+    {'1': 'preset', '3': 2, '4': 1, '5': 9, '10': 'preset'},
+    {'1': 'title', '3': 3, '4': 1, '5': 9, '10': 'title'},
+    {'1': 'icon', '3': 4, '4': 1, '5': 9, '10': 'icon'},
+    {
+      '1': 'auto_open_on_enable',
+      '3': 5,
+      '4': 1,
+      '5': 8,
+      '10': 'autoOpenOnEnable'
+    },
+    {
+      '1': 'allow_pop_out_from_tab',
+      '3': 6,
+      '4': 1,
+      '5': 8,
+      '10': 'allowPopOutFromTab'
+    },
+    {'1': 'ui_mode', '3': 7, '4': 1, '5': 9, '10': 'uiMode'},
+    {'1': 'entry', '3': 8, '4': 1, '5': 9, '10': 'entry'},
+    {'1': 'view_id', '3': 9, '4': 1, '5': 9, '10': 'viewId'},
+    {'1': 'static_view_path', '3': 10, '4': 1, '5': 9, '10': 'staticViewPath'},
+    {'1': 'chrome_mode', '3': 11, '4': 1, '5': 9, '10': 'chromeMode'},
+    {'1': 'default_width', '3': 12, '4': 1, '5': 13, '10': 'defaultWidth'},
+    {'1': 'default_height', '3': 13, '4': 1, '5': 13, '10': 'defaultHeight'},
+    {'1': 'min_width', '3': 14, '4': 1, '5': 13, '10': 'minWidth'},
+    {'1': 'min_height', '3': 15, '4': 1, '5': 13, '10': 'minHeight'},
+    {'1': 'max_width', '3': 16, '4': 1, '5': 13, '10': 'maxWidth'},
+    {'1': 'max_height', '3': 17, '4': 1, '5': 13, '10': 'maxHeight'},
+    {'1': 'resizable', '3': 18, '4': 1, '5': 8, '10': 'resizable'},
+    {'1': 'always_on_top', '3': 19, '4': 1, '5': 8, '10': 'alwaysOnTop'},
+    {'1': 'transparent', '3': 20, '4': 1, '5': 8, '10': 'transparent'},
+    {'1': 'click_through', '3': 21, '4': 1, '5': 9, '10': 'clickThrough'},
+    {'1': 'snap_to_edge', '3': 22, '4': 1, '5': 8, '10': 'snapToEdge'},
+    {
+      '1': 'show_on_all_workspaces',
+      '3': 23,
+      '4': 1,
+      '5': 8,
+      '10': 'showOnAllWorkspaces'
+    },
+    {
+      '1': 'popover',
+      '3': 24,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginWindowPopoverInfo',
+      '10': 'popover'
+    },
+    {
+      '1': 'mobile',
+      '3': 25,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginWindowPlatformInfo',
+      '10': 'mobile'
+    },
+    {
+      '1': 'web',
+      '3': 26,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginWindowPlatformInfo',
+      '10': 'web'
+    },
+    {
+      '1': 'tui',
+      '3': 27,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginWindowPlatformInfo',
+      '10': 'tui'
+    },
+  ],
+};
+
+/// Descriptor for `PluginWindowBlueprintInfo`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pluginWindowBlueprintInfoDescriptor = $convert.base64Decode(
+    'ChlQbHVnaW5XaW5kb3dCbHVlcHJpbnRJbmZvEh0KCndpbmRvd19rZXkYASABKAlSCXdpbmRvd0'
+    'tleRIWCgZwcmVzZXQYAiABKAlSBnByZXNldBIUCgV0aXRsZRgDIAEoCVIFdGl0bGUSEgoEaWNv'
+    'bhgEIAEoCVIEaWNvbhItChNhdXRvX29wZW5fb25fZW5hYmxlGAUgASgIUhBhdXRvT3Blbk9uRW'
+    '5hYmxlEjIKFmFsbG93X3BvcF9vdXRfZnJvbV90YWIYBiABKAhSEmFsbG93UG9wT3V0RnJvbVRh'
+    'YhIXCgd1aV9tb2RlGAcgASgJUgZ1aU1vZGUSFAoFZW50cnkYCCABKAlSBWVudHJ5EhcKB3ZpZX'
+    'dfaWQYCSABKAlSBnZpZXdJZBIoChBzdGF0aWNfdmlld19wYXRoGAogASgJUg5zdGF0aWNWaWV3'
+    'UGF0aBIfCgtjaHJvbWVfbW9kZRgLIAEoCVIKY2hyb21lTW9kZRIjCg1kZWZhdWx0X3dpZHRoGA'
+    'wgASgNUgxkZWZhdWx0V2lkdGgSJQoOZGVmYXVsdF9oZWlnaHQYDSABKA1SDWRlZmF1bHRIZWln'
+    'aHQSGwoJbWluX3dpZHRoGA4gASgNUghtaW5XaWR0aBIdCgptaW5faGVpZ2h0GA8gASgNUgltaW'
+    '5IZWlnaHQSGwoJbWF4X3dpZHRoGBAgASgNUghtYXhXaWR0aBIdCgptYXhfaGVpZ2h0GBEgASgN'
+    'UgltYXhIZWlnaHQSHAoJcmVzaXphYmxlGBIgASgIUglyZXNpemFibGUSIgoNYWx3YXlzX29uX3'
+    'RvcBgTIAEoCFILYWx3YXlzT25Ub3ASIAoLdHJhbnNwYXJlbnQYFCABKAhSC3RyYW5zcGFyZW50'
+    'EiMKDWNsaWNrX3Rocm91Z2gYFSABKAlSDGNsaWNrVGhyb3VnaBIgCgxzbmFwX3RvX2VkZ2UYFi'
+    'ABKAhSCnNuYXBUb0VkZ2USMwoWc2hvd19vbl9hbGxfd29ya3NwYWNlcxgXIAEoCFITc2hvd09u'
+    'QWxsV29ya3NwYWNlcxJBCgdwb3BvdmVyGBggASgLMicudmVyZG9yLmNvcmUudjEuUGx1Z2luV2'
+    'luZG93UG9wb3ZlckluZm9SB3BvcG92ZXISQAoGbW9iaWxlGBkgASgLMigudmVyZG9yLmNvcmUu'
+    'djEuUGx1Z2luV2luZG93UGxhdGZvcm1JbmZvUgZtb2JpbGUSOgoDd2ViGBogASgLMigudmVyZG'
+    '9yLmNvcmUudjEuUGx1Z2luV2luZG93UGxhdGZvcm1JbmZvUgN3ZWISOgoDdHVpGBsgASgLMigu'
+    'dmVyZG9yLmNvcmUudjEuUGx1Z2luV2luZG93UGxhdGZvcm1JbmZvUgN0dWk=');
+
+@$core.Deprecated('Use pluginWindowSummaryDescriptor instead')
+const PluginWindowSummary$json = {
+  '1': 'PluginWindowSummary',
+  '2': [
+    {'1': 'tone', '3': 1, '4': 1, '5': 9, '10': 'tone'},
+    {'1': 'title', '3': 2, '4': 1, '5': 9, '10': 'title'},
+    {'1': 'subtitle', '3': 3, '4': 1, '5': 9, '10': 'subtitle'},
+    {'1': 'badge_count', '3': 4, '4': 1, '5': 13, '10': 'badgeCount'},
+    {'1': 'target_session_id', '3': 5, '4': 1, '5': 9, '10': 'targetSessionId'},
+  ],
+};
+
+/// Descriptor for `PluginWindowSummary`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pluginWindowSummaryDescriptor = $convert.base64Decode(
+    'ChNQbHVnaW5XaW5kb3dTdW1tYXJ5EhIKBHRvbmUYASABKAlSBHRvbmUSFAoFdGl0bGUYAiABKA'
+    'lSBXRpdGxlEhoKCHN1YnRpdGxlGAMgASgJUghzdWJ0aXRsZRIfCgtiYWRnZV9jb3VudBgEIAEo'
+    'DVIKYmFkZ2VDb3VudBIqChF0YXJnZXRfc2Vzc2lvbl9pZBgFIAEoCVIPdGFyZ2V0U2Vzc2lvbk'
+    'lk');
+
+@$core.Deprecated('Use pluginOpenWindowInstanceDescriptor instead')
+const PluginOpenWindowInstance$json = {
+  '1': 'PluginOpenWindowInstance',
+  '2': [
+    {'1': 'window_key', '3': 1, '4': 1, '5': 9, '10': 'windowKey'},
+    {'1': 'preset', '3': 2, '4': 1, '5': 9, '10': 'preset'},
+    {'1': 'title', '3': 3, '4': 1, '5': 9, '10': 'title'},
+    {'1': 'visible', '3': 4, '4': 1, '5': 8, '10': 'visible'},
+    {'1': 'focused', '3': 5, '4': 1, '5': 8, '10': 'focused'},
+    {'1': 'always_on_top', '3': 6, '4': 1, '5': 8, '10': 'alwaysOnTop'},
+    {'1': 'logical_width', '3': 7, '4': 1, '5': 13, '10': 'logicalWidth'},
+    {'1': 'logical_height', '3': 8, '4': 1, '5': 13, '10': 'logicalHeight'},
+  ],
+};
+
+/// Descriptor for `PluginOpenWindowInstance`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pluginOpenWindowInstanceDescriptor = $convert.base64Decode(
+    'ChhQbHVnaW5PcGVuV2luZG93SW5zdGFuY2USHQoKd2luZG93X2tleRgBIAEoCVIJd2luZG93S2'
+    'V5EhYKBnByZXNldBgCIAEoCVIGcHJlc2V0EhQKBXRpdGxlGAMgASgJUgV0aXRsZRIYCgd2aXNp'
+    'YmxlGAQgASgIUgd2aXNpYmxlEhgKB2ZvY3VzZWQYBSABKAhSB2ZvY3VzZWQSIgoNYWx3YXlzX2'
+    '9uX3RvcBgGIAEoCFILYWx3YXlzT25Ub3ASIwoNbG9naWNhbF93aWR0aBgHIAEoDVIMbG9naWNh'
+    'bFdpZHRoEiUKDmxvZ2ljYWxfaGVpZ2h0GAggASgNUg1sb2dpY2FsSGVpZ2h0');
+
+@$core.Deprecated('Use readPluginAssetChunkRequestDescriptor instead')
+const ReadPluginAssetChunkRequest$json = {
+  '1': 'ReadPluginAssetChunkRequest',
+  '2': [
+    {'1': 'plugin_id', '3': 1, '4': 1, '5': 9, '10': 'pluginId'},
+    {'1': 'workspace_root', '3': 2, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {'1': 'asset_path', '3': 3, '4': 1, '5': 9, '10': 'assetPath'},
+    {'1': 'offset', '3': 4, '4': 1, '5': 4, '10': 'offset'},
+    {'1': 'max_bytes', '3': 5, '4': 1, '5': 13, '10': 'maxBytes'},
+    {'1': 'if_none_match', '3': 6, '4': 1, '5': 9, '10': 'ifNoneMatch'},
+  ],
+};
+
+/// Descriptor for `ReadPluginAssetChunkRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List readPluginAssetChunkRequestDescriptor = $convert.base64Decode(
+    'ChtSZWFkUGx1Z2luQXNzZXRDaHVua1JlcXVlc3QSGwoJcGx1Z2luX2lkGAEgASgJUghwbHVnaW'
+    '5JZBIlCg53b3Jrc3BhY2Vfcm9vdBgCIAEoCVINd29ya3NwYWNlUm9vdBIdCgphc3NldF9wYXRo'
+    'GAMgASgJUglhc3NldFBhdGgSFgoGb2Zmc2V0GAQgASgEUgZvZmZzZXQSGwoJbWF4X2J5dGVzGA'
+    'UgASgNUghtYXhCeXRlcxIiCg1pZl9ub25lX21hdGNoGAYgASgJUgtpZk5vbmVNYXRjaA==');
+
+@$core.Deprecated('Use readPluginAssetChunkResponseDescriptor instead')
+const ReadPluginAssetChunkResponse$json = {
+  '1': 'ReadPluginAssetChunkResponse',
+  '2': [
+    {'1': 'not_modified', '3': 1, '4': 1, '5': 8, '10': 'notModified'},
+    {'1': 'content_type', '3': 2, '4': 1, '5': 9, '10': 'contentType'},
+    {'1': 'etag', '3': 3, '4': 1, '5': 9, '10': 'etag'},
+    {'1': 'file_sha256', '3': 4, '4': 1, '5': 9, '10': 'fileSha256'},
+    {'1': 'total_bytes', '3': 5, '4': 1, '5': 4, '10': 'totalBytes'},
+    {'1': 'chunk', '3': 6, '4': 1, '5': 12, '10': 'chunk'},
+    {'1': 'eof', '3': 7, '4': 1, '5': 8, '10': 'eof'},
+  ],
+};
+
+/// Descriptor for `ReadPluginAssetChunkResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List readPluginAssetChunkResponseDescriptor = $convert.base64Decode(
+    'ChxSZWFkUGx1Z2luQXNzZXRDaHVua1Jlc3BvbnNlEiEKDG5vdF9tb2RpZmllZBgBIAEoCFILbm'
+    '90TW9kaWZpZWQSIQoMY29udGVudF90eXBlGAIgASgJUgtjb250ZW50VHlwZRISCgRldGFnGAMg'
+    'ASgJUgRldGFnEh8KC2ZpbGVfc2hhMjU2GAQgASgJUgpmaWxlU2hhMjU2Eh8KC3RvdGFsX2J5dG'
+    'VzGAUgASgEUgp0b3RhbEJ5dGVzEhQKBWNodW5rGAYgASgMUgVjaHVuaxIQCgNlb2YYByABKAhS'
+    'A2VvZg==');
+
+@$core.Deprecated('Use reportPluginWindowStateRequestDescriptor instead')
+const ReportPluginWindowStateRequest$json = {
+  '1': 'ReportPluginWindowStateRequest',
+  '2': [
+    {'1': 'client_id', '3': 1, '4': 1, '5': 9, '10': 'clientId'},
+    {'1': 'plugin_id', '3': 2, '4': 1, '5': 9, '10': 'pluginId'},
+    {'1': 'workspace_root', '3': 3, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {
+      '1': 'windows',
+      '3': 4,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginOpenWindowInstance',
+      '10': 'windows'
+    },
+  ],
+};
+
+/// Descriptor for `ReportPluginWindowStateRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List reportPluginWindowStateRequestDescriptor =
+    $convert.base64Decode(
+        'Ch5SZXBvcnRQbHVnaW5XaW5kb3dTdGF0ZVJlcXVlc3QSGwoJY2xpZW50X2lkGAEgASgJUghjbG'
+        'llbnRJZBIbCglwbHVnaW5faWQYAiABKAlSCHBsdWdpbklkEiUKDndvcmtzcGFjZV9yb290GAMg'
+        'ASgJUg13b3Jrc3BhY2VSb290EkIKB3dpbmRvd3MYBCADKAsyKC52ZXJkb3IuY29yZS52MS5QbH'
+        'VnaW5PcGVuV2luZG93SW5zdGFuY2VSB3dpbmRvd3M=');
+
+@$core.Deprecated('Use reportPluginWindowStateResponseDescriptor instead')
+const ReportPluginWindowStateResponse$json = {
+  '1': 'ReportPluginWindowStateResponse',
+  '2': [
+    {'1': 'ok', '3': 1, '4': 1, '5': 8, '10': 'ok'},
+  ],
+};
+
+/// Descriptor for `ReportPluginWindowStateResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List reportPluginWindowStateResponseDescriptor =
+    $convert.base64Decode(
+        'Ch9SZXBvcnRQbHVnaW5XaW5kb3dTdGF0ZVJlc3BvbnNlEg4KAm9rGAEgASgIUgJvaw==');

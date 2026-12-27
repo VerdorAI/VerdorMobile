@@ -1600,6 +1600,7 @@ class PluginInfo extends $pb.GeneratedMessage {
     $core.String? releaseStage,
     $core.bool? defaultEnabled,
     PluginEnabledMode? enabledMode,
+    $core.Iterable<PluginWindowBlueprintInfo>? windows,
   }) {
     final result = PluginInfo._();
     if (pluginId != null) result.pluginId = pluginId;
@@ -1652,6 +1653,7 @@ class PluginInfo extends $pb.GeneratedMessage {
     if (releaseStage != null) result.releaseStage = releaseStage;
     if (defaultEnabled != null) result.defaultEnabled = defaultEnabled;
     if (enabledMode != null) result.enabledMode = enabledMode;
+    if (windows != null) result.windows.addAll(windows);
     return result;
   }
 
@@ -1723,6 +1725,8 @@ class PluginInfo extends $pb.GeneratedMessage {
     ..aOB(40, _omitFieldNames ? '' : 'defaultEnabled')
     ..aE<PluginEnabledMode>(41, _omitFieldNames ? '' : 'enabledMode',
         enumValues: PluginEnabledMode.values)
+    ..pPM<PluginWindowBlueprintInfo>(42, _omitFieldNames ? '' : 'windows',
+        subBuilder: PluginWindowBlueprintInfo.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2059,6 +2063,9 @@ class PluginInfo extends $pb.GeneratedMessage {
   $core.bool hasEnabledMode() => $_has(40);
   @$pb.TagNumber(41)
   void clearEnabledMode() => $_clearField(41);
+
+  @$pb.TagNumber(42)
+  $pb.PbList<PluginWindowBlueprintInfo> get windows => $_getList(41);
 }
 
 class ListPluginsRequest extends $pb.GeneratedMessage {
@@ -3019,6 +3026,7 @@ class PluginViewDocument extends $pb.GeneratedMessage {
     $core.String? chromeMode,
     $core.int? staleAfterMs,
     $core.bool? revalidatingHint,
+    PluginWindowSummary? windowSummary,
   }) {
     final result = PluginViewDocument._();
     if (viewId != null) result.viewId = viewId;
@@ -3032,6 +3040,7 @@ class PluginViewDocument extends $pb.GeneratedMessage {
     if (chromeMode != null) result.chromeMode = chromeMode;
     if (staleAfterMs != null) result.staleAfterMs = staleAfterMs;
     if (revalidatingHint != null) result.revalidatingHint = revalidatingHint;
+    if (windowSummary != null) result.windowSummary = windowSummary;
     return result;
   }
 
@@ -3063,6 +3072,8 @@ class PluginViewDocument extends $pb.GeneratedMessage {
     ..aI(10, _omitFieldNames ? '' : 'staleAfterMs',
         fieldType: $pb.PbFieldType.OU3)
     ..aOB(11, _omitFieldNames ? '' : 'revalidatingHint')
+    ..aOM<PluginWindowSummary>(12, _omitFieldNames ? '' : 'windowSummary',
+        subBuilder: PluginWindowSummary.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3181,6 +3192,17 @@ class PluginViewDocument extends $pb.GeneratedMessage {
   $core.bool hasRevalidatingHint() => $_has(10);
   @$pb.TagNumber(11)
   void clearRevalidatingHint() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  PluginWindowSummary get windowSummary => $_getN(11);
+  @$pb.TagNumber(12)
+  set windowSummary(PluginWindowSummary value) => $_setField(12, value);
+  @$pb.TagNumber(12)
+  $core.bool hasWindowSummary() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearWindowSummary() => $_clearField(12);
+  @$pb.TagNumber(12)
+  PluginWindowSummary ensureWindowSummary() => $_ensure(11);
 }
 
 class PluginViewPatch extends $pb.GeneratedMessage {
@@ -13048,6 +13070,1257 @@ class SetExternalCapabilityDecisionResponse extends $pb.GeneratedMessage {
   $core.bool hasDecisionRev() => $_has(4);
   @$pb.TagNumber(5)
   void clearDecisionRev() => $_clearField(5);
+}
+
+class PluginWindowPopoverInfo extends $pb.GeneratedMessage {
+  factory PluginWindowPopoverInfo({
+    $core.bool? enabled,
+    $core.String? viewId,
+    $core.int? maxWidth,
+    $core.int? maxHeight,
+  }) {
+    final result = PluginWindowPopoverInfo._();
+    if (enabled != null) result.enabled = enabled;
+    if (viewId != null) result.viewId = viewId;
+    if (maxWidth != null) result.maxWidth = maxWidth;
+    if (maxHeight != null) result.maxHeight = maxHeight;
+    return result;
+  }
+
+  PluginWindowPopoverInfo._();
+
+  factory PluginWindowPopoverInfo.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginWindowPopoverInfo()..mergeFromBuffer(data, registry);
+  factory PluginWindowPopoverInfo.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginWindowPopoverInfo()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginWindowPopoverInfo',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginWindowPopoverInfo.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'enabled')
+    ..aOS(2, _omitFieldNames ? '' : 'viewId')
+    ..aI(3, _omitFieldNames ? '' : 'maxWidth', fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'maxHeight', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginWindowPopoverInfo clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginWindowPopoverInfo copyWith(
+          void Function(PluginWindowPopoverInfo) updates) =>
+      super.copyWith((message) => updates(message as PluginWindowPopoverInfo))
+          as PluginWindowPopoverInfo;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginWindowPopoverInfo() / PluginWindowPopoverInfo.new instead')
+  static PluginWindowPopoverInfo create() => PluginWindowPopoverInfo._();
+  static $pb.GeneratedMessage $_createMessage() => PluginWindowPopoverInfo._();
+  @$core.override
+  PluginWindowPopoverInfo createEmptyInstance() => PluginWindowPopoverInfo._();
+  @$core.pragma('dart2js:noInline')
+  static PluginWindowPopoverInfo getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginWindowPopoverInfo>(
+          PluginWindowPopoverInfo.$_createMessage);
+  static PluginWindowPopoverInfo? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get enabled => $_getBF(0);
+  @$pb.TagNumber(1)
+  set enabled($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasEnabled() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearEnabled() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get viewId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set viewId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasViewId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearViewId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get maxWidth => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set maxWidth($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasMaxWidth() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearMaxWidth() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get maxHeight => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set maxHeight($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasMaxHeight() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearMaxHeight() => $_clearField(4);
+}
+
+class PluginWindowPlatformInfo extends $pb.GeneratedMessage {
+  factory PluginWindowPlatformInfo({
+    $core.String? mode,
+    $core.String? viewId,
+    $core.String? staticViewPath,
+    $core.bool? liveCapsuleSync,
+  }) {
+    final result = PluginWindowPlatformInfo._();
+    if (mode != null) result.mode = mode;
+    if (viewId != null) result.viewId = viewId;
+    if (staticViewPath != null) result.staticViewPath = staticViewPath;
+    if (liveCapsuleSync != null) result.liveCapsuleSync = liveCapsuleSync;
+    return result;
+  }
+
+  PluginWindowPlatformInfo._();
+
+  factory PluginWindowPlatformInfo.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginWindowPlatformInfo()..mergeFromBuffer(data, registry);
+  factory PluginWindowPlatformInfo.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginWindowPlatformInfo()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginWindowPlatformInfo',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginWindowPlatformInfo.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'mode')
+    ..aOS(2, _omitFieldNames ? '' : 'viewId')
+    ..aOS(3, _omitFieldNames ? '' : 'staticViewPath')
+    ..aOB(4, _omitFieldNames ? '' : 'liveCapsuleSync')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginWindowPlatformInfo clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginWindowPlatformInfo copyWith(
+          void Function(PluginWindowPlatformInfo) updates) =>
+      super.copyWith((message) => updates(message as PluginWindowPlatformInfo))
+          as PluginWindowPlatformInfo;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginWindowPlatformInfo() / PluginWindowPlatformInfo.new instead')
+  static PluginWindowPlatformInfo create() => PluginWindowPlatformInfo._();
+  static $pb.GeneratedMessage $_createMessage() => PluginWindowPlatformInfo._();
+  @$core.override
+  PluginWindowPlatformInfo createEmptyInstance() =>
+      PluginWindowPlatformInfo._();
+  @$core.pragma('dart2js:noInline')
+  static PluginWindowPlatformInfo getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginWindowPlatformInfo>(
+          PluginWindowPlatformInfo.$_createMessage);
+  static PluginWindowPlatformInfo? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get mode => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set mode($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMode() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMode() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get viewId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set viewId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasViewId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearViewId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get staticViewPath => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set staticViewPath($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasStaticViewPath() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearStaticViewPath() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get liveCapsuleSync => $_getBF(3);
+  @$pb.TagNumber(4)
+  set liveCapsuleSync($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasLiveCapsuleSync() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearLiveCapsuleSync() => $_clearField(4);
+}
+
+class PluginWindowBlueprintInfo extends $pb.GeneratedMessage {
+  factory PluginWindowBlueprintInfo({
+    $core.String? windowKey,
+    $core.String? preset,
+    $core.String? title,
+    $core.String? icon,
+    $core.bool? autoOpenOnEnable,
+    $core.bool? allowPopOutFromTab,
+    $core.String? uiMode,
+    $core.String? entry,
+    $core.String? viewId,
+    $core.String? staticViewPath,
+    $core.String? chromeMode,
+    $core.int? defaultWidth,
+    $core.int? defaultHeight,
+    $core.int? minWidth,
+    $core.int? minHeight,
+    $core.int? maxWidth,
+    $core.int? maxHeight,
+    $core.bool? resizable,
+    $core.bool? alwaysOnTop,
+    $core.bool? transparent,
+    $core.String? clickThrough,
+    $core.bool? snapToEdge,
+    $core.bool? showOnAllWorkspaces,
+    PluginWindowPopoverInfo? popover,
+    PluginWindowPlatformInfo? mobile,
+    PluginWindowPlatformInfo? web,
+    PluginWindowPlatformInfo? tui,
+  }) {
+    final result = PluginWindowBlueprintInfo._();
+    if (windowKey != null) result.windowKey = windowKey;
+    if (preset != null) result.preset = preset;
+    if (title != null) result.title = title;
+    if (icon != null) result.icon = icon;
+    if (autoOpenOnEnable != null) result.autoOpenOnEnable = autoOpenOnEnable;
+    if (allowPopOutFromTab != null)
+      result.allowPopOutFromTab = allowPopOutFromTab;
+    if (uiMode != null) result.uiMode = uiMode;
+    if (entry != null) result.entry = entry;
+    if (viewId != null) result.viewId = viewId;
+    if (staticViewPath != null) result.staticViewPath = staticViewPath;
+    if (chromeMode != null) result.chromeMode = chromeMode;
+    if (defaultWidth != null) result.defaultWidth = defaultWidth;
+    if (defaultHeight != null) result.defaultHeight = defaultHeight;
+    if (minWidth != null) result.minWidth = minWidth;
+    if (minHeight != null) result.minHeight = minHeight;
+    if (maxWidth != null) result.maxWidth = maxWidth;
+    if (maxHeight != null) result.maxHeight = maxHeight;
+    if (resizable != null) result.resizable = resizable;
+    if (alwaysOnTop != null) result.alwaysOnTop = alwaysOnTop;
+    if (transparent != null) result.transparent = transparent;
+    if (clickThrough != null) result.clickThrough = clickThrough;
+    if (snapToEdge != null) result.snapToEdge = snapToEdge;
+    if (showOnAllWorkspaces != null)
+      result.showOnAllWorkspaces = showOnAllWorkspaces;
+    if (popover != null) result.popover = popover;
+    if (mobile != null) result.mobile = mobile;
+    if (web != null) result.web = web;
+    if (tui != null) result.tui = tui;
+    return result;
+  }
+
+  PluginWindowBlueprintInfo._();
+
+  factory PluginWindowBlueprintInfo.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginWindowBlueprintInfo()..mergeFromBuffer(data, registry);
+  factory PluginWindowBlueprintInfo.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginWindowBlueprintInfo()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginWindowBlueprintInfo',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginWindowBlueprintInfo.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'windowKey')
+    ..aOS(2, _omitFieldNames ? '' : 'preset')
+    ..aOS(3, _omitFieldNames ? '' : 'title')
+    ..aOS(4, _omitFieldNames ? '' : 'icon')
+    ..aOB(5, _omitFieldNames ? '' : 'autoOpenOnEnable')
+    ..aOB(6, _omitFieldNames ? '' : 'allowPopOutFromTab')
+    ..aOS(7, _omitFieldNames ? '' : 'uiMode')
+    ..aOS(8, _omitFieldNames ? '' : 'entry')
+    ..aOS(9, _omitFieldNames ? '' : 'viewId')
+    ..aOS(10, _omitFieldNames ? '' : 'staticViewPath')
+    ..aOS(11, _omitFieldNames ? '' : 'chromeMode')
+    ..aI(12, _omitFieldNames ? '' : 'defaultWidth',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(13, _omitFieldNames ? '' : 'defaultHeight',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(14, _omitFieldNames ? '' : 'minWidth', fieldType: $pb.PbFieldType.OU3)
+    ..aI(15, _omitFieldNames ? '' : 'minHeight', fieldType: $pb.PbFieldType.OU3)
+    ..aI(16, _omitFieldNames ? '' : 'maxWidth', fieldType: $pb.PbFieldType.OU3)
+    ..aI(17, _omitFieldNames ? '' : 'maxHeight', fieldType: $pb.PbFieldType.OU3)
+    ..aOB(18, _omitFieldNames ? '' : 'resizable')
+    ..aOB(19, _omitFieldNames ? '' : 'alwaysOnTop')
+    ..aOB(20, _omitFieldNames ? '' : 'transparent')
+    ..aOS(21, _omitFieldNames ? '' : 'clickThrough')
+    ..aOB(22, _omitFieldNames ? '' : 'snapToEdge')
+    ..aOB(23, _omitFieldNames ? '' : 'showOnAllWorkspaces')
+    ..aOM<PluginWindowPopoverInfo>(24, _omitFieldNames ? '' : 'popover',
+        subBuilder: PluginWindowPopoverInfo.$_createMessage)
+    ..aOM<PluginWindowPlatformInfo>(25, _omitFieldNames ? '' : 'mobile',
+        subBuilder: PluginWindowPlatformInfo.$_createMessage)
+    ..aOM<PluginWindowPlatformInfo>(26, _omitFieldNames ? '' : 'web',
+        subBuilder: PluginWindowPlatformInfo.$_createMessage)
+    ..aOM<PluginWindowPlatformInfo>(27, _omitFieldNames ? '' : 'tui',
+        subBuilder: PluginWindowPlatformInfo.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginWindowBlueprintInfo clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginWindowBlueprintInfo copyWith(
+          void Function(PluginWindowBlueprintInfo) updates) =>
+      super.copyWith((message) => updates(message as PluginWindowBlueprintInfo))
+          as PluginWindowBlueprintInfo;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginWindowBlueprintInfo() / PluginWindowBlueprintInfo.new instead')
+  static PluginWindowBlueprintInfo create() => PluginWindowBlueprintInfo._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      PluginWindowBlueprintInfo._();
+  @$core.override
+  PluginWindowBlueprintInfo createEmptyInstance() =>
+      PluginWindowBlueprintInfo._();
+  @$core.pragma('dart2js:noInline')
+  static PluginWindowBlueprintInfo getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginWindowBlueprintInfo>(
+          PluginWindowBlueprintInfo.$_createMessage);
+  static PluginWindowBlueprintInfo? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get windowKey => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set windowKey($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWindowKey() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWindowKey() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get preset => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set preset($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPreset() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPreset() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get title => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set title($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTitle() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTitle() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get icon => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set icon($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasIcon() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearIcon() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get autoOpenOnEnable => $_getBF(4);
+  @$pb.TagNumber(5)
+  set autoOpenOnEnable($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasAutoOpenOnEnable() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearAutoOpenOnEnable() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get allowPopOutFromTab => $_getBF(5);
+  @$pb.TagNumber(6)
+  set allowPopOutFromTab($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasAllowPopOutFromTab() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearAllowPopOutFromTab() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get uiMode => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set uiMode($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasUiMode() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearUiMode() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get entry => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set entry($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasEntry() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearEntry() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get viewId => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set viewId($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasViewId() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearViewId() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get staticViewPath => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set staticViewPath($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasStaticViewPath() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearStaticViewPath() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.String get chromeMode => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set chromeMode($core.String value) => $_setString(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasChromeMode() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearChromeMode() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.int get defaultWidth => $_getIZ(11);
+  @$pb.TagNumber(12)
+  set defaultWidth($core.int value) => $_setUnsignedInt32(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasDefaultWidth() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearDefaultWidth() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.int get defaultHeight => $_getIZ(12);
+  @$pb.TagNumber(13)
+  set defaultHeight($core.int value) => $_setUnsignedInt32(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasDefaultHeight() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearDefaultHeight() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.int get minWidth => $_getIZ(13);
+  @$pb.TagNumber(14)
+  set minWidth($core.int value) => $_setUnsignedInt32(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasMinWidth() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearMinWidth() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.int get minHeight => $_getIZ(14);
+  @$pb.TagNumber(15)
+  set minHeight($core.int value) => $_setUnsignedInt32(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasMinHeight() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearMinHeight() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  $core.int get maxWidth => $_getIZ(15);
+  @$pb.TagNumber(16)
+  set maxWidth($core.int value) => $_setUnsignedInt32(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasMaxWidth() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearMaxWidth() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $core.int get maxHeight => $_getIZ(16);
+  @$pb.TagNumber(17)
+  set maxHeight($core.int value) => $_setUnsignedInt32(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasMaxHeight() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearMaxHeight() => $_clearField(17);
+
+  @$pb.TagNumber(18)
+  $core.bool get resizable => $_getBF(17);
+  @$pb.TagNumber(18)
+  set resizable($core.bool value) => $_setBool(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasResizable() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearResizable() => $_clearField(18);
+
+  @$pb.TagNumber(19)
+  $core.bool get alwaysOnTop => $_getBF(18);
+  @$pb.TagNumber(19)
+  set alwaysOnTop($core.bool value) => $_setBool(18, value);
+  @$pb.TagNumber(19)
+  $core.bool hasAlwaysOnTop() => $_has(18);
+  @$pb.TagNumber(19)
+  void clearAlwaysOnTop() => $_clearField(19);
+
+  @$pb.TagNumber(20)
+  $core.bool get transparent => $_getBF(19);
+  @$pb.TagNumber(20)
+  set transparent($core.bool value) => $_setBool(19, value);
+  @$pb.TagNumber(20)
+  $core.bool hasTransparent() => $_has(19);
+  @$pb.TagNumber(20)
+  void clearTransparent() => $_clearField(20);
+
+  @$pb.TagNumber(21)
+  $core.String get clickThrough => $_getSZ(20);
+  @$pb.TagNumber(21)
+  set clickThrough($core.String value) => $_setString(20, value);
+  @$pb.TagNumber(21)
+  $core.bool hasClickThrough() => $_has(20);
+  @$pb.TagNumber(21)
+  void clearClickThrough() => $_clearField(21);
+
+  @$pb.TagNumber(22)
+  $core.bool get snapToEdge => $_getBF(21);
+  @$pb.TagNumber(22)
+  set snapToEdge($core.bool value) => $_setBool(21, value);
+  @$pb.TagNumber(22)
+  $core.bool hasSnapToEdge() => $_has(21);
+  @$pb.TagNumber(22)
+  void clearSnapToEdge() => $_clearField(22);
+
+  @$pb.TagNumber(23)
+  $core.bool get showOnAllWorkspaces => $_getBF(22);
+  @$pb.TagNumber(23)
+  set showOnAllWorkspaces($core.bool value) => $_setBool(22, value);
+  @$pb.TagNumber(23)
+  $core.bool hasShowOnAllWorkspaces() => $_has(22);
+  @$pb.TagNumber(23)
+  void clearShowOnAllWorkspaces() => $_clearField(23);
+
+  @$pb.TagNumber(24)
+  PluginWindowPopoverInfo get popover => $_getN(23);
+  @$pb.TagNumber(24)
+  set popover(PluginWindowPopoverInfo value) => $_setField(24, value);
+  @$pb.TagNumber(24)
+  $core.bool hasPopover() => $_has(23);
+  @$pb.TagNumber(24)
+  void clearPopover() => $_clearField(24);
+  @$pb.TagNumber(24)
+  PluginWindowPopoverInfo ensurePopover() => $_ensure(23);
+
+  @$pb.TagNumber(25)
+  PluginWindowPlatformInfo get mobile => $_getN(24);
+  @$pb.TagNumber(25)
+  set mobile(PluginWindowPlatformInfo value) => $_setField(25, value);
+  @$pb.TagNumber(25)
+  $core.bool hasMobile() => $_has(24);
+  @$pb.TagNumber(25)
+  void clearMobile() => $_clearField(25);
+  @$pb.TagNumber(25)
+  PluginWindowPlatformInfo ensureMobile() => $_ensure(24);
+
+  @$pb.TagNumber(26)
+  PluginWindowPlatformInfo get web => $_getN(25);
+  @$pb.TagNumber(26)
+  set web(PluginWindowPlatformInfo value) => $_setField(26, value);
+  @$pb.TagNumber(26)
+  $core.bool hasWeb() => $_has(25);
+  @$pb.TagNumber(26)
+  void clearWeb() => $_clearField(26);
+  @$pb.TagNumber(26)
+  PluginWindowPlatformInfo ensureWeb() => $_ensure(25);
+
+  @$pb.TagNumber(27)
+  PluginWindowPlatformInfo get tui => $_getN(26);
+  @$pb.TagNumber(27)
+  set tui(PluginWindowPlatformInfo value) => $_setField(27, value);
+  @$pb.TagNumber(27)
+  $core.bool hasTui() => $_has(26);
+  @$pb.TagNumber(27)
+  void clearTui() => $_clearField(27);
+  @$pb.TagNumber(27)
+  PluginWindowPlatformInfo ensureTui() => $_ensure(26);
+}
+
+class PluginWindowSummary extends $pb.GeneratedMessage {
+  factory PluginWindowSummary({
+    $core.String? tone,
+    $core.String? title,
+    $core.String? subtitle,
+    $core.int? badgeCount,
+    $core.String? targetSessionId,
+  }) {
+    final result = PluginWindowSummary._();
+    if (tone != null) result.tone = tone;
+    if (title != null) result.title = title;
+    if (subtitle != null) result.subtitle = subtitle;
+    if (badgeCount != null) result.badgeCount = badgeCount;
+    if (targetSessionId != null) result.targetSessionId = targetSessionId;
+    return result;
+  }
+
+  PluginWindowSummary._();
+
+  factory PluginWindowSummary.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginWindowSummary()..mergeFromBuffer(data, registry);
+  factory PluginWindowSummary.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginWindowSummary()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginWindowSummary',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginWindowSummary.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'tone')
+    ..aOS(2, _omitFieldNames ? '' : 'title')
+    ..aOS(3, _omitFieldNames ? '' : 'subtitle')
+    ..aI(4, _omitFieldNames ? '' : 'badgeCount', fieldType: $pb.PbFieldType.OU3)
+    ..aOS(5, _omitFieldNames ? '' : 'targetSessionId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginWindowSummary clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginWindowSummary copyWith(void Function(PluginWindowSummary) updates) =>
+      super.copyWith((message) => updates(message as PluginWindowSummary))
+          as PluginWindowSummary;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use PluginWindowSummary() / PluginWindowSummary.new instead')
+  static PluginWindowSummary create() => PluginWindowSummary._();
+  static $pb.GeneratedMessage $_createMessage() => PluginWindowSummary._();
+  @$core.override
+  PluginWindowSummary createEmptyInstance() => PluginWindowSummary._();
+  @$core.pragma('dart2js:noInline')
+  static PluginWindowSummary getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginWindowSummary>(
+          PluginWindowSummary.$_createMessage);
+  static PluginWindowSummary? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get tone => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set tone($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTone() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTone() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get title => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set title($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTitle() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTitle() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get subtitle => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set subtitle($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSubtitle() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSubtitle() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get badgeCount => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set badgeCount($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasBadgeCount() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearBadgeCount() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get targetSessionId => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set targetSessionId($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasTargetSessionId() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearTargetSessionId() => $_clearField(5);
+}
+
+class PluginOpenWindowInstance extends $pb.GeneratedMessage {
+  factory PluginOpenWindowInstance({
+    $core.String? windowKey,
+    $core.String? preset,
+    $core.String? title,
+    $core.bool? visible,
+    $core.bool? focused,
+    $core.bool? alwaysOnTop,
+    $core.int? logicalWidth,
+    $core.int? logicalHeight,
+  }) {
+    final result = PluginOpenWindowInstance._();
+    if (windowKey != null) result.windowKey = windowKey;
+    if (preset != null) result.preset = preset;
+    if (title != null) result.title = title;
+    if (visible != null) result.visible = visible;
+    if (focused != null) result.focused = focused;
+    if (alwaysOnTop != null) result.alwaysOnTop = alwaysOnTop;
+    if (logicalWidth != null) result.logicalWidth = logicalWidth;
+    if (logicalHeight != null) result.logicalHeight = logicalHeight;
+    return result;
+  }
+
+  PluginOpenWindowInstance._();
+
+  factory PluginOpenWindowInstance.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginOpenWindowInstance()..mergeFromBuffer(data, registry);
+  factory PluginOpenWindowInstance.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginOpenWindowInstance()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginOpenWindowInstance',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginOpenWindowInstance.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'windowKey')
+    ..aOS(2, _omitFieldNames ? '' : 'preset')
+    ..aOS(3, _omitFieldNames ? '' : 'title')
+    ..aOB(4, _omitFieldNames ? '' : 'visible')
+    ..aOB(5, _omitFieldNames ? '' : 'focused')
+    ..aOB(6, _omitFieldNames ? '' : 'alwaysOnTop')
+    ..aI(7, _omitFieldNames ? '' : 'logicalWidth',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(8, _omitFieldNames ? '' : 'logicalHeight',
+        fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginOpenWindowInstance clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginOpenWindowInstance copyWith(
+          void Function(PluginOpenWindowInstance) updates) =>
+      super.copyWith((message) => updates(message as PluginOpenWindowInstance))
+          as PluginOpenWindowInstance;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginOpenWindowInstance() / PluginOpenWindowInstance.new instead')
+  static PluginOpenWindowInstance create() => PluginOpenWindowInstance._();
+  static $pb.GeneratedMessage $_createMessage() => PluginOpenWindowInstance._();
+  @$core.override
+  PluginOpenWindowInstance createEmptyInstance() =>
+      PluginOpenWindowInstance._();
+  @$core.pragma('dart2js:noInline')
+  static PluginOpenWindowInstance getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginOpenWindowInstance>(
+          PluginOpenWindowInstance.$_createMessage);
+  static PluginOpenWindowInstance? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get windowKey => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set windowKey($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWindowKey() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWindowKey() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get preset => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set preset($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPreset() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPreset() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get title => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set title($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTitle() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTitle() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get visible => $_getBF(3);
+  @$pb.TagNumber(4)
+  set visible($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasVisible() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearVisible() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get focused => $_getBF(4);
+  @$pb.TagNumber(5)
+  set focused($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasFocused() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearFocused() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get alwaysOnTop => $_getBF(5);
+  @$pb.TagNumber(6)
+  set alwaysOnTop($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasAlwaysOnTop() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearAlwaysOnTop() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.int get logicalWidth => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set logicalWidth($core.int value) => $_setUnsignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasLogicalWidth() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearLogicalWidth() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.int get logicalHeight => $_getIZ(7);
+  @$pb.TagNumber(8)
+  set logicalHeight($core.int value) => $_setUnsignedInt32(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasLogicalHeight() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearLogicalHeight() => $_clearField(8);
+}
+
+class ReadPluginAssetChunkRequest extends $pb.GeneratedMessage {
+  factory ReadPluginAssetChunkRequest({
+    $core.String? pluginId,
+    $core.String? workspaceRoot,
+    $core.String? assetPath,
+    $fixnum.Int64? offset,
+    $core.int? maxBytes,
+    $core.String? ifNoneMatch,
+  }) {
+    final result = ReadPluginAssetChunkRequest._();
+    if (pluginId != null) result.pluginId = pluginId;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (assetPath != null) result.assetPath = assetPath;
+    if (offset != null) result.offset = offset;
+    if (maxBytes != null) result.maxBytes = maxBytes;
+    if (ifNoneMatch != null) result.ifNoneMatch = ifNoneMatch;
+    return result;
+  }
+
+  ReadPluginAssetChunkRequest._();
+
+  factory ReadPluginAssetChunkRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReadPluginAssetChunkRequest()..mergeFromBuffer(data, registry);
+  factory ReadPluginAssetChunkRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReadPluginAssetChunkRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReadPluginAssetChunkRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ReadPluginAssetChunkRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(2, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(3, _omitFieldNames ? '' : 'assetPath')
+    ..a<$fixnum.Int64>(4, _omitFieldNames ? '' : 'offset', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aI(5, _omitFieldNames ? '' : 'maxBytes', fieldType: $pb.PbFieldType.OU3)
+    ..aOS(6, _omitFieldNames ? '' : 'ifNoneMatch')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReadPluginAssetChunkRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReadPluginAssetChunkRequest copyWith(
+          void Function(ReadPluginAssetChunkRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as ReadPluginAssetChunkRequest))
+          as ReadPluginAssetChunkRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ReadPluginAssetChunkRequest() / ReadPluginAssetChunkRequest.new instead')
+  static ReadPluginAssetChunkRequest create() =>
+      ReadPluginAssetChunkRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ReadPluginAssetChunkRequest._();
+  @$core.override
+  ReadPluginAssetChunkRequest createEmptyInstance() =>
+      ReadPluginAssetChunkRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ReadPluginAssetChunkRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReadPluginAssetChunkRequest>(
+          ReadPluginAssetChunkRequest.$_createMessage);
+  static ReadPluginAssetChunkRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get pluginId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pluginId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get workspaceRoot => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set workspaceRoot($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWorkspaceRoot() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWorkspaceRoot() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get assetPath => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set assetPath($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasAssetPath() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearAssetPath() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get offset => $_getI64(3);
+  @$pb.TagNumber(4)
+  set offset($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasOffset() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearOffset() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get maxBytes => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set maxBytes($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasMaxBytes() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearMaxBytes() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get ifNoneMatch => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set ifNoneMatch($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasIfNoneMatch() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearIfNoneMatch() => $_clearField(6);
+}
+
+class ReadPluginAssetChunkResponse extends $pb.GeneratedMessage {
+  factory ReadPluginAssetChunkResponse({
+    $core.bool? notModified,
+    $core.String? contentType,
+    $core.String? etag,
+    $core.String? fileSha256,
+    $fixnum.Int64? totalBytes,
+    $core.List<$core.int>? chunk,
+    $core.bool? eof,
+  }) {
+    final result = ReadPluginAssetChunkResponse._();
+    if (notModified != null) result.notModified = notModified;
+    if (contentType != null) result.contentType = contentType;
+    if (etag != null) result.etag = etag;
+    if (fileSha256 != null) result.fileSha256 = fileSha256;
+    if (totalBytes != null) result.totalBytes = totalBytes;
+    if (chunk != null) result.chunk = chunk;
+    if (eof != null) result.eof = eof;
+    return result;
+  }
+
+  ReadPluginAssetChunkResponse._();
+
+  factory ReadPluginAssetChunkResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReadPluginAssetChunkResponse()..mergeFromBuffer(data, registry);
+  factory ReadPluginAssetChunkResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReadPluginAssetChunkResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReadPluginAssetChunkResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ReadPluginAssetChunkResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'notModified')
+    ..aOS(2, _omitFieldNames ? '' : 'contentType')
+    ..aOS(3, _omitFieldNames ? '' : 'etag')
+    ..aOS(4, _omitFieldNames ? '' : 'fileSha256')
+    ..a<$fixnum.Int64>(
+        5, _omitFieldNames ? '' : 'totalBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$core.List<$core.int>>(
+        6, _omitFieldNames ? '' : 'chunk', $pb.PbFieldType.OY)
+    ..aOB(7, _omitFieldNames ? '' : 'eof')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReadPluginAssetChunkResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReadPluginAssetChunkResponse copyWith(
+          void Function(ReadPluginAssetChunkResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as ReadPluginAssetChunkResponse))
+          as ReadPluginAssetChunkResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ReadPluginAssetChunkResponse() / ReadPluginAssetChunkResponse.new instead')
+  static ReadPluginAssetChunkResponse create() =>
+      ReadPluginAssetChunkResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ReadPluginAssetChunkResponse._();
+  @$core.override
+  ReadPluginAssetChunkResponse createEmptyInstance() =>
+      ReadPluginAssetChunkResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ReadPluginAssetChunkResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReadPluginAssetChunkResponse>(
+          ReadPluginAssetChunkResponse.$_createMessage);
+  static ReadPluginAssetChunkResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get notModified => $_getBF(0);
+  @$pb.TagNumber(1)
+  set notModified($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasNotModified() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearNotModified() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get contentType => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set contentType($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasContentType() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearContentType() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get etag => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set etag($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasEtag() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearEtag() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get fileSha256 => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set fileSha256($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasFileSha256() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearFileSha256() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $fixnum.Int64 get totalBytes => $_getI64(4);
+  @$pb.TagNumber(5)
+  set totalBytes($fixnum.Int64 value) => $_setInt64(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasTotalBytes() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearTotalBytes() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.List<$core.int> get chunk => $_getN(5);
+  @$pb.TagNumber(6)
+  set chunk($core.List<$core.int> value) => $_setBytes(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasChunk() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearChunk() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.bool get eof => $_getBF(6);
+  @$pb.TagNumber(7)
+  set eof($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasEof() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearEof() => $_clearField(7);
+}
+
+class ReportPluginWindowStateRequest extends $pb.GeneratedMessage {
+  factory ReportPluginWindowStateRequest({
+    $core.String? clientId,
+    $core.String? pluginId,
+    $core.String? workspaceRoot,
+    $core.Iterable<PluginOpenWindowInstance>? windows,
+  }) {
+    final result = ReportPluginWindowStateRequest._();
+    if (clientId != null) result.clientId = clientId;
+    if (pluginId != null) result.pluginId = pluginId;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (windows != null) result.windows.addAll(windows);
+    return result;
+  }
+
+  ReportPluginWindowStateRequest._();
+
+  factory ReportPluginWindowStateRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReportPluginWindowStateRequest()..mergeFromBuffer(data, registry);
+  factory ReportPluginWindowStateRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReportPluginWindowStateRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReportPluginWindowStateRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ReportPluginWindowStateRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'clientId')
+    ..aOS(2, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(3, _omitFieldNames ? '' : 'workspaceRoot')
+    ..pPM<PluginOpenWindowInstance>(4, _omitFieldNames ? '' : 'windows',
+        subBuilder: PluginOpenWindowInstance.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReportPluginWindowStateRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReportPluginWindowStateRequest copyWith(
+          void Function(ReportPluginWindowStateRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as ReportPluginWindowStateRequest))
+          as ReportPluginWindowStateRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ReportPluginWindowStateRequest() / ReportPluginWindowStateRequest.new instead')
+  static ReportPluginWindowStateRequest create() =>
+      ReportPluginWindowStateRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ReportPluginWindowStateRequest._();
+  @$core.override
+  ReportPluginWindowStateRequest createEmptyInstance() =>
+      ReportPluginWindowStateRequest._();
+  @$core.pragma('dart2js:noInline')
+  static ReportPluginWindowStateRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReportPluginWindowStateRequest>(
+          ReportPluginWindowStateRequest.$_createMessage);
+  static ReportPluginWindowStateRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get clientId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set clientId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasClientId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearClientId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get pluginId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set pluginId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPluginId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPluginId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get workspaceRoot => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set workspaceRoot($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasWorkspaceRoot() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearWorkspaceRoot() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $pb.PbList<PluginOpenWindowInstance> get windows => $_getList(3);
+}
+
+class ReportPluginWindowStateResponse extends $pb.GeneratedMessage {
+  factory ReportPluginWindowStateResponse({
+    $core.bool? ok,
+  }) {
+    final result = ReportPluginWindowStateResponse._();
+    if (ok != null) result.ok = ok;
+    return result;
+  }
+
+  ReportPluginWindowStateResponse._();
+
+  factory ReportPluginWindowStateResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReportPluginWindowStateResponse()..mergeFromBuffer(data, registry);
+  factory ReportPluginWindowStateResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ReportPluginWindowStateResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ReportPluginWindowStateResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ReportPluginWindowStateResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'ok')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReportPluginWindowStateResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ReportPluginWindowStateResponse copyWith(
+          void Function(ReportPluginWindowStateResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as ReportPluginWindowStateResponse))
+          as ReportPluginWindowStateResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ReportPluginWindowStateResponse() / ReportPluginWindowStateResponse.new instead')
+  static ReportPluginWindowStateResponse create() =>
+      ReportPluginWindowStateResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ReportPluginWindowStateResponse._();
+  @$core.override
+  ReportPluginWindowStateResponse createEmptyInstance() =>
+      ReportPluginWindowStateResponse._();
+  @$core.pragma('dart2js:noInline')
+  static ReportPluginWindowStateResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ReportPluginWindowStateResponse>(
+          ReportPluginWindowStateResponse.$_createMessage);
+  static ReportPluginWindowStateResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get ok => $_getBF(0);
+  @$pb.TagNumber(1)
+  set ok($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOk() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOk() => $_clearField(1);
 }
 
 const $core.bool _omitFieldNames =

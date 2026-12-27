@@ -27,10 +27,12 @@ import 'package:verdor_mobile/core/gen/verdor/core/v1/session.pb.dart'
 import 'package:verdor_mobile/core/gen/verdor/core/v1/workspace.pb.dart'
     as wsv1;
 import 'package:verdor_mobile/data/grpc_mobile_repositories.dart';
+import 'package:verdor_mobile/data/grpc_plugin_repository.dart';
 import 'package:verdor_mobile/data/mobile_repositories.dart';
 import 'package:verdor_mobile/domain/approval/approval_models.dart';
 import 'package:verdor_mobile/domain/recovery/magic_link_parser.dart';
 import 'package:verdor_mobile/domain/recovery/session_recovery.dart';
+import 'package:verdor_mobile/domain/sdui/plugin_window_models.dart';
 import 'package:verdor_mobile/domain/sdui/sdui_models.dart';
 import 'package:verdor_mobile/domain/timeline/plan_extractor.dart';
 import 'package:verdor_mobile/domain/timeline/timeline_models.dart';
@@ -327,6 +329,20 @@ class MobileWorkspaceState {
   /// 待用户拍板的审批数量。
   int get pendingApprovalCount => ApprovalCoordinator.countPending(approvals);
 
+  /// 归约面向 SDUI `$host` 只读命名空间的脱敏工作台活动态快照（`design/0091`）。
+  HostActivitySnapshot deriveHostActivity({required bool reducedMotion}) {
+    final runningCount =
+        sessions.where((s) => s.isRunning).length +
+        (activeTurnRunning && !sessions.any((s) => s.isRunning) ? 1 : 0);
+    final hasUnreadCompletion = sessions.any((s) => s.hasUnreadCompletion);
+    return HostActivitySnapshot.derive(
+      pendingApprovalCount: pendingApprovalCount,
+      runningSessionCount: runningCount,
+      hasUnreadCompletion: hasUnreadCompletion,
+      reducedMotion: reducedMotion,
+    );
+  }
+
   /// 生成局部更新后的新快照。
   MobileWorkspaceState copyWith({
     bool? isBootstrapping,
@@ -568,6 +584,12 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
   GrpcNoticeRepository? _noticeRepo;
   GrpcWorkspaceRepository? _workspaceRepo;
   GrpcUsageRepository? _usageRepo;
+  GrpcPluginRepository? _pluginRepo;
+  final StreamController<({String daemonId, PluginWindowCommandModel command})>
+  _pluginWindowCommandController =
+      StreamController<
+        ({String daemonId, PluginWindowCommandModel command})
+      >.broadcast();
   final List<PlanToolEvent> _sessionPlanEvents = <PlanToolEvent>[];
 
   /// 向独立子状态切片暴露当前活跃节点仓储。
@@ -578,6 +600,13 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
 
   /// 向独立子状态切片暴露当前活跃工作区仓储。
   GrpcWorkspaceRepository? get activeWorkspaceRepo => _workspaceRepo;
+
+  /// 向插件独立窗口控制器暴露基于统一通道的插件仓储。
+  GrpcPluginRepository? get activePluginRepo => _pluginRepo;
+
+  /// 广播来自 `NoticeService` 的 `PluginWindowCommandNotice` 领域指令流。
+  Stream<({String daemonId, PluginWindowCommandModel command})>
+  get pluginWindowCommands => _pluginWindowCommandController.stream;
 
   StreamSubscription<String>? _deepLinkSub;
   StreamSubscription<String>? _liveActivityTapSub;
@@ -1198,6 +1227,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       _noticeRepo = GrpcNoticeRepository(conn.channel);
       _workspaceRepo = GrpcWorkspaceRepository(conn.channel);
       _usageRepo = GrpcUsageRepository(conn.channel);
+      _pluginRepo = GrpcPluginRepository(conn.channel);
 
       // 更新该设备的真实网络 RTT 延迟。
       _updateDeviceLatency(daemonId, conn.latencyMs);
@@ -2228,6 +2258,15 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           case noticev1.NoticeFrame_Payload.sessionChanged:
           case noticev1.NoticeFrame_Payload.noticeGap:
             unawaited(_refreshSessionsSilently());
+          case noticev1.NoticeFrame_Payload.pluginWindowCommand:
+            if (!_pluginWindowCommandController.isClosed) {
+              _pluginWindowCommandController.add((
+                daemonId: daemonId,
+                command: GrpcPluginRepository.mapWindowCommandNotice(
+                  frame.pluginWindowCommand,
+                ),
+              ));
+            }
           case noticev1.NoticeFrame_Payload.workspaceFsChanged:
           case noticev1.NoticeFrame_Payload.backgroundTask:
           case noticev1.NoticeFrame_Payload.heartbeat:
@@ -3140,6 +3179,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     _noticeRepo = null;
     _workspaceRepo = null;
     _usageRepo = null;
+    _pluginRepo = null;
     final conn = _activeConnection;
     _activeConnection = null;
     if (conn != null) {
@@ -3175,6 +3215,9 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     final liveSub = _liveActivityTapSub;
     _liveActivityTapSub = null;
     unawaited(liveSub?.cancel());
+    if (!_pluginWindowCommandController.isClosed) {
+      unawaited(_pluginWindowCommandController.close());
+    }
     if (_services.systemLink case final DisposablePlatformPort port) {
       unawaited(port.dispose());
     }

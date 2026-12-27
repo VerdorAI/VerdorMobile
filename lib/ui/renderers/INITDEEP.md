@@ -16,7 +16,8 @@ lib/ui/renderers/
 ├── approval_card_renderer.dart      # ApprovalCardRenderer（普通/生物识别权限审批卡与他端已裁决回执）
 ├── elicitation_renderer.dart        # ElicitationCardRenderer（结构化多选圆角胶囊提问卡）
 ├── rollback_selector_renderer.dart  # RollbackSelectorRenderer（对话+文件 / 仅对话 / 仅文件三模态回退确认器）
-├── sdui_card_renderer.dart          # SduiCardRenderer（零 WebView 安全白名单进度/指标/日志声明式卡）
+├── sdui_card_renderer.dart          # SduiCardRenderer（零 WebView 安全白名单进度/指标/日志/sprite_sheet 声明式卡与 open_window 动作）
+├── sdui_sprite_sheet_renderer.dart  # SduiSpriteSheetRenderer（纯 widgets.dart CustomPaint 通用 2D 网格图集帧渲染、trackBinding 与 3 轮沉降）
 ├── unified_diff_renderer.dart       # UnifiedDiffRenderer（单栏 Unified Diff、文件切换胶囊、固定绿已审阅标记、软换行切换）
 ├── terminal_log_renderer.dart       # TerminalLogRenderer（仅依赖 xterm/core.dart VT100 状态机 + 快捷按键条 + 命令输入行）
 └── verdor_chart_renderer.dart       # VerdorTrendChartRenderer（全仓唯一 fl_chart 入口，支持面积图/胶囊柱图与跟手探测）
@@ -33,7 +34,7 @@ lib/ui/renderers/
 | 修改单栏 Diff 渲染、软换行或审阅按钮 | `unified_diff_renderer.dart` | `diffAddBg/Fg`、`diffDelBg/Fg` 与 `done` 固定完成绿 |
 | 修改远端流式终端 ANSI 着色与快捷按键条 | `terminal_log_renderer.dart` | `didUpdateWidget` 增量喂入原始 UTF-8 `chunks`，内部固定解析同配色暗态令牌 |
 | 修改用量趋势面积图/柱状图或数值格式化 | `verdor_chart_renderer.dart` | `VerdorTrendChartRenderer`、`VerdorMobileChartMode`、`formatCompactChartValue` |
-| 修改多选提问 / 三模态回退 / 声明式卡片 | `elicitation_renderer.dart` / `rollback_selector_renderer.dart` / `sdui_card_renderer.dart` | 纯回调驱动，零业务状态耦合 |
+| 修改多选提问 / 三模态回退 / 声明式卡片与图集帧动画 | `elicitation_renderer.dart` / `rollback_selector_renderer.dart` / `sdui_card_renderer.dart` / `sdui_sprite_sheet_renderer.dart` | 纯回调驱动，零业务状态耦合，遵循减动效与后台停帧 |
 
 ## 约定
 

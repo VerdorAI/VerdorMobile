@@ -285,6 +285,15 @@ const NoticeFrame$json = {
       '9': 0,
       '10': 'directEndpointsChanged'
     },
+    {
+      '1': 'plugin_window_command',
+      '3': 37,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginWindowCommandNotice',
+      '9': 0,
+      '10': 'pluginWindowCommand'
+    },
   ],
   '8': [
     {'1': 'payload'},
@@ -337,7 +346,9 @@ final $typed_data.Uint8List noticeFrameDescriptor = $convert.base64Decode(
     '1hdGlvbkNoYW5nZWQSUgoQYXJ0aWZhY3RfY2hhbmdlZBgjIAEoCzIlLnZlcmRvci5jb3JlLnYx'
     'LkFydGlmYWN0Q2hhbmdlZE5vdGljZUgAUg9hcnRpZmFjdENoYW5nZWQSaAoYZGlyZWN0X2VuZH'
     'BvaW50c19jaGFuZ2VkGCQgASgLMiwudmVyZG9yLmNvcmUudjEuRGlyZWN0RW5kcG9pbnRzQ2hh'
-    'bmdlZE5vdGljZUgAUhZkaXJlY3RFbmRwb2ludHNDaGFuZ2VkQgkKB3BheWxvYWQ=');
+    'bmdlZE5vdGljZUgAUhZkaXJlY3RFbmRwb2ludHNDaGFuZ2VkEl8KFXBsdWdpbl93aW5kb3dfY2'
+    '9tbWFuZBglIAEoCzIpLnZlcmRvci5jb3JlLnYxLlBsdWdpbldpbmRvd0NvbW1hbmROb3RpY2VI'
+    'AFITcGx1Z2luV2luZG93Q29tbWFuZEIJCgdwYXlsb2Fk');
 
 @$core.Deprecated('Use configChangedNoticeDescriptor instead')
 const ConfigChangedNotice$json = {
@@ -1139,3 +1150,87 @@ final $typed_data.Uint8List directEndpointsChangedNoticeDescriptor = $convert.ba
     'syIi52ZXJkb3IuY29yZS52MS5EaXJlY3RFbmRwb2ludEluZm9SD2RpcmVjdEVuZHBvaW50cxIf'
     'CgtjZXJ0X3NoYTI1NhgCIAEoCVIKY2VydFNoYTI1NhImCg91cGRhdGVkX3VuaXhfbXMYAyABKA'
     'NSDXVwZGF0ZWRVbml4TXM=');
+
+@$core.Deprecated('Use pluginWindowCommandNoticeDescriptor instead')
+const PluginWindowCommandNotice$json = {
+  '1': 'PluginWindowCommandNotice',
+  '2': [
+    {'1': 'plugin_id', '3': 1, '4': 1, '5': 9, '10': 'pluginId'},
+    {'1': 'workspace_root', '3': 2, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {'1': 'session_id', '3': 3, '4': 1, '5': 9, '10': 'sessionId'},
+    {'1': 'op', '3': 4, '4': 1, '5': 9, '10': 'op'},
+    {'1': 'window_key', '3': 5, '4': 1, '5': 9, '10': 'windowKey'},
+    {'1': 'preset', '3': 6, '4': 1, '5': 9, '10': 'preset'},
+    {'1': 'blueprint_key', '3': 7, '4': 1, '5': 9, '10': 'blueprintKey'},
+    {'1': 'title', '3': 8, '4': 1, '5': 9, '10': 'title'},
+    {'1': 'view_id', '3': 9, '4': 1, '5': 9, '10': 'viewId'},
+    {'1': 'entry', '3': 10, '4': 1, '5': 9, '10': 'entry'},
+    {'1': 'state_json', '3': 11, '4': 1, '5': 9, '10': 'stateJson'},
+    {'1': 'preferred_width', '3': 12, '4': 1, '5': 13, '10': 'preferredWidth'},
+    {
+      '1': 'preferred_height',
+      '3': 13,
+      '4': 1,
+      '5': 13,
+      '10': 'preferredHeight'
+    },
+    {
+      '1': 'always_on_top',
+      '3': 14,
+      '4': 1,
+      '5': 8,
+      '9': 0,
+      '10': 'alwaysOnTop',
+      '17': true
+    },
+    {
+      '1': 'resizable',
+      '3': 15,
+      '4': 1,
+      '5': 8,
+      '9': 1,
+      '10': 'resizable',
+      '17': true
+    },
+    {'1': 'user_initiated', '3': 16, '4': 1, '5': 8, '10': 'userInitiated'},
+    {
+      '1': 'visible',
+      '3': 17,
+      '4': 1,
+      '5': 8,
+      '9': 2,
+      '10': 'visible',
+      '17': true
+    },
+    {
+      '1': 'summary',
+      '3': 18,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginWindowSummary',
+      '10': 'summary'
+    },
+    {'1': 'refresh_view', '3': 19, '4': 1, '5': 8, '10': 'refreshView'},
+  ],
+  '8': [
+    {'1': '_always_on_top'},
+    {'1': '_resizable'},
+    {'1': '_visible'},
+  ],
+};
+
+/// Descriptor for `PluginWindowCommandNotice`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pluginWindowCommandNoticeDescriptor = $convert.base64Decode(
+    'ChlQbHVnaW5XaW5kb3dDb21tYW5kTm90aWNlEhsKCXBsdWdpbl9pZBgBIAEoCVIIcGx1Z2luSW'
+    'QSJQoOd29ya3NwYWNlX3Jvb3QYAiABKAlSDXdvcmtzcGFjZVJvb3QSHQoKc2Vzc2lvbl9pZBgD'
+    'IAEoCVIJc2Vzc2lvbklkEg4KAm9wGAQgASgJUgJvcBIdCgp3aW5kb3dfa2V5GAUgASgJUgl3aW'
+    '5kb3dLZXkSFgoGcHJlc2V0GAYgASgJUgZwcmVzZXQSIwoNYmx1ZXByaW50X2tleRgHIAEoCVIM'
+    'Ymx1ZXByaW50S2V5EhQKBXRpdGxlGAggASgJUgV0aXRsZRIXCgd2aWV3X2lkGAkgASgJUgZ2aW'
+    'V3SWQSFAoFZW50cnkYCiABKAlSBWVudHJ5Eh0KCnN0YXRlX2pzb24YCyABKAlSCXN0YXRlSnNv'
+    'bhInCg9wcmVmZXJyZWRfd2lkdGgYDCABKA1SDnByZWZlcnJlZFdpZHRoEikKEHByZWZlcnJlZF'
+    '9oZWlnaHQYDSABKA1SD3ByZWZlcnJlZEhlaWdodBInCg1hbHdheXNfb25fdG9wGA4gASgISABS'
+    'C2Fsd2F5c09uVG9wiAEBEiEKCXJlc2l6YWJsZRgPIAEoCEgBUglyZXNpemFibGWIAQESJQoOdX'
+    'Nlcl9pbml0aWF0ZWQYECABKAhSDXVzZXJJbml0aWF0ZWQSHQoHdmlzaWJsZRgRIAEoCEgCUgd2'
+    'aXNpYmxliAEBEj0KB3N1bW1hcnkYEiABKAsyIy52ZXJkb3IuY29yZS52MS5QbHVnaW5XaW5kb3'
+    'dTdW1tYXJ5UgdzdW1tYXJ5EiEKDHJlZnJlc2hfdmlldxgTIAEoCFILcmVmcmVzaFZpZXdCEAoO'
+    'X2Fsd2F5c19vbl90b3BCDAoKX3Jlc2l6YWJsZUIKCghfdmlzaWJsZQ==');

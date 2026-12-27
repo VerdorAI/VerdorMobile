@@ -124,6 +124,7 @@ enum NoticeFrame_Payload {
   automationChanged,
   artifactChanged,
   directEndpointsChanged,
+  pluginWindowCommand,
   notSet
 }
 
@@ -158,6 +159,7 @@ class NoticeFrame extends $pb.GeneratedMessage {
     AutomationChangedNotice? automationChanged,
     ArtifactChangedNotice? artifactChanged,
     DirectEndpointsChangedNotice? directEndpointsChanged,
+    PluginWindowCommandNotice? pluginWindowCommand,
   }) {
     final result = NoticeFrame._();
     if (noticeId != null) result.noticeId = noticeId;
@@ -200,6 +202,8 @@ class NoticeFrame extends $pb.GeneratedMessage {
     if (artifactChanged != null) result.artifactChanged = artifactChanged;
     if (directEndpointsChanged != null)
       result.directEndpointsChanged = directEndpointsChanged;
+    if (pluginWindowCommand != null)
+      result.pluginWindowCommand = pluginWindowCommand;
     return result;
   }
 
@@ -241,6 +245,7 @@ class NoticeFrame extends $pb.GeneratedMessage {
     34: NoticeFrame_Payload.automationChanged,
     35: NoticeFrame_Payload.artifactChanged,
     36: NoticeFrame_Payload.directEndpointsChanged,
+    37: NoticeFrame_Payload.pluginWindowCommand,
     0: NoticeFrame_Payload.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -274,7 +279,8 @@ class NoticeFrame extends $pb.GeneratedMessage {
       33,
       34,
       35,
-      36
+      36,
+      37
     ])
     ..a<$fixnum.Int64>(
         1, _omitFieldNames ? '' : 'noticeId', $pb.PbFieldType.OU6,
@@ -348,6 +354,9 @@ class NoticeFrame extends $pb.GeneratedMessage {
     ..aOM<DirectEndpointsChangedNotice>(
         36, _omitFieldNames ? '' : 'directEndpointsChanged',
         subBuilder: DirectEndpointsChangedNotice.$_createMessage)
+    ..aOM<PluginWindowCommandNotice>(
+        37, _omitFieldNames ? '' : 'pluginWindowCommand',
+        subBuilder: PluginWindowCommandNotice.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -399,6 +408,7 @@ class NoticeFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(34)
   @$pb.TagNumber(35)
   @$pb.TagNumber(36)
+  @$pb.TagNumber(37)
   NoticeFrame_Payload whichPayload() =>
       _NoticeFrame_PayloadByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(10)
@@ -428,6 +438,7 @@ class NoticeFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(34)
   @$pb.TagNumber(35)
   @$pb.TagNumber(36)
+  @$pb.TagNumber(37)
   void clearPayload() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -755,6 +766,18 @@ class NoticeFrame extends $pb.GeneratedMessage {
   void clearDirectEndpointsChanged() => $_clearField(36);
   @$pb.TagNumber(36)
   DirectEndpointsChangedNotice ensureDirectEndpointsChanged() => $_ensure(28);
+
+  @$pb.TagNumber(37)
+  PluginWindowCommandNotice get pluginWindowCommand => $_getN(29);
+  @$pb.TagNumber(37)
+  set pluginWindowCommand(PluginWindowCommandNotice value) =>
+      $_setField(37, value);
+  @$pb.TagNumber(37)
+  $core.bool hasPluginWindowCommand() => $_has(29);
+  @$pb.TagNumber(37)
+  void clearPluginWindowCommand() => $_clearField(37);
+  @$pb.TagNumber(37)
+  PluginWindowCommandNotice ensurePluginWindowCommand() => $_ensure(29);
 }
 
 class ConfigChangedNotice extends $pb.GeneratedMessage {
@@ -4016,6 +4039,289 @@ class DirectEndpointsChangedNotice extends $pb.GeneratedMessage {
   $core.bool hasUpdatedUnixMs() => $_has(2);
   @$pb.TagNumber(3)
   void clearUpdatedUnixMs() => $_clearField(3);
+}
+
+/// PluginWindowCommandNotice dispatches host.window@v1 open/update/close commands to connected client hosts (design/0091).
+class PluginWindowCommandNotice extends $pb.GeneratedMessage {
+  factory PluginWindowCommandNotice({
+    $core.String? pluginId,
+    $core.String? workspaceRoot,
+    $core.String? sessionId,
+    $core.String? op,
+    $core.String? windowKey,
+    $core.String? preset,
+    $core.String? blueprintKey,
+    $core.String? title,
+    $core.String? viewId,
+    $core.String? entry,
+    $core.String? stateJson,
+    $core.int? preferredWidth,
+    $core.int? preferredHeight,
+    $core.bool? alwaysOnTop,
+    $core.bool? resizable,
+    $core.bool? userInitiated,
+    $core.bool? visible,
+    $2.PluginWindowSummary? summary,
+    $core.bool? refreshView,
+  }) {
+    final result = PluginWindowCommandNotice._();
+    if (pluginId != null) result.pluginId = pluginId;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (sessionId != null) result.sessionId = sessionId;
+    if (op != null) result.op = op;
+    if (windowKey != null) result.windowKey = windowKey;
+    if (preset != null) result.preset = preset;
+    if (blueprintKey != null) result.blueprintKey = blueprintKey;
+    if (title != null) result.title = title;
+    if (viewId != null) result.viewId = viewId;
+    if (entry != null) result.entry = entry;
+    if (stateJson != null) result.stateJson = stateJson;
+    if (preferredWidth != null) result.preferredWidth = preferredWidth;
+    if (preferredHeight != null) result.preferredHeight = preferredHeight;
+    if (alwaysOnTop != null) result.alwaysOnTop = alwaysOnTop;
+    if (resizable != null) result.resizable = resizable;
+    if (userInitiated != null) result.userInitiated = userInitiated;
+    if (visible != null) result.visible = visible;
+    if (summary != null) result.summary = summary;
+    if (refreshView != null) result.refreshView = refreshView;
+    return result;
+  }
+
+  PluginWindowCommandNotice._();
+
+  factory PluginWindowCommandNotice.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginWindowCommandNotice()..mergeFromBuffer(data, registry);
+  factory PluginWindowCommandNotice.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginWindowCommandNotice()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginWindowCommandNotice',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginWindowCommandNotice.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(2, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(3, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(4, _omitFieldNames ? '' : 'op')
+    ..aOS(5, _omitFieldNames ? '' : 'windowKey')
+    ..aOS(6, _omitFieldNames ? '' : 'preset')
+    ..aOS(7, _omitFieldNames ? '' : 'blueprintKey')
+    ..aOS(8, _omitFieldNames ? '' : 'title')
+    ..aOS(9, _omitFieldNames ? '' : 'viewId')
+    ..aOS(10, _omitFieldNames ? '' : 'entry')
+    ..aOS(11, _omitFieldNames ? '' : 'stateJson')
+    ..aI(12, _omitFieldNames ? '' : 'preferredWidth',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(13, _omitFieldNames ? '' : 'preferredHeight',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aOB(14, _omitFieldNames ? '' : 'alwaysOnTop')
+    ..aOB(15, _omitFieldNames ? '' : 'resizable')
+    ..aOB(16, _omitFieldNames ? '' : 'userInitiated')
+    ..aOB(17, _omitFieldNames ? '' : 'visible')
+    ..aOM<$2.PluginWindowSummary>(18, _omitFieldNames ? '' : 'summary',
+        subBuilder: $2.PluginWindowSummary.$_createMessage)
+    ..aOB(19, _omitFieldNames ? '' : 'refreshView')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginWindowCommandNotice clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginWindowCommandNotice copyWith(
+          void Function(PluginWindowCommandNotice) updates) =>
+      super.copyWith((message) => updates(message as PluginWindowCommandNotice))
+          as PluginWindowCommandNotice;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginWindowCommandNotice() / PluginWindowCommandNotice.new instead')
+  static PluginWindowCommandNotice create() => PluginWindowCommandNotice._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      PluginWindowCommandNotice._();
+  @$core.override
+  PluginWindowCommandNotice createEmptyInstance() =>
+      PluginWindowCommandNotice._();
+  @$core.pragma('dart2js:noInline')
+  static PluginWindowCommandNotice getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginWindowCommandNotice>(
+          PluginWindowCommandNotice.$_createMessage);
+  static PluginWindowCommandNotice? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get pluginId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pluginId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get workspaceRoot => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set workspaceRoot($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWorkspaceRoot() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWorkspaceRoot() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get sessionId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set sessionId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSessionId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSessionId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get op => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set op($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasOp() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearOp() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get windowKey => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set windowKey($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasWindowKey() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearWindowKey() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get preset => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set preset($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasPreset() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearPreset() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get blueprintKey => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set blueprintKey($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasBlueprintKey() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearBlueprintKey() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get title => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set title($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasTitle() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearTitle() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get viewId => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set viewId($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasViewId() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearViewId() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get entry => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set entry($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasEntry() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearEntry() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.String get stateJson => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set stateJson($core.String value) => $_setString(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasStateJson() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearStateJson() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.int get preferredWidth => $_getIZ(11);
+  @$pb.TagNumber(12)
+  set preferredWidth($core.int value) => $_setUnsignedInt32(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasPreferredWidth() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearPreferredWidth() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.int get preferredHeight => $_getIZ(12);
+  @$pb.TagNumber(13)
+  set preferredHeight($core.int value) => $_setUnsignedInt32(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasPreferredHeight() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearPreferredHeight() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.bool get alwaysOnTop => $_getBF(13);
+  @$pb.TagNumber(14)
+  set alwaysOnTop($core.bool value) => $_setBool(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasAlwaysOnTop() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearAlwaysOnTop() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.bool get resizable => $_getBF(14);
+  @$pb.TagNumber(15)
+  set resizable($core.bool value) => $_setBool(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasResizable() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearResizable() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  $core.bool get userInitiated => $_getBF(15);
+  @$pb.TagNumber(16)
+  set userInitiated($core.bool value) => $_setBool(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasUserInitiated() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearUserInitiated() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $core.bool get visible => $_getBF(16);
+  @$pb.TagNumber(17)
+  set visible($core.bool value) => $_setBool(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasVisible() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearVisible() => $_clearField(17);
+
+  @$pb.TagNumber(18)
+  $2.PluginWindowSummary get summary => $_getN(17);
+  @$pb.TagNumber(18)
+  set summary($2.PluginWindowSummary value) => $_setField(18, value);
+  @$pb.TagNumber(18)
+  $core.bool hasSummary() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearSummary() => $_clearField(18);
+  @$pb.TagNumber(18)
+  $2.PluginWindowSummary ensureSummary() => $_ensure(17);
+
+  @$pb.TagNumber(19)
+  $core.bool get refreshView => $_getBF(18);
+  @$pb.TagNumber(19)
+  set refreshView($core.bool value) => $_setBool(18, value);
+  @$pb.TagNumber(19)
+  $core.bool hasRefreshView() => $_has(18);
+  @$pb.TagNumber(19)
+  void clearRefreshView() => $_clearField(19);
 }
 
 const $core.bool _omitFieldNames =

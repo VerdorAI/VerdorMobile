@@ -1,8 +1,10 @@
 /// 声明式扩展卡片（SDUI）、结构化提问与三模态回退领域模型（纯 Dart）。
 ///
-/// 依据 `design/0018`、`design/0043` 与 `spec/0013`：
-/// 一期移动端严禁引入嵌入式 WebView 渲染第三方插件 HTML，统一消费白名单声明式模型。
+/// 依据 `design/0018`、`design/0043`、`design/0091` 与 `spec/0013`：
+/// 移动端严禁引入嵌入式 WebView 渲染第三方插件 HTML，统一消费白名单声明式模型。
 library;
+
+import 'package:verdor_mobile/domain/sdui/plugin_window_models.dart';
 
 /// 三模态工作区回退模式（对齐 `design/0043`）。
 enum RollbackMode {
@@ -28,7 +30,7 @@ class SduiMetric {
   final String value;
 }
 
-/// 声明式扩展卡片模型（如构建流水线、测试进度等安全白名单视图）。
+/// 声明式扩展卡片模型（如构建流水线、测试进度与通用序列帧扩展视图）。
 class SduiCardModel {
   /// 构造声明式卡片模型。
   const SduiCardModel({
@@ -37,6 +39,7 @@ class SduiCardModel {
     required this.progressPercent,
     required this.metrics,
     this.logLines = const <String>[],
+    this.nodes = const <SduiViewNodeModel>[],
   });
 
   /// 卡片唯一标识。
@@ -53,6 +56,9 @@ class SduiCardModel {
 
   /// 可选折叠日志行。
   final List<String> logLines;
+
+  /// 可选内嵌白名单声明式子节点列表（兼容 `sprite_sheet` 与 `open_window` 按钮）。
+  final List<SduiViewNodeModel> nodes;
 }
 
 /// 移动端单栏 Unified Diff 单行数据模型。

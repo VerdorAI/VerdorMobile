@@ -16,16 +16,21 @@ import 'package:flutter/services.dart'
     show SystemChrome, SystemUiOverlayStyle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:verdor_mobile/core/config/app_config.dart';
 import 'package:verdor_mobile/domain/approval/approval_models.dart';
+import 'package:verdor_mobile/domain/sdui/plugin_window_models.dart';
 import 'package:verdor_mobile/domain/workspace/mobile_domain_models.dart';
 import 'package:verdor_mobile/features/connection/connection_sheets.dart';
 import 'package:verdor_mobile/features/hub/hub_screen.dart';
 import 'package:verdor_mobile/features/machine/tri_workspace_screen.dart';
+import 'package:verdor_mobile/features/state/plugin_windows_state.dart';
 import 'package:verdor_mobile/features/state/preferences_state.dart';
+import 'package:verdor_mobile/features/subpages/plugin_window_page.dart';
 import 'package:verdor_mobile/features/subpages/subpage_host.dart';
 import 'package:verdor_mobile/features/workspace_state.dart';
 import 'package:verdor_mobile/ui/overlays/headless_popover.dart';
 import 'package:verdor_mobile/ui/overlays/in_app_live_capsule.dart';
+import 'package:verdor_mobile/ui/overlays/plugin_overlay_host.dart';
 import 'package:verdor_mobile/ui/shell/adaptive_shell.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
@@ -63,6 +68,37 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
     _lifecycleListener = AppLifecycleListener(
       onResume: () {
         unawaited(ref.read(mobileWorkspaceProvider.notifier).handleAppResumed());
+        unawaited(
+          ref
+              .read(pluginWindowsProvider.notifier)
+              .setAppLifecycleBackgrounded(
+                false,
+                liveCapsuleEnabled:
+                    ref.read(mobilePreferencesProvider).liveCapsuleEnabled,
+              ),
+        );
+      },
+      onPause: () {
+        unawaited(
+          ref
+              .read(pluginWindowsProvider.notifier)
+              .setAppLifecycleBackgrounded(
+                true,
+                liveCapsuleEnabled:
+                    ref.read(mobilePreferencesProvider).liveCapsuleEnabled,
+              ),
+        );
+      },
+      onHide: () {
+        unawaited(
+          ref
+              .read(pluginWindowsProvider.notifier)
+              .setAppLifecycleBackgrounded(
+                true,
+                liveCapsuleEnabled:
+                    ref.read(mobilePreferencesProvider).liveCapsuleEnabled,
+              ),
+        );
       },
     );
   }
@@ -204,6 +240,64 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
             SubpageSection.settings,
           ),
         ),
+        GoRoute(
+          path: '/plugin-window/:pluginId/:windowKey',
+          pageBuilder: (context, goState) {
+            final pluginId = Uri.decodeComponent(
+              goState.pathParameters['pluginId'] ?? '',
+            );
+            final windowKey = Uri.decodeComponent(
+              goState.pathParameters['windowKey'] ?? '',
+            );
+            return _adaptivePage(
+              key: goState.pageKey,
+              child: Consumer(
+                builder: (ctx, ref, _) {
+                  final prefs = ref.watch(mobilePreferencesProvider);
+                  final ws = ref.watch(mobileWorkspaceProvider);
+                  final pluginState = ref.watch(pluginWindowsProvider);
+                  final tokens = PaperInkTokens.resolve(
+                    preference: prefs.themePreference,
+                    platformBrightness: MediaQuery.platformBrightnessOf(ctx),
+                    palette: prefs.colorPalette,
+                  );
+                  final matching =
+                      pluginState.openPanels
+                          .where(
+                            (p) =>
+                                p.pluginId == pluginId &&
+                                p.windowKey == windowKey,
+                          )
+                          .firstOrNull ??
+                      OpenPluginPanelState(
+                        daemonId: ws.activeDeviceId,
+                        pluginId: pluginId,
+                        pluginDisplayName: pluginId,
+                        windowKey: windowKey,
+                        title: pluginId,
+                        viewId: 'main',
+                        workspaceRoot: ws.activeWorkspaceRoot,
+                      );
+                  return PluginWindowPage(
+                    tokens: tokens,
+                    panel: matching,
+                    hostActivity: ws.deriveHostActivity(
+                      reducedMotion:
+                          prefs.motionPreference == MotionPreference.reduced,
+                    ),
+                    onClose: () {
+                      if (ctx.canPop()) {
+                        ctx.pop();
+                      } else {
+                        ctx.go('/');
+                      }
+                    },
+                  );
+                },
+              ),
+            );
+          },
+        ),
       ],
     );
   }
@@ -302,6 +396,7 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
   Widget build(BuildContext context) {
     final prefs = ref.watch(mobilePreferencesProvider);
     final wsState = ref.watch(mobileWorkspaceProvider);
+    final pluginState = ref.watch(pluginWindowsProvider);
     final brightness = MediaQuery.platformBrightnessOf(context);
     final tokens = PaperInkTokens.resolve(
       preference: prefs.themePreference,
@@ -368,10 +463,29 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
     final pendingApprovals = wsState.approvals
         .where((a) => a.state == ApprovalDecisionState.pending)
         .toList(growable: false);
-    final showInAppCapsule =
+    final showCoreInAppCapsule =
         !wsState.nativeLiveActivityActive &&
         prefs.liveCapsuleEnabled &&
         (pendingApprovals.isNotEmpty || wsState.activeTurnRunning);
+    final showPluginFallbackCapsule =
+        !showCoreInAppCapsule &&
+        !pluginState.pluginLiveActivityActive &&
+        prefs.liveCapsuleEnabled &&
+        pluginState.fallbackLiveCapsuleSummary != null;
+    final showInAppCapsule = showCoreInAppCapsule || showPluginFallbackCapsule;
+    final reducedMotion = prefs.motionPreference == MotionPreference.reduced;
+    final hostActivity = wsState.deriveHostActivity(
+      reducedMotion: reducedMotion,
+    );
+    final activeDeviceId = wsState.activeDeviceId;
+    final overlayEntries = _buildOverlayEntries(
+      pluginState: pluginState,
+      daemonId: activeDeviceId,
+    );
+    final activeOverlayIndex = pluginState.activeOverlayIndexForDevice(
+      activeDeviceId,
+    );
+    final topPanel = pluginState.topPanel;
 
     return WidgetsApp.router(
       title: '幽篁',
@@ -385,6 +499,8 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
       routerConfig: _router,
       builder: (context, child) {
         final topInset = MediaQuery.paddingOf(context).top;
+        final isWideViewport =
+            MediaQuery.sizeOf(context).width >= AppConfig.expandedBreakpoint;
         return VerdorThemeScope(
           tokens: tokens,
           child: AnnotatedRegion<SystemUiOverlayStyle>(
@@ -401,6 +517,36 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
                   fit: StackFit.expand,
                   children: <Widget>[
                     child ?? const SizedBox.shrink(),
+                    if (overlayEntries.isNotEmpty)
+                      PluginOverlayHost(
+                        tokens: tokens,
+                        entries: overlayEntries,
+                        activeIndex: activeOverlayIndex,
+                        hostActivity: hostActivity,
+                        reducedMotion: reducedMotion,
+                        paused: pluginState.isBackgrounded,
+                        onSelectActiveIndex: (nextIdx) => ref
+                            .read(pluginWindowsProvider.notifier)
+                            .selectOverlayIndex(
+                              daemonId: activeDeviceId,
+                              index: nextIdx,
+                            ),
+                        onTapOverlay: (entry) => _openOverlayPopover(
+                          tokens: tokens,
+                          daemonId: activeDeviceId,
+                          workspaceRoot: wsState.activeWorkspaceRoot,
+                          entry: entry,
+                          pluginState: pluginState,
+                        ),
+                      ),
+                    if (topPanel != null)
+                      PluginWindowPage(
+                        tokens: tokens,
+                        panel: topPanel,
+                        hostActivity: hostActivity,
+                        forceFloatingSidePanel: isWideViewport,
+                        onClose: () {},
+                      ),
                     if (showInAppCapsule)
                       Positioned(
                         top: topInset + 6,
@@ -409,6 +555,7 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
                         child: _buildLiveCapsuleOverlay(
                           tokens: tokens,
                           state: wsState,
+                          pluginState: pluginState,
                           pendingApprovals: pendingApprovals,
                           privacyMasked: prefs.privacyLockScreenEnabled,
                         ),
@@ -423,9 +570,123 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
     );
   }
 
+  List<PluginOverlayEntry> _buildOverlayEntries({
+    required PluginWindowsState pluginState,
+    required String daemonId,
+  }) {
+    if (daemonId.isEmpty) {
+      return const <PluginOverlayEntry>[];
+    }
+    final blueprints = pluginState.activeOverlaysForDevice(daemonId);
+    if (blueprints.isEmpty) {
+      return const <PluginOverlayEntry>[];
+    }
+    return blueprints
+        .map((bp) {
+          final key = '$daemonId::${bp.pluginId}::${bp.windowKey}';
+          final doc = pluginState.overlayDocuments[key];
+          final sprite = doc?.findFirstSpriteSheet();
+          final image = sprite != null
+              ? pluginState.decodedImages['${bp.pluginId}::${sprite.assetPath}']
+              : null;
+          final summary = pluginState.summariesByKey[key] ?? doc?.windowSummary;
+          final width = bp.defaultWidth > 0
+              ? bp.defaultWidth.toDouble().clamp(52.0, 128.0)
+              : 76.0;
+          final height = bp.defaultHeight > 0
+              ? bp.defaultHeight.toDouble().clamp(52.0, 128.0)
+              : 82.0;
+          return PluginOverlayEntry(
+            pluginId: bp.pluginId,
+            windowKey: bp.windowKey,
+            title: bp.displayTitle,
+            spriteSheet: sprite,
+            image: image,
+            summary: summary,
+            preferredSize: Size(width, height),
+          );
+        })
+        .toList(growable: false);
+  }
+
+  void _openOverlayPopover({
+    required PaperInkTokens tokens,
+    required String daemonId,
+    required String workspaceRoot,
+    required PluginOverlayEntry entry,
+    required PluginWindowsState pluginState,
+  }) {
+    final navCtx = _rootNavigatorKey.currentContext;
+    if (navCtx == null || !navCtx.mounted) {
+      return;
+    }
+    final panelBlueprints =
+        (pluginState.pluginsByDevice[daemonId] ??
+                const <PluginDescriptorModel>[])
+            .where((p) => p.pluginId == entry.pluginId)
+            .expand((p) => p.windows)
+            .where(
+              (w) => w.preset == PluginWindowPreset.panel && w.isMobileVisible,
+            )
+            .toList(growable: false);
+    final actions = <HeadlessMenuAction<String>>[
+      for (final panelBp in panelBlueprints)
+        HeadlessMenuAction<String>(
+          value: 'open:${panelBp.windowKey}',
+          label: '打开「${panelBp.displayTitle}」',
+          subtitle: '以独立扩展面板查看与操作',
+        ),
+      const HeadlessMenuAction<String>(
+        value: 'hide',
+        label: '暂时收起此悬浮扩展',
+        subtitle: '后续可从电脑端或通知重新唤起',
+      ),
+    ];
+    unawaited(
+      showAdaptiveContextMenu<String>(
+        context: navCtx,
+        tokens: tokens,
+        headerLabel: entry.summary?.title.isNotEmpty == true
+            ? '${entry.title} · ${entry.summary!.title}'
+            : entry.title,
+        actions: actions,
+      ).then((picked) {
+        if (picked == null) {
+          return;
+        }
+        final ctrl = ref.read(pluginWindowsProvider.notifier);
+        if (picked.startsWith('open:')) {
+          final targetKey = picked.substring('open:'.length);
+          unawaited(
+            ctrl.openPanel(
+              daemonId: daemonId,
+              pluginId: entry.pluginId,
+              windowKey: targetKey,
+              workspaceRoot: workspaceRoot,
+            ),
+          );
+        } else if (picked == 'hide') {
+          unawaited(
+            ctrl.handleWindowCommand(
+              daemonId: daemonId,
+              command: PluginWindowCommandModel(
+                pluginId: entry.pluginId,
+                workspaceRoot: workspaceRoot,
+                op: PluginWindowCommandOp.close,
+                windowKey: entry.windowKey,
+                preset: PluginWindowPreset.overlay,
+              ),
+            ),
+          );
+        }
+      }),
+    );
+  }
+
   Widget _buildLiveCapsuleOverlay({
     required PaperInkTokens tokens,
     required MobileWorkspaceState state,
+    required PluginWindowsState pluginState,
     required List<PendingApproval> pendingApprovals,
     required bool privacyMasked,
   }) {
@@ -452,24 +713,60 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
       );
     }
 
-    final devName = state.activeDevice?.displayName ?? '我的电脑';
-    final projName = state.activeSession?.projectName ?? '自由对话';
-    return InAppLiveCapsule(
-      tokens: tokens,
-      title: '$devName · $projName',
-      detail: '智能体正在远端电脑持续执行任务',
-      badgeLabel: '运行中',
-      isWarning: false,
-      onJump: () {
-        if (state.activeDeviceId.isNotEmpty) {
-          _router.go(
-            _buildMachineRoute(
-              state.activeDeviceId,
-              sessionId: state.activeSessionId,
-            ),
-          );
-        }
-      },
-    );
+    if (state.activeTurnRunning) {
+      final devName = state.activeDevice?.displayName ?? '我的电脑';
+      final projName = state.activeSession?.projectName ?? '自由对话';
+      return InAppLiveCapsule(
+        tokens: tokens,
+        title: '$devName · $projName',
+        detail: '智能体正在远端电脑持续执行任务',
+        badgeLabel: '运行中',
+        isWarning: false,
+        onJump: () {
+          if (state.activeDeviceId.isNotEmpty) {
+            _router.go(
+              _buildMachineRoute(
+                state.activeDeviceId,
+                sessionId: state.activeSessionId,
+              ),
+            );
+          }
+        },
+      );
+    }
+
+    final pluginSummary = pluginState.fallbackLiveCapsuleSummary;
+    if (pluginSummary != null) {
+      final targetDaemon = pluginState.fallbackLiveCapsuleDaemonId.isNotEmpty
+          ? pluginState.fallbackLiveCapsuleDaemonId
+          : state.activeDeviceId;
+      return InAppLiveCapsule(
+        tokens: tokens,
+        title: pluginState.fallbackLiveCapsuleTitle.isNotEmpty
+            ? pluginState.fallbackLiveCapsuleTitle
+            : '扩展实况状态',
+        detail: privacyMasked
+            ? '扩展状态已更新，点击查看详情'
+            : (pluginSummary.subtitle.isNotEmpty
+                  ? pluginSummary.subtitle
+                  : '扩展正在远端同步最新状态'),
+        badgeLabel: pluginSummary.effectiveBadgeLabel,
+        isWarning: pluginSummary.isWarning,
+        onJump: () {
+          if (targetDaemon.isNotEmpty) {
+            _router.go(
+              _buildMachineRoute(
+                targetDaemon,
+                sessionId: pluginSummary.targetSessionId.isNotEmpty
+                    ? pluginSummary.targetSessionId
+                    : state.activeSessionId,
+              ),
+            );
+          }
+        },
+      );
+    }
+
+    return const SizedBox.shrink();
   }
 }
