@@ -1121,6 +1121,14 @@ const GetConfigSummaryResponse$json = {
       '6': '.verdor.core.v1.MarketplaceSettingsSummary',
       '10': 'marketplace'
     },
+    {
+      '1': 'network_proxy',
+      '3': 48,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.NetworkProxySettingsSummary',
+      '10': 'networkProxy'
+    },
   ],
   '8': [
     {'1': '_browser_use_enabled'},
@@ -1186,11 +1194,13 @@ final $typed_data.Uint8List getConfigSummaryResponseDescriptor = $convert.base64
     'QSNAoWZGlyZWN0X2FkdmVydGlzZV9hZGRycxgtIAMoCVIUZGlyZWN0QWR2ZXJ0aXNlQWRkcnMS'
     'PwocZGlyZWN0X2VmZmVjdGl2ZV9saXN0ZW5fYWRkchguIAEoCVIZZGlyZWN0RWZmZWN0aXZlTG'
     'lzdGVuQWRkchJMCgttYXJrZXRwbGFjZRgvIAEoCzIqLnZlcmRvci5jb3JlLnYxLk1hcmtldHBs'
-    'YWNlU2V0dGluZ3NTdW1tYXJ5UgttYXJrZXRwbGFjZUIWChRfYnJvd3Nlcl91c2VfZW5hYmxlZE'
-    'IZChdfZW5hYmxlX2Z1bGxfY2RwX2FjY2Vzc0IXChVfY29tcHV0ZXJfdXNlX2VuYWJsZWRCHgoc'
-    'X2NvbXB1dGVyX3VzZV9pbWFnZXNfZW5hYmxlZEIVChNfYXV0b21hdGlvbl9lbmFibGVkQh0KG1'
-    '9hdXRvbWF0aW9uX3dlYmhvb2tfZW5hYmxlZEIhCh9fYXV0b21hdGlvbl93ZWJob29rX2xpc3Rl'
-    'bl9hZGRyQiEKH19hdXRvbWF0aW9uX21heF9jb25jdXJyZW50X3J1bnM=');
+    'YWNlU2V0dGluZ3NTdW1tYXJ5UgttYXJrZXRwbGFjZRJQCg1uZXR3b3JrX3Byb3h5GDAgASgLMi'
+    'sudmVyZG9yLmNvcmUudjEuTmV0d29ya1Byb3h5U2V0dGluZ3NTdW1tYXJ5UgxuZXR3b3JrUHJv'
+    'eHlCFgoUX2Jyb3dzZXJfdXNlX2VuYWJsZWRCGQoXX2VuYWJsZV9mdWxsX2NkcF9hY2Nlc3NCFw'
+    'oVX2NvbXB1dGVyX3VzZV9lbmFibGVkQh4KHF9jb21wdXRlcl91c2VfaW1hZ2VzX2VuYWJsZWRC'
+    'FQoTX2F1dG9tYXRpb25fZW5hYmxlZEIdChtfYXV0b21hdGlvbl93ZWJob29rX2VuYWJsZWRCIQ'
+    'ofX2F1dG9tYXRpb25fd2ViaG9va19saXN0ZW5fYWRkckIhCh9fYXV0b21hdGlvbl9tYXhfY29u'
+    'Y3VycmVudF9ydW5z');
 
 @$core.Deprecated('Use updateSettingsRequestDescriptor instead')
 const UpdateSettingsRequest$json = {
@@ -1497,6 +1507,14 @@ const UpdateSettingsRequest$json = {
       '6': '.verdor.core.v1.MarketplaceSettingsPatch',
       '10': 'marketplace'
     },
+    {
+      '1': 'network_proxy',
+      '3': 35,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.NetworkProxySettingsPatch',
+      '10': 'networkProxy'
+    },
   ],
   '8': [
     {'1': '_default_provider'},
@@ -1571,20 +1589,22 @@ final $typed_data.Uint8List updateSettingsRequestDescriptor = $convert.base64Dec
     'JlYWNvbkVuYWJsZWSIAQESWgoWZGlyZWN0X2FkdmVydGlzZV9hZGRycxghIAEoCzIkLnZlcmRv'
     'ci5jb3JlLnYxLkRpcmVjdEFkdmVydGlzZUFkZHJzUhRkaXJlY3RBZHZlcnRpc2VBZGRycxJKCg'
     'ttYXJrZXRwbGFjZRgiIAEoCzIoLnZlcmRvci5jb3JlLnYxLk1hcmtldHBsYWNlU2V0dGluZ3NQ'
-    'YXRjaFILbWFya2V0cGxhY2VCEwoRX2RlZmF1bHRfcHJvdmlkZXJCEAoOX2RlZmF1bHRfbW9kZW'
-    'xCGQoXX2RlZmF1bHRfdGhpbmtpbmdfbGV2ZWxCFQoTX2RpcmVjdF9saXN0ZW5fYWRkckIRCg9f'
-    'ZGlyZWN0X2VuYWJsZWRCDwoNX2h1Yl9lbmRwb2ludEIOCgxfc29ja2V0X3BhdGhCEQoPX3VwZG'
-    'F0ZV9jaGFubmVsQhsKGV9tYXhfcm9sbGJhY2tfY2hlY2twb2ludHNCIQofX2FsbG93X2Jyb3dz'
-    'ZXJfaW50ZXJuYWxfY29va2llc0IZChdfYXV0b19hcmNoaXZlX2lkbGVfZGF5c0IeChxfYXJjaG'
-    'l2ZWRfd29ya3RyZWVfbWF4X2NvdW50Qh0KG19hcmNoaXZlZF93b3JrdHJlZV90dGxfZGF5c0IR'
-    'Cg9fbWVyZ2Vfc3RlZXJpbmdCEgoQX21lcmdlX2ZvbGxvd191cEIWChRfYnJvd3Nlcl91c2VfZW'
-    '5hYmxlZEIZChdfZW5hYmxlX2Z1bGxfY2RwX2FjY2Vzc0IXChVfY29tcHV0ZXJfdXNlX2VuYWJs'
-    'ZWRCHgocX2NvbXB1dGVyX3VzZV9pbWFnZXNfZW5hYmxlZEIVChNfYXV0b21hdGlvbl9lbmFibG'
-    'VkQh0KG19hdXRvbWF0aW9uX3dlYmhvb2tfZW5hYmxlZEIhCh9fYXV0b21hdGlvbl93ZWJob29r'
-    'X2xpc3Rlbl9hZGRyQiEKH19hdXRvbWF0aW9uX21heF9jb25jdXJyZW50X3J1bnNCCQoHX2xvY2'
-    'FsZUIiCiBfYXJjaGl2ZV9zbmFwc2hvdF9yZXRlbnRpb25fZGF5c0IWChRfZGlyZWN0X2F1dG9f'
-    'ZW5hYmxlZEIaChhfZGlyZWN0X2FsbG93X3B1YmxpY193YW5CJAoiX2RpcmVjdF9hZHZlcnRpc2'
-    'VfZW5kcG9pbnRzX3RvX2h1YkIcChpfZGlyZWN0X2xhbl9iZWFjb25fZW5hYmxlZA==');
+    'YXRjaFILbWFya2V0cGxhY2USTgoNbmV0d29ya19wcm94eRgjIAEoCzIpLnZlcmRvci5jb3JlLn'
+    'YxLk5ldHdvcmtQcm94eVNldHRpbmdzUGF0Y2hSDG5ldHdvcmtQcm94eUITChFfZGVmYXVsdF9w'
+    'cm92aWRlckIQCg5fZGVmYXVsdF9tb2RlbEIZChdfZGVmYXVsdF90aGlua2luZ19sZXZlbEIVCh'
+    'NfZGlyZWN0X2xpc3Rlbl9hZGRyQhEKD19kaXJlY3RfZW5hYmxlZEIPCg1faHViX2VuZHBvaW50'
+    'Qg4KDF9zb2NrZXRfcGF0aEIRCg9fdXBkYXRlX2NoYW5uZWxCGwoZX21heF9yb2xsYmFja19jaG'
+    'Vja3BvaW50c0IhCh9fYWxsb3dfYnJvd3Nlcl9pbnRlcm5hbF9jb29raWVzQhkKF19hdXRvX2Fy'
+    'Y2hpdmVfaWRsZV9kYXlzQh4KHF9hcmNoaXZlZF93b3JrdHJlZV9tYXhfY291bnRCHQobX2FyY2'
+    'hpdmVkX3dvcmt0cmVlX3R0bF9kYXlzQhEKD19tZXJnZV9zdGVlcmluZ0ISChBfbWVyZ2VfZm9s'
+    'bG93X3VwQhYKFF9icm93c2VyX3VzZV9lbmFibGVkQhkKF19lbmFibGVfZnVsbF9jZHBfYWNjZX'
+    'NzQhcKFV9jb21wdXRlcl91c2VfZW5hYmxlZEIeChxfY29tcHV0ZXJfdXNlX2ltYWdlc19lbmFi'
+    'bGVkQhUKE19hdXRvbWF0aW9uX2VuYWJsZWRCHQobX2F1dG9tYXRpb25fd2ViaG9va19lbmFibG'
+    'VkQiEKH19hdXRvbWF0aW9uX3dlYmhvb2tfbGlzdGVuX2FkZHJCIQofX2F1dG9tYXRpb25fbWF4'
+    'X2NvbmN1cnJlbnRfcnVuc0IJCgdfbG9jYWxlQiIKIF9hcmNoaXZlX3NuYXBzaG90X3JldGVudG'
+    'lvbl9kYXlzQhYKFF9kaXJlY3RfYXV0b19lbmFibGVkQhoKGF9kaXJlY3RfYWxsb3dfcHVibGlj'
+    'X3dhbkIkCiJfZGlyZWN0X2FkdmVydGlzZV9lbmRwb2ludHNfdG9faHViQhwKGl9kaXJlY3RfbG'
+    'FuX2JlYWNvbl9lbmFibGVk');
 
 @$core.Deprecated('Use updateSettingsResponseDescriptor instead')
 const UpdateSettingsResponse$json = {
@@ -3919,3 +3939,410 @@ final $typed_data.Uint8List deleteModelCatalogBindingResponseDescriptor =
     $convert.base64Decode(
         'CiFEZWxldGVNb2RlbENhdGFsb2dCaW5kaW5nUmVzcG9uc2USGAoHZGVsZXRlZBgBIAEoCFIHZG'
         'VsZXRlZA==');
+
+@$core.Deprecated('Use proxyEndpointDescriptor instead')
+const ProxyEndpoint$json = {
+  '1': 'ProxyEndpoint',
+  '2': [
+    {'1': 'protocol', '3': 1, '4': 1, '5': 9, '10': 'protocol'},
+    {'1': 'host', '3': 2, '4': 1, '5': 9, '10': 'host'},
+    {'1': 'port', '3': 3, '4': 1, '5': 13, '10': 'port'},
+  ],
+};
+
+/// Descriptor for `ProxyEndpoint`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List proxyEndpointDescriptor = $convert.base64Decode(
+    'Cg1Qcm94eUVuZHBvaW50EhoKCHByb3RvY29sGAEgASgJUghwcm90b2NvbBISCgRob3N0GAIgAS'
+    'gJUgRob3N0EhIKBHBvcnQYAyABKA1SBHBvcnQ=');
+
+@$core.Deprecated('Use proxyBypassListDescriptor instead')
+const ProxyBypassList$json = {
+  '1': 'ProxyBypassList',
+  '2': [
+    {'1': 'entries', '3': 1, '4': 3, '5': 9, '10': 'entries'},
+  ],
+};
+
+/// Descriptor for `ProxyBypassList`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List proxyBypassListDescriptor = $convert.base64Decode(
+    'Cg9Qcm94eUJ5cGFzc0xpc3QSGAoHZW50cmllcxgBIAMoCVIHZW50cmllcw==');
+
+@$core.Deprecated('Use detectedSystemProxySnapshotDescriptor instead')
+const DetectedSystemProxySnapshot$json = {
+  '1': 'DetectedSystemProxySnapshot',
+  '2': [
+    {'1': 'source', '3': 1, '4': 1, '5': 9, '10': 'source'},
+    {'1': 'active', '3': 2, '4': 1, '5': 8, '10': 'active'},
+    {
+      '1': 'http',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ProxyEndpoint',
+      '10': 'http'
+    },
+    {
+      '1': 'https',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ProxyEndpoint',
+      '10': 'https'
+    },
+    {
+      '1': 'socks5',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ProxyEndpoint',
+      '10': 'socks5'
+    },
+    {'1': 'bypass_entries', '3': 6, '4': 3, '5': 9, '10': 'bypassEntries'},
+    {'1': 'pac_detected', '3': 7, '4': 1, '5': 8, '10': 'pacDetected'},
+    {'1': 'pac_url_redacted', '3': 8, '4': 1, '5': 9, '10': 'pacUrlRedacted'},
+    {
+      '1': 'detected_at_unix_ms',
+      '3': 9,
+      '4': 1,
+      '5': 3,
+      '10': 'detectedAtUnixMs'
+    },
+  ],
+};
+
+/// Descriptor for `DetectedSystemProxySnapshot`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List detectedSystemProxySnapshotDescriptor = $convert.base64Decode(
+    'ChtEZXRlY3RlZFN5c3RlbVByb3h5U25hcHNob3QSFgoGc291cmNlGAEgASgJUgZzb3VyY2USFg'
+    'oGYWN0aXZlGAIgASgIUgZhY3RpdmUSMQoEaHR0cBgDIAEoCzIdLnZlcmRvci5jb3JlLnYxLlBy'
+    'b3h5RW5kcG9pbnRSBGh0dHASMwoFaHR0cHMYBCABKAsyHS52ZXJkb3IuY29yZS52MS5Qcm94eU'
+    'VuZHBvaW50UgVodHRwcxI1CgZzb2NrczUYBSABKAsyHS52ZXJkb3IuY29yZS52MS5Qcm94eUVu'
+    'ZHBvaW50UgZzb2NrczUSJQoOYnlwYXNzX2VudHJpZXMYBiADKAlSDWJ5cGFzc0VudHJpZXMSIQ'
+    'oMcGFjX2RldGVjdGVkGAcgASgIUgtwYWNEZXRlY3RlZBIoChBwYWNfdXJsX3JlZGFjdGVkGAgg'
+    'ASgJUg5wYWNVcmxSZWRhY3RlZBItChNkZXRlY3RlZF9hdF91bml4X21zGAkgASgDUhBkZXRlY3'
+    'RlZEF0VW5peE1z');
+
+@$core.Deprecated('Use networkProxySettingsSummaryDescriptor instead')
+const NetworkProxySettingsSummary$json = {
+  '1': 'NetworkProxySettingsSummary',
+  '2': [
+    {'1': 'mode', '3': 1, '4': 1, '5': 9, '10': 'mode'},
+    {'1': 'use_per_protocol', '3': 2, '4': 1, '5': 8, '10': 'usePerProtocol'},
+    {
+      '1': 'unified',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ProxyEndpoint',
+      '10': 'unified'
+    },
+    {
+      '1': 'http',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ProxyEndpoint',
+      '10': 'http'
+    },
+    {
+      '1': 'https',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ProxyEndpoint',
+      '10': 'https'
+    },
+    {
+      '1': 'socks5',
+      '3': 6,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ProxyEndpoint',
+      '10': 'socks5'
+    },
+    {'1': 'auth_configured', '3': 7, '4': 1, '5': 8, '10': 'authConfigured'},
+    {'1': 'username', '3': 8, '4': 1, '5': 9, '10': 'username'},
+    {
+      '1': 'bypass_private_ranges',
+      '3': 9,
+      '4': 1,
+      '5': 8,
+      '10': 'bypassPrivateRanges'
+    },
+    {'1': 'bypass_list', '3': 10, '4': 3, '5': 9, '10': 'bypassList'},
+    {
+      '1': 'apply_to_harnesses',
+      '3': 11,
+      '4': 1,
+      '5': 8,
+      '10': 'applyToHarnesses'
+    },
+    {
+      '1': 'apply_to_terminal',
+      '3': 12,
+      '4': 1,
+      '5': 8,
+      '10': 'applyToTerminal'
+    },
+    {
+      '1': 'local_bridge_active',
+      '3': 13,
+      '4': 1,
+      '5': 8,
+      '10': 'localBridgeActive'
+    },
+    {'1': 'generation', '3': 14, '4': 1, '5': 4, '10': 'generation'},
+    {
+      '1': 'detected_system',
+      '3': 15,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.DetectedSystemProxySnapshot',
+      '10': 'detectedSystem'
+    },
+    {
+      '1': 'updated_at_unix_ms',
+      '3': 16,
+      '4': 1,
+      '5': 3,
+      '10': 'updatedAtUnixMs'
+    },
+  ],
+};
+
+/// Descriptor for `NetworkProxySettingsSummary`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List networkProxySettingsSummaryDescriptor = $convert.base64Decode(
+    'ChtOZXR3b3JrUHJveHlTZXR0aW5nc1N1bW1hcnkSEgoEbW9kZRgBIAEoCVIEbW9kZRIoChB1c2'
+    'VfcGVyX3Byb3RvY29sGAIgASgIUg51c2VQZXJQcm90b2NvbBI3Cgd1bmlmaWVkGAMgASgLMh0u'
+    'dmVyZG9yLmNvcmUudjEuUHJveHlFbmRwb2ludFIHdW5pZmllZBIxCgRodHRwGAQgASgLMh0udm'
+    'VyZG9yLmNvcmUudjEuUHJveHlFbmRwb2ludFIEaHR0cBIzCgVodHRwcxgFIAEoCzIdLnZlcmRv'
+    'ci5jb3JlLnYxLlByb3h5RW5kcG9pbnRSBWh0dHBzEjUKBnNvY2tzNRgGIAEoCzIdLnZlcmRvci'
+    '5jb3JlLnYxLlByb3h5RW5kcG9pbnRSBnNvY2tzNRInCg9hdXRoX2NvbmZpZ3VyZWQYByABKAhS'
+    'DmF1dGhDb25maWd1cmVkEhoKCHVzZXJuYW1lGAggASgJUgh1c2VybmFtZRIyChVieXBhc3NfcH'
+    'JpdmF0ZV9yYW5nZXMYCSABKAhSE2J5cGFzc1ByaXZhdGVSYW5nZXMSHwoLYnlwYXNzX2xpc3QY'
+    'CiADKAlSCmJ5cGFzc0xpc3QSLAoSYXBwbHlfdG9faGFybmVzc2VzGAsgASgIUhBhcHBseVRvSG'
+    'FybmVzc2VzEioKEWFwcGx5X3RvX3Rlcm1pbmFsGAwgASgIUg9hcHBseVRvVGVybWluYWwSLgoT'
+    'bG9jYWxfYnJpZGdlX2FjdGl2ZRgNIAEoCFIRbG9jYWxCcmlkZ2VBY3RpdmUSHgoKZ2VuZXJhdG'
+    'lvbhgOIAEoBFIKZ2VuZXJhdGlvbhJUCg9kZXRlY3RlZF9zeXN0ZW0YDyABKAsyKy52ZXJkb3Iu'
+    'Y29yZS52MS5EZXRlY3RlZFN5c3RlbVByb3h5U25hcHNob3RSDmRldGVjdGVkU3lzdGVtEisKEn'
+    'VwZGF0ZWRfYXRfdW5peF9tcxgQIAEoA1IPdXBkYXRlZEF0VW5peE1z');
+
+@$core.Deprecated('Use networkProxySettingsPatchDescriptor instead')
+const NetworkProxySettingsPatch$json = {
+  '1': 'NetworkProxySettingsPatch',
+  '2': [
+    {'1': 'mode', '3': 1, '4': 1, '5': 9, '9': 0, '10': 'mode', '17': true},
+    {
+      '1': 'use_per_protocol',
+      '3': 2,
+      '4': 1,
+      '5': 8,
+      '9': 1,
+      '10': 'usePerProtocol',
+      '17': true
+    },
+    {
+      '1': 'unified',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ProxyEndpoint',
+      '10': 'unified'
+    },
+    {
+      '1': 'http',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ProxyEndpoint',
+      '10': 'http'
+    },
+    {
+      '1': 'https',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ProxyEndpoint',
+      '10': 'https'
+    },
+    {
+      '1': 'socks5',
+      '3': 6,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ProxyEndpoint',
+      '10': 'socks5'
+    },
+    {
+      '1': 'username',
+      '3': 7,
+      '4': 1,
+      '5': 9,
+      '9': 2,
+      '10': 'username',
+      '17': true
+    },
+    {
+      '1': 'password',
+      '3': 8,
+      '4': 1,
+      '5': 9,
+      '9': 3,
+      '10': 'password',
+      '17': true
+    },
+    {
+      '1': 'clear_auth',
+      '3': 9,
+      '4': 1,
+      '5': 8,
+      '9': 4,
+      '10': 'clearAuth',
+      '17': true
+    },
+    {
+      '1': 'bypass_private_ranges',
+      '3': 10,
+      '4': 1,
+      '5': 8,
+      '9': 5,
+      '10': 'bypassPrivateRanges',
+      '17': true
+    },
+    {
+      '1': 'bypass_list',
+      '3': 11,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ProxyBypassList',
+      '10': 'bypassList'
+    },
+    {
+      '1': 'apply_to_harnesses',
+      '3': 12,
+      '4': 1,
+      '5': 8,
+      '9': 6,
+      '10': 'applyToHarnesses',
+      '17': true
+    },
+    {
+      '1': 'apply_to_terminal',
+      '3': 13,
+      '4': 1,
+      '5': 8,
+      '9': 7,
+      '10': 'applyToTerminal',
+      '17': true
+    },
+  ],
+  '8': [
+    {'1': '_mode'},
+    {'1': '_use_per_protocol'},
+    {'1': '_username'},
+    {'1': '_password'},
+    {'1': '_clear_auth'},
+    {'1': '_bypass_private_ranges'},
+    {'1': '_apply_to_harnesses'},
+    {'1': '_apply_to_terminal'},
+  ],
+};
+
+/// Descriptor for `NetworkProxySettingsPatch`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List networkProxySettingsPatchDescriptor = $convert.base64Decode(
+    'ChlOZXR3b3JrUHJveHlTZXR0aW5nc1BhdGNoEhcKBG1vZGUYASABKAlIAFIEbW9kZYgBARItCh'
+    'B1c2VfcGVyX3Byb3RvY29sGAIgASgISAFSDnVzZVBlclByb3RvY29siAEBEjcKB3VuaWZpZWQY'
+    'AyABKAsyHS52ZXJkb3IuY29yZS52MS5Qcm94eUVuZHBvaW50Ugd1bmlmaWVkEjEKBGh0dHAYBC'
+    'ABKAsyHS52ZXJkb3IuY29yZS52MS5Qcm94eUVuZHBvaW50UgRodHRwEjMKBWh0dHBzGAUgASgL'
+    'Mh0udmVyZG9yLmNvcmUudjEuUHJveHlFbmRwb2ludFIFaHR0cHMSNQoGc29ja3M1GAYgASgLMh'
+    '0udmVyZG9yLmNvcmUudjEuUHJveHlFbmRwb2ludFIGc29ja3M1Eh8KCHVzZXJuYW1lGAcgASgJ'
+    'SAJSCHVzZXJuYW1liAEBEh8KCHBhc3N3b3JkGAggASgJSANSCHBhc3N3b3JkiAEBEiIKCmNsZW'
+    'FyX2F1dGgYCSABKAhIBFIJY2xlYXJBdXRoiAEBEjcKFWJ5cGFzc19wcml2YXRlX3JhbmdlcxgK'
+    'IAEoCEgFUhNieXBhc3NQcml2YXRlUmFuZ2VziAEBEkAKC2J5cGFzc19saXN0GAsgASgLMh8udm'
+    'VyZG9yLmNvcmUudjEuUHJveHlCeXBhc3NMaXN0UgpieXBhc3NMaXN0EjEKEmFwcGx5X3RvX2hh'
+    'cm5lc3NlcxgMIAEoCEgGUhBhcHBseVRvSGFybmVzc2VziAEBEi8KEWFwcGx5X3RvX3Rlcm1pbm'
+    'FsGA0gASgISAdSD2FwcGx5VG9UZXJtaW5hbIgBAUIHCgVfbW9kZUITChFfdXNlX3Blcl9wcm90'
+    'b2NvbEILCglfdXNlcm5hbWVCCwoJX3Bhc3N3b3JkQg0KC19jbGVhcl9hdXRoQhgKFl9ieXBhc3'
+    'NfcHJpdmF0ZV9yYW5nZXNCFQoTX2FwcGx5X3RvX2hhcm5lc3Nlc0IUChJfYXBwbHlfdG9fdGVy'
+    'bWluYWw=');
+
+@$core.Deprecated('Use detectSystemProxyRequestDescriptor instead')
+const DetectSystemProxyRequest$json = {
+  '1': 'DetectSystemProxyRequest',
+  '2': [
+    {'1': 'force_refresh', '3': 1, '4': 1, '5': 8, '10': 'forceRefresh'},
+  ],
+};
+
+/// Descriptor for `DetectSystemProxyRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List detectSystemProxyRequestDescriptor =
+    $convert.base64Decode(
+        'ChhEZXRlY3RTeXN0ZW1Qcm94eVJlcXVlc3QSIwoNZm9yY2VfcmVmcmVzaBgBIAEoCFIMZm9yY2'
+        'VSZWZyZXNo');
+
+@$core.Deprecated('Use detectSystemProxyResponseDescriptor instead')
+const DetectSystemProxyResponse$json = {
+  '1': 'DetectSystemProxyResponse',
+  '2': [
+    {
+      '1': 'detected',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.DetectedSystemProxySnapshot',
+      '10': 'detected'
+    },
+  ],
+};
+
+/// Descriptor for `DetectSystemProxyResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List detectSystemProxyResponseDescriptor =
+    $convert.base64Decode(
+        'ChlEZXRlY3RTeXN0ZW1Qcm94eVJlc3BvbnNlEkcKCGRldGVjdGVkGAEgASgLMisudmVyZG9yLm'
+        'NvcmUudjEuRGV0ZWN0ZWRTeXN0ZW1Qcm94eVNuYXBzaG90UghkZXRlY3RlZA==');
+
+@$core.Deprecated('Use testNetworkProxyRequestDescriptor instead')
+const TestNetworkProxyRequest$json = {
+  '1': 'TestNetworkProxyRequest',
+  '2': [
+    {'1': 'target_url', '3': 1, '4': 1, '5': 9, '10': 'targetUrl'},
+    {
+      '1': 'draft_override',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.NetworkProxySettingsPatch',
+      '10': 'draftOverride'
+    },
+    {'1': 'timeout_ms', '3': 3, '4': 1, '5': 13, '10': 'timeoutMs'},
+  ],
+};
+
+/// Descriptor for `TestNetworkProxyRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List testNetworkProxyRequestDescriptor = $convert.base64Decode(
+    'ChdUZXN0TmV0d29ya1Byb3h5UmVxdWVzdBIdCgp0YXJnZXRfdXJsGAEgASgJUgl0YXJnZXRVcm'
+    'wSUAoOZHJhZnRfb3ZlcnJpZGUYAiABKAsyKS52ZXJkb3IuY29yZS52MS5OZXR3b3JrUHJveHlT'
+    'ZXR0aW5nc1BhdGNoUg1kcmFmdE92ZXJyaWRlEh0KCnRpbWVvdXRfbXMYAyABKA1SCXRpbWVvdX'
+    'RNcw==');
+
+@$core.Deprecated('Use testNetworkProxyResponseDescriptor instead')
+const TestNetworkProxyResponse$json = {
+  '1': 'TestNetworkProxyResponse',
+  '2': [
+    {'1': 'ok', '3': 1, '4': 1, '5': 8, '10': 'ok'},
+    {'1': 'latency_ms', '3': 2, '4': 1, '5': 3, '10': 'latencyMs'},
+    {'1': 'http_status', '3': 3, '4': 1, '5': 5, '10': 'httpStatus'},
+    {'1': 'effective_mode', '3': 4, '4': 1, '5': 9, '10': 'effectiveMode'},
+    {'1': 'resolved_route', '3': 5, '4': 1, '5': 9, '10': 'resolvedRoute'},
+    {'1': 'error_reason', '3': 6, '4': 1, '5': 9, '10': 'errorReason'},
+    {'1': 'message', '3': 7, '4': 1, '5': 9, '10': 'message'},
+    {'1': 'detail', '3': 8, '4': 1, '5': 9, '10': 'detail'},
+  ],
+};
+
+/// Descriptor for `TestNetworkProxyResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List testNetworkProxyResponseDescriptor = $convert.base64Decode(
+    'ChhUZXN0TmV0d29ya1Byb3h5UmVzcG9uc2USDgoCb2sYASABKAhSAm9rEh0KCmxhdGVuY3lfbX'
+    'MYAiABKANSCWxhdGVuY3lNcxIfCgtodHRwX3N0YXR1cxgDIAEoBVIKaHR0cFN0YXR1cxIlCg5l'
+    'ZmZlY3RpdmVfbW9kZRgEIAEoCVINZWZmZWN0aXZlTW9kZRIlCg5yZXNvbHZlZF9yb3V0ZRgFIA'
+    'EoCVINcmVzb2x2ZWRSb3V0ZRIhCgxlcnJvcl9yZWFzb24YBiABKAlSC2Vycm9yUmVhc29uEhgK'
+    'B21lc3NhZ2UYByABKAlSB21lc3NhZ2USFgoGZGV0YWlsGAggASgJUgZkZXRhaWw=');

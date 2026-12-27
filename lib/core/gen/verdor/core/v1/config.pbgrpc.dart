@@ -305,6 +305,20 @@ class ConfigServiceClient extends $grpc.Client {
         options: options);
   }
 
+  $grpc.ResponseFuture<$0.DetectSystemProxyResponse> detectSystemProxy(
+    $0.DetectSystemProxyRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$detectSystemProxy, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.TestNetworkProxyResponse> testNetworkProxy(
+    $0.TestNetworkProxyRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$testNetworkProxy, request, options: options);
+  }
+
   // method descriptors
 
   static final _$getConfigSummary = $grpc.ClientMethod<
@@ -496,6 +510,16 @@ class ConfigServiceClient extends $grpc.Client {
       '/verdor.core.v1.ConfigService/DeleteModelCatalogBinding',
       ($0.DeleteModelCatalogBindingRequest value) => value.writeToBuffer(),
       $0.DeleteModelCatalogBindingResponse.fromBuffer);
+  static final _$detectSystemProxy = $grpc.ClientMethod<
+          $0.DetectSystemProxyRequest, $0.DetectSystemProxyResponse>(
+      '/verdor.core.v1.ConfigService/DetectSystemProxy',
+      ($0.DetectSystemProxyRequest value) => value.writeToBuffer(),
+      $0.DetectSystemProxyResponse.fromBuffer);
+  static final _$testNetworkProxy = $grpc.ClientMethod<
+          $0.TestNetworkProxyRequest, $0.TestNetworkProxyResponse>(
+      '/verdor.core.v1.ConfigService/TestNetworkProxy',
+      ($0.TestNetworkProxyRequest value) => value.writeToBuffer(),
+      $0.TestNetworkProxyResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('verdor.core.v1.ConfigService')
@@ -830,6 +854,24 @@ abstract class ConfigServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.DeleteModelCatalogBindingRequest.fromBuffer(value),
         ($0.DeleteModelCatalogBindingResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.DetectSystemProxyRequest,
+            $0.DetectSystemProxyResponse>(
+        'DetectSystemProxy',
+        detectSystemProxy_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.DetectSystemProxyRequest.fromBuffer(value),
+        ($0.DetectSystemProxyResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.TestNetworkProxyRequest,
+            $0.TestNetworkProxyResponse>(
+        'TestNetworkProxy',
+        testNetworkProxy_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.TestNetworkProxyRequest.fromBuffer(value),
+        ($0.TestNetworkProxyResponse value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.GetConfigSummaryResponse> getConfigSummary_Pre(
@@ -1159,4 +1201,22 @@ abstract class ConfigServiceBase extends $grpc.Service {
 
   $async.Future<$0.DeleteModelCatalogBindingResponse> deleteModelCatalogBinding(
       $grpc.ServiceCall call, $0.DeleteModelCatalogBindingRequest request);
+
+  $async.Future<$0.DetectSystemProxyResponse> detectSystemProxy_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.DetectSystemProxyRequest> $request) async {
+    return detectSystemProxy($call, await $request);
+  }
+
+  $async.Future<$0.DetectSystemProxyResponse> detectSystemProxy(
+      $grpc.ServiceCall call, $0.DetectSystemProxyRequest request);
+
+  $async.Future<$0.TestNetworkProxyResponse> testNetworkProxy_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.TestNetworkProxyRequest> $request) async {
+    return testNetworkProxy($call, await $request);
+  }
+
+  $async.Future<$0.TestNetworkProxyResponse> testNetworkProxy(
+      $grpc.ServiceCall call, $0.TestNetworkProxyRequest request);
 }

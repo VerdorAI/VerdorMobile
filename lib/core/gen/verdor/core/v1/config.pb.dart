@@ -2477,6 +2477,7 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? directAdvertiseAddrs,
     $core.String? directEffectiveListenAddr,
     MarketplaceSettingsSummary? marketplace,
+    NetworkProxySettingsSummary? networkProxy,
   }) {
     final result = GetConfigSummaryResponse._();
     if (defaultProvider != null) result.defaultProvider = defaultProvider;
@@ -2553,6 +2554,7 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
     if (directEffectiveListenAddr != null)
       result.directEffectiveListenAddr = directEffectiveListenAddr;
     if (marketplace != null) result.marketplace = marketplace;
+    if (networkProxy != null) result.networkProxy = networkProxy;
     return result;
   }
 
@@ -2635,6 +2637,9 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
     ..aOS(46, _omitFieldNames ? '' : 'directEffectiveListenAddr')
     ..aOM<MarketplaceSettingsSummary>(47, _omitFieldNames ? '' : 'marketplace',
         subBuilder: MarketplaceSettingsSummary.$_createMessage)
+    ..aOM<NetworkProxySettingsSummary>(
+        48, _omitFieldNames ? '' : 'networkProxy',
+        subBuilder: NetworkProxySettingsSummary.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3073,6 +3078,17 @@ class GetConfigSummaryResponse extends $pb.GeneratedMessage {
   void clearMarketplace() => $_clearField(47);
   @$pb.TagNumber(47)
   MarketplaceSettingsSummary ensureMarketplace() => $_ensure(46);
+
+  @$pb.TagNumber(48)
+  NetworkProxySettingsSummary get networkProxy => $_getN(47);
+  @$pb.TagNumber(48)
+  set networkProxy(NetworkProxySettingsSummary value) => $_setField(48, value);
+  @$pb.TagNumber(48)
+  $core.bool hasNetworkProxy() => $_has(47);
+  @$pb.TagNumber(48)
+  void clearNetworkProxy() => $_clearField(48);
+  @$pb.TagNumber(48)
+  NetworkProxySettingsSummary ensureNetworkProxy() => $_ensure(47);
 }
 
 class UpdateSettingsRequest extends $pb.GeneratedMessage {
@@ -3111,6 +3127,7 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
     $core.bool? directLanBeaconEnabled,
     DirectAdvertiseAddrs? directAdvertiseAddrs,
     MarketplaceSettingsPatch? marketplace,
+    NetworkProxySettingsPatch? networkProxy,
   }) {
     final result = UpdateSettingsRequest._();
     if (defaultProvider != null) result.defaultProvider = defaultProvider;
@@ -3167,6 +3184,7 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
     if (directAdvertiseAddrs != null)
       result.directAdvertiseAddrs = directAdvertiseAddrs;
     if (marketplace != null) result.marketplace = marketplace;
+    if (networkProxy != null) result.networkProxy = networkProxy;
     return result;
   }
 
@@ -3232,6 +3250,8 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
         subBuilder: DirectAdvertiseAddrs.$_createMessage)
     ..aOM<MarketplaceSettingsPatch>(34, _omitFieldNames ? '' : 'marketplace',
         subBuilder: MarketplaceSettingsPatch.$_createMessage)
+    ..aOM<NetworkProxySettingsPatch>(35, _omitFieldNames ? '' : 'networkProxy',
+        subBuilder: NetworkProxySettingsPatch.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3579,6 +3599,17 @@ class UpdateSettingsRequest extends $pb.GeneratedMessage {
   void clearMarketplace() => $_clearField(34);
   @$pb.TagNumber(34)
   MarketplaceSettingsPatch ensureMarketplace() => $_ensure(33);
+
+  @$pb.TagNumber(35)
+  NetworkProxySettingsPatch get networkProxy => $_getN(34);
+  @$pb.TagNumber(35)
+  set networkProxy(NetworkProxySettingsPatch value) => $_setField(35, value);
+  @$pb.TagNumber(35)
+  $core.bool hasNetworkProxy() => $_has(34);
+  @$pb.TagNumber(35)
+  void clearNetworkProxy() => $_clearField(35);
+  @$pb.TagNumber(35)
+  NetworkProxySettingsPatch ensureNetworkProxy() => $_ensure(34);
 }
 
 class UpdateSettingsResponse extends $pb.GeneratedMessage {
@@ -11661,6 +11692,1137 @@ class DeleteModelCatalogBindingResponse extends $pb.GeneratedMessage {
   $core.bool hasDeleted() => $_has(0);
   @$pb.TagNumber(1)
   void clearDeleted() => $_clearField(1);
+}
+
+/// ProxyEndpoint describes a single non-secret proxy server address (design/0089).
+class ProxyEndpoint extends $pb.GeneratedMessage {
+  factory ProxyEndpoint({
+    $core.String? protocol,
+    $core.String? host,
+    $core.int? port,
+  }) {
+    final result = ProxyEndpoint._();
+    if (protocol != null) result.protocol = protocol;
+    if (host != null) result.host = host;
+    if (port != null) result.port = port;
+    return result;
+  }
+
+  ProxyEndpoint._();
+
+  factory ProxyEndpoint.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ProxyEndpoint()..mergeFromBuffer(data, registry);
+  factory ProxyEndpoint.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ProxyEndpoint()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ProxyEndpoint',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ProxyEndpoint.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'protocol')
+    ..aOS(2, _omitFieldNames ? '' : 'host')
+    ..aI(3, _omitFieldNames ? '' : 'port', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ProxyEndpoint clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ProxyEndpoint copyWith(void Function(ProxyEndpoint) updates) =>
+      super.copyWith((message) => updates(message as ProxyEndpoint))
+          as ProxyEndpoint;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ProxyEndpoint() / ProxyEndpoint.new instead')
+  static ProxyEndpoint create() => ProxyEndpoint._();
+  static $pb.GeneratedMessage $_createMessage() => ProxyEndpoint._();
+  @$core.override
+  ProxyEndpoint createEmptyInstance() => ProxyEndpoint._();
+  @$core.pragma('dart2js:noInline')
+  static ProxyEndpoint getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ProxyEndpoint>(
+          ProxyEndpoint.$_createMessage);
+  static ProxyEndpoint? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get protocol => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set protocol($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasProtocol() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearProtocol() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get host => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set host($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasHost() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearHost() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get port => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set port($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasPort() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearPort() => $_clearField(3);
+}
+
+/// ProxyBypassList wraps repeated bypass rules for explicit clear semantics on Settings updates (design/0089).
+class ProxyBypassList extends $pb.GeneratedMessage {
+  factory ProxyBypassList({
+    $core.Iterable<$core.String>? entries,
+  }) {
+    final result = ProxyBypassList._();
+    if (entries != null) result.entries.addAll(entries);
+    return result;
+  }
+
+  ProxyBypassList._();
+
+  factory ProxyBypassList.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ProxyBypassList()..mergeFromBuffer(data, registry);
+  factory ProxyBypassList.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ProxyBypassList()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ProxyBypassList',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ProxyBypassList.$_createMessage)
+    ..pPS(1, _omitFieldNames ? '' : 'entries')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ProxyBypassList clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ProxyBypassList copyWith(void Function(ProxyBypassList) updates) =>
+      super.copyWith((message) => updates(message as ProxyBypassList))
+          as ProxyBypassList;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use ProxyBypassList() / ProxyBypassList.new instead')
+  static ProxyBypassList create() => ProxyBypassList._();
+  static $pb.GeneratedMessage $_createMessage() => ProxyBypassList._();
+  @$core.override
+  ProxyBypassList createEmptyInstance() => ProxyBypassList._();
+  @$core.pragma('dart2js:noInline')
+  static ProxyBypassList getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ProxyBypassList>(
+          ProxyBypassList.$_createMessage);
+  static ProxyBypassList? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<$core.String> get entries => $_getList(0);
+}
+
+/// DetectedSystemProxySnapshot reports the detected OS/environment proxy state on this host (design/0089).
+class DetectedSystemProxySnapshot extends $pb.GeneratedMessage {
+  factory DetectedSystemProxySnapshot({
+    $core.String? source,
+    $core.bool? active,
+    ProxyEndpoint? http,
+    ProxyEndpoint? https,
+    ProxyEndpoint? socks5,
+    $core.Iterable<$core.String>? bypassEntries,
+    $core.bool? pacDetected,
+    $core.String? pacUrlRedacted,
+    $fixnum.Int64? detectedAtUnixMs,
+  }) {
+    final result = DetectedSystemProxySnapshot._();
+    if (source != null) result.source = source;
+    if (active != null) result.active = active;
+    if (http != null) result.http = http;
+    if (https != null) result.https = https;
+    if (socks5 != null) result.socks5 = socks5;
+    if (bypassEntries != null) result.bypassEntries.addAll(bypassEntries);
+    if (pacDetected != null) result.pacDetected = pacDetected;
+    if (pacUrlRedacted != null) result.pacUrlRedacted = pacUrlRedacted;
+    if (detectedAtUnixMs != null) result.detectedAtUnixMs = detectedAtUnixMs;
+    return result;
+  }
+
+  DetectedSystemProxySnapshot._();
+
+  factory DetectedSystemProxySnapshot.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DetectedSystemProxySnapshot()..mergeFromBuffer(data, registry);
+  factory DetectedSystemProxySnapshot.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DetectedSystemProxySnapshot()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DetectedSystemProxySnapshot',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DetectedSystemProxySnapshot.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'source')
+    ..aOB(2, _omitFieldNames ? '' : 'active')
+    ..aOM<ProxyEndpoint>(3, _omitFieldNames ? '' : 'http',
+        subBuilder: ProxyEndpoint.$_createMessage)
+    ..aOM<ProxyEndpoint>(4, _omitFieldNames ? '' : 'https',
+        subBuilder: ProxyEndpoint.$_createMessage)
+    ..aOM<ProxyEndpoint>(5, _omitFieldNames ? '' : 'socks5',
+        subBuilder: ProxyEndpoint.$_createMessage)
+    ..pPS(6, _omitFieldNames ? '' : 'bypassEntries')
+    ..aOB(7, _omitFieldNames ? '' : 'pacDetected')
+    ..aOS(8, _omitFieldNames ? '' : 'pacUrlRedacted')
+    ..aInt64(9, _omitFieldNames ? '' : 'detectedAtUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DetectedSystemProxySnapshot clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DetectedSystemProxySnapshot copyWith(
+          void Function(DetectedSystemProxySnapshot) updates) =>
+      super.copyWith(
+              (message) => updates(message as DetectedSystemProxySnapshot))
+          as DetectedSystemProxySnapshot;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DetectedSystemProxySnapshot() / DetectedSystemProxySnapshot.new instead')
+  static DetectedSystemProxySnapshot create() =>
+      DetectedSystemProxySnapshot._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      DetectedSystemProxySnapshot._();
+  @$core.override
+  DetectedSystemProxySnapshot createEmptyInstance() =>
+      DetectedSystemProxySnapshot._();
+  @$core.pragma('dart2js:noInline')
+  static DetectedSystemProxySnapshot getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DetectedSystemProxySnapshot>(
+          DetectedSystemProxySnapshot.$_createMessage);
+  static DetectedSystemProxySnapshot? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get source => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set source($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSource() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSource() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get active => $_getBF(1);
+  @$pb.TagNumber(2)
+  set active($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasActive() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearActive() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  ProxyEndpoint get http => $_getN(2);
+  @$pb.TagNumber(3)
+  set http(ProxyEndpoint value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasHttp() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearHttp() => $_clearField(3);
+  @$pb.TagNumber(3)
+  ProxyEndpoint ensureHttp() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  ProxyEndpoint get https => $_getN(3);
+  @$pb.TagNumber(4)
+  set https(ProxyEndpoint value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasHttps() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearHttps() => $_clearField(4);
+  @$pb.TagNumber(4)
+  ProxyEndpoint ensureHttps() => $_ensure(3);
+
+  @$pb.TagNumber(5)
+  ProxyEndpoint get socks5 => $_getN(4);
+  @$pb.TagNumber(5)
+  set socks5(ProxyEndpoint value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSocks5() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSocks5() => $_clearField(5);
+  @$pb.TagNumber(5)
+  ProxyEndpoint ensureSocks5() => $_ensure(4);
+
+  @$pb.TagNumber(6)
+  $pb.PbList<$core.String> get bypassEntries => $_getList(5);
+
+  @$pb.TagNumber(7)
+  $core.bool get pacDetected => $_getBF(6);
+  @$pb.TagNumber(7)
+  set pacDetected($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasPacDetected() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearPacDetected() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get pacUrlRedacted => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set pacUrlRedacted($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasPacUrlRedacted() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearPacUrlRedacted() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $fixnum.Int64 get detectedAtUnixMs => $_getI64(8);
+  @$pb.TagNumber(9)
+  set detectedAtUnixMs($fixnum.Int64 value) => $_setInt64(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasDetectedAtUnixMs() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearDetectedAtUnixMs() => $_clearField(9);
+}
+
+/// NetworkProxySettingsSummary exposes redacted network proxy settings and effective state (design/0089).
+class NetworkProxySettingsSummary extends $pb.GeneratedMessage {
+  factory NetworkProxySettingsSummary({
+    $core.String? mode,
+    $core.bool? usePerProtocol,
+    ProxyEndpoint? unified,
+    ProxyEndpoint? http,
+    ProxyEndpoint? https,
+    ProxyEndpoint? socks5,
+    $core.bool? authConfigured,
+    $core.String? username,
+    $core.bool? bypassPrivateRanges,
+    $core.Iterable<$core.String>? bypassList,
+    $core.bool? applyToHarnesses,
+    $core.bool? applyToTerminal,
+    $core.bool? localBridgeActive,
+    $fixnum.Int64? generation,
+    DetectedSystemProxySnapshot? detectedSystem,
+    $fixnum.Int64? updatedAtUnixMs,
+  }) {
+    final result = NetworkProxySettingsSummary._();
+    if (mode != null) result.mode = mode;
+    if (usePerProtocol != null) result.usePerProtocol = usePerProtocol;
+    if (unified != null) result.unified = unified;
+    if (http != null) result.http = http;
+    if (https != null) result.https = https;
+    if (socks5 != null) result.socks5 = socks5;
+    if (authConfigured != null) result.authConfigured = authConfigured;
+    if (username != null) result.username = username;
+    if (bypassPrivateRanges != null)
+      result.bypassPrivateRanges = bypassPrivateRanges;
+    if (bypassList != null) result.bypassList.addAll(bypassList);
+    if (applyToHarnesses != null) result.applyToHarnesses = applyToHarnesses;
+    if (applyToTerminal != null) result.applyToTerminal = applyToTerminal;
+    if (localBridgeActive != null) result.localBridgeActive = localBridgeActive;
+    if (generation != null) result.generation = generation;
+    if (detectedSystem != null) result.detectedSystem = detectedSystem;
+    if (updatedAtUnixMs != null) result.updatedAtUnixMs = updatedAtUnixMs;
+    return result;
+  }
+
+  NetworkProxySettingsSummary._();
+
+  factory NetworkProxySettingsSummary.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      NetworkProxySettingsSummary()..mergeFromBuffer(data, registry);
+  factory NetworkProxySettingsSummary.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      NetworkProxySettingsSummary()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'NetworkProxySettingsSummary',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: NetworkProxySettingsSummary.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'mode')
+    ..aOB(2, _omitFieldNames ? '' : 'usePerProtocol')
+    ..aOM<ProxyEndpoint>(3, _omitFieldNames ? '' : 'unified',
+        subBuilder: ProxyEndpoint.$_createMessage)
+    ..aOM<ProxyEndpoint>(4, _omitFieldNames ? '' : 'http',
+        subBuilder: ProxyEndpoint.$_createMessage)
+    ..aOM<ProxyEndpoint>(5, _omitFieldNames ? '' : 'https',
+        subBuilder: ProxyEndpoint.$_createMessage)
+    ..aOM<ProxyEndpoint>(6, _omitFieldNames ? '' : 'socks5',
+        subBuilder: ProxyEndpoint.$_createMessage)
+    ..aOB(7, _omitFieldNames ? '' : 'authConfigured')
+    ..aOS(8, _omitFieldNames ? '' : 'username')
+    ..aOB(9, _omitFieldNames ? '' : 'bypassPrivateRanges')
+    ..pPS(10, _omitFieldNames ? '' : 'bypassList')
+    ..aOB(11, _omitFieldNames ? '' : 'applyToHarnesses')
+    ..aOB(12, _omitFieldNames ? '' : 'applyToTerminal')
+    ..aOB(13, _omitFieldNames ? '' : 'localBridgeActive')
+    ..a<$fixnum.Int64>(
+        14, _omitFieldNames ? '' : 'generation', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOM<DetectedSystemProxySnapshot>(
+        15, _omitFieldNames ? '' : 'detectedSystem',
+        subBuilder: DetectedSystemProxySnapshot.$_createMessage)
+    ..aInt64(16, _omitFieldNames ? '' : 'updatedAtUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NetworkProxySettingsSummary clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NetworkProxySettingsSummary copyWith(
+          void Function(NetworkProxySettingsSummary) updates) =>
+      super.copyWith(
+              (message) => updates(message as NetworkProxySettingsSummary))
+          as NetworkProxySettingsSummary;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use NetworkProxySettingsSummary() / NetworkProxySettingsSummary.new instead')
+  static NetworkProxySettingsSummary create() =>
+      NetworkProxySettingsSummary._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      NetworkProxySettingsSummary._();
+  @$core.override
+  NetworkProxySettingsSummary createEmptyInstance() =>
+      NetworkProxySettingsSummary._();
+  @$core.pragma('dart2js:noInline')
+  static NetworkProxySettingsSummary getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<NetworkProxySettingsSummary>(
+          NetworkProxySettingsSummary.$_createMessage);
+  static NetworkProxySettingsSummary? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get mode => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set mode($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMode() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMode() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get usePerProtocol => $_getBF(1);
+  @$pb.TagNumber(2)
+  set usePerProtocol($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasUsePerProtocol() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearUsePerProtocol() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  ProxyEndpoint get unified => $_getN(2);
+  @$pb.TagNumber(3)
+  set unified(ProxyEndpoint value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasUnified() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearUnified() => $_clearField(3);
+  @$pb.TagNumber(3)
+  ProxyEndpoint ensureUnified() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  ProxyEndpoint get http => $_getN(3);
+  @$pb.TagNumber(4)
+  set http(ProxyEndpoint value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasHttp() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearHttp() => $_clearField(4);
+  @$pb.TagNumber(4)
+  ProxyEndpoint ensureHttp() => $_ensure(3);
+
+  @$pb.TagNumber(5)
+  ProxyEndpoint get https => $_getN(4);
+  @$pb.TagNumber(5)
+  set https(ProxyEndpoint value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasHttps() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearHttps() => $_clearField(5);
+  @$pb.TagNumber(5)
+  ProxyEndpoint ensureHttps() => $_ensure(4);
+
+  @$pb.TagNumber(6)
+  ProxyEndpoint get socks5 => $_getN(5);
+  @$pb.TagNumber(6)
+  set socks5(ProxyEndpoint value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasSocks5() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearSocks5() => $_clearField(6);
+  @$pb.TagNumber(6)
+  ProxyEndpoint ensureSocks5() => $_ensure(5);
+
+  @$pb.TagNumber(7)
+  $core.bool get authConfigured => $_getBF(6);
+  @$pb.TagNumber(7)
+  set authConfigured($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasAuthConfigured() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearAuthConfigured() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get username => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set username($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasUsername() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearUsername() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.bool get bypassPrivateRanges => $_getBF(8);
+  @$pb.TagNumber(9)
+  set bypassPrivateRanges($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasBypassPrivateRanges() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearBypassPrivateRanges() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $pb.PbList<$core.String> get bypassList => $_getList(9);
+
+  @$pb.TagNumber(11)
+  $core.bool get applyToHarnesses => $_getBF(10);
+  @$pb.TagNumber(11)
+  set applyToHarnesses($core.bool value) => $_setBool(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasApplyToHarnesses() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearApplyToHarnesses() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.bool get applyToTerminal => $_getBF(11);
+  @$pb.TagNumber(12)
+  set applyToTerminal($core.bool value) => $_setBool(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasApplyToTerminal() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearApplyToTerminal() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.bool get localBridgeActive => $_getBF(12);
+  @$pb.TagNumber(13)
+  set localBridgeActive($core.bool value) => $_setBool(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasLocalBridgeActive() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearLocalBridgeActive() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $fixnum.Int64 get generation => $_getI64(13);
+  @$pb.TagNumber(14)
+  set generation($fixnum.Int64 value) => $_setInt64(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasGeneration() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearGeneration() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  DetectedSystemProxySnapshot get detectedSystem => $_getN(14);
+  @$pb.TagNumber(15)
+  set detectedSystem(DetectedSystemProxySnapshot value) =>
+      $_setField(15, value);
+  @$pb.TagNumber(15)
+  $core.bool hasDetectedSystem() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearDetectedSystem() => $_clearField(15);
+  @$pb.TagNumber(15)
+  DetectedSystemProxySnapshot ensureDetectedSystem() => $_ensure(14);
+
+  @$pb.TagNumber(16)
+  $fixnum.Int64 get updatedAtUnixMs => $_getI64(15);
+  @$pb.TagNumber(16)
+  set updatedAtUnixMs($fixnum.Int64 value) => $_setInt64(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasUpdatedAtUnixMs() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearUpdatedAtUnixMs() => $_clearField(16);
+}
+
+/// NetworkProxySettingsPatch partially updates network proxy settings without zero-value overwrite (design/0089).
+class NetworkProxySettingsPatch extends $pb.GeneratedMessage {
+  factory NetworkProxySettingsPatch({
+    $core.String? mode,
+    $core.bool? usePerProtocol,
+    ProxyEndpoint? unified,
+    ProxyEndpoint? http,
+    ProxyEndpoint? https,
+    ProxyEndpoint? socks5,
+    $core.String? username,
+    $core.String? password,
+    $core.bool? clearAuth,
+    $core.bool? bypassPrivateRanges,
+    ProxyBypassList? bypassList,
+    $core.bool? applyToHarnesses,
+    $core.bool? applyToTerminal,
+  }) {
+    final result = NetworkProxySettingsPatch._();
+    if (mode != null) result.mode = mode;
+    if (usePerProtocol != null) result.usePerProtocol = usePerProtocol;
+    if (unified != null) result.unified = unified;
+    if (http != null) result.http = http;
+    if (https != null) result.https = https;
+    if (socks5 != null) result.socks5 = socks5;
+    if (username != null) result.username = username;
+    if (password != null) result.password = password;
+    if (clearAuth != null) result.clearAuth = clearAuth;
+    if (bypassPrivateRanges != null)
+      result.bypassPrivateRanges = bypassPrivateRanges;
+    if (bypassList != null) result.bypassList = bypassList;
+    if (applyToHarnesses != null) result.applyToHarnesses = applyToHarnesses;
+    if (applyToTerminal != null) result.applyToTerminal = applyToTerminal;
+    return result;
+  }
+
+  NetworkProxySettingsPatch._();
+
+  factory NetworkProxySettingsPatch.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      NetworkProxySettingsPatch()..mergeFromBuffer(data, registry);
+  factory NetworkProxySettingsPatch.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      NetworkProxySettingsPatch()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'NetworkProxySettingsPatch',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: NetworkProxySettingsPatch.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'mode')
+    ..aOB(2, _omitFieldNames ? '' : 'usePerProtocol')
+    ..aOM<ProxyEndpoint>(3, _omitFieldNames ? '' : 'unified',
+        subBuilder: ProxyEndpoint.$_createMessage)
+    ..aOM<ProxyEndpoint>(4, _omitFieldNames ? '' : 'http',
+        subBuilder: ProxyEndpoint.$_createMessage)
+    ..aOM<ProxyEndpoint>(5, _omitFieldNames ? '' : 'https',
+        subBuilder: ProxyEndpoint.$_createMessage)
+    ..aOM<ProxyEndpoint>(6, _omitFieldNames ? '' : 'socks5',
+        subBuilder: ProxyEndpoint.$_createMessage)
+    ..aOS(7, _omitFieldNames ? '' : 'username')
+    ..aOS(8, _omitFieldNames ? '' : 'password')
+    ..aOB(9, _omitFieldNames ? '' : 'clearAuth')
+    ..aOB(10, _omitFieldNames ? '' : 'bypassPrivateRanges')
+    ..aOM<ProxyBypassList>(11, _omitFieldNames ? '' : 'bypassList',
+        subBuilder: ProxyBypassList.$_createMessage)
+    ..aOB(12, _omitFieldNames ? '' : 'applyToHarnesses')
+    ..aOB(13, _omitFieldNames ? '' : 'applyToTerminal')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NetworkProxySettingsPatch clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  NetworkProxySettingsPatch copyWith(
+          void Function(NetworkProxySettingsPatch) updates) =>
+      super.copyWith((message) => updates(message as NetworkProxySettingsPatch))
+          as NetworkProxySettingsPatch;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use NetworkProxySettingsPatch() / NetworkProxySettingsPatch.new instead')
+  static NetworkProxySettingsPatch create() => NetworkProxySettingsPatch._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      NetworkProxySettingsPatch._();
+  @$core.override
+  NetworkProxySettingsPatch createEmptyInstance() =>
+      NetworkProxySettingsPatch._();
+  @$core.pragma('dart2js:noInline')
+  static NetworkProxySettingsPatch getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<NetworkProxySettingsPatch>(
+          NetworkProxySettingsPatch.$_createMessage);
+  static NetworkProxySettingsPatch? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get mode => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set mode($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMode() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMode() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get usePerProtocol => $_getBF(1);
+  @$pb.TagNumber(2)
+  set usePerProtocol($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasUsePerProtocol() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearUsePerProtocol() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  ProxyEndpoint get unified => $_getN(2);
+  @$pb.TagNumber(3)
+  set unified(ProxyEndpoint value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasUnified() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearUnified() => $_clearField(3);
+  @$pb.TagNumber(3)
+  ProxyEndpoint ensureUnified() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  ProxyEndpoint get http => $_getN(3);
+  @$pb.TagNumber(4)
+  set http(ProxyEndpoint value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasHttp() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearHttp() => $_clearField(4);
+  @$pb.TagNumber(4)
+  ProxyEndpoint ensureHttp() => $_ensure(3);
+
+  @$pb.TagNumber(5)
+  ProxyEndpoint get https => $_getN(4);
+  @$pb.TagNumber(5)
+  set https(ProxyEndpoint value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasHttps() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearHttps() => $_clearField(5);
+  @$pb.TagNumber(5)
+  ProxyEndpoint ensureHttps() => $_ensure(4);
+
+  @$pb.TagNumber(6)
+  ProxyEndpoint get socks5 => $_getN(5);
+  @$pb.TagNumber(6)
+  set socks5(ProxyEndpoint value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasSocks5() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearSocks5() => $_clearField(6);
+  @$pb.TagNumber(6)
+  ProxyEndpoint ensureSocks5() => $_ensure(5);
+
+  @$pb.TagNumber(7)
+  $core.String get username => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set username($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasUsername() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearUsername() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get password => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set password($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasPassword() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearPassword() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.bool get clearAuth => $_getBF(8);
+  @$pb.TagNumber(9)
+  set clearAuth($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasClearAuth() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearClearAuth() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.bool get bypassPrivateRanges => $_getBF(9);
+  @$pb.TagNumber(10)
+  set bypassPrivateRanges($core.bool value) => $_setBool(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasBypassPrivateRanges() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearBypassPrivateRanges() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  ProxyBypassList get bypassList => $_getN(10);
+  @$pb.TagNumber(11)
+  set bypassList(ProxyBypassList value) => $_setField(11, value);
+  @$pb.TagNumber(11)
+  $core.bool hasBypassList() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearBypassList() => $_clearField(11);
+  @$pb.TagNumber(11)
+  ProxyBypassList ensureBypassList() => $_ensure(10);
+
+  @$pb.TagNumber(12)
+  $core.bool get applyToHarnesses => $_getBF(11);
+  @$pb.TagNumber(12)
+  set applyToHarnesses($core.bool value) => $_setBool(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasApplyToHarnesses() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearApplyToHarnesses() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.bool get applyToTerminal => $_getBF(12);
+  @$pb.TagNumber(13)
+  set applyToTerminal($core.bool value) => $_setBool(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasApplyToTerminal() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearApplyToTerminal() => $_clearField(13);
+}
+
+class DetectSystemProxyRequest extends $pb.GeneratedMessage {
+  factory DetectSystemProxyRequest({
+    $core.bool? forceRefresh,
+  }) {
+    final result = DetectSystemProxyRequest._();
+    if (forceRefresh != null) result.forceRefresh = forceRefresh;
+    return result;
+  }
+
+  DetectSystemProxyRequest._();
+
+  factory DetectSystemProxyRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DetectSystemProxyRequest()..mergeFromBuffer(data, registry);
+  factory DetectSystemProxyRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DetectSystemProxyRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DetectSystemProxyRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DetectSystemProxyRequest.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'forceRefresh')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DetectSystemProxyRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DetectSystemProxyRequest copyWith(
+          void Function(DetectSystemProxyRequest) updates) =>
+      super.copyWith((message) => updates(message as DetectSystemProxyRequest))
+          as DetectSystemProxyRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DetectSystemProxyRequest() / DetectSystemProxyRequest.new instead')
+  static DetectSystemProxyRequest create() => DetectSystemProxyRequest._();
+  static $pb.GeneratedMessage $_createMessage() => DetectSystemProxyRequest._();
+  @$core.override
+  DetectSystemProxyRequest createEmptyInstance() =>
+      DetectSystemProxyRequest._();
+  @$core.pragma('dart2js:noInline')
+  static DetectSystemProxyRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DetectSystemProxyRequest>(
+          DetectSystemProxyRequest.$_createMessage);
+  static DetectSystemProxyRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get forceRefresh => $_getBF(0);
+  @$pb.TagNumber(1)
+  set forceRefresh($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasForceRefresh() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearForceRefresh() => $_clearField(1);
+}
+
+class DetectSystemProxyResponse extends $pb.GeneratedMessage {
+  factory DetectSystemProxyResponse({
+    DetectedSystemProxySnapshot? detected,
+  }) {
+    final result = DetectSystemProxyResponse._();
+    if (detected != null) result.detected = detected;
+    return result;
+  }
+
+  DetectSystemProxyResponse._();
+
+  factory DetectSystemProxyResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DetectSystemProxyResponse()..mergeFromBuffer(data, registry);
+  factory DetectSystemProxyResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DetectSystemProxyResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DetectSystemProxyResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DetectSystemProxyResponse.$_createMessage)
+    ..aOM<DetectedSystemProxySnapshot>(1, _omitFieldNames ? '' : 'detected',
+        subBuilder: DetectedSystemProxySnapshot.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DetectSystemProxyResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DetectSystemProxyResponse copyWith(
+          void Function(DetectSystemProxyResponse) updates) =>
+      super.copyWith((message) => updates(message as DetectSystemProxyResponse))
+          as DetectSystemProxyResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DetectSystemProxyResponse() / DetectSystemProxyResponse.new instead')
+  static DetectSystemProxyResponse create() => DetectSystemProxyResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      DetectSystemProxyResponse._();
+  @$core.override
+  DetectSystemProxyResponse createEmptyInstance() =>
+      DetectSystemProxyResponse._();
+  @$core.pragma('dart2js:noInline')
+  static DetectSystemProxyResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DetectSystemProxyResponse>(
+          DetectSystemProxyResponse.$_createMessage);
+  static DetectSystemProxyResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  DetectedSystemProxySnapshot get detected => $_getN(0);
+  @$pb.TagNumber(1)
+  set detected(DetectedSystemProxySnapshot value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasDetected() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearDetected() => $_clearField(1);
+  @$pb.TagNumber(1)
+  DetectedSystemProxySnapshot ensureDetected() => $_ensure(0);
+}
+
+class TestNetworkProxyRequest extends $pb.GeneratedMessage {
+  factory TestNetworkProxyRequest({
+    $core.String? targetUrl,
+    NetworkProxySettingsPatch? draftOverride,
+    $core.int? timeoutMs,
+  }) {
+    final result = TestNetworkProxyRequest._();
+    if (targetUrl != null) result.targetUrl = targetUrl;
+    if (draftOverride != null) result.draftOverride = draftOverride;
+    if (timeoutMs != null) result.timeoutMs = timeoutMs;
+    return result;
+  }
+
+  TestNetworkProxyRequest._();
+
+  factory TestNetworkProxyRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TestNetworkProxyRequest()..mergeFromBuffer(data, registry);
+  factory TestNetworkProxyRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TestNetworkProxyRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'TestNetworkProxyRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: TestNetworkProxyRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'targetUrl')
+    ..aOM<NetworkProxySettingsPatch>(2, _omitFieldNames ? '' : 'draftOverride',
+        subBuilder: NetworkProxySettingsPatch.$_createMessage)
+    ..aI(3, _omitFieldNames ? '' : 'timeoutMs', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TestNetworkProxyRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TestNetworkProxyRequest copyWith(
+          void Function(TestNetworkProxyRequest) updates) =>
+      super.copyWith((message) => updates(message as TestNetworkProxyRequest))
+          as TestNetworkProxyRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use TestNetworkProxyRequest() / TestNetworkProxyRequest.new instead')
+  static TestNetworkProxyRequest create() => TestNetworkProxyRequest._();
+  static $pb.GeneratedMessage $_createMessage() => TestNetworkProxyRequest._();
+  @$core.override
+  TestNetworkProxyRequest createEmptyInstance() => TestNetworkProxyRequest._();
+  @$core.pragma('dart2js:noInline')
+  static TestNetworkProxyRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<TestNetworkProxyRequest>(
+          TestNetworkProxyRequest.$_createMessage);
+  static TestNetworkProxyRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get targetUrl => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set targetUrl($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTargetUrl() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTargetUrl() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  NetworkProxySettingsPatch get draftOverride => $_getN(1);
+  @$pb.TagNumber(2)
+  set draftOverride(NetworkProxySettingsPatch value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasDraftOverride() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearDraftOverride() => $_clearField(2);
+  @$pb.TagNumber(2)
+  NetworkProxySettingsPatch ensureDraftOverride() => $_ensure(1);
+
+  @$pb.TagNumber(3)
+  $core.int get timeoutMs => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set timeoutMs($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTimeoutMs() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTimeoutMs() => $_clearField(3);
+}
+
+class TestNetworkProxyResponse extends $pb.GeneratedMessage {
+  factory TestNetworkProxyResponse({
+    $core.bool? ok,
+    $fixnum.Int64? latencyMs,
+    $core.int? httpStatus,
+    $core.String? effectiveMode,
+    $core.String? resolvedRoute,
+    $core.String? errorReason,
+    $core.String? message,
+    $core.String? detail,
+  }) {
+    final result = TestNetworkProxyResponse._();
+    if (ok != null) result.ok = ok;
+    if (latencyMs != null) result.latencyMs = latencyMs;
+    if (httpStatus != null) result.httpStatus = httpStatus;
+    if (effectiveMode != null) result.effectiveMode = effectiveMode;
+    if (resolvedRoute != null) result.resolvedRoute = resolvedRoute;
+    if (errorReason != null) result.errorReason = errorReason;
+    if (message != null) result.message = message;
+    if (detail != null) result.detail = detail;
+    return result;
+  }
+
+  TestNetworkProxyResponse._();
+
+  factory TestNetworkProxyResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TestNetworkProxyResponse()..mergeFromBuffer(data, registry);
+  factory TestNetworkProxyResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      TestNetworkProxyResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'TestNetworkProxyResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: TestNetworkProxyResponse.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'ok')
+    ..aInt64(2, _omitFieldNames ? '' : 'latencyMs')
+    ..aI(3, _omitFieldNames ? '' : 'httpStatus')
+    ..aOS(4, _omitFieldNames ? '' : 'effectiveMode')
+    ..aOS(5, _omitFieldNames ? '' : 'resolvedRoute')
+    ..aOS(6, _omitFieldNames ? '' : 'errorReason')
+    ..aOS(7, _omitFieldNames ? '' : 'message')
+    ..aOS(8, _omitFieldNames ? '' : 'detail')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TestNetworkProxyResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  TestNetworkProxyResponse copyWith(
+          void Function(TestNetworkProxyResponse) updates) =>
+      super.copyWith((message) => updates(message as TestNetworkProxyResponse))
+          as TestNetworkProxyResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use TestNetworkProxyResponse() / TestNetworkProxyResponse.new instead')
+  static TestNetworkProxyResponse create() => TestNetworkProxyResponse._();
+  static $pb.GeneratedMessage $_createMessage() => TestNetworkProxyResponse._();
+  @$core.override
+  TestNetworkProxyResponse createEmptyInstance() =>
+      TestNetworkProxyResponse._();
+  @$core.pragma('dart2js:noInline')
+  static TestNetworkProxyResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<TestNetworkProxyResponse>(
+          TestNetworkProxyResponse.$_createMessage);
+  static TestNetworkProxyResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get ok => $_getBF(0);
+  @$pb.TagNumber(1)
+  set ok($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOk() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOk() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get latencyMs => $_getI64(1);
+  @$pb.TagNumber(2)
+  set latencyMs($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLatencyMs() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLatencyMs() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get httpStatus => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set httpStatus($core.int value) => $_setSignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasHttpStatus() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearHttpStatus() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get effectiveMode => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set effectiveMode($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasEffectiveMode() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearEffectiveMode() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get resolvedRoute => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set resolvedRoute($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasResolvedRoute() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearResolvedRoute() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get errorReason => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set errorReason($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasErrorReason() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearErrorReason() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get message => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set message($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasMessage() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearMessage() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get detail => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set detail($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasDetail() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearDetail() => $_clearField(8);
 }
 
 const $core.bool _omitFieldNames =
