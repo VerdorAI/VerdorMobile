@@ -8609,6 +8609,8 @@ class ExternalSubagentSnapshot extends $pb.GeneratedMessage {
     $core.bool? canCancel,
     $core.String? cwd,
     $fixnum.Int64? updatedUnixMs,
+    $core.String? modelId,
+    $core.String? modelProvider,
   }) {
     final result = ExternalSubagentSnapshot._();
     if (subagentId != null) result.subagentId = subagentId;
@@ -8621,6 +8623,8 @@ class ExternalSubagentSnapshot extends $pb.GeneratedMessage {
     if (canCancel != null) result.canCancel = canCancel;
     if (cwd != null) result.cwd = cwd;
     if (updatedUnixMs != null) result.updatedUnixMs = updatedUnixMs;
+    if (modelId != null) result.modelId = modelId;
+    if (modelProvider != null) result.modelProvider = modelProvider;
     return result;
   }
 
@@ -8647,6 +8651,8 @@ class ExternalSubagentSnapshot extends $pb.GeneratedMessage {
     ..aOB(8, _omitFieldNames ? '' : 'canCancel')
     ..aOS(9, _omitFieldNames ? '' : 'cwd')
     ..aInt64(10, _omitFieldNames ? '' : 'updatedUnixMs')
+    ..aOS(11, _omitFieldNames ? '' : 'modelId')
+    ..aOS(12, _omitFieldNames ? '' : 'modelProvider')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -8763,6 +8769,24 @@ class ExternalSubagentSnapshot extends $pb.GeneratedMessage {
   $core.bool hasUpdatedUnixMs() => $_has(9);
   @$pb.TagNumber(10)
   void clearUpdatedUnixMs() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.String get modelId => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set modelId($core.String value) => $_setString(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasModelId() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearModelId() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.String get modelProvider => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set modelProvider($core.String value) => $_setString(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasModelProvider() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearModelProvider() => $_clearField(12);
 }
 
 class SubagentUpdatedEvent extends $pb.GeneratedMessage {

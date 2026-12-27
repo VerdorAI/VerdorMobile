@@ -3259,6 +3259,8 @@ const ExternalSubagentSnapshot$json = {
     {'1': 'can_cancel', '3': 8, '4': 1, '5': 8, '10': 'canCancel'},
     {'1': 'cwd', '3': 9, '4': 1, '5': 9, '10': 'cwd'},
     {'1': 'updated_unix_ms', '3': 10, '4': 1, '5': 3, '10': 'updatedUnixMs'},
+    {'1': 'model_id', '3': 11, '4': 1, '5': 9, '10': 'modelId'},
+    {'1': 'model_provider', '3': 12, '4': 1, '5': 9, '10': 'modelProvider'},
   ],
 };
 
@@ -3270,7 +3272,8 @@ final $typed_data.Uint8List externalSubagentSnapshotDescriptor = $convert.base64
     '5fdGllchgEIAEoCVIPcmVjb2duaXRpb25UaWVyEhQKBXRpdGxlGAUgASgJUgV0aXRsZRIgCgtk'
     'ZXNjcmlwdGlvbhgGIAEoCVILZGVzY3JpcHRpb24SFAoFc3RhdGUYByABKAlSBXN0YXRlEh0KCm'
     'Nhbl9jYW5jZWwYCCABKAhSCWNhbkNhbmNlbBIQCgNjd2QYCSABKAlSA2N3ZBImCg91cGRhdGVk'
-    'X3VuaXhfbXMYCiABKANSDXVwZGF0ZWRVbml4TXM=');
+    'X3VuaXhfbXMYCiABKANSDXVwZGF0ZWRVbml4TXMSGQoIbW9kZWxfaWQYCyABKAlSB21vZGVsSW'
+    'QSJQoObW9kZWxfcHJvdmlkZXIYDCABKAlSDW1vZGVsUHJvdmlkZXI=');
 
 @$core.Deprecated('Use subagentUpdatedEventDescriptor instead')
 const SubagentUpdatedEvent$json = {
