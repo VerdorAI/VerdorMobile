@@ -1597,6 +1597,9 @@ class PluginInfo extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? shadowedEcosystems,
     $core.String? sourceSha256,
     $core.bool? hasNativeHooks,
+    $core.String? releaseStage,
+    $core.bool? defaultEnabled,
+    PluginEnabledMode? enabledMode,
   }) {
     final result = PluginInfo._();
     if (pluginId != null) result.pluginId = pluginId;
@@ -1646,6 +1649,9 @@ class PluginInfo extends $pb.GeneratedMessage {
       result.shadowedEcosystems.addAll(shadowedEcosystems);
     if (sourceSha256 != null) result.sourceSha256 = sourceSha256;
     if (hasNativeHooks != null) result.hasNativeHooks = hasNativeHooks;
+    if (releaseStage != null) result.releaseStage = releaseStage;
+    if (defaultEnabled != null) result.defaultEnabled = defaultEnabled;
+    if (enabledMode != null) result.enabledMode = enabledMode;
     return result;
   }
 
@@ -1713,6 +1719,10 @@ class PluginInfo extends $pb.GeneratedMessage {
     ..pPS(36, _omitFieldNames ? '' : 'shadowedEcosystems')
     ..aOS(37, _omitFieldNames ? '' : 'sourceSha256')
     ..aOB(38, _omitFieldNames ? '' : 'hasNativeHooks')
+    ..aOS(39, _omitFieldNames ? '' : 'releaseStage')
+    ..aOB(40, _omitFieldNames ? '' : 'defaultEnabled')
+    ..aE<PluginEnabledMode>(41, _omitFieldNames ? '' : 'enabledMode',
+        enumValues: PluginEnabledMode.values)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2022,6 +2032,33 @@ class PluginInfo extends $pb.GeneratedMessage {
   $core.bool hasHasNativeHooks() => $_has(37);
   @$pb.TagNumber(38)
   void clearHasNativeHooks() => $_clearField(38);
+
+  @$pb.TagNumber(39)
+  $core.String get releaseStage => $_getSZ(38);
+  @$pb.TagNumber(39)
+  set releaseStage($core.String value) => $_setString(38, value);
+  @$pb.TagNumber(39)
+  $core.bool hasReleaseStage() => $_has(38);
+  @$pb.TagNumber(39)
+  void clearReleaseStage() => $_clearField(39);
+
+  @$pb.TagNumber(40)
+  $core.bool get defaultEnabled => $_getBF(39);
+  @$pb.TagNumber(40)
+  set defaultEnabled($core.bool value) => $_setBool(39, value);
+  @$pb.TagNumber(40)
+  $core.bool hasDefaultEnabled() => $_has(39);
+  @$pb.TagNumber(40)
+  void clearDefaultEnabled() => $_clearField(40);
+
+  @$pb.TagNumber(41)
+  PluginEnabledMode get enabledMode => $_getN(40);
+  @$pb.TagNumber(41)
+  set enabledMode(PluginEnabledMode value) => $_setField(41, value);
+  @$pb.TagNumber(41)
+  $core.bool hasEnabledMode() => $_has(40);
+  @$pb.TagNumber(41)
+  void clearEnabledMode() => $_clearField(41);
 }
 
 class ListPluginsRequest extends $pb.GeneratedMessage {
@@ -2166,6 +2203,7 @@ class SetPluginTrustRequest extends $pb.GeneratedMessage {
     $core.bool? trusted,
     $core.bool? enabled,
     $core.Iterable<$core.String>? grantedPermissions,
+    PluginEnabledOverrideOp? enabledOverrideOp,
   }) {
     final result = SetPluginTrustRequest._();
     if (pluginId != null) result.pluginId = pluginId;
@@ -2175,6 +2213,7 @@ class SetPluginTrustRequest extends $pb.GeneratedMessage {
     if (enabled != null) result.enabled = enabled;
     if (grantedPermissions != null)
       result.grantedPermissions.addAll(grantedPermissions);
+    if (enabledOverrideOp != null) result.enabledOverrideOp = enabledOverrideOp;
     return result;
   }
 
@@ -2197,6 +2236,8 @@ class SetPluginTrustRequest extends $pb.GeneratedMessage {
     ..aOB(4, _omitFieldNames ? '' : 'trusted')
     ..aOB(5, _omitFieldNames ? '' : 'enabled')
     ..pPS(6, _omitFieldNames ? '' : 'grantedPermissions')
+    ..aE<PluginEnabledOverrideOp>(7, _omitFieldNames ? '' : 'enabledOverrideOp',
+        enumValues: PluginEnabledOverrideOp.values)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2270,6 +2311,15 @@ class SetPluginTrustRequest extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(6)
   $pb.PbList<$core.String> get grantedPermissions => $_getList(5);
+
+  @$pb.TagNumber(7)
+  PluginEnabledOverrideOp get enabledOverrideOp => $_getN(6);
+  @$pb.TagNumber(7)
+  set enabledOverrideOp(PluginEnabledOverrideOp value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasEnabledOverrideOp() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearEnabledOverrideOp() => $_clearField(7);
 }
 
 class SetPluginTrustResponse extends $pb.GeneratedMessage {

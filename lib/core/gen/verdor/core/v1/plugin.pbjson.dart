@@ -132,6 +132,40 @@ final $typed_data.Uint8List pluginLifecycleStateDescriptor = $convert.base64Deco
     'VEEAMSIwofUExVR0lOX0xJRkVDWUNMRV9TVEFURV9ESVNBQkxFRBAEEiAKHFBMVUdJTl9MSUZF'
     'Q1lDTEVfU1RBVEVfRVJST1IQBQ==');
 
+@$core.Deprecated('Use pluginEnabledModeDescriptor instead')
+const PluginEnabledMode$json = {
+  '1': 'PluginEnabledMode',
+  '2': [
+    {'1': 'PLUGIN_ENABLED_MODE_UNSPECIFIED', '2': 0},
+    {'1': 'PLUGIN_ENABLED_MODE_DEFAULT', '2': 1},
+    {'1': 'PLUGIN_ENABLED_MODE_EXPLICIT', '2': 2},
+  ],
+};
+
+/// Descriptor for `PluginEnabledMode`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List pluginEnabledModeDescriptor = $convert.base64Decode(
+    'ChFQbHVnaW5FbmFibGVkTW9kZRIjCh9QTFVHSU5fRU5BQkxFRF9NT0RFX1VOU1BFQ0lGSUVEEA'
+    'ASHwobUExVR0lOX0VOQUJMRURfTU9ERV9ERUZBVUxUEAESIAocUExVR0lOX0VOQUJMRURfTU9E'
+    'RV9FWFBMSUNJVBAC');
+
+@$core.Deprecated('Use pluginEnabledOverrideOpDescriptor instead')
+const PluginEnabledOverrideOp$json = {
+  '1': 'PluginEnabledOverrideOp',
+  '2': [
+    {'1': 'PLUGIN_ENABLED_OVERRIDE_OP_UNSPECIFIED', '2': 0},
+    {'1': 'PLUGIN_ENABLED_OVERRIDE_OP_SET_EXPLICIT', '2': 1},
+    {'1': 'PLUGIN_ENABLED_OVERRIDE_OP_PRESERVE', '2': 2},
+    {'1': 'PLUGIN_ENABLED_OVERRIDE_OP_FOLLOW_DEFAULT', '2': 3},
+  ],
+};
+
+/// Descriptor for `PluginEnabledOverrideOp`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List pluginEnabledOverrideOpDescriptor = $convert.base64Decode(
+    'ChdQbHVnaW5FbmFibGVkT3ZlcnJpZGVPcBIqCiZQTFVHSU5fRU5BQkxFRF9PVkVSUklERV9PUF'
+    '9VTlNQRUNJRklFRBAAEisKJ1BMVUdJTl9FTkFCTEVEX09WRVJSSURFX09QX1NFVF9FWFBMSUNJ'
+    'VBABEicKI1BMVUdJTl9FTkFCTEVEX09WRVJSSURFX09QX1BSRVNFUlZFEAISLQopUExVR0lOX0'
+    'VOQUJMRURfT1ZFUlJJREVfT1BfRk9MTE9XX0RFRkFVTFQQAw==');
+
 @$core.Deprecated('Use externalPluginEcosystemDescriptor instead')
 const ExternalPluginEcosystem$json = {
   '1': 'ExternalPluginEcosystem',
@@ -788,6 +822,16 @@ const PluginInfo$json = {
     },
     {'1': 'source_sha256', '3': 37, '4': 1, '5': 9, '10': 'sourceSha256'},
     {'1': 'has_native_hooks', '3': 38, '4': 1, '5': 8, '10': 'hasNativeHooks'},
+    {'1': 'release_stage', '3': 39, '4': 1, '5': 9, '10': 'releaseStage'},
+    {'1': 'default_enabled', '3': 40, '4': 1, '5': 8, '10': 'defaultEnabled'},
+    {
+      '1': 'enabled_mode',
+      '3': 41,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.PluginEnabledMode',
+      '10': 'enabledMode'
+    },
   ],
 };
 
@@ -826,7 +870,9 @@ final $typed_data.Uint8List pluginInfoDescriptor = $convert.base64Decode(
     'c2NvdmVyeV9hcHByb3ZhbF9zdGF0ZRgjIAEoCVIWZGlzY292ZXJ5QXBwcm92YWxTdGF0ZRIvCh'
     'NzaGFkb3dlZF9lY29zeXN0ZW1zGCQgAygJUhJzaGFkb3dlZEVjb3N5c3RlbXMSIwoNc291cmNl'
     'X3NoYTI1NhglIAEoCVIMc291cmNlU2hhMjU2EigKEGhhc19uYXRpdmVfaG9va3MYJiABKAhSDm'
-    'hhc05hdGl2ZUhvb2tz');
+    'hhc05hdGl2ZUhvb2tzEiMKDXJlbGVhc2Vfc3RhZ2UYJyABKAlSDHJlbGVhc2VTdGFnZRInCg9k'
+    'ZWZhdWx0X2VuYWJsZWQYKCABKAhSDmRlZmF1bHRFbmFibGVkEkQKDGVuYWJsZWRfbW9kZRgpIA'
+    'EoDjIhLnZlcmRvci5jb3JlLnYxLlBsdWdpbkVuYWJsZWRNb2RlUgtlbmFibGVkTW9kZQ==');
 
 @$core.Deprecated('Use listPluginsRequestDescriptor instead')
 const ListPluginsRequest$json = {
@@ -880,6 +926,14 @@ const SetPluginTrustRequest$json = {
       '5': 9,
       '10': 'grantedPermissions'
     },
+    {
+      '1': 'enabled_override_op',
+      '3': 7,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.PluginEnabledOverrideOp',
+      '10': 'enabledOverrideOp'
+    },
   ],
 };
 
@@ -889,7 +943,8 @@ final $typed_data.Uint8List setPluginTrustRequestDescriptor = $convert.base64Dec
     '53b3Jrc3BhY2Vfcm9vdBgCIAEoCVINd29ya3NwYWNlUm9vdBIjCg1tYW5pZmVzdF9oYXNoGAMg'
     'ASgJUgxtYW5pZmVzdEhhc2gSGAoHdHJ1c3RlZBgEIAEoCFIHdHJ1c3RlZBIYCgdlbmFibGVkGA'
     'UgASgIUgdlbmFibGVkEi8KE2dyYW50ZWRfcGVybWlzc2lvbnMYBiADKAlSEmdyYW50ZWRQZXJt'
-    'aXNzaW9ucw==');
+    'aXNzaW9ucxJXChNlbmFibGVkX292ZXJyaWRlX29wGAcgASgOMicudmVyZG9yLmNvcmUudjEuUG'
+    'x1Z2luRW5hYmxlZE92ZXJyaWRlT3BSEWVuYWJsZWRPdmVycmlkZU9w');
 
 @$core.Deprecated('Use setPluginTrustResponseDescriptor instead')
 const SetPluginTrustResponse$json = {

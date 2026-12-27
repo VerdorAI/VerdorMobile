@@ -211,6 +211,65 @@ class PluginLifecycleState extends $pb.ProtobufEnum {
   const PluginLifecycleState._(super.value, super.name);
 }
 
+/// PluginEnabledMode describes whether a built-in plugin's enabled state follows
+/// the version default or has been explicitly overridden by the user (design/0088).
+class PluginEnabledMode extends $pb.ProtobufEnum {
+  static const PluginEnabledMode PLUGIN_ENABLED_MODE_UNSPECIFIED =
+      PluginEnabledMode._(
+          0, _omitEnumNames ? '' : 'PLUGIN_ENABLED_MODE_UNSPECIFIED');
+  static const PluginEnabledMode PLUGIN_ENABLED_MODE_DEFAULT =
+      PluginEnabledMode._(
+          1, _omitEnumNames ? '' : 'PLUGIN_ENABLED_MODE_DEFAULT');
+  static const PluginEnabledMode PLUGIN_ENABLED_MODE_EXPLICIT =
+      PluginEnabledMode._(
+          2, _omitEnumNames ? '' : 'PLUGIN_ENABLED_MODE_EXPLICIT');
+
+  static const $core.List<PluginEnabledMode> values = <PluginEnabledMode>[
+    PLUGIN_ENABLED_MODE_UNSPECIFIED,
+    PLUGIN_ENABLED_MODE_DEFAULT,
+    PLUGIN_ENABLED_MODE_EXPLICIT,
+  ];
+
+  static final $core.List<PluginEnabledMode?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 2);
+  static PluginEnabledMode? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const PluginEnabledMode._(super.value, super.name);
+}
+
+/// PluginEnabledOverrideOp controls how SetPluginTrust updates a plugin's enabled
+/// override state without accidentally locking default-following built-ins (design/0088).
+class PluginEnabledOverrideOp extends $pb.ProtobufEnum {
+  static const PluginEnabledOverrideOp PLUGIN_ENABLED_OVERRIDE_OP_UNSPECIFIED =
+      PluginEnabledOverrideOp._(
+          0, _omitEnumNames ? '' : 'PLUGIN_ENABLED_OVERRIDE_OP_UNSPECIFIED');
+  static const PluginEnabledOverrideOp PLUGIN_ENABLED_OVERRIDE_OP_SET_EXPLICIT =
+      PluginEnabledOverrideOp._(
+          1, _omitEnumNames ? '' : 'PLUGIN_ENABLED_OVERRIDE_OP_SET_EXPLICIT');
+  static const PluginEnabledOverrideOp PLUGIN_ENABLED_OVERRIDE_OP_PRESERVE =
+      PluginEnabledOverrideOp._(
+          2, _omitEnumNames ? '' : 'PLUGIN_ENABLED_OVERRIDE_OP_PRESERVE');
+  static const PluginEnabledOverrideOp
+      PLUGIN_ENABLED_OVERRIDE_OP_FOLLOW_DEFAULT = PluginEnabledOverrideOp._(
+          3, _omitEnumNames ? '' : 'PLUGIN_ENABLED_OVERRIDE_OP_FOLLOW_DEFAULT');
+
+  static const $core.List<PluginEnabledOverrideOp> values =
+      <PluginEnabledOverrideOp>[
+    PLUGIN_ENABLED_OVERRIDE_OP_UNSPECIFIED,
+    PLUGIN_ENABLED_OVERRIDE_OP_SET_EXPLICIT,
+    PLUGIN_ENABLED_OVERRIDE_OP_PRESERVE,
+    PLUGIN_ENABLED_OVERRIDE_OP_FOLLOW_DEFAULT,
+  ];
+
+  static final $core.List<PluginEnabledOverrideOp?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 3);
+  static PluginEnabledOverrideOp? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const PluginEnabledOverrideOp._(super.value, super.name);
+}
+
 class ExternalPluginEcosystem extends $pb.ProtobufEnum {
   static const ExternalPluginEcosystem EXTERNAL_PLUGIN_ECOSYSTEM_UNSPECIFIED =
       ExternalPluginEcosystem._(
