@@ -168,6 +168,63 @@ class HarnessRuntimeState extends $pb.ProtobufEnum {
   const HarnessRuntimeState._(super.value, super.name);
 }
 
+/// 执行计划载体形态（design/0075）：区分结构化步骤清单与自由文本 Markdown 方案文档。
+class PlanKind extends $pb.ProtobufEnum {
+  static const PlanKind PLAN_KIND_UNSPECIFIED =
+      PlanKind._(0, _omitEnumNames ? '' : 'PLAN_KIND_UNSPECIFIED');
+  static const PlanKind PLAN_KIND_CHECKLIST =
+      PlanKind._(1, _omitEnumNames ? '' : 'PLAN_KIND_CHECKLIST');
+  static const PlanKind PLAN_KIND_MARKDOWN =
+      PlanKind._(2, _omitEnumNames ? '' : 'PLAN_KIND_MARKDOWN');
+
+  static const $core.List<PlanKind> values = <PlanKind>[
+    PLAN_KIND_UNSPECIFIED,
+    PLAN_KIND_CHECKLIST,
+    PLAN_KIND_MARKDOWN,
+  ];
+
+  static final $core.List<PlanKind?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 2);
+  static PlanKind? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const PlanKind._(super.value, super.name);
+}
+
+/// 单个执行计划步骤的五态枚举（design/0075）。
+class PlanEntryStatus extends $pb.ProtobufEnum {
+  static const PlanEntryStatus PLAN_ENTRY_STATUS_UNSPECIFIED =
+      PlanEntryStatus._(
+          0, _omitEnumNames ? '' : 'PLAN_ENTRY_STATUS_UNSPECIFIED');
+  static const PlanEntryStatus PLAN_ENTRY_STATUS_PENDING =
+      PlanEntryStatus._(1, _omitEnumNames ? '' : 'PLAN_ENTRY_STATUS_PENDING');
+  static const PlanEntryStatus PLAN_ENTRY_STATUS_IN_PROGRESS =
+      PlanEntryStatus._(
+          2, _omitEnumNames ? '' : 'PLAN_ENTRY_STATUS_IN_PROGRESS');
+  static const PlanEntryStatus PLAN_ENTRY_STATUS_COMPLETED =
+      PlanEntryStatus._(3, _omitEnumNames ? '' : 'PLAN_ENTRY_STATUS_COMPLETED');
+  static const PlanEntryStatus PLAN_ENTRY_STATUS_SKIPPED =
+      PlanEntryStatus._(4, _omitEnumNames ? '' : 'PLAN_ENTRY_STATUS_SKIPPED');
+  static const PlanEntryStatus PLAN_ENTRY_STATUS_FAILED =
+      PlanEntryStatus._(5, _omitEnumNames ? '' : 'PLAN_ENTRY_STATUS_FAILED');
+
+  static const $core.List<PlanEntryStatus> values = <PlanEntryStatus>[
+    PLAN_ENTRY_STATUS_UNSPECIFIED,
+    PLAN_ENTRY_STATUS_PENDING,
+    PLAN_ENTRY_STATUS_IN_PROGRESS,
+    PLAN_ENTRY_STATUS_COMPLETED,
+    PLAN_ENTRY_STATUS_SKIPPED,
+    PLAN_ENTRY_STATUS_FAILED,
+  ];
+
+  static final $core.List<PlanEntryStatus?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 5);
+  static PlanEntryStatus? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const PlanEntryStatus._(super.value, super.name);
+}
+
 class ApprovalExecutionState extends $pb.ProtobufEnum {
   static const ApprovalExecutionState APPROVAL_EXECUTION_STATE_UNSPECIFIED =
       ApprovalExecutionState._(

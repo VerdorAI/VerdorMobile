@@ -423,6 +423,7 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
                 DockedRimTray(
                   tokens: t,
                   pendingApproval: rimApproval,
+                  activePlan: state.activePlan,
                   planSteps: state.planSteps,
                   onDecideApproval: (
                     id, {

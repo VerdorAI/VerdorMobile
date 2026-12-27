@@ -32,6 +32,7 @@ class ActiveDaemonConnection {
     required this.daemonVersion,
     required this.latencyMs,
     this.connectDurationMs = 0,
+    this.daemonCapabilities = const <String>[],
     this.tunnel,
   });
 
@@ -50,8 +51,15 @@ class ActiveDaemonConnection {
   /// 冷启动全流程建连总耗时（毫秒，含 OAuth/票据/反向拨号/握手，仅用于诊断）。
   final int connectDurationMs;
 
+  /// 目标电脑在 `NodeService.Handshake` 中协商声明的能力列表（如 `session_plans.v1`）。
+  final List<String> daemonCapabilities;
+
   /// 若走中继路线，持有加密隧道以便统一关闭回收与存活判定。
   final TunnelTransport? tunnel;
+
+  /// 当前远端 Daemon 是否在握手中声明支持服务端权威执行计划（`design/0075`）。
+  bool get supportsServerPlans =>
+      GrpcNodeRepository.supportsServerPlans(daemonCapabilities);
 
   /// 当前底层通道是否仍存活（中继路径精准检查底层隧道状态）。
   bool get isTransportAlive => tunnel == null || tunnel!.isConnected;
@@ -217,6 +225,7 @@ class DeviceConnectionManager {
           daemonVersion: resp.daemonVersion,
           latencyMs: rttMs,
           connectDurationMs: connectSw.elapsedMilliseconds,
+          daemonCapabilities: List<String>.unmodifiable(resp.capabilities),
         );
       } on VerdorError {
         await channel.shutdown();
@@ -338,6 +347,7 @@ class DeviceConnectionManager {
         daemonVersion: resp.daemonVersion,
         latencyMs: measuredRttMs,
         connectDurationMs: connectSw.elapsedMilliseconds,
+        daemonCapabilities: List<String>.unmodifiable(resp.capabilities),
         tunnel: tunnel,
       );
     } catch (_) {

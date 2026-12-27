@@ -3090,6 +3090,7 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
     ComposerDraft? composerDraft,
     SessionRightSideState? rightSideState,
     SessionRecapStatus? recapStatus,
+    $core.Iterable<SessionPlanSnapshot>? plans,
     $core.Iterable<$3.BackgroundTaskSummary>? sessionTasks,
   }) {
     final result = GetSessionSnapshotResponse._();
@@ -3117,6 +3118,7 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
     if (composerDraft != null) result.composerDraft = composerDraft;
     if (rightSideState != null) result.rightSideState = rightSideState;
     if (recapStatus != null) result.recapStatus = recapStatus;
+    if (plans != null) result.plans.addAll(plans);
     if (sessionTasks != null) result.sessionTasks.addAll(sessionTasks);
     return result;
   }
@@ -3173,6 +3175,8 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
         subBuilder: SessionRightSideState.$_createMessage)
     ..aOM<SessionRecapStatus>(18, _omitFieldNames ? '' : 'recapStatus',
         subBuilder: SessionRecapStatus.$_createMessage)
+    ..pPM<SessionPlanSnapshot>(19, _omitFieldNames ? '' : 'plans',
+        subBuilder: SessionPlanSnapshot.$_createMessage)
     ..pPM<$3.BackgroundTaskSummary>(20, _omitFieldNames ? '' : 'sessionTasks',
         subBuilder: $3.BackgroundTaskSummary.$_createMessage)
     ..hasRequiredFields = false;
@@ -3340,9 +3344,11 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
   @$pb.TagNumber(18)
   SessionRecapStatus ensureRecapStatus() => $_ensure(17);
 
-  /// Field 19 reserved for design/0075 session plans.
+  @$pb.TagNumber(19)
+  $pb.PbList<SessionPlanSnapshot> get plans => $_getList(18);
+
   @$pb.TagNumber(20)
-  $pb.PbList<$3.BackgroundTaskSummary> get sessionTasks => $_getList(18);
+  $pb.PbList<$3.BackgroundTaskSummary> get sessionTasks => $_getList(19);
 }
 
 /// Latest completed recap; never included in the conversation transcript.
@@ -4793,6 +4799,7 @@ enum SessionServerFrame_Event {
   continuationCommitted,
   approvalExecutionChanged,
   runtimeStateChanged,
+  planUpdated,
   backgroundTaskUpdated,
   notSet
 }
@@ -4834,6 +4841,7 @@ class SessionServerFrame extends $pb.GeneratedMessage {
     ContinuationCommittedEvent? continuationCommitted,
     ApprovalExecutionChangedEvent? approvalExecutionChanged,
     RuntimeStateChangedEvent? runtimeStateChanged,
+    PlanUpdatedEvent? planUpdated,
     $3.BackgroundTaskSummary? backgroundTaskUpdated,
   }) {
     final result = SessionServerFrame._();
@@ -4879,6 +4887,7 @@ class SessionServerFrame extends $pb.GeneratedMessage {
       result.approvalExecutionChanged = approvalExecutionChanged;
     if (runtimeStateChanged != null)
       result.runtimeStateChanged = runtimeStateChanged;
+    if (planUpdated != null) result.planUpdated = planUpdated;
     if (backgroundTaskUpdated != null)
       result.backgroundTaskUpdated = backgroundTaskUpdated;
     return result;
@@ -4926,6 +4935,7 @@ class SessionServerFrame extends $pb.GeneratedMessage {
     38: SessionServerFrame_Event.continuationCommitted,
     39: SessionServerFrame_Event.approvalExecutionChanged,
     40: SessionServerFrame_Event.runtimeStateChanged,
+    41: SessionServerFrame_Event.planUpdated,
     42: SessionServerFrame_Event.backgroundTaskUpdated,
     0: SessionServerFrame_Event.notSet
   };
@@ -4965,6 +4975,7 @@ class SessionServerFrame extends $pb.GeneratedMessage {
       38,
       39,
       40,
+      41,
       42
     ])
     ..aOS(1, _omitFieldNames ? '' : 'sessionId')
@@ -5048,6 +5059,8 @@ class SessionServerFrame extends $pb.GeneratedMessage {
     ..aOM<RuntimeStateChangedEvent>(
         40, _omitFieldNames ? '' : 'runtimeStateChanged',
         subBuilder: RuntimeStateChangedEvent.$_createMessage)
+    ..aOM<PlanUpdatedEvent>(41, _omitFieldNames ? '' : 'planUpdated',
+        subBuilder: PlanUpdatedEvent.$_createMessage)
     ..aOM<$3.BackgroundTaskSummary>(
         42, _omitFieldNames ? '' : 'backgroundTaskUpdated',
         subBuilder: $3.BackgroundTaskSummary.$_createMessage)
@@ -5106,6 +5119,7 @@ class SessionServerFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(38)
   @$pb.TagNumber(39)
   @$pb.TagNumber(40)
+  @$pb.TagNumber(41)
   @$pb.TagNumber(42)
   SessionServerFrame_Event whichEvent() =>
       _SessionServerFrame_EventByTag[$_whichOneof(0)]!;
@@ -5140,6 +5154,7 @@ class SessionServerFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(38)
   @$pb.TagNumber(39)
   @$pb.TagNumber(40)
+  @$pb.TagNumber(41)
   @$pb.TagNumber(42)
   void clearEvent() => $_clearField($_whichOneof(0));
 
@@ -5529,18 +5544,28 @@ class SessionServerFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(40)
   RuntimeStateChangedEvent ensureRuntimeStateChanged() => $_ensure(34);
 
-  /// Field 41 reserved for design/0075 plan_updated.
+  @$pb.TagNumber(41)
+  PlanUpdatedEvent get planUpdated => $_getN(35);
+  @$pb.TagNumber(41)
+  set planUpdated(PlanUpdatedEvent value) => $_setField(41, value);
+  @$pb.TagNumber(41)
+  $core.bool hasPlanUpdated() => $_has(35);
+  @$pb.TagNumber(41)
+  void clearPlanUpdated() => $_clearField(41);
+  @$pb.TagNumber(41)
+  PlanUpdatedEvent ensurePlanUpdated() => $_ensure(35);
+
   @$pb.TagNumber(42)
-  $3.BackgroundTaskSummary get backgroundTaskUpdated => $_getN(35);
+  $3.BackgroundTaskSummary get backgroundTaskUpdated => $_getN(36);
   @$pb.TagNumber(42)
   set backgroundTaskUpdated($3.BackgroundTaskSummary value) =>
       $_setField(42, value);
   @$pb.TagNumber(42)
-  $core.bool hasBackgroundTaskUpdated() => $_has(35);
+  $core.bool hasBackgroundTaskUpdated() => $_has(36);
   @$pb.TagNumber(42)
   void clearBackgroundTaskUpdated() => $_clearField(42);
   @$pb.TagNumber(42)
-  $3.BackgroundTaskSummary ensureBackgroundTaskUpdated() => $_ensure(35);
+  $3.BackgroundTaskSummary ensureBackgroundTaskUpdated() => $_ensure(36);
 }
 
 /// Authoritative session runtime state projection with monotonic revision (BUG 0112).
@@ -5965,6 +5990,7 @@ class WatchAttachedEvent extends $pb.GeneratedMessage {
     SessionRuntimeState? runtimeState,
     $core.String? accountId,
     $core.String? accountLabel,
+    $core.Iterable<SessionPlanSnapshot>? plans,
     $core.Iterable<$3.BackgroundTaskSummary>? sessionTasks,
   }) {
     final result = WatchAttachedEvent._();
@@ -5990,6 +6016,7 @@ class WatchAttachedEvent extends $pb.GeneratedMessage {
     if (runtimeState != null) result.runtimeState = runtimeState;
     if (accountId != null) result.accountId = accountId;
     if (accountLabel != null) result.accountLabel = accountLabel;
+    if (plans != null) result.plans.addAll(plans);
     if (sessionTasks != null) result.sessionTasks.addAll(sessionTasks);
     return result;
   }
@@ -6042,6 +6069,8 @@ class WatchAttachedEvent extends $pb.GeneratedMessage {
         subBuilder: SessionRuntimeState.$_createMessage)
     ..aOS(17, _omitFieldNames ? '' : 'accountId')
     ..aOS(18, _omitFieldNames ? '' : 'accountLabel')
+    ..pPM<SessionPlanSnapshot>(19, _omitFieldNames ? '' : 'plans',
+        subBuilder: SessionPlanSnapshot.$_createMessage)
     ..pPM<$3.BackgroundTaskSummary>(20, _omitFieldNames ? '' : 'sessionTasks',
         subBuilder: $3.BackgroundTaskSummary.$_createMessage)
     ..hasRequiredFields = false;
@@ -6214,9 +6243,398 @@ class WatchAttachedEvent extends $pb.GeneratedMessage {
   @$pb.TagNumber(18)
   void clearAccountLabel() => $_clearField(18);
 
-  /// Field 19 reserved for design/0075 session plans.
+  @$pb.TagNumber(19)
+  $pb.PbList<SessionPlanSnapshot> get plans => $_getList(18);
+
   @$pb.TagNumber(20)
-  $pb.PbList<$3.BackgroundTaskSummary> get sessionTasks => $_getList(18);
+  $pb.PbList<$3.BackgroundTaskSummary> get sessionTasks => $_getList(19);
+}
+
+/// 规范化后的单条执行步骤条目（design/0075）。
+class SessionPlanEntry extends $pb.GeneratedMessage {
+  factory SessionPlanEntry({
+    $core.String? id,
+    $core.String? content,
+    $core.String? activeLabel,
+    $core.String? description,
+    PlanEntryStatus? status,
+    $core.String? priority,
+    $core.Iterable<$core.String>? blockedBy,
+    $core.String? owner,
+  }) {
+    final result = SessionPlanEntry._();
+    if (id != null) result.id = id;
+    if (content != null) result.content = content;
+    if (activeLabel != null) result.activeLabel = activeLabel;
+    if (description != null) result.description = description;
+    if (status != null) result.status = status;
+    if (priority != null) result.priority = priority;
+    if (blockedBy != null) result.blockedBy.addAll(blockedBy);
+    if (owner != null) result.owner = owner;
+    return result;
+  }
+
+  SessionPlanEntry._();
+
+  factory SessionPlanEntry.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SessionPlanEntry()..mergeFromBuffer(data, registry);
+  factory SessionPlanEntry.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SessionPlanEntry()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SessionPlanEntry',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SessionPlanEntry.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..aOS(2, _omitFieldNames ? '' : 'content')
+    ..aOS(3, _omitFieldNames ? '' : 'activeLabel')
+    ..aOS(4, _omitFieldNames ? '' : 'description')
+    ..aE<PlanEntryStatus>(5, _omitFieldNames ? '' : 'status',
+        enumValues: PlanEntryStatus.values)
+    ..aOS(6, _omitFieldNames ? '' : 'priority')
+    ..pPS(7, _omitFieldNames ? '' : 'blockedBy')
+    ..aOS(8, _omitFieldNames ? '' : 'owner')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SessionPlanEntry clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SessionPlanEntry copyWith(void Function(SessionPlanEntry) updates) =>
+      super.copyWith((message) => updates(message as SessionPlanEntry))
+          as SessionPlanEntry;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use SessionPlanEntry() / SessionPlanEntry.new instead')
+  static SessionPlanEntry create() => SessionPlanEntry._();
+  static $pb.GeneratedMessage $_createMessage() => SessionPlanEntry._();
+  @$core.override
+  SessionPlanEntry createEmptyInstance() => SessionPlanEntry._();
+  @$core.pragma('dart2js:noInline')
+  static SessionPlanEntry getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SessionPlanEntry>(
+          SessionPlanEntry.$_createMessage);
+  static SessionPlanEntry? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get content => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set content($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasContent() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearContent() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get activeLabel => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set activeLabel($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasActiveLabel() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearActiveLabel() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get description => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set description($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasDescription() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearDescription() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  PlanEntryStatus get status => $_getN(4);
+  @$pb.TagNumber(5)
+  set status(PlanEntryStatus value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasStatus() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearStatus() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get priority => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set priority($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasPriority() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearPriority() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $pb.PbList<$core.String> get blockedBy => $_getList(6);
+
+  @$pb.TagNumber(8)
+  $core.String get owner => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set owner($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasOwner() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearOwner() => $_clearField(8);
+}
+
+/// 某个 (subagent_id, plan_id) 槽位的权威执行计划快照（design/0075）。
+class SessionPlanSnapshot extends $pb.GeneratedMessage {
+  factory SessionPlanSnapshot({
+    $core.String? planId,
+    $core.String? subagentId,
+    PlanKind? kind,
+    $core.String? title,
+    $core.String? explanation,
+    $core.Iterable<SessionPlanEntry>? entries,
+    $core.String? markdownContent,
+    $core.String? filePath,
+    $core.String? turnId,
+    $fixnum.Int64? revision,
+    $fixnum.Int64? updatedUnixMs,
+  }) {
+    final result = SessionPlanSnapshot._();
+    if (planId != null) result.planId = planId;
+    if (subagentId != null) result.subagentId = subagentId;
+    if (kind != null) result.kind = kind;
+    if (title != null) result.title = title;
+    if (explanation != null) result.explanation = explanation;
+    if (entries != null) result.entries.addAll(entries);
+    if (markdownContent != null) result.markdownContent = markdownContent;
+    if (filePath != null) result.filePath = filePath;
+    if (turnId != null) result.turnId = turnId;
+    if (revision != null) result.revision = revision;
+    if (updatedUnixMs != null) result.updatedUnixMs = updatedUnixMs;
+    return result;
+  }
+
+  SessionPlanSnapshot._();
+
+  factory SessionPlanSnapshot.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SessionPlanSnapshot()..mergeFromBuffer(data, registry);
+  factory SessionPlanSnapshot.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SessionPlanSnapshot()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SessionPlanSnapshot',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SessionPlanSnapshot.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'planId')
+    ..aOS(2, _omitFieldNames ? '' : 'subagentId')
+    ..aE<PlanKind>(3, _omitFieldNames ? '' : 'kind',
+        enumValues: PlanKind.values)
+    ..aOS(4, _omitFieldNames ? '' : 'title')
+    ..aOS(5, _omitFieldNames ? '' : 'explanation')
+    ..pPM<SessionPlanEntry>(6, _omitFieldNames ? '' : 'entries',
+        subBuilder: SessionPlanEntry.$_createMessage)
+    ..aOS(7, _omitFieldNames ? '' : 'markdownContent')
+    ..aOS(8, _omitFieldNames ? '' : 'filePath')
+    ..aOS(9, _omitFieldNames ? '' : 'turnId')
+    ..a<$fixnum.Int64>(
+        10, _omitFieldNames ? '' : 'revision', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aInt64(11, _omitFieldNames ? '' : 'updatedUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SessionPlanSnapshot clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SessionPlanSnapshot copyWith(void Function(SessionPlanSnapshot) updates) =>
+      super.copyWith((message) => updates(message as SessionPlanSnapshot))
+          as SessionPlanSnapshot;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use SessionPlanSnapshot() / SessionPlanSnapshot.new instead')
+  static SessionPlanSnapshot create() => SessionPlanSnapshot._();
+  static $pb.GeneratedMessage $_createMessage() => SessionPlanSnapshot._();
+  @$core.override
+  SessionPlanSnapshot createEmptyInstance() => SessionPlanSnapshot._();
+  @$core.pragma('dart2js:noInline')
+  static SessionPlanSnapshot getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SessionPlanSnapshot>(
+          SessionPlanSnapshot.$_createMessage);
+  static SessionPlanSnapshot? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get planId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set planId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPlanId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPlanId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get subagentId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set subagentId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSubagentId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSubagentId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  PlanKind get kind => $_getN(2);
+  @$pb.TagNumber(3)
+  set kind(PlanKind value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasKind() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearKind() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get title => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set title($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasTitle() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearTitle() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get explanation => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set explanation($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasExplanation() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearExplanation() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $pb.PbList<SessionPlanEntry> get entries => $_getList(5);
+
+  @$pb.TagNumber(7)
+  $core.String get markdownContent => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set markdownContent($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasMarkdownContent() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearMarkdownContent() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get filePath => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set filePath($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasFilePath() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearFilePath() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get turnId => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set turnId($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasTurnId() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearTurnId() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $fixnum.Int64 get revision => $_getI64(9);
+  @$pb.TagNumber(10)
+  set revision($fixnum.Int64 value) => $_setInt64(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasRevision() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearRevision() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $fixnum.Int64 get updatedUnixMs => $_getI64(10);
+  @$pb.TagNumber(11)
+  set updatedUnixMs($fixnum.Int64 value) => $_setInt64(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasUpdatedUnixMs() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearUpdatedUnixMs() => $_clearField(11);
+}
+
+/// 会话执行计划增量更新或移除事件（design/0075）。
+class PlanUpdatedEvent extends $pb.GeneratedMessage {
+  factory PlanUpdatedEvent({
+    SessionPlanSnapshot? plan,
+    $core.bool? removed,
+  }) {
+    final result = PlanUpdatedEvent._();
+    if (plan != null) result.plan = plan;
+    if (removed != null) result.removed = removed;
+    return result;
+  }
+
+  PlanUpdatedEvent._();
+
+  factory PlanUpdatedEvent.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PlanUpdatedEvent()..mergeFromBuffer(data, registry);
+  factory PlanUpdatedEvent.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PlanUpdatedEvent()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PlanUpdatedEvent',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PlanUpdatedEvent.$_createMessage)
+    ..aOM<SessionPlanSnapshot>(1, _omitFieldNames ? '' : 'plan',
+        subBuilder: SessionPlanSnapshot.$_createMessage)
+    ..aOB(2, _omitFieldNames ? '' : 'removed')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PlanUpdatedEvent clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PlanUpdatedEvent copyWith(void Function(PlanUpdatedEvent) updates) =>
+      super.copyWith((message) => updates(message as PlanUpdatedEvent))
+          as PlanUpdatedEvent;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use PlanUpdatedEvent() / PlanUpdatedEvent.new instead')
+  static PlanUpdatedEvent create() => PlanUpdatedEvent._();
+  static $pb.GeneratedMessage $_createMessage() => PlanUpdatedEvent._();
+  @$core.override
+  PlanUpdatedEvent createEmptyInstance() => PlanUpdatedEvent._();
+  @$core.pragma('dart2js:noInline')
+  static PlanUpdatedEvent getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PlanUpdatedEvent>(
+          PlanUpdatedEvent.$_createMessage);
+  static PlanUpdatedEvent? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  SessionPlanSnapshot get plan => $_getN(0);
+  @$pb.TagNumber(1)
+  set plan(SessionPlanSnapshot value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPlan() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPlan() => $_clearField(1);
+  @$pb.TagNumber(1)
+  SessionPlanSnapshot ensurePlan() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $core.bool get removed => $_getBF(1);
+  @$pb.TagNumber(2)
+  set removed($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRemoved() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRemoved() => $_clearField(2);
 }
 
 class SessionHeartbeatEvent extends $pb.GeneratedMessage {

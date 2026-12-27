@@ -40,6 +40,14 @@ import 'package:verdor_mobile/domain/workspace/mobile_domain_models.dart';
 
 /// 节点握手、引擎发现、模型预热、配置与已登记仓库仓储。
 class GrpcNodeRepository {
+  /// 远端 Daemon 声明支持权威执行计划协议的能力标识（`design/0075`）。
+  static const String capabilitySessionPlansV1 = kCapabilitySessionPlansV1;
+
+  /// 判断握手返回的能力集 [capabilities] 是否声明支持服务端权威执行计划。
+  static bool supportsServerPlans(Iterable<String> capabilities) {
+    return capabilities.contains(capabilitySessionPlansV1);
+  }
+
   /// 使用统一 gRPC 通道构造节点仓储。
   GrpcNodeRepository(grpc_api.ClientChannel channel)
     : _node = nodev1.NodeServiceClient(channel),
@@ -302,13 +310,18 @@ class GrpcSessionRepository {
     };
   }
 
-  /// 获取全量会话快照，归并有序时间线、待决审批、计划步骤与最新上下文窗口指标。
+  /// 获取全量会话快照，归并有序时间线、待决审批、权威执行计划与最新上下文窗口指标。
+  ///
+  /// 依据 `design/0075`：直接映射服务端同事务返回的 `resp.plans` 作为权威快照，
+  /// 不再重放 `recentEvents` 中的 `planUpdated` 帧，避免已回退轮次的历史事件倒灌。
   Future<
     ({
       int latestSeq,
       String workspaceRoot,
       List<TimelineItem> timeline,
       List<PendingApproval> approvals,
+      List<SessionPlanModel> serverPlans,
+      List<PlanToolEvent> planToolEvents,
       List<PlanStepModel> planSteps,
       ContextWindowSnapshot? contextWindow,
       List<commonpb.SessionConfigOption> configOptions,
@@ -437,6 +450,9 @@ class GrpcSessionRepository {
           }
         case sessionv1.SessionServerFrame_Event.configOptionsUpdated:
           configOptions = ev.configOptionsUpdated.configOptions;
+        case sessionv1.SessionServerFrame_Event.planUpdated:
+          // 依据 design/0075：resp.plans 已在同一只读事务内反映权威状态，跳过窗口内历史计划帧防倒灌。
+          break;
         default:
           break;
       }
@@ -456,6 +472,13 @@ class GrpcSessionRepository {
           ),
         )
         .toList(growable: false);
+    final serverPlans = mapSessionPlans(resp.plans);
+    final primaryServerPlan = SessionPlanReducer.selectPrimaryChecklist(
+      serverPlans,
+    );
+    final resolvedPlanSteps = serverPlans.isNotEmpty
+        ? (primaryServerPlan?.entries ?? const <PlanStepModel>[])
+        : extractSessionPlanEntries(planToolEvents);
 
     return (
       latestSeq: resp.latestSeq.toInt(),
@@ -464,9 +487,77 @@ class GrpcSessionRepository {
           : resp.session.effectiveCwd,
       timeline: TimelineReducer.merge(const <TimelineItem>[], items),
       approvals: approvals,
-      planSteps: extractSessionPlanEntries(planToolEvents),
+      serverPlans: serverPlans,
+      planToolEvents: List<PlanToolEvent>.unmodifiable(planToolEvents),
+      planSteps: resolvedPlanSteps,
       contextWindow: contextWindow,
       configOptions: configOptions,
+    );
+  }
+
+  /// 将 Protobuf [sessionv1.PlanEntryStatus] 映射为领域五态枚举 [PlanStepStatus]。
+  static PlanStepStatus mapPlanEntryStatus(sessionv1.PlanEntryStatus status) {
+    return switch (status) {
+      sessionv1.PlanEntryStatus.PLAN_ENTRY_STATUS_IN_PROGRESS =>
+        PlanStepStatus.inProgress,
+      sessionv1.PlanEntryStatus.PLAN_ENTRY_STATUS_COMPLETED =>
+        PlanStepStatus.completed,
+      sessionv1.PlanEntryStatus.PLAN_ENTRY_STATUS_SKIPPED =>
+        PlanStepStatus.skipped,
+      sessionv1.PlanEntryStatus.PLAN_ENTRY_STATUS_FAILED =>
+        PlanStepStatus.failed,
+      sessionv1.PlanEntryStatus.PLAN_ENTRY_STATUS_PENDING ||
+      sessionv1.PlanEntryStatus.PLAN_ENTRY_STATUS_UNSPECIFIED =>
+        PlanStepStatus.pending,
+      _ => PlanStepStatus.pending,
+    };
+  }
+
+  /// 将 Protobuf [sessionv1.SessionPlanEntry] 映射为领域步骤模型 [PlanStepModel]。
+  static PlanStepModel mapSessionPlanEntry(sessionv1.SessionPlanEntry entry) {
+    final content = entry.content.trim();
+    final description = entry.description.trim();
+    return PlanStepModel(
+      id: entry.id.trim(),
+      title: content.isNotEmpty ? content : description,
+      status: mapPlanEntryStatus(entry.status),
+      activeLabel: entry.activeLabel.trim(),
+      description: description,
+      priority: entry.priority.trim(),
+      blockedBy: List<String>.unmodifiable(
+        entry.blockedBy.map((id) => id.trim()).where((id) => id.isNotEmpty),
+      ),
+      owner: entry.owner.trim(),
+    );
+  }
+
+  /// 将 Protobuf [sessionv1.SessionPlanSnapshot] 映射为权威执行计划模型 [SessionPlanModel]。
+  static SessionPlanModel mapSessionPlanSnapshot(
+    sessionv1.SessionPlanSnapshot snap,
+  ) {
+    final normalizedPlanId = snap.planId.trim();
+    final entries = snap.entries
+        .map(mapSessionPlanEntry)
+        .where((entry) => entry.title.isNotEmpty)
+        .toList(growable: false);
+    return SessionPlanModel(
+      planId: normalizedPlanId.isEmpty ? 'default' : normalizedPlanId,
+      subagentId: snap.subagentId.trim(),
+      isChecklist: snap.kind == sessionv1.PlanKind.PLAN_KIND_CHECKLIST,
+      title: snap.title.trim(),
+      explanation: snap.explanation.trim(),
+      entries: List<PlanStepModel>.unmodifiable(entries),
+      revision: snap.revision.toInt(),
+      updatedUnixMs: snap.updatedUnixMs.toInt(),
+    );
+  }
+
+  /// 将 Protobuf 权威计划快照列表批量映射并归一化为只读领域列表。
+  static List<SessionPlanModel> mapSessionPlans(
+    Iterable<sessionv1.SessionPlanSnapshot> snapshots,
+  ) {
+    return SessionPlanReducer.normalizeSnapshots(
+      snapshots.map(mapSessionPlanSnapshot),
     );
   }
 

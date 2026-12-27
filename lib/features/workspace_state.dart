@@ -126,6 +126,10 @@ class MobileWorkspaceState {
     this.followSystemTheme = true,
     this.lastRecoveryBanner,
     this.activeTurnRunning = false,
+    this.daemonCapabilities = const <String>[],
+    this.serverPlans = const <SessionPlanModel>[],
+    this.hasServerPlans = false,
+    this.activePlan,
     this.planSteps = const <PlanStepModel>[],
     this.contextWindow,
     this.configOptions = const <commonpb.SessionConfigOption>[],
@@ -244,8 +248,27 @@ class MobileWorkspaceState {
   /// 当前会话是否正在执行推理回合。
   final bool activeTurnRunning;
 
-  /// 当前会话实时归约出的计划步骤清单（供 `DockedRim` 托盘展示）。
+  /// 当前已连接 Daemon 在 `NodeService.Handshake` 中声明的能力列表（如 `session_plans.v1`）。
+  final List<String> daemonCapabilities;
+
+  /// 当前会话来自服务端的一等权威执行计划槽位列表（含主会话清单、子代理与 `markdown` 槽位，`design/0075`）。
+  final List<SessionPlanModel> serverPlans;
+
+  /// 当前会话是否已接收到服务端下发的结构化执行计划（快照非空或收到过 `planUpdated` 帧）。
+  final bool hasServerPlans;
+
+  /// 当前生效的主会话执行计划快照（优先取服务端主会话 `checklist`，旧版 Daemon 降级至本地提取）。
+  final SessionPlanModel? activePlan;
+
+  /// 当前会话实时归约出的计划步骤清单（供 `DockedRim` 托盘展示，与 [activePlan] 同步）。
   final List<PlanStepModel> planSteps;
+
+  /// 远端 Daemon 是否通过握手声明支持服务端权威执行计划（`session_plans.v1`）。
+  bool get daemonSupportsServerPlans =>
+      daemonCapabilities.contains(kCapabilitySessionPlansV1);
+
+  /// 当前会话是否启用服务端权威执行计划（开启后即使清空为空态也不回退扫描旧工具消息）。
+  bool get supportsServerPlans => daemonSupportsServerPlans || hasServerPlans;
 
   /// 当前会话最新上下文窗口占用快照（无真实分母时为 `null`）。
   final ContextWindowSnapshot? contextWindow;
@@ -390,6 +413,11 @@ class MobileWorkspaceState {
     String? lastRecoveryBanner,
     bool clearRecoveryBanner = false,
     bool? activeTurnRunning,
+    List<String>? daemonCapabilities,
+    List<SessionPlanModel>? serverPlans,
+    bool? hasServerPlans,
+    SessionPlanModel? activePlan,
+    bool clearActivePlan = false,
     List<PlanStepModel>? planSteps,
     ContextWindowSnapshot? contextWindow,
     bool clearContextWindow = false,
@@ -459,6 +487,10 @@ class MobileWorkspaceState {
           ? null
           : (lastRecoveryBanner ?? this.lastRecoveryBanner),
       activeTurnRunning: activeTurnRunning ?? this.activeTurnRunning,
+      daemonCapabilities: daemonCapabilities ?? this.daemonCapabilities,
+      serverPlans: serverPlans ?? this.serverPlans,
+      hasServerPlans: hasServerPlans ?? this.hasServerPlans,
+      activePlan: clearActivePlan ? null : (activePlan ?? this.activePlan),
       planSteps: planSteps ?? this.planSteps,
       contextWindow: clearContextWindow
           ? null
@@ -591,6 +623,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         ({String daemonId, PluginWindowCommandModel command})
       >.broadcast();
   final List<PlanToolEvent> _sessionPlanEvents = <PlanToolEvent>[];
+  final Map<String, int> _planSlotRevisions = <String, int>{};
 
   /// 向独立子状态切片暴露当前活跃节点仓储。
   GrpcNodeRepository? get activeNodeRepo => _nodeRepo;
@@ -1159,6 +1192,8 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     final wasActive = state.activeDeviceId == daemonId;
     if (wasActive) {
       _lastNoticeId = 0;
+      _sessionPlanEvents.clear();
+      _planSlotRevisions.clear();
       await _teardownActiveConnection(invalidateGeneration: true);
     }
     final merged = _mergeDevices();
@@ -1168,6 +1203,13 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       connectionStatus: wasActive
           ? DeviceConnectionStatus.disconnected
           : state.connectionStatus,
+      daemonCapabilities: wasActive
+          ? const <String>[]
+          : s.daemonCapabilities,
+      serverPlans: wasActive ? const <SessionPlanModel>[] : s.serverPlans,
+      hasServerPlans: wasActive ? false : s.hasServerPlans,
+      clearActivePlan: wasActive,
+      planSteps: wasActive ? const <PlanStepModel>[] : s.planSteps,
     ));
   }
 
@@ -1181,6 +1223,8 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     final myGen = ++_connectionGen;
     _sessionSelectGen++;
     _lastNoticeId = 0;
+    _sessionPlanEvents.clear();
+    _planSlotRevisions.clear();
     _cancelPendingReconnect();
     await _teardownActiveConnection();
     _updateState((s) => s.copyWith(
@@ -1189,9 +1233,14 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       reconnectAttempt: 0,
       clearConnectionError: true,
       clearTofuChallenge: true,
+      daemonCapabilities: const <String>[],
       sessions: const <SessionSummary>[],
       activeSessionId: '',
       timeline: const <TimelineItem>[],
+      serverPlans: const <SessionPlanModel>[],
+      hasServerPlans: false,
+      clearActivePlan: true,
+      planSteps: const <PlanStepModel>[],
       changedFiles: const <DiffFileModel>[],
       liveCards: const <SduiCardModel>[],
       terminalLines: const <String>[],
@@ -1251,6 +1300,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       _updateState((s) => s.copyWith(
         connectionStatus: DeviceConnectionStatus.connected,
         reconnectAttempt: 0,
+        daemonCapabilities: conn.daemonCapabilities,
         devices: _mergeDevices(),
         projects: projects,
         sessions: sessions,
@@ -1385,6 +1435,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
 
     final mySelectGen = ++_sessionSelectGen;
     final myConnGen = _connectionGen;
+    final isSameSession = state.activeSessionId == sessionId;
     _sessionResubscribeTimer?.cancel();
     _sessionResubscribeTimer = null;
     await _sessionWatchSub?.cancel();
@@ -1401,6 +1452,10 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       activeSessionId: sessionId,
       clearPreviewFile: true,
       clearConnectionError: true,
+      serverPlans: isSameSession ? s.serverPlans : const <SessionPlanModel>[],
+      hasServerPlans: isSameSession ? s.hasServerPlans : false,
+      clearActivePlan: !isSameSession,
+      planSteps: isSameSession ? s.planSteps : const <PlanStepModel>[],
     ));
 
     try {
@@ -1419,7 +1474,25 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         return;
       }
       _lastSessionSeq = snapshot.latestSeq;
-      _sessionPlanEvents.clear();
+      _sessionPlanEvents
+        ..clear()
+        ..addAll(snapshot.planToolEvents);
+      final normalizedServerPlans = SessionPlanReducer.normalizeSnapshots(
+        snapshot.serverPlans,
+      );
+      _syncPlanSlotRevisions(normalizedServerPlans);
+      final nextHasServerPlans =
+          (isSameSession && state.hasServerPlans) ||
+          normalizedServerPlans.isNotEmpty;
+      final resolvedPlan = SessionPlanReducer.resolveActivePlan(
+        serverPlans: normalizedServerPlans,
+        daemonSupportsServerPlans: state.daemonSupportsServerPlans,
+        hasServerPlans: nextHasServerPlans,
+        fallbackToolEvents: _sessionPlanEvents,
+      );
+      if (state.daemonSupportsServerPlans || nextHasServerPlans) {
+        _sessionPlanEvents.clear();
+      }
 
       final mergedApprovals = _mergeSessionApprovals(
         sessionId: sessionId,
@@ -1434,7 +1507,11 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         activeWorkspaceRoot: root,
         timeline: snapshot.timeline,
         approvals: mergedApprovals,
-        planSteps: snapshot.planSteps,
+        serverPlans: normalizedServerPlans,
+        hasServerPlans: nextHasServerPlans,
+        activePlan: resolvedPlan,
+        clearActivePlan: resolvedPlan == null,
+        planSteps: resolvedPlan?.entries ?? const <PlanStepModel>[],
         contextWindow: snapshot.contextWindow,
         clearContextWindow: snapshot.contextWindow == null,
         configOptions: snapshot.configOptions,
@@ -1585,6 +1662,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         _sessionWatchSub = null;
         _lastSessionSeq = 0;
         _sessionPlanEvents.clear();
+        _planSlotRevisions.clear();
       }
       final remaining = state.sessions
           .where((s) => s.sessionId != sessionId)
@@ -1593,6 +1671,11 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         sessions: remaining,
         activeSessionId: isArchivingActive ? '' : s.activeSessionId,
         timeline: isArchivingActive ? const <TimelineItem>[] : s.timeline,
+        serverPlans: isArchivingActive
+            ? const <SessionPlanModel>[]
+            : s.serverPlans,
+        hasServerPlans: isArchivingActive ? false : s.hasServerPlans,
+        clearActivePlan: isArchivingActive,
         planSteps: isArchivingActive ? const <PlanStepModel>[] : s.planSteps,
         activeTurnRunning: isArchivingActive ? false : s.activeTurnRunning,
         clearContextWindow: isArchivingActive,
@@ -2543,6 +2626,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         _updateState((s) => s.copyWith(
           connectionStatus: DeviceConnectionStatus.connected,
           reconnectAttempt: 0,
+          daemonCapabilities: conn.daemonCapabilities,
           devices: _mergeDevices(),
           clearConnectionError: true,
           lastRecoveryBanner: '已自动恢复与电脑的连接',
@@ -2673,13 +2757,25 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         final groupId = frame.turnId.isNotEmpty
             ? 'trace-${frame.turnId}'
             : 'trace-${tc.toolCallId}';
-        _sessionPlanEvents.add(
-          PlanToolEvent(toolName: tc.toolName, inputJson: tc.inputJson),
-        );
-        final nextPlans = extractSessionPlanEntries(_sessionPlanEvents);
+        SessionPlanModel? fallbackPlan;
+        var updateFallbackPlan = false;
+        if (!state.supportsServerPlans) {
+          _sessionPlanEvents.add(
+            PlanToolEvent(toolName: tc.toolName, inputJson: tc.inputJson),
+          );
+          fallbackPlan = SessionPlanReducer.resolveActivePlan(
+            serverPlans: state.serverPlans,
+            daemonSupportsServerPlans: false,
+            hasServerPlans: false,
+            fallbackToolEvents: _sessionPlanEvents,
+          );
+          updateFallbackPlan = true;
+        }
         _updateState((s) => s.copyWith(
-          planSteps: nextPlans.isNotEmpty || _sessionPlanEvents.isNotEmpty
-              ? nextPlans
+          activePlan: updateFallbackPlan ? fallbackPlan : null,
+          clearActivePlan: updateFallbackPlan && fallbackPlan == null,
+          planSteps: updateFallbackPlan
+              ? (fallbackPlan?.entries ?? const <PlanStepModel>[])
               : s.planSteps,
           timeline: TimelineReducer.upsertProcessStep(
             state.timeline,
@@ -2694,18 +2790,56 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         final groupId = frame.turnId.isNotEmpty
             ? 'trace-${frame.turnId}'
             : 'trace-${tc.toolCallId}';
-        _sessionPlanEvents.add(
-          PlanToolEvent(toolName: tc.toolName, output: tc.output),
-        );
-        final nextPlans = extractSessionPlanEntries(_sessionPlanEvents);
+        SessionPlanModel? fallbackPlan;
+        var updateFallbackPlan = false;
+        if (!state.supportsServerPlans) {
+          _sessionPlanEvents.add(
+            PlanToolEvent(toolName: tc.toolName, output: tc.output),
+          );
+          fallbackPlan = SessionPlanReducer.resolveActivePlan(
+            serverPlans: state.serverPlans,
+            daemonSupportsServerPlans: false,
+            hasServerPlans: false,
+            fallbackToolEvents: _sessionPlanEvents,
+          );
+          updateFallbackPlan = true;
+        }
         _updateState((s) => s.copyWith(
-          planSteps: nextPlans,
+          activePlan: updateFallbackPlan ? fallbackPlan : null,
+          clearActivePlan: updateFallbackPlan && fallbackPlan == null,
+          planSteps: updateFallbackPlan
+              ? (fallbackPlan?.entries ?? const <PlanStepModel>[])
+              : s.planSteps,
           timeline: TimelineReducer.upsertProcessStep(
             state.timeline,
             seq: seq,
             groupId: groupId,
             stepDescription: '${tc.isError ? '失败' : '完成'} ${tc.toolName}',
           ),
+        ));
+
+      case sessionv1.SessionServerFrame_Event.planUpdated:
+        final pu = frame.planUpdated;
+        if (!pu.hasPlan()) {
+          break;
+        }
+        final mapped = GrpcSessionRepository.mapSessionPlanSnapshot(pu.plan);
+        final nextServerPlans = SessionPlanReducer.applyPlanUpdate(
+          current: state.serverPlans,
+          plan: mapped,
+          removed: pu.removed,
+          highWaterRevisions: _planSlotRevisions,
+        );
+        _sessionPlanEvents.clear();
+        final primary = SessionPlanReducer.selectPrimaryChecklist(
+          nextServerPlans,
+        );
+        _updateState((s) => s.copyWith(
+          serverPlans: nextServerPlans,
+          hasServerPlans: true,
+          activePlan: primary,
+          clearActivePlan: primary == null,
+          planSteps: primary?.entries ?? const <PlanStepModel>[],
         ));
 
       case sessionv1.SessionServerFrame_Event.approvalRequested:
@@ -2771,6 +2905,19 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         ));
 
       case sessionv1.SessionServerFrame_Event.sessionRolledBack:
+        if (frame.sessionRolledBack.mode !=
+            sessionv1.RollbackMode.ROLLBACK_MODE_FILES_ONLY) {
+          _planSlotRevisions.clear();
+          _sessionPlanEvents.clear();
+        }
+        unawaited(selectSession(sessionId));
+
+      case sessionv1.SessionServerFrame_Event.sessionRedone:
+        if (frame.sessionRedone.mode !=
+            sessionv1.RollbackMode.ROLLBACK_MODE_FILES_ONLY) {
+          _planSlotRevisions.clear();
+          _sessionPlanEvents.clear();
+        }
         unawaited(selectSession(sessionId));
 
       case sessionv1.SessionServerFrame_Event.watchAttached:
@@ -2785,6 +2932,27 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
               ),
             )
             .toList(growable: false);
+        final mappedPlans = GrpcSessionRepository.mapSessionPlans(att.plans);
+        final shouldHydrateServerPlans =
+            state.daemonSupportsServerPlans ||
+            state.hasServerPlans ||
+            mappedPlans.isNotEmpty;
+        List<SessionPlanModel>? nextServerPlans;
+        bool? nextHasServerPlans;
+        SessionPlanModel? nextActivePlan;
+        var clearActivePlan = false;
+        List<PlanStepModel>? nextPlanSteps;
+        if (shouldHydrateServerPlans) {
+          _syncPlanSlotRevisions(mappedPlans);
+          _sessionPlanEvents.clear();
+          nextServerPlans = mappedPlans;
+          nextHasServerPlans = state.hasServerPlans || mappedPlans.isNotEmpty;
+          nextActivePlan = SessionPlanReducer.selectPrimaryChecklist(
+            mappedPlans,
+          );
+          clearActivePlan = nextActivePlan == null;
+          nextPlanSteps = nextActivePlan?.entries ?? const <PlanStepModel>[];
+        }
         _updateState((s) => s.copyWith(
           approvals: _mergeSessionApprovals(
             sessionId: sessionId,
@@ -2792,6 +2960,11 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           ),
           activeTurnRunning:
               att.turnStatus == commonv1.TurnStatus.TURN_STATUS_RUNNING,
+          serverPlans: nextServerPlans,
+          hasServerPlans: nextHasServerPlans,
+          activePlan: nextActivePlan,
+          clearActivePlan: clearActivePlan,
+          planSteps: nextPlanSteps,
         ));
 
       case sessionv1.SessionServerFrame_Event.heartbeat:
@@ -2807,7 +2980,6 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       case sessionv1.SessionServerFrame_Event.subagentMessage:
       case sessionv1.SessionServerFrame_Event.compactionUpdated:
       case sessionv1.SessionServerFrame_Event.availableCommandsUpdated:
-      case sessionv1.SessionServerFrame_Event.sessionRedone:
       case sessionv1.SessionServerFrame_Event.controlChanged:
       case sessionv1.SessionServerFrame_Event.continuationUpdated:
       case sessionv1.SessionServerFrame_Event.continuationCommitted:
@@ -2816,6 +2988,15 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       case sessionv1.SessionServerFrame_Event.backgroundTaskUpdated:
       case sessionv1.SessionServerFrame_Event.notSet:
         break;
+    }
+  }
+
+  void _syncPlanSlotRevisions(List<SessionPlanModel> plans) {
+    _planSlotRevisions.clear();
+    for (final plan in plans) {
+      if (plan.revision > 0) {
+        _planSlotRevisions[plan.slotKey] = plan.revision;
+      }
     }
   }
 

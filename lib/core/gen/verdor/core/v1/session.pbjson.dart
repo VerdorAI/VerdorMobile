@@ -108,6 +108,41 @@ final $typed_data.Uint8List harnessRuntimeStateDescriptor = $convert.base64Decod
     'SU1FX1NUQVRFX1dBS0lORxACEiAKHEhBUk5FU1NfUlVOVElNRV9TVEFURV9BQ1RJVkUQAxIjCh'
     '9IQVJORVNTX1JVTlRJTUVfU1RBVEVfUkVPUEVOSU5HEAQ=');
 
+@$core.Deprecated('Use planKindDescriptor instead')
+const PlanKind$json = {
+  '1': 'PlanKind',
+  '2': [
+    {'1': 'PLAN_KIND_UNSPECIFIED', '2': 0},
+    {'1': 'PLAN_KIND_CHECKLIST', '2': 1},
+    {'1': 'PLAN_KIND_MARKDOWN', '2': 2},
+  ],
+};
+
+/// Descriptor for `PlanKind`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List planKindDescriptor = $convert.base64Decode(
+    'CghQbGFuS2luZBIZChVQTEFOX0tJTkRfVU5TUEVDSUZJRUQQABIXChNQTEFOX0tJTkRfQ0hFQ0'
+    'tMSVNUEAESFgoSUExBTl9LSU5EX01BUktET1dOEAI=');
+
+@$core.Deprecated('Use planEntryStatusDescriptor instead')
+const PlanEntryStatus$json = {
+  '1': 'PlanEntryStatus',
+  '2': [
+    {'1': 'PLAN_ENTRY_STATUS_UNSPECIFIED', '2': 0},
+    {'1': 'PLAN_ENTRY_STATUS_PENDING', '2': 1},
+    {'1': 'PLAN_ENTRY_STATUS_IN_PROGRESS', '2': 2},
+    {'1': 'PLAN_ENTRY_STATUS_COMPLETED', '2': 3},
+    {'1': 'PLAN_ENTRY_STATUS_SKIPPED', '2': 4},
+    {'1': 'PLAN_ENTRY_STATUS_FAILED', '2': 5},
+  ],
+};
+
+/// Descriptor for `PlanEntryStatus`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List planEntryStatusDescriptor = $convert.base64Decode(
+    'Cg9QbGFuRW50cnlTdGF0dXMSIQodUExBTl9FTlRSWV9TVEFUVVNfVU5TUEVDSUZJRUQQABIdCh'
+    'lQTEFOX0VOVFJZX1NUQVRVU19QRU5ESU5HEAESIQodUExBTl9FTlRSWV9TVEFUVVNfSU5fUFJP'
+    'R1JFU1MQAhIfChtQTEFOX0VOVFJZX1NUQVRVU19DT01QTEVURUQQAxIdChlQTEFOX0VOVFJZX1'
+    'NUQVRVU19TS0lQUEVEEAQSHAoYUExBTl9FTlRSWV9TVEFUVVNfRkFJTEVEEAU=');
+
 @$core.Deprecated('Use approvalExecutionStateDescriptor instead')
 const ApprovalExecutionState$json = {
   '1': 'ApprovalExecutionState',
@@ -1517,6 +1552,14 @@ const GetSessionSnapshotResponse$json = {
       '10': 'recapStatus'
     },
     {
+      '1': 'plans',
+      '3': 19,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.SessionPlanSnapshot',
+      '10': 'plans'
+    },
+    {
       '1': 'session_tasks',
       '3': 20,
       '4': 3,
@@ -1551,9 +1594,10 @@ final $typed_data.Uint8List getSessionSnapshotResponseDescriptor = $convert.base
     '9zZXJfZHJhZnQYECABKAsyHS52ZXJkb3IuY29yZS52MS5Db21wb3NlckRyYWZ0Ug1jb21wb3Nl'
     'ckRyYWZ0Ek8KEHJpZ2h0X3NpZGVfc3RhdGUYESABKAsyJS52ZXJkb3IuY29yZS52MS5TZXNzaW'
     '9uUmlnaHRTaWRlU3RhdGVSDnJpZ2h0U2lkZVN0YXRlEkUKDHJlY2FwX3N0YXR1cxgSIAEoCzIi'
-    'LnZlcmRvci5jb3JlLnYxLlNlc3Npb25SZWNhcFN0YXR1c1ILcmVjYXBTdGF0dXMSSgoNc2Vzc2'
-    'lvbl90YXNrcxgUIAMoCzIlLnZlcmRvci5jb3JlLnYxLkJhY2tncm91bmRUYXNrU3VtbWFyeVIM'
-    'c2Vzc2lvblRhc2tz');
+    'LnZlcmRvci5jb3JlLnYxLlNlc3Npb25SZWNhcFN0YXR1c1ILcmVjYXBTdGF0dXMSOQoFcGxhbn'
+    'MYEyADKAsyIy52ZXJkb3IuY29yZS52MS5TZXNzaW9uUGxhblNuYXBzaG90UgVwbGFucxJKCg1z'
+    'ZXNzaW9uX3Rhc2tzGBQgAygLMiUudmVyZG9yLmNvcmUudjEuQmFja2dyb3VuZFRhc2tTdW1tYX'
+    'J5UgxzZXNzaW9uVGFza3M=');
 
 @$core.Deprecated('Use sessionRecapDescriptor instead')
 const SessionRecap$json = {
@@ -2204,6 +2248,15 @@ const SessionServerFrame$json = {
       '10': 'runtimeStateChanged'
     },
     {
+      '1': 'plan_updated',
+      '3': 41,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.PlanUpdatedEvent',
+      '9': 0,
+      '10': 'planUpdated'
+    },
+    {
       '1': 'background_task_updated',
       '3': 42,
       '4': 1,
@@ -2269,9 +2322,10 @@ final $typed_data.Uint8List sessionServerFrameDescriptor = $convert.base64Decode
     'bQoaYXBwcm92YWxfZXhlY3V0aW9uX2NoYW5nZWQYJyABKAsyLS52ZXJkb3IuY29yZS52MS5BcH'
     'Byb3ZhbEV4ZWN1dGlvbkNoYW5nZWRFdmVudEgAUhhhcHByb3ZhbEV4ZWN1dGlvbkNoYW5nZWQS'
     'XgoVcnVudGltZV9zdGF0ZV9jaGFuZ2VkGCggASgLMigudmVyZG9yLmNvcmUudjEuUnVudGltZV'
-    'N0YXRlQ2hhbmdlZEV2ZW50SABSE3J1bnRpbWVTdGF0ZUNoYW5nZWQSXwoXYmFja2dyb3VuZF90'
-    'YXNrX3VwZGF0ZWQYKiABKAsyJS52ZXJkb3IuY29yZS52MS5CYWNrZ3JvdW5kVGFza1N1bW1hcn'
-    'lIAFIVYmFja2dyb3VuZFRhc2tVcGRhdGVkQgcKBWV2ZW50');
+    'N0YXRlQ2hhbmdlZEV2ZW50SABSE3J1bnRpbWVTdGF0ZUNoYW5nZWQSRQoMcGxhbl91cGRhdGVk'
+    'GCkgASgLMiAudmVyZG9yLmNvcmUudjEuUGxhblVwZGF0ZWRFdmVudEgAUgtwbGFuVXBkYXRlZB'
+    'JfChdiYWNrZ3JvdW5kX3Rhc2tfdXBkYXRlZBgqIAEoCzIlLnZlcmRvci5jb3JlLnYxLkJhY2tn'
+    'cm91bmRUYXNrU3VtbWFyeUgAUhViYWNrZ3JvdW5kVGFza1VwZGF0ZWRCBwoFZXZlbnQ=');
 
 @$core.Deprecated('Use sessionRuntimeStateDescriptor instead')
 const SessionRuntimeState$json = {
@@ -2557,6 +2611,14 @@ const WatchAttachedEvent$json = {
     {'1': 'account_id', '3': 17, '4': 1, '5': 9, '10': 'accountId'},
     {'1': 'account_label', '3': 18, '4': 1, '5': 9, '10': 'accountLabel'},
     {
+      '1': 'plans',
+      '3': 19,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.SessionPlanSnapshot',
+      '10': 'plans'
+    },
+    {
       '1': 'session_tasks',
       '3': 20,
       '4': 3,
@@ -2588,8 +2650,103 @@ final $typed_data.Uint8List watchAttachedEventDescriptor = $convert.base64Decode
     'ZXJ5GA8gASgLMiIudmVyZG9yLmNvcmUudjEuU3RyZWFtUmVjb3ZlcnlJbmZvUghyZWNvdmVyeR'
     'JICg1ydW50aW1lX3N0YXRlGBAgASgLMiMudmVyZG9yLmNvcmUudjEuU2Vzc2lvblJ1bnRpbWVT'
     'dGF0ZVIMcnVudGltZVN0YXRlEh0KCmFjY291bnRfaWQYESABKAlSCWFjY291bnRJZBIjCg1hY2'
-    'NvdW50X2xhYmVsGBIgASgJUgxhY2NvdW50TGFiZWwSSgoNc2Vzc2lvbl90YXNrcxgUIAMoCzIl'
-    'LnZlcmRvci5jb3JlLnYxLkJhY2tncm91bmRUYXNrU3VtbWFyeVIMc2Vzc2lvblRhc2tz');
+    'NvdW50X2xhYmVsGBIgASgJUgxhY2NvdW50TGFiZWwSOQoFcGxhbnMYEyADKAsyIy52ZXJkb3Iu'
+    'Y29yZS52MS5TZXNzaW9uUGxhblNuYXBzaG90UgVwbGFucxJKCg1zZXNzaW9uX3Rhc2tzGBQgAy'
+    'gLMiUudmVyZG9yLmNvcmUudjEuQmFja2dyb3VuZFRhc2tTdW1tYXJ5UgxzZXNzaW9uVGFza3M=');
+
+@$core.Deprecated('Use sessionPlanEntryDescriptor instead')
+const SessionPlanEntry$json = {
+  '1': 'SessionPlanEntry',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+    {'1': 'content', '3': 2, '4': 1, '5': 9, '10': 'content'},
+    {'1': 'active_label', '3': 3, '4': 1, '5': 9, '10': 'activeLabel'},
+    {'1': 'description', '3': 4, '4': 1, '5': 9, '10': 'description'},
+    {
+      '1': 'status',
+      '3': 5,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.PlanEntryStatus',
+      '10': 'status'
+    },
+    {'1': 'priority', '3': 6, '4': 1, '5': 9, '10': 'priority'},
+    {'1': 'blocked_by', '3': 7, '4': 3, '5': 9, '10': 'blockedBy'},
+    {'1': 'owner', '3': 8, '4': 1, '5': 9, '10': 'owner'},
+  ],
+};
+
+/// Descriptor for `SessionPlanEntry`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List sessionPlanEntryDescriptor = $convert.base64Decode(
+    'ChBTZXNzaW9uUGxhbkVudHJ5Eg4KAmlkGAEgASgJUgJpZBIYCgdjb250ZW50GAIgASgJUgdjb2'
+    '50ZW50EiEKDGFjdGl2ZV9sYWJlbBgDIAEoCVILYWN0aXZlTGFiZWwSIAoLZGVzY3JpcHRpb24Y'
+    'BCABKAlSC2Rlc2NyaXB0aW9uEjcKBnN0YXR1cxgFIAEoDjIfLnZlcmRvci5jb3JlLnYxLlBsYW'
+    '5FbnRyeVN0YXR1c1IGc3RhdHVzEhoKCHByaW9yaXR5GAYgASgJUghwcmlvcml0eRIdCgpibG9j'
+    'a2VkX2J5GAcgAygJUglibG9ja2VkQnkSFAoFb3duZXIYCCABKAlSBW93bmVy');
+
+@$core.Deprecated('Use sessionPlanSnapshotDescriptor instead')
+const SessionPlanSnapshot$json = {
+  '1': 'SessionPlanSnapshot',
+  '2': [
+    {'1': 'plan_id', '3': 1, '4': 1, '5': 9, '10': 'planId'},
+    {'1': 'subagent_id', '3': 2, '4': 1, '5': 9, '10': 'subagentId'},
+    {
+      '1': 'kind',
+      '3': 3,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.PlanKind',
+      '10': 'kind'
+    },
+    {'1': 'title', '3': 4, '4': 1, '5': 9, '10': 'title'},
+    {'1': 'explanation', '3': 5, '4': 1, '5': 9, '10': 'explanation'},
+    {
+      '1': 'entries',
+      '3': 6,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.SessionPlanEntry',
+      '10': 'entries'
+    },
+    {'1': 'markdown_content', '3': 7, '4': 1, '5': 9, '10': 'markdownContent'},
+    {'1': 'file_path', '3': 8, '4': 1, '5': 9, '10': 'filePath'},
+    {'1': 'turn_id', '3': 9, '4': 1, '5': 9, '10': 'turnId'},
+    {'1': 'revision', '3': 10, '4': 1, '5': 4, '10': 'revision'},
+    {'1': 'updated_unix_ms', '3': 11, '4': 1, '5': 3, '10': 'updatedUnixMs'},
+  ],
+};
+
+/// Descriptor for `SessionPlanSnapshot`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List sessionPlanSnapshotDescriptor = $convert.base64Decode(
+    'ChNTZXNzaW9uUGxhblNuYXBzaG90EhcKB3BsYW5faWQYASABKAlSBnBsYW5JZBIfCgtzdWJhZ2'
+    'VudF9pZBgCIAEoCVIKc3ViYWdlbnRJZBIsCgRraW5kGAMgASgOMhgudmVyZG9yLmNvcmUudjEu'
+    'UGxhbktpbmRSBGtpbmQSFAoFdGl0bGUYBCABKAlSBXRpdGxlEiAKC2V4cGxhbmF0aW9uGAUgAS'
+    'gJUgtleHBsYW5hdGlvbhI6CgdlbnRyaWVzGAYgAygLMiAudmVyZG9yLmNvcmUudjEuU2Vzc2lv'
+    'blBsYW5FbnRyeVIHZW50cmllcxIpChBtYXJrZG93bl9jb250ZW50GAcgASgJUg9tYXJrZG93bk'
+    'NvbnRlbnQSGwoJZmlsZV9wYXRoGAggASgJUghmaWxlUGF0aBIXCgd0dXJuX2lkGAkgASgJUgZ0'
+    'dXJuSWQSGgoIcmV2aXNpb24YCiABKARSCHJldmlzaW9uEiYKD3VwZGF0ZWRfdW5peF9tcxgLIA'
+    'EoA1INdXBkYXRlZFVuaXhNcw==');
+
+@$core.Deprecated('Use planUpdatedEventDescriptor instead')
+const PlanUpdatedEvent$json = {
+  '1': 'PlanUpdatedEvent',
+  '2': [
+    {
+      '1': 'plan',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.SessionPlanSnapshot',
+      '10': 'plan'
+    },
+    {'1': 'removed', '3': 2, '4': 1, '5': 8, '10': 'removed'},
+  ],
+};
+
+/// Descriptor for `PlanUpdatedEvent`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List planUpdatedEventDescriptor = $convert.base64Decode(
+    'ChBQbGFuVXBkYXRlZEV2ZW50EjcKBHBsYW4YASABKAsyIy52ZXJkb3IuY29yZS52MS5TZXNzaW'
+    '9uUGxhblNuYXBzaG90UgRwbGFuEhgKB3JlbW92ZWQYAiABKAhSB3JlbW92ZWQ=');
 
 @$core.Deprecated('Use sessionHeartbeatEventDescriptor instead')
 const SessionHeartbeatEvent$json = {

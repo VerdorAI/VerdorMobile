@@ -1,8 +1,11 @@
-/// 输入舱顶沿无缝融合式 `DockedRim` 托盘（纯 `widgets.dart`）。
+/// 输入舱顶沿无缝融合式 `DockedRim` 托盘（纯 `package:flutter/widgets.dart`）。
 ///
-/// 依据 `design/0018`、`design/0038`、`design/0075` 与 `design/0083`：
-/// 直接停靠于输入舱顶沿，支持在「待审批卡」与「计划清单」之间平滑切换，
-/// 审批裁决通过后 `150ms` 内收敛为固定完成绿单行执行回执。
+/// 依据 `design/0018`、`design/0038`、`design/0075`、`design/0083`、`spec/0007` 与 `spec/0008`：
+/// - 直接停靠于输入舱顶沿，支持在「待审批卡」与「执行计划清单」之间平滑切换；
+/// - 审批裁决通过后收敛为固定完成绿单行执行回执；
+/// - 执行计划完整支持五态呈现（完成划除 / 进行中高亮 / 待办空心环 / 已跳过斜体 / 失败警示）、
+///   收起态优先 `activeLabel` 动名词与多步并行计数、计划级 `explanation`、未完成 `blockedBy`
+///   前置依赖提示，以及全 `skipped` 退化态防误报完成。
 library;
 
 import 'package:flutter/widgets.dart';
@@ -27,7 +30,10 @@ class DockedRimTray extends StatefulWidget {
     super.key,
     required this.tokens,
     this.pendingApproval,
+    this.activePlan,
     this.planSteps = const <PlanStepModel>[],
+    this.planTitle = '',
+    this.planExplanation = '',
     this.onDecideApproval,
   });
 
@@ -37,8 +43,17 @@ class DockedRimTray extends StatefulWidget {
   /// 当前会话优先待审批项（为空时隐藏审批视图）。
   final PendingApproval? pendingApproval;
 
-  /// 当前会话实时归约出的计划步骤清单。
+  /// 当前生效的主会话执行计划快照（优先提供步骤列表、标题与 `explanation`）。
+  final SessionPlanModel? activePlan;
+
+  /// 当前会话实时归约出的计划步骤清单（当 [activePlan] 为空时生效）。
   final List<PlanStepModel> planSteps;
+
+  /// 可选计划标题覆写（为空时回退至 [activePlan] 标题或「任务计划」）。
+  final String planTitle;
+
+  /// 可选计划级说明文案覆写（为空时回退至 [activePlan] 的说明文案）。
+  final String planExplanation;
 
   /// 审批裁决回调（`allow` 是否允许，`allowAlways` 是否始终允许）。
   final void Function(
@@ -53,28 +68,152 @@ class DockedRimTray extends StatefulWidget {
 }
 
 // ==============================
-// 私有顶沿托盘模式切换与步骤构建
+// 私有顶沿托盘模式切换、摘要统计与步骤构建
 // ==============================
+
+class _PlanSummary {
+  const _PlanSummary({
+    required this.doneCount,
+    required this.effectiveTotal,
+    required this.inProgressCount,
+    required this.allDone,
+    required this.allSkipped,
+    required this.hasFailed,
+    required this.collapsedSummary,
+  });
+
+  factory _PlanSummary.fromSteps(List<PlanStepModel> steps) {
+    var completed = 0;
+    var skipped = 0;
+    var failed = 0;
+    var pending = 0;
+    var inProgress = 0;
+    PlanStepModel? firstInProgress;
+    PlanStepModel? firstFailed;
+    PlanStepModel? firstPending;
+
+    for (final step in steps) {
+      switch (step.status) {
+        case PlanStepStatus.completed:
+          completed++;
+        case PlanStepStatus.skipped:
+          skipped++;
+        case PlanStepStatus.failed:
+          failed++;
+          firstFailed ??= step;
+        case PlanStepStatus.inProgress:
+          inProgress++;
+          firstInProgress ??= step;
+        case PlanStepStatus.pending:
+          pending++;
+          firstPending ??= step;
+      }
+    }
+
+    final total = steps.length;
+    final effectiveTotal = total - skipped;
+    final allSkipped = total > 0 && skipped == total;
+    final hasFailed = failed > 0;
+    final allDone =
+        completed > 0 && failed == 0 && pending == 0 && inProgress == 0;
+
+    final String summary;
+    if (firstInProgress != null) {
+      final base = firstInProgress.displayActiveLabel;
+      summary = inProgress > 1 ? '$base · 等 $inProgress 项进行中' : base;
+    } else if (allDone) {
+      summary = '已完成全部 $completed 项步骤';
+    } else if (allSkipped) {
+      summary = '全部步骤已跳过';
+    } else if (firstFailed != null) {
+      summary = '步骤执行失败 · ${firstFailed.title}';
+    } else if (firstPending != null) {
+      summary = firstPending.title;
+    } else {
+      summary = steps.last.title;
+    }
+
+    return _PlanSummary(
+      doneCount: completed,
+      effectiveTotal: effectiveTotal,
+      inProgressCount: inProgress,
+      allDone: allDone,
+      allSkipped: allSkipped,
+      hasFailed: hasFailed,
+      collapsedSummary: summary,
+    );
+  }
+
+  final int doneCount;
+  final int effectiveTotal;
+  final int inProgressCount;
+  final bool allDone;
+  final bool allSkipped;
+  final bool hasFailed;
+  final String collapsedSummary;
+
+  String get switchChipLabel =>
+      allSkipped ? '计划 已跳过' : '计划 $doneCount/$effectiveTotal';
+
+  String get planStatusChipLabel {
+    if (allSkipped) {
+      return '已跳过';
+    }
+    if (hasFailed) {
+      return '有失败项 $doneCount/$effectiveTotal';
+    }
+    if (allDone) {
+      return '已完成 $doneCount/$effectiveTotal';
+    }
+    return '计划 $doneCount/$effectiveTotal';
+  }
+}
+
+enum _ChipTone { neutral, active, amber, destructive, done }
 
 class _DockedRimTrayState extends State<DockedRimTray> {
   DockedRimMode _mode = DockedRimMode.approval;
   bool _planExpanded = false;
 
+  List<PlanStepModel> get _effectiveSteps =>
+      widget.activePlan != null ? widget.activePlan!.entries : widget.planSteps;
+
+  String get _effectiveTitle {
+    final override = widget.planTitle.trim();
+    if (override.isNotEmpty) {
+      return override;
+    }
+    final fromPlan = widget.activePlan?.title.trim() ?? '';
+    return fromPlan.isNotEmpty ? fromPlan : '任务计划';
+  }
+
+  String get _effectiveExplanation {
+    final override = widget.planExplanation.trim();
+    if (override.isNotEmpty) {
+      return override;
+    }
+    return widget.activePlan?.explanation.trim() ?? '';
+  }
+
   @override
   void didUpdateWidget(covariant DockedRimTray oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.pendingApproval == null && widget.planSteps.isNotEmpty) {
+    final steps = _effectiveSteps;
+    if (widget.pendingApproval == null && steps.isNotEmpty) {
       _mode = DockedRimMode.plan;
     } else if (oldWidget.pendingApproval == null &&
         widget.pendingApproval != null) {
       _mode = DockedRimMode.approval;
+    }
+    if (steps.isEmpty && _planExpanded) {
+      _planExpanded = false;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final approval = widget.pendingApproval;
-    final plans = widget.planSteps;
+    final plans = _effectiveSteps;
     if (approval == null && plans.isEmpty) {
       return const SizedBox.shrink();
     }
@@ -82,9 +221,7 @@ class _DockedRimTrayState extends State<DockedRimTray> {
     final showApproval =
         approval != null && (_mode == DockedRimMode.approval || plans.isEmpty);
     final t = widget.tokens;
-    final doneCount = plans
-        .where((s) => s.status == PlanStepStatus.completed)
-        .length;
+    final summary = plans.isEmpty ? null : _PlanSummary.fromSteps(plans);
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 10),
@@ -101,8 +238,8 @@ class _DockedRimTrayState extends State<DockedRimTray> {
         ),
       ),
       child: showApproval
-          ? _buildApprovalBody(t, approval, plans, doneCount)
-          : _buildPlanBody(t, approval, plans, doneCount),
+          ? _buildApprovalBody(t, approval, plans, summary)
+          : _buildPlanBody(t, approval, plans, summary!),
     );
   }
 
@@ -110,7 +247,7 @@ class _DockedRimTrayState extends State<DockedRimTray> {
     PaperInkTokens t,
     PendingApproval approval,
     List<PlanStepModel> plans,
-    int doneCount,
+    _PlanSummary? summary,
   ) {
     final isPending = approval.state == ApprovalDecisionState.pending;
     if (!isPending) {
@@ -145,10 +282,11 @@ class _DockedRimTrayState extends State<DockedRimTray> {
               ),
             ),
           ),
-          if (plans.isNotEmpty)
+          if (plans.isNotEmpty && summary != null)
             _buildSwitchChip(
               t,
-              label: '计划 $doneCount/${plans.length}',
+              label: summary.switchChipLabel,
+              tone: summary.hasFailed ? _ChipTone.destructive : _ChipTone.neutral,
               onTap: () => setState(() {
                 _mode = DockedRimMode.plan;
                 _planExpanded = true;
@@ -183,10 +321,13 @@ class _DockedRimTrayState extends State<DockedRimTray> {
                 ),
               ),
             ),
-            if (plans.isNotEmpty)
+            if (plans.isNotEmpty && summary != null)
               _buildSwitchChip(
                 t,
-                label: '计划 $doneCount/${plans.length}',
+                label: summary.switchChipLabel,
+                tone: summary.hasFailed
+                    ? _ChipTone.destructive
+                    : _ChipTone.neutral,
                 onTap: () => setState(() {
                   _mode = DockedRimMode.plan;
                   _planExpanded = true;
@@ -326,83 +467,262 @@ class _DockedRimTrayState extends State<DockedRimTray> {
     PaperInkTokens t,
     PendingApproval? approval,
     List<PlanStepModel> plans,
-    int doneCount,
+    _PlanSummary summary,
   ) {
-    final activeStep = plans.firstWhere(
-      (s) => s.status == PlanStepStatus.inProgress,
-      orElse: () => plans.first,
-    );
+    final explanation = _effectiveExplanation;
+    final heading = _effectiveTitle;
+    final expandedHeading = summary.allDone
+        ? '$heading · 全部完成 ${summary.doneCount}/${summary.effectiveTotal}'
+        : summary.allSkipped
+        ? '$heading · 全部已跳过'
+        : summary.hasFailed
+        ? '$heading · 有失败项 ${summary.doneCount}/${summary.effectiveTotal}'
+        : '$heading · 已完成 ${summary.doneCount}/${summary.effectiveTotal}';
+
+    final chipTone = summary.hasFailed
+        ? _ChipTone.destructive
+        : summary.allDone
+        ? _ChipTone.done
+        : _planExpanded
+        ? _ChipTone.active
+        : _ChipTone.neutral;
+
+    final stepsById = <String, PlanStepModel>{
+      for (final step in plans)
+        if (step.id.isNotEmpty) step.id: step,
+    };
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         GestureDetector(
+          key: const ValueKey<String>('rim_plan_header'),
           behavior: HitTestBehavior.opaque,
           onTap: () => setState(() => _planExpanded = !_planExpanded),
           child: Row(
             children: <Widget>[
-              VerdorIcon(VerdorIconKind.layers, size: 13.5, color: t.emphasis),
+              _buildPlanHeaderLeading(t, summary),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  _planExpanded
-                      ? '任务计划 · 已完成 $doneCount/${plans.length}'
-                      : activeStep.title,
+                  _planExpanded ? expandedHeading : summary.collapsedSummary,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color: t.foreground,
+                    color:
+                        summary.hasFailed &&
+                            summary.inProgressCount == 0 &&
+                            !_planExpanded
+                        ? t.destructive
+                        : summary.allSkipped && !_planExpanded
+                        ? t.mutedForeground
+                        : t.foreground,
                   ),
                 ),
               ),
               if (approval != null &&
                   approval.state == ApprovalDecisionState.pending) ...<Widget>[
+                const SizedBox(width: 6),
                 _buildSwitchChip(
                   t,
                   label: '查看审批卡',
-                  highlightAmber: true,
+                  tone: _ChipTone.amber,
                   onTap: () => setState(() => _mode = DockedRimMode.approval),
                 ),
-                const SizedBox(width: 6),
               ],
+              const SizedBox(width: 6),
               _buildSwitchChip(
                 t,
-                label: '计划 $doneCount/${plans.length}',
-                active: _planExpanded,
+                label: summary.planStatusChipLabel,
+                tone: chipTone,
                 onTap: () => setState(() => _planExpanded = !_planExpanded),
               ),
             ],
           ),
         ),
         if (_planExpanded) ...<Widget>[
+          if (explanation.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 6),
+            Text(
+              explanation,
+              style: TextStyle(
+                fontSize: 11.5,
+                height: 1.45,
+                color: t.mutedForeground,
+              ),
+            ),
+          ],
           const SizedBox(height: 8),
-          for (final step in plans)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 3),
-              child: Row(
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 240),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  _buildStepDot(t, step.status),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      step.title,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: step.status == PlanStepStatus.completed
-                            ? t.mutedForeground
-                            : t.foreground,
-                        fontWeight: step.status == PlanStepStatus.inProgress
-                            ? FontWeight.w600
-                            : FontWeight.w400,
-                      ),
-                    ),
-                  ),
+                  for (final step in plans)
+                    _buildPlanStepRow(t, step, stepsById),
                 ],
               ),
             ),
+          ),
         ],
       ],
+    );
+  }
+
+  Widget _buildPlanHeaderLeading(PaperInkTokens t, _PlanSummary summary) {
+    if (summary.allDone) {
+      return VerdorIcon(VerdorIconKind.check, size: 13.5, color: t.done);
+    }
+    if (summary.hasFailed && summary.inProgressCount == 0) {
+      return _buildFailedBadge(t);
+    }
+    if (summary.allSkipped) {
+      return Container(
+        width: 9,
+        height: 2,
+        margin: const EdgeInsets.symmetric(horizontal: 2),
+        color: t.mutedForeground,
+      );
+    }
+    if (summary.inProgressCount > 0) {
+      return Container(
+        width: 8,
+        height: 8,
+        margin: const EdgeInsets.symmetric(horizontal: 2.5),
+        decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle),
+      );
+    }
+    return VerdorIcon(VerdorIconKind.layers, size: 13.5, color: t.emphasis);
+  }
+
+  Widget _buildPlanStepRow(
+    PaperInkTokens t,
+    PlanStepModel step,
+    Map<String, PlanStepModel> stepsById,
+  ) {
+    final isCompleted = step.status == PlanStepStatus.completed;
+    final isInProgress = step.status == PlanStepStatus.inProgress;
+    final isSkipped = step.status == PlanStepStatus.skipped;
+    final isFailed = step.status == PlanStepStatus.failed;
+    final blockedHint = _resolveBlockedHint(step, stepsById);
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3.5),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: _buildStepDot(t, step.status),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  step.title,
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 1.35,
+                    color: isCompleted || isSkipped
+                        ? t.mutedForeground
+                        : isFailed
+                        ? t.destructive
+                        : t.foreground,
+                    fontWeight: isInProgress || isFailed
+                        ? FontWeight.w600
+                        : FontWeight.w400,
+                    fontStyle: isSkipped ? FontStyle.italic : FontStyle.normal,
+                    decoration: isCompleted
+                        ? TextDecoration.lineThrough
+                        : TextDecoration.none,
+                    decorationColor: t.mutedForeground,
+                  ),
+                ),
+                if (blockedHint != null) ...<Widget>[
+                  const SizedBox(height: 2),
+                  Text(
+                    blockedHint,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      color: t.mutedForeground,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          if (isSkipped) ...<Widget>[
+            const SizedBox(width: 6),
+            Text(
+              '已跳过',
+              style: TextStyle(fontSize: 10.5, color: t.mutedForeground),
+            ),
+          ] else if (isFailed) ...<Widget>[
+            const SizedBox(width: 6),
+            Text(
+              '失败',
+              style: TextStyle(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w600,
+                color: t.destructive,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  String? _resolveBlockedHint(
+    PlanStepModel step,
+    Map<String, PlanStepModel> stepsById,
+  ) {
+    if (step.blockedBy.isEmpty ||
+        step.status == PlanStepStatus.completed ||
+        step.status == PlanStepStatus.skipped) {
+      return null;
+    }
+    final unresolved = <String>[];
+    for (final depId in step.blockedBy) {
+      final upstream = stepsById[depId];
+      if (upstream != null &&
+          (upstream.status == PlanStepStatus.completed ||
+              upstream.status == PlanStepStatus.skipped)) {
+        continue;
+      }
+      final label = upstream != null && upstream.title.isNotEmpty
+          ? upstream.title
+          : depId;
+      if (label.isNotEmpty) {
+        unresolved.add(label);
+      }
+    }
+    if (unresolved.isEmpty) {
+      return null;
+    }
+    return '等待前置步骤：${unresolved.join('、')}';
+  }
+
+  Widget _buildFailedBadge(PaperInkTokens t) {
+    return Container(
+      width: 14,
+      height: 14,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: t.destructiveSoft,
+        shape: BoxShape.circle,
+      ),
+      child: VerdorIcon(
+        VerdorIconKind.close,
+        size: 9.5,
+        color: t.destructive,
+      ),
     );
   }
 
@@ -419,15 +739,11 @@ class _DockedRimTrayState extends State<DockedRimTray> {
         margin: const EdgeInsets.symmetric(horizontal: 2.5),
         decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle),
       ),
-      PlanStepStatus.failed => VerdorIcon(
-        VerdorIconKind.close,
-        size: 13,
-        color: t.destructive,
-      ),
+      PlanStepStatus.failed => _buildFailedBadge(t),
       PlanStepStatus.skipped => Container(
         width: 8,
         height: 2,
-        margin: const EdgeInsets.symmetric(horizontal: 2.5),
+        margin: const EdgeInsets.symmetric(horizontal: 2.5, vertical: 5),
         color: t.mutedForeground,
       ),
       PlanStepStatus.pending => Container(
@@ -446,14 +762,15 @@ class _DockedRimTrayState extends State<DockedRimTray> {
     PaperInkTokens t, {
     required String label,
     required VoidCallback onTap,
-    bool highlightAmber = false,
-    bool active = false,
+    _ChipTone tone = _ChipTone.neutral,
   }) {
-    final (bg, fg) = highlightAmber
-        ? (t.amberSoft, t.amber)
-        : active
-        ? (t.emphasisSoft, t.emphasis)
-        : (t.secondary, t.mutedForeground);
+    final (bg, fg) = switch (tone) {
+      _ChipTone.amber => (t.amberSoft, t.amber),
+      _ChipTone.active => (t.emphasisSoft, t.emphasis),
+      _ChipTone.destructive => (t.destructiveSoft, t.destructive),
+      _ChipTone.done => (t.doneSoft, t.done),
+      _ChipTone.neutral => (t.secondary, t.mutedForeground),
+    };
     return GestureDetector(
       onTap: onTap,
       child: Container(
