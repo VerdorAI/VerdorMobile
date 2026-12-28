@@ -60,9 +60,13 @@ class GrpcNodeRepository {
   final configv1.ConfigServiceClient _config;
 
   /// 执行客户端握手，获取 Daemon 标识、版本与能力集。
+  ///
+  /// 依据 `design/0094`：支持通过可选 [timeout] 注入 `CallOptions(timeout: timeout)`，
+  /// 使节点保活软探活与前台恢复探活在超时时真正取消底层 HTTP/2 流。
   Future<nodev1.HandshakeResponse> handshake({
     required String clientId,
     String clientVersion = '0.2.0',
+    Duration? timeout,
   }) {
     return _node.handshake(
       nodev1.HandshakeRequest(
@@ -71,6 +75,7 @@ class GrpcNodeRepository {
         clientVersion: clientVersion,
         protocolVersion: 1,
       ),
+      options: timeout == null ? null : grpc.CallOptions(timeout: timeout),
     );
   }
 

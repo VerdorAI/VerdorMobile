@@ -1,12 +1,13 @@
 /// VerdorMobile 根装配、两段式直觉路由拓扑与全局安全/实况守卫（纯 `WidgetsApp.router`）。
 ///
-/// 依据 `design/0018`、`design/0083`、`spec/0013`、`spec/0019` 与 `spec/0020`：
+/// 依据 `design/0018`、`design/0083`、`design/0094`、`spec/0013`、`spec/0019` 与 `spec/0020`：
 /// - 彻底移除旧底部 3-Tab 与未登录整页拦截门，首页 `/` 直达 `HubScreen`；
 /// - `/machine/:deviceId` 进入三栏水平手势空间 `TriWorkspaceScreen`（左翼抽屉 ⇄ 中屏舞台 ⇄ 右翼 100% 全屏铺满工作区）；
 /// - `/projects`、`/usage`、`/settings` 独立承载于 `SubpageHost`；
 /// - 实时响应 `mobilePreferencesProvider` 的琴漆朱批 × 月下竹影双配色四态（`design/0083`）、
 ///   三档明暗偏好、系统状态栏/导航栏反色同步与两档动效；
-/// - 全局监听前后台恢复 `handleAppResumed()`、TOFU 指纹变更阻断与系统/应用内实况胶囊。
+/// - 全局复用单一 `AppLifecycleListener` 监听前后台切换（`handleAppBackgrounded()` / `handleAppResumed()`）、
+///   TOFU 指纹变更阻断与系统/应用内实况胶囊。
 library;
 
 import 'dart:async';
@@ -79,6 +80,7 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
         );
       },
       onPause: () {
+        ref.read(mobileWorkspaceProvider.notifier).handleAppBackgrounded();
         unawaited(
           ref
               .read(pluginWindowsProvider.notifier)
@@ -90,6 +92,7 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
         );
       },
       onHide: () {
+        ref.read(mobileWorkspaceProvider.notifier).handleAppBackgrounded();
         unawaited(
           ref
               .read(pluginWindowsProvider.notifier)

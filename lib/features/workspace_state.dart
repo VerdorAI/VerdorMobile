@@ -1,10 +1,10 @@
 /// 移动端真实工作区 Riverpod v3 状态机（零模拟数据）。
 ///
-/// 依据 `design/0018`、`design/0033` 与 `spec/0013`：
+/// 依据 `design/0018`、`design/0033`、`design/0094` 与 `spec/0013`：
 /// - 启动阶段强制核查安全存储中是否存在有效 `VerdorHub` OAuth2 会话或已配对直连主机；
 /// - 未登录时显式引导进入 `VerdorHub` OAuth2（PKCE S256）或直连配对，绝不填充虚假演示数据；
 /// - 连接成功后全量驱动 `verdor.core.v1` 节点握手、项目列举、会话快照、流式增量订阅、
-///   跨端互斥审批、Git Diff / 目录浏览与后台 PTY 终端。
+///   节点级通知保活看门狗、跨端互斥审批、Git Diff / 目录浏览与后台 PTY 终端。
 library;
 
 import 'dart:async';
@@ -32,6 +32,7 @@ import 'package:verdor_mobile/data/mobile_repositories.dart';
 import 'package:verdor_mobile/data/native_tool_mapper.dart';
 import 'package:verdor_mobile/domain/approval/approval_models.dart';
 import 'package:verdor_mobile/domain/recovery/magic_link_parser.dart';
+import 'package:verdor_mobile/domain/recovery/notice_liveness_policy.dart';
 import 'package:verdor_mobile/domain/recovery/session_recovery.dart';
 import 'package:verdor_mobile/domain/sdui/plugin_window_models.dart';
 import 'package:verdor_mobile/domain/sdui/sdui_models.dart';
@@ -544,14 +545,9 @@ class MobileRuntimeServices {
     required this.trustStore,
     required this.connectionManager,
     this.hubClientFactory,
-    this.reconnectDelays = const <Duration>[
-      Duration(milliseconds: 500),
-      Duration(seconds: 1),
-      Duration(seconds: 2),
-      Duration(seconds: 4),
-      Duration(seconds: 8),
-      Duration(seconds: 8),
-    ],
+    this.reconnectDelays,
+    this.noticeLivenessConfig = const NoticeLivenessConfig(),
+    this.clockMs,
   });
 
   /// 安全存储端口。
@@ -581,8 +577,14 @@ class MobileRuntimeServices {
   /// 可选 `HubRelayClient` 构造覆写（测试用）。
   final HubRelayClient Function(String hubUrl)? hubClientFactory;
 
-  /// 自动换票重连指数退避序列（支持测试注入短退避以毫秒级验证）。
-  final List<Duration> reconnectDelays;
+  /// 可选固定自动重连退避序列覆写（缺省 `null` 时按 [noticeLivenessConfig] 的 60 秒有界预算窗运行；测试可注入短序列快速收敛）。
+  final List<Duration>? reconnectDelays;
+
+  /// 节点级通知保活看门狗与 60 秒有界重连预算窗阈值配置（对齐 `design/0094`）。
+  final NoticeLivenessConfig noticeLivenessConfig;
+
+  /// 可选时钟注入（返回当前 Unix 毫秒，供测试确定性推进静默与重连预算窗）。
+  final int Function()? clockMs;
 }
 
 /// 移动端真实工作区主控制器。
@@ -651,6 +653,13 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
   Completer<void>? _reconnectWaitCompleter;
   Timer? _noticeResubscribeTimer;
   Timer? _sessionResubscribeTimer;
+  Timer? _noticeWatchdogTimer;
+  late NoticeLivenessPolicy _noticeLivenessPolicy;
+  Future<bool>? _inFlightLivenessProbe;
+  int _inFlightLivenessProbeGen = -1;
+  bool _isAppBackgrounded = false;
+  int _noticeFrameSeq = 0;
+  String _lastDaemonEpoch = '';
   void Function(String)? _connectPreferredCallback;
   int _connectionGen = 0;
   int _sessionSelectGen = 0;
@@ -661,6 +670,9 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
   @override
   MobileWorkspaceState build() {
     _services = ref.watch(mobileRuntimeServicesProvider);
+    _noticeLivenessPolicy = NoticeLivenessPolicy(
+      config: _services.noticeLivenessConfig,
+    );
     ref.onDispose(_disposeResources);
     unawaited(bootstrap());
     return const MobileWorkspaceState(isBootstrapping: true);
@@ -1224,6 +1236,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     final myGen = ++_connectionGen;
     _sessionSelectGen++;
     _lastNoticeId = 0;
+    _lastDaemonEpoch = '';
     _sessionPlanEvents.clear();
     _planSlotRevisions.clear();
     _cancelPendingReconnect();
@@ -1320,6 +1333,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         ),
       );
 
+      _noticeLivenessPolicy.reset(nowMs: _nowMs());
       _startNoticeStream(gen: myGen, daemonId: daemonId);
 
       if (sessions.isNotEmpty) {
@@ -2281,17 +2295,64 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     }
   }
 
-  /// 切回前台时调用 [SessionRecoveryCoordinator] 决定增量补流或重建连接。
+  /// 应用进入后台或被系统挂起时暂停纯计时器看门狗，防止后台调度冻结引发误杀（`design/0094`）。
+  void handleAppBackgrounded() {
+    if (_disposed || _isAppBackgrounded) {
+      return;
+    }
+    _isAppBackgrounded = true;
+    _cancelNoticeWatchdog();
+    _noticeLivenessPolicy.clearHeartbeatIntervalBaseline();
+  }
+
+  /// 切回前台时解除后台挂起，并在静默达到 15 秒时先以单飞 `Handshake(5s)` 穿透半开连接黑洞（`design/0094`）。
   Future<void> handleAppResumed() async {
-    final sessionId = state.activeSessionId;
+    _isAppBackgrounded = false;
+    if (_disposed || !ref.mounted) {
+      return;
+    }
     final deviceId = state.activeDeviceId;
     if (deviceId.isEmpty) {
       return;
     }
+    final gen = _connectionGen;
     final transportAlive =
         _activeConnection != null &&
         _activeConnection!.isTransportAlive &&
-        state.connectionStatus == DeviceConnectionStatus.connected;
+        state.connectionStatus == DeviceConnectionStatus.connected &&
+        !_isReconnecting;
+
+    if (transportAlive) {
+      if (_noticeLivenessPolicy.shouldProbeOnForegroundResume(
+        nowMs: _nowMs(),
+      )) {
+        final probeAlive = await _probeActiveNodeLiveness(
+          gen: gen,
+          daemonId: deviceId,
+        );
+        if (_disposed ||
+            !ref.mounted ||
+            gen != _connectionGen ||
+            state.activeDeviceId != deviceId ||
+            _isReconnecting ||
+            state.connectionStatus != DeviceConnectionStatus.connected) {
+          return;
+        }
+        if (!probeAlive) {
+          _cancelNoticeWatchdog();
+          _handleActiveTransportDropped(
+            gen: gen,
+            daemonId: deviceId,
+            reason: StateError('Foreground resume liveness probe failed'),
+          );
+          return;
+        }
+        _noticeLivenessPolicy.recordProbeSuccess(nowMs: _nowMs());
+      }
+      _armNoticeSoftWatchdog(gen: gen, daemonId: deviceId);
+    }
+
+    final sessionId = state.activeSessionId;
     final plan = SessionRecoveryCoordinator.plan(
       localLatestSeq: TimelineReducer.latestSeq(state.timeline),
       transportAlive: transportAlive,
@@ -2300,7 +2361,11 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
 
     if (plan.mustReconnectTransport) {
       await connectToDevice(deviceId);
-      _updateState((s) => s.copyWith(lastRecoveryBanner: '已重新连接电脑并同步进度'));
+      if (!_disposed &&
+          ref.mounted &&
+          state.connectionStatus == DeviceConnectionStatus.connected) {
+        _updateState((s) => s.copyWith(lastRecoveryBanner: '已重新连接电脑并同步进度'));
+      }
       return;
     }
 
@@ -2349,24 +2414,208 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     await handleMagicLinkInput(rawUri);
   }
 
+  int _nowMs() =>
+      _services.clockMs?.call() ?? DateTime.now().millisecondsSinceEpoch;
+
+  void _cancelNoticeWatchdog() {
+    _noticeWatchdogTimer?.cancel();
+    _noticeWatchdogTimer = null;
+  }
+
+  void _armNoticeSoftWatchdog({
+    required int gen,
+    required String daemonId,
+  }) {
+    _cancelNoticeWatchdog();
+    if (_disposed ||
+        !ref.mounted ||
+        _isAppBackgrounded ||
+        _isReconnecting ||
+        gen != _connectionGen ||
+        state.activeDeviceId != daemonId ||
+        state.connectionStatus != DeviceConnectionStatus.connected) {
+      return;
+    }
+    final delay = _noticeLivenessPolicy.nextSoftTimeoutDelay(nowMs: _nowMs());
+    _noticeWatchdogTimer = Timer(delay, () {
+      _onNoticeSoftWatchdogTimeout(gen: gen, daemonId: daemonId);
+    });
+  }
+
+  void _onNoticeSoftWatchdogTimeout({
+    required int gen,
+    required String daemonId,
+  }) {
+    _noticeWatchdogTimer = null;
+    if (_disposed ||
+        !ref.mounted ||
+        _isAppBackgrounded ||
+        _isReconnecting ||
+        gen != _connectionGen ||
+        state.activeDeviceId != daemonId ||
+        state.connectionStatus != DeviceConnectionStatus.connected) {
+      return;
+    }
+
+    final nowMs = _nowMs();
+    if (_noticeLivenessPolicy.isHardTimeoutExceeded(nowMs: nowMs)) {
+      _handleActiveTransportDropped(
+        gen: gen,
+        daemonId: daemonId,
+        reason: StateError('Notice watchdog hard timeout exceeded'),
+      );
+      return;
+    }
+
+    // 挂装硬超时兜底计时器，确保即便软探活异常滞留也在硬上限内拆流重连。
+    final hardDelay = _noticeLivenessPolicy.nextHardTimeoutDelay(nowMs: nowMs);
+    _noticeWatchdogTimer = Timer(hardDelay, () {
+      _noticeWatchdogTimer = null;
+      if (_disposed ||
+          !ref.mounted ||
+          _isAppBackgrounded ||
+          _isReconnecting ||
+          gen != _connectionGen ||
+          state.activeDeviceId != daemonId ||
+          state.connectionStatus != DeviceConnectionStatus.connected) {
+        return;
+      }
+      _handleActiveTransportDropped(
+        gen: gen,
+        daemonId: daemonId,
+        reason: StateError('Notice watchdog hard timeout'),
+      );
+    });
+
+    final probeStartFrameSeq = _noticeFrameSeq;
+    unawaited(
+      _probeActiveNodeLiveness(gen: gen, daemonId: daemonId).then((alive) {
+        if (_disposed ||
+            !ref.mounted ||
+            gen != _connectionGen ||
+            state.activeDeviceId != daemonId ||
+            _isReconnecting ||
+            state.connectionStatus != DeviceConnectionStatus.connected) {
+          return;
+        }
+        // 探活期间已收到服务端新通知帧，保留新帧重装后的看门狗，不再误判。
+        if (_noticeFrameSeq != probeStartFrameSeq) {
+          return;
+        }
+        if (alive) {
+          _noticeLivenessPolicy.recordProbeSuccess(nowMs: _nowMs());
+          _armNoticeSoftWatchdog(gen: gen, daemonId: daemonId);
+          return;
+        }
+        if (_isAppBackgrounded) {
+          _cancelNoticeWatchdog();
+          return;
+        }
+        _cancelNoticeWatchdog();
+        _handleActiveTransportDropped(
+          gen: gen,
+          daemonId: daemonId,
+          reason: StateError('Notice watchdog soft probe failed'),
+        );
+      }),
+    );
+  }
+
+  Future<bool> _probeActiveNodeLiveness({
+    required int gen,
+    required String daemonId,
+  }) {
+    final existing = _inFlightLivenessProbe;
+    if (existing != null && _inFlightLivenessProbeGen == gen) {
+      return existing;
+    }
+
+    final probeFuture = _executeNodeLivenessProbe(gen: gen, daemonId: daemonId);
+    _inFlightLivenessProbe = probeFuture;
+    _inFlightLivenessProbeGen = gen;
+    unawaited(
+      probeFuture.whenComplete(() {
+        if (identical(_inFlightLivenessProbe, probeFuture)) {
+          _inFlightLivenessProbe = null;
+          _inFlightLivenessProbeGen = -1;
+        }
+      }),
+    );
+    return probeFuture;
+  }
+
+  Future<bool> _executeNodeLivenessProbe({
+    required int gen,
+    required String daemonId,
+  }) async {
+    final nodeRepo = _nodeRepo;
+    if (_disposed ||
+        !ref.mounted ||
+        gen != _connectionGen ||
+        state.activeDeviceId != daemonId ||
+        nodeRepo == null) {
+      return false;
+    }
+    try {
+      final resp = await nodeRepo.handshake(
+        clientId: 'verdor-mobile',
+        timeout: _noticeLivenessPolicy.config.probeTimeout,
+      );
+      if (_disposed ||
+          !ref.mounted ||
+          gen != _connectionGen ||
+          state.activeDeviceId != daemonId) {
+        return false;
+      }
+      _handleObservedDaemonEpoch(resp.daemonEpoch);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  void _handleObservedDaemonEpoch(String rawEpoch) {
+    final epoch = rawEpoch.trim();
+    if (epoch.isEmpty) {
+      return;
+    }
+    final changed = _lastDaemonEpoch.isNotEmpty && _lastDaemonEpoch != epoch;
+    _lastDaemonEpoch = epoch;
+    if (changed) {
+      unawaited(_refreshSessionsSilently());
+      if (state.activeSessionId.isNotEmpty) {
+        unawaited(selectSession(state.activeSessionId));
+      }
+    }
+  }
+
   void _startNoticeStream({required int gen, required String daemonId}) {
     final noticeRepo = _noticeRepo;
     if (noticeRepo == null) {
       return;
     }
+    _cancelNoticeWatchdog();
     _noticeResubscribeTimer?.cancel();
     _noticeResubscribeTimer = null;
     unawaited(_noticeSub?.cancel());
+    _armNoticeSoftWatchdog(gen: gen, daemonId: daemonId);
     _noticeSub = noticeRepo.watchNotices(afterNoticeId: _lastNoticeId).listen(
       (frame) {
-        if (gen != _connectionGen) {
+        if (_disposed || !ref.mounted || gen != _connectionGen) {
           return;
         }
         final incomingNoticeId = frame.noticeId.toInt();
         if (incomingNoticeId > _lastNoticeId) {
           _lastNoticeId = incomingNoticeId;
         }
-        switch (frame.whichPayload()) {
+        _noticeFrameSeq++;
+        final payloadKind = frame.whichPayload();
+        _noticeLivenessPolicy.recordNoticeFrame(
+          nowMs: _nowMs(),
+          isHeartbeat: payloadKind == noticev1.NoticeFrame_Payload.heartbeat,
+        );
+        _armNoticeSoftWatchdog(gen: gen, daemonId: daemonId);
+        switch (payloadKind) {
           case noticev1.NoticeFrame_Payload.approvalPending:
             final p = frame.approvalPending;
             final exists = state.approvals.any(
@@ -2429,9 +2678,10 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                 ),
               ));
             }
+          case noticev1.NoticeFrame_Payload.heartbeat:
+            _handleObservedDaemonEpoch(frame.heartbeat.daemonEpoch);
           case noticev1.NoticeFrame_Payload.workspaceFsChanged:
           case noticev1.NoticeFrame_Payload.backgroundTask:
-          case noticev1.NoticeFrame_Payload.heartbeat:
           case noticev1.NoticeFrame_Payload.daemonStatus:
           case noticev1.NoticeFrame_Payload.pluginStateChanged:
           case noticev1.NoticeFrame_Payload.pluginUiEffect:
@@ -2460,6 +2710,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         if (_disposed || !ref.mounted || gen != _connectionGen) {
           return;
         }
+        _cancelNoticeWatchdog();
         _handleActiveTransportDropped(
           gen: gen,
           daemonId: daemonId,
@@ -2470,6 +2721,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         if (_disposed || !ref.mounted || gen != _connectionGen) {
           return;
         }
+        _cancelNoticeWatchdog();
         if (_activeConnection == null ||
             !_activeConnection!.isTransportAlive) {
           _handleActiveTransportDropped(
@@ -2488,6 +2740,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
               state.connectionStatus != DeviceConnectionStatus.connected) {
             return;
           }
+          _noticeLivenessPolicy.clearHeartbeatIntervalBaseline();
           _startNoticeStream(gen: gen, daemonId: daemonId);
         });
       },
@@ -2620,6 +2873,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     if (profile == null) {
       return;
     }
+    _cancelNoticeWatchdog();
     _isReconnecting = true;
     unawaited(_runAutoReconnect(gen: gen, daemonId: daemonId, profile: profile));
   }
@@ -2629,21 +2883,33 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     required String daemonId,
     required EndpointProfile profile,
   }) async {
+    _cancelNoticeWatchdog();
     await _teardownActiveConnection();
     if (_disposed || !ref.mounted || gen != _connectionGen) {
       _isReconnecting = false;
       return;
     }
 
-    final delays = _services.reconnectDelays;
+    final reconnectStartedAtMs = _nowMs();
+    final fixedDelays = _services.reconnectDelays;
     _updateState((s) => s.copyWith(
       connectionStatus: DeviceConnectionStatus.reconnecting,
       reconnectAttempt: 1,
       clearConnectionError: true,
     ));
 
-    for (var idx = 0; idx < delays.length; idx++) {
-      final attempt = idx + 1;
+    var attempt = 1;
+    while (true) {
+      final elapsedMs = _nowMs() - reconnectStartedAtMs;
+      final waitDelay = _noticeLivenessPolicy.nextReconnectDelay(
+        attempt: attempt,
+        elapsedMs: elapsedMs,
+        fixedDelaysOverride: fixedDelays,
+      );
+      if (waitDelay == null) {
+        break;
+      }
+
       _updateState((s) => s.copyWith(
         connectionStatus: DeviceConnectionStatus.reconnecting,
         reconnectAttempt: attempt,
@@ -2652,7 +2918,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       final waitDone = Completer<void>();
       _reconnectWaitCompleter = waitDone;
       _reconnectTimer?.cancel();
-      _reconnectTimer = Timer(delays[idx], () {
+      _reconnectTimer = Timer(waitDelay, () {
         if (!waitDone.isCompleted) {
           waitDone.complete();
         }
@@ -2699,6 +2965,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         _noticeRepo = GrpcNoticeRepository(conn.channel);
         _workspaceRepo = GrpcWorkspaceRepository(conn.channel);
         _usageRepo = GrpcUsageRepository(conn.channel);
+        _pluginRepo = GrpcPluginRepository(conn.channel);
 
         _updateDeviceLatency(daemonId, conn.latencyMs);
         _isReconnecting = false;
@@ -2711,6 +2978,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           lastRecoveryBanner: '已自动恢复与电脑的连接',
         ));
 
+        _noticeLivenessPolicy.reset(nowMs: _nowMs());
         _startNoticeStream(gen: gen, daemonId: daemonId);
         unawaited(_refreshSessionsSilently());
         if (state.activeSessionId.isNotEmpty) {
@@ -2754,6 +3022,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       } catch (_) {
         // 瞬时网络/中继不可达，继续下一轮指数退避重试。
       }
+      attempt++;
     }
 
     if (_disposed || !ref.mounted || gen != _connectionGen) {
@@ -2770,6 +3039,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
 
   void _cancelPendingReconnect() {
     _isReconnecting = false;
+    _cancelNoticeWatchdog();
     _reconnectTimer?.cancel();
     _reconnectTimer = null;
     final pendingWait = _reconnectWaitCompleter;
@@ -3688,9 +3958,13 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     if (invalidateGeneration) {
       _connectionGen++;
       _lastNoticeId = 0;
+      _lastDaemonEpoch = '';
       _cancelPendingReconnect();
     }
     _sessionSelectGen++;
+    _cancelNoticeWatchdog();
+    _inFlightLivenessProbe = null;
+    _inFlightLivenessProbeGen = -1;
     _noticeResubscribeTimer?.cancel();
     _noticeResubscribeTimer = null;
     _sessionResubscribeTimer?.cancel();
