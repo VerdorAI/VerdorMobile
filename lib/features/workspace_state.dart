@@ -1879,7 +1879,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     _updateState((s) => s.copyWith(nativeLiveActivityActive: false));
   }
 
-  /// 发送用户消息到远端电脑真实执行。
+  /// 发送用户消息到远端电脑真实执行（0ms 乐观渲染 + 乱序安全收敛，Q-11 / Q-18）。
   Future<void> sendUserMessage(String text) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty) {
@@ -1900,32 +1900,94 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       targetSessionId = createdId;
     }
 
-    _updateState((s) => s.copyWith(isSendingPrompt: true, clearConnectionError: true));
     final cmdId = 'mob-${DateTime.now().microsecondsSinceEpoch}';
+    final prevActiveTurnRunning = state.activeTurnRunning;
+    final optimisticSeq = TimelineReducer.latestSeq(state.timeline) + 1;
+    final optimisticItem = UserMessageItem(
+      seq: optimisticSeq,
+      id: cmdId,
+      text: trimmed,
+    );
+
+    // 发送前 0ms 乐观上屏用户消息，并将目标会话从 WAITING_ASYNC 切换为 ACTIVE，
+    // 绝不在 ACK 回来后再覆写时间线或复活已被 Watch 流先结算的回合（Q-18）。
+    _updateState((s) => s.copyWith(
+      isSendingPrompt: true,
+      activeTurnRunning: true,
+      clearConnectionError: true,
+      timeline: TimelineReducer.merge(s.timeline, <TimelineItem>[optimisticItem]),
+      sessions: _withSessionWaitingAsync(
+        s.sessions,
+        targetSessionId,
+        waitingAsync: false,
+        isRunningOverride: true,
+      ),
+    ));
+
+    void rollbackOptimisticIfUncommitted({String? errorMessage}) {
+      _updateState((s) {
+        if (s.activeSessionId != targetSessionId) {
+          return s.copyWith(
+            isSendingPrompt: false,
+            connectionError: errorMessage,
+          );
+        }
+        final hasUncommittedOptimistic = s.timeline.any(
+          (item) =>
+              item is UserMessageItem &&
+              item.id == cmdId &&
+              item.seq == optimisticSeq,
+        );
+        if (!hasUncommittedOptimistic) {
+          return s.copyWith(
+            isSendingPrompt: false,
+            connectionError: errorMessage,
+          );
+        }
+        final remaining = s.timeline
+            .where((item) => item.id != cmdId)
+            .toList(growable: false);
+        return s.copyWith(
+          isSendingPrompt: false,
+          activeTurnRunning: prevActiveTurnRunning,
+          timeline: remaining,
+          connectionError: errorMessage,
+        );
+      });
+    }
+
     try {
-      await repo.submitPrompt(
+      final ack = await repo.submitPrompt(
         sessionId: targetSessionId,
         clientCmdId: cmdId,
         prompt: trimmed,
       );
-      final optimisticSeq =
-          TimelineReducer.latestSeq(state.timeline) + 1;
-      _updateState((s) => s.copyWith(
-        isSendingPrompt: false,
-        activeTurnRunning: true,
-        timeline: TimelineReducer.merge(state.timeline, <TimelineItem>[
-          UserMessageItem(
-            seq: optimisticSeq,
-            id: cmdId,
-            text: trimmed,
-          ),
-        ]),
-      ));
+      if (ack.status == commonv1.CommandAckStatus.COMMAND_ACK_STATUS_REJECTED) {
+        rollbackOptimisticIfUncommitted(
+          errorMessage: ack.message.isNotEmpty
+              ? ack.message
+              : '远端电脑拒绝了本次发送请求。',
+        );
+        return;
+      }
+      final isQueued =
+          ack.disposition ==
+              sessionv1.DeliveryDisposition.DELIVERY_DISPOSITION_QUEUED ||
+          ack.disposition ==
+              sessionv1.DeliveryDisposition.DELIVERY_DISPOSITION_WAITING_BOUNDARY ||
+          ack.disposition ==
+              sessionv1.DeliveryDisposition.DELIVERY_DISPOSITION_WAITING_APPROVAL ||
+          ack.disposition ==
+              sessionv1.DeliveryDisposition.DELIVERY_DISPOSITION_INTERRUPTING;
+      if (isQueued) {
+        rollbackOptimisticIfUncommitted();
+        return;
+      }
+      // STARTED / STEERING / 兼容旧版未设 disposition：保留已上屏（或已被 Watch 帧升级/结算）的时间线，
+      // 仅结束发送中标志，绝不再次追加气泡或覆写 activeTurnRunning。
+      _updateState((s) => s.copyWith(isSendingPrompt: false));
     } catch (e) {
-      _updateState((s) => s.copyWith(
-        isSendingPrompt: false,
-        connectionError: '发送指令失败：$e',
-      ));
+      rollbackOptimisticIfUncommitted(errorMessage: '发送指令失败：$e');
     }
   }
 
@@ -2351,6 +2413,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                 waitingAsync: waitingAsync,
                 isRunningOverride:
                     sc.turnStatus == commonv1.TurnStatus.TURN_STATUS_RUNNING,
+                updateActiveTurnRunning: sc.sessionId == state.activeSessionId,
               );
               break;
             }
@@ -2761,16 +2824,74 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
 
       case sessionv1.SessionServerFrame_Event.textDelta:
         final td = frame.textDelta;
+        // Q-17：严格过滤外部子代理文本增量，绝不污染主对话正文或误把父会话翻回运行态。
+        if (td.subagentId.trim().isNotEmpty) {
+          break;
+        }
         final itemId = td.itemId.isNotEmpty
             ? td.itemId
             : 'assistant-${frame.turnId}';
+        final targetSid = frame.sessionId.isNotEmpty ? frame.sessionId : sessionId;
         _updateState((s) => s.copyWith(
           activeTurnRunning: true,
+          sessions: _withSessionWaitingAsync(
+            s.sessions,
+            targetSid,
+            waitingAsync: false,
+            isRunningOverride: true,
+          ),
           timeline: TimelineReducer.appendAssistantDelta(
-            state.timeline,
+            s.timeline,
             seq: seq,
             itemId: itemId,
             delta: td.delta,
+          ),
+        ));
+
+      case sessionv1.SessionServerFrame_Event.thinkingDelta:
+        final th = frame.thinkingDelta;
+        // Q-17：仅主线思考增量触发父会话从 WAITING_ASYNC 回到运行态，子代理思考严格隔离。
+        if (th.subagentId.trim().isNotEmpty) {
+          break;
+        }
+        final targetSid = frame.sessionId.isNotEmpty ? frame.sessionId : sessionId;
+        _updateState((s) => s.copyWith(
+          activeTurnRunning: true,
+          sessions: _withSessionWaitingAsync(
+            s.sessions,
+            targetSid,
+            waitingAsync: false,
+            isRunningOverride: true,
+          ),
+        ));
+
+      case sessionv1.SessionServerFrame_Event.steerCommitted:
+        final sc = frame.steerCommitted;
+        final msgId = sc.messageId.trim();
+        if (msgId.isEmpty && sc.text.trim().isEmpty) {
+          break;
+        }
+        final targetSid = frame.sessionId.isNotEmpty ? frame.sessionId : sessionId;
+        final resolvedId = sc.clientCmdId.isNotEmpty ? sc.clientCmdId : msgId;
+        final item = UserMessageItem(
+          seq: seq,
+          id: resolvedId.isNotEmpty ? resolvedId : 'steer-$seq',
+          text: sc.text,
+          turnId: frame.turnId,
+        );
+        final updated = sc.clientCmdId.isNotEmpty
+            ? state.timeline
+                  .where((e) => e.id != sc.clientCmdId)
+                  .toList(growable: false)
+            : state.timeline;
+        _updateState((s) => s.copyWith(
+          activeTurnRunning: true,
+          timeline: TimelineReducer.merge(updated, <TimelineItem>[item]),
+          sessions: _withSessionWaitingAsync(
+            s.sessions,
+            targetSid,
+            waitingAsync: false,
+            isRunningOverride: true,
           ),
         ));
 
@@ -2804,7 +2925,15 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                 fallbackPhase: NativeToolPhase.running,
               )
             : null;
+        final targetSid = frame.sessionId.isNotEmpty ? frame.sessionId : sessionId;
         _updateState((s) => s.copyWith(
+          activeTurnRunning: true,
+          sessions: _withSessionWaitingAsync(
+            s.sessions,
+            targetSid,
+            waitingAsync: false,
+            isRunningOverride: true,
+          ),
           activePlan: updateFallbackPlan ? fallbackPlan : null,
           clearActivePlan: updateFallbackPlan && fallbackPlan == null,
           planSteps: updateFallbackPlan
@@ -2857,7 +2986,15 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                     : NativeToolPhase.succeeded,
               )
             : null;
+        final targetSid = frame.sessionId.isNotEmpty ? frame.sessionId : sessionId;
         _updateState((s) => s.copyWith(
+          activeTurnRunning: true,
+          sessions: _withSessionWaitingAsync(
+            s.sessions,
+            targetSid,
+            waitingAsync: false,
+            isRunningOverride: true,
+          ),
           activePlan: updateFallbackPlan ? fallbackPlan : null,
           clearActivePlan: updateFallbackPlan && fallbackPlan == null,
           planSteps: updateFallbackPlan
@@ -3073,7 +3210,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
             sessionId: sessionId,
             incoming: incoming,
           ),
-          activeTurnRunning: attRunning,
+          activeTurnRunning: attRunning && !attWaitingAsync,
           sessions: _withSessionWaitingAsync(
             s.sessions,
             attSid,
@@ -3089,9 +3226,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
 
       case sessionv1.SessionServerFrame_Event.heartbeat:
       case sessionv1.SessionServerFrame_Event.streamGap:
-      case sessionv1.SessionServerFrame_Event.steerCommitted:
       case sessionv1.SessionServerFrame_Event.followUpCommitted:
-      case sessionv1.SessionServerFrame_Event.thinkingDelta:
       case sessionv1.SessionServerFrame_Event.toolCallDelta:
       case sessionv1.SessionServerFrame_Event.slashCommandOutput:
       case sessionv1.SessionServerFrame_Event.systemNotice:
@@ -3121,6 +3256,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           sid,
           waitingAsync: waitingAsync,
           isRunningOverride: rtRunning,
+          updateActiveTurnRunning: sid == state.activeSessionId,
         );
 
       case sessionv1.SessionServerFrame_Event.backgroundTaskUpdated:
@@ -3148,15 +3284,15 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     final next = sessions
         .map((item) {
           if (item.sessionId != targetSessionId) return item;
-          final effectiveRunning = isRunningOverride ?? item.isRunning;
-          final effectiveWaiting = effectiveRunning && waitingAsync;
-          final nextTimeLabel = effectiveWaiting
-              ? '等待后台'
-              : (effectiveRunning
-                    ? '执行中'
-                    : (item.timeLabel == '等待后台' || item.timeLabel == '执行中'
-                          ? '刚刚'
-                          : item.timeLabel));
+          final rawRunning =
+              isRunningOverride ?? (item.isRunning || item.isWaitingAsync);
+          final effectiveWaiting = rawRunning && waitingAsync;
+          final effectiveRunning = rawRunning && !effectiveWaiting;
+          final nextTimeLabel = effectiveRunning
+              ? '执行中'
+              : (item.timeLabel == '等待后台' || item.timeLabel == '执行中'
+                    ? '刚刚'
+                    : item.timeLabel);
           if (item.isWaitingAsync == effectiveWaiting &&
               item.isRunning == effectiveRunning &&
               item.timeLabel == nextTimeLabel) {
@@ -3177,6 +3313,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     String targetSessionId, {
     required bool waitingAsync,
     bool? isRunningOverride,
+    bool updateActiveTurnRunning = false,
   }) {
     if (targetSessionId.isEmpty) return;
     _updateState((s) {
@@ -3186,8 +3323,17 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         waitingAsync: waitingAsync,
         isRunningOverride: isRunningOverride,
       );
-      if (identical(updated, s.sessions)) return s;
-      return s.copyWith(sessions: updated);
+      final nextActiveRunning = updateActiveTurnRunning
+          ? ((isRunningOverride ?? s.activeTurnRunning) && !waitingAsync)
+          : s.activeTurnRunning;
+      if (identical(updated, s.sessions) &&
+          nextActiveRunning == s.activeTurnRunning) {
+        return s;
+      }
+      return s.copyWith(
+        sessions: updated,
+        activeTurnRunning: nextActiveRunning,
+      );
     });
   }
 

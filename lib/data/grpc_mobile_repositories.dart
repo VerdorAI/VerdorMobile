@@ -227,11 +227,12 @@ class GrpcSessionRepository {
     required String deviceId,
     bool hasPendingApproval = false,
   }) {
-    final isRunning = s.turnStatus == commonv1.TurnStatus.TURN_STATUS_RUNNING;
+    final rawRunning = s.turnStatus == commonv1.TurnStatus.TURN_STATUS_RUNNING;
     final isWaitingAsync =
-        isRunning &&
+        rawRunning &&
         s.foregroundPhase ==
             commonv1.SessionForegroundPhase.SESSION_FOREGROUND_PHASE_WAITING_ASYNC;
+    final isRunning = rawRunning && !isWaitingAsync;
     final projectName = resolveSessionProjectName(s);
     final root = s.workspaceRoot.isNotEmpty
         ? s.workspaceRoot
@@ -248,9 +249,7 @@ class GrpcSessionRepository {
       workspaceRoot: root,
       title: s.title.isNotEmpty ? s.title : '新对话',
       subtitle: subtitle,
-      timeLabel: isWaitingAsync
-          ? '等待后台'
-          : isRunning
+      timeLabel: isRunning
           ? '执行中'
           : (waiting ? '待审批' : _formatUnixMs(s.updatedUnixMs.toInt())),
       isRunning: isRunning,
@@ -832,19 +831,37 @@ class GrpcSessionRepository {
         });
   }
 
-  /// 发送用户消息指令。
+  /// 发送用户消息指令（优先走统一 `DeliverTurn(AUTO)` 以在 `WAITING_ASYNC` 下支持无损热交接与原生 Steer，
+  /// 连接旧版 Daemon 返回 `UNIMPLEMENTED` 时自动透明回退至 `SubmitTurn`，Q-11）。
   Future<sessionv1.SendSessionCommandResponse> submitPrompt({
     required String sessionId,
     required String clientCmdId,
     required String prompt,
-  }) {
-    return _session.sendSessionCommand(
-      sessionv1.SendSessionCommandRequest(
-        sessionId: sessionId,
-        clientCmdId: clientCmdId,
-        submitTurn: sessionv1.SubmitTurnCommand(prompt: prompt),
-      ),
-    );
+  }) async {
+    final content = sessionv1.SubmitTurnCommand(prompt: prompt);
+    try {
+      return await _session.sendSessionCommand(
+        sessionv1.SendSessionCommandRequest(
+          sessionId: sessionId,
+          clientCmdId: clientCmdId,
+          deliverTurn: sessionv1.DeliverTurnCommand(
+            content: content,
+            intent: sessionv1.DeliveryIntent.DELIVERY_INTENT_AUTO,
+          ),
+        ),
+      );
+    } on grpc.GrpcError catch (err) {
+      if (err.code != grpc.StatusCode.unimplemented) {
+        rethrow;
+      }
+      return _session.sendSessionCommand(
+        sessionv1.SendSessionCommandRequest(
+          sessionId: sessionId,
+          clientCmdId: clientCmdId,
+          submitTurn: content,
+        ),
+      );
+    }
   }
 
   /// 中断当前运行中的对话回合。
