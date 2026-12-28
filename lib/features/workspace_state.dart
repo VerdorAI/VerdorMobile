@@ -2340,6 +2340,21 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
             ));
             unawaited(syncLiveActivity());
           case noticev1.NoticeFrame_Payload.sessionChanged:
+            final sc = frame.sessionChanged;
+            if (sc.action == 'runtime_phase_changed' && sc.sessionId.isNotEmpty) {
+              final waitingAsync =
+                  sc.turnStatus == commonv1.TurnStatus.TURN_STATUS_RUNNING &&
+                  sc.foregroundPhase ==
+                      commonv1.SessionForegroundPhase.SESSION_FOREGROUND_PHASE_WAITING_ASYNC;
+              _patchSessionWaitingAsync(
+                sc.sessionId,
+                waitingAsync: waitingAsync,
+                isRunningOverride:
+                    sc.turnStatus == commonv1.TurnStatus.TURN_STATUS_RUNNING,
+              );
+              break;
+            }
+            unawaited(_refreshSessionsSilently());
           case noticev1.NoticeFrame_Payload.noticeGap:
             unawaited(_refreshSessionsSilently());
           case noticev1.NoticeFrame_Payload.pluginWindowCommand:
@@ -2736,6 +2751,12 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         _updateState((s) => s.copyWith(
           activeTurnRunning: true,
           timeline: TimelineReducer.merge(updated, <TimelineItem>[item]),
+          sessions: _withSessionWaitingAsync(
+            s.sessions,
+            frame.sessionId.isNotEmpty ? frame.sessionId : sessionId,
+            waitingAsync: false,
+            isRunningOverride: true,
+          ),
         ));
 
       case sessionv1.SessionServerFrame_Event.textDelta:
@@ -2953,15 +2974,35 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                 frame.turnSettled.contextWindow,
               )
             : null;
+        final settledSid = frame.sessionId.isNotEmpty
+            ? frame.sessionId
+            : sessionId;
         _updateState((s) => s.copyWith(
           activeTurnRunning: false,
           contextWindow: settledCtx ?? s.contextWindow,
+          sessions: _withSessionWaitingAsync(
+            s.sessions,
+            settledSid,
+            waitingAsync: false,
+            isRunningOverride: false,
+          ),
         ));
         unawaited(syncLiveActivity());
         unawaited(_refreshSessionsSilently());
 
       case sessionv1.SessionServerFrame_Event.turnAborted:
-        _updateState((s) => s.copyWith(activeTurnRunning: false));
+        final abortedSid = frame.sessionId.isNotEmpty
+            ? frame.sessionId
+            : sessionId;
+        _updateState((s) => s.copyWith(
+          activeTurnRunning: false,
+          sessions: _withSessionWaitingAsync(
+            s.sessions,
+            abortedSid,
+            waitingAsync: false,
+            isRunningOverride: false,
+          ),
+        ));
         unawaited(syncLiveActivity());
         unawaited(_refreshSessionsSilently());
 
@@ -3019,13 +3060,26 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           clearActivePlan = nextActivePlan == null;
           nextPlanSteps = nextActivePlan?.entries ?? const <PlanStepModel>[];
         }
+        final attRunning =
+            att.turnStatus == commonv1.TurnStatus.TURN_STATUS_RUNNING;
+        final attWaitingAsync =
+            attRunning &&
+            att.hasRuntimeState() &&
+            att.runtimeState.foregroundPhase ==
+                commonv1.SessionForegroundPhase.SESSION_FOREGROUND_PHASE_WAITING_ASYNC;
+        final attSid = frame.sessionId.isNotEmpty ? frame.sessionId : sessionId;
         _updateState((s) => s.copyWith(
           approvals: _mergeSessionApprovals(
             sessionId: sessionId,
             incoming: incoming,
           ),
-          activeTurnRunning:
-              att.turnStatus == commonv1.TurnStatus.TURN_STATUS_RUNNING,
+          activeTurnRunning: attRunning,
+          sessions: _withSessionWaitingAsync(
+            s.sessions,
+            attSid,
+            waitingAsync: attWaitingAsync,
+            isRunningOverride: attRunning,
+          ),
           serverPlans: nextServerPlans,
           hasServerPlans: nextHasServerPlans,
           activePlan: nextActivePlan,
@@ -3050,33 +3104,91 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       case sessionv1.SessionServerFrame_Event.continuationUpdated:
       case sessionv1.SessionServerFrame_Event.continuationCommitted:
       case sessionv1.SessionServerFrame_Event.approvalExecutionChanged:
+        break;
+
       case sessionv1.SessionServerFrame_Event.runtimeStateChanged:
         final rt = frame.runtimeStateChanged.runtimeState;
+        final rtRunning =
+            rt.turnStatus == commonv1.TurnStatus.TURN_STATUS_RUNNING;
         final waitingAsync =
-            rt.turnStatus == commonv1.TurnStatus.TURN_STATUS_RUNNING &&
+            rtRunning &&
             rt.foregroundPhase ==
                 commonv1.SessionForegroundPhase.SESSION_FOREGROUND_PHASE_WAITING_ASYNC;
-        final sid = state.activeSessionId;
-        if (sid.isNotEmpty) {
-          _updateState((s) {
-            final updatedSessions = s.sessions.map((item) {
-              if (item.sessionId != sid) return item;
-              if (item.isWaitingAsync == waitingAsync) return item;
-              return item.copyWith(
-                isWaitingAsync: waitingAsync,
-                timeLabel: waitingAsync
-                    ? '等待后台'
-                    : (item.isRunning ? '执行中' : item.timeLabel),
-              );
-            }).toList(growable: false);
-            return s.copyWith(sessions: updatedSessions);
-          });
-        }
+        final sid = frame.sessionId.isNotEmpty
+            ? frame.sessionId
+            : (sessionId.isNotEmpty ? sessionId : state.activeSessionId);
+        _patchSessionWaitingAsync(
+          sid,
+          waitingAsync: waitingAsync,
+          isRunningOverride: rtRunning,
+        );
 
       case sessionv1.SessionServerFrame_Event.backgroundTaskUpdated:
       case sessionv1.SessionServerFrame_Event.notSet:
         break;
     }
+  }
+
+  /// 仅供单元测试在无真实 gRPC 连接下验证会话增量帧状态迁移（BUG 0195）。
+  void applySessionFrameForTesting(
+    String sessionId,
+    sessionv1.SessionServerFrame frame,
+  ) => _applySessionFrame(sessionId, frame);
+
+  List<SessionSummary> _withSessionWaitingAsync(
+    List<SessionSummary> sessions,
+    String targetSessionId, {
+    required bool waitingAsync,
+    bool? isRunningOverride,
+  }) {
+    if (targetSessionId.isEmpty) {
+      return sessions;
+    }
+    var changed = false;
+    final next = sessions
+        .map((item) {
+          if (item.sessionId != targetSessionId) return item;
+          final effectiveRunning = isRunningOverride ?? item.isRunning;
+          final effectiveWaiting = effectiveRunning && waitingAsync;
+          final nextTimeLabel = effectiveWaiting
+              ? '等待后台'
+              : (effectiveRunning
+                    ? '执行中'
+                    : (item.timeLabel == '等待后台' || item.timeLabel == '执行中'
+                          ? '刚刚'
+                          : item.timeLabel));
+          if (item.isWaitingAsync == effectiveWaiting &&
+              item.isRunning == effectiveRunning &&
+              item.timeLabel == nextTimeLabel) {
+            return item;
+          }
+          changed = true;
+          return item.copyWith(
+            isRunning: effectiveRunning,
+            isWaitingAsync: effectiveWaiting,
+            timeLabel: nextTimeLabel,
+          );
+        })
+        .toList(growable: false);
+    return changed ? next : sessions;
+  }
+
+  void _patchSessionWaitingAsync(
+    String targetSessionId, {
+    required bool waitingAsync,
+    bool? isRunningOverride,
+  }) {
+    if (targetSessionId.isEmpty) return;
+    _updateState((s) {
+      final updated = _withSessionWaitingAsync(
+        s.sessions,
+        targetSessionId,
+        waitingAsync: waitingAsync,
+        isRunningOverride: isRunningOverride,
+      );
+      if (identical(updated, s.sessions)) return s;
+      return s.copyWith(sessions: updated);
+    });
   }
 
   void _syncPlanSlotRevisions(List<SessionPlanModel> plans) {
