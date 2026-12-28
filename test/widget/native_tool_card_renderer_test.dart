@@ -81,7 +81,9 @@ void main() {
     expect(find.textContaining('v2'), findsOneWidget);
     expect(find.textContaining('变更 3 个文件'), findsOneWidget);
     expect(
-      find.byKey(const ValueKey<String>('artifact_conflict_banner_native-tool-tc_ready')),
+      find.byKey(
+        const ValueKey<String>('artifact_conflict_banner_native-tool-tc_ready'),
+      ),
       findsOneWidget,
     );
     expect(find.textContaining('最新版本号'), findsNothing);
@@ -145,7 +147,9 @@ void main() {
     expect(tappedCount, 1);
   });
 
-  testWidgets('Browser temporary_release 在双配色四态下均严格消费语义令牌展示琥珀协助提示条', (tester) async {
+  testWidgets('Browser temporary_release 在双配色四态下均严格消费语义令牌展示琥珀协助提示条', (
+    tester,
+  ) async {
     final item = NativeToolCardItem(
       seq: 20,
       card: const BrowserNativeToolCard(
@@ -178,14 +182,18 @@ void main() {
       expect(find.text('请在电脑端完成二次安全验证'), findsOneWidget);
 
       final shell = tester.widget<Container>(
-        find.byKey(const ValueKey<String>('native_tool_card_native-tool-tc_human')),
+        find.byKey(
+          const ValueKey<String>('native_tool_card_native-tool-tc_human'),
+        ),
       );
       final shellDeco = shell.decoration! as BoxDecoration;
       expect(shellDeco.color, tokens.card);
       expect((shellDeco.border! as Border).top.color, tokens.amberBorder);
 
       final banner = tester.widget<Container>(
-        find.byKey(const ValueKey<String>('browser_waiting_human_native-tool-tc_human')),
+        find.byKey(
+          const ValueKey<String>('browser_waiting_human_native-tool-tc_human'),
+        ),
       );
       final bannerDeco = banner.decoration! as BoxDecoration;
       expect(bannerDeco.color, tokens.amberSoft);
@@ -214,12 +222,7 @@ void main() {
 
     for (final tokens in fourThemes) {
       await tester.pumpWidget(
-        _wrapHost(
-          NativeToolCardRenderer(
-            tokens: tokens,
-            item: computerItem,
-          ),
-        ),
+        _wrapHost(NativeToolCardRenderer(tokens: tokens, item: computerItem)),
       );
       expect(find.text('执行桌面界面操作'), findsOneWidget);
       expect(find.text('已脱敏'), findsOneWidget);
@@ -227,7 +230,9 @@ void main() {
       expect(find.text('屏幕文本、坐标与输入内容已按隐私规范隐藏'), findsOneWidget);
 
       final c5Badge = tester.widget<Container>(
-        find.byKey(const ValueKey<String>('computer_c5_badge_native-tool-tc_c5')),
+        find.byKey(
+          const ValueKey<String>('computer_c5_badge_native-tool-tc_c5'),
+        ),
       );
       expect((c5Badge.decoration! as BoxDecoration).color, tokens.lapisSoft);
     }
@@ -283,6 +288,44 @@ void main() {
     await tester.tap(find.text('核验单元测试'));
     await tester.pump();
     expect(jumpedSubsessionId, 'sess-child-7');
+  });
+
+  testWidgets('running 状态胶囊在双配色四态下严格消费 emphasisSoft/emphasis（design/0083 §2）', (
+    tester,
+  ) async {
+    final runningItem = NativeToolCardItem(
+      seq: 35,
+      card: const SubsessionNativeToolCard(
+        toolCallId: 'tc_run_pill',
+        executionId: 'nt_run_pill',
+        actionKey: 'spawn',
+        phase: NativeToolPhase.running,
+        action: 'spawn',
+        targetSessionId: 'sess-run-1',
+        title: '执行集成核验',
+      ),
+    );
+
+    for (final tokens in fourThemes) {
+      await tester.pumpWidget(
+        _wrapHost(NativeToolCardRenderer(tokens: tokens, item: runningItem)),
+      );
+
+      final pillTextFinder = find.text('执行中');
+      expect(pillTextFinder, findsOneWidget);
+      final pillText = tester.widget<Text>(pillTextFinder);
+      expect(pillText.style?.color, tokens.emphasis);
+
+      final pillContainer = tester.widget<Container>(
+        find
+            .ancestor(of: pillTextFinder, matching: find.byType(Container))
+            .first,
+      );
+      expect(
+        (pillContainer.decoration! as BoxDecoration).color,
+        tokens.emphasisSoft,
+      );
+    }
   });
 
   testWidgets('DockedRimTray 对高危域审批隐藏「始终允许」按钮', (tester) async {

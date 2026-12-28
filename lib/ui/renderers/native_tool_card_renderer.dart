@@ -70,7 +70,9 @@ class NativeToolCardRenderer extends StatelessWidget {
         (!card.isInteractiveReady && !card.deleted && !card.phase.isTerminal);
     final canTap = card.isInteractiveReady && onTapArtifact != null;
     final actionHeading = _artifactActionLabel(card);
-    final titleText = card.title.trim().isNotEmpty ? card.title.trim() : '未命名产物';
+    final titleText = card.title.trim().isNotEmpty
+        ? card.title.trim()
+        : '未命名产物';
 
     final metaParts = <String>[
       if (card.version > 0) 'v${card.version}',
@@ -83,7 +85,8 @@ class NativeToolCardRenderer extends StatelessWidget {
 
     final cardBody = _buildCardShell(
       t,
-      highlightAmber: card.conflict || card.phase == NativeToolPhase.waitingApproval,
+      highlightAmber:
+          card.conflict || card.phase == NativeToolPhase.waitingApproval,
       highlightDestructive:
           card.phase == NativeToolPhase.failed ||
           card.phase == NativeToolPhase.denied,
@@ -148,10 +151,7 @@ class NativeToolCardRenderer extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               '正在生成产物内容，完成后即可查看',
-              style: TextStyle(
-                fontSize: 11.5,
-                color: t.emphasis,
-              ),
+              style: TextStyle(fontSize: 11.5, color: t.emphasis),
             ),
           ],
           if (card.conflict) ...<Widget>[
@@ -201,13 +201,12 @@ class NativeToolCardRenderer extends StatelessWidget {
 
     final primarySummary = card.pageTitle.isNotEmpty
         ? card.pageTitle
-        : (card.urlSummary.isNotEmpty
-              ? card.urlSummary
-              : card.targetLabel);
+        : (card.urlSummary.isNotEmpty ? card.urlSummary : card.targetLabel);
 
     final body = _buildCardShell(
       t,
-      highlightAmber: waitingHuman || card.phase == NativeToolPhase.waitingApproval,
+      highlightAmber:
+          waitingHuman || card.phase == NativeToolPhase.waitingApproval,
       highlightDestructive: isError,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -349,8 +348,7 @@ class NativeToolCardRenderer extends StatelessWidget {
     final label = switch (card.action) {
       NativeToolCommentAction.reply =>
         card.phase.isTerminal ? '已回复评论' : '正在回复评论',
-      NativeToolCommentAction.resolve =>
-        card.resolved ? '已解决评论讨论' : '更新评论状态',
+      NativeToolCommentAction.resolve => card.resolved ? '已解决评论讨论' : '更新评论状态',
       NativeToolCommentAction.read => '查看评论',
       NativeToolCommentAction.unknown => '评论操作',
     };
@@ -382,10 +380,7 @@ class NativeToolCardRenderer extends StatelessWidget {
             location,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 12.5,
-              color: t.foreground,
-            ),
+            style: TextStyle(fontSize: 12.5, color: t.foreground),
           ),
         ],
       ),
@@ -439,7 +434,10 @@ class NativeToolCardRenderer extends StatelessWidget {
             children: <Widget>[
               Container(
                 key: ValueKey<String>('computer_c5_badge_${item.id}'),
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 7,
+                  vertical: 2.5,
+                ),
                 decoration: BoxDecoration(
                   color: t.lapisSoft,
                   borderRadius: BorderRadius.circular(MobileRadii.micro),
@@ -447,11 +445,7 @@ class NativeToolCardRenderer extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    VerdorIcon(
-                      VerdorIconKind.shield,
-                      size: 11,
-                      color: t.lapis,
-                    ),
+                    VerdorIcon(VerdorIconKind.shield, size: 11, color: t.lapis),
                     const SizedBox(width: 4),
                     Text(
                       '已脱敏',
@@ -471,10 +465,7 @@ class NativeToolCardRenderer extends StatelessWidget {
                     detailParts.join(' · '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: t.foreground,
-                    ),
+                    style: TextStyle(fontSize: 12, color: t.foreground),
                   ),
                 ),
               ],
@@ -483,10 +474,7 @@ class NativeToolCardRenderer extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             '屏幕文本、坐标与输入内容已按隐私规范隐藏',
-            style: TextStyle(
-              fontSize: 11,
-              color: t.mutedForeground,
-            ),
+            style: TextStyle(fontSize: 11, color: t.mutedForeground),
           ),
         ],
       ),
@@ -598,7 +586,8 @@ class NativeToolCardRenderer extends StatelessWidget {
             phase: card.phase,
             trailingChevron: false,
           ),
-          if (card.summary.isNotEmpty || card.badgeLabel.isNotEmpty) ...<Widget>[
+          if (card.summary.isNotEmpty ||
+              card.badgeLabel.isNotEmpty) ...<Widget>[
             const SizedBox(height: 5),
             Row(
               children: <Widget>[
@@ -697,10 +686,11 @@ class NativeToolCardRenderer extends StatelessWidget {
     );
   }
 
+  // 依据 design/0083 §2：运行中胶囊消费强调色 emphasisSoft/emphasis，避免漆夜下浅底象牙白低对比度。
   Widget _buildPhasePill(VerdorThemeTokens t, NativeToolPhase phase) {
     final (label, bg, fg) = switch (phase) {
       NativeToolPhase.preparing => ('准备中', t.emphasisSoft, t.emphasis),
-      NativeToolPhase.running => ('执行中', t.primarySoft, t.primary),
+      NativeToolPhase.running => ('执行中', t.emphasisSoft, t.emphasis),
       NativeToolPhase.waitingApproval => ('待确认', t.amberSoft, t.amber),
       NativeToolPhase.waitingHuman => ('待协助', t.amberSoft, t.amber),
       NativeToolPhase.succeeded => ('已完成', t.doneSoft, t.done),
@@ -744,9 +734,7 @@ String _artifactActionLabel(ArtifactNativeToolCard card) {
     NativeToolArtifactAction.create => inProgress ? '正在创建产物' : '已创建产物',
     NativeToolArtifactAction.update => inProgress ? '正在更新产物' : '已更新产物',
     NativeToolArtifactAction.import =>
-      inProgress
-          ? '正在导入产物'
-          : (card.isNewArtifact ? '已导入新产物' : '已导入并更新产物'),
+      inProgress ? '正在导入产物' : (card.isNewArtifact ? '已导入新产物' : '已导入并更新产物'),
     NativeToolArtifactAction.restore =>
       card.restoredFromVersion > 0 && card.version > 0
           ? '已从 v${card.restoredFromVersion} 恢复至 v${card.version}'
