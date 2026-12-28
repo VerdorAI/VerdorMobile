@@ -58,11 +58,7 @@ class MarkdownRenderer extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 10),
         child: Text.rich(
           TextSpan(children: _buildInlineSpans(text, t)),
-          style: TextStyle(
-            fontSize: 14.5,
-            height: 1.65,
-            color: t.foreground,
-          ),
+          style: TextStyle(fontSize: 14.5, height: 1.65, color: t.foreground),
         ),
       ),
       _BulletBlock(:final items) => Padding(
@@ -106,11 +102,7 @@ class MarkdownRenderer extends StatelessWidget {
       ),
       _CodeBlock(:final language, :final code) => Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: _CopyableCodeBlock(
-          tokens: t,
-          language: language,
-          code: code,
-        ),
+        child: _CopyableCodeBlock(tokens: t, language: language, code: code),
       ),
       _TableBlock(:final headers, :final rows) => Padding(
         padding: const EdgeInsets.only(bottom: 12),
@@ -188,7 +180,9 @@ class MarkdownRenderer extends StatelessWidget {
 
   List<InlineSpan> _buildInlineSpans(String text, PaperInkTokens t) {
     final spans = <InlineSpan>[];
-    final pattern = RegExp(r'(`[^`]+`|\*\*[^*]+\*\*|@[A-Za-z0-9_./-]+\.[A-Za-z0-9]+)');
+    final pattern = RegExp(
+      r'(`[^`]+`|\*\*[^*]+\*\*|@[A-Za-z0-9_./-]+\.[A-Za-z0-9]+)',
+    );
     var cursor = 0;
 
     for (final match in pattern.allMatches(text)) {
@@ -202,10 +196,15 @@ class MarkdownRenderer extends StatelessWidget {
           WidgetSpan(
             alignment: PlaceholderAlignment.middle,
             child: GestureDetector(
-              onTap: onTapFileChip == null ? null : () => onTapFileChip!(filePath),
+              onTap: onTapFileChip == null
+                  ? null
+                  : () => onTapFileChip!(filePath),
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 2),
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 6,
+                  vertical: 1.5,
+                ),
                 decoration: BoxDecoration(
                   color: t.lapisSoft,
                   borderRadius: BorderRadius.circular(MobileRadii.micro),
@@ -250,7 +249,10 @@ class MarkdownRenderer extends StatelessWidget {
               onTap: looksLikeFile ? () => onTapFileChip!(inner) : null,
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 2),
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 6,
+                  vertical: 1.5,
+                ),
                 decoration: BoxDecoration(
                   color: looksLikeFile ? t.lapisSoft : t.inlineCodeBg,
                   borderRadius: BorderRadius.circular(MobileRadii.micro),
@@ -400,30 +402,30 @@ sealed class _MdBlock {
 
 final class _HeadingBlock extends _MdBlock {
   const _HeadingBlock({required this.level, required this.text});
-  final int level;
-  final String text;
+  final int level; // 标题层级（1~6）。
+  final String text; // 去除井号后的标题正文。
 }
 
 final class _ParagraphBlock extends _MdBlock {
   const _ParagraphBlock(this.text);
-  final String text;
+  final String text; // 合并后的自然段落文本。
 }
 
 final class _BulletBlock extends _MdBlock {
   const _BulletBlock(this.items);
-  final List<String> items;
+  final List<String> items; // 无序列表各条目纯文本列表。
 }
 
 final class _CodeBlock extends _MdBlock {
   const _CodeBlock({required this.language, required this.code});
-  final String language;
-  final String code;
+  final String language; // 围栏代码块声明语言标识。
+  final String code; // 代码块原始正文。
 }
 
 final class _TableBlock extends _MdBlock {
   const _TableBlock({required this.headers, required this.rows});
-  final List<String> headers;
-  final List<List<String>> rows;
+  final List<String> headers; // 表格表头单元格文本列表。
+  final List<List<String>> rows; // 表格各数据行单元格矩阵。
 }
 
 class _CopyableCodeBlock extends StatefulWidget {
@@ -433,9 +435,9 @@ class _CopyableCodeBlock extends StatefulWidget {
     required this.code,
   });
 
-  final PaperInkTokens tokens;
-  final String language;
-  final String code;
+  final PaperInkTokens tokens; // 当前双配色四态主题令牌。
+  final String language; // 顶栏展示的代码语言名。
+  final String code; // 待展示与一键复制的代码正文。
 
   @override
   State<_CopyableCodeBlock> createState() => _CopyableCodeBlockState();

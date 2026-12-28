@@ -7,7 +7,7 @@
 ///    出站经 `WebSocket.addStream` 感知底层 TCP 背压并设 `30s` 排空熔断超时；
 /// 4. 严禁设置无条件高频 `ws.pingInterval`（规避弱网下行背压期间触发 Hub/Daemon
 ///    `coder/websocket` `writeControl(5s)` 回写 `opPong` 抢锁误杀）；
-/// 5. 底层断链、解密失败、排空超时或 Yamux 保活失败时精确触发一次 [onDisconnected]，消除「假在线」。
+/// 5. 底层断链、解密失败、排空超时或 Yamux 保活失败时精确触发一次 [PureDartE2eeTunnel.onDisconnected]，消除「假在线」。
 library;
 
 import 'dart:async';
@@ -192,7 +192,9 @@ class PureDartE2eeTunnel implements TunnelTransport {
       onPingRtt: onPingRtt,
       onClosed: (Object? reason) {
         if (!_manualClose) {
-          unawaited(_handleUnexpectedClose(reason ?? StateError('Yamux closed')));
+          unawaited(
+            _handleUnexpectedClose(reason ?? StateError('Yamux closed')),
+          );
         }
       },
       sendBytes: (Uint8List frameBytes) =>
@@ -240,9 +242,9 @@ class PureDartE2eeTunnel implements TunnelTransport {
     await _closeResources();
   }
 
-  // ==========================================================================
+  // ==============================
   // 私有背压发送与意外断链收口
-  // ==========================================================================
+  // ==============================
 
   Future<void> _sendEncryptedWithBackpressure(
     NoiseTransportPair pair,

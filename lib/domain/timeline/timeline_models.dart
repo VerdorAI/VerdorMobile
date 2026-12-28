@@ -1,7 +1,7 @@
 /// 对话时间线领域模型与单调 `seq` 归并器（纯 Dart，严禁导入 Flutter）。
 ///
-/// 依据 `design/0018`：所有流式事件去重、乱序重排与折叠过程归并
-/// 均收口于零 Flutter 依赖的领域层，确保毫秒级单测回归。
+/// 依据 `design/0018` 与 `design/0093`：所有流式事件去重、乱序重排、原生内置工具微卡合并
+/// 与折叠过程归并均收口于零 Flutter 依赖的领域层，确保毫秒级单测回归。
 library;
 
 import 'package:verdor_mobile/core/utils/fingerprint_format.dart';
@@ -103,11 +103,8 @@ final class ProcessTraceGroupItem extends TimelineItem {
 /// 严格排在同 `seq` 的 [AssistantMarkdownItem]（`subOrder = 2`）之前，绝不伪造 `seq + 1`。
 final class NativeToolCardItem extends TimelineItem {
   /// 构造原生内置工具微卡节点，自动派生稳定的 `native-tool-*` 节点标识。
-  NativeToolCardItem({
-    required super.seq,
-    required this.card,
-    String? id,
-  }) : super(id: (id != null && id.isNotEmpty) ? id : resolveItemId(card));
+  NativeToolCardItem({required super.seq, required this.card, String? id})
+    : super(id: (id != null && id.isNotEmpty) ? id : resolveItemId(card));
 
   /// 使用已确定的节点标识构造常量微卡节点。
   const NativeToolCardItem.withId({
@@ -183,9 +180,7 @@ class TimelineReducer {
         return a.order.compareTo(b.order);
       });
 
-    return List<TimelineItem>.unmodifiable(
-      entries.map((e) => e.item),
-    );
+    return List<TimelineItem>.unmodifiable(entries.map((e) => e.item));
   }
 
   static int _subOrder(TimelineItem item) {
@@ -323,18 +318,18 @@ class TimelineReducer {
     }
 
     return merge(current, <TimelineItem>[
-      NativeToolCardItem.withId(
-        seq: seq,
-        id: targetId,
-        card: card,
-      ),
+      NativeToolCardItem.withId(seq: seq, id: targetId, card: card),
     ]);
   }
 }
 
+// ==============================
+// 私有稳定排序索引封装
+// ==============================
+
 class _IndexedTimelineItem {
   const _IndexedTimelineItem({required this.item, required this.order});
 
-  final TimelineItem item;
-  final int order;
+  final TimelineItem item; // 待稳定重排的时间线节点。
+  final int order; // 同 seq 节点的原始入站顺序下标。
 }

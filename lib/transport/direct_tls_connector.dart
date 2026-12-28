@@ -59,6 +59,10 @@ class DirectTlsConnector extends ClientTransportConnector {
     return formatFingerprint(digest);
   }
 
+  // ==============================
+  // 私有连接句柄与 HTTP/2 传输生命周期实现
+  // ==============================
+
   final Completer<void> _doneCompleter = Completer<void>();
   SecureSocket? _activeSocket;
 

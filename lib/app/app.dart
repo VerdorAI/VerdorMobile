@@ -1,20 +1,19 @@
 /// VerdorMobile 根装配、两段式直觉路由拓扑与全局安全/实况守卫（纯 `WidgetsApp.router`）。
 ///
-/// 依据 `design/0018`、`design/0083`、`design/0094`、`spec/0013`、`spec/0019` 与 `spec/0020`：
+/// 依据 `design/0018`、`design/0083`、`design/0091`、`design/0094`、`spec/0013`、`spec/0019` 与 `spec/0020`：
 /// - 彻底移除旧底部 3-Tab 与未登录整页拦截门，首页 `/` 直达 `HubScreen`；
 /// - `/machine/:deviceId` 进入三栏水平手势空间 `TriWorkspaceScreen`（左翼抽屉 ⇄ 中屏舞台 ⇄ 右翼 100% 全屏铺满工作区）；
-/// - `/projects`、`/usage`、`/settings` 独立承载于 `SubpageHost`；
+/// - `/projects`、`/usage`、`/settings` 独立承载于 `SubpageHost`，`/plugin-window/:pluginId/:windowKey` 承载插件独立窗口 `PluginWindowPage`；
 /// - 实时响应 `mobilePreferencesProvider` 的琴漆朱批 × 月下竹影双配色四态（`design/0083`）、
 ///   三档明暗偏好、系统状态栏/导航栏反色同步与两档动效；
-/// - 全局复用单一 `AppLifecycleListener` 监听前后台切换（`handleAppBackgrounded()` / `handleAppResumed()`）、
-///   TOFU 指纹变更阻断与系统/应用内实况胶囊。
+/// - 全局复用单一 `AppLifecycleListener` 监听前后台切换（`handleAppBackgrounded()` / `handleAppResumed()`
+///   与插件表面停帧/系统实况切换）、TOFU 指纹变更阻断、全局 `PluginOverlayHost` 前景悬浮层与 `InAppLiveCapsule`。
 library;
 
 import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:flutter/services.dart'
-    show SystemChrome, SystemUiOverlayStyle;
+import 'package:flutter/services.dart' show SystemChrome, SystemUiOverlayStyle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:verdor_mobile/core/config/app_config.dart';
@@ -35,7 +34,11 @@ import 'package:verdor_mobile/ui/overlays/plugin_overlay_host.dart';
 import 'package:verdor_mobile/ui/shell/adaptive_shell.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
-/// 幽篁移动端根组件。
+/// 幽篁移动端根组件（基于 `WidgetsApp.router` + Riverpod 状态树装配）。
+///
+/// 必须挂载在祖先 [ProviderScope] 之下。内部在 `initState` 创建并托管根级 [GoRouter]
+/// 与全局 [AppLifecycleListener]，在 `dispose` 时统一释放；同时向下注入 [VerdorThemeScope]
+/// 并按平台亮度与主题反色去重同步系统状态栏/导航栏样式，兼容 iOS / Android / HarmonyOS NEXT 三端。
 class VerdorMobileApp extends ConsumerStatefulWidget {
   /// 构造应用根组件，[shellStyleOverride] 可供测试固定平台壳层范式。
   const VerdorMobileApp({super.key, this.shellStyleOverride});
@@ -68,14 +71,17 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
     _router = _createRouter();
     _lifecycleListener = AppLifecycleListener(
       onResume: () {
-        unawaited(ref.read(mobileWorkspaceProvider.notifier).handleAppResumed());
+        unawaited(
+          ref.read(mobileWorkspaceProvider.notifier).handleAppResumed(),
+        );
         unawaited(
           ref
               .read(pluginWindowsProvider.notifier)
               .setAppLifecycleBackgrounded(
                 false,
-                liveCapsuleEnabled:
-                    ref.read(mobilePreferencesProvider).liveCapsuleEnabled,
+                liveCapsuleEnabled: ref
+                    .read(mobilePreferencesProvider)
+                    .liveCapsuleEnabled,
               ),
         );
       },
@@ -86,8 +92,9 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
               .read(pluginWindowsProvider.notifier)
               .setAppLifecycleBackgrounded(
                 true,
-                liveCapsuleEnabled:
-                    ref.read(mobilePreferencesProvider).liveCapsuleEnabled,
+                liveCapsuleEnabled: ref
+                    .read(mobilePreferencesProvider)
+                    .liveCapsuleEnabled,
               ),
         );
       },
@@ -98,8 +105,9 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
               .read(pluginWindowsProvider.notifier)
               .setAppLifecycleBackgrounded(
                 true,
-                liveCapsuleEnabled:
-                    ref.read(mobilePreferencesProvider).liveCapsuleEnabled,
+                liveCapsuleEnabled: ref
+                    .read(mobilePreferencesProvider)
+                    .liveCapsuleEnabled,
               ),
         );
       },
@@ -224,24 +232,18 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
         ),
         GoRoute(
           path: '/projects',
-          pageBuilder: (context, goState) => _buildSubpageRoute(
-            goState.pageKey,
-            SubpageSection.projects,
-          ),
+          pageBuilder: (context, goState) =>
+              _buildSubpageRoute(goState.pageKey, SubpageSection.projects),
         ),
         GoRoute(
           path: '/usage',
-          pageBuilder: (context, goState) => _buildSubpageRoute(
-            goState.pageKey,
-            SubpageSection.usage,
-          ),
+          pageBuilder: (context, goState) =>
+              _buildSubpageRoute(goState.pageKey, SubpageSection.usage),
         ),
         GoRoute(
           path: '/settings',
-          pageBuilder: (context, goState) => _buildSubpageRoute(
-            goState.pageKey,
-            SubpageSection.settings,
-          ),
+          pageBuilder: (context, goState) =>
+              _buildSubpageRoute(goState.pageKey, SubpageSection.settings),
         ),
         GoRoute(
           path: '/plugin-window/:pluginId/:windowKey',
@@ -363,10 +365,7 @@ class _VerdorMobileAppState extends ConsumerState<VerdorMobileApp> {
     ).toString();
   }
 
-  Page<void> _adaptivePage({
-    required LocalKey key,
-    required Widget child,
-  }) {
+  Page<void> _adaptivePage({required LocalKey key, required Widget child}) {
     final motion = ref.read(mobilePreferencesProvider).motionPreference;
     if (_shellStyle == AdaptiveShellStyle.cupertinoLiquid &&
         motion == MotionPreference.standard) {

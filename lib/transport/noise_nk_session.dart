@@ -1,6 +1,7 @@
 /// 纯 Dart `Noise_NK_25519_ChaChaPoly_SHA256` 握手与传输加密态实现。
 ///
-/// 100% 对齐 `VerdorDaemon/internal/transport/noise_conn.go` 冻结线协议常量：
+/// 依据 `design/0004`、`design/0018` 与 `spec/0013`，100% 对齐
+/// `VerdorDaemon/internal/transport/noise_conn.go` 冻结线协议常量：
 /// - 协议名：`Noise_NK_25519_ChaChaPoly_SHA256`（恰好 32 字节）
 /// - Prologue：`verdor-relay-v1`
 /// - 单帧最大明文：`65519` 字节（`65535 - 16` 字节 Poly1305 标签）
@@ -41,10 +42,7 @@ class NoiseCipherState {
   int _nonce = 0;
 
   /// 加密 [plaintext]（可选关联数据 [ad]），输出 `ciphertext || tag16`。
-  Future<Uint8List> encryptWithAd(
-    List<int> ad,
-    List<int> plaintext,
-  ) async {
+  Future<Uint8List> encryptWithAd(List<int> ad, List<int> plaintext) async {
     final nonceBytes = _encodeNonce(_nonce++);
     final box = await _cipher.encrypt(
       plaintext,
@@ -78,7 +76,7 @@ class NoiseCipherState {
     return Uint8List.fromList(plain);
   }
 
-  /// 按 Noise 规范构造 12 字节 Nonce（前 4 字节为 0，后 8 字节为 64-bit 小端计数器）。
+  // 按 Noise 规范构造 12 字节 Nonce（前 4 字节为 0，后 8 字节为 64-bit 小端计数器）。
   static Uint8List _encodeNonce(int counter) {
     final out = Uint8List(12);
     final bd = ByteData.sublistView(out);
@@ -91,7 +89,10 @@ class NoiseCipherState {
 /// 完成 `Noise_NK_25519_ChaChaPoly_SHA256` 握手后的双向传输会话。
 class NoiseTransportPair {
   /// 构造收发双密钥态。
-  const NoiseTransportPair({required this.sendCipher, required this.recvCipher});
+  const NoiseTransportPair({
+    required this.sendCipher,
+    required this.recvCipher,
+  });
 
   /// 本端发送加密态。
   final NoiseCipherState sendCipher;
@@ -107,8 +108,8 @@ class NoiseTransportPair {
     final frames = <Uint8List>[];
     var offset = 0;
     while (offset < plaintext.length) {
-      final end = (offset + NoiseRelayConstants.maxPlaintextBytes <=
-              plaintext.length)
+      final end =
+          (offset + NoiseRelayConstants.maxPlaintextBytes <= plaintext.length)
           ? offset + NoiseRelayConstants.maxPlaintextBytes
           : plaintext.length;
       final slice = plaintext.sublist(offset, end);
@@ -126,10 +127,7 @@ class NoiseTransportPair {
 
 /// Noise NK 握手状态机（提供客户端 Initiator 与测试用 Responder 双向实现）。
 class NoiseNkHandshake {
-  NoiseNkHandshake._({
-    required this._ck,
-    required this._h,
-  });
+  NoiseNkHandshake._({required this._ck, required this._h});
 
   static final X25519 _x25519 = X25519();
   static final Sha256 _sha256 = Sha256();
@@ -241,9 +239,9 @@ class NoiseNkHandshake {
     return NoiseTransportPair(sendCipher: cs1, recvCipher: cs2);
   }
 
-  // ==========================================================================
+  // ==============================
   // Noise 对称状态原语（SymmetricState）
-  // ==========================================================================
+  // ==============================
 
   static Future<NoiseNkHandshake> _initSymmetric(String prologue) async {
     final nameBytes = utf8.encode(NoiseRelayConstants.protocolName);
@@ -313,10 +311,9 @@ class NoiseNkHandshake {
       secretKey: SecretKey(chainingKey),
     );
     final tempKey = SecretKey(tempKeyMac.bytes);
-    final out1 = (await _hmacSha256.calculateMac(
-      const <int>[0x01],
-      secretKey: tempKey,
-    )).bytes;
+    final out1 = (await _hmacSha256.calculateMac(const <int>[
+      0x01,
+    ], secretKey: tempKey)).bytes;
     final out2Input = Uint8List(out1.length + 1)
       ..setRange(0, out1.length, out1)
       ..[out1.length] = 0x02;

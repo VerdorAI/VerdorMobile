@@ -1,6 +1,6 @@
 /// 进机默认中屏欢迎舞台与素笺输入舱（纯 `package:flutter/widgets.dart`）。
 ///
-/// 依据 `design/0018`、`design/0057`、`design/0083` 与 `spec/0007`：
+/// 依据 `design/0018`、`design/0057`、`design/0083`、`design/0094` 与 `spec/0007`：
 /// - 以双配色四态（`design/0083`）微暖环境光晕为底，承载顶栏三件套（侧栏开关、电脑快切胶囊、全屏工作区入口）；
 /// - 中央舞台展示连接状态与延迟、分时段中文问候、项目与技能无头快选胶囊及快捷建议行；
 /// - 底部停靠「素笺输入舱」，支持经 `WarmupHarness` 动态拉取的智能体与模型选型，
@@ -477,9 +477,7 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
     if (!mounted || picked == null) {
       return;
     }
-    final choice = modeOpt.choices
-        .where((c) => c.value == picked)
-        .firstOrNull;
+    final choice = modeOpt.choices.where((c) => c.value == picked).firstOrNull;
     setState(() {
       _selectedModeOptionId = modeOpt.id;
       _selectedModeValue = picked;
@@ -510,30 +508,31 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
             setState(() => _warmedOptionsByHarness[kind] = opts);
           }
         },
-        onSelect: ({
-          required commonv1.HarnessKind kind,
-          required String harnessName,
-          required String modelId,
-          required String modelLabel,
-          commonpb.SessionConfigOption? modeOption,
-        }) {
-          setState(() {
-            _selectedHarnessKind = kind;
-            _selectedHarnessName = harnessName;
-            _selectedModelId = modelId;
-            _selectedModelLabel = modelLabel;
-            if (modeOption != null && _selectedModeValue == null) {
-              _selectedModeOptionId = modeOption.id;
-              _selectedModeValue = modeOption.currentValue;
-              final match = modeOption.choices
-                  .where((c) => c.value == modeOption.currentValue)
-                  .firstOrNull;
-              _selectedModeLabel = match != null && match.label.isNotEmpty
-                  ? match.label
-                  : null;
-            }
-          });
-        },
+        onSelect:
+            ({
+              required commonv1.HarnessKind kind,
+              required String harnessName,
+              required String modelId,
+              required String modelLabel,
+              commonpb.SessionConfigOption? modeOption,
+            }) {
+              setState(() {
+                _selectedHarnessKind = kind;
+                _selectedHarnessName = harnessName;
+                _selectedModelId = modelId;
+                _selectedModelLabel = modelLabel;
+                if (modeOption != null && _selectedModeValue == null) {
+                  _selectedModeOptionId = modeOption.id;
+                  _selectedModeValue = modeOption.currentValue;
+                  final match = modeOption.choices
+                      .where((c) => c.value == modeOption.currentValue)
+                      .firstOrNull;
+                  _selectedModeLabel = match != null && match.label.isNotEmpty
+                      ? match.label
+                      : null;
+                }
+              });
+            },
       ),
     );
   }
@@ -908,7 +907,9 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
         : '加密中继';
     final latency =
         device?.latencyMs ??
-        (device != null ? state.deviceSummaries[device.daemonId]?.latencyMs : null);
+        (device != null
+            ? state.deviceSummaries[device.daemonId]?.latencyMs
+            : null);
 
     final (Color dotColor, String text) = switch (state.connectionStatus) {
       DeviceConnectionStatus.connected => (
@@ -923,7 +924,8 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: state.connectionStatus == DeviceConnectionStatus.error ||
+      onTap:
+          state.connectionStatus == DeviceConnectionStatus.error ||
               state.connectionStatus == DeviceConnectionStatus.disconnected
           ? () {
               final targetId = state.activeDeviceId.isNotEmpty
@@ -1298,10 +1300,10 @@ class _SkillsMultiPickerSheet extends StatefulWidget {
     required this.onChanged,
   });
 
-  final PaperInkTokens tokens;
-  final List<wsv1.SkillInfo> skills;
-  final Set<String> initialSelected;
-  final ValueChanged<Set<String>> onChanged;
+  final PaperInkTokens tokens; // 当前双配色四态主题令牌。
+  final List<wsv1.SkillInfo> skills; // 当前工作区可用动态技能列表。
+  final Set<String> initialSelected; // 进入弹层时已选中的技能名集合。
+  final ValueChanged<Set<String>> onChanged; // 技能多选变更后的实时回调。
 
   @override
   State<_SkillsMultiPickerSheet> createState() =>
@@ -1463,21 +1465,21 @@ class _HarnessModelPickerSheet extends StatefulWidget {
     required this.onSelect,
   });
 
-  final PaperInkTokens tokens;
-  final List<commonpb.HarnessInfo> harnesses;
-  final commonv1.HarnessKind? initialKind;
-  final String? initialModelId;
+  final PaperInkTokens tokens; // 当前双配色四态主题令牌。
+  final List<commonpb.HarnessInfo> harnesses; // 远端电脑发现的智能体引擎列表。
+  final commonv1.HarnessKind? initialKind; // 当前预选的智能体引擎类型。
+  final String? initialModelId; // 当前预选的模型标识。
   final Map<commonv1.HarnessKind, List<commonpb.SessionConfigOption>>
-  cachedOptions;
+  cachedOptions; // 已预热缓存的引擎配置项映射表。
   final Future<List<commonpb.SessionConfigOption>> Function(
     commonv1.HarnessKind kind,
   )
-  onWarmup;
+  onWarmup; // 触发指定引擎预热并拉取可选模型的异步回调。
   final void Function(
     commonv1.HarnessKind kind,
     List<commonpb.SessionConfigOption> options,
   )
-  onCacheOptions;
+  onCacheOptions; // 将拉取结果回写至外层缓存的回调。
   final void Function({
     required commonv1.HarnessKind kind,
     required String harnessName,
@@ -1485,7 +1487,7 @@ class _HarnessModelPickerSheet extends StatefulWidget {
     required String modelLabel,
     commonpb.SessionConfigOption? modeOption,
   })
-  onSelect;
+  onSelect; // 用户确认选定引擎、模型与模式后的提交回调。
 
   @override
   State<_HarnessModelPickerSheet> createState() =>
@@ -1603,9 +1605,7 @@ class _HarnessModelPickerSheetState extends State<_HarnessModelPickerSheet> {
                           color: _viewingKind == h.kind
                               ? t.emphasisSoft
                               : t.sidebar,
-                          borderRadius: BorderRadius.circular(
-                            MobileRadii.pill,
-                          ),
+                          borderRadius: BorderRadius.circular(MobileRadii.pill),
                           border: Border.all(
                             color: _viewingKind == h.kind
                                 ? t.emphasis.withValues(alpha: 0.4)

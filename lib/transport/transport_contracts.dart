@@ -117,8 +117,8 @@ class EndpointProfile {
           ? ConnectionRouteMode.hubZkRelay
           : ConnectionRouteMode.directTls,
       endpoint: (json['endpoint'] as String? ?? '').trim(),
-      pinnedFingerprintHex:
-          (json['pinnedFingerprintHex'] as String? ?? '').trim(),
+      pinnedFingerprintHex: (json['pinnedFingerprintHex'] as String? ?? '')
+          .trim(),
       projectCount: (json['projectCount'] as num?)?.toInt() ?? 0,
       osArch: (json['osArch'] as String? ?? '').trim(),
     );
@@ -158,6 +158,10 @@ abstract interface class TunnelTransport {
   /// 关闭整条隧道并释放底层资源。
   Future<void> close();
 }
+
+// ==============================
+// 信任库与直连硬件安全凭据存储
+// ==============================
 
 /// TOFU（首次使用信任）设备公钥指纹存储与篡改阻断校验器。
 ///
@@ -222,6 +226,10 @@ class DirectCredentialStore {
   /// 使用 [SecureStoragePort] 构造直连凭据库。
   const DirectCredentialStore(this._storage);
 
+  // ==============================
+  // 私有键前缀与端点归一化辅助
+  // ==============================
+
   static const String _deviceKeyPrefix = 'direct_bearer_token:';
   static const String _endpointKeyPrefix = 'direct_bearer_ep:';
   static const String _credentialIdPrefix = 'direct_credential_id:';
@@ -230,6 +238,10 @@ class DirectCredentialStore {
 
   static String _normalizeEndpoint(String endpoint) =>
       endpoint.trim().toLowerCase();
+
+  // ==============================
+  // 公开凭据读写与清理接口
+  // ==============================
 
   /// 读取目标 [daemonId]（或回退匹配 [endpoint]）已保存的直连 Bearer 凭据。
   Future<String?> readToken({

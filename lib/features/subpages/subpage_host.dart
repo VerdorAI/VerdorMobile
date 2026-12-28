@@ -263,10 +263,11 @@ class _ScanAndPairPopover extends StatefulWidget {
     required this.onOpenManualDirectConnect,
   });
 
-  final PaperInkTokens tokens;
-  final Future<String?> Function() onScanQr;
-  final Future<String?> Function(String raw) onHandleMagicLink;
-  final VoidCallback onOpenManualDirectConnect;
+  final PaperInkTokens tokens; // 当前双配色四态主题令牌。
+  final Future<String?> Function() onScanQr; // 拉起原生扫码配对的异步回调。
+  final Future<String?> Function(String raw)
+  onHandleMagicLink; // 解析并执行魔术链文本的回调。
+  final VoidCallback onOpenManualDirectConnect; // 打开手动直连配置浮层的回调。
 
   @override
   State<_ScanAndPairPopover> createState() => _ScanAndPairPopoverState();

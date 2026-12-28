@@ -342,16 +342,13 @@ class YamuxSession {
     this.onIncomingStream,
   }) : keepAliveInterval =
            keepAliveInterval ??
-           (isClient
-               ? YamuxProtocol.defaultKeepAliveInterval
-               : Duration.zero),
+           (isClient ? YamuxProtocol.defaultKeepAliveInterval : Duration.zero),
        _nextStreamId = isClient ? 1 : 2 {
     _sub = incomingBytes.listen(
       _onBytes,
       onError: (Object err) => unawaited(close(error: err)),
-      onDone: () => unawaited(
-        close(error: StateError('Yamux incoming stream closed')),
-      ),
+      onDone: () =>
+          unawaited(close(error: StateError('Yamux incoming stream closed'))),
     );
     _scheduleKeepAlive();
   }
@@ -738,25 +735,25 @@ class YamuxSession {
   }
 }
 
-// ============================================================================
+// ==============================
 // 私有辅助结构：线性双端队列读缓冲、出站排队节点与 Ping 计时器
-// ============================================================================
+// ==============================
 
 class _OutboundFrame {
   _OutboundFrame(this.packet);
 
-  final Uint8List packet;
-  final Completer<void> completer = Completer<void>();
+  final Uint8List packet; // 已编码待出站的完整 Yamux 帧字节。
+  final Completer<void> completer = Completer<void>(); // 单帧出站写完或失败的完成器。
 }
 
 class _PendingPing {
   _PendingPing(this.stopwatch);
 
-  final Stopwatch stopwatch;
-  final Completer<int> completer = Completer<int>();
+  final Stopwatch stopwatch; // Ping 发出时启动的往返时延计时器。
+  final Completer<int> completer = Completer<int>(); // 返回往返延迟（毫秒）的完成器。
 }
 
-/// 严格 `O(N)` 复杂度的分片双端队列读缓冲，彻底取代全量 `takeBytes()` 重拷贝（BUG 0184）。
+// 严格 O(N) 复杂度的分片双端队列读缓冲，彻底取代全量 takeBytes() 重拷贝（BUG 0184）。
 class _ChunkedByteBuffer {
   final Queue<Uint8List> _chunks = Queue<Uint8List>();
   final Uint8List _headerScratch = Uint8List(YamuxProtocol.headerSize);
@@ -829,7 +826,11 @@ class _ChunkedByteBuffer {
     final head = _chunks.first;
     final headAvail = head.length - _headOffset;
     if (headAvail >= count) {
-      final slice = Uint8List.sublistView(head, _headOffset, _headOffset + count);
+      final slice = Uint8List.sublistView(
+        head,
+        _headOffset,
+        _headOffset + count,
+      );
       _headOffset += count;
       _length -= count;
       if (_headOffset == head.length) {

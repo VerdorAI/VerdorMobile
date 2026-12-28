@@ -187,10 +187,8 @@ class MobilePreferencesNotifier extends Notifier<MobilePreferencesState> {
       final reviewed = ((map['reviewedFileKeys'] as List<dynamic>?) ?? const [])
           .whereType<String>()
           .toSet();
-      final mergedReviewed = <String>{
-        ...reviewed,
-        ..._addedReviewedKeys,
-      }..removeAll(_removedReviewedKeys);
+      final mergedReviewed = <String>{...reviewed, ..._addedReviewedKeys}
+        ..removeAll(_removedReviewedKeys);
 
       // 仅水合用户尚未在冷启期间主动修改过的字段，杜绝迟到异步读取回滚用户即时切换操作。
       state = MobilePreferencesState(

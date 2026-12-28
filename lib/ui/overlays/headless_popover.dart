@@ -86,10 +86,7 @@ class HeadlessPopoverShell extends StatelessWidget {
               border: Border.all(color: tokens.border),
               boxShadow: tokens.floatShadow,
             ),
-            child: SingleChildScrollView(
-              padding: padding,
-              child: child,
-            ),
+            child: SingleChildScrollView(padding: padding, child: child),
           ),
         ),
       ),
@@ -105,7 +102,7 @@ Future<T?> showHeadlessPopover<T>({
   required PaperInkTokens tokens,
   WidgetBuilder? builder,
   Widget Function(BuildContext dialogContext, PaperInkTokens liveTokens)?
-      themedBuilder,
+  themedBuilder,
   bool centered = false,
   bool barrierDismissible = true,
 }) {
@@ -120,10 +117,7 @@ Future<T?> showHeadlessPopover<T>({
     barrierColor: const Color(0x00000000),
     transitionDuration: const Duration(milliseconds: 220),
     pageBuilder: (dialogCtx, animation, _) {
-      final liveTokens = VerdorThemeScope.maybeOf(
-        dialogCtx,
-        fallback: tokens,
-      );
+      final liveTokens = VerdorThemeScope.maybeOf(dialogCtx, fallback: tokens);
       final bottomInset = MediaQuery.viewInsetsOf(dialogCtx).bottom;
       final safeBottom = MediaQuery.paddingOf(dialogCtx).bottom;
       final curved = CurvedAnimation(

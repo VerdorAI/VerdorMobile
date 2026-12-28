@@ -1,6 +1,6 @@
 /// 移动端统一数据可视化图表渲染器（单点收口 `fl_chart`，仅向业务层暴露纯 `widgets.dart` 接口）。
 ///
-/// 依据 `design/0018`、`design/0056`、`spec/0008` 与 `spec/0013`：
+/// 依据 `design/0018`、`design/0056`、`design/0083`、`spec/0008` 与 `spec/0013`：
 /// - 全仓仅允许本文件直接导入 `package:fl_chart/fl_chart.dart`，严禁向 `lib/features/` 泄漏；
 /// - 100% 消费 [PaperInkTokens] 语义令牌与 [MobileRadii] 同心圆角阶梯，亮暗主题切换零闪烁；
 /// - 同时支持平滑贝塞尔渐变面积图（[VerdorMobileChartMode.area]）与圆角胶囊柱状图
@@ -82,7 +82,7 @@ class VerdorTrendChartRenderer extends StatelessWidget {
     this.showAverageLine = true,
   });
 
-  /// 当前激活的纸墨轩语义主题令牌。
+  /// 当前激活的双配色四态语义主题令牌。
   final PaperInkTokens tokens;
 
   /// 按时间顺序排列的趋势数据列表。
@@ -404,35 +404,38 @@ class VerdorTrendChartRenderer extends StatelessWidget {
             tooltipBorder: BorderSide(color: tokens.border),
             getTooltipColor: (_) => tokens.popover,
             getTooltipItems: (touchedSpots) {
-              return touchedSpots.map((spot) {
-                final idx = isSinglePoint ? 0 : spot.spotIndex;
-                if (idx < 0 || idx >= data.length) {
-                  return null;
-                }
-                final item = data[idx];
-                final header = item.tooltipHeader ?? item.label;
-                final detail =
-                    item.tooltipDetail ?? formatCompactChartValue(item.value);
-                return LineTooltipItem(
-                  '$header\n',
-                  TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w500,
-                    color: tokens.mutedForeground,
-                  ),
-                  children: <TextSpan>[
-                    TextSpan(
-                      text: detail,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontFamily: 'monospace',
-                        fontWeight: FontWeight.w700,
-                        color: tokens.foreground,
+              return touchedSpots
+                  .map((spot) {
+                    final idx = isSinglePoint ? 0 : spot.spotIndex;
+                    if (idx < 0 || idx >= data.length) {
+                      return null;
+                    }
+                    final item = data[idx];
+                    final header = item.tooltipHeader ?? item.label;
+                    final detail =
+                        item.tooltipDetail ??
+                        formatCompactChartValue(item.value);
+                    return LineTooltipItem(
+                      '$header\n',
+                      TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w500,
+                        color: tokens.mutedForeground,
                       ),
-                    ),
-                  ],
-                );
-              }).toList(growable: false);
+                      children: <TextSpan>[
+                        TextSpan(
+                          text: detail,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontFamily: 'monospace',
+                            fontWeight: FontWeight.w700,
+                            color: tokens.foreground,
+                          ),
+                        ),
+                      ],
+                    );
+                  })
+                  .toList(growable: false);
             },
           ),
         ),

@@ -160,8 +160,7 @@ abstract final class NativeToolMapper {
           if (d.workspaceName.trim().isNotEmpty) d.workspaceName.trim(),
           if (repos.isNotEmpty) repos.take(3).join('、'),
           if (d.branchSummary.trim().isNotEmpty) d.branchSummary.trim(),
-          if (repos.isEmpty && d.totalItemCount > 0)
-            '共 ${d.totalItemCount} 项',
+          if (repos.isEmpty && d.totalItemCount > 0) '共 ${d.totalItemCount} 项',
         ];
         return GenericNativeToolCard(
           toolCallId: resolvedToolCallId,
@@ -218,7 +217,10 @@ abstract final class NativeToolMapper {
         final summaryParts = <String>[
           if (d.proposedName.trim().isNotEmpty) '「${d.proposedName.trim()}」',
           if (d.tagNames.isNotEmpty)
-            d.tagNames.map((t) => t.trim()).where((t) => t.isNotEmpty).join('、'),
+            d.tagNames
+                .map((t) => t.trim())
+                .where((t) => t.isNotEmpty)
+                .join('、'),
           if (d.worktreeAction.trim().isNotEmpty)
             _formatWorktreeAction(d.worktreeAction),
         ];
@@ -249,7 +251,9 @@ abstract final class NativeToolMapper {
           phase: phase,
           synthetic: meta.synthetic,
           title: '调用插件能力',
-          summary: toolLabel.isNotEmpty ? '$pluginName · $toolLabel' : pluginName,
+          summary: toolLabel.isNotEmpty
+              ? '$pluginName · $toolLabel'
+              : pluginName,
           badgeLabel: pluginName,
           requiresApproval: d.requiresApproval,
         );
@@ -391,8 +395,7 @@ abstract final class NativeToolMapper {
             card.handoverToUser ||
             card.action == 'spawn' ||
             card.action == 'create_session',
-      ComputerNativeToolCard() =>
-        card.phase == NativeToolPhase.waitingApproval,
+      ComputerNativeToolCard() => card.phase == NativeToolPhase.waitingApproval,
       GenericNativeToolCard() =>
         card.phase == NativeToolPhase.waitingHuman ||
             card.phase == NativeToolPhase.waitingApproval,
@@ -408,7 +411,9 @@ abstract final class NativeToolMapper {
       ComputerNativeToolCard() => _formatComputerTraceStep(card),
       SubsessionNativeToolCard() => _formatSubsessionTraceStep(card),
       GenericNativeToolCard() =>
-        card.summary.isNotEmpty ? '${card.title} · ${card.summary}' : card.title,
+        card.summary.isNotEmpty
+            ? '${card.title} · ${card.summary}'
+            : card.title,
     };
   }
 
@@ -557,7 +562,9 @@ abstract final class NativeToolMapper {
       CommentNativeToolCard() => _formatCommentTraceStep(card),
       SubsessionNativeToolCard() => _formatSubsessionApprovalPreview(card),
       GenericNativeToolCard() =>
-        card.summary.isNotEmpty ? '${card.title} · ${card.summary}' : card.title,
+        card.summary.isNotEmpty
+            ? '${card.title} · ${card.summary}'
+            : card.title,
     };
 
     return (
@@ -954,9 +961,7 @@ String _formatArtifactTraceStep(ArtifactNativeToolCard card) {
     NativeToolArtifactAction.versions => '查看产物$quoted版本记录',
     NativeToolArtifactAction.listTypes => '查看支持的产物类型',
     NativeToolArtifactAction.readType =>
-      card.typeName.isNotEmpty
-          ? '查看产物类型「${card.typeName}」说明'
-          : '查看产物类型说明',
+      card.typeName.isNotEmpty ? '查看产物类型「${card.typeName}」说明' : '查看产物类型说明',
     NativeToolArtifactAction.create => '创建产物$quoted',
     NativeToolArtifactAction.update => '更新产物$quoted',
     NativeToolArtifactAction.import => '导入产物$quoted',
@@ -1015,9 +1020,7 @@ String _formatSubsessionTraceStep(SubsessionNativeToolCard card) {
 }
 
 String _formatBrowserApprovalPreview(BrowserNativeToolCard card) {
-  final host = card.displayHost.isNotEmpty
-      ? card.displayHost
-      : card.urlSummary;
+  final host = card.displayHost.isNotEmpty ? card.displayHost : card.urlSummary;
   final prefix = switch (card.action) {
     NativeToolBrowserAction.evaluate => '执行页面脚本',
     NativeToolBrowserAction.cdpCommand => '执行高级页面调试',
@@ -1126,7 +1129,14 @@ String _formatActCategory(String category) {
 
 String _sanitizeActCategory(String raw) {
   final normalized = raw.trim().toLowerCase();
-  const allowed = <String>{'press', 'set_value', 'click', 'type', 'key', 'scroll'};
+  const allowed = <String>{
+    'press',
+    'set_value',
+    'click',
+    'type',
+    'key',
+    'scroll',
+  };
   return allowed.contains(normalized) ? normalized : '';
 }
 

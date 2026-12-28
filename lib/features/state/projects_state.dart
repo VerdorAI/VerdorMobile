@@ -49,7 +49,10 @@ class MobileProjectsState {
   }
 }
 
-/// 项目页面状态控制器。
+/// 项目页面状态控制器（Riverpod `Notifier`）。
+///
+/// 监听活跃设备切换与重连完成事件自动清空旧机数据并重拉，通过单调请求代次屏蔽
+/// 慢回包覆盖新机状态，并支持卡片展开时按需懒加载规则文件与 Worktree 数量。
 class MobileProjectsNotifier extends Notifier<MobileProjectsState> {
   int _loadGen = 0;
   String _boundDeviceId = '';
@@ -121,7 +124,8 @@ class MobileProjectsNotifier extends Notifier<MobileProjectsState> {
       final mapped = repos
           .map((r) {
             final gm = r.hasGitMeta() ? r.gitMeta : null;
-            final slug = (gm != null &&
+            final slug =
+                (gm != null &&
                     gm.remoteOwner.isNotEmpty &&
                     gm.remoteRepo.isNotEmpty)
                 ? '${gm.remoteOwner}/${gm.remoteRepo}'
@@ -159,10 +163,7 @@ class MobileProjectsNotifier extends Notifier<MobileProjectsState> {
       if (ref.mounted &&
           myGen == _loadGen &&
           ref.read(mobileWorkspaceProvider).activeDeviceId == targetDeviceId) {
-        state = state.copyWith(
-          loading: false,
-          errorMessage: '读取项目库失败：$e',
-        );
+        state = state.copyWith(loading: false, errorMessage: '读取项目库失败：$e');
       }
     }
   }
@@ -188,6 +189,10 @@ class MobileProjectsNotifier extends Notifier<MobileProjectsState> {
     }
   }
 
+  // ==============================
+  // 私有单卡详情懒加载辅助
+  // ==============================
+
   Future<void> _ensureDetailsLoaded(
     ProjectDetailModel target, {
     required int expectedGen,
@@ -209,7 +214,9 @@ class MobileProjectsNotifier extends Notifier<MobileProjectsState> {
 
     try {
       final inspected = await nodeRepo.inspectRegisteredRepo(target.repoId);
-      ruleFiles = inspected.ruleFiles.map((f) => f.name).toList(growable: false);
+      ruleFiles = inspected.ruleFiles
+          .map((f) => f.name)
+          .toList(growable: false);
       skillNames = inspected.projectSkills.toList(growable: false);
     } catch (_) {}
 

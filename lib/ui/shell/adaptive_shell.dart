@@ -1,8 +1,8 @@
 /// 三端平台原生壳层辅助组件（`AdaptiveShellStyle` 与 `AdaptiveSwitch`）。
 ///
-/// 依据 `design/0018` 与 `spec/0013`：
+/// 依据 `design/0018`、`design/0083` 与 `spec/0013`：
 /// - 旧底部 3-Tab（`AdaptiveTabDock` / `MobileRootTab`）已按桌面同构重设计方案彻底退役，
-///   全端统一进入两段式直觉拓扑与 [TriPaneGestureShell] 三栏手势空间；
+///   全端统一进入两段式直觉拓扑与 `TriPaneGestureShell` 三栏手势空间；
 /// - 本库仅保留平台壳层样式判定与自适应开关（iOS 使用 `CupertinoSwitch`，
 ///   HarmonyOS / Android 使用纯 `widgets.dart` 双配色胶囊开关），确保 `cupertino_ui`
 ///   隔离于 `lib/ui/shell/` 内不外泄至业务层。
@@ -36,7 +36,7 @@ AdaptiveShellStyle resolveDefaultShellStyle() {
   };
 }
 
-/// 平台自适应原生开关（iOS 使用 `CupertinoSwitch`，HarmonyOS / Android 使用纸墨胶囊开关）。
+/// 平台自适应原生开关（iOS 使用 `CupertinoSwitch`，HarmonyOS / Android 使用双配色胶囊开关）。
 class AdaptiveSwitch extends StatelessWidget {
   /// 构造平台自适应开关。
   const AdaptiveSwitch({
@@ -76,9 +76,9 @@ class AdaptiveSwitch extends StatelessWidget {
   }
 }
 
-// ============================================================================
+// ==============================
 // 私有实现：纯 widgets.dart 双配色胶囊开关
-// ============================================================================
+// ==============================
 
 class _CapsuleNativeToggle extends StatelessWidget {
   const _CapsuleNativeToggle({
@@ -87,9 +87,9 @@ class _CapsuleNativeToggle extends StatelessWidget {
     required this.onChanged,
   });
 
-  final PaperInkTokens tokens;
-  final bool value;
-  final ValueChanged<bool> onChanged;
+  final PaperInkTokens tokens; // 当前双配色四态主题令牌。
+  final bool value; // 当前开关选中状态。
+  final ValueChanged<bool> onChanged; // 点击切换后的状态回调。
 
   @override
   Widget build(BuildContext context) {

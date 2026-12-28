@@ -322,7 +322,8 @@ class _SduiNodeTreeRendererState extends State<SduiNodeTreeRenderer> {
     final t = widget.tokens;
     switch (node.kind) {
       case 'sprite_sheet':
-        final spec = node.spriteSheet ?? SduiSpriteSheetSpec.fromJson(node.props);
+        final spec =
+            node.spriteSheet ?? SduiSpriteSheetSpec.fromJson(node.props);
         return Align(
           alignment: Alignment.centerLeft,
           child: SduiSpriteSheetRenderer(
@@ -402,9 +403,7 @@ class _SduiNodeTreeRendererState extends State<SduiNodeTreeRenderer> {
                   ? t.primary
                   : (isDestructive ? t.destructiveSoft : t.secondary),
               borderRadius: BorderRadius.circular(MobileRadii.ctrl),
-              border: Border.all(
-                color: isPrimary ? t.primary : t.border,
-              ),
+              border: Border.all(color: isPrimary ? t.primary : t.border),
             ),
             child: Text(
               title,
@@ -533,7 +532,8 @@ class _SduiNodeTreeRendererState extends State<SduiNodeTreeRenderer> {
                   cursorColor: t.primary,
                   backgroundCursorColor: t.border,
                   selectionColor: t.emphasisSoft,
-                  onChanged: (val) => widget.onInputChanged?.call(fieldKey, val),
+                  onChanged: (val) =>
+                      widget.onInputChanged?.call(fieldKey, val),
                 ),
               ],
             ),

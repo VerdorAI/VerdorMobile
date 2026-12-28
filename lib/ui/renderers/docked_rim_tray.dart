@@ -23,7 +23,10 @@ enum DockedRimMode {
   plan,
 }
 
-/// 输入舱顶沿融合式托盘组件。
+/// 输入舱顶沿融合式托盘组件（纯 `widgets.dart`，零反向依赖）。
+///
+/// 内部维护审批/计划模式切换与计划清单折叠状态，在 `didUpdateWidget` 中响应新增待审批卡
+/// 或计划步骤更新并自动收敛展示模式；适用于嵌入输入舱正上方（要求父级提供有限宽度约束）。
 class DockedRimTray extends StatefulWidget {
   /// 构造顶沿融合托盘。
   const DockedRimTray({
@@ -144,13 +147,13 @@ class _PlanSummary {
     );
   }
 
-  final int doneCount;
-  final int effectiveTotal;
-  final int inProgressCount;
-  final bool allDone;
-  final bool allSkipped;
-  final bool hasFailed;
-  final String collapsedSummary;
+  final int doneCount; // 已完成步骤数量。
+  final int effectiveTotal; // 剔除已跳过步骤后的有效总步数。
+  final int inProgressCount; // 当前处于进行中的步骤数量。
+  final bool allDone; // 是否所有有效步骤均已完成且无失败项。
+  final bool allSkipped; // 是否所有步骤均被跳过（防止误判为全部完成）。
+  final bool hasFailed; // 是否存在至少一项失败步骤。
+  final String collapsedSummary; // 收起态单行摘要文案。
 
   String get switchChipLabel =>
       allSkipped ? '计划 已跳过' : '计划 $doneCount/$effectiveTotal';
@@ -286,7 +289,9 @@ class _DockedRimTrayState extends State<DockedRimTray> {
             _buildSwitchChip(
               t,
               label: summary.switchChipLabel,
-              tone: summary.hasFailed ? _ChipTone.destructive : _ChipTone.neutral,
+              tone: summary.hasFailed
+                  ? _ChipTone.destructive
+                  : _ChipTone.neutral,
               onTap: () => setState(() {
                 _mode = DockedRimMode.plan;
                 _planExpanded = true;
@@ -304,10 +309,7 @@ class _DockedRimTrayState extends State<DockedRimTray> {
             Container(
               width: 7,
               height: 7,
-              decoration: BoxDecoration(
-                color: t.amber,
-                shape: BoxShape.circle,
-              ),
+              decoration: BoxDecoration(color: t.amber, shape: BoxShape.circle),
             ),
             const SizedBox(width: 6),
             Expanded(
@@ -650,10 +652,7 @@ class _DockedRimTrayState extends State<DockedRimTray> {
                     blockedHint,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 10.5,
-                      color: t.mutedForeground,
-                    ),
+                    style: TextStyle(fontSize: 10.5, color: t.mutedForeground),
                   ),
                 ],
               ],
@@ -720,11 +719,7 @@ class _DockedRimTrayState extends State<DockedRimTray> {
         color: t.destructiveSoft,
         shape: BoxShape.circle,
       ),
-      child: VerdorIcon(
-        VerdorIconKind.close,
-        size: 9.5,
-        color: t.destructive,
-      ),
+      child: VerdorIcon(VerdorIconKind.close, size: 9.5, color: t.destructive),
     );
   }
 

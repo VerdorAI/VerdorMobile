@@ -1,6 +1,6 @@
 /// 跨端权限审批领域模型与 `First-Decision-Wins` 收敛状态机（纯 Dart）。
 ///
-/// 依据 `design/0018` 与 `DESIGN_PHILOSOPHY.md`：同一审批请求可能同时展示在
+/// 依据 `design/0018`、`design/0093` 与 `DESIGN_PHILOSOPHY.md`：同一审批请求可能同时展示在
 /// 电脑端与手机端；任意一端率先裁决后，其余终端收到同步事件时须自动撤卡并展示回执。
 library;
 
@@ -106,17 +106,19 @@ class ApprovalCoordinator {
     required String approvalId,
     required bool allow,
   }) {
-    return list.map((item) {
-      if (item.approvalId != approvalId ||
-          item.state != ApprovalDecisionState.pending) {
-        return item;
-      }
-      return item.copyWith(
-        state: allow
-            ? ApprovalDecisionState.allowed
-            : ApprovalDecisionState.denied,
-      );
-    }).toList(growable: false);
+    return list
+        .map((item) {
+          if (item.approvalId != approvalId ||
+              item.state != ApprovalDecisionState.pending) {
+            return item;
+          }
+          return item.copyWith(
+            state: allow
+                ? ApprovalDecisionState.allowed
+                : ApprovalDecisionState.denied,
+          );
+        })
+        .toList(growable: false);
   }
 
   /// 应用来自其他终端的同步裁决通知，自动收敛仍待决的本地审批卡。
@@ -125,19 +127,21 @@ class ApprovalCoordinator {
     required String approvalId,
     required String resolvedByDevice,
   }) {
-    return list.map((item) {
-      if (item.approvalId != approvalId ||
-          item.state != ApprovalDecisionState.pending) {
-        return item;
-      }
-      return item.copyWith(
-        state: ApprovalDecisionState.resolvedElsewhere,
-        resolvedByDevice: resolvedByDevice,
-      );
-    }).toList(growable: false);
+    return list
+        .map((item) {
+          if (item.approvalId != approvalId ||
+              item.state != ApprovalDecisionState.pending) {
+            return item;
+          }
+          return item.copyWith(
+            state: ApprovalDecisionState.resolvedElsewhere,
+            resolvedByDevice: resolvedByDevice,
+          );
+        })
+        .toList(growable: false);
   }
 
-  /// 统计当前仍待用户拍板的审批条数（用于首页「待办」Tab 角标）。
+  /// 统计当前仍待用户拍板的审批条数（用于落地页「跨机需处理」与侧栏/顶栏提醒微点）。
   static int countPending(List<PendingApproval> list) {
     return list.where((e) => e.state == ApprovalDecisionState.pending).length;
   }

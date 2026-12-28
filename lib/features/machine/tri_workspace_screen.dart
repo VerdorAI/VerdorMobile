@@ -18,7 +18,11 @@ import 'package:verdor_mobile/features/workspace_state.dart';
 import 'package:verdor_mobile/ui/shell/tri_pane_gesture_shell.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
-/// 进机三栏水平手势宿主视图。
+/// 进机三栏水平手势宿主视图（`/machine/:deviceId`）。
+///
+/// 必须挂载在祖先 [ProviderScope] 下；内部维护三栏停靠位置 [TriPanePosition] 与
+/// 欢迎舞台/沉浸对话切换态，并在 `initState` 与 `didUpdateWidget` 的帧后回调中
+/// 自动连接目标设备或跳转指定会话。
 class TriWorkspaceScreen extends ConsumerStatefulWidget {
   /// 构造进机三栏工作区页面。
   const TriWorkspaceScreen({
@@ -60,6 +64,10 @@ class TriWorkspaceScreen extends ConsumerStatefulWidget {
   @override
   ConsumerState<TriWorkspaceScreen> createState() => _TriWorkspaceScreenState();
 }
+
+// ==============================
+// 私有三栏联动与目标设备自动建连状态
+// ==============================
 
 class _TriWorkspaceScreenState extends ConsumerState<TriWorkspaceScreen> {
   late TriPanePosition _position;

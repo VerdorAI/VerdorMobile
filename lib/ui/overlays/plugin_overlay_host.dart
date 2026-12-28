@@ -1,6 +1,6 @@
 /// 移动端前景安全区插件悬浮表面槽位（纯 `package:flutter/widgets.dart`，零反向依赖）。
 ///
-/// 依据 `design/0091`、`plan/0095`、`spec/0013`、`spec/0019` 与 `spec/0020`：
+/// 依据 `design/0091`、`spec/0013`、`spec/0019` 与 `spec/0020`：
 /// - 完整消费 `MediaQuery.paddingOf(context)` 与软键盘 `MediaQuery.viewInsetsOf(context).bottom`，
 ///   并主动避让底部 `DockedRimTray` 与输入舱高度，绝不遮挡核心交互区；
 /// - 支持拖拽期间横向位移 `|dx| >= 4dp` 实时切换序列帧轨道、松手吸附左右屏边；
@@ -58,6 +58,10 @@ class PluginOverlayEntry {
 }
 
 /// 前景安全区可拖拽贴边弹簧悬浮槽位组件。
+///
+/// 须挂载于全屏 [Stack] 内且祖先树存在 [MediaQuery] 与 [Overlay]。内部托管拖拽位移、
+/// 贴边吸附动画控制器与长按多插件轮换菜单，在 `dispose` 时回收全部动画与定时器，
+/// 并在应用切入后台时向内部 [SduiSpriteSheetRenderer] 透传暂停信号以实现零耗电停表。
 class PluginOverlayHost extends StatefulWidget {
   /// 构造前景安全区插件悬浮表面宿主。
   const PluginOverlayHost({
@@ -263,9 +267,7 @@ class PluginOverlayHostState extends State<PluginOverlayHost>
                         border: Border.all(color: t.background, width: 1.5),
                       ),
                       child: Text(
-                        summary.badgeCount > 0
-                            ? '${summary.badgeCount}'
-                            : '',
+                        summary.badgeCount > 0 ? '${summary.badgeCount}' : '',
                         style: TextStyle(
                           fontSize: 9.5,
                           fontWeight: FontWeight.w700,
@@ -404,10 +406,7 @@ class PluginOverlayHostState extends State<PluginOverlayHost>
       return;
     }
 
-    _snapAnimation = Tween<Offset>(
-      begin: current,
-      end: target,
-    ).animate(
+    _snapAnimation = Tween<Offset>(begin: current, end: target).animate(
       CurvedAnimation(parent: _snapController, curve: Curves.easeOutCubic),
     );
     _snapController.forward(from: 0);
@@ -451,10 +450,7 @@ class PluginOverlayHostState extends State<PluginOverlayHost>
     }
   }
 
-  Widget _buildCompactBadgeContent(
-    PaperInkTokens t,
-    PluginOverlayEntry entry,
-  ) {
+  Widget _buildCompactBadgeContent(PaperInkTokens t, PluginOverlayEntry entry) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: <Widget>[

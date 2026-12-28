@@ -167,11 +167,11 @@ class _PillButton extends StatelessWidget {
     this.bold = false,
   });
 
-  final String label;
-  final Color background;
-  final Color foreground;
-  final VoidCallback onTap;
-  final bool bold;
+  final String label; // 按钮文案。
+  final Color background; // 胶囊背景填充色。
+  final Color foreground; // 按钮文字前景色。
+  final VoidCallback onTap; // 点击触发回调。
+  final bool bold; // 是否加粗用于主操作强调。
 
   @override
   Widget build(BuildContext context) {

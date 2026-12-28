@@ -108,9 +108,7 @@ class VerdorMagicLinkParser {
 
     final uri = Uri.tryParse(trimmed);
     if (uri == null || uri.scheme.toLowerCase() != 'verdor') {
-      return const InvalidMagicLink(
-        reason: '仅支持幽篁官方 verdor:// 链接或配对地址。',
-      );
+      return const InvalidMagicLink(reason: '仅支持幽篁官方 verdor:// 链接或配对地址。');
     }
 
     final host = uri.host.toLowerCase();
@@ -137,10 +135,12 @@ class VerdorMagicLinkParser {
       return HubLoginMagicLink(hubUrl: hubUri.origin);
     }
 
-    if (host == 'connect' || (host == 'direct' && (path == '/pair' || path.isEmpty))) {
+    if (host == 'connect' ||
+        (host == 'direct' && (path == '/pair' || path.isEmpty))) {
       if (host == 'connect') {
-        final mode =
-            (uri.queryParameters['mode'] ?? 'direct').trim().toLowerCase();
+        final mode = (uri.queryParameters['mode'] ?? 'direct')
+            .trim()
+            .toLowerCase();
         if (mode != 'direct') {
           return const InvalidMagicLink(reason: '暂仅支持直连模式配对链接。');
         }
@@ -155,7 +155,9 @@ class VerdorMagicLinkParser {
       }
       final endpoint = (uri.queryParameters['endpoint'] ?? firstAddr).trim();
       final fingerprint =
-          (uri.queryParameters['fingerprint'] ?? uri.queryParameters['fp'] ?? '')
+          (uri.queryParameters['fingerprint'] ??
+                  uri.queryParameters['fp'] ??
+                  '')
               .trim();
       final label =
           (uri.queryParameters['label'] ?? uri.queryParameters['name'] ?? '')
@@ -182,14 +184,19 @@ class VerdorMagicLinkParser {
     return const InvalidMagicLink(reason: '暂不支持该类型的幽篁链接。');
   }
 
-  /// 从直连魔术链查询参数或 URI Fragment 中提取敏感访问令牌 / 一次性配对码。
+  // ==============================
+  // 私有直连凭据提取辅助
+  // ==============================
+
+  // 从直连魔术链查询参数或 URI Fragment 中提取敏感访问令牌 / 一次性配对码。
   static String _extractDirectCredential(Uri uri) {
-    final fromQuery = (uri.queryParameters['token'] ??
-            uri.queryParameters['pair_code'] ??
-            uri.queryParameters['pairCode'] ??
-            uri.queryParameters['code'] ??
-            '')
-        .trim();
+    final fromQuery =
+        (uri.queryParameters['token'] ??
+                uri.queryParameters['pair_code'] ??
+                uri.queryParameters['pairCode'] ??
+                uri.queryParameters['code'] ??
+                '')
+            .trim();
     if (fromQuery.isNotEmpty) {
       return fromQuery;
     }
@@ -200,12 +207,13 @@ class VerdorMagicLinkParser {
     if (frag.contains('=')) {
       try {
         final fragParams = Uri.splitQueryString(frag);
-        final parsed = (fragParams['token'] ??
-                fragParams['pair_code'] ??
-                fragParams['pairCode'] ??
-                fragParams['code'] ??
-                '')
-            .trim();
+        final parsed =
+            (fragParams['token'] ??
+                    fragParams['pair_code'] ??
+                    fragParams['pairCode'] ??
+                    fragParams['code'] ??
+                    '')
+                .trim();
         if (parsed.isNotEmpty) {
           return parsed;
         }

@@ -2,7 +2,7 @@
 ///
 /// 依据 `design/0018`、`design/0083` 与 `spec/0013`：
 /// - 仅导入 `package:xterm/core.dart`（严禁引入 `xterm/ui.dart` 规避 `TargetPlatform.ohos` 穷举崩溃）；
-/// - 通过 `didUpdateWidget` 增量写入原始 UTF-8 [chunks]（保护 ANSI 转义序列与 `\r` 进度条，不按行切碎）；
+/// - 通过 `didUpdateWidget` 增量写入原始 UTF-8 [TerminalLogRenderer.chunks]（保护 ANSI 转义序列与 `\r` 进度条，不按行切碎）；
 /// - 终端视口内部按当前配色的暗态令牌（`qinqiDark` / `moonDark`）统一着色，内置移动端快捷按键条与命令输入行。
 library;
 
@@ -10,7 +10,12 @@ import 'package:flutter/widgets.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 import 'package:xterm/core.dart';
 
-/// 嵌入式纯 Dart 持久流式终端组件。
+/// 嵌入式纯 Dart 持久流式终端组件（基于 `package:xterm/core.dart` 零 `xterm/ui.dart` 依赖）。
+///
+/// 内部在 `initState` 初始化持久 [Terminal] 状态机与命令输入控制器，在 `didUpdateWidget`
+/// 中仅增量消费新增的 [chunks] 或 [initialLines]（不销毁重绘已有缓冲区），
+/// 并在 `dispose` 时统一释放内部 [TextEditingController] 与 [FocusNode]；
+/// 跨 iOS / Android / HarmonyOS NEXT 三端 100% 一致渲染。
 class TerminalLogRenderer extends StatefulWidget {
   /// 构造持久流式终端渲染器。
   const TerminalLogRenderer({
@@ -80,7 +85,8 @@ class _TerminalLogRendererState extends State<TerminalLogRenderer> {
   void didUpdateWidget(covariant TerminalLogRenderer oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.chunks.length < _consumedChunkCount ||
-        (widget.chunks.isEmpty && widget.initialLines.length < _consumedLineCount)) {
+        (widget.chunks.isEmpty &&
+            widget.initialLines.length < _consumedLineCount)) {
       _initTerminal();
       return;
     }

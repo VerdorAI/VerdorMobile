@@ -189,7 +189,9 @@ class HubRelayClient {
   }
 
   /// 列举当前账号名下已登记的远端 Daemon 节点列表。
-  Future<List<hubv1.NodeInfo>> listMyNodes({required String accessToken}) async {
+  Future<List<hubv1.NodeInfo>> listMyNodes({
+    required String accessToken,
+  }) async {
     final resp = await _callWithConnectFallback<hubv1.ListMyNodesResponse>(
       rpcCall: () => _directory.listMyNodes(
         hubv1.ListMyNodesRequest(),
@@ -202,21 +204,24 @@ class HubRelayClient {
       fromConnectJson: (m) {
         final rawNodes = m['nodes'] as List<dynamic>? ?? const <dynamic>[];
         return hubv1.ListMyNodesResponse(
-          nodes: rawNodes.whereType<Map<String, dynamic>>().map((n) {
-            final pubB64 = n['daemonStaticPubkey'] as String? ?? '';
-            return hubv1.NodeInfo(
-              daemonId: n['daemonId'] as String? ?? '',
-              hostname: n['hostname'] as String? ?? '',
-              osArch: n['osArch'] as String? ?? '',
-              daemonStaticPubkey: pubB64.isEmpty
-                  ? const <int>[]
-                  : base64Decode(pubB64),
-              pubkeyFingerprint: n['pubkeyFingerprint'] as String? ?? '',
-              online: n['online'] as bool? ?? false,
-              lastSeenUnixMs: _parseInt64(n['lastSeenUnixMs']),
-              relayTokenId: n['relayTokenId'] as String? ?? '',
-            );
-          }).toList(growable: false),
+          nodes: rawNodes
+              .whereType<Map<String, dynamic>>()
+              .map((n) {
+                final pubB64 = n['daemonStaticPubkey'] as String? ?? '';
+                return hubv1.NodeInfo(
+                  daemonId: n['daemonId'] as String? ?? '',
+                  hostname: n['hostname'] as String? ?? '',
+                  osArch: n['osArch'] as String? ?? '',
+                  daemonStaticPubkey: pubB64.isEmpty
+                      ? const <int>[]
+                      : base64Decode(pubB64),
+                  pubkeyFingerprint: n['pubkeyFingerprint'] as String? ?? '',
+                  online: n['online'] as bool? ?? false,
+                  lastSeenUnixMs: _parseInt64(n['lastSeenUnixMs']),
+                  relayTokenId: n['relayTokenId'] as String? ?? '',
+                );
+              })
+              .toList(growable: false),
         );
       },
     );
@@ -265,9 +270,9 @@ class HubRelayClient {
     }
   }
 
-  // ==========================================================================
+  // ==============================
   // 私有并发回退、Keep-Alive 连接复用与错误映射
-  // ==========================================================================
+  // ==============================
 
   CallOptions _rpcCallOptions({String? accessToken}) {
     final timeout = httpFallbackBaseUri != null
@@ -471,10 +476,7 @@ class HubRelayClient {
       req.headers.set(HttpHeaders.contentTypeHeader, 'application/json');
       req.headers.set('Connect-Protocol-Version', '1');
       if (accessToken != null && accessToken.isNotEmpty) {
-        req.headers.set(
-          HttpHeaders.authorizationHeader,
-          'Bearer $accessToken',
-        );
+        req.headers.set(HttpHeaders.authorizationHeader, 'Bearer $accessToken');
       }
       req.write(jsonEncode(requestBody));
 

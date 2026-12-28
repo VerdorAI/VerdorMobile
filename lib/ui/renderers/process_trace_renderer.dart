@@ -140,9 +140,7 @@ class _ProcessTraceRendererState extends State<ProcessTraceRenderer> {
             margin: const EdgeInsets.only(left: 3, top: 4, bottom: 4),
             padding: const EdgeInsets.only(left: 12, top: 2, bottom: 2),
             decoration: BoxDecoration(
-              border: Border(
-                left: BorderSide(color: t.border, width: 1.8),
-              ),
+              border: Border(left: BorderSide(color: t.border, width: 1.8)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

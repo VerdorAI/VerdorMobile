@@ -107,11 +107,7 @@ class DeviceQuickPickerSheet extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              VerdorIcon(
-                VerdorIconKind.laptop,
-                size: 16,
-                color: t.emphasis,
-              ),
+              VerdorIcon(VerdorIconKind.laptop, size: 16, color: t.emphasis),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -247,20 +243,13 @@ class DeviceQuickPickerSheet extends StatelessWidget {
                     Text(
                       '$routeLabel · $statusText$latencyText$projectText',
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: t.mutedForeground,
-                      ),
+                      style: TextStyle(fontSize: 12, color: t.mutedForeground),
                     ),
                   ],
                 ),
               ),
               if (active)
-                VerdorIcon(
-                  VerdorIconKind.check,
-                  size: 16,
-                  color: t.emphasis,
-                ),
+                VerdorIcon(VerdorIconKind.check, size: 16, color: t.emphasis),
             ],
           ),
         ),
@@ -344,11 +333,7 @@ class TofuMismatchBlockView extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             '「$deviceName」本次返回的安全指纹与之前记录不一致，已自动拦截连接。若非您在电脑端重装或重置了服务，请立即保持拦截。',
-            style: TextStyle(
-              fontSize: 13.5,
-              height: 1.55,
-              color: t.foreground,
-            ),
+            style: TextStyle(fontSize: 13.5, height: 1.55, color: t.foreground),
           ),
           const SizedBox(height: 14),
           _FingerprintBox(
@@ -594,7 +579,8 @@ class _ScanOrConnectPopoverState extends ConsumerState<ScanOrConnectPopover> {
                     t,
                     label: '扫码或链接',
                     selected: _tab == _ConnectTabMode.qrAndLink,
-                    onTap: () => setState(() => _tab = _ConnectTabMode.qrAndLink),
+                    onTap: () =>
+                        setState(() => _tab = _ConnectTabMode.qrAndLink),
                   ),
                 ),
                 Expanded(
@@ -636,11 +622,7 @@ class _ScanOrConnectPopoverState extends ConsumerState<ScanOrConnectPopover> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                  VerdorIcon(
-                    VerdorIconKind.globe,
-                    size: 14,
-                    color: t.emphasis,
-                  ),
+                  VerdorIcon(VerdorIconKind.globe, size: 14, color: t.emphasis),
                   const SizedBox(width: 6),
                   Text(
                     '或登录幽篁中继账号，自动发现名下电脑',
@@ -741,11 +723,7 @@ class _ScanOrConnectPopoverState extends ConsumerState<ScanOrConnectPopover> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  VerdorIcon(
-                    VerdorIconKind.copy,
-                    size: 13,
-                    color: t.emphasis,
-                  ),
+                  VerdorIcon(VerdorIconKind.copy, size: 13, color: t.emphasis),
                   const SizedBox(width: 4),
                   Text(
                     '从剪贴板粘贴',
@@ -889,11 +867,7 @@ class _PairDeviceSheetState extends State<PairDeviceSheet> {
           if (!widget.embedded) ...<Widget>[
             Row(
               children: <Widget>[
-                VerdorIcon(
-                  VerdorIconKind.server,
-                  size: 16,
-                  color: t.emphasis,
-                ),
+                VerdorIcon(VerdorIconKind.server, size: 16, color: t.emphasis),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -1010,11 +984,11 @@ class _PaperInkInputRow extends StatefulWidget {
     this.obscureText = false,
   });
 
-  final PaperInkTokens tokens;
-  final String? label;
-  final String placeholder;
-  final TextEditingController controller;
-  final bool obscureText;
+  final PaperInkTokens tokens; // 当前双配色四态主题令牌。
+  final String? label; // 可选字段顶标文案。
+  final String placeholder; // 输入框空态占位提示语。
+  final TextEditingController controller; // 外层传入的文本编辑控制器。
+  final bool obscureText; // 是否掩码隐藏敏感令牌输入。
 
   @override
   State<_PaperInkInputRow> createState() => _PaperInkInputRowState();
@@ -1109,10 +1083,10 @@ class _FingerprintBox extends StatelessWidget {
     this.highlightDanger = false,
   });
 
-  final PaperInkTokens tokens;
-  final String title;
-  final String value;
-  final bool highlightDanger;
+  final PaperInkTokens tokens; // 当前双配色四态主题令牌。
+  final String title; // 指纹对比框标题（原钉扎指纹 / 本次收到指纹）。
+  final String value; // 分组十六进制指纹展示字符串。
+  final bool highlightDanger; // 是否启用告警红强调边框与背景。
 
   @override
   Widget build(BuildContext context) {

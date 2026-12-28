@@ -1,6 +1,6 @@
 /// 基于统一 `ClientChannel` 的插件服务 gRPC 仓储与沙盒分片缓存实现。
 ///
-/// 依据 `design/0091`、`plan/0095`、`spec/0005` 与 `spec/0019`：
+/// 依据 `design/0091`、`spec/0005` 与 `spec/0019`：
 /// - 复用统一 [grpc_api.ClientChannel]，透明穿透直连 TLS 与 `VerdorHub` 零知识 E2EE 隧道；
 /// - 封装 `PluginService.{ListPlugins,GetPluginView,InvokePluginAction,ReadPluginAssetChunk,ReportPluginWindowState}`；
 /// - `readPluginAssetChunk` 按单片 `<= 1 MiB` 流式拼装上限 `64 MiB` 的插件静态资产，
@@ -509,9 +509,7 @@ class GrpcPluginRepository implements PluginRepository {
       subtitle: doc.subtitle,
       state: stateMap,
       root: doc.hasRoot() ? mapViewNode(doc.root) : null,
-      footerActions: doc.footerActions
-          .map(mapViewNode)
-          .toList(growable: false),
+      footerActions: doc.footerActions.map(mapViewNode).toList(growable: false),
       windowSummary: doc.hasWindowSummary()
           ? mapWindowSummary(doc.windowSummary)
           : null,
@@ -630,7 +628,9 @@ class GrpcPluginRepository implements PluginRepository {
       if (await FileSystemEntity.isLink(target.path)) {
         return null;
       }
-      final tmp = File('${target.path}.tmp.${DateTime.now().microsecondsSinceEpoch}');
+      final tmp = File(
+        '${target.path}.tmp.${DateTime.now().microsecondsSinceEpoch}',
+      );
       await tmp.writeAsBytes(bytes, flush: true);
       await tmp.rename(target.path);
       return target.path;

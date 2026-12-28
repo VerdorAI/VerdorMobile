@@ -1,6 +1,6 @@
 /// 移动端插件独立窗口与前景悬浮表面 Riverpod 状态控制器。
 ///
-/// 依据 `design/0091`、`plan/0095`、`spec/0005` 与 `spec/0019`：
+/// 依据 `design/0091`、`spec/0005` 与 `spec/0019`：
 /// - 管理多设备已启用的 `ui.window@v1` 插件蓝图、当前激活的前景 `overlay` 与打开的 `panel` 栈；
 /// - 消费来自 `NoticeService` 的 `PluginWindowCommandNotice` 指令并严格按 `(daemonId, pluginId, windowKey)` 隔离；
 /// - 按打开/更新/关闭生命周期调用 `PluginRepository.reportPluginWindowState` 向归属 Daemon 定向回执；
@@ -162,7 +162,8 @@ class PluginWindowsState {
 
   /// 列举指定设备 [daemonId] 下所有已启用、移动端可见且未隐藏的 `overlay` 蓝图。
   List<PluginWindowBlueprintModel> activeOverlaysForDevice(String daemonId) {
-    final plugins = pluginsByDevice[daemonId] ?? const <PluginDescriptorModel>[];
+    final plugins =
+        pluginsByDevice[daemonId] ?? const <PluginDescriptorModel>[];
     final out = <PluginWindowBlueprintModel>[];
     for (final plugin in plugins) {
       if (!plugin.enabled || !plugin.trusted) {
@@ -235,7 +236,12 @@ class PluginWindowsState {
   }
 }
 
-/// 移动端插件独立窗口与悬浮表面主控制器。
+/// 移动端插件独立窗口与悬浮表面主控制器（Riverpod `Notifier`）。
+///
+/// 订阅 [MobileWorkspaceNotifier.pluginWindowCommands] 广播流并监听活跃设备连接状态，
+/// 负责按 `(daemonId, pluginId, windowKey)` 隔离多设备插件窗口、强制执行单插件与全局
+/// 窗口数量上限、后台切换停帧并驱动系统实况/应用内胶囊降级；在 `ref.onDispose` 中自动
+/// 取消指令流订阅。
 class PluginWindowsController extends Notifier<PluginWindowsState> {
   /// 单插件并发独立窗口硬上限（对齐 `design/0091`）。
   static const int maxWindowsPerPlugin = 3;
@@ -319,8 +325,7 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
       final nextHidden = Set<String>.from(state.hiddenOverlayKeys);
       for (final plugin in windowPlugins) {
         for (final bp in plugin.windows) {
-          if (bp.preset == PluginWindowPreset.overlay &&
-              !bp.autoOpenOnEnable) {
+          if (bp.preset == PluginWindowPreset.overlay && !bp.autoOpenOnEnable) {
             nextHidden.add('$daemonId::${bp.pluginId}::${bp.windowKey}');
           }
         }
@@ -688,10 +693,8 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
       if (ref.mounted) {
         _replacePanel(
           panel.instanceKey,
-          (p) => p.copyWith(
-            loading: false,
-            errorMessage: '执行扩展操作失败，请检查网络连接后重试。',
-          ),
+          (p) =>
+              p.copyWith(loading: false, errorMessage: '执行扩展操作失败，请检查网络连接后重试。'),
         );
       }
     }
@@ -940,11 +943,7 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
       }
       _replacePanel(
         panel.instanceKey,
-        (p) => p.copyWith(
-          loading: false,
-          document: doc,
-          clearError: true,
-        ),
+        (p) => p.copyWith(loading: false, document: doc, clearError: true),
       );
       final sprite = doc?.findFirstSpriteSheet();
       if (sprite != null && sprite.assetPath.isNotEmpty) {
@@ -961,10 +960,7 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
       if (ref.mounted) {
         _replacePanel(
           panel.instanceKey,
-          (p) => p.copyWith(
-            loading: false,
-            errorMessage: '加载扩展面板视图失败，请稍后重试。',
-          ),
+          (p) => p.copyWith(loading: false, errorMessage: '加载扩展面板视图失败，请稍后重试。'),
         );
       }
     }
@@ -1008,7 +1004,10 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
     if (!enabled) {
       final existing = state.activePluginLiveTaskId;
       if (existing != null) {
-        await ref.read(mobileRuntimeServicesProvider).liveActivity.end(existing);
+        await ref
+            .read(mobileRuntimeServicesProvider)
+            .liveActivity
+            .end(existing);
       }
       if (ref.mounted) {
         state = state.copyWith(
@@ -1136,6 +1135,7 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
     return null;
   }
 
+  /// 返回指定远端设备 [daemonId] 已同步的插件描述列表（未同步时返回空不可变列表）。
   List<PluginDescriptorModel> pluginsForDevice(String daemonId) {
     return state.pluginsByDevice[daemonId] ?? const <PluginDescriptorModel>[];
   }

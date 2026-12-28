@@ -20,11 +20,7 @@ import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 /// 幽篁中继授权登录视图（支持独立整页与无头浮层复用）。
 class HubLoginView extends ConsumerStatefulWidget {
   /// 构造幽篁中继登录视图。
-  const HubLoginView({
-    super.key,
-    required this.tokens,
-    this.isModal = false,
-  });
+  const HubLoginView({super.key, required this.tokens, this.isModal = false});
 
   /// 当前双配色四态主题令牌（`design/0083`）。
   final PaperInkTokens tokens;
@@ -85,10 +81,7 @@ class _HubLoginViewState extends ConsumerState<HubLoginView> {
 
     final body = _buildContent(context, t, state, notifier);
     if (widget.isModal) {
-      return Padding(
-        padding: const EdgeInsets.all(4),
-        child: body,
-      );
+      return Padding(padding: const EdgeInsets.all(4), child: body);
     }
 
     final topPad = MediaQuery.paddingOf(context).top + 24;
@@ -241,11 +234,7 @@ class _HubLoginViewState extends ConsumerState<HubLoginView> {
             ),
             child: Row(
               children: <Widget>[
-                VerdorIcon(
-                  VerdorIconKind.globe,
-                  size: 15,
-                  color: t.emphasis,
-                ),
+                VerdorIcon(VerdorIconKind.globe, size: 15, color: t.emphasis),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -296,9 +285,9 @@ class _HubLoginViewState extends ConsumerState<HubLoginView> {
           onTap: state.authBusy
               ? null
               : () => notifier.startHubOAuthLogin(
-                    hubUrlInput: _hubUrlCtrl.text,
-                    useLoopbackCallback: _useLoopbackCallback,
-                  ),
+                  hubUrlInput: _hubUrlCtrl.text,
+                  useLoopbackCallback: _useLoopbackCallback,
+                ),
           child: Container(
             width: double.infinity,
             height: 44,
@@ -323,8 +312,9 @@ class _HubLoginViewState extends ConsumerState<HubLoginView> {
           children: <Widget>[
             GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () =>
-                  setState(() => _showPasswordFallback = !_showPasswordFallback),
+              onTap: () => setState(
+                () => _showPasswordFallback = !_showPasswordFallback,
+              ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
@@ -405,10 +395,10 @@ class _HubLoginViewState extends ConsumerState<HubLoginView> {
                   onTap: state.authBusy
                       ? null
                       : () => notifier.loginHubWithPassword(
-                            hubUrlInput: _hubUrlCtrl.text,
-                            username: _usernameCtrl.text,
-                            password: _passwordCtrl.text,
-                          ),
+                          hubUrlInput: _hubUrlCtrl.text,
+                          username: _usernameCtrl.text,
+                          password: _passwordCtrl.text,
+                        ),
                   child: Container(
                     width: double.infinity,
                     height: 40,
@@ -574,8 +564,8 @@ class _HubLoginViewState extends ConsumerState<HubLoginView> {
                   onTap: state.authBusy
                       ? null
                       : () => notifier.completeHubOAuthWithInput(
-                            _manualCallbackCtrl.text,
-                          ),
+                          _manualCallbackCtrl.text,
+                        ),
                   child: Container(
                     height: 40,
                     alignment: Alignment.center,
@@ -637,11 +627,7 @@ class _HubLoginViewState extends ConsumerState<HubLoginView> {
         children: <Widget>[
           Row(
             children: <Widget>[
-              VerdorIcon(
-                VerdorIconKind.shield,
-                size: 16,
-                color: t.emphasis,
-              ),
+              VerdorIcon(VerdorIconKind.shield, size: 16, color: t.emphasis),
               const SizedBox(width: 7),
               Text(
                 '需要两步验证',
@@ -708,11 +694,11 @@ class _LabeledPaperInput extends StatefulWidget {
     this.obscureText = false,
   });
 
-  final PaperInkTokens tokens;
-  final String label;
-  final String placeholder;
-  final TextEditingController controller;
-  final bool obscureText;
+  final PaperInkTokens tokens; // 当前双配色四态主题令牌。
+  final String label; // 输入项上方标签文案。
+  final String placeholder; // 输入框空态占位文案。
+  final TextEditingController controller; // 外层持有并释放的文本控制器。
+  final bool obscureText; // 是否掩码隐藏密码输入。
 
   @override
   State<_LabeledPaperInput> createState() => _LabeledPaperInputState();

@@ -126,7 +126,11 @@ class SettingsPage extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Row(
                   children: <Widget>[
-                    VerdorIcon(VerdorIconKind.plus, size: 16, color: t.emphasis),
+                    VerdorIcon(
+                      VerdorIconKind.plus,
+                      size: 16,
+                      color: t.emphasis,
+                    ),
                     const SizedBox(width: 9),
                     Expanded(
                       child: Column(
@@ -804,12 +808,12 @@ class _FingerprintInspectorBody extends StatefulWidget {
     this.onRemoveDirect,
   });
 
-  final PaperInkTokens tokens;
-  final EndpointProfile device;
-  final String routeLabel;
-  final List<String> groups;
-  final VoidCallback onEnterMachine;
-  final VoidCallback? onRemoveDirect;
+  final PaperInkTokens tokens; // 当前双配色四态主题令牌。
+  final EndpointProfile device; // 待查验指纹的远端设备档案。
+  final String routeLabel; // 连接路线可读文案（直连 / 中继）。
+  final List<String> groups; // 4 位分组后的 SHA-256 指纹片段列表。
+  final VoidCallback onEnterMachine; // 确认后直接进入该设备工作区的回调。
+  final VoidCallback? onRemoveDirect; // 可选移除本地直连主机的回调。
 
   @override
   State<_FingerprintInspectorBody> createState() =>

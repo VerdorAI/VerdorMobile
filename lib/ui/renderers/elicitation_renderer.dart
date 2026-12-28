@@ -82,43 +82,47 @@ class _ElicitationCardRendererState extends State<ElicitationCardRenderer> {
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: widget.options.map((opt) {
-              final active = _selected.contains(opt);
-              return GestureDetector(
-                onTap: () {
-                  setState(() {
-                    _submitted = false;
-                    if (active) {
-                      _selected.remove(opt);
-                    } else {
-                      _selected.add(opt);
-                    }
-                  });
-                },
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 13,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: active ? t.emphasisSoft : t.sidebar,
-                    borderRadius: BorderRadius.circular(MobileRadii.pill),
-                    border: Border.all(
-                      color: active ? t.emphasis : t.border,
-                      width: active ? 1.5 : 1,
+            children: widget.options
+                .map((opt) {
+                  final active = _selected.contains(opt);
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        _submitted = false;
+                        if (active) {
+                          _selected.remove(opt);
+                        } else {
+                          _selected.add(opt);
+                        }
+                      });
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 13,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: active ? t.emphasisSoft : t.sidebar,
+                        borderRadius: BorderRadius.circular(MobileRadii.pill),
+                        border: Border.all(
+                          color: active ? t.emphasis : t.border,
+                          width: active ? 1.5 : 1,
+                        ),
+                      ),
+                      child: Text(
+                        active ? '✓ $opt' : opt,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: active
+                              ? FontWeight.w600
+                              : FontWeight.w500,
+                          color: active ? t.emphasis : t.foreground,
+                        ),
+                      ),
                     ),
-                  ),
-                  child: Text(
-                    active ? '✓ $opt' : opt,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: active ? FontWeight.w600 : FontWeight.w500,
-                      color: active ? t.emphasis : t.foreground,
-                    ),
-                  ),
-                ),
-              );
-            }).toList(growable: false),
+                  );
+                })
+                .toList(growable: false),
           ),
           const SizedBox(height: 12),
           GestureDetector(

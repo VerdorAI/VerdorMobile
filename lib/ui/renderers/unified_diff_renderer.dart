@@ -187,7 +187,9 @@ class _UnifiedDiffRendererState extends State<UnifiedDiffRenderer> {
                         style: TextStyle(
                           fontSize: 12,
                           fontFamily: 'monospace',
-                          fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                          fontWeight: selected
+                              ? FontWeight.w700
+                              : FontWeight.w500,
                           color: selected ? t.emphasis : t.foreground,
                         ),
                       ),
@@ -257,7 +259,9 @@ class _UnifiedDiffRendererState extends State<UnifiedDiffRenderer> {
                         ),
                         decoration: BoxDecoration(
                           color: _softWrap ? t.emphasisSoft : t.secondary,
-                          borderRadius: BorderRadius.circular(MobileRadii.micro),
+                          borderRadius: BorderRadius.circular(
+                            MobileRadii.micro,
+                          ),
                         ),
                         child: Text(
                           _softWrap ? '已换行' : '换行',
@@ -404,62 +408,67 @@ class _UnifiedDiffRendererState extends State<UnifiedDiffRenderer> {
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: file.lines.map((line) {
-          final (bg, fg, sym) = switch (line.kind) {
-            DiffLineKind.added => (t.diffAddBg, t.diffAddFg, '+'),
-            DiffLineKind.removed => (t.diffDelBg, t.diffDelFg, '-'),
-            DiffLineKind.context => (
-              const Color(0x00000000),
-              t.foreground,
-              ' ',
-            ),
-          };
-          final codeText = Text(
-            line.content,
-            softWrap: wrap,
-            style: TextStyle(
-              fontSize: 11.5,
-              height: 1.55,
-              fontFamily: 'monospace',
-              color: fg,
-            ),
-          );
-          return Container(
-            color: bg,
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: wrap ? MainAxisSize.max : MainAxisSize.min,
-              children: <Widget>[
-                SizedBox(
-                  width: 26,
-                  child: Text(
-                    '${line.lineNumber}',
-                    textAlign: TextAlign.right,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontFamily: 'monospace',
-                      color: t.mutedForeground.withValues(alpha: 0.7),
-                    ),
-                  ),
+        children: file.lines
+            .map((line) {
+              final (bg, fg, sym) = switch (line.kind) {
+                DiffLineKind.added => (t.diffAddBg, t.diffAddFg, '+'),
+                DiffLineKind.removed => (t.diffDelBg, t.diffDelFg, '-'),
+                DiffLineKind.context => (
+                  const Color(0x00000000),
+                  t.foreground,
+                  ' ',
                 ),
-                const SizedBox(width: 8),
-                SizedBox(
-                  width: 10,
-                  child: Text(
-                    sym,
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontFamily: 'monospace',
-                      color: fg,
-                    ),
-                  ),
+              };
+              final codeText = Text(
+                line.content,
+                softWrap: wrap,
+                style: TextStyle(
+                  fontSize: 11.5,
+                  height: 1.55,
+                  fontFamily: 'monospace',
+                  color: fg,
                 ),
-                if (wrap) Expanded(child: codeText) else codeText,
-              ],
-            ),
-          );
-        }).toList(growable: false),
+              );
+              return Container(
+                color: bg,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 2,
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: wrap ? MainAxisSize.max : MainAxisSize.min,
+                  children: <Widget>[
+                    SizedBox(
+                      width: 26,
+                      child: Text(
+                        '${line.lineNumber}',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontFamily: 'monospace',
+                          color: t.mutedForeground.withValues(alpha: 0.7),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    SizedBox(
+                      width: 10,
+                      child: Text(
+                        sym,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontFamily: 'monospace',
+                          color: fg,
+                        ),
+                      ),
+                    ),
+                    if (wrap) Expanded(child: codeText) else codeText,
+                  ],
+                ),
+              );
+            })
+            .toList(growable: false),
       ),
     );
   }

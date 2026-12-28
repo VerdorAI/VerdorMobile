@@ -435,10 +435,7 @@ class VerdorThemeTokens {
   }
 
   /// 依据动效偏好返回实际过渡时长（精简模式下压低至 90ms 以内）。
-  static Duration motionDuration(
-    int standardMs,
-    MotionPreference preference,
-  ) {
+  static Duration motionDuration(int standardMs, MotionPreference preference) {
     if (preference == MotionPreference.reduced) {
       return Duration(milliseconds: (standardMs * 0.25).round().clamp(1, 90));
     }
@@ -584,8 +581,8 @@ class VerdorThemeScope extends InheritedWidget {
     BuildContext context, {
     VerdorThemeTokens? fallback,
   }) {
-    final scope =
-        context.dependOnInheritedWidgetOfExactType<VerdorThemeScope>();
+    final scope = context
+        .dependOnInheritedWidgetOfExactType<VerdorThemeScope>();
     if (scope != null) {
       return scope.tokens;
     }

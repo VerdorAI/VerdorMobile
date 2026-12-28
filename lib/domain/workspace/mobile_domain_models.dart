@@ -1,7 +1,7 @@
 /// 移动端业务域聚合模型（纯 Dart，严禁导入 Flutter）。
 ///
-/// 依据 `design/0018`、`design/0056`、`design/0076` 与 `spec/0020`：
-/// 统一定义四态语义书脊、三档主题与动效偏好、复合已审阅键、用量配额、
+/// 依据 `design/0018`、`design/0056`、`design/0076`、`design/0083` 与 `spec/0020`：
+/// 统一定义四态语义书脊、双配色四态与三档明暗/动效偏好、复合已审阅键、用量配额、
 /// 项目详情及按 `daemonId` 索引的多机摘要缓存模型。
 library;
 
@@ -78,9 +78,10 @@ class ReviewedFileKey {
   final String diffContentHash;
 
   /// 返回稳定可序列化的键值字符串。
-  String toStorageKey() => '$daemonId|$workspaceRoot|$relativePath|$diffContentHash';
+  String toStorageKey() =>
+      '$daemonId|$workspaceRoot|$relativePath|$diffContentHash';
 
-  /// 为 Diff 文本计算轻量稳定指纹（FNV-1a 64-bit 十六进制，零外部依赖）。
+  /// 为 Diff 文本计算轻量稳定指纹（FNV-1a 32-bit 十六进制，零外部依赖）。
   static String hashDiffContent(String content) {
     var hash = 0x811c9dc5;
     for (final unit in content.codeUnits) {

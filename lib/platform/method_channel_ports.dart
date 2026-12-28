@@ -37,6 +37,10 @@ abstract final class VerdorPlatformChannels {
   static const String system = 'dev.verdor.mobile/system';
 }
 
+// ==============================
+// 三端 MethodChannel 端口实现与无宿主降级封装
+// ==============================
+
 /// 基于 [MethodChannel] 的硬件安全存储端口（支持无宿主环境降级）。
 class MethodChannelSecureStorage implements SecureStoragePort {
   /// 构造安全存储端口，可选注入测试用 [fallback]。
@@ -74,9 +78,7 @@ class MethodChannelSecureStorage implements SecureStoragePort {
   @override
   Future<void> delete(String key) async {
     try {
-      await _channel.invokeMethod<void>('delete', <String, String>{
-        'key': key,
-      });
+      await _channel.invokeMethod<void>('delete', <String, String>{'key': key});
     } on MissingPluginException {
       await _fallback.delete(key);
     }
@@ -107,10 +109,9 @@ class MethodChannelBiometricPort implements BiometricPort {
   @override
   Future<bool> authenticate({required String reason}) async {
     try {
-      return await _channel.invokeMethod<bool>(
-            'authenticate',
-            <String, String>{'reason': reason},
-          ) ??
+      return await _channel.invokeMethod<bool>('authenticate', <String, String>{
+            'reason': reason,
+          }) ??
           false;
     } on MissingPluginException {
       return _fallback.authenticate(reason: reason);
@@ -119,6 +120,10 @@ class MethodChannelBiometricPort implements BiometricPort {
 }
 
 /// 基于 [MethodChannel] 的系统级实时活动胶囊端口（不支持时安全返回 `false`）。
+///
+/// 支持 iOS（ActivityKit）、Android（Live Updates）与 HarmonyOS NEXT（LiveViewKit）；
+/// 无宿主或权限关闭时返回 `false`，交由上层自动回落至应用内胶囊。持有原生回调与广播流，
+/// 由创建方负责调用 [dispose] 注销通道处理器并关闭流控制器。
 class MethodChannelLiveActivityPort
     implements LiveActivityPort, DisposablePlatformPort {
   /// 构造实况活动通道端口。
@@ -217,6 +222,9 @@ class MethodChannelQrScannerPort implements QrScannerPort {
 }
 
 /// 基于 [MethodChannel] 的离线推送唤醒端口（二期 `PushGateway` 预留）。
+///
+/// 无宿主测试环境下 [getToken] 安全返回 `null`；调用方须在不再使用时调用 [dispose]
+/// 关闭令牌轮换广播流控制器。
 class MethodChannelPushPort implements PushPort {
   /// 构造推送端口。
   MethodChannelPushPort();
@@ -244,12 +252,13 @@ class MethodChannelPushPort implements PushPort {
 }
 
 /// 基于 [MethodChannel] 的外部浏览器唤起与 OAuth2 深链接收端口。
+///
+/// 对接 iOS / Android / HarmonyOS NEXT 原生外链与 `verdor://` 深度链接桥接；
+/// 构造时注册原生方法通道监听，调用方须在销毁阶段调用 [dispose] 注销监听并关闭广播流。
 class MethodChannelSystemLinkPort
     implements SystemLinkPort, DisposablePlatformPort {
   /// 构造系统链接端口，可选注入测试回调覆写 [onOpenUrl]。
-  MethodChannelSystemLinkPort({
-    this.onOpenUrl,
-  }) {
+  MethodChannelSystemLinkPort({this.onOpenUrl}) {
     _activeOwner = this;
     _channel.setMethodCallHandler((MethodCall call) async {
       if (call.method == 'onDeepLink') {
@@ -278,10 +287,9 @@ class MethodChannelSystemLinkPort
       return override(url);
     }
     try {
-      return await _channel.invokeMethod<bool>(
-            'openUrl',
-            <String, String>{'url': url},
-          ) ??
+      return await _channel.invokeMethod<bool>('openUrl', <String, String>{
+            'url': url,
+          }) ??
           false;
     } on MissingPluginException {
       return false;

@@ -1,6 +1,6 @@
 /// 幽篁移动端启动落地页（`/`）。
 ///
-/// 依据 `design/0018`、`design/0047`、`design/0083`、`spec/0007`、`spec/0008` 与 `spec/0015`：
+/// 依据 `design/0018`、`design/0047`、`design/0083`、`design/0094`、`spec/0007`、`spec/0008` 与 `spec/0015`：
 /// - 彻底取代旧底部三标签页与未登录整页拦截门，以琴漆朱批 × 月下竹影双配色四态承接多机总览、
 ///   跨机待确认审批与近期对话直达；
 /// - 顶栏仅保留静态 [VerdorWordmark] 字标与唯一右侧扫码配对入口（`hub_scan_button`），
@@ -69,8 +69,8 @@ class _CrossDeviceApproval {
     required this.targetDaemonId,
   });
 
-  final PendingApproval approval;
-  final String targetDaemonId;
+  final PendingApproval approval; // 待跨机确认的审批领域模型。
+  final String targetDaemonId; // 该审批所属的远端电脑 daemonId。
 }
 
 class _HubScreenState extends ConsumerState<HubScreen> {
@@ -309,7 +309,10 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                     const SizedBox(height: 2),
                     Text(
                       '支持端到端加密中继与同一无线网络直连',
-                      style: TextStyle(fontSize: 11.5, color: t.mutedForeground),
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        color: t.mutedForeground,
+                      ),
                     ),
                   ],
                 ),
@@ -563,7 +566,11 @@ class _HubScreenState extends ConsumerState<HubScreen> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  VerdorIcon(VerdorIconKind.plus, size: 14, color: t.foreground),
+                  VerdorIcon(
+                    VerdorIconKind.plus,
+                    size: 14,
+                    color: t.foreground,
+                  ),
                   const SizedBox(width: 5),
                   Text(
                     '添加电脑',
@@ -813,10 +820,7 @@ class _HubScreenState extends ConsumerState<HubScreen> {
     );
   }
 
-  Widget _buildCrossApprovalCard(
-    PaperInkTokens t,
-    _CrossDeviceApproval entry,
-  ) {
+  Widget _buildCrossApprovalCard(PaperInkTokens t, _CrossDeviceApproval entry) {
     final approval = entry.approval;
     final meta = <String>[
       if (approval.deviceName.isNotEmpty) approval.deviceName,
@@ -1118,9 +1122,7 @@ class _HubScreenState extends ConsumerState<HubScreen> {
               t: t,
               icon: isDark ? VerdorIconKind.sun : VerdorIconKind.moon,
               label: isDark ? '浅色' : '深色',
-              semanticsLabel: isDark
-                  ? '切换为浅色外观，长按选择配色'
-                  : '切换为深色外观，长按选择配色',
+              semanticsLabel: isDark ? '切换为浅色外观，长按选择配色' : '切换为深色外观，长按选择配色',
               onTap: () {
                 HapticFeedback.selectionClick();
                 unawaited(
@@ -1370,10 +1372,11 @@ class _ScanPairPopoverContent extends StatefulWidget {
     required this.onOpenManualPair,
   });
 
-  final PaperInkTokens tokens;
-  final Future<String?> Function() onScanQr;
-  final Future<String?> Function(String rawLink) onSubmitMagicLink;
-  final VoidCallback onOpenManualPair;
+  final PaperInkTokens tokens; // 当前双配色四态主题令牌。
+  final Future<String?> Function() onScanQr; // 拉起原生扫码器的异步回调。
+  final Future<String?> Function(String rawLink)
+  onSubmitMagicLink; // 提交粘贴魔术链文本的处理回调。
+  final VoidCallback onOpenManualPair; // 切换至手动填写直连表单的回调。
 
   @override
   State<_ScanPairPopoverContent> createState() =>

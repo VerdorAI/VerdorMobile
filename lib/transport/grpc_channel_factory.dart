@@ -4,7 +4,8 @@
 /// - 通过 `ClientTransportConnectorChannel` 统一收口直连 TLS 与零知识 E2EE 隧道，
 ///   确保上层 `verdor.core.v1` 生成 Stub 零协议分叉；
 /// - [TunnelClientTransportConnector] 严禁使用 `asBroadcastStream()`（保留单订阅流原生
-///   背压且杜绝首包竞态丢失），每次 `connect()` 绑定独立的双向生命周期 [done] 信号；
+///   背压且杜绝首包竞态丢失），每次 `connect()` 绑定独立的双向生命周期
+///   [TunnelClientTransportConnector.done] 信号；
 /// - 隧道通道关闭 `package:grpc` 默认 5 分钟 `idleTimeout`，避免移动端空闲期误杀活跃流。
 library;
 
@@ -79,7 +80,7 @@ class TunnelClientTransportConnector extends ClientTransportConnector {
 
 /// 为直连 TLS 模式下的全部一元与流式 gRPC 调用自动注入 `authorization: Bearer <token>` 的拦截器。
 class DirectBearerAuthInterceptor extends ClientInterceptor {
-  /// 构造直连 Bearer 鉴权拦截器，[tokenProvider] 实时读取当前有效令牌（支持 `vpair_ -> vdir_` 原地轮换）。
+  /// 构造直连 Bearer 鉴权拦截器，回调实时读取当前有效令牌（支持 `vpair_ -> vdir_` 原地轮换）。
   DirectBearerAuthInterceptor(this._tokenProvider);
 
   final String? Function() _tokenProvider;
@@ -90,9 +91,7 @@ class DirectBearerAuthInterceptor extends ClientInterceptor {
       return options;
     }
     return options.mergedWith(
-      CallOptions(
-        metadata: <String, String>{'authorization': 'Bearer $token'},
-      ),
+      CallOptions(metadata: <String, String>{'authorization': 'Bearer $token'}),
     );
   }
 
@@ -192,9 +191,9 @@ class GrpcChannelFactory {
   }
 }
 
-// ============================================================================
+// ==============================
 // 私有适配器：鉴权元数据注入通道与 TunnelByteStream Sink
-// ============================================================================
+// ==============================
 
 class _AuthenticatedConnectorChannel extends ClientTransportConnectorChannel {
   _AuthenticatedConnectorChannel(
@@ -203,7 +202,7 @@ class _AuthenticatedConnectorChannel extends ClientTransportConnectorChannel {
     this.bearerTokenProvider,
   });
 
-  final String? Function()? bearerTokenProvider;
+  final String? Function()? bearerTokenProvider; // 动态读取直连 Bearer 令牌的回调。
 
   @override
   ClientCall<Q, R> createCall<Q, R>(

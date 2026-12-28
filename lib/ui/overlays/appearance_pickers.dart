@@ -1,6 +1,7 @@
 /// 移动端主题模式三图卡、双配色方案双图卡与长按外观快选无头面板原语（纯 `widgets.dart`）。
 ///
-/// 依据 `design/0083`、`design/0045`、`spec/0007`、`spec/0013` 与 `spec/0018`：
+/// 依据 `design/0083`、`design/0018`、`design/0057`（视觉画布与对角斜切工艺对齐桌面端
+/// `design/0045`）以及 `spec/0007`、`spec/0013`、`spec/0018`：
 /// - 保持零业务状态容器（`features/*`）耦合，完全通过显式值与回调驱动，供设置页与底栏长按浮层共享；
 /// - 全部微缩画布 100% 实时采样 [VerdorThemeTokens.of] 四态真实令牌（零硬编码旧墨绿 Hex）；
 /// - 选中外框（`1.5dp`）与文字消费 [VerdorThemeTokens.emphasis]，右上角圆形勾选角标消费实心
@@ -402,10 +403,7 @@ Future<void> showAppearanceQuickPopover({
   PaperInkTokens initialTokens = VerdorThemeTokens.qinqiLight,
   required Widget Function(
     BuildContext dialogContext,
-    Widget Function({
-      required PaperInkTokens liveTokens,
-      required Widget child,
-    })
+    Widget Function({required PaperInkTokens liveTokens, required Widget child})
     buildLiveModal,
   )
   builder,
@@ -491,7 +489,7 @@ Future<void> showAppearanceQuickPopover({
 class _MiniPhoneThemeCanvas extends StatelessWidget {
   const _MiniPhoneThemeCanvas({required this.sample});
 
-  final VerdorThemeTokens sample;
+  final VerdorThemeTokens sample; // 当前预览图卡对应的单态真实色板采样。
 
   @override
   Widget build(BuildContext context) {
@@ -603,7 +601,7 @@ class _MiniPhoneThemeCanvas extends StatelessWidget {
   }
 }
 
-/// 1:1 对齐桌面端 `VisualPickerCards.tsx` 的 `polygon(100% 0, 100% 100%, 28% 100%, 62% 0)` 对角斜切。
+// 1:1 对齐桌面端 VisualPickerCards.tsx 的 polygon(100% 0, 100% 100%, 28% 100%, 62% 0) 对角斜切。
 class _DiagonalThemeSplitClipper extends CustomClipper<Path> {
   const _DiagonalThemeSplitClipper();
 
@@ -624,7 +622,7 @@ class _DiagonalThemeSplitClipper extends CustomClipper<Path> {
 class _ActiveCheckBadge extends StatelessWidget {
   const _ActiveCheckBadge({required this.tokens});
 
-  final VerdorThemeTokens tokens;
+  final VerdorThemeTokens tokens; // 当前宿主主题令牌（提供 primary 徽标底色与前景色）。
 
   @override
   Widget build(BuildContext context) {
@@ -632,10 +630,7 @@ class _ActiveCheckBadge extends StatelessWidget {
       width: 16,
       height: 16,
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: tokens.primary,
-        shape: BoxShape.circle,
-      ),
+      decoration: BoxDecoration(color: tokens.primary, shape: BoxShape.circle),
       child: VerdorIcon(
         VerdorIconKind.check,
         size: 10,

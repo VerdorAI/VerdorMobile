@@ -1,6 +1,6 @@
 /// 进机三栏空间左翼幽篁侧栏抽屉。
 ///
-/// 依据 `design/0018`、`design/0057`、`design/0083`、`spec/0007`、`spec/0008` 与 `spec/0015`：
+/// 依据 `design/0018`、`design/0057`、`design/0083`、`design/0094`、`spec/0007`、`spec/0008`、`spec/0015` 与 `BUG 0195`：
 /// - 顶部展示静态 [VerdorWordmark] 与 `< 全部机器` 返航胶囊及当前电脑快切卡；
 /// - 中部提供实时搜索、实心主色「新对话」入口、双排类型/项目筛选胶囊，以及按
 ///   「需处理 / 进行中 / 已置顶 / 近期对话」分组的 `2.5px` 四态语义书脊会话列表；
@@ -312,12 +312,12 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
         state.connectionStatus == DeviceConnectionStatus.reconnecting;
     final routeLabel = device == null
         ? '未连接'
-        : (device.routeMode == ConnectionRouteMode.directTls
-              ? '安全直连'
-              : '加密中继');
+        : (device.routeMode == ConnectionRouteMode.directTls ? '安全直连' : '加密中继');
     final latency =
         device?.latencyMs ??
-        (device != null ? state.deviceSummaries[device.daemonId]?.latencyMs : null);
+        (device != null
+            ? state.deviceSummaries[device.daemonId]?.latencyMs
+            : null);
     final statusText = isReconnecting
         ? '重连中…'
         : (isConnecting ? '连接中…' : (isOnline ? '在线' : '离线'));
@@ -1023,7 +1023,8 @@ class _MachineSidebarDrawerState extends ConsumerState<MachineSidebarDrawer> {
           final route = d.routeMode == ConnectionRouteMode.directTls
               ? '安全直连'
               : '加密中继';
-          final lat = d.latencyMs ?? state.deviceSummaries[d.daemonId]?.latencyMs;
+          final lat =
+              d.latencyMs ?? state.deviceSummaries[d.daemonId]?.latencyMs;
           final sub = <String>[
             route,
             d.online ? '在线' : '离线',
@@ -1194,8 +1195,8 @@ class _RenameSessionPopover extends StatefulWidget {
     required this.initialTitle,
   });
 
-  final PaperInkTokens tokens;
-  final String initialTitle;
+  final PaperInkTokens tokens; // 当前双配色四态主题令牌。
+  final String initialTitle; // 重命名输入框的初始会话标题。
 
   @override
   State<_RenameSessionPopover> createState() => _RenameSessionPopoverState();

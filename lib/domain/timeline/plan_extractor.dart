@@ -124,10 +124,7 @@ class SessionPlanModel {
 /// 纯 Dart 服务端权威执行计划槽位归约与主会话选取工具（`design/0075`）。
 abstract final class SessionPlanReducer {
   /// 计算 `(subagentId, planId)` 规范槽位键；空 `planId` 自动归一为 `default`。
-  static String slotKey({
-    required String subagentId,
-    required String planId,
-  }) {
+  static String slotKey({required String subagentId, required String planId}) {
     final normalizedSub = subagentId.trim();
     final normalizedPlan = planId.trim().isEmpty ? 'default' : planId.trim();
     return '$normalizedSub\u0000$normalizedPlan';

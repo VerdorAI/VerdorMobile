@@ -143,9 +143,8 @@ class DeviceConnectionManager {
           : ((await credentialStore.readToken(
                   daemonId: profile.daemonId,
                   endpoint: profile.endpoint,
-                ))
-                ?.trim() ??
-            '');
+                ))?.trim() ??
+                '');
       if (initialToken.isEmpty) {
         throw const VerdorError(
           kind: VerdorErrorKind.unauthorized,
@@ -368,9 +367,9 @@ class DeviceConnectionManager {
     }
   }
 
-  // ==========================================================================
+  // ==============================
   // 私有地址与指纹解析辅助
-  // ==========================================================================
+  // ==============================
 
   static (String host, int port) _parseHostPort(String endpoint) {
     final trimmed = endpoint.trim();

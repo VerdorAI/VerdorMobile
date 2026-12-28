@@ -144,6 +144,12 @@ abstract final class TriPaneLayoutMath {
 }
 
 /// 桌面同构三栏水平手势物理壳层组件。
+///
+/// 必须放置在具有明确有限宽高的父级容器（如全屏根路由页）中，并依赖祖先
+/// [MediaQuery] 读取屏幕宽度与物理折痕 [DisplayFeatureType]。内部在 `initState`
+/// 创建单轴 [AnimationController] 并在 `dispose` 自动释放；外部受控参数 [position]
+/// 或 [enableRightPane] 在 `didUpdateWidget` 变化时自动按 [motionPreference] 平滑吸附，
+/// 同时集成 [PopScope] 处理 Android Predictive Back 返回收敛。
 class TriPaneGestureShell extends StatefulWidget {
   /// 构造三栏水平手势壳层。
   const TriPaneGestureShell({
@@ -226,7 +232,10 @@ class _TriPaneGestureShellState extends State<TriPaneGestureShell>
           ? TriPanePosition.center
           : target,
     );
-    final duration = PaperInkTokens.motionDuration(260, widget.motionPreference);
+    final duration = PaperInkTokens.motionDuration(
+      260,
+      widget.motionPreference,
+    );
     _controller.animateTo(
       targetValue,
       duration: duration,
@@ -236,7 +245,10 @@ class _TriPaneGestureShellState extends State<TriPaneGestureShell>
     );
   }
 
-  void _handleDragStart(DragStartDetails details, {bool fromRightEdge = false}) {
+  void _handleDragStart(
+    DragStartDetails details, {
+    bool fromRightEdge = false,
+  }) {
     _controller.stop();
     _draggingFromRightEdge = fromRightEdge;
     if (_controller.value <= -0.5) {
@@ -301,9 +313,9 @@ class _TriPaneGestureShellState extends State<TriPaneGestureShell>
     );
   }
 
-  // ==========================================================================
+  // ==============================
   // 私有实现：手机单轴三栏手势空间与宽屏折叠屏常驻布局
-  // ==========================================================================
+  // ==============================
 
   Widget _buildCompactGestureLayout(double viewportWidth) {
     final t = widget.tokens;
@@ -407,7 +419,9 @@ class _TriPaneGestureShellState extends State<TriPaneGestureShell>
                     child: Transform.translate(
                       offset: Offset(rightTx, 0),
                       child: ColoredBox(
-                        key: const ValueKey<String>('tri_pane_right_fullscreen'),
+                        key: const ValueKey<String>(
+                          'tri_pane_right_fullscreen',
+                        ),
                         color: t.background,
                         child: Stack(
                           fit: StackFit.expand,
@@ -425,10 +439,8 @@ class _TriPaneGestureShellState extends State<TriPaneGestureShell>
                                   'tri_pane_right_edge_hotspot',
                                 ),
                                 behavior: HitTestBehavior.translucent,
-                                onHorizontalDragStart: (d) => _handleDragStart(
-                                  d,
-                                  fromRightEdge: true,
-                                ),
+                                onHorizontalDragStart: (d) =>
+                                    _handleDragStart(d, fromRightEdge: true),
                                 onHorizontalDragUpdate: (d) =>
                                     _handleDragUpdate(d, viewportWidth),
                                 onHorizontalDragEnd: _handleDragEnd,
@@ -463,7 +475,8 @@ class _TriPaneGestureShellState extends State<TriPaneGestureShell>
       }
     }
 
-    final leftWidth = hingeLeft ??
+    final leftWidth =
+        hingeLeft ??
         (totalWidth >= AppConfig.expandedBreakpoint ? 300.0 : 272.0);
     final showRightSideBySide =
         widget.enableRightPane &&
@@ -477,14 +490,8 @@ class _TriPaneGestureShellState extends State<TriPaneGestureShell>
             width: leftWidth,
             child: ColoredBox(color: t.sidebar, child: widget.leftPane),
           ),
-          Container(
-            width: hingeWidth > 0 ? hingeWidth : 1,
-            color: t.border,
-          ),
-          Expanded(
-            flex: 5,
-            child: widget.centerPane,
-          ),
+          Container(width: hingeWidth > 0 ? hingeWidth : 1, color: t.border),
+          Expanded(flex: 5, child: widget.centerPane),
           if (showRightSideBySide) ...<Widget>[
             Container(width: 1, color: t.border),
             Expanded(

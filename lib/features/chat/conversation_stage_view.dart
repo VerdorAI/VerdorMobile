@@ -1,9 +1,9 @@
 /// 进机沉浸对话中屏视图、顶沿融合托盘与素笺输入舱（纯 `package:flutter/widgets.dart`）。
 ///
-/// 依据 `design/0018`、`design/0043`、`design/0052`、`design/0075`、`design/0083` 与 `spec/0007`：
+/// 依据 `design/0018`、`design/0043`、`design/0052`、`design/0075`、`design/0083`、`design/0093` 与 `spec/0007`：
 /// - 顶栏提供侧栏开关（含待确认琥珀微点）、会话标题操作菜单与右侧 Diff 增删徽标入口；
-/// - 正文区承载右对齐素纸用户消息（长按或点击回退唤起三模态回退器）、语义时间线左轨与
-///   无气泡流式 Markdown（点击文件引用芯片直跳全屏工作区 Diff）；
+/// - 正文区承载右对齐素纸用户消息（长按或点击回退唤起三模态回退器）、语义时间线左轨、
+///   内置工具纯原生微卡（`NativeToolCardRenderer`）与无气泡流式 Markdown（点击文件引用芯片直跳全屏工作区 Diff）；
 /// - 底部停靠无缝融合式 [DockedRimTray]（待审批卡 / 计划步骤）、同引擎实时配置胶囊、
 ///   发送/中断按钮及底沿项目与上下文占用环（无真实总容量时绝不捏造分母）。
 library;
@@ -280,10 +280,7 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
     if (!mounted || picked == null || picked == option.currentValue) {
       return;
     }
-    await notifier.setSessionConfigOption(
-      optionId: option.id,
-      value: picked,
-    );
+    await notifier.setSessionConfigOption(optionId: option.id, value: picked);
   }
 
   Future<void> _openArtifactCardPopover(
@@ -541,19 +538,19 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
     final session = _resolveSession(state);
     final rimApproval = _resolveRimApproval(state);
 
-    ref.listen<int>(
-      mobileWorkspaceProvider.select((s) => s.timeline.length),
-      (prev, next) {
-        if (prev != null && next > prev && _scrollCtrl.hasClients) {
-          final pos = _scrollCtrl.position;
-          if (pos.maxScrollExtent - pos.pixels < 180) {
-            WidgetsBinding.instance.addPostFrameCallback(
-              (_) => _scrollToBottom(),
-            );
-          }
+    ref.listen<int>(mobileWorkspaceProvider.select((s) => s.timeline.length), (
+      prev,
+      next,
+    ) {
+      if (prev != null && next > prev && _scrollCtrl.hasClients) {
+        final pos = _scrollCtrl.position;
+        if (pos.maxScrollExtent - pos.pixels < 180) {
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) => _scrollToBottom(),
+          );
         }
-      },
-    );
+      }
+    });
 
     final topPad = MediaQuery.paddingOf(context).top;
     final safeBottom = MediaQuery.paddingOf(context).bottom;
@@ -576,11 +573,8 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
                     controller: _scrollCtrl,
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
                     itemCount: state.timeline.length,
-                    itemBuilder: (_, index) => _buildTimelineEntry(
-                      t,
-                      state.timeline[index],
-                      notifier,
-                    ),
+                    itemBuilder: (_, index) =>
+                        _buildTimelineEntry(t, state.timeline[index], notifier),
                   ),
           ),
           Padding(
@@ -593,19 +587,16 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
                   pendingApproval: rimApproval,
                   activePlan: state.activePlan,
                   planSteps: state.planSteps,
-                  onDecideApproval: (
-                    id, {
-                    required bool allow,
-                    bool allowAlways = false,
-                  }) {
-                    unawaited(
-                      notifier.decideApproval(
-                        id,
-                        allow: allow,
-                        allowAlways: allowAlways,
-                      ),
-                    );
-                  },
+                  onDecideApproval:
+                      (id, {required bool allow, bool allowAlways = false}) {
+                        unawaited(
+                          notifier.decideApproval(
+                            id,
+                            allow: allow,
+                            allowAlways: allowAlways,
+                          ),
+                        );
+                      },
                 ),
                 _buildComposer(t, state, session, notifier),
                 _buildBottomMetaStrip(t, state, session),
@@ -845,11 +836,7 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
           Expanded(
             child: Text(
               errorText,
-              style: TextStyle(
-                fontSize: 12,
-                height: 1.4,
-                color: t.destructive,
-              ),
+              style: TextStyle(fontSize: 12, height: 1.4, color: t.destructive),
             ),
           ),
           const SizedBox(width: 8),
@@ -1012,10 +999,7 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
               if (item.timestampLabel.isNotEmpty) ...<Widget>[
                 Text(
                   item.timestampLabel,
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: t.mutedForeground,
-                  ),
+                  style: TextStyle(fontSize: 11, color: t.mutedForeground),
                 ),
                 const SizedBox(width: 8),
               ],
@@ -1320,10 +1304,7 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
                   ? '$projectName · $branchName'
                   : projectName,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 11.5,
-                color: t.mutedForeground,
-              ),
+              style: TextStyle(fontSize: 11.5, color: t.mutedForeground),
             ),
           ),
           if (ctxWindow != null &&
@@ -1382,9 +1363,9 @@ class _ContextRingPainter extends CustomPainter {
     required this.arcColor,
   });
 
-  final double ratio;
-  final Color trackColor;
-  final Color arcColor;
+  final double ratio; // 上下文窗口占用比例（0.0~1.0）。
+  final Color trackColor; // 圆环底槽轨道颜色。
+  final Color arcColor; // 圆环前景进度弧颜色。
 
   @override
   void paint(Canvas canvas, Size size) {

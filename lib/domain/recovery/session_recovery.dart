@@ -43,7 +43,8 @@ class SessionRecoveryCoordinator {
     required bool streamGapReported,
     int? remoteHeadSeq,
   }) {
-    final exceededWindow = remoteHeadSeq != null &&
+    final exceededWindow =
+        remoteHeadSeq != null &&
         (remoteHeadSeq - localLatestSeq) > AppConfig.daemonRingBufferCapacity;
 
     if (localLatestSeq <= 0 || streamGapReported || exceededWindow) {

@@ -1,6 +1,6 @@
 /// 开放插件独立窗口、悬浮表面与通用序列帧图集领域模型（100% 纯 Dart，零 Flutter 依赖）。
 ///
-/// 依据 `design/0091`、`plan/0095`、`spec/0005` 与 `spec/0013`：
+/// 依据 `design/0091`、`spec/0005` 与 `spec/0013`：
 /// - 保持平台 100% 领域中立，不引入任何宠物私有协议或具体业务耦合；
 /// - 定义通用 2D 网格序列帧规格 [SduiSpriteSheetSpec] 与纯函数轨道解析器
 ///   [resolveSpriteSheetTrack]，支持 `$host.activityState` 声明式切轨、
@@ -28,6 +28,7 @@ enum HostActivityState {
   /// 存在待用户拍板的跨端安全审批。
   waiting('waiting');
 
+  /// 绑定枚举值与跨端 SDUI 协议字符串 [wireValue]。
   const HostActivityState(this.wireValue);
 
   /// 跨端 SDUI 协议约定的小写字符串标识。
@@ -581,6 +582,7 @@ enum PluginWindowPreset {
   /// 轻量伴生悬浮挂件（手机前景贴边浮标 / 后台实况胶囊）。
   overlay('overlay');
 
+  /// 绑定枚举值与窗口预设协议字符串 [wireValue]。
   const PluginWindowPreset(this.wireValue);
 
   /// 协议传输小写标识。
@@ -608,6 +610,7 @@ enum PluginWindowPlatformMode {
   /// 在移动端显式隐藏该窗口蓝图。
   hidden('hidden');
 
+  /// 绑定枚举值与移动端窗口映射模式协议字符串 [wireValue]。
   const PluginWindowPlatformMode(this.wireValue);
 
   /// 协议传输小写标识。
@@ -636,6 +639,7 @@ enum PluginWindowCommandOp {
   /// 关闭目标窗口。
   close('close');
 
+  /// 绑定枚举值与窗口控制指令协议字符串 [wireValue]。
   const PluginWindowCommandOp(this.wireValue);
 
   /// 协议传输小写标识。

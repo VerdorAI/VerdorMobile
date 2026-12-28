@@ -42,7 +42,10 @@ class MobileUsageState {
   }
 }
 
-/// 用量总览控制器。
+/// 用量总览控制器（Riverpod `Notifier`）。
+///
+/// 监听活跃设备切换与重连完成事件自动清空并重载，使用单调代次防止慢响应串台，
+/// 远端 Daemon 尚未支持 `UsageService` 时交由仓储返回温和降级文案。
 class MobileUsageNotifier extends Notifier<MobileUsageState> {
   int _loadGen = 0;
   String _boundDeviceId = '';
@@ -86,6 +89,10 @@ class MobileUsageNotifier extends Notifier<MobileUsageState> {
     );
     return const MobileUsageState();
   }
+
+  // ==============================
+  // 公开用量拉取与趋势高亮切换
+  // ==============================
 
   /// 从当前已连接电脑拉取最新 7 日配额与消耗总览。
   Future<void> load({bool forceRefresh = false}) async {

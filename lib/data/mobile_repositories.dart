@@ -1,4 +1,8 @@
 /// 移动端仓储抽象层（仅向 `features/` 暴露强类型领域数据，屏蔽底层 Stub 细节）。
+///
+/// 依据 `design/0018`、`design/0083`、`spec/0007` 与 `BUG 0195`：
+/// 定义跨端统一的会话摘要 [SessionSummary]（含前景异步等待态静默收束与四态语义书脊推导）
+/// 与顶层仓储抽象契约。
 library;
 
 import 'package:verdor_mobile/domain/approval/approval_models.dart';

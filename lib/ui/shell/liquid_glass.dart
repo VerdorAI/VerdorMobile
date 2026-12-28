@@ -1,6 +1,6 @@
 /// 纯 Dart 自研 Apple Liquid Glass（液态玻璃）光学表面原语（零第三方 UI 库）。
 ///
-/// 依据 `design/0018` 与用户自定义视觉收敛：
+/// 依据 `design/0018`、`spec/0013` 与 `spec/0019`（Apple Liquid Glass 光学层次约定）：
 /// - 基于 `dart:ui` `ImageFilter.compose`（高频高斯模糊 + iOS vibrancy 色彩微提饱和度）构建光学折射基底；
 /// - 叠加双层渐变高光描边（左上受光高光 + 右下二次折返边光）与上缘微凸液面反光，还原原生液态玻璃质感。
 library;
@@ -49,10 +49,8 @@ class LiquidGlassSurface extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = tokens.brightness == Brightness.dark;
     final radius = BorderRadius.circular(isCircle ? 9999 : borderRadius);
-    final baseTint = tint ??
-        (isDark
-            ? const Color(0x8A181B24)
-            : const Color(0xABFFFFFF));
+    final baseTint =
+        tint ?? (isDark ? const Color(0x8A181B24) : const Color(0xABFFFFFF));
 
     final blur = ImageFilter.blur(
       sigmaX: blurSigma,
@@ -102,8 +100,12 @@ class LiquidGlassSurface extends StatelessWidget {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: <Color>[
-                    baseTint.withValues(alpha: tint != null ? 0.94 : (isDark ? 0.62 : 0.78)),
-                    baseTint.withValues(alpha: tint != null ? 0.84 : (isDark ? 0.48 : 0.60)),
+                    baseTint.withValues(
+                      alpha: tint != null ? 0.94 : (isDark ? 0.62 : 0.78),
+                    ),
+                    baseTint.withValues(
+                      alpha: tint != null ? 0.84 : (isDark ? 0.48 : 0.60),
+                    ),
                   ],
                 ),
               ),
@@ -117,10 +119,7 @@ class LiquidGlassSurface extends StatelessWidget {
     return widgetTree;
   }
 
-  Widget _clipSurface({
-    required BorderRadius radius,
-    required Widget child,
-  }) {
+  Widget _clipSurface({required BorderRadius radius, required Widget child}) {
     if (isCircle) {
       return ClipOval(child: child);
     }
@@ -138,13 +137,33 @@ class LiquidGlassSurface extends StatelessWidget {
     final b = lb * inv;
     final bias = isDark ? 4.0 : 6.0;
     return <double>[
-      r + saturation, g, b, 0, bias,
-      r, g + saturation, b, 0, bias,
-      r, g, b + saturation, 0, bias,
-      0, 0, 0, 1, 0,
+      r + saturation,
+      g,
+      b,
+      0,
+      bias,
+      r,
+      g + saturation,
+      b,
+      0,
+      bias,
+      r,
+      g,
+      b + saturation,
+      0,
+      bias,
+      0,
+      0,
+      0,
+      1,
+      0,
     ];
   }
 }
+
+// ==============================
+// 私有光学反光与边缘高光绘制器
+// ==============================
 
 class _LiquidGlassOpticalPainter extends CustomPainter {
   const _LiquidGlassOpticalPainter({
@@ -154,10 +173,10 @@ class _LiquidGlassOpticalPainter extends CustomPainter {
     required this.hasCustomTint,
   });
 
-  final double borderRadius;
-  final bool isCircle;
-  final bool isDark;
-  final bool hasCustomTint;
+  final double borderRadius; // 胶囊容器圆角半径。
+  final bool isCircle; // 是否按正圆轮廓裁切高光层。
+  final bool isDark; // 是否处于暗色模式以切换高光透明度。
+  final bool hasCustomTint; // 是否叠加自定义品牌染色覆盖层。
 
   @override
   void paint(Canvas canvas, Size size) {

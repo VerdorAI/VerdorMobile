@@ -1,6 +1,6 @@
 /// 通用 2D 网格序列帧渲染原语（纯 `package:flutter/widgets.dart`，零 WebView）。
 ///
-/// 依据 `design/0091`、`plan/0095`、`spec/0013` 与 `spec/0020`：
+/// 依据 `design/0091`、`spec/0013` 与 `spec/0020`：
 /// - 基于 [CustomPaint]（`canvas.drawImageRect` + [FilterQuality.none]）精准裁切图集网格；
 /// - 依据当前解析轨道每帧毫秒时长以单次 [Timer] 精准切帧，禁止持续无条件 `Ticker` 轮询；
 /// - 支持 `maxCycles` 多轮自动沉降 `fallbackTrack` × `durationScale`、横向拖拽实时切轨、
@@ -18,7 +18,8 @@ import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 ///
 /// 严守 `lib/ui/` 分层边界：仅依赖 `package:flutter/widgets.dart`、纯 Dart 领域规格
 /// [SduiSpriteSheetSpec] 与主题令牌 [PaperInkTokens]，由外部通过属性注入已解码的
-/// [ui.Image] 与状态上下文。
+/// [ui.Image] 与状态上下文。`didUpdateWidget` 中响应规格/轨道/减动效/暂停状态变更并重算
+/// 切帧定时器，`dispose` 时保证彻底取消单次 [Timer] 零泄漏。
 class SduiSpriteSheetRenderer extends StatefulWidget {
   /// 构造通用序列帧图集渲染组件。
   const SduiSpriteSheetRenderer({
@@ -74,7 +75,8 @@ class SduiSpriteSheetRenderer extends StatefulWidget {
   final ValueChanged<ResolvedSpriteTrack>? onTrackResolved;
 
   @override
-  State<SduiSpriteSheetRenderer> createState() => SduiSpriteSheetRendererState();
+  State<SduiSpriteSheetRenderer> createState() =>
+      SduiSpriteSheetRendererState();
 }
 
 /// [SduiSpriteSheetRenderer] 的公开状态类（便于测试核验帧序号、沉降态与零定时器停表）。
@@ -276,11 +278,11 @@ class _SpriteSheetPainter extends CustomPainter {
     required this.row,
   });
 
-  final ui.Image image;
-  final int cellWidth;
-  final int cellHeight;
-  final int col;
-  final int row;
+  final ui.Image image; // 已解码的序列帧整图位图。
+  final int cellWidth; // 单格逻辑裁切像素宽。
+  final int cellHeight; // 单格逻辑裁切像素高。
+  final int col; // 当前渲染帧在网格中的列索引（从 0 起）。
+  final int row; // 当前渲染帧在网格中的行索引（从 0 起）。
 
   @override
   void paint(Canvas canvas, Size size) {

@@ -104,9 +104,7 @@ class NoticeLivenessConfig {
 /// 同时保留 [lastLivenessConfirmedAtMs] 以便回到前台时由 [shouldProbeOnForegroundResume] 精准判定。
 class NoticeLivenessPolicy {
   /// 使用给定 [config] 构造节点级通知保活策略实例。
-  NoticeLivenessPolicy({
-    this.config = const NoticeLivenessConfig(),
-  });
+  NoticeLivenessPolicy({this.config = const NoticeLivenessConfig()});
 
   /// 当前生效的保活与重连阈值配置。
   final NoticeLivenessConfig config;
@@ -159,10 +157,7 @@ class NoticeLivenessPolicy {
   /// 才会计算与上一次真实心跳的时间差并更新 [lastHeartbeatFrameAtMs]。
   /// 当相邻真实心跳间隔落入 `[legacyHeartbeatMinInterval, legacyHeartbeatMaxInterval]` 时，
   /// 自动将 [isLegacyHeartbeatDetected] 置为 `true`。
-  bool recordNoticeFrame({
-    required int nowMs,
-    required bool isHeartbeat,
-  }) {
+  bool recordNoticeFrame({required int nowMs, required bool isHeartbeat}) {
     _lastLivenessConfirmedAtMs = nowMs;
     if (isHeartbeat) {
       final previousHeartbeatAtMs = _lastHeartbeatFrameAtMs;
@@ -191,18 +186,12 @@ class NoticeLivenessPolicy {
 
   /// 计算距离下一次软看门狗触发还需等待的时长。
   Duration nextSoftTimeoutDelay({required int nowMs}) {
-    return _remainingDelay(
-      nowMs: nowMs,
-      timeout: currentSoftTimeout,
-    );
+    return _remainingDelay(nowMs: nowMs, timeout: currentSoftTimeout);
   }
 
   /// 计算距离硬超时兜底触发还需等待的时长。
   Duration nextHardTimeoutDelay({required int nowMs}) {
-    return _remainingDelay(
-      nowMs: nowMs,
-      timeout: currentHardTimeout,
-    );
+    return _remainingDelay(nowMs: nowMs, timeout: currentHardTimeout);
   }
 
   /// 判断自上次确认保活起截至 [nowMs] 是否已达到或超过当前硬超时上限。
@@ -300,10 +289,7 @@ class NoticeLivenessPolicy {
   // 私有剩余时长计算辅助
   // ==============================
 
-  Duration _remainingDelay({
-    required int nowMs,
-    required Duration timeout,
-  }) {
+  Duration _remainingDelay({required int nowMs, required Duration timeout}) {
     final timeoutMs = timeout.inMilliseconds;
     if (timeoutMs <= 0) {
       return Duration.zero;

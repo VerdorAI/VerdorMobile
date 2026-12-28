@@ -13,6 +13,10 @@ import 'package:verdor_mobile/ui/icons/verdor_icons.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
 /// 应用内顶部实况降级胶囊。
+///
+/// 当 iOS ActivityKit、Android Live Updates 或 HarmonyOS LiveViewKit 不可用时，
+/// 挂载于根路由安全区顶栏展示实时进度或待审批告警；内部维护折叠/展开切换状态，
+/// 并固定采样当前 [VerdorThemeTokens.palette] 的暗底令牌以保证三端高对比可读性。
 class InAppLiveCapsule extends StatefulWidget {
   /// 构造应用内实况胶囊。
   const InAppLiveCapsule({
@@ -46,6 +50,10 @@ class InAppLiveCapsule extends StatefulWidget {
   @override
   State<InAppLiveCapsule> createState() => _InAppLiveCapsuleState();
 }
+
+// ==============================
+// 私有展开/收起状态与渲染实现
+// ==============================
 
 class _InAppLiveCapsuleState extends State<InAppLiveCapsule> {
   bool _expanded = false;

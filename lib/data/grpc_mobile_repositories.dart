@@ -1,7 +1,11 @@
 /// 基于 `verdor.core.v1` 生成 Stub 的真实 gRPC 仓储层实现。
 ///
-/// 依据 `design/0018`：无论底层是直连 TLS 还是 Hub 零知识 E2EE 隧道，
-/// 均经由同一条 `ClientChannel` 调用标准 gRPC 接口，业务层零协议分叉。
+/// 依据 `design/0018`、`design/0043`、`design/0056`、`design/0075`、`design/0076`、
+/// `design/0093`、`design/0094`、`spec/0007` 与 `BUG 0195`：
+/// - 无论底层是直连 TLS 还是 Hub 零知识 E2EE 隧道，均经由同一条 `ClientChannel`
+///   调用标准 gRPC 接口，业务层零协议分叉；
+/// - 覆盖节点握手与保活探活、会话快照与 `WatchSession` 增量订阅、服务端一等执行计划、
+///   内置原生工具微卡映射、前景异步等待态收束、工作区 Diff/文件/终端与用量统计聚合。
 library;
 
 import 'dart:async';
@@ -107,10 +111,7 @@ class GrpcNodeRepository {
     String providerId = '',
   }) {
     return _node.warmupHarness(
-      nodev1.WarmupHarnessRequest(
-        harnessKind: kind,
-        providerId: providerId,
-      ),
+      nodev1.WarmupHarnessRequest(harnessKind: kind, providerId: providerId),
     );
   }
 
@@ -236,12 +237,12 @@ class GrpcSessionRepository {
     final isWaitingAsync =
         rawRunning &&
         s.foregroundPhase ==
-            commonv1.SessionForegroundPhase.SESSION_FOREGROUND_PHASE_WAITING_ASYNC;
+            commonv1
+                .SessionForegroundPhase
+                .SESSION_FOREGROUND_PHASE_WAITING_ASYNC;
     final isRunning = rawRunning && !isWaitingAsync;
     final projectName = resolveSessionProjectName(s);
-    final root = s.workspaceRoot.isNotEmpty
-        ? s.workspaceRoot
-        : s.effectiveCwd;
+    final root = s.workspaceRoot.isNotEmpty ? s.workspaceRoot : s.effectiveCwd;
     final subtitle = s.modelId.isNotEmpty
         ? s.modelId
         : (_isVirtualProjectionPath(root) || root.isEmpty ? projectName : root);
@@ -409,11 +410,9 @@ class GrpcSessionRepository {
             items.any((it) => it is NativeToolCardItem && it.id == cardId);
         if (NativeToolMapper.shouldPromoteToNativeCard(card) ||
             alreadyPromoted) {
-          nativeCards.add(NativeToolCardItem.withId(
-            seq: seq,
-            id: cardId,
-            card: card,
-          ));
+          nativeCards.add(
+            NativeToolCardItem.withId(seq: seq, id: cardId, card: card),
+          );
           return;
         }
         final stepDesc = NativeToolMapper.formatLowSignalTraceStep(card);
@@ -429,10 +428,7 @@ class GrpcSessionRepository {
           case sessionv1.ContentBlock_Block.toolUse:
             final tu = block.toolUse;
             planToolEvents.add(
-              PlanToolEvent(
-                toolName: tu.toolName,
-                inputJson: tu.inputJson,
-              ),
+              PlanToolEvent(toolName: tu.toolName, inputJson: tu.inputJson),
             );
             final mappedCard = tu.hasToolMeta()
                 ? NativeToolMapper.fromProto(
@@ -445,10 +441,7 @@ class GrpcSessionRepository {
           case sessionv1.ContentBlock_Block.toolResult:
             final tr = block.toolResult;
             planToolEvents.add(
-              PlanToolEvent(
-                toolName: tr.toolName,
-                output: tr.output,
-              ),
+              PlanToolEvent(toolName: tr.toolName, output: tr.output),
             );
             final mappedCard = tr.hasToolMeta()
                 ? NativeToolMapper.fromProto(
@@ -532,10 +525,7 @@ class GrpcSessionRepository {
             break;
           }
           planToolEvents.add(
-            PlanToolEvent(
-              toolName: tc.toolName,
-              inputJson: tc.inputJson,
-            ),
+            PlanToolEvent(toolName: tc.toolName, inputJson: tc.inputJson),
           );
           if (!isActiveTurn) {
             break;
@@ -567,10 +557,7 @@ class GrpcSessionRepository {
             break;
           }
           planToolEvents.add(
-            PlanToolEvent(
-              toolName: tc.toolName,
-              output: tc.output,
-            ),
+            PlanToolEvent(toolName: tc.toolName, output: tc.output),
           );
           if (!isActiveTurn) {
             break;
@@ -630,7 +617,7 @@ class GrpcSessionRepository {
         case sessionv1.SessionServerFrame_Event.configOptionsUpdated:
           configOptions = ev.configOptionsUpdated.configOptions;
         case sessionv1.SessionServerFrame_Event.planUpdated:
-          // 依据 design/0075：resp.plans 已在同一只读事务内反映权威状态，跳过窗口内历史计划帧防倒灌。
+          // 依据 `design/0075`：resp.plans 已在同一只读事务内反映权威状态，跳过窗口内历史计划帧防倒灌。
           break;
         default:
           break;
@@ -770,8 +757,9 @@ class GrpcSessionRepository {
         fallbackPhase: NativeToolPhase.waitingApproval,
       );
       if (mappedCard != null) {
-        final strictHighRisk =
-            NativeToolMapper.isStrictHighRiskApprovalMeta(meta);
+        final strictHighRisk = NativeToolMapper.isStrictHighRiskApprovalMeta(
+          meta,
+        );
         final requiresBio =
             strictHighRisk || NativeToolMapper.requiresBiometricForMeta(meta);
         final copy = NativeToolMapper.formatApprovalCopy(a, meta: meta);
@@ -913,7 +901,9 @@ class GrpcSessionRepository {
     final decision = !allow
         ? commonv1.ApprovalDecisionKind.APPROVAL_DECISION_KIND_DENY
         : (allowAlways
-              ? commonv1.ApprovalDecisionKind.APPROVAL_DECISION_KIND_ALLOW_ALWAYS
+              ? commonv1
+                    .ApprovalDecisionKind
+                    .APPROVAL_DECISION_KIND_ALLOW_ALWAYS
               : commonv1.ApprovalDecisionKind.APPROVAL_DECISION_KIND_ALLOW);
     return _session.sendSessionCommand(
       sessionv1.SendSessionCommandRequest(
@@ -938,8 +928,7 @@ class GrpcSessionRepository {
         sessionv1.RollbackMode.ROLLBACK_MODE_CONVERSATION_AND_FILES,
       RollbackMode.chatOnly =>
         sessionv1.RollbackMode.ROLLBACK_MODE_CONVERSATION_ONLY,
-      RollbackMode.filesOnly =>
-        sessionv1.RollbackMode.ROLLBACK_MODE_FILES_ONLY,
+      RollbackMode.filesOnly => sessionv1.RollbackMode.ROLLBACK_MODE_FILES_ONLY,
     };
     return _session.rollbackSession(
       sessionv1.RollbackSessionRequest(
@@ -950,8 +939,14 @@ class GrpcSessionRepository {
     );
   }
 
+  // ==============================
+  // 私有路径识别、标题过滤与时间格式化辅助
+  // ==============================
+
   static String _basename(String path) {
-    final normalized = path.replaceAll(r'\', '/').replaceAll(RegExp(r'/+$'), '');
+    final normalized = path
+        .replaceAll(r'\', '/')
+        .replaceAll(RegExp(r'/+$'), '');
     if (normalized.isEmpty) {
       return '';
     }
@@ -1162,6 +1157,10 @@ class GrpcUsageRepository {
 
     return UsageOverviewModel(providers: providers, dailyTrend: dailyTrend);
   }
+
+  // ==============================
+  // 私有桶汇总与重置时间格式化辅助
+  // ==============================
 
   static int _totalBucketTokens(usagev1.UsageDailyBucket b) {
     if (!b.hasTotal()) {

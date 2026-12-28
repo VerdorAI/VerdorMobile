@@ -1,6 +1,6 @@
 /// 插件独立面板（`ui.window@v1(panel)`）移动端自适应宿主页（纯 `widgets.dart`）。
 ///
-/// 依据 `design/0091`、`plan/0095`、`spec/0007` 与 `spec/0013`：
+/// 依据 `design/0091`、`spec/0007` 与 `spec/0013`：
 /// - 手机竖屏与紧凑视口（逻辑宽 `< 840dp`）下作为独立全屏二级路由页呈现，
 ///   支持 `PopScope` 预测性返回手势与原生键盘表单输入；
 /// - 平板、折叠屏与鸿蒙自由多窗宽屏（逻辑宽 `>= 840dp`）下支持并行浮动副面板形态，
@@ -23,6 +23,10 @@ import 'package:verdor_mobile/ui/renderers/sdui_card_renderer.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
 /// 承接 `ui.window@v1(panel)` 的移动端自适应页面与宽屏并行浮动副面板组件。
+///
+/// 依赖祖先 [ProviderScope] 与 [MediaQuery]：在窄屏（`< 840dp`）下以独立全屏二级页
+/// 呈现并响应系统返回手势，在平板/折叠屏/鸿蒙自由多窗宽屏（`>= 840dp`）下切换为并行
+/// 浮动副面板；顶栏身份徽标由宿主直接绘制，禁止插件自定义伪装。
 class PluginWindowPage extends ConsumerWidget {
   /// 构造插件独立面板页。
   const PluginWindowPage({
@@ -265,7 +269,9 @@ class PluginWindowPage extends ConsumerWidget {
               16,
               14,
               16,
-              (isFloating ? 16 : (keyboardBottom > 0 ? keyboardBottom : safeBottom) + 16),
+              (isFloating
+                  ? 16
+                  : (keyboardBottom > 0 ? keyboardBottom : safeBottom) + 16),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

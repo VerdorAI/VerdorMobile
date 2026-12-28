@@ -12,11 +12,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 /// 幽篁官方多色矢量徽标与字标资产渲染组件。
 class VerdorBrandBadge extends StatelessWidget {
   /// 构造官方多色徽标组件。
-  const VerdorBrandBadge({
-    super.key,
-    required this.kind,
-    this.size = 20,
-  });
+  const VerdorBrandBadge({super.key, required this.kind, this.size = 20});
 
   /// 徽标标识（`verdor` / `claude` / `codex` / `bamboo` / `pi`）。
   final String kind;
@@ -45,11 +41,7 @@ class VerdorBrandBadge extends StatelessWidget {
 /// 静态矢量 `Verdor` 手写字标组件（源自 `Allura` 精确轮廓路径，零 `.woff2` 兼容风险）。
 class VerdorWordmark extends StatelessWidget {
   /// 构造 `Verdor` 字标。
-  const VerdorWordmark({
-    super.key,
-    required this.color,
-    this.height = 24,
-  });
+  const VerdorWordmark({super.key, required this.color, this.height = 24});
 
   /// 字标填充颜色（跟随当前主题前景色）。
   final Color color;
@@ -70,40 +62,109 @@ class VerdorWordmark extends StatelessWidget {
 
 /// 全站 `1.75px` 线性功能图标枚举。
 enum VerdorIconKind {
+  /// 扫码配对取景框图标。
   scan,
+
+  /// 设置齿轮图标。
   settings,
+
+  /// 左侧栏抽屉开关图标。
   sidebar,
+
+  /// 右侧全屏工作区入口图标。
   panelRight,
+
+  /// 向下展开箭头图标。
   chevronDown,
+
+  /// 向上收起箭头图标。
   chevronUp,
+
+  /// 向左返回箭头图标。
   chevronLeft,
+
+  /// 向右进入箭头图标。
   chevronRight,
+
+  /// 新建加号图标。
   plus,
+
+  /// 向上发送箭头图标。
   arrowUp,
+
+  /// 停止生成方块图标。
   stop,
+
+  /// 已完成勾选图标。
   check,
+
+  /// 关闭叉号图标。
   close,
+
+  /// 更多操作三点图标。
   more,
+
+  /// 搜索放大镜图标。
   search,
+
+  /// 新建撰写图标。
   compose,
+
+  /// 置顶图钉图标。
   pin,
+
+  /// 归档收纳盒图标。
   archive,
+
+  /// 复制双页图标。
   copy,
+
+  /// 回退撤销弧形箭头图标。
   rollback,
+
+  /// 笔记本电脑设备图标。
   laptop,
+
+  /// 远端服务器节点图标。
   server,
+
+  /// 文件夹目录图标。
   folder,
+
+  /// 代码文件图标。
   fileCode,
+
+  /// Git 分支图标。
   gitBranch,
+
+  /// Git 提交节点图标。
   gitCommit,
+
+  /// 终端命令行图标。
   terminal,
+
+  /// 安全与审批盾牌图标。
   shield,
+
+  /// 生物识别面容/指纹图标。
   faceId,
+
+  /// 智能助手与技能星芒图标。
   sparkles,
+
+  /// 浅色主题太阳图标。
   sun,
+
+  /// 深色主题月亮图标。
   moon,
+
+  /// 多图层与上下文堆叠图标。
   layers,
+
+  /// 用量与配额饼图图标。
   pie,
+
+  /// 网络与浏览器地球图标。
   globe,
 }
 
@@ -146,9 +207,9 @@ class VerdorIcon extends StatelessWidget {
   }
 }
 
-// ============================================================================
+// ==============================
 // 私有 24x24 坐标系线性图标绘制器
-// ============================================================================
+// ==============================
 
 class _VerdorIconPainter extends CustomPainter {
   const _VerdorIconPainter({
@@ -157,9 +218,9 @@ class _VerdorIconPainter extends CustomPainter {
     required this.strokeWidth,
   });
 
-  final VerdorIconKind kind;
-  final Color color;
-  final double strokeWidth;
+  final VerdorIconKind kind; // 目标绘制图标枚举。
+  final Color color; // 线条描边与实心点填充色。
+  final double strokeWidth; // 线条描边粗细（逻辑像素）。
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -521,8 +582,14 @@ class _VerdorIconPainter extends CustomPainter {
         for (var i = 0; i < 8; i++) {
           final a = i * math.pi / 4;
           canvas.drawLine(
-            Offset(12 * s + math.cos(a) * 6.8 * s, 12 * s + math.sin(a) * 6.8 * s),
-            Offset(12 * s + math.cos(a) * 9.2 * s, 12 * s + math.sin(a) * 9.2 * s),
+            Offset(
+              12 * s + math.cos(a) * 6.8 * s,
+              12 * s + math.sin(a) * 6.8 * s,
+            ),
+            Offset(
+              12 * s + math.cos(a) * 9.2 * s,
+              12 * s + math.sin(a) * 9.2 * s,
+            ),
             p,
           );
         }

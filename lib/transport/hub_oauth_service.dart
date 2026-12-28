@@ -4,7 +4,7 @@
 /// - 公开客户端标识固定为 `verdor-mobile`；
 /// - 同时支持移动端深链回调（`verdor://oauth/callback`）与本机回环回调
 ///   （`http://127.0.0.1:<port>/oauth/callback`）；
-/// - 凭据对象仅在安全存储读写时反序列化，[toString] 严格脱敏，绝不打印任何 Token。
+/// - 凭据对象仅在安全存储读写时反序列化，[HubSessionRecord.toString] 严格脱敏，绝不打印任何 Token。
 library;
 
 import 'dart:async';
@@ -240,7 +240,7 @@ class OAuthPkcePair {
 
 /// `VerdorHub` OAuth2（PKCE）登录、回调拦截、Token 兑换与自动续期服务。
 class HubOAuthService {
-  /// 构造 OAuth2 服务（可选注入 [httpClient] 供单元测试替换网络客户端）。
+  /// 构造 OAuth2 服务（可选注入 [httpClientFactory] 供单元测试替换网络客户端）。
   HubOAuthService({HttpClient Function()? httpClientFactory})
     : _httpClientFactory = httpClientFactory ?? HttpClient.new;
 
@@ -400,7 +400,8 @@ class HubOAuthService {
       );
     }
     final state = parsed.queryParameters['state'] ?? '';
-    if (expectedState.isNotEmpty && !_constantTimeEquals(state, expectedState)) {
+    if (expectedState.isNotEmpty &&
+        !_constantTimeEquals(state, expectedState)) {
       throw const VerdorError(
         kind: VerdorErrorKind.unauthorized,
         userMessage: '授权安全校验未通过，请重新发起登录。',
@@ -501,9 +502,9 @@ class HubOAuthService {
     }
   }
 
-  // ==========================================================================
+  // ==============================
   // 私有网络请求与回环 HTTP 服务逻辑
-  // ==========================================================================
+  // ==============================
 
   Future<HubSessionRecord> _postTokenEndpoint({
     required String hubUrl,
@@ -549,9 +550,7 @@ class HubOAuthService {
           kind: isGrantInvalid
               ? VerdorErrorKind.unauthorized
               : VerdorErrorKind.unknown,
-          userMessage: isGrantInvalid
-              ? '授权已失效或被拒绝，请重新登录账号。'
-              : '登录未成功：$errDesc',
+          userMessage: isGrantInvalid ? '授权已失效或被拒绝，请重新登录账号。' : '登录未成功：$errDesc',
           detail: 'HTTP ${resp.statusCode} $errCode: $errDesc',
         );
       }

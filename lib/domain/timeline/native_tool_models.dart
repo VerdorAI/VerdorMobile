@@ -481,8 +481,9 @@ final class BrowserNativeToolCard extends NativeToolCardModel {
       errorCode: _preferNonEmpty(incoming.errorCode, errorCode),
       hasScreenshot: incoming.hasScreenshot || hasScreenshot,
       tabCount: incoming.tabCount > 0 ? incoming.tabCount : tabCount,
-      controlEpoch:
-          incoming.controlEpoch > 0 ? incoming.controlEpoch : controlEpoch,
+      controlEpoch: incoming.controlEpoch > 0
+          ? incoming.controlEpoch
+          : controlEpoch,
       subAction: _preferNonEmpty(incoming.subAction, subAction),
       previewOnly: incoming.previewOnly || previewOnly,
     );
@@ -566,9 +567,7 @@ final class ArtifactNativeToolCard extends NativeToolCardModel {
 
   /// 当前卡片是否已落盘并可响应用户点按查看详情。
   bool get isInteractiveReady =>
-      artifactId.isNotEmpty &&
-      !deleted &&
-      phase != NativeToolPhase.preparing;
+      artifactId.isNotEmpty && !deleted && phase != NativeToolPhase.preparing;
 
   @override
   ArtifactNativeToolCard _withCommon({
@@ -634,14 +633,17 @@ final class ArtifactNativeToolCard extends NativeToolCardModel {
       title: _preferNonEmpty(incoming.title, title),
       typeName: _preferNonEmpty(incoming.typeName, typeName),
       version: incoming.version > 0 ? incoming.version : version,
-      baseVersion: incoming.baseVersion > 0 ? incoming.baseVersion : baseVersion,
+      baseVersion: incoming.baseVersion > 0
+          ? incoming.baseVersion
+          : baseVersion,
       fileCount: incoming.fileCount > 0 ? incoming.fileCount : fileCount,
       changedPathsCount: incoming.changedPathsCount > 0
           ? incoming.changedPathsCount
           : changedPathsCount,
       conflict: incoming.conflict || conflict,
-      latestVersion:
-          incoming.latestVersion > 0 ? incoming.latestVersion : latestVersion,
+      latestVersion: incoming.latestVersion > 0
+          ? incoming.latestVersion
+          : latestVersion,
       note: _preferNonEmpty(incoming.note, note),
       linkedMountId: _preferNonEmpty(incoming.linkedMountId, linkedMountId),
       linkedRelativePath: _preferNonEmpty(
@@ -761,8 +763,9 @@ final class CommentNativeToolCard extends NativeToolCardModel {
       filePath: _preferNonEmpty(incoming.filePath, filePath),
       threadId: _preferNonEmpty(incoming.threadId, threadId),
       resolved: incoming.resolved || resolved,
-      commentCount:
-          incoming.commentCount > 0 ? incoming.commentCount : commentCount,
+      commentCount: incoming.commentCount > 0
+          ? incoming.commentCount
+          : commentCount,
       targetKind: _preferNonEmpty(incoming.targetKind, targetKind),
       targetId: _preferNonEmpty(incoming.targetId, targetId),
       lineNumber: incoming.lineNumber > 0 ? incoming.lineNumber : lineNumber,
@@ -959,14 +962,18 @@ final class SubsessionNativeToolCard extends NativeToolCardModel {
       phase: phase,
       synthetic: synthetic,
       action: _preferNonEmpty(incoming.action, action),
-      targetSessionId:
-          _preferNonEmpty(incoming.targetSessionId, targetSessionId),
+      targetSessionId: _preferNonEmpty(
+        incoming.targetSessionId,
+        targetSessionId,
+      ),
       title: _preferNonEmpty(incoming.title, title),
       providerId: _preferNonEmpty(incoming.providerId, providerId),
       modelId: _preferNonEmpty(incoming.modelId, modelId),
       isolatedWorktree: incoming.isolatedWorktree || isolatedWorktree,
-      subsessionState:
-          _preferNonEmpty(incoming.subsessionState, subsessionState),
+      subsessionState: _preferNonEmpty(
+        incoming.subsessionState,
+        subsessionState,
+      ),
       handoverToUser: incoming.handoverToUser || handoverToUser,
       itemCount: incoming.itemCount > 0 ? incoming.itemCount : itemCount,
     );
