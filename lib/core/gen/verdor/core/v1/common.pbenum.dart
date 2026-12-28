@@ -505,6 +505,41 @@ class TurnStatus extends $pb.ProtobufEnum {
   const TurnStatus._(super.value, super.name);
 }
 
+/// SessionForegroundPhase separates foreground conversational activity from transport-level active turns (BUG 0195).
+class SessionForegroundPhase extends $pb.ProtobufEnum {
+  static const SessionForegroundPhase SESSION_FOREGROUND_PHASE_UNSPECIFIED =
+      SessionForegroundPhase._(
+          0, _omitEnumNames ? '' : 'SESSION_FOREGROUND_PHASE_UNSPECIFIED');
+  static const SessionForegroundPhase SESSION_FOREGROUND_PHASE_IDLE =
+      SessionForegroundPhase._(
+          1, _omitEnumNames ? '' : 'SESSION_FOREGROUND_PHASE_IDLE');
+  static const SessionForegroundPhase SESSION_FOREGROUND_PHASE_ACTIVE =
+      SessionForegroundPhase._(
+          2, _omitEnumNames ? '' : 'SESSION_FOREGROUND_PHASE_ACTIVE');
+  static const SessionForegroundPhase
+      SESSION_FOREGROUND_PHASE_WAITING_DECISION = SessionForegroundPhase._(
+          3, _omitEnumNames ? '' : 'SESSION_FOREGROUND_PHASE_WAITING_DECISION');
+  static const SessionForegroundPhase SESSION_FOREGROUND_PHASE_WAITING_ASYNC =
+      SessionForegroundPhase._(
+          4, _omitEnumNames ? '' : 'SESSION_FOREGROUND_PHASE_WAITING_ASYNC');
+
+  static const $core.List<SessionForegroundPhase> values =
+      <SessionForegroundPhase>[
+    SESSION_FOREGROUND_PHASE_UNSPECIFIED,
+    SESSION_FOREGROUND_PHASE_IDLE,
+    SESSION_FOREGROUND_PHASE_ACTIVE,
+    SESSION_FOREGROUND_PHASE_WAITING_DECISION,
+    SESSION_FOREGROUND_PHASE_WAITING_ASYNC,
+  ];
+
+  static final $core.List<SessionForegroundPhase?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 4);
+  static SessionForegroundPhase? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const SessionForegroundPhase._(super.value, super.name);
+}
+
 /// SessionControlMode governs who currently owns interactive input and orchestration control of a session.
 class SessionControlMode extends $pb.ProtobufEnum {
   static const SessionControlMode SESSION_CONTROL_MODE_UNSPECIFIED =

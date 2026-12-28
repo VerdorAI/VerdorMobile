@@ -1423,6 +1423,7 @@ class SessionChangedNotice extends $pb.GeneratedMessage {
     $core.String? previewSummary,
     $core.String? errorSummary,
     $core.bool? waitingForDecision,
+    $1.SessionForegroundPhase? foregroundPhase,
   }) {
     final result = SessionChangedNotice._();
     if (sessionId != null) result.sessionId = sessionId;
@@ -1436,6 +1437,7 @@ class SessionChangedNotice extends $pb.GeneratedMessage {
     if (errorSummary != null) result.errorSummary = errorSummary;
     if (waitingForDecision != null)
       result.waitingForDecision = waitingForDecision;
+    if (foregroundPhase != null) result.foregroundPhase = foregroundPhase;
     return result;
   }
 
@@ -1464,6 +1466,9 @@ class SessionChangedNotice extends $pb.GeneratedMessage {
     ..aOS(7, _omitFieldNames ? '' : 'previewSummary')
     ..aOS(8, _omitFieldNames ? '' : 'errorSummary')
     ..aOB(9, _omitFieldNames ? '' : 'waitingForDecision')
+    ..aE<$1.SessionForegroundPhase>(
+        10, _omitFieldNames ? '' : 'foregroundPhase',
+        enumValues: $1.SessionForegroundPhase.values)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1569,6 +1574,15 @@ class SessionChangedNotice extends $pb.GeneratedMessage {
   $core.bool hasWaitingForDecision() => $_has(8);
   @$pb.TagNumber(9)
   void clearWaitingForDecision() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $1.SessionForegroundPhase get foregroundPhase => $_getN(9);
+  @$pb.TagNumber(10)
+  set foregroundPhase($1.SessionForegroundPhase value) => $_setField(10, value);
+  @$pb.TagNumber(10)
+  $core.bool hasForegroundPhase() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearForegroundPhase() => $_clearField(10);
 }
 
 class SessionRightSideChangedNotice extends $pb.GeneratedMessage {

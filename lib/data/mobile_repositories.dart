@@ -20,6 +20,7 @@ class SessionSummary {
     required this.subtitle,
     required this.timeLabel,
     this.isRunning = false,
+    this.isWaitingAsync = false,
     this.hasPendingApproval = false,
     this.waitingForDecision = false,
     this.pinned = false,
@@ -56,6 +57,9 @@ class SessionSummary {
 
   /// 是否正在后台生成或执行任务。
   final bool isRunning;
+
+  /// 主对话是否已静候后台子代理或定时任务完成（`SESSION_FOREGROUND_PHASE_WAITING_ASYNC`，BUG 0195）。
+  final bool isWaitingAsync;
 
   /// 是否存在待用户拍板的审批项。
   final bool hasPendingApproval;
@@ -112,6 +116,7 @@ class SessionSummary {
     String? subtitle,
     String? timeLabel,
     bool? isRunning,
+    bool? isWaitingAsync,
     bool? hasPendingApproval,
     bool? waitingForDecision,
     bool? pinned,
@@ -131,6 +136,7 @@ class SessionSummary {
       subtitle: subtitle ?? this.subtitle,
       timeLabel: timeLabel ?? this.timeLabel,
       isRunning: isRunning ?? this.isRunning,
+      isWaitingAsync: isWaitingAsync ?? this.isWaitingAsync,
       hasPendingApproval: hasPendingApproval ?? this.hasPendingApproval,
       waitingForDecision: waitingForDecision ?? this.waitingForDecision,
       pinned: pinned ?? this.pinned,

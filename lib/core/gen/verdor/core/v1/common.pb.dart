@@ -1028,6 +1028,145 @@ class HarnessInfo extends $pb.GeneratedMessage {
   $pb.PbList<HarnessAccountSummary> get accounts => $_getList(28);
 }
 
+/// SessionAsyncWaitSummary summarizes active turn-blocking asynchronous waiters while foreground output is quiescent.
+class SessionAsyncWaitSummary extends $pb.GeneratedMessage {
+  factory SessionAsyncWaitSummary({
+    $core.int? activeSubagentCount,
+    $core.int? activeScheduleCount,
+    $core.int? activeCommandCount,
+    $core.String? primarySubagentId,
+    $core.String? primaryTaskId,
+    $core.String? primaryTitle,
+    $fixnum.Int64? waitingSinceUnixMs,
+  }) {
+    final result = SessionAsyncWaitSummary._();
+    if (activeSubagentCount != null)
+      result.activeSubagentCount = activeSubagentCount;
+    if (activeScheduleCount != null)
+      result.activeScheduleCount = activeScheduleCount;
+    if (activeCommandCount != null)
+      result.activeCommandCount = activeCommandCount;
+    if (primarySubagentId != null) result.primarySubagentId = primarySubagentId;
+    if (primaryTaskId != null) result.primaryTaskId = primaryTaskId;
+    if (primaryTitle != null) result.primaryTitle = primaryTitle;
+    if (waitingSinceUnixMs != null)
+      result.waitingSinceUnixMs = waitingSinceUnixMs;
+    return result;
+  }
+
+  SessionAsyncWaitSummary._();
+
+  factory SessionAsyncWaitSummary.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SessionAsyncWaitSummary()..mergeFromBuffer(data, registry);
+  factory SessionAsyncWaitSummary.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SessionAsyncWaitSummary()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SessionAsyncWaitSummary',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SessionAsyncWaitSummary.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'activeSubagentCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'activeScheduleCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(3, _omitFieldNames ? '' : 'activeCommandCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aOS(4, _omitFieldNames ? '' : 'primarySubagentId')
+    ..aOS(5, _omitFieldNames ? '' : 'primaryTaskId')
+    ..aOS(6, _omitFieldNames ? '' : 'primaryTitle')
+    ..aInt64(7, _omitFieldNames ? '' : 'waitingSinceUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SessionAsyncWaitSummary clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SessionAsyncWaitSummary copyWith(
+          void Function(SessionAsyncWaitSummary) updates) =>
+      super.copyWith((message) => updates(message as SessionAsyncWaitSummary))
+          as SessionAsyncWaitSummary;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SessionAsyncWaitSummary() / SessionAsyncWaitSummary.new instead')
+  static SessionAsyncWaitSummary create() => SessionAsyncWaitSummary._();
+  static $pb.GeneratedMessage $_createMessage() => SessionAsyncWaitSummary._();
+  @$core.override
+  SessionAsyncWaitSummary createEmptyInstance() => SessionAsyncWaitSummary._();
+  @$core.pragma('dart2js:noInline')
+  static SessionAsyncWaitSummary getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SessionAsyncWaitSummary>(
+          SessionAsyncWaitSummary.$_createMessage);
+  static SessionAsyncWaitSummary? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get activeSubagentCount => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set activeSubagentCount($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasActiveSubagentCount() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearActiveSubagentCount() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get activeScheduleCount => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set activeScheduleCount($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasActiveScheduleCount() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearActiveScheduleCount() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get activeCommandCount => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set activeCommandCount($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasActiveCommandCount() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearActiveCommandCount() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get primarySubagentId => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set primarySubagentId($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasPrimarySubagentId() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearPrimarySubagentId() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get primaryTaskId => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set primaryTaskId($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasPrimaryTaskId() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearPrimaryTaskId() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get primaryTitle => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set primaryTitle($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasPrimaryTitle() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearPrimaryTitle() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get waitingSinceUnixMs => $_getI64(6);
+  @$pb.TagNumber(7)
+  set waitingSinceUnixMs($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasWaitingSinceUnixMs() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearWaitingSinceUnixMs() => $_clearField(7);
+}
+
 /// InstructionSnapshotMeta carries non-sensitive metadata of a resolved instruction snapshot.
 class InstructionSnapshotMeta extends $pb.GeneratedMessage {
   factory InstructionSnapshotMeta({

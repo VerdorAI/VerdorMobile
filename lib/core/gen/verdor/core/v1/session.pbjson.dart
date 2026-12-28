@@ -1024,6 +1024,14 @@ const SessionSummary$json = {
       '5': 8,
       '10': 'waitingForDecision'
     },
+    {
+      '1': 'foreground_phase',
+      '3': 48,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.SessionForegroundPhase',
+      '10': 'foregroundPhase'
+    },
   ],
 };
 
@@ -1068,7 +1076,9 @@ final $typed_data.Uint8List sessionSummaryDescriptor = $convert.base64Decode(
     'bl9zdGF0ZRgrIAEoDjIhLnZlcmRvci5jb3JlLnYxLkNvbnRpbnVhdGlvblBoYXNlUhFjb250aW'
     '51YXRpb25TdGF0ZRIdCgphY2NvdW50X2lkGCwgASgJUglhY2NvdW50SWQSIwoNYWNjb3VudF9s'
     'YWJlbBgtIAEoCVIMYWNjb3VudExhYmVsEiEKDHdvcmtzcGFjZV9pZBguIAEoCVILd29ya3NwYW'
-    'NlSWQSMAoUd2FpdGluZ19mb3JfZGVjaXNpb24YLyABKAhSEndhaXRpbmdGb3JEZWNpc2lvbg==');
+    'NlSWQSMAoUd2FpdGluZ19mb3JfZGVjaXNpb24YLyABKAhSEndhaXRpbmdGb3JEZWNpc2lvbhJR'
+    'ChBmb3JlZ3JvdW5kX3BoYXNlGDAgASgOMiYudmVyZG9yLmNvcmUudjEuU2Vzc2lvbkZvcmVncm'
+    '91bmRQaGFzZVIPZm9yZWdyb3VuZFBoYXNl');
 
 @$core.Deprecated('Use createSessionRequestDescriptor instead')
 const CreateSessionRequest$json = {
@@ -2467,6 +2477,29 @@ const SessionRuntimeState$json = {
       '5': 9,
       '10': 'promptSuggestionTurnId'
     },
+    {
+      '1': 'foreground_phase',
+      '3': 16,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.SessionForegroundPhase',
+      '10': 'foregroundPhase'
+    },
+    {
+      '1': 'async_wait',
+      '3': 17,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.SessionAsyncWaitSummary',
+      '10': 'asyncWait'
+    },
+    {
+      '1': 'last_main_activity_unix_ms',
+      '3': 18,
+      '4': 1,
+      '5': 3,
+      '10': 'lastMainActivityUnixMs'
+    },
   ],
 };
 
@@ -2487,7 +2520,11 @@ final $typed_data.Uint8List sessionRuntimeStateDescriptor = $convert.base64Decod
     'ZVBlbmRpbmcSXAoXdHVybl9lbmRfYXJjaGl2ZV9hY3Rpb24YDSABKA4yJS52ZXJkb3IuY29yZS'
     '52MS5BcmNoaXZlV29ya3RyZWVBY3Rpb25SFHR1cm5FbmRBcmNoaXZlQWN0aW9uEisKEXByb21w'
     'dF9zdWdnZXN0aW9uGA4gASgJUhBwcm9tcHRTdWdnZXN0aW9uEjkKGXByb21wdF9zdWdnZXN0aW'
-    '9uX3R1cm5faWQYDyABKAlSFnByb21wdFN1Z2dlc3Rpb25UdXJuSWQ=');
+    '9uX3R1cm5faWQYDyABKAlSFnByb21wdFN1Z2dlc3Rpb25UdXJuSWQSUQoQZm9yZWdyb3VuZF9w'
+    'aGFzZRgQIAEoDjImLnZlcmRvci5jb3JlLnYxLlNlc3Npb25Gb3JlZ3JvdW5kUGhhc2VSD2Zvcm'
+    'Vncm91bmRQaGFzZRJGCgphc3luY193YWl0GBEgASgLMicudmVyZG9yLmNvcmUudjEuU2Vzc2lv'
+    'bkFzeW5jV2FpdFN1bW1hcnlSCWFzeW5jV2FpdBI6ChpsYXN0X21haW5fYWN0aXZpdHlfdW5peF'
+    '9tcxgSIAEoA1IWbGFzdE1haW5BY3Rpdml0eVVuaXhNcw==');
 
 @$core.Deprecated('Use runtimeStateChangedEventDescriptor instead')
 const RuntimeStateChangedEvent$json = {

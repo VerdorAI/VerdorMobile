@@ -3051,6 +3051,28 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       case sessionv1.SessionServerFrame_Event.continuationCommitted:
       case sessionv1.SessionServerFrame_Event.approvalExecutionChanged:
       case sessionv1.SessionServerFrame_Event.runtimeStateChanged:
+        final rt = frame.runtimeStateChanged.runtimeState;
+        final waitingAsync =
+            rt.turnStatus == commonv1.TurnStatus.TURN_STATUS_RUNNING &&
+            rt.foregroundPhase ==
+                commonv1.SessionForegroundPhase.SESSION_FOREGROUND_PHASE_WAITING_ASYNC;
+        final sid = state.activeSessionId;
+        if (sid.isNotEmpty) {
+          _updateState((s) {
+            final updatedSessions = s.sessions.map((item) {
+              if (item.sessionId != sid) return item;
+              if (item.isWaitingAsync == waitingAsync) return item;
+              return item.copyWith(
+                isWaitingAsync: waitingAsync,
+                timeLabel: waitingAsync
+                    ? '等待后台'
+                    : (item.isRunning ? '执行中' : item.timeLabel),
+              );
+            }).toList(growable: false);
+            return s.copyWith(sessions: updatedSessions);
+          });
+        }
+
       case sessionv1.SessionServerFrame_Event.backgroundTaskUpdated:
       case sessionv1.SessionServerFrame_Event.notSet:
         break;

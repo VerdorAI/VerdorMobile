@@ -228,6 +228,10 @@ class GrpcSessionRepository {
     bool hasPendingApproval = false,
   }) {
     final isRunning = s.turnStatus == commonv1.TurnStatus.TURN_STATUS_RUNNING;
+    final isWaitingAsync =
+        isRunning &&
+        s.foregroundPhase ==
+            commonv1.SessionForegroundPhase.SESSION_FOREGROUND_PHASE_WAITING_ASYNC;
     final projectName = resolveSessionProjectName(s);
     final root = s.workspaceRoot.isNotEmpty
         ? s.workspaceRoot
@@ -244,10 +248,13 @@ class GrpcSessionRepository {
       workspaceRoot: root,
       title: s.title.isNotEmpty ? s.title : '新对话',
       subtitle: subtitle,
-      timeLabel: isRunning
+      timeLabel: isWaitingAsync
+          ? '等待后台'
+          : isRunning
           ? '执行中'
           : (waiting ? '待审批' : _formatUnixMs(s.updatedUnixMs.toInt())),
       isRunning: isRunning,
+      isWaitingAsync: isWaitingAsync,
       hasPendingApproval: hasPendingApproval,
       waitingForDecision: s.waitingForDecision,
       pinned: s.pinned,

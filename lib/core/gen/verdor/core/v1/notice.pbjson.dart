@@ -533,6 +533,14 @@ const SessionChangedNotice$json = {
       '5': 8,
       '10': 'waitingForDecision'
     },
+    {
+      '1': 'foreground_phase',
+      '3': 10,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.SessionForegroundPhase',
+      '10': 'foregroundPhase'
+    },
   ],
 };
 
@@ -544,7 +552,9 @@ final $typed_data.Uint8List sessionChangedNoticeDescriptor = $convert.base64Deco
     'Rlc3Rfc2VxGAUgASgEUglsYXRlc3RTZXESMQoVc3Bhd25lZF9ieV9zZXNzaW9uX2lkGAYgASgJ'
     'UhJzcGF3bmVkQnlTZXNzaW9uSWQSJwoPcHJldmlld19zdW1tYXJ5GAcgASgJUg5wcmV2aWV3U3'
     'VtbWFyeRIjCg1lcnJvcl9zdW1tYXJ5GAggASgJUgxlcnJvclN1bW1hcnkSMAoUd2FpdGluZ19m'
-    'b3JfZGVjaXNpb24YCSABKAhSEndhaXRpbmdGb3JEZWNpc2lvbg==');
+    'b3JfZGVjaXNpb24YCSABKAhSEndhaXRpbmdGb3JEZWNpc2lvbhJRChBmb3JlZ3JvdW5kX3BoYX'
+    'NlGAogASgOMiYudmVyZG9yLmNvcmUudjEuU2Vzc2lvbkZvcmVncm91bmRQaGFzZVIPZm9yZWdy'
+    'b3VuZFBoYXNl');
 
 @$core.Deprecated('Use sessionRightSideChangedNoticeDescriptor instead')
 const SessionRightSideChangedNotice$json = {

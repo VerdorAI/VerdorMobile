@@ -1418,6 +1418,7 @@ class SessionSummary extends $pb.GeneratedMessage {
     $core.String? accountLabel,
     $core.String? workspaceId,
     $core.bool? waitingForDecision,
+    $2.SessionForegroundPhase? foregroundPhase,
   }) {
     final result = SessionSummary._();
     if (sessionId != null) result.sessionId = sessionId;
@@ -1476,6 +1477,7 @@ class SessionSummary extends $pb.GeneratedMessage {
     if (workspaceId != null) result.workspaceId = workspaceId;
     if (waitingForDecision != null)
       result.waitingForDecision = waitingForDecision;
+    if (foregroundPhase != null) result.foregroundPhase = foregroundPhase;
     return result;
   }
 
@@ -1561,6 +1563,9 @@ class SessionSummary extends $pb.GeneratedMessage {
     ..aOS(45, _omitFieldNames ? '' : 'accountLabel')
     ..aOS(46, _omitFieldNames ? '' : 'workspaceId')
     ..aOB(47, _omitFieldNames ? '' : 'waitingForDecision')
+    ..aE<$2.SessionForegroundPhase>(
+        48, _omitFieldNames ? '' : 'foregroundPhase',
+        enumValues: $2.SessionForegroundPhase.values)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1995,6 +2000,15 @@ class SessionSummary extends $pb.GeneratedMessage {
   $core.bool hasWaitingForDecision() => $_has(46);
   @$pb.TagNumber(47)
   void clearWaitingForDecision() => $_clearField(47);
+
+  @$pb.TagNumber(48)
+  $2.SessionForegroundPhase get foregroundPhase => $_getN(47);
+  @$pb.TagNumber(48)
+  set foregroundPhase($2.SessionForegroundPhase value) => $_setField(48, value);
+  @$pb.TagNumber(48)
+  $core.bool hasForegroundPhase() => $_has(47);
+  @$pb.TagNumber(48)
+  void clearForegroundPhase() => $_clearField(48);
 }
 
 class CreateSessionRequest extends $pb.GeneratedMessage {
@@ -5654,6 +5668,9 @@ class SessionRuntimeState extends $pb.GeneratedMessage {
     ArchiveWorktreeAction? turnEndArchiveAction,
     $core.String? promptSuggestion,
     $core.String? promptSuggestionTurnId,
+    $2.SessionForegroundPhase? foregroundPhase,
+    $2.SessionAsyncWaitSummary? asyncWait,
+    $fixnum.Int64? lastMainActivityUnixMs,
   }) {
     final result = SessionRuntimeState._();
     if (revision != null) result.revision = revision;
@@ -5678,6 +5695,10 @@ class SessionRuntimeState extends $pb.GeneratedMessage {
     if (promptSuggestion != null) result.promptSuggestion = promptSuggestion;
     if (promptSuggestionTurnId != null)
       result.promptSuggestionTurnId = promptSuggestionTurnId;
+    if (foregroundPhase != null) result.foregroundPhase = foregroundPhase;
+    if (asyncWait != null) result.asyncWait = asyncWait;
+    if (lastMainActivityUnixMs != null)
+      result.lastMainActivityUnixMs = lastMainActivityUnixMs;
     return result;
   }
 
@@ -5717,6 +5738,12 @@ class SessionRuntimeState extends $pb.GeneratedMessage {
         enumValues: ArchiveWorktreeAction.values)
     ..aOS(14, _omitFieldNames ? '' : 'promptSuggestion')
     ..aOS(15, _omitFieldNames ? '' : 'promptSuggestionTurnId')
+    ..aE<$2.SessionForegroundPhase>(
+        16, _omitFieldNames ? '' : 'foregroundPhase',
+        enumValues: $2.SessionForegroundPhase.values)
+    ..aOM<$2.SessionAsyncWaitSummary>(17, _omitFieldNames ? '' : 'asyncWait',
+        subBuilder: $2.SessionAsyncWaitSummary.$_createMessage)
+    ..aInt64(18, _omitFieldNames ? '' : 'lastMainActivityUnixMs')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5873,6 +5900,35 @@ class SessionRuntimeState extends $pb.GeneratedMessage {
   $core.bool hasPromptSuggestionTurnId() => $_has(14);
   @$pb.TagNumber(15)
   void clearPromptSuggestionTurnId() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  $2.SessionForegroundPhase get foregroundPhase => $_getN(15);
+  @$pb.TagNumber(16)
+  set foregroundPhase($2.SessionForegroundPhase value) => $_setField(16, value);
+  @$pb.TagNumber(16)
+  $core.bool hasForegroundPhase() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearForegroundPhase() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $2.SessionAsyncWaitSummary get asyncWait => $_getN(16);
+  @$pb.TagNumber(17)
+  set asyncWait($2.SessionAsyncWaitSummary value) => $_setField(17, value);
+  @$pb.TagNumber(17)
+  $core.bool hasAsyncWait() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearAsyncWait() => $_clearField(17);
+  @$pb.TagNumber(17)
+  $2.SessionAsyncWaitSummary ensureAsyncWait() => $_ensure(16);
+
+  @$pb.TagNumber(18)
+  $fixnum.Int64 get lastMainActivityUnixMs => $_getI64(17);
+  @$pb.TagNumber(18)
+  set lastMainActivityUnixMs($fixnum.Int64 value) => $_setInt64(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasLastMainActivityUnixMs() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearLastMainActivityUnixMs() => $_clearField(18);
 }
 
 class RuntimeStateChangedEvent extends $pb.GeneratedMessage {

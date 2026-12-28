@@ -300,6 +300,26 @@ final $typed_data.Uint8List turnStatusDescriptor = $convert.base64Decode(
     'NfUlVOTklORxABEhkKFVRVUk5fU1RBVFVTX0NPTVBMRVRFRBACEhcKE1RVUk5fU1RBVFVTX0FC'
     'T1JURUQQAxIWChJUVVJOX1NUQVRVU19GQUlMRUQQBA==');
 
+@$core.Deprecated('Use sessionForegroundPhaseDescriptor instead')
+const SessionForegroundPhase$json = {
+  '1': 'SessionForegroundPhase',
+  '2': [
+    {'1': 'SESSION_FOREGROUND_PHASE_UNSPECIFIED', '2': 0},
+    {'1': 'SESSION_FOREGROUND_PHASE_IDLE', '2': 1},
+    {'1': 'SESSION_FOREGROUND_PHASE_ACTIVE', '2': 2},
+    {'1': 'SESSION_FOREGROUND_PHASE_WAITING_DECISION', '2': 3},
+    {'1': 'SESSION_FOREGROUND_PHASE_WAITING_ASYNC', '2': 4},
+  ],
+};
+
+/// Descriptor for `SessionForegroundPhase`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List sessionForegroundPhaseDescriptor = $convert.base64Decode(
+    'ChZTZXNzaW9uRm9yZWdyb3VuZFBoYXNlEigKJFNFU1NJT05fRk9SRUdST1VORF9QSEFTRV9VTl'
+    'NQRUNJRklFRBAAEiEKHVNFU1NJT05fRk9SRUdST1VORF9QSEFTRV9JRExFEAESIwofU0VTU0lP'
+    'Tl9GT1JFR1JPVU5EX1BIQVNFX0FDVElWRRACEi0KKVNFU1NJT05fRk9SRUdST1VORF9QSEFTRV'
+    '9XQUlUSU5HX0RFQ0lTSU9OEAMSKgomU0VTU0lPTl9GT1JFR1JPVU5EX1BIQVNFX1dBSVRJTkdf'
+    'QVNZTkMQBA==');
+
 @$core.Deprecated('Use sessionControlModeDescriptor instead')
 const SessionControlMode$json = {
   '1': 'SessionControlMode',
@@ -756,6 +776,60 @@ final $typed_data.Uint8List harnessInfoDescriptor = $convert.base64Decode(
     'Bwb3J0EiwKEmRlZmF1bHRfYWNjb3VudF9pZBgcIAEoCVIQZGVmYXVsdEFjY291bnRJZBJBCghh'
     'Y2NvdW50cxgdIAMoCzIlLnZlcmRvci5jb3JlLnYxLkhhcm5lc3NBY2NvdW50U3VtbWFyeVIIYW'
     'Njb3VudHM=');
+
+@$core.Deprecated('Use sessionAsyncWaitSummaryDescriptor instead')
+const SessionAsyncWaitSummary$json = {
+  '1': 'SessionAsyncWaitSummary',
+  '2': [
+    {
+      '1': 'active_subagent_count',
+      '3': 1,
+      '4': 1,
+      '5': 13,
+      '10': 'activeSubagentCount'
+    },
+    {
+      '1': 'active_schedule_count',
+      '3': 2,
+      '4': 1,
+      '5': 13,
+      '10': 'activeScheduleCount'
+    },
+    {
+      '1': 'active_command_count',
+      '3': 3,
+      '4': 1,
+      '5': 13,
+      '10': 'activeCommandCount'
+    },
+    {
+      '1': 'primary_subagent_id',
+      '3': 4,
+      '4': 1,
+      '5': 9,
+      '10': 'primarySubagentId'
+    },
+    {'1': 'primary_task_id', '3': 5, '4': 1, '5': 9, '10': 'primaryTaskId'},
+    {'1': 'primary_title', '3': 6, '4': 1, '5': 9, '10': 'primaryTitle'},
+    {
+      '1': 'waiting_since_unix_ms',
+      '3': 7,
+      '4': 1,
+      '5': 3,
+      '10': 'waitingSinceUnixMs'
+    },
+  ],
+};
+
+/// Descriptor for `SessionAsyncWaitSummary`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List sessionAsyncWaitSummaryDescriptor = $convert.base64Decode(
+    'ChdTZXNzaW9uQXN5bmNXYWl0U3VtbWFyeRIyChVhY3RpdmVfc3ViYWdlbnRfY291bnQYASABKA'
+    '1SE2FjdGl2ZVN1YmFnZW50Q291bnQSMgoVYWN0aXZlX3NjaGVkdWxlX2NvdW50GAIgASgNUhNh'
+    'Y3RpdmVTY2hlZHVsZUNvdW50EjAKFGFjdGl2ZV9jb21tYW5kX2NvdW50GAMgASgNUhJhY3Rpdm'
+    'VDb21tYW5kQ291bnQSLgoTcHJpbWFyeV9zdWJhZ2VudF9pZBgEIAEoCVIRcHJpbWFyeVN1YmFn'
+    'ZW50SWQSJgoPcHJpbWFyeV90YXNrX2lkGAUgASgJUg1wcmltYXJ5VGFza0lkEiMKDXByaW1hcn'
+    'lfdGl0bGUYBiABKAlSDHByaW1hcnlUaXRsZRIxChV3YWl0aW5nX3NpbmNlX3VuaXhfbXMYByAB'
+    'KANSEndhaXRpbmdTaW5jZVVuaXhNcw==');
 
 @$core.Deprecated('Use instructionSnapshotMetaDescriptor instead')
 const InstructionSnapshotMeta$json = {
