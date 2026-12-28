@@ -29,6 +29,7 @@ import 'package:verdor_mobile/core/gen/verdor/core/v1/workspace.pb.dart'
 import 'package:verdor_mobile/data/grpc_mobile_repositories.dart';
 import 'package:verdor_mobile/data/grpc_plugin_repository.dart';
 import 'package:verdor_mobile/data/mobile_repositories.dart';
+import 'package:verdor_mobile/data/native_tool_mapper.dart';
 import 'package:verdor_mobile/domain/approval/approval_models.dart';
 import 'package:verdor_mobile/domain/recovery/magic_link_parser.dart';
 import 'package:verdor_mobile/domain/recovery/session_recovery.dart';
@@ -1979,7 +1980,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         clientCmdId: 'appr-${DateTime.now().microsecondsSinceEpoch}',
         approvalId: approvalId,
         allow: allow,
-        allowAlways: allowAlways,
+        allowAlways: target.disallowAllowAlways ? false : allowAlways,
       );
     } catch (e) {
       _updateState((s) => s.copyWith(
@@ -2754,6 +2755,10 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
 
       case sessionv1.SessionServerFrame_Event.toolCallStarted:
         final tc = frame.toolCallStarted;
+        // 依据 design/0093：过滤外部子代理工具帧，防止污染主对话时间线与主计划。
+        if (tc.subagentId.trim().isNotEmpty) {
+          break;
+        }
         final groupId = frame.turnId.isNotEmpty
             ? 'trace-${frame.turnId}'
             : 'trace-${tc.toolCallId}';
@@ -2771,22 +2776,40 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           );
           updateFallbackPlan = true;
         }
+        final mappedCard = tc.hasToolMeta()
+            ? NativeToolMapper.fromProto(
+                tc.toolMeta,
+                toolCallId: tc.toolCallId,
+                fallbackPhase: NativeToolPhase.running,
+              )
+            : null;
         _updateState((s) => s.copyWith(
           activePlan: updateFallbackPlan ? fallbackPlan : null,
           clearActivePlan: updateFallbackPlan && fallbackPlan == null,
           planSteps: updateFallbackPlan
               ? (fallbackPlan?.entries ?? const <PlanStepModel>[])
               : s.planSteps,
-          timeline: TimelineReducer.upsertProcessStep(
-            state.timeline,
-            seq: seq,
-            groupId: groupId,
-            stepDescription: '执行 ${tc.toolName}',
-          ),
+          timeline: mappedCard != null
+              ? NativeToolMapper.applyNativeToolToTimeline(
+                  s.timeline,
+                  seq: seq,
+                  traceGroupId: groupId,
+                  card: mappedCard,
+                )
+              : TimelineReducer.upsertProcessStep(
+                  s.timeline,
+                  seq: seq,
+                  groupId: groupId,
+                  stepDescription: '执行 ${tc.toolName}',
+                ),
         ));
 
       case sessionv1.SessionServerFrame_Event.toolCallCompleted:
         final tc = frame.toolCallCompleted;
+        // 依据 design/0093：过滤外部子代理工具帧，防止污染主对话时间线与主计划。
+        if (tc.subagentId.trim().isNotEmpty) {
+          break;
+        }
         final groupId = frame.turnId.isNotEmpty
             ? 'trace-${frame.turnId}'
             : 'trace-${tc.toolCallId}';
@@ -2804,17 +2827,60 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           );
           updateFallbackPlan = true;
         }
+        final mappedCard = tc.hasToolMeta()
+            ? NativeToolMapper.fromProto(
+                tc.toolMeta,
+                toolCallId: tc.toolCallId,
+                fallbackPhase: tc.isError
+                    ? NativeToolPhase.failed
+                    : NativeToolPhase.succeeded,
+              )
+            : null;
         _updateState((s) => s.copyWith(
           activePlan: updateFallbackPlan ? fallbackPlan : null,
           clearActivePlan: updateFallbackPlan && fallbackPlan == null,
           planSteps: updateFallbackPlan
               ? (fallbackPlan?.entries ?? const <PlanStepModel>[])
               : s.planSteps,
-          timeline: TimelineReducer.upsertProcessStep(
-            state.timeline,
+          timeline: mappedCard != null
+              ? NativeToolMapper.applyNativeToolToTimeline(
+                  s.timeline,
+                  seq: seq,
+                  traceGroupId: groupId,
+                  card: mappedCard,
+                )
+              : TimelineReducer.upsertProcessStep(
+                  s.timeline,
+                  seq: seq,
+                  groupId: groupId,
+                  stepDescription: '${tc.isError ? '失败' : '完成'} ${tc.toolName}',
+                ),
+        ));
+
+      case sessionv1.SessionServerFrame_Event.nativeToolUpdated:
+        final nt = frame.nativeToolUpdated;
+        // 依据 design/0093：过滤外部子代理更新帧并按终态单调锁原位合并主线原生微卡。
+        if (nt.subagentId.trim().isNotEmpty || !nt.hasToolMeta()) {
+          break;
+        }
+        final mappedCard = NativeToolMapper.fromProto(
+          nt.toolMeta,
+          toolCallId: nt.toolCallId,
+          executionId: nt.nativeExecutionId,
+          fallbackPhase: NativeToolPhase.running,
+        );
+        if (mappedCard == null) {
+          break;
+        }
+        final groupId = frame.turnId.isNotEmpty
+            ? 'trace-${frame.turnId}'
+            : 'trace-${mappedCard.stableKey}';
+        _updateState((s) => s.copyWith(
+          timeline: NativeToolMapper.applyNativeToolToTimeline(
+            s.timeline,
             seq: seq,
-            groupId: groupId,
-            stepDescription: '${tc.isError ? '失败' : '完成'} ${tc.toolName}',
+            traceGroupId: groupId,
+            card: mappedCard,
           ),
         ));
 

@@ -24,6 +24,7 @@ import 'package:verdor_mobile/ui/icons/verdor_icons.dart';
 import 'package:verdor_mobile/ui/overlays/headless_popover.dart';
 import 'package:verdor_mobile/ui/renderers/docked_rim_tray.dart';
 import 'package:verdor_mobile/ui/renderers/markdown_renderer.dart';
+import 'package:verdor_mobile/ui/renderers/native_tool_card_renderer.dart';
 import 'package:verdor_mobile/ui/renderers/process_trace_renderer.dart';
 import 'package:verdor_mobile/ui/renderers/rollback_selector_renderer.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
@@ -282,6 +283,173 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
     await notifier.setSessionConfigOption(
       optionId: option.id,
       value: picked,
+    );
+  }
+
+  Future<void> _openArtifactCardPopover(
+    PaperInkTokens t,
+    ArtifactNativeToolCard card,
+  ) async {
+    final title = card.title.trim().isNotEmpty ? card.title.trim() : '会话产物';
+    final detailLines = <String>[
+      if (card.typeName.isNotEmpty) '类型：${card.typeName}',
+      if (card.version > 0) '当前版本：v${card.version}',
+      if (card.fileCount > 0) '文件数量：${card.fileCount} 个',
+      if (card.changedPathsCount > 0) '本次改动：${card.changedPathsCount} 个文件',
+      if (card.note.isNotEmpty) '说明：${card.note}',
+    ];
+    await showHeadlessPopover<void>(
+      context: context,
+      tokens: t,
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.all(6),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              title,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: t.foreground,
+              ),
+            ),
+            if (detailLines.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 8),
+              Text(
+                detailLines.join('\n'),
+                style: TextStyle(
+                  fontSize: 12.5,
+                  height: 1.55,
+                  color: t.mutedForeground,
+                ),
+              ),
+            ],
+            const SizedBox(height: 10),
+            if (card.linkedRelativePath.isNotEmpty)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  widget.onOpenWorkspaceFile(card.linkedRelativePath);
+                },
+                child: Container(
+                  width: double.infinity,
+                  height: 36,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: t.primary,
+                    borderRadius: BorderRadius.circular(MobileRadii.ctrl),
+                  ),
+                  child: Text(
+                    '在工作区查看关联文件',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: t.primaryForeground,
+                    ),
+                  ),
+                ),
+              )
+            else
+              Text(
+                '完整产物预览请在已连接的电脑端工作台打开查看。',
+                style: TextStyle(
+                  fontSize: 12,
+                  height: 1.45,
+                  color: t.mutedForeground,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openBrowserCardPopover(
+    PaperInkTokens t,
+    BrowserNativeToolCard card,
+  ) async {
+    final heading = card.isWaitingHuman
+        ? '请在电脑端浏览器完成协助'
+        : (card.pageTitle.isNotEmpty
+              ? card.pageTitle
+              : (card.displayHost.isNotEmpty ? card.displayHost : '浏览器操作'));
+    final body = card.isWaitingHuman
+        ? (card.releaseReason.isNotEmpty
+              ? '${card.releaseReason}\n\n完成电脑端浏览器操作后，幽篁将自动接续执行。'
+              : '请在已连接的电脑端浏览器窗口中完成验证或人工操作，完成后幽篁将自动接续执行。')
+        : (card.urlSummary.isNotEmpty
+              ? '当前页面地址：${card.urlSummary}\n\n移动端暂不内置网页视图，可在电脑端浏览器中查看实时画面。'
+              : '可在已连接的电脑端浏览器中查看该网页标签的实时状态。');
+    await showHeadlessPopover<void>(
+      context: context,
+      tokens: t,
+      builder: (_) => Padding(
+        padding: const EdgeInsets.all(6),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              heading,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: card.isWaitingHuman ? t.amber : t.foreground,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              body,
+              style: TextStyle(
+                fontSize: 12.5,
+                height: 1.55,
+                color: t.mutedForeground,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openCommentCardPopover(
+    PaperInkTokens t,
+    CommentNativeToolCard card,
+  ) async {
+    await showHeadlessPopover<void>(
+      context: context,
+      tokens: t,
+      builder: (_) => Padding(
+        padding: const EdgeInsets.all(6),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              card.resolved ? '评论讨论已解决' : '评论记录',
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: t.foreground,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              card.filePath.isNotEmpty
+                  ? '关联位置：${card.filePath}${card.lineNumber > 0 ? ':${card.lineNumber}' : ''}'
+                  : '该评论关联到当前会话产物，可在电脑端产物面板查看完整上下文。',
+              style: TextStyle(
+                fontSize: 12.5,
+                height: 1.55,
+                color: t.mutedForeground,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -753,6 +921,28 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
           checkpointLabel: item.checkpointLabel,
           checkpointHash: item.checkpointHash,
           onTapCheckpoint: widget.onOpenWorkspace,
+        ),
+      ),
+      NativeToolCardItem() => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: NativeToolCardRenderer(
+          tokens: t,
+          item: item,
+          onTapArtifact: (card) => _openArtifactCardPopover(t, card),
+          onTapBrowser: (card) => _openBrowserCardPopover(t, card),
+          onTapComment: (card) {
+            if (card.targetKind == 'workspace_file' &&
+                card.filePath.isNotEmpty) {
+              widget.onOpenWorkspaceFile(card.filePath);
+            } else {
+              _openCommentCardPopover(t, card);
+            }
+          },
+          onTapSubsession: (card) {
+            if (card.targetSessionId.isNotEmpty) {
+              unawaited(notifier.selectSession(card.targetSessionId));
+            }
+          },
         ),
       ),
       AssistantMarkdownItem() => Padding(

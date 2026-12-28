@@ -405,33 +405,35 @@ class _DockedRimTrayState extends State<DockedRimTray> {
                 ),
               ),
             ),
-            const SizedBox(width: 6),
-            Expanded(
-              flex: 3,
-              child: GestureDetector(
-                onTap: () => widget.onDecideApproval?.call(
-                  approval.approvalId,
-                  allow: true,
-                  allowAlways: true,
-                ),
-                child: Container(
-                  height: 34,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: t.secondary,
-                    borderRadius: BorderRadius.circular(MobileRadii.ctrl),
+            if (!approval.disallowAllowAlways) ...<Widget>[
+              const SizedBox(width: 6),
+              Expanded(
+                flex: 3,
+                child: GestureDetector(
+                  onTap: () => widget.onDecideApproval?.call(
+                    approval.approvalId,
+                    allow: true,
+                    allowAlways: true,
                   ),
-                  child: Text(
-                    '始终允许',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: t.foreground,
+                  child: Container(
+                    height: 34,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: t.secondary,
+                      borderRadius: BorderRadius.circular(MobileRadii.ctrl),
+                    ),
+                    child: Text(
+                      '始终允许',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: t.foreground,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
+            ],
             const SizedBox(width: 6),
             GestureDetector(
               key: ValueKey<String>('rim_deny_${approval.approvalId}'),

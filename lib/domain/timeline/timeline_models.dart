@@ -5,6 +5,9 @@
 library;
 
 import 'package:verdor_mobile/core/utils/fingerprint_format.dart';
+import 'package:verdor_mobile/domain/timeline/native_tool_models.dart';
+
+export 'package:verdor_mobile/domain/timeline/native_tool_models.dart';
 
 /// 对话时间线节点密封基类。
 sealed class TimelineItem {
@@ -93,6 +96,33 @@ final class ProcessTraceGroupItem extends TimelineItem {
   final int diffDeletions;
 }
 
+/// 高信号原生内置工具强类型微卡节点（`design/0093`）。
+///
+/// 固定以 `native-tool-$toolCallId`（当 `toolCallId` 为空时回退 `native-tool-$executionId`）
+/// 作为唯一标识，在 [TimelineReducer] 中与 [ProcessTraceGroupItem] 同级（`subOrder = 1`），
+/// 严格排在同 `seq` 的 [AssistantMarkdownItem]（`subOrder = 2`）之前，绝不伪造 `seq + 1`。
+final class NativeToolCardItem extends TimelineItem {
+  /// 构造原生内置工具微卡节点，自动派生稳定的 `native-tool-*` 节点标识。
+  NativeToolCardItem({
+    required super.seq,
+    required this.card,
+    String? id,
+  }) : super(id: (id != null && id.isNotEmpty) ? id : resolveItemId(card));
+
+  /// 使用已确定的节点标识构造常量微卡节点。
+  const NativeToolCardItem.withId({
+    required super.seq,
+    required super.id,
+    required this.card,
+  });
+
+  /// 依据 [card] 派生稳定节点 ID（优先 `toolCallId`，空时回退 `executionId`）。
+  static String resolveItemId(NativeToolCardModel card) => card.timelineItemId;
+
+  /// 纯 Dart 强类型原生工具微卡载荷。
+  final NativeToolCardModel card;
+}
+
 /// 按唯一 `id` 幂等去重并按 `(seq, subOrder)` 稳定排序的时间线归并器。
 class TimelineReducer {
   /// 将新增事件 [incoming] 合并至现有列表 [current]，按唯一 `item.id` 去重（保留同 `id` 最新项），
@@ -112,6 +142,21 @@ class TimelineReducer {
           ? item.id
           : '${item.runtimeType}@${item.seq}#$orderCounter';
       final prev = byKey[key];
+      if (prev != null &&
+          prev.item is NativeToolCardItem &&
+          item is NativeToolCardItem) {
+        final prevNative = prev.item as NativeToolCardItem;
+        final mergedCard = prevNative.card.mergeWith(item.card);
+        byKey[key] = _IndexedTimelineItem(
+          item: NativeToolCardItem.withId(
+            seq: item.seq > prevNative.seq ? item.seq : prevNative.seq,
+            id: prevNative.id,
+            card: mergedCard,
+          ),
+          order: prev.order,
+        );
+        return;
+      }
       byKey[key] = _IndexedTimelineItem(
         item: item,
         order: prev?.order ?? orderCounter++,
@@ -147,6 +192,7 @@ class TimelineReducer {
     return switch (item) {
       UserMessageItem() => 0,
       ProcessTraceGroupItem() => 1,
+      NativeToolCardItem() => 1,
       AssistantMarkdownItem() => 2,
     };
   }
@@ -221,6 +267,66 @@ class TimelineReducer {
         id: groupId,
         summary: '正在执行 1 步工具操作',
         steps: <String>[stepDescription],
+      ),
+    ]);
+  }
+
+  /// 流式创建或原位合并高信号原生内置工具微卡（`design/0093`）。
+  ///
+  /// - 优先按稳定节点 ID（`native-tool-$toolCallId` / `native-tool-$executionId`）查找已有条目，
+  ///   同时兼容早期仅含 `executionId` 后补齐 `toolCallId` 的归并升级，避免重复渲染双卡；
+  /// - 合并时通过 [NativeToolCardModel.mergeWith] 施加终态单调守卫，确保已终态微卡
+  ///   不被迟到的非终态帧倒退覆写。
+  static List<TimelineItem> upsertNativeToolCard(
+    List<TimelineItem> current, {
+    required int seq,
+    required NativeToolCardModel card,
+  }) {
+    final targetId = NativeToolCardItem.resolveItemId(card);
+    final trimmedToolCallId = card.toolCallId.trim();
+    final trimmedExecId = card.executionId.trim();
+    final execFallbackId = trimmedExecId.isNotEmpty
+        ? 'native-tool-$trimmedExecId'
+        : '';
+
+    var existingIdx = current.indexWhere(
+      (item) => item is NativeToolCardItem && item.id == targetId,
+    );
+    if (existingIdx < 0 && execFallbackId.isNotEmpty) {
+      existingIdx = current.indexWhere(
+        (item) =>
+            item is NativeToolCardItem &&
+            (item.id == execFallbackId ||
+                (item.card.executionId.isNotEmpty &&
+                    item.card.executionId == trimmedExecId)),
+      );
+    }
+    if (existingIdx < 0 && trimmedToolCallId.isNotEmpty) {
+      existingIdx = current.indexWhere(
+        (item) =>
+            item is NativeToolCardItem &&
+            item.card.toolCallId == trimmedToolCallId,
+      );
+    }
+
+    if (existingIdx >= 0) {
+      final prev = current[existingIdx] as NativeToolCardItem;
+      final mergedCard = prev.card.mergeWith(card);
+      final updated = NativeToolCardItem.withId(
+        seq: seq > prev.seq ? seq : prev.seq,
+        id: mergedCard.timelineItemId,
+        card: mergedCard,
+      );
+      final list = List<TimelineItem>.from(current);
+      list[existingIdx] = updated;
+      return List<TimelineItem>.unmodifiable(list);
+    }
+
+    return merge(current, <TimelineItem>[
+      NativeToolCardItem.withId(
+        seq: seq,
+        id: targetId,
+        card: card,
       ),
     ]);
   }

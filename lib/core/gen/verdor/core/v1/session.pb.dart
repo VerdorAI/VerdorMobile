@@ -15,9 +15,10 @@ import 'dart:core' as $core;
 import 'package:fixnum/fixnum.dart' as $fixnum;
 import 'package:protobuf/protobuf.dart' as $pb;
 
-import 'background.pb.dart' as $3;
-import 'common.pb.dart' as $1;
-import 'project.pb.dart' as $2;
+import 'background.pb.dart' as $4;
+import 'common.pb.dart' as $2;
+import 'native_tool.pb.dart' as $1;
+import 'project.pb.dart' as $3;
 import 'session.pbenum.dart';
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
@@ -156,11 +157,13 @@ class ToolUseContentBlock extends $pb.GeneratedMessage {
     $core.String? toolCallId,
     $core.String? toolName,
     $core.String? inputJson,
+    $1.ToolInvocationMeta? toolMeta,
   }) {
     final result = ToolUseContentBlock._();
     if (toolCallId != null) result.toolCallId = toolCallId;
     if (toolName != null) result.toolName = toolName;
     if (inputJson != null) result.inputJson = inputJson;
+    if (toolMeta != null) result.toolMeta = toolMeta;
     return result;
   }
 
@@ -180,6 +183,8 @@ class ToolUseContentBlock extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'toolCallId')
     ..aOS(2, _omitFieldNames ? '' : 'toolName')
     ..aOS(3, _omitFieldNames ? '' : 'inputJson')
+    ..aOM<$1.ToolInvocationMeta>(4, _omitFieldNames ? '' : 'toolMeta',
+        subBuilder: $1.ToolInvocationMeta.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -231,6 +236,17 @@ class ToolUseContentBlock extends $pb.GeneratedMessage {
   $core.bool hasInputJson() => $_has(2);
   @$pb.TagNumber(3)
   void clearInputJson() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $1.ToolInvocationMeta get toolMeta => $_getN(3);
+  @$pb.TagNumber(4)
+  set toolMeta($1.ToolInvocationMeta value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasToolMeta() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearToolMeta() => $_clearField(4);
+  @$pb.TagNumber(4)
+  $1.ToolInvocationMeta ensureToolMeta() => $_ensure(3);
 }
 
 class ToolResultContentBlock extends $pb.GeneratedMessage {
@@ -239,12 +255,14 @@ class ToolResultContentBlock extends $pb.GeneratedMessage {
     $core.String? toolName,
     $core.String? output,
     $core.bool? isError,
+    $1.ToolInvocationMeta? toolMeta,
   }) {
     final result = ToolResultContentBlock._();
     if (toolCallId != null) result.toolCallId = toolCallId;
     if (toolName != null) result.toolName = toolName;
     if (output != null) result.output = output;
     if (isError != null) result.isError = isError;
+    if (toolMeta != null) result.toolMeta = toolMeta;
     return result;
   }
 
@@ -265,6 +283,8 @@ class ToolResultContentBlock extends $pb.GeneratedMessage {
     ..aOS(2, _omitFieldNames ? '' : 'toolName')
     ..aOS(3, _omitFieldNames ? '' : 'output')
     ..aOB(4, _omitFieldNames ? '' : 'isError')
+    ..aOM<$1.ToolInvocationMeta>(5, _omitFieldNames ? '' : 'toolMeta',
+        subBuilder: $1.ToolInvocationMeta.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -326,6 +346,17 @@ class ToolResultContentBlock extends $pb.GeneratedMessage {
   $core.bool hasIsError() => $_has(3);
   @$pb.TagNumber(4)
   void clearIsError() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $1.ToolInvocationMeta get toolMeta => $_getN(4);
+  @$pb.TagNumber(5)
+  set toolMeta($1.ToolInvocationMeta value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasToolMeta() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearToolMeta() => $_clearField(5);
+  @$pb.TagNumber(5)
+  $1.ToolInvocationMeta ensureToolMeta() => $_ensure(4);
 }
 
 class TurnAttachment extends $pb.GeneratedMessage {
@@ -819,7 +850,7 @@ class StoredMessage extends $pb.GeneratedMessage {
     RequestedModel? requestedModel,
     $fixnum.Int64? segmentId,
     $core.String? segmentProviderId,
-    $1.HarnessKind? segmentHarnessKind,
+    $2.HarnessKind? segmentHarnessKind,
     $core.String? segmentAccountId,
   }) {
     final result = StoredMessage._();
@@ -868,8 +899,8 @@ class StoredMessage extends $pb.GeneratedMessage {
         9, _omitFieldNames ? '' : 'segmentId', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
     ..aOS(10, _omitFieldNames ? '' : 'segmentProviderId')
-    ..aE<$1.HarnessKind>(11, _omitFieldNames ? '' : 'segmentHarnessKind',
-        enumValues: $1.HarnessKind.values)
+    ..aE<$2.HarnessKind>(11, _omitFieldNames ? '' : 'segmentHarnessKind',
+        enumValues: $2.HarnessKind.values)
     ..aOS(12, _omitFieldNames ? '' : 'segmentAccountId')
     ..hasRequiredFields = false;
 
@@ -982,9 +1013,9 @@ class StoredMessage extends $pb.GeneratedMessage {
   void clearSegmentProviderId() => $_clearField(10);
 
   @$pb.TagNumber(11)
-  $1.HarnessKind get segmentHarnessKind => $_getN(10);
+  $2.HarnessKind get segmentHarnessKind => $_getN(10);
   @$pb.TagNumber(11)
-  set segmentHarnessKind($1.HarnessKind value) => $_setField(11, value);
+  set segmentHarnessKind($2.HarnessKind value) => $_setField(11, value);
   @$pb.TagNumber(11)
   $core.bool hasSegmentHarnessKind() => $_has(10);
   @$pb.TagNumber(11)
@@ -1022,10 +1053,11 @@ class PendingApproval extends $pb.GeneratedMessage {
     $core.String? subagentTitle,
     $core.String? elicitationId,
     $core.String? elicitationUrl,
-    $1.HarnessKind? originHarnessKind,
+    $2.HarnessKind? originHarnessKind,
     $core.String? originModelId,
     $core.String? originTitle,
     $core.String? decisionContext,
+    $1.ToolInvocationMeta? toolMeta,
   }) {
     final result = PendingApproval._();
     if (approvalId != null) result.approvalId = approvalId;
@@ -1053,6 +1085,7 @@ class PendingApproval extends $pb.GeneratedMessage {
     if (originModelId != null) result.originModelId = originModelId;
     if (originTitle != null) result.originTitle = originTitle;
     if (decisionContext != null) result.decisionContext = decisionContext;
+    if (toolMeta != null) result.toolMeta = toolMeta;
     return result;
   }
 
@@ -1089,11 +1122,13 @@ class PendingApproval extends $pb.GeneratedMessage {
     ..aOS(18, _omitFieldNames ? '' : 'subagentTitle')
     ..aOS(19, _omitFieldNames ? '' : 'elicitationId')
     ..aOS(20, _omitFieldNames ? '' : 'elicitationUrl')
-    ..aE<$1.HarnessKind>(21, _omitFieldNames ? '' : 'originHarnessKind',
-        enumValues: $1.HarnessKind.values)
+    ..aE<$2.HarnessKind>(21, _omitFieldNames ? '' : 'originHarnessKind',
+        enumValues: $2.HarnessKind.values)
     ..aOS(22, _omitFieldNames ? '' : 'originModelId')
     ..aOS(23, _omitFieldNames ? '' : 'originTitle')
     ..aOS(24, _omitFieldNames ? '' : 'decisionContext')
+    ..aOM<$1.ToolInvocationMeta>(25, _omitFieldNames ? '' : 'toolMeta',
+        subBuilder: $1.ToolInvocationMeta.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1287,9 +1322,9 @@ class PendingApproval extends $pb.GeneratedMessage {
   void clearElicitationUrl() => $_clearField(20);
 
   @$pb.TagNumber(21)
-  $1.HarnessKind get originHarnessKind => $_getN(20);
+  $2.HarnessKind get originHarnessKind => $_getN(20);
   @$pb.TagNumber(21)
-  set originHarnessKind($1.HarnessKind value) => $_setField(21, value);
+  set originHarnessKind($2.HarnessKind value) => $_setField(21, value);
   @$pb.TagNumber(21)
   $core.bool hasOriginHarnessKind() => $_has(20);
   @$pb.TagNumber(21)
@@ -1321,6 +1356,17 @@ class PendingApproval extends $pb.GeneratedMessage {
   $core.bool hasDecisionContext() => $_has(23);
   @$pb.TagNumber(24)
   void clearDecisionContext() => $_clearField(24);
+
+  @$pb.TagNumber(25)
+  $1.ToolInvocationMeta get toolMeta => $_getN(24);
+  @$pb.TagNumber(25)
+  set toolMeta($1.ToolInvocationMeta value) => $_setField(25, value);
+  @$pb.TagNumber(25)
+  $core.bool hasToolMeta() => $_has(24);
+  @$pb.TagNumber(25)
+  void clearToolMeta() => $_clearField(25);
+  @$pb.TagNumber(25)
+  $1.ToolInvocationMeta ensureToolMeta() => $_ensure(24);
 }
 
 class SessionSummary extends $pb.GeneratedMessage {
@@ -1331,13 +1377,13 @@ class SessionSummary extends $pb.GeneratedMessage {
     $core.String? effectiveCwd,
     $core.String? worktreePath,
     $core.String? worktreeBranch,
-    $1.HarnessKind? harnessKind,
-    $1.HarnessCapabilities? harnessCapabilities,
+    $2.HarnessKind? harnessKind,
+    $2.HarnessCapabilities? harnessCapabilities,
     $core.String? externalSessionId,
-    $1.InstructionSnapshotMeta? instructionMeta,
+    $2.InstructionSnapshotMeta? instructionMeta,
     $fixnum.Int64? latestSeq,
     $core.String? activeTurnId,
-    $1.TurnStatus? turnStatus,
+    $2.TurnStatus? turnStatus,
     $fixnum.Int64? createdUnixMs,
     $fixnum.Int64? updatedUnixMs,
     $core.String? modelProvider,
@@ -1345,12 +1391,12 @@ class SessionSummary extends $pb.GeneratedMessage {
     $core.int? undoCount,
     $core.String? projectId,
     $core.String? projectHash,
-    $core.Iterable<$2.ProjectMount>? mountedRepos,
+    $core.Iterable<$3.ProjectMount>? mountedRepos,
     $core.String? parentSessionId,
     $core.int? subsessionDepth,
     $core.String? subsessionState,
     $core.String? spawnPurpose,
-    $core.Iterable<$1.SessionConfigOption>? configOptions,
+    $core.Iterable<$2.SessionConfigOption>? configOptions,
     $core.Iterable<SessionTagBinding>? tags,
     $fixnum.Int64? lastReadSeq,
     $core.int? pendingContextDeltaCount,
@@ -1361,7 +1407,7 @@ class SessionSummary extends $pb.GeneratedMessage {
     $core.bool? hasArchiveSnapshot,
     ArchiveWorktreeState? archiveWorktreeState,
     $core.String? providerId,
-    $1.SessionControlMode? controlMode,
+    $2.SessionControlMode? controlMode,
     $core.String? spawnedBySessionId,
     $fixnum.Int64? controlUpdatedUnixMs,
     $fixnum.Int64? activeSegmentId,
@@ -1452,21 +1498,21 @@ class SessionSummary extends $pb.GeneratedMessage {
     ..aOS(4, _omitFieldNames ? '' : 'effectiveCwd')
     ..aOS(5, _omitFieldNames ? '' : 'worktreePath')
     ..aOS(6, _omitFieldNames ? '' : 'worktreeBranch')
-    ..aE<$1.HarnessKind>(7, _omitFieldNames ? '' : 'harnessKind',
-        enumValues: $1.HarnessKind.values)
-    ..aOM<$1.HarnessCapabilities>(
+    ..aE<$2.HarnessKind>(7, _omitFieldNames ? '' : 'harnessKind',
+        enumValues: $2.HarnessKind.values)
+    ..aOM<$2.HarnessCapabilities>(
         8, _omitFieldNames ? '' : 'harnessCapabilities',
-        subBuilder: $1.HarnessCapabilities.$_createMessage)
+        subBuilder: $2.HarnessCapabilities.$_createMessage)
     ..aOS(9, _omitFieldNames ? '' : 'externalSessionId')
-    ..aOM<$1.InstructionSnapshotMeta>(
+    ..aOM<$2.InstructionSnapshotMeta>(
         10, _omitFieldNames ? '' : 'instructionMeta',
-        subBuilder: $1.InstructionSnapshotMeta.$_createMessage)
+        subBuilder: $2.InstructionSnapshotMeta.$_createMessage)
     ..a<$fixnum.Int64>(
         11, _omitFieldNames ? '' : 'latestSeq', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
     ..aOS(12, _omitFieldNames ? '' : 'activeTurnId')
-    ..aE<$1.TurnStatus>(13, _omitFieldNames ? '' : 'turnStatus',
-        enumValues: $1.TurnStatus.values)
+    ..aE<$2.TurnStatus>(13, _omitFieldNames ? '' : 'turnStatus',
+        enumValues: $2.TurnStatus.values)
     ..aInt64(14, _omitFieldNames ? '' : 'createdUnixMs')
     ..aInt64(15, _omitFieldNames ? '' : 'updatedUnixMs')
     ..aOS(16, _omitFieldNames ? '' : 'modelProvider')
@@ -1474,15 +1520,15 @@ class SessionSummary extends $pb.GeneratedMessage {
     ..aI(18, _omitFieldNames ? '' : 'undoCount', fieldType: $pb.PbFieldType.OU3)
     ..aOS(19, _omitFieldNames ? '' : 'projectId')
     ..aOS(20, _omitFieldNames ? '' : 'projectHash')
-    ..pPM<$2.ProjectMount>(21, _omitFieldNames ? '' : 'mountedRepos',
-        subBuilder: $2.ProjectMount.$_createMessage)
+    ..pPM<$3.ProjectMount>(21, _omitFieldNames ? '' : 'mountedRepos',
+        subBuilder: $3.ProjectMount.$_createMessage)
     ..aOS(22, _omitFieldNames ? '' : 'parentSessionId')
     ..aI(23, _omitFieldNames ? '' : 'subsessionDepth',
         fieldType: $pb.PbFieldType.OU3)
     ..aOS(24, _omitFieldNames ? '' : 'subsessionState')
     ..aOS(25, _omitFieldNames ? '' : 'spawnPurpose')
-    ..pPM<$1.SessionConfigOption>(26, _omitFieldNames ? '' : 'configOptions',
-        subBuilder: $1.SessionConfigOption.$_createMessage)
+    ..pPM<$2.SessionConfigOption>(26, _omitFieldNames ? '' : 'configOptions',
+        subBuilder: $2.SessionConfigOption.$_createMessage)
     ..pPM<SessionTagBinding>(27, _omitFieldNames ? '' : 'tags',
         subBuilder: SessionTagBinding.$_createMessage)
     ..a<$fixnum.Int64>(
@@ -1499,8 +1545,8 @@ class SessionSummary extends $pb.GeneratedMessage {
         35, _omitFieldNames ? '' : 'archiveWorktreeState',
         enumValues: ArchiveWorktreeState.values)
     ..aOS(36, _omitFieldNames ? '' : 'providerId')
-    ..aE<$1.SessionControlMode>(37, _omitFieldNames ? '' : 'controlMode',
-        enumValues: $1.SessionControlMode.values)
+    ..aE<$2.SessionControlMode>(37, _omitFieldNames ? '' : 'controlMode',
+        enumValues: $2.SessionControlMode.values)
     ..aOS(38, _omitFieldNames ? '' : 'spawnedBySessionId')
     ..aInt64(39, _omitFieldNames ? '' : 'controlUpdatedUnixMs')
     ..a<$fixnum.Int64>(
@@ -1594,24 +1640,24 @@ class SessionSummary extends $pb.GeneratedMessage {
   void clearWorktreeBranch() => $_clearField(6);
 
   @$pb.TagNumber(7)
-  $1.HarnessKind get harnessKind => $_getN(6);
+  $2.HarnessKind get harnessKind => $_getN(6);
   @$pb.TagNumber(7)
-  set harnessKind($1.HarnessKind value) => $_setField(7, value);
+  set harnessKind($2.HarnessKind value) => $_setField(7, value);
   @$pb.TagNumber(7)
   $core.bool hasHarnessKind() => $_has(6);
   @$pb.TagNumber(7)
   void clearHarnessKind() => $_clearField(7);
 
   @$pb.TagNumber(8)
-  $1.HarnessCapabilities get harnessCapabilities => $_getN(7);
+  $2.HarnessCapabilities get harnessCapabilities => $_getN(7);
   @$pb.TagNumber(8)
-  set harnessCapabilities($1.HarnessCapabilities value) => $_setField(8, value);
+  set harnessCapabilities($2.HarnessCapabilities value) => $_setField(8, value);
   @$pb.TagNumber(8)
   $core.bool hasHarnessCapabilities() => $_has(7);
   @$pb.TagNumber(8)
   void clearHarnessCapabilities() => $_clearField(8);
   @$pb.TagNumber(8)
-  $1.HarnessCapabilities ensureHarnessCapabilities() => $_ensure(7);
+  $2.HarnessCapabilities ensureHarnessCapabilities() => $_ensure(7);
 
   @$pb.TagNumber(9)
   $core.String get externalSessionId => $_getSZ(8);
@@ -1623,16 +1669,16 @@ class SessionSummary extends $pb.GeneratedMessage {
   void clearExternalSessionId() => $_clearField(9);
 
   @$pb.TagNumber(10)
-  $1.InstructionSnapshotMeta get instructionMeta => $_getN(9);
+  $2.InstructionSnapshotMeta get instructionMeta => $_getN(9);
   @$pb.TagNumber(10)
-  set instructionMeta($1.InstructionSnapshotMeta value) =>
+  set instructionMeta($2.InstructionSnapshotMeta value) =>
       $_setField(10, value);
   @$pb.TagNumber(10)
   $core.bool hasInstructionMeta() => $_has(9);
   @$pb.TagNumber(10)
   void clearInstructionMeta() => $_clearField(10);
   @$pb.TagNumber(10)
-  $1.InstructionSnapshotMeta ensureInstructionMeta() => $_ensure(9);
+  $2.InstructionSnapshotMeta ensureInstructionMeta() => $_ensure(9);
 
   @$pb.TagNumber(11)
   $fixnum.Int64 get latestSeq => $_getI64(10);
@@ -1653,9 +1699,9 @@ class SessionSummary extends $pb.GeneratedMessage {
   void clearActiveTurnId() => $_clearField(12);
 
   @$pb.TagNumber(13)
-  $1.TurnStatus get turnStatus => $_getN(12);
+  $2.TurnStatus get turnStatus => $_getN(12);
   @$pb.TagNumber(13)
-  set turnStatus($1.TurnStatus value) => $_setField(13, value);
+  set turnStatus($2.TurnStatus value) => $_setField(13, value);
   @$pb.TagNumber(13)
   $core.bool hasTurnStatus() => $_has(12);
   @$pb.TagNumber(13)
@@ -1725,7 +1771,7 @@ class SessionSummary extends $pb.GeneratedMessage {
   void clearProjectHash() => $_clearField(20);
 
   @$pb.TagNumber(21)
-  $pb.PbList<$2.ProjectMount> get mountedRepos => $_getList(20);
+  $pb.PbList<$3.ProjectMount> get mountedRepos => $_getList(20);
 
   @$pb.TagNumber(22)
   $core.String get parentSessionId => $_getSZ(21);
@@ -1764,7 +1810,7 @@ class SessionSummary extends $pb.GeneratedMessage {
   void clearSpawnPurpose() => $_clearField(25);
 
   @$pb.TagNumber(26)
-  $pb.PbList<$1.SessionConfigOption> get configOptions => $_getList(25);
+  $pb.PbList<$2.SessionConfigOption> get configOptions => $_getList(25);
 
   @$pb.TagNumber(27)
   $pb.PbList<SessionTagBinding> get tags => $_getList(26);
@@ -1852,9 +1898,9 @@ class SessionSummary extends $pb.GeneratedMessage {
   void clearProviderId() => $_clearField(36);
 
   @$pb.TagNumber(37)
-  $1.SessionControlMode get controlMode => $_getN(36);
+  $2.SessionControlMode get controlMode => $_getN(36);
   @$pb.TagNumber(37)
-  set controlMode($1.SessionControlMode value) => $_setField(37, value);
+  set controlMode($2.SessionControlMode value) => $_setField(37, value);
   @$pb.TagNumber(37)
   $core.bool hasControlMode() => $_has(36);
   @$pb.TagNumber(37)
@@ -1954,9 +2000,9 @@ class SessionSummary extends $pb.GeneratedMessage {
 class CreateSessionRequest extends $pb.GeneratedMessage {
   factory CreateSessionRequest({
     $core.String? workspaceRoot,
-    $1.HarnessKind? harnessKind,
+    $2.HarnessKind? harnessKind,
     $core.String? title,
-    $1.WorktreeMode? worktreeMode,
+    $2.WorktreeMode? worktreeMode,
     $core.String? worktreeBranch,
     $core.String? modelProvider,
     $core.String? modelId,
@@ -1965,7 +2011,7 @@ class CreateSessionRequest extends $pb.GeneratedMessage {
     $core.Iterable<$core.String>? repoIds,
     $core.String? parentSessionId,
     $core.String? spawnPurpose,
-    $1.SessionControlMode? initialControlMode,
+    $2.SessionControlMode? initialControlMode,
     $core.String? spawnedBySessionId,
     $core.bool? handoverToUserAfterFirstTurn,
     $core.String? providerId,
@@ -2018,11 +2064,11 @@ class CreateSessionRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: CreateSessionRequest.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'workspaceRoot')
-    ..aE<$1.HarnessKind>(2, _omitFieldNames ? '' : 'harnessKind',
-        enumValues: $1.HarnessKind.values)
+    ..aE<$2.HarnessKind>(2, _omitFieldNames ? '' : 'harnessKind',
+        enumValues: $2.HarnessKind.values)
     ..aOS(3, _omitFieldNames ? '' : 'title')
-    ..aE<$1.WorktreeMode>(4, _omitFieldNames ? '' : 'worktreeMode',
-        enumValues: $1.WorktreeMode.values)
+    ..aE<$2.WorktreeMode>(4, _omitFieldNames ? '' : 'worktreeMode',
+        enumValues: $2.WorktreeMode.values)
     ..aOS(5, _omitFieldNames ? '' : 'worktreeBranch')
     ..aOS(6, _omitFieldNames ? '' : 'modelProvider')
     ..aOS(7, _omitFieldNames ? '' : 'modelId')
@@ -2035,8 +2081,8 @@ class CreateSessionRequest extends $pb.GeneratedMessage {
     ..pPS(10, _omitFieldNames ? '' : 'repoIds')
     ..aOS(11, _omitFieldNames ? '' : 'parentSessionId')
     ..aOS(12, _omitFieldNames ? '' : 'spawnPurpose')
-    ..aE<$1.SessionControlMode>(13, _omitFieldNames ? '' : 'initialControlMode',
-        enumValues: $1.SessionControlMode.values)
+    ..aE<$2.SessionControlMode>(13, _omitFieldNames ? '' : 'initialControlMode',
+        enumValues: $2.SessionControlMode.values)
     ..aOS(14, _omitFieldNames ? '' : 'spawnedBySessionId')
     ..aOB(15, _omitFieldNames ? '' : 'handoverToUserAfterFirstTurn')
     ..aOS(16, _omitFieldNames ? '' : 'providerId')
@@ -2080,9 +2126,9 @@ class CreateSessionRequest extends $pb.GeneratedMessage {
   void clearWorkspaceRoot() => $_clearField(1);
 
   @$pb.TagNumber(2)
-  $1.HarnessKind get harnessKind => $_getN(1);
+  $2.HarnessKind get harnessKind => $_getN(1);
   @$pb.TagNumber(2)
-  set harnessKind($1.HarnessKind value) => $_setField(2, value);
+  set harnessKind($2.HarnessKind value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasHarnessKind() => $_has(1);
   @$pb.TagNumber(2)
@@ -2098,9 +2144,9 @@ class CreateSessionRequest extends $pb.GeneratedMessage {
   void clearTitle() => $_clearField(3);
 
   @$pb.TagNumber(4)
-  $1.WorktreeMode get worktreeMode => $_getN(3);
+  $2.WorktreeMode get worktreeMode => $_getN(3);
   @$pb.TagNumber(4)
-  set worktreeMode($1.WorktreeMode value) => $_setField(4, value);
+  set worktreeMode($2.WorktreeMode value) => $_setField(4, value);
   @$pb.TagNumber(4)
   $core.bool hasWorktreeMode() => $_has(3);
   @$pb.TagNumber(4)
@@ -2167,9 +2213,9 @@ class CreateSessionRequest extends $pb.GeneratedMessage {
   void clearSpawnPurpose() => $_clearField(12);
 
   @$pb.TagNumber(13)
-  $1.SessionControlMode get initialControlMode => $_getN(12);
+  $2.SessionControlMode get initialControlMode => $_getN(12);
   @$pb.TagNumber(13)
-  set initialControlMode($1.SessionControlMode value) => $_setField(13, value);
+  set initialControlMode($2.SessionControlMode value) => $_setField(13, value);
   @$pb.TagNumber(13)
   $core.bool hasInitialControlMode() => $_has(12);
   @$pb.TagNumber(13)
@@ -2453,7 +2499,7 @@ class BootstrapAuthRequiredEvent extends $pb.GeneratedMessage {
     $core.String? reason,
     $core.String? authUrl,
     $core.String? failedPhase,
-    $core.Iterable<$1.HarnessAuthMethod>? authMethods,
+    $core.Iterable<$2.HarnessAuthMethod>? authMethods,
     $core.String? accountId,
     $core.String? accountLabel,
   }) {
@@ -2487,8 +2533,8 @@ class BootstrapAuthRequiredEvent extends $pb.GeneratedMessage {
     ..aOS(3, _omitFieldNames ? '' : 'reason')
     ..aOS(4, _omitFieldNames ? '' : 'authUrl')
     ..aOS(5, _omitFieldNames ? '' : 'failedPhase')
-    ..pPM<$1.HarnessAuthMethod>(6, _omitFieldNames ? '' : 'authMethods',
-        subBuilder: $1.HarnessAuthMethod.$_createMessage)
+    ..pPM<$2.HarnessAuthMethod>(6, _omitFieldNames ? '' : 'authMethods',
+        subBuilder: $2.HarnessAuthMethod.$_createMessage)
     ..aOS(7, _omitFieldNames ? '' : 'accountId')
     ..aOS(8, _omitFieldNames ? '' : 'accountLabel')
     ..hasRequiredFields = false;
@@ -2566,7 +2612,7 @@ class BootstrapAuthRequiredEvent extends $pb.GeneratedMessage {
   void clearFailedPhase() => $_clearField(5);
 
   @$pb.TagNumber(6)
-  $pb.PbList<$1.HarnessAuthMethod> get authMethods => $_getList(5);
+  $pb.PbList<$2.HarnessAuthMethod> get authMethods => $_getList(5);
 
   @$pb.TagNumber(7)
   $core.String get accountId => $_getSZ(6);
@@ -3080,7 +3126,7 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
     $core.bool? hasMoreMessages,
     $fixnum.Int64? oldestMessageSeq,
     $core.Iterable<ExternalSubagentSnapshot>? externalSubagents,
-    $core.Iterable<$1.SlashCommandInfo>? availableCommands,
+    $core.Iterable<$2.SlashCommandInfo>? availableCommands,
     SessionRecap? recap,
     QueueUpdatedEvent? deliveryQueue,
     $core.Iterable<ContinuationMarker>? continuationMarkers,
@@ -3091,7 +3137,7 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
     SessionRightSideState? rightSideState,
     SessionRecapStatus? recapStatus,
     $core.Iterable<SessionPlanSnapshot>? plans,
-    $core.Iterable<$3.BackgroundTaskSummary>? sessionTasks,
+    $core.Iterable<$4.BackgroundTaskSummary>? sessionTasks,
   }) {
     final result = GetSessionSnapshotResponse._();
     if (session != null) result.session = session;
@@ -3154,8 +3200,8 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
     ..pPM<ExternalSubagentSnapshot>(
         8, _omitFieldNames ? '' : 'externalSubagents',
         subBuilder: ExternalSubagentSnapshot.$_createMessage)
-    ..pPM<$1.SlashCommandInfo>(9, _omitFieldNames ? '' : 'availableCommands',
-        subBuilder: $1.SlashCommandInfo.$_createMessage)
+    ..pPM<$2.SlashCommandInfo>(9, _omitFieldNames ? '' : 'availableCommands',
+        subBuilder: $2.SlashCommandInfo.$_createMessage)
     ..aOM<SessionRecap>(10, _omitFieldNames ? '' : 'recap',
         subBuilder: SessionRecap.$_createMessage)
     ..aOM<QueueUpdatedEvent>(11, _omitFieldNames ? '' : 'deliveryQueue',
@@ -3177,8 +3223,8 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
         subBuilder: SessionRecapStatus.$_createMessage)
     ..pPM<SessionPlanSnapshot>(19, _omitFieldNames ? '' : 'plans',
         subBuilder: SessionPlanSnapshot.$_createMessage)
-    ..pPM<$3.BackgroundTaskSummary>(20, _omitFieldNames ? '' : 'sessionTasks',
-        subBuilder: $3.BackgroundTaskSummary.$_createMessage)
+    ..pPM<$4.BackgroundTaskSummary>(20, _omitFieldNames ? '' : 'sessionTasks',
+        subBuilder: $4.BackgroundTaskSummary.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3259,7 +3305,7 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
   $pb.PbList<ExternalSubagentSnapshot> get externalSubagents => $_getList(7);
 
   @$pb.TagNumber(9)
-  $pb.PbList<$1.SlashCommandInfo> get availableCommands => $_getList(8);
+  $pb.PbList<$2.SlashCommandInfo> get availableCommands => $_getList(8);
 
   @$pb.TagNumber(10)
   SessionRecap get recap => $_getN(9);
@@ -3348,7 +3394,7 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
   $pb.PbList<SessionPlanSnapshot> get plans => $_getList(18);
 
   @$pb.TagNumber(20)
-  $pb.PbList<$3.BackgroundTaskSummary> get sessionTasks => $_getList(19);
+  $pb.PbList<$4.BackgroundTaskSummary> get sessionTasks => $_getList(19);
 }
 
 /// Latest completed recap; never included in the conversation transcript.
@@ -4801,6 +4847,7 @@ enum SessionServerFrame_Event {
   runtimeStateChanged,
   planUpdated,
   backgroundTaskUpdated,
+  nativeToolUpdated,
   notSet
 }
 
@@ -4842,7 +4889,8 @@ class SessionServerFrame extends $pb.GeneratedMessage {
     ApprovalExecutionChangedEvent? approvalExecutionChanged,
     RuntimeStateChangedEvent? runtimeStateChanged,
     PlanUpdatedEvent? planUpdated,
-    $3.BackgroundTaskSummary? backgroundTaskUpdated,
+    $4.BackgroundTaskSummary? backgroundTaskUpdated,
+    $1.NativeToolUpdatedEvent? nativeToolUpdated,
   }) {
     final result = SessionServerFrame._();
     if (sessionId != null) result.sessionId = sessionId;
@@ -4890,6 +4938,7 @@ class SessionServerFrame extends $pb.GeneratedMessage {
     if (planUpdated != null) result.planUpdated = planUpdated;
     if (backgroundTaskUpdated != null)
       result.backgroundTaskUpdated = backgroundTaskUpdated;
+    if (nativeToolUpdated != null) result.nativeToolUpdated = nativeToolUpdated;
     return result;
   }
 
@@ -4937,6 +4986,7 @@ class SessionServerFrame extends $pb.GeneratedMessage {
     40: SessionServerFrame_Event.runtimeStateChanged,
     41: SessionServerFrame_Event.planUpdated,
     42: SessionServerFrame_Event.backgroundTaskUpdated,
+    43: SessionServerFrame_Event.nativeToolUpdated,
     0: SessionServerFrame_Event.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -4976,7 +5026,8 @@ class SessionServerFrame extends $pb.GeneratedMessage {
       39,
       40,
       41,
-      42
+      42,
+      43
     ])
     ..aOS(1, _omitFieldNames ? '' : 'sessionId')
     ..a<$fixnum.Int64>(2, _omitFieldNames ? '' : 'seq', $pb.PbFieldType.OU6,
@@ -5061,9 +5112,12 @@ class SessionServerFrame extends $pb.GeneratedMessage {
         subBuilder: RuntimeStateChangedEvent.$_createMessage)
     ..aOM<PlanUpdatedEvent>(41, _omitFieldNames ? '' : 'planUpdated',
         subBuilder: PlanUpdatedEvent.$_createMessage)
-    ..aOM<$3.BackgroundTaskSummary>(
+    ..aOM<$4.BackgroundTaskSummary>(
         42, _omitFieldNames ? '' : 'backgroundTaskUpdated',
-        subBuilder: $3.BackgroundTaskSummary.$_createMessage)
+        subBuilder: $4.BackgroundTaskSummary.$_createMessage)
+    ..aOM<$1.NativeToolUpdatedEvent>(
+        43, _omitFieldNames ? '' : 'nativeToolUpdated',
+        subBuilder: $1.NativeToolUpdatedEvent.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5121,6 +5175,7 @@ class SessionServerFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(40)
   @$pb.TagNumber(41)
   @$pb.TagNumber(42)
+  @$pb.TagNumber(43)
   SessionServerFrame_Event whichEvent() =>
       _SessionServerFrame_EventByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(10)
@@ -5156,6 +5211,7 @@ class SessionServerFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(40)
   @$pb.TagNumber(41)
   @$pb.TagNumber(42)
+  @$pb.TagNumber(43)
   void clearEvent() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -5556,16 +5612,28 @@ class SessionServerFrame extends $pb.GeneratedMessage {
   PlanUpdatedEvent ensurePlanUpdated() => $_ensure(35);
 
   @$pb.TagNumber(42)
-  $3.BackgroundTaskSummary get backgroundTaskUpdated => $_getN(36);
+  $4.BackgroundTaskSummary get backgroundTaskUpdated => $_getN(36);
   @$pb.TagNumber(42)
-  set backgroundTaskUpdated($3.BackgroundTaskSummary value) =>
+  set backgroundTaskUpdated($4.BackgroundTaskSummary value) =>
       $_setField(42, value);
   @$pb.TagNumber(42)
   $core.bool hasBackgroundTaskUpdated() => $_has(36);
   @$pb.TagNumber(42)
   void clearBackgroundTaskUpdated() => $_clearField(42);
   @$pb.TagNumber(42)
-  $3.BackgroundTaskSummary ensureBackgroundTaskUpdated() => $_ensure(36);
+  $4.BackgroundTaskSummary ensureBackgroundTaskUpdated() => $_ensure(36);
+
+  @$pb.TagNumber(43)
+  $1.NativeToolUpdatedEvent get nativeToolUpdated => $_getN(37);
+  @$pb.TagNumber(43)
+  set nativeToolUpdated($1.NativeToolUpdatedEvent value) =>
+      $_setField(43, value);
+  @$pb.TagNumber(43)
+  $core.bool hasNativeToolUpdated() => $_has(37);
+  @$pb.TagNumber(43)
+  void clearNativeToolUpdated() => $_clearField(43);
+  @$pb.TagNumber(43)
+  $1.NativeToolUpdatedEvent ensureNativeToolUpdated() => $_ensure(37);
 }
 
 /// Authoritative session runtime state projection with monotonic revision (BUG 0112).
@@ -5573,7 +5641,7 @@ class SessionRuntimeState extends $pb.GeneratedMessage {
   factory SessionRuntimeState({
     $fixnum.Int64? revision,
     $core.String? activeTurnId,
-    $1.TurnStatus? turnStatus,
+    $2.TurnStatus? turnStatus,
     $core.bool? waitingForDecision,
     $core.String? waitingDecisionTurnId,
     HarnessRuntimeState? harnessState,
@@ -5630,8 +5698,8 @@ class SessionRuntimeState extends $pb.GeneratedMessage {
         1, _omitFieldNames ? '' : 'revision', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
     ..aOS(2, _omitFieldNames ? '' : 'activeTurnId')
-    ..aE<$1.TurnStatus>(3, _omitFieldNames ? '' : 'turnStatus',
-        enumValues: $1.TurnStatus.values)
+    ..aE<$2.TurnStatus>(3, _omitFieldNames ? '' : 'turnStatus',
+        enumValues: $2.TurnStatus.values)
     ..aOB(4, _omitFieldNames ? '' : 'waitingForDecision')
     ..aOS(5, _omitFieldNames ? '' : 'waitingDecisionTurnId')
     ..aE<HarnessRuntimeState>(6, _omitFieldNames ? '' : 'harnessState',
@@ -5693,9 +5761,9 @@ class SessionRuntimeState extends $pb.GeneratedMessage {
   void clearActiveTurnId() => $_clearField(2);
 
   @$pb.TagNumber(3)
-  $1.TurnStatus get turnStatus => $_getN(2);
+  $2.TurnStatus get turnStatus => $_getN(2);
   @$pb.TagNumber(3)
-  set turnStatus($1.TurnStatus value) => $_setField(3, value);
+  set turnStatus($2.TurnStatus value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasTurnStatus() => $_has(2);
   @$pb.TagNumber(3)
@@ -5872,8 +5940,8 @@ class RuntimeStateChangedEvent extends $pb.GeneratedMessage {
 
 class SessionControlChangedEvent extends $pb.GeneratedMessage {
   factory SessionControlChangedEvent({
-    $1.SessionControlMode? previousMode,
-    $1.SessionControlMode? currentMode,
+    $2.SessionControlMode? previousMode,
+    $2.SessionControlMode? currentMode,
     $core.String? changedByClientId,
     $core.String? handbackSummary,
   }) {
@@ -5898,10 +5966,10 @@ class SessionControlChangedEvent extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'SessionControlChangedEvent',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: SessionControlChangedEvent.$_createMessage)
-    ..aE<$1.SessionControlMode>(1, _omitFieldNames ? '' : 'previousMode',
-        enumValues: $1.SessionControlMode.values)
-    ..aE<$1.SessionControlMode>(2, _omitFieldNames ? '' : 'currentMode',
-        enumValues: $1.SessionControlMode.values)
+    ..aE<$2.SessionControlMode>(1, _omitFieldNames ? '' : 'previousMode',
+        enumValues: $2.SessionControlMode.values)
+    ..aE<$2.SessionControlMode>(2, _omitFieldNames ? '' : 'currentMode',
+        enumValues: $2.SessionControlMode.values)
     ..aOS(3, _omitFieldNames ? '' : 'changedByClientId')
     ..aOS(4, _omitFieldNames ? '' : 'handbackSummary')
     ..hasRequiredFields = false;
@@ -5934,18 +6002,18 @@ class SessionControlChangedEvent extends $pb.GeneratedMessage {
   static SessionControlChangedEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $1.SessionControlMode get previousMode => $_getN(0);
+  $2.SessionControlMode get previousMode => $_getN(0);
   @$pb.TagNumber(1)
-  set previousMode($1.SessionControlMode value) => $_setField(1, value);
+  set previousMode($2.SessionControlMode value) => $_setField(1, value);
   @$pb.TagNumber(1)
   $core.bool hasPreviousMode() => $_has(0);
   @$pb.TagNumber(1)
   void clearPreviousMode() => $_clearField(1);
 
   @$pb.TagNumber(2)
-  $1.SessionControlMode get currentMode => $_getN(1);
+  $2.SessionControlMode get currentMode => $_getN(1);
   @$pb.TagNumber(2)
-  set currentMode($1.SessionControlMode value) => $_setField(2, value);
+  set currentMode($2.SessionControlMode value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasCurrentMode() => $_has(1);
   @$pb.TagNumber(2)
@@ -5975,23 +6043,23 @@ class WatchAttachedEvent extends $pb.GeneratedMessage {
     $core.String? daemonEpoch,
     $fixnum.Int64? latestSeq,
     $fixnum.Int64? replayFromSeq,
-    $1.HarnessKind? harnessKind,
-    $1.HarnessCapabilities? harnessCapabilities,
+    $2.HarnessKind? harnessKind,
+    $2.HarnessCapabilities? harnessCapabilities,
     $core.String? activeTurnId,
-    $1.TurnStatus? turnStatus,
+    $2.TurnStatus? turnStatus,
     $core.Iterable<PendingApproval>? pendingApprovals,
-    $core.Iterable<$1.SessionConfigOption>? configOptions,
+    $core.Iterable<$2.SessionConfigOption>? configOptions,
     $core.Iterable<ExternalSubagentSnapshot>? externalSubagents,
-    $core.Iterable<$1.SlashCommandInfo>? availableCommands,
-    $1.SessionControlMode? controlMode,
+    $core.Iterable<$2.SlashCommandInfo>? availableCommands,
+    $2.SessionControlMode? controlMode,
     $core.String? providerId,
     QueueUpdatedEvent? deliveryQueue,
-    $1.StreamRecoveryInfo? recovery,
+    $2.StreamRecoveryInfo? recovery,
     SessionRuntimeState? runtimeState,
     $core.String? accountId,
     $core.String? accountLabel,
     $core.Iterable<SessionPlanSnapshot>? plans,
-    $core.Iterable<$3.BackgroundTaskSummary>? sessionTasks,
+    $core.Iterable<$4.BackgroundTaskSummary>? sessionTasks,
   }) {
     final result = WatchAttachedEvent._();
     if (daemonEpoch != null) result.daemonEpoch = daemonEpoch;
@@ -6041,38 +6109,38 @@ class WatchAttachedEvent extends $pb.GeneratedMessage {
     ..a<$fixnum.Int64>(
         3, _omitFieldNames ? '' : 'replayFromSeq', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
-    ..aE<$1.HarnessKind>(4, _omitFieldNames ? '' : 'harnessKind',
-        enumValues: $1.HarnessKind.values)
-    ..aOM<$1.HarnessCapabilities>(
+    ..aE<$2.HarnessKind>(4, _omitFieldNames ? '' : 'harnessKind',
+        enumValues: $2.HarnessKind.values)
+    ..aOM<$2.HarnessCapabilities>(
         5, _omitFieldNames ? '' : 'harnessCapabilities',
-        subBuilder: $1.HarnessCapabilities.$_createMessage)
+        subBuilder: $2.HarnessCapabilities.$_createMessage)
     ..aOS(6, _omitFieldNames ? '' : 'activeTurnId')
-    ..aE<$1.TurnStatus>(7, _omitFieldNames ? '' : 'turnStatus',
-        enumValues: $1.TurnStatus.values)
+    ..aE<$2.TurnStatus>(7, _omitFieldNames ? '' : 'turnStatus',
+        enumValues: $2.TurnStatus.values)
     ..pPM<PendingApproval>(8, _omitFieldNames ? '' : 'pendingApprovals',
         subBuilder: PendingApproval.$_createMessage)
-    ..pPM<$1.SessionConfigOption>(9, _omitFieldNames ? '' : 'configOptions',
-        subBuilder: $1.SessionConfigOption.$_createMessage)
+    ..pPM<$2.SessionConfigOption>(9, _omitFieldNames ? '' : 'configOptions',
+        subBuilder: $2.SessionConfigOption.$_createMessage)
     ..pPM<ExternalSubagentSnapshot>(
         10, _omitFieldNames ? '' : 'externalSubagents',
         subBuilder: ExternalSubagentSnapshot.$_createMessage)
-    ..pPM<$1.SlashCommandInfo>(11, _omitFieldNames ? '' : 'availableCommands',
-        subBuilder: $1.SlashCommandInfo.$_createMessage)
-    ..aE<$1.SessionControlMode>(12, _omitFieldNames ? '' : 'controlMode',
-        enumValues: $1.SessionControlMode.values)
+    ..pPM<$2.SlashCommandInfo>(11, _omitFieldNames ? '' : 'availableCommands',
+        subBuilder: $2.SlashCommandInfo.$_createMessage)
+    ..aE<$2.SessionControlMode>(12, _omitFieldNames ? '' : 'controlMode',
+        enumValues: $2.SessionControlMode.values)
     ..aOS(13, _omitFieldNames ? '' : 'providerId')
     ..aOM<QueueUpdatedEvent>(14, _omitFieldNames ? '' : 'deliveryQueue',
         subBuilder: QueueUpdatedEvent.$_createMessage)
-    ..aOM<$1.StreamRecoveryInfo>(15, _omitFieldNames ? '' : 'recovery',
-        subBuilder: $1.StreamRecoveryInfo.$_createMessage)
+    ..aOM<$2.StreamRecoveryInfo>(15, _omitFieldNames ? '' : 'recovery',
+        subBuilder: $2.StreamRecoveryInfo.$_createMessage)
     ..aOM<SessionRuntimeState>(16, _omitFieldNames ? '' : 'runtimeState',
         subBuilder: SessionRuntimeState.$_createMessage)
     ..aOS(17, _omitFieldNames ? '' : 'accountId')
     ..aOS(18, _omitFieldNames ? '' : 'accountLabel')
     ..pPM<SessionPlanSnapshot>(19, _omitFieldNames ? '' : 'plans',
         subBuilder: SessionPlanSnapshot.$_createMessage)
-    ..pPM<$3.BackgroundTaskSummary>(20, _omitFieldNames ? '' : 'sessionTasks',
-        subBuilder: $3.BackgroundTaskSummary.$_createMessage)
+    ..pPM<$4.BackgroundTaskSummary>(20, _omitFieldNames ? '' : 'sessionTasks',
+        subBuilder: $4.BackgroundTaskSummary.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -6125,24 +6193,24 @@ class WatchAttachedEvent extends $pb.GeneratedMessage {
   void clearReplayFromSeq() => $_clearField(3);
 
   @$pb.TagNumber(4)
-  $1.HarnessKind get harnessKind => $_getN(3);
+  $2.HarnessKind get harnessKind => $_getN(3);
   @$pb.TagNumber(4)
-  set harnessKind($1.HarnessKind value) => $_setField(4, value);
+  set harnessKind($2.HarnessKind value) => $_setField(4, value);
   @$pb.TagNumber(4)
   $core.bool hasHarnessKind() => $_has(3);
   @$pb.TagNumber(4)
   void clearHarnessKind() => $_clearField(4);
 
   @$pb.TagNumber(5)
-  $1.HarnessCapabilities get harnessCapabilities => $_getN(4);
+  $2.HarnessCapabilities get harnessCapabilities => $_getN(4);
   @$pb.TagNumber(5)
-  set harnessCapabilities($1.HarnessCapabilities value) => $_setField(5, value);
+  set harnessCapabilities($2.HarnessCapabilities value) => $_setField(5, value);
   @$pb.TagNumber(5)
   $core.bool hasHarnessCapabilities() => $_has(4);
   @$pb.TagNumber(5)
   void clearHarnessCapabilities() => $_clearField(5);
   @$pb.TagNumber(5)
-  $1.HarnessCapabilities ensureHarnessCapabilities() => $_ensure(4);
+  $2.HarnessCapabilities ensureHarnessCapabilities() => $_ensure(4);
 
   @$pb.TagNumber(6)
   $core.String get activeTurnId => $_getSZ(5);
@@ -6154,9 +6222,9 @@ class WatchAttachedEvent extends $pb.GeneratedMessage {
   void clearActiveTurnId() => $_clearField(6);
 
   @$pb.TagNumber(7)
-  $1.TurnStatus get turnStatus => $_getN(6);
+  $2.TurnStatus get turnStatus => $_getN(6);
   @$pb.TagNumber(7)
-  set turnStatus($1.TurnStatus value) => $_setField(7, value);
+  set turnStatus($2.TurnStatus value) => $_setField(7, value);
   @$pb.TagNumber(7)
   $core.bool hasTurnStatus() => $_has(6);
   @$pb.TagNumber(7)
@@ -6166,18 +6234,18 @@ class WatchAttachedEvent extends $pb.GeneratedMessage {
   $pb.PbList<PendingApproval> get pendingApprovals => $_getList(7);
 
   @$pb.TagNumber(9)
-  $pb.PbList<$1.SessionConfigOption> get configOptions => $_getList(8);
+  $pb.PbList<$2.SessionConfigOption> get configOptions => $_getList(8);
 
   @$pb.TagNumber(10)
   $pb.PbList<ExternalSubagentSnapshot> get externalSubagents => $_getList(9);
 
   @$pb.TagNumber(11)
-  $pb.PbList<$1.SlashCommandInfo> get availableCommands => $_getList(10);
+  $pb.PbList<$2.SlashCommandInfo> get availableCommands => $_getList(10);
 
   @$pb.TagNumber(12)
-  $1.SessionControlMode get controlMode => $_getN(11);
+  $2.SessionControlMode get controlMode => $_getN(11);
   @$pb.TagNumber(12)
-  set controlMode($1.SessionControlMode value) => $_setField(12, value);
+  set controlMode($2.SessionControlMode value) => $_setField(12, value);
   @$pb.TagNumber(12)
   $core.bool hasControlMode() => $_has(11);
   @$pb.TagNumber(12)
@@ -6204,15 +6272,15 @@ class WatchAttachedEvent extends $pb.GeneratedMessage {
   QueueUpdatedEvent ensureDeliveryQueue() => $_ensure(13);
 
   @$pb.TagNumber(15)
-  $1.StreamRecoveryInfo get recovery => $_getN(14);
+  $2.StreamRecoveryInfo get recovery => $_getN(14);
   @$pb.TagNumber(15)
-  set recovery($1.StreamRecoveryInfo value) => $_setField(15, value);
+  set recovery($2.StreamRecoveryInfo value) => $_setField(15, value);
   @$pb.TagNumber(15)
   $core.bool hasRecovery() => $_has(14);
   @$pb.TagNumber(15)
   void clearRecovery() => $_clearField(15);
   @$pb.TagNumber(15)
-  $1.StreamRecoveryInfo ensureRecovery() => $_ensure(14);
+  $2.StreamRecoveryInfo ensureRecovery() => $_ensure(14);
 
   @$pb.TagNumber(16)
   SessionRuntimeState get runtimeState => $_getN(15);
@@ -6247,7 +6315,7 @@ class WatchAttachedEvent extends $pb.GeneratedMessage {
   $pb.PbList<SessionPlanSnapshot> get plans => $_getList(18);
 
   @$pb.TagNumber(20)
-  $pb.PbList<$3.BackgroundTaskSummary> get sessionTasks => $_getList(19);
+  $pb.PbList<$4.BackgroundTaskSummary> get sessionTasks => $_getList(19);
 }
 
 /// 规范化后的单条执行步骤条目（design/0075）。
@@ -6716,7 +6784,7 @@ class StreamGapEvent extends $pb.GeneratedMessage {
     $fixnum.Int64? earliestAvailableSeq,
     $fixnum.Int64? latestSeq,
     $core.String? reason,
-    $1.StreamRecoveryInfo? recovery,
+    $2.StreamRecoveryInfo? recovery,
   }) {
     final result = StreamGapEvent._();
     if (requestedAfterSeq != null) result.requestedAfterSeq = requestedAfterSeq;
@@ -6751,8 +6819,8 @@ class StreamGapEvent extends $pb.GeneratedMessage {
         3, _omitFieldNames ? '' : 'latestSeq', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
     ..aOS(4, _omitFieldNames ? '' : 'reason')
-    ..aOM<$1.StreamRecoveryInfo>(5, _omitFieldNames ? '' : 'recovery',
-        subBuilder: $1.StreamRecoveryInfo.$_createMessage)
+    ..aOM<$2.StreamRecoveryInfo>(5, _omitFieldNames ? '' : 'recovery',
+        subBuilder: $2.StreamRecoveryInfo.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -6814,15 +6882,15 @@ class StreamGapEvent extends $pb.GeneratedMessage {
   void clearReason() => $_clearField(4);
 
   @$pb.TagNumber(5)
-  $1.StreamRecoveryInfo get recovery => $_getN(4);
+  $2.StreamRecoveryInfo get recovery => $_getN(4);
   @$pb.TagNumber(5)
-  set recovery($1.StreamRecoveryInfo value) => $_setField(5, value);
+  set recovery($2.StreamRecoveryInfo value) => $_setField(5, value);
   @$pb.TagNumber(5)
   $core.bool hasRecovery() => $_has(4);
   @$pb.TagNumber(5)
   void clearRecovery() => $_clearField(5);
   @$pb.TagNumber(5)
-  $1.StreamRecoveryInfo ensureRecovery() => $_ensure(4);
+  $2.StreamRecoveryInfo ensureRecovery() => $_ensure(4);
 }
 
 class UserTurnCommittedEvent extends $pb.GeneratedMessage {
@@ -7397,6 +7465,7 @@ class ToolCallStartedEvent extends $pb.GeneratedMessage {
     $core.String? parentToolCallId,
     $core.String? linkedSubagentId,
     $core.String? recognitionTier,
+    $1.ToolInvocationMeta? toolMeta,
   }) {
     final result = ToolCallStartedEvent._();
     if (toolCallId != null) result.toolCallId = toolCallId;
@@ -7406,6 +7475,7 @@ class ToolCallStartedEvent extends $pb.GeneratedMessage {
     if (parentToolCallId != null) result.parentToolCallId = parentToolCallId;
     if (linkedSubagentId != null) result.linkedSubagentId = linkedSubagentId;
     if (recognitionTier != null) result.recognitionTier = recognitionTier;
+    if (toolMeta != null) result.toolMeta = toolMeta;
     return result;
   }
 
@@ -7429,6 +7499,8 @@ class ToolCallStartedEvent extends $pb.GeneratedMessage {
     ..aOS(5, _omitFieldNames ? '' : 'parentToolCallId')
     ..aOS(6, _omitFieldNames ? '' : 'linkedSubagentId')
     ..aOS(7, _omitFieldNames ? '' : 'recognitionTier')
+    ..aOM<$1.ToolInvocationMeta>(8, _omitFieldNames ? '' : 'toolMeta',
+        subBuilder: $1.ToolInvocationMeta.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -7516,6 +7588,17 @@ class ToolCallStartedEvent extends $pb.GeneratedMessage {
   $core.bool hasRecognitionTier() => $_has(6);
   @$pb.TagNumber(7)
   void clearRecognitionTier() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $1.ToolInvocationMeta get toolMeta => $_getN(7);
+  @$pb.TagNumber(8)
+  set toolMeta($1.ToolInvocationMeta value) => $_setField(8, value);
+  @$pb.TagNumber(8)
+  $core.bool hasToolMeta() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearToolMeta() => $_clearField(8);
+  @$pb.TagNumber(8)
+  $1.ToolInvocationMeta ensureToolMeta() => $_ensure(7);
 }
 
 class ToolCallDeltaEvent extends $pb.GeneratedMessage {
@@ -7632,6 +7715,7 @@ class ToolCallCompletedEvent extends $pb.GeneratedMessage {
     $fixnum.Int64? durationMs,
     $core.String? subagentId,
     $core.String? linkedSubagentId,
+    $1.ToolInvocationMeta? toolMeta,
   }) {
     final result = ToolCallCompletedEvent._();
     if (toolCallId != null) result.toolCallId = toolCallId;
@@ -7641,6 +7725,7 @@ class ToolCallCompletedEvent extends $pb.GeneratedMessage {
     if (durationMs != null) result.durationMs = durationMs;
     if (subagentId != null) result.subagentId = subagentId;
     if (linkedSubagentId != null) result.linkedSubagentId = linkedSubagentId;
+    if (toolMeta != null) result.toolMeta = toolMeta;
     return result;
   }
 
@@ -7664,6 +7749,8 @@ class ToolCallCompletedEvent extends $pb.GeneratedMessage {
     ..aInt64(5, _omitFieldNames ? '' : 'durationMs')
     ..aOS(6, _omitFieldNames ? '' : 'subagentId')
     ..aOS(7, _omitFieldNames ? '' : 'linkedSubagentId')
+    ..aOM<$1.ToolInvocationMeta>(8, _omitFieldNames ? '' : 'toolMeta',
+        subBuilder: $1.ToolInvocationMeta.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -7752,6 +7839,17 @@ class ToolCallCompletedEvent extends $pb.GeneratedMessage {
   $core.bool hasLinkedSubagentId() => $_has(6);
   @$pb.TagNumber(7)
   void clearLinkedSubagentId() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $1.ToolInvocationMeta get toolMeta => $_getN(7);
+  @$pb.TagNumber(8)
+  set toolMeta($1.ToolInvocationMeta value) => $_setField(8, value);
+  @$pb.TagNumber(8)
+  $core.bool hasToolMeta() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearToolMeta() => $_clearField(8);
+  @$pb.TagNumber(8)
+  $1.ToolInvocationMeta ensureToolMeta() => $_ensure(7);
 }
 
 class ApprovalRequestedEvent extends $pb.GeneratedMessage {
@@ -7820,7 +7918,7 @@ class ApprovalResolvedEvent extends $pb.GeneratedMessage {
   factory ApprovalResolvedEvent({
     $core.String? approvalId,
     $core.String? toolCallId,
-    $1.ApprovalDecisionKind? decision,
+    $2.ApprovalDecisionKind? decision,
     $core.String? updatedInputJson,
     $core.String? reason,
     $core.String? resolvedByClientId,
@@ -7853,8 +7951,8 @@ class ApprovalResolvedEvent extends $pb.GeneratedMessage {
       createEmptyInstance: ApprovalResolvedEvent.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'approvalId')
     ..aOS(2, _omitFieldNames ? '' : 'toolCallId')
-    ..aE<$1.ApprovalDecisionKind>(3, _omitFieldNames ? '' : 'decision',
-        enumValues: $1.ApprovalDecisionKind.values)
+    ..aE<$2.ApprovalDecisionKind>(3, _omitFieldNames ? '' : 'decision',
+        enumValues: $2.ApprovalDecisionKind.values)
     ..aOS(4, _omitFieldNames ? '' : 'updatedInputJson')
     ..aOS(5, _omitFieldNames ? '' : 'reason')
     ..aOS(6, _omitFieldNames ? '' : 'resolvedByClientId')
@@ -7904,9 +8002,9 @@ class ApprovalResolvedEvent extends $pb.GeneratedMessage {
   void clearToolCallId() => $_clearField(2);
 
   @$pb.TagNumber(3)
-  $1.ApprovalDecisionKind get decision => $_getN(2);
+  $2.ApprovalDecisionKind get decision => $_getN(2);
   @$pb.TagNumber(3)
-  set decision($1.ApprovalDecisionKind value) => $_setField(3, value);
+  set decision($2.ApprovalDecisionKind value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasDecision() => $_has(2);
   @$pb.TagNumber(3)
@@ -8317,8 +8415,8 @@ class ContextWindowMetrics extends $pb.GeneratedMessage {
 
 class UsageUpdatedEvent extends $pb.GeneratedMessage {
   factory UsageUpdatedEvent({
-    $1.UsageMetrics? turnUsage,
-    $1.UsageMetrics? sessionTotal,
+    $2.UsageMetrics? turnUsage,
+    $2.UsageMetrics? sessionTotal,
     ContextWindowMetrics? contextWindow,
   }) {
     final result = UsageUpdatedEvent._();
@@ -8341,10 +8439,10 @@ class UsageUpdatedEvent extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'UsageUpdatedEvent',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: UsageUpdatedEvent.$_createMessage)
-    ..aOM<$1.UsageMetrics>(1, _omitFieldNames ? '' : 'turnUsage',
-        subBuilder: $1.UsageMetrics.$_createMessage)
-    ..aOM<$1.UsageMetrics>(2, _omitFieldNames ? '' : 'sessionTotal',
-        subBuilder: $1.UsageMetrics.$_createMessage)
+    ..aOM<$2.UsageMetrics>(1, _omitFieldNames ? '' : 'turnUsage',
+        subBuilder: $2.UsageMetrics.$_createMessage)
+    ..aOM<$2.UsageMetrics>(2, _omitFieldNames ? '' : 'sessionTotal',
+        subBuilder: $2.UsageMetrics.$_createMessage)
     ..aOM<ContextWindowMetrics>(3, _omitFieldNames ? '' : 'contextWindow',
         subBuilder: ContextWindowMetrics.$_createMessage)
     ..hasRequiredFields = false;
@@ -8372,26 +8470,26 @@ class UsageUpdatedEvent extends $pb.GeneratedMessage {
   static UsageUpdatedEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $1.UsageMetrics get turnUsage => $_getN(0);
+  $2.UsageMetrics get turnUsage => $_getN(0);
   @$pb.TagNumber(1)
-  set turnUsage($1.UsageMetrics value) => $_setField(1, value);
+  set turnUsage($2.UsageMetrics value) => $_setField(1, value);
   @$pb.TagNumber(1)
   $core.bool hasTurnUsage() => $_has(0);
   @$pb.TagNumber(1)
   void clearTurnUsage() => $_clearField(1);
   @$pb.TagNumber(1)
-  $1.UsageMetrics ensureTurnUsage() => $_ensure(0);
+  $2.UsageMetrics ensureTurnUsage() => $_ensure(0);
 
   @$pb.TagNumber(2)
-  $1.UsageMetrics get sessionTotal => $_getN(1);
+  $2.UsageMetrics get sessionTotal => $_getN(1);
   @$pb.TagNumber(2)
-  set sessionTotal($1.UsageMetrics value) => $_setField(2, value);
+  set sessionTotal($2.UsageMetrics value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasSessionTotal() => $_has(1);
   @$pb.TagNumber(2)
   void clearSessionTotal() => $_clearField(2);
   @$pb.TagNumber(2)
-  $1.UsageMetrics ensureSessionTotal() => $_ensure(1);
+  $2.UsageMetrics ensureSessionTotal() => $_ensure(1);
 
   @$pb.TagNumber(3)
   ContextWindowMetrics get contextWindow => $_getN(2);
@@ -8407,9 +8505,9 @@ class UsageUpdatedEvent extends $pb.GeneratedMessage {
 
 class TurnSettledEvent extends $pb.GeneratedMessage {
   factory TurnSettledEvent({
-    $1.TurnStatus? status,
+    $2.TurnStatus? status,
     $core.String? errorMessage,
-    $1.UsageMetrics? turnUsage,
+    $2.UsageMetrics? turnUsage,
     $core.int? undoCount,
     ContextWindowMetrics? contextWindow,
     $core.String? errorReason,
@@ -8439,11 +8537,11 @@ class TurnSettledEvent extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'TurnSettledEvent',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: TurnSettledEvent.$_createMessage)
-    ..aE<$1.TurnStatus>(1, _omitFieldNames ? '' : 'status',
-        enumValues: $1.TurnStatus.values)
+    ..aE<$2.TurnStatus>(1, _omitFieldNames ? '' : 'status',
+        enumValues: $2.TurnStatus.values)
     ..aOS(2, _omitFieldNames ? '' : 'errorMessage')
-    ..aOM<$1.UsageMetrics>(3, _omitFieldNames ? '' : 'turnUsage',
-        subBuilder: $1.UsageMetrics.$_createMessage)
+    ..aOM<$2.UsageMetrics>(3, _omitFieldNames ? '' : 'turnUsage',
+        subBuilder: $2.UsageMetrics.$_createMessage)
     ..aI(4, _omitFieldNames ? '' : 'undoCount', fieldType: $pb.PbFieldType.OU3)
     ..aOM<ContextWindowMetrics>(5, _omitFieldNames ? '' : 'contextWindow',
         subBuilder: ContextWindowMetrics.$_createMessage)
@@ -8478,9 +8576,9 @@ class TurnSettledEvent extends $pb.GeneratedMessage {
   static TurnSettledEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $1.TurnStatus get status => $_getN(0);
+  $2.TurnStatus get status => $_getN(0);
   @$pb.TagNumber(1)
-  set status($1.TurnStatus value) => $_setField(1, value);
+  set status($2.TurnStatus value) => $_setField(1, value);
   @$pb.TagNumber(1)
   $core.bool hasStatus() => $_has(0);
   @$pb.TagNumber(1)
@@ -8496,15 +8594,15 @@ class TurnSettledEvent extends $pb.GeneratedMessage {
   void clearErrorMessage() => $_clearField(2);
 
   @$pb.TagNumber(3)
-  $1.UsageMetrics get turnUsage => $_getN(2);
+  $2.UsageMetrics get turnUsage => $_getN(2);
   @$pb.TagNumber(3)
-  set turnUsage($1.UsageMetrics value) => $_setField(3, value);
+  set turnUsage($2.UsageMetrics value) => $_setField(3, value);
   @$pb.TagNumber(3)
   $core.bool hasTurnUsage() => $_has(2);
   @$pb.TagNumber(3)
   void clearTurnUsage() => $_clearField(3);
   @$pb.TagNumber(3)
-  $1.UsageMetrics ensureTurnUsage() => $_ensure(2);
+  $2.UsageMetrics ensureTurnUsage() => $_ensure(2);
 
   @$pb.TagNumber(4)
   $core.int get undoCount => $_getIZ(3);
@@ -8727,7 +8825,7 @@ class SystemNoticeEvent extends $pb.GeneratedMessage {
 
 class ConfigOptionsUpdatedEvent extends $pb.GeneratedMessage {
   factory ConfigOptionsUpdatedEvent({
-    $core.Iterable<$1.SessionConfigOption>? configOptions,
+    $core.Iterable<$2.SessionConfigOption>? configOptions,
   }) {
     final result = ConfigOptionsUpdatedEvent._();
     if (configOptions != null) result.configOptions.addAll(configOptions);
@@ -8747,8 +8845,8 @@ class ConfigOptionsUpdatedEvent extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'ConfigOptionsUpdatedEvent',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: ConfigOptionsUpdatedEvent.$_createMessage)
-    ..pPM<$1.SessionConfigOption>(1, _omitFieldNames ? '' : 'configOptions',
-        subBuilder: $1.SessionConfigOption.$_createMessage)
+    ..pPM<$2.SessionConfigOption>(1, _omitFieldNames ? '' : 'configOptions',
+        subBuilder: $2.SessionConfigOption.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -8778,7 +8876,7 @@ class ConfigOptionsUpdatedEvent extends $pb.GeneratedMessage {
   static ConfigOptionsUpdatedEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $pb.PbList<$1.SessionConfigOption> get configOptions => $_getList(0);
+  $pb.PbList<$2.SessionConfigOption> get configOptions => $_getList(0);
 }
 
 class DeliveryIssue extends $pb.GeneratedMessage {
@@ -9494,7 +9592,7 @@ class CompactionUpdatedEvent extends $pb.GeneratedMessage {
 
 class AvailableCommandsUpdatedEvent extends $pb.GeneratedMessage {
   factory AvailableCommandsUpdatedEvent({
-    $core.Iterable<$1.SlashCommandInfo>? commands,
+    $core.Iterable<$2.SlashCommandInfo>? commands,
   }) {
     final result = AvailableCommandsUpdatedEvent._();
     if (commands != null) result.commands.addAll(commands);
@@ -9514,8 +9612,8 @@ class AvailableCommandsUpdatedEvent extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'AvailableCommandsUpdatedEvent',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: AvailableCommandsUpdatedEvent.$_createMessage)
-    ..pPM<$1.SlashCommandInfo>(1, _omitFieldNames ? '' : 'commands',
-        subBuilder: $1.SlashCommandInfo.$_createMessage)
+    ..pPM<$2.SlashCommandInfo>(1, _omitFieldNames ? '' : 'commands',
+        subBuilder: $2.SlashCommandInfo.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -9547,7 +9645,7 @@ class AvailableCommandsUpdatedEvent extends $pb.GeneratedMessage {
   static AvailableCommandsUpdatedEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $pb.PbList<$1.SlashCommandInfo> get commands => $_getList(0);
+  $pb.PbList<$2.SlashCommandInfo> get commands => $_getList(0);
 }
 
 enum SendSessionCommandRequest_Command {
@@ -10619,7 +10717,7 @@ class InterruptCommand extends $pb.GeneratedMessage {
 class ResolveApprovalCommand extends $pb.GeneratedMessage {
   factory ResolveApprovalCommand({
     $core.String? approvalId,
-    $1.ApprovalDecisionKind? decision,
+    $2.ApprovalDecisionKind? decision,
     $core.String? updatedInputJson,
     $core.String? reason,
     $core.String? selectedValue,
@@ -10647,8 +10745,8 @@ class ResolveApprovalCommand extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: ResolveApprovalCommand.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'approvalId')
-    ..aE<$1.ApprovalDecisionKind>(2, _omitFieldNames ? '' : 'decision',
-        enumValues: $1.ApprovalDecisionKind.values)
+    ..aE<$2.ApprovalDecisionKind>(2, _omitFieldNames ? '' : 'decision',
+        enumValues: $2.ApprovalDecisionKind.values)
     ..aOS(3, _omitFieldNames ? '' : 'updatedInputJson')
     ..aOS(4, _omitFieldNames ? '' : 'reason')
     ..aOS(5, _omitFieldNames ? '' : 'selectedValue')
@@ -10688,9 +10786,9 @@ class ResolveApprovalCommand extends $pb.GeneratedMessage {
   void clearApprovalId() => $_clearField(1);
 
   @$pb.TagNumber(2)
-  $1.ApprovalDecisionKind get decision => $_getN(1);
+  $2.ApprovalDecisionKind get decision => $_getN(1);
   @$pb.TagNumber(2)
-  set decision($1.ApprovalDecisionKind value) => $_setField(2, value);
+  set decision($2.ApprovalDecisionKind value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasDecision() => $_has(1);
   @$pb.TagNumber(2)
@@ -11158,7 +11256,7 @@ class SetSessionConfigOptionCommand extends $pb.GeneratedMessage {
 
 class SendSessionCommandResponse extends $pb.GeneratedMessage {
   factory SendSessionCommandResponse({
-    $1.CommandAckStatus? status,
+    $2.CommandAckStatus? status,
     $fixnum.Int64? seq,
     $core.String? turnId,
     $core.String? message,
@@ -11208,8 +11306,8 @@ class SendSessionCommandResponse extends $pb.GeneratedMessage {
       _omitMessageNames ? '' : 'SendSessionCommandResponse',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: SendSessionCommandResponse.$_createMessage)
-    ..aE<$1.CommandAckStatus>(1, _omitFieldNames ? '' : 'status',
-        enumValues: $1.CommandAckStatus.values)
+    ..aE<$2.CommandAckStatus>(1, _omitFieldNames ? '' : 'status',
+        enumValues: $2.CommandAckStatus.values)
     ..a<$fixnum.Int64>(2, _omitFieldNames ? '' : 'seq', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
     ..aOS(3, _omitFieldNames ? '' : 'turnId')
@@ -11261,9 +11359,9 @@ class SendSessionCommandResponse extends $pb.GeneratedMessage {
   static SendSessionCommandResponse? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $1.CommandAckStatus get status => $_getN(0);
+  $2.CommandAckStatus get status => $_getN(0);
   @$pb.TagNumber(1)
-  set status($1.CommandAckStatus value) => $_setField(1, value);
+  set status($2.CommandAckStatus value) => $_setField(1, value);
   @$pb.TagNumber(1)
   $core.bool hasStatus() => $_has(0);
   @$pb.TagNumber(1)
@@ -11460,7 +11558,7 @@ class GetSessionCommandResultRequest extends $pb.GeneratedMessage {
 class GetSessionCommandResultResponse extends $pb.GeneratedMessage {
   factory GetSessionCommandResultResponse({
     $core.bool? found,
-    $1.CommandAckStatus? status,
+    $2.CommandAckStatus? status,
     $fixnum.Int64? seq,
     $core.String? turnId,
     $core.String? message,
@@ -11502,8 +11600,8 @@ class GetSessionCommandResultResponse extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: GetSessionCommandResultResponse.$_createMessage)
     ..aOB(1, _omitFieldNames ? '' : 'found')
-    ..aE<$1.CommandAckStatus>(2, _omitFieldNames ? '' : 'status',
-        enumValues: $1.CommandAckStatus.values)
+    ..aE<$2.CommandAckStatus>(2, _omitFieldNames ? '' : 'status',
+        enumValues: $2.CommandAckStatus.values)
     ..a<$fixnum.Int64>(3, _omitFieldNames ? '' : 'seq', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
     ..aOS(4, _omitFieldNames ? '' : 'turnId')
@@ -11560,9 +11658,9 @@ class GetSessionCommandResultResponse extends $pb.GeneratedMessage {
   void clearFound() => $_clearField(1);
 
   @$pb.TagNumber(2)
-  $1.CommandAckStatus get status => $_getN(1);
+  $2.CommandAckStatus get status => $_getN(1);
   @$pb.TagNumber(2)
-  set status($1.CommandAckStatus value) => $_setField(2, value);
+  set status($2.CommandAckStatus value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasStatus() => $_has(1);
   @$pb.TagNumber(2)
@@ -17073,7 +17171,7 @@ class ReclaimArchivedWorktreeResponse extends $pb.GeneratedMessage {
 class ContinuationTargetRef extends $pb.GeneratedMessage {
   factory ContinuationTargetRef({
     $core.String? providerId,
-    $1.HarnessKind? harnessKind,
+    $2.HarnessKind? harnessKind,
     $core.String? modelProvider,
     $core.String? modelId,
     $core.Iterable<$core.MapEntry<$core.String, $core.String>>? harnessOptions,
@@ -17104,8 +17202,8 @@ class ContinuationTargetRef extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: ContinuationTargetRef.$_createMessage)
     ..aOS(1, _omitFieldNames ? '' : 'providerId')
-    ..aE<$1.HarnessKind>(2, _omitFieldNames ? '' : 'harnessKind',
-        enumValues: $1.HarnessKind.values)
+    ..aE<$2.HarnessKind>(2, _omitFieldNames ? '' : 'harnessKind',
+        enumValues: $2.HarnessKind.values)
     ..aOS(3, _omitFieldNames ? '' : 'modelProvider')
     ..aOS(4, _omitFieldNames ? '' : 'modelId')
     ..m<$core.String, $core.String>(5, _omitFieldNames ? '' : 'harnessOptions',
@@ -17150,9 +17248,9 @@ class ContinuationTargetRef extends $pb.GeneratedMessage {
   void clearProviderId() => $_clearField(1);
 
   @$pb.TagNumber(2)
-  $1.HarnessKind get harnessKind => $_getN(1);
+  $2.HarnessKind get harnessKind => $_getN(1);
   @$pb.TagNumber(2)
-  set harnessKind($1.HarnessKind value) => $_setField(2, value);
+  set harnessKind($2.HarnessKind value) => $_setField(2, value);
   @$pb.TagNumber(2)
   $core.bool hasHarnessKind() => $_has(1);
   @$pb.TagNumber(2)
@@ -18985,11 +19083,11 @@ class ContinuationMarker extends $pb.GeneratedMessage {
     ContinuationReason? reason,
     ContinuationMode? mode,
     $core.String? sourceProviderId,
-    $1.HarnessKind? sourceHarnessKind,
+    $2.HarnessKind? sourceHarnessKind,
     $core.String? sourceModelProvider,
     $core.String? sourceModelId,
     $core.String? targetProviderId,
-    $1.HarnessKind? targetHarnessKind,
+    $2.HarnessKind? targetHarnessKind,
     $core.String? targetModelProvider,
     $core.String? targetModelId,
     $core.String? targetRecipientLabel,
@@ -19077,13 +19175,13 @@ class ContinuationMarker extends $pb.GeneratedMessage {
     ..aE<ContinuationMode>(7, _omitFieldNames ? '' : 'mode',
         enumValues: ContinuationMode.values)
     ..aOS(8, _omitFieldNames ? '' : 'sourceProviderId')
-    ..aE<$1.HarnessKind>(9, _omitFieldNames ? '' : 'sourceHarnessKind',
-        enumValues: $1.HarnessKind.values)
+    ..aE<$2.HarnessKind>(9, _omitFieldNames ? '' : 'sourceHarnessKind',
+        enumValues: $2.HarnessKind.values)
     ..aOS(10, _omitFieldNames ? '' : 'sourceModelProvider')
     ..aOS(11, _omitFieldNames ? '' : 'sourceModelId')
     ..aOS(12, _omitFieldNames ? '' : 'targetProviderId')
-    ..aE<$1.HarnessKind>(13, _omitFieldNames ? '' : 'targetHarnessKind',
-        enumValues: $1.HarnessKind.values)
+    ..aE<$2.HarnessKind>(13, _omitFieldNames ? '' : 'targetHarnessKind',
+        enumValues: $2.HarnessKind.values)
     ..aOS(14, _omitFieldNames ? '' : 'targetModelProvider')
     ..aOS(15, _omitFieldNames ? '' : 'targetModelId')
     ..aOS(16, _omitFieldNames ? '' : 'targetRecipientLabel')
@@ -19197,9 +19295,9 @@ class ContinuationMarker extends $pb.GeneratedMessage {
   void clearSourceProviderId() => $_clearField(8);
 
   @$pb.TagNumber(9)
-  $1.HarnessKind get sourceHarnessKind => $_getN(8);
+  $2.HarnessKind get sourceHarnessKind => $_getN(8);
   @$pb.TagNumber(9)
-  set sourceHarnessKind($1.HarnessKind value) => $_setField(9, value);
+  set sourceHarnessKind($2.HarnessKind value) => $_setField(9, value);
   @$pb.TagNumber(9)
   $core.bool hasSourceHarnessKind() => $_has(8);
   @$pb.TagNumber(9)
@@ -19233,9 +19331,9 @@ class ContinuationMarker extends $pb.GeneratedMessage {
   void clearTargetProviderId() => $_clearField(12);
 
   @$pb.TagNumber(13)
-  $1.HarnessKind get targetHarnessKind => $_getN(12);
+  $2.HarnessKind get targetHarnessKind => $_getN(12);
   @$pb.TagNumber(13)
-  set targetHarnessKind($1.HarnessKind value) => $_setField(13, value);
+  set targetHarnessKind($2.HarnessKind value) => $_setField(13, value);
   @$pb.TagNumber(13)
   $core.bool hasTargetHarnessKind() => $_has(12);
   @$pb.TagNumber(13)

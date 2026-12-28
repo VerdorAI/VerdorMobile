@@ -4,6 +4,8 @@
 /// 电脑端与手机端；任意一端率先裁决后，其余终端收到同步事件时须自动撤卡并展示回执。
 library;
 
+import 'package:verdor_mobile/domain/timeline/native_tool_models.dart';
+
 /// 权限审批当前状态。
 enum ApprovalDecisionState {
   /// 等待用户拍板。
@@ -31,6 +33,8 @@ class PendingApproval {
     required this.title,
     required this.commandPreview,
     this.requiresBiometric = false,
+    this.disallowAllowAlways = false,
+    this.nativeDomain,
     this.state = ApprovalDecisionState.pending,
     this.resolvedByDevice,
   });
@@ -59,6 +63,12 @@ class PendingApproval {
   /// 高危操作是否需要系统生物识别二次确认。
   final bool requiresBiometric;
 
+  /// 是否因高危域策略禁止展示或提交「始终允许」（`design/0093`）。
+  final bool disallowAllowAlways;
+
+  /// 若源自原生内置工具或受管扩展，记录其所属能力域。
+  final NativeToolDomainKind? nativeDomain;
+
   /// 当前审批态。
   final ApprovalDecisionState state;
 
@@ -80,6 +90,8 @@ class PendingApproval {
       title: title,
       commandPreview: commandPreview,
       requiresBiometric: requiresBiometric,
+      disallowAllowAlways: disallowAllowAlways,
+      nativeDomain: nativeDomain,
       state: state ?? this.state,
       resolvedByDevice: resolvedByDevice ?? this.resolvedByDevice,
     );

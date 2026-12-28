@@ -506,6 +506,14 @@ const ToolUseContentBlock$json = {
     {'1': 'tool_call_id', '3': 1, '4': 1, '5': 9, '10': 'toolCallId'},
     {'1': 'tool_name', '3': 2, '4': 1, '5': 9, '10': 'toolName'},
     {'1': 'input_json', '3': 3, '4': 1, '5': 9, '10': 'inputJson'},
+    {
+      '1': 'tool_meta',
+      '3': 4,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ToolInvocationMeta',
+      '10': 'toolMeta'
+    },
   ],
 };
 
@@ -513,7 +521,8 @@ const ToolUseContentBlock$json = {
 final $typed_data.Uint8List toolUseContentBlockDescriptor = $convert.base64Decode(
     'ChNUb29sVXNlQ29udGVudEJsb2NrEiAKDHRvb2xfY2FsbF9pZBgBIAEoCVIKdG9vbENhbGxJZB'
     'IbCgl0b29sX25hbWUYAiABKAlSCHRvb2xOYW1lEh0KCmlucHV0X2pzb24YAyABKAlSCWlucHV0'
-    'SnNvbg==');
+    'SnNvbhI/Cgl0b29sX21ldGEYBCABKAsyIi52ZXJkb3IuY29yZS52MS5Ub29sSW52b2NhdGlvbk'
+    '1ldGFSCHRvb2xNZXRh');
 
 @$core.Deprecated('Use toolResultContentBlockDescriptor instead')
 const ToolResultContentBlock$json = {
@@ -523,6 +532,14 @@ const ToolResultContentBlock$json = {
     {'1': 'tool_name', '3': 2, '4': 1, '5': 9, '10': 'toolName'},
     {'1': 'output', '3': 3, '4': 1, '5': 9, '10': 'output'},
     {'1': 'is_error', '3': 4, '4': 1, '5': 8, '10': 'isError'},
+    {
+      '1': 'tool_meta',
+      '3': 5,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ToolInvocationMeta',
+      '10': 'toolMeta'
+    },
   ],
 };
 
@@ -530,7 +547,8 @@ const ToolResultContentBlock$json = {
 final $typed_data.Uint8List toolResultContentBlockDescriptor = $convert.base64Decode(
     'ChZUb29sUmVzdWx0Q29udGVudEJsb2NrEiAKDHRvb2xfY2FsbF9pZBgBIAEoCVIKdG9vbENhbG'
     'xJZBIbCgl0b29sX25hbWUYAiABKAlSCHRvb2xOYW1lEhYKBm91dHB1dBgDIAEoCVIGb3V0cHV0'
-    'EhkKCGlzX2Vycm9yGAQgASgIUgdpc0Vycm9y');
+    'EhkKCGlzX2Vycm9yGAQgASgIUgdpc0Vycm9yEj8KCXRvb2xfbWV0YRgFIAEoCzIiLnZlcmRvci'
+    '5jb3JlLnYxLlRvb2xJbnZvY2F0aW9uTWV0YVIIdG9vbE1ldGE=');
 
 @$core.Deprecated('Use turnAttachmentDescriptor instead')
 const TurnAttachment$json = {
@@ -787,6 +805,14 @@ const PendingApproval$json = {
     {'1': 'origin_model_id', '3': 22, '4': 1, '5': 9, '10': 'originModelId'},
     {'1': 'origin_title', '3': 23, '4': 1, '5': 9, '10': 'originTitle'},
     {'1': 'decision_context', '3': 24, '4': 1, '5': 9, '10': 'decisionContext'},
+    {
+      '1': 'tool_meta',
+      '3': 25,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ToolInvocationMeta',
+      '10': 'toolMeta'
+    },
   ],
 };
 
@@ -808,7 +834,8 @@ final $typed_data.Uint8List pendingApprovalDescriptor = $convert.base64Decode(
     'VybBJLChNvcmlnaW5faGFybmVzc19raW5kGBUgASgOMhsudmVyZG9yLmNvcmUudjEuSGFybmVz'
     'c0tpbmRSEW9yaWdpbkhhcm5lc3NLaW5kEiYKD29yaWdpbl9tb2RlbF9pZBgWIAEoCVINb3JpZ2'
     'luTW9kZWxJZBIhCgxvcmlnaW5fdGl0bGUYFyABKAlSC29yaWdpblRpdGxlEikKEGRlY2lzaW9u'
-    'X2NvbnRleHQYGCABKAlSD2RlY2lzaW9uQ29udGV4dA==');
+    'X2NvbnRleHQYGCABKAlSD2RlY2lzaW9uQ29udGV4dBI/Cgl0b29sX21ldGEYGSABKAsyIi52ZX'
+    'Jkb3IuY29yZS52MS5Ub29sSW52b2NhdGlvbk1ldGFSCHRvb2xNZXRh');
 
 @$core.Deprecated('Use sessionSummaryDescriptor instead')
 const SessionSummary$json = {
@@ -2265,6 +2292,15 @@ const SessionServerFrame$json = {
       '9': 0,
       '10': 'backgroundTaskUpdated'
     },
+    {
+      '1': 'native_tool_updated',
+      '3': 43,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.NativeToolUpdatedEvent',
+      '9': 0,
+      '10': 'nativeToolUpdated'
+    },
   ],
   '8': [
     {'1': 'event'},
@@ -2325,7 +2361,9 @@ final $typed_data.Uint8List sessionServerFrameDescriptor = $convert.base64Decode
     'N0YXRlQ2hhbmdlZEV2ZW50SABSE3J1bnRpbWVTdGF0ZUNoYW5nZWQSRQoMcGxhbl91cGRhdGVk'
     'GCkgASgLMiAudmVyZG9yLmNvcmUudjEuUGxhblVwZGF0ZWRFdmVudEgAUgtwbGFuVXBkYXRlZB'
     'JfChdiYWNrZ3JvdW5kX3Rhc2tfdXBkYXRlZBgqIAEoCzIlLnZlcmRvci5jb3JlLnYxLkJhY2tn'
-    'cm91bmRUYXNrU3VtbWFyeUgAUhViYWNrZ3JvdW5kVGFza1VwZGF0ZWRCBwoFZXZlbnQ=');
+    'cm91bmRUYXNrU3VtbWFyeUgAUhViYWNrZ3JvdW5kVGFza1VwZGF0ZWQSWAoTbmF0aXZlX3Rvb2'
+    'xfdXBkYXRlZBgrIAEoCzImLnZlcmRvci5jb3JlLnYxLk5hdGl2ZVRvb2xVcGRhdGVkRXZlbnRI'
+    'AFIRbmF0aXZlVG9vbFVwZGF0ZWRCBwoFZXZlbnQ=');
 
 @$core.Deprecated('Use sessionRuntimeStateDescriptor instead')
 const SessionRuntimeState$json = {
@@ -2957,6 +2995,14 @@ const ToolCallStartedEvent$json = {
       '10': 'linkedSubagentId'
     },
     {'1': 'recognition_tier', '3': 7, '4': 1, '5': 9, '10': 'recognitionTier'},
+    {
+      '1': 'tool_meta',
+      '3': 8,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ToolInvocationMeta',
+      '10': 'toolMeta'
+    },
   ],
 };
 
@@ -2967,7 +3013,8 @@ final $typed_data.Uint8List toolCallStartedEventDescriptor = $convert.base64Deco
     'dEpzb24SHwoLc3ViYWdlbnRfaWQYBCABKAlSCnN1YmFnZW50SWQSLQoTcGFyZW50X3Rvb2xfY2'
     'FsbF9pZBgFIAEoCVIQcGFyZW50VG9vbENhbGxJZBIsChJsaW5rZWRfc3ViYWdlbnRfaWQYBiAB'
     'KAlSEGxpbmtlZFN1YmFnZW50SWQSKQoQcmVjb2duaXRpb25fdGllchgHIAEoCVIPcmVjb2duaX'
-    'Rpb25UaWVy');
+    'Rpb25UaWVyEj8KCXRvb2xfbWV0YRgIIAEoCzIiLnZlcmRvci5jb3JlLnYxLlRvb2xJbnZvY2F0'
+    'aW9uTWV0YVIIdG9vbE1ldGE=');
 
 @$core.Deprecated('Use toolCallDeltaEventDescriptor instead')
 const ToolCallDeltaEvent$json = {
@@ -3005,6 +3052,14 @@ const ToolCallCompletedEvent$json = {
       '5': 9,
       '10': 'linkedSubagentId'
     },
+    {
+      '1': 'tool_meta',
+      '3': 8,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ToolInvocationMeta',
+      '10': 'toolMeta'
+    },
   ],
 };
 
@@ -3014,7 +3069,8 @@ final $typed_data.Uint8List toolCallCompletedEventDescriptor = $convert.base64De
     'xJZBIbCgl0b29sX25hbWUYAiABKAlSCHRvb2xOYW1lEhYKBm91dHB1dBgDIAEoCVIGb3V0cHV0'
     'EhkKCGlzX2Vycm9yGAQgASgIUgdpc0Vycm9yEh8KC2R1cmF0aW9uX21zGAUgASgDUgpkdXJhdG'
     'lvbk1zEh8KC3N1YmFnZW50X2lkGAYgASgJUgpzdWJhZ2VudElkEiwKEmxpbmtlZF9zdWJhZ2Vu'
-    'dF9pZBgHIAEoCVIQbGlua2VkU3ViYWdlbnRJZA==');
+    'dF9pZBgHIAEoCVIQbGlua2VkU3ViYWdlbnRJZBI/Cgl0b29sX21ldGEYCCABKAsyIi52ZXJkb3'
+    'IuY29yZS52MS5Ub29sSW52b2NhdGlvbk1ldGFSCHRvb2xNZXRh');
 
 @$core.Deprecated('Use approvalRequestedEventDescriptor instead')
 const ApprovalRequestedEvent$json = {

@@ -32,6 +32,7 @@ import 'package:verdor_mobile/core/gen/verdor/core/v1/usage.pbgrpc.dart'
 import 'package:verdor_mobile/core/gen/verdor/core/v1/workspace.pbgrpc.dart'
     as wsv1;
 import 'package:verdor_mobile/data/mobile_repositories.dart';
+import 'package:verdor_mobile/data/native_tool_mapper.dart';
 import 'package:verdor_mobile/domain/approval/approval_models.dart';
 import 'package:verdor_mobile/domain/sdui/sdui_models.dart';
 import 'package:verdor_mobile/domain/timeline/plan_extractor.dart';
@@ -340,7 +341,40 @@ class GrpcSessionRepository {
         recentEventLimit: 120,
       ),
     );
+    return hydrateSnapshotResponse(
+      resp,
+      deviceId: deviceId,
+      deviceName: deviceName,
+      projectName: projectName,
+    );
+  }
 
+  /// 将服务端返回的 [sessionv1.GetSessionSnapshotResponse] 纯函数水合为移动端领域快照。
+  ///
+  /// 依据 `design/0075` 与 `design/0093`：
+  /// - 历史 `StoredMessage` 消费 `toolUse.toolMeta` 与 `toolResult.toolMeta`，按高低信号分流
+  ///   生成 [NativeToolCardItem] 或自然中文 [ProcessTraceGroupItem]；
+  /// - 对当前活跃轮（`ev.turnId == activeTurnId && subagentId.isEmpty`）的 `recentEvents`
+  ///   水合 `toolCallStarted` / `toolCallCompleted` / `nativeToolUpdated` 帧，确保断线重连后
+  ///   活跃轮原生微卡与 `WAITING_HUMAN` 状态不丢失，同时隔离外部子代理与已结算旧轮；
+  /// - 计划状态仍以同事务 `resp.plans` 为权威真源，跳过窗口内历史 `planUpdated` 帧防倒灌。
+  static ({
+    int latestSeq,
+    String workspaceRoot,
+    List<TimelineItem> timeline,
+    List<PendingApproval> approvals,
+    List<SessionPlanModel> serverPlans,
+    List<PlanToolEvent> planToolEvents,
+    List<PlanStepModel> planSteps,
+    ContextWindowSnapshot? contextWindow,
+    List<commonpb.SessionConfigOption> configOptions,
+  })
+  hydrateSnapshotResponse(
+    sessionv1.GetSessionSnapshotResponse resp, {
+    String deviceId = '',
+    required String deviceName,
+    String projectName = '',
+  }) {
     final items = <TimelineItem>[];
     final planToolEvents = <PlanToolEvent>[];
 
@@ -348,26 +382,73 @@ class GrpcSessionRepository {
       final seq = msg.seq.toInt();
       final textBuf = StringBuffer();
       final traceSteps = <String>[];
+      final nativeCards = <NativeToolCardItem>[];
+
+      void appendNativeOrTrace(
+        NativeToolCardModel? card,
+        String legacyDescription,
+      ) {
+        if (card == null) {
+          traceSteps.add(legacyDescription);
+          return;
+        }
+        final cardId = NativeToolCardItem.resolveItemId(card);
+        final alreadyPromoted =
+            nativeCards.any((c) => c.id == cardId) ||
+            items.any((it) => it is NativeToolCardItem && it.id == cardId);
+        if (NativeToolMapper.shouldPromoteToNativeCard(card) ||
+            alreadyPromoted) {
+          nativeCards.add(NativeToolCardItem.withId(
+            seq: seq,
+            id: cardId,
+            card: card,
+          ));
+          return;
+        }
+        final stepDesc = NativeToolMapper.formatLowSignalTraceStep(card);
+        if (!traceSteps.contains(stepDesc)) {
+          traceSteps.add(stepDesc);
+        }
+      }
+
       for (final block in msg.blocks) {
         switch (block.whichBlock()) {
           case sessionv1.ContentBlock_Block.text:
             textBuf.write(block.text.text);
           case sessionv1.ContentBlock_Block.toolUse:
-            traceSteps.add('调用 ${block.toolUse.toolName}');
+            final tu = block.toolUse;
             planToolEvents.add(
               PlanToolEvent(
-                toolName: block.toolUse.toolName,
-                inputJson: block.toolUse.inputJson,
+                toolName: tu.toolName,
+                inputJson: tu.inputJson,
               ),
             );
+            final mappedCard = tu.hasToolMeta()
+                ? NativeToolMapper.fromProto(
+                    tu.toolMeta,
+                    toolCallId: tu.toolCallId,
+                    fallbackPhase: NativeToolPhase.running,
+                  )
+                : null;
+            appendNativeOrTrace(mappedCard, '调用 ${tu.toolName}');
           case sessionv1.ContentBlock_Block.toolResult:
-            traceSteps.add('返回 ${block.toolResult.toolName}');
+            final tr = block.toolResult;
             planToolEvents.add(
               PlanToolEvent(
-                toolName: block.toolResult.toolName,
-                output: block.toolResult.output,
+                toolName: tr.toolName,
+                output: tr.output,
               ),
             );
+            final mappedCard = tr.hasToolMeta()
+                ? NativeToolMapper.fromProto(
+                    tr.toolMeta,
+                    toolCallId: tr.toolCallId,
+                    fallbackPhase: tr.isError
+                        ? NativeToolPhase.failed
+                        : NativeToolPhase.succeeded,
+                  )
+                : null;
+            appendNativeOrTrace(mappedCard, '返回 ${tr.toolName}');
           case sessionv1.ContentBlock_Block.thinking:
           case sessionv1.ContentBlock_Block.attachment:
           case sessionv1.ContentBlock_Block.notSet:
@@ -386,6 +467,7 @@ class GrpcSessionRepository {
             ),
           );
         case sessionv1.MessageRole.MESSAGE_ROLE_ASSISTANT:
+          items.addAll(nativeCards);
           if (traceSteps.isNotEmpty) {
             items.add(
               ProcessTraceGroupItem(
@@ -406,6 +488,7 @@ class GrpcSessionRepository {
             );
           }
         case sessionv1.MessageRole.MESSAGE_ROLE_TOOL:
+          items.addAll(nativeCards);
           if (traceSteps.isNotEmpty) {
             items.add(
               ProcessTraceGroupItem(
@@ -422,24 +505,109 @@ class GrpcSessionRepository {
       }
     }
 
+    var timeline = TimelineReducer.merge(const <TimelineItem>[], items);
+    final activeTurnId = resp.session.activeTurnId.trim();
+
     ContextWindowSnapshot? contextWindow;
     var configOptions = const <commonpb.SessionConfigOption>[];
     for (final ev in resp.recentEvents) {
+      final isActiveTurn =
+          activeTurnId.isNotEmpty && ev.turnId.trim() == activeTurnId;
+      final evSeq = ev.seq.toInt();
       switch (ev.whichEvent()) {
         case sessionv1.SessionServerFrame_Event.toolCallStarted:
+          final tc = ev.toolCallStarted;
+          if (tc.subagentId.trim().isNotEmpty) {
+            break;
+          }
           planToolEvents.add(
             PlanToolEvent(
-              toolName: ev.toolCallStarted.toolName,
-              inputJson: ev.toolCallStarted.inputJson,
+              toolName: tc.toolName,
+              inputJson: tc.inputJson,
             ),
           );
+          if (!isActiveTurn) {
+            break;
+          }
+          final groupId = 'trace-$activeTurnId';
+          final card = tc.hasToolMeta()
+              ? NativeToolMapper.fromProto(
+                  tc.toolMeta,
+                  toolCallId: tc.toolCallId,
+                  fallbackPhase: NativeToolPhase.running,
+                )
+              : null;
+          timeline = card != null
+              ? NativeToolMapper.applyNativeToolToTimeline(
+                  timeline,
+                  seq: evSeq,
+                  traceGroupId: groupId,
+                  card: card,
+                )
+              : TimelineReducer.upsertProcessStep(
+                  timeline,
+                  seq: evSeq,
+                  groupId: groupId,
+                  stepDescription: '执行 ${tc.toolName}',
+                );
         case sessionv1.SessionServerFrame_Event.toolCallCompleted:
+          final tc = ev.toolCallCompleted;
+          if (tc.subagentId.trim().isNotEmpty) {
+            break;
+          }
           planToolEvents.add(
             PlanToolEvent(
-              toolName: ev.toolCallCompleted.toolName,
-              output: ev.toolCallCompleted.output,
+              toolName: tc.toolName,
+              output: tc.output,
             ),
           );
+          if (!isActiveTurn) {
+            break;
+          }
+          final groupId = 'trace-$activeTurnId';
+          final card = tc.hasToolMeta()
+              ? NativeToolMapper.fromProto(
+                  tc.toolMeta,
+                  toolCallId: tc.toolCallId,
+                  fallbackPhase: tc.isError
+                      ? NativeToolPhase.failed
+                      : NativeToolPhase.succeeded,
+                )
+              : null;
+          timeline = card != null
+              ? NativeToolMapper.applyNativeToolToTimeline(
+                  timeline,
+                  seq: evSeq,
+                  traceGroupId: groupId,
+                  card: card,
+                )
+              : TimelineReducer.upsertProcessStep(
+                  timeline,
+                  seq: evSeq,
+                  groupId: groupId,
+                  stepDescription: '${tc.isError ? '失败' : '完成'} ${tc.toolName}',
+                );
+        case sessionv1.SessionServerFrame_Event.nativeToolUpdated:
+          final nt = ev.nativeToolUpdated;
+          if (!isActiveTurn ||
+              nt.subagentId.trim().isNotEmpty ||
+              !nt.hasToolMeta()) {
+            break;
+          }
+          final card = NativeToolMapper.fromProto(
+            nt.toolMeta,
+            toolCallId: nt.toolCallId,
+            executionId: nt.nativeExecutionId,
+            fallbackPhase: NativeToolPhase.running,
+          );
+          if (card != null) {
+            timeline = NativeToolMapper.applyNativeToolToTimeline(
+              timeline,
+              seq: evSeq,
+              traceGroupId: 'trace-$activeTurnId',
+              card: card,
+            );
+          }
         case sessionv1.SessionServerFrame_Event.usageUpdated:
           if (ev.usageUpdated.hasContextWindow()) {
             contextWindow = mapContextWindow(ev.usageUpdated.contextWindow);
@@ -485,7 +653,7 @@ class GrpcSessionRepository {
       workspaceRoot: resp.session.workspaceRoot.isNotEmpty
           ? resp.session.workspaceRoot
           : resp.session.effectiveCwd,
-      timeline: TimelineReducer.merge(const <TimelineItem>[], items),
+      timeline: timeline,
       approvals: approvals,
       serverPlans: serverPlans,
       planToolEvents: List<PlanToolEvent>.unmodifiable(planToolEvents),
@@ -572,12 +740,45 @@ class GrpcSessionRepository {
   }
 
   /// 将 Protobuf [sessionv1.PendingApproval] 映射为移动端审批领域模型。
+  ///
+  /// 依据 `design/0093`：当携带 `toolMeta` 时，优先依据 `nativeDomain` / `nativeAction`
+  /// 判定高危生物识别确认（`COMPUTER`、`WORKSPACE_MOUNT`、`AUTOMATION` 与
+  /// `SESSION_META(request_archive)` 强制高危并禁止「始终允许」），并生成自然中文摘要；
+  /// 对旧版无 `toolMeta` 审批或引擎内建工具平滑回退至工具名启发式判定。
   static PendingApproval mapPendingApproval(
     sessionv1.PendingApproval a, {
     String daemonId = '',
     required String deviceName,
     required String projectName,
   }) {
+    if (a.hasToolMeta()) {
+      final meta = a.toolMeta;
+      final mappedCard = NativeToolMapper.fromProto(
+        meta,
+        toolCallId: a.toolCallId,
+        fallbackPhase: NativeToolPhase.waitingApproval,
+      );
+      if (mappedCard != null) {
+        final strictHighRisk =
+            NativeToolMapper.isStrictHighRiskApprovalMeta(meta);
+        final requiresBio =
+            strictHighRisk || NativeToolMapper.requiresBiometricForMeta(meta);
+        final copy = NativeToolMapper.formatApprovalCopy(a, meta: meta);
+        return PendingApproval(
+          approvalId: a.approvalId,
+          sessionId: a.sessionId,
+          daemonId: daemonId,
+          deviceName: deviceName,
+          projectName: projectName.isNotEmpty ? projectName : '当前项目',
+          title: copy.title,
+          commandPreview: copy.preview,
+          requiresBiometric: requiresBio,
+          disallowAllowAlways: strictHighRisk,
+          nativeDomain: mappedCard.domain,
+        );
+      }
+    }
+
     final lowerTool = a.toolName.toLowerCase();
     final isHighRisk =
         lowerTool.contains('bash') ||
