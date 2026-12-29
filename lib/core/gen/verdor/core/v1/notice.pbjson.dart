@@ -541,6 +541,14 @@ const SessionChangedNotice$json = {
       '6': '.verdor.core.v1.SessionForegroundPhase',
       '10': 'foregroundPhase'
     },
+    {
+      '1': 'edit_diff',
+      '3': 11,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.SessionEditDiffSummary',
+      '10': 'editDiff'
+    },
   ],
 };
 
@@ -554,7 +562,8 @@ final $typed_data.Uint8List sessionChangedNoticeDescriptor = $convert.base64Deco
     'VtbWFyeRIjCg1lcnJvcl9zdW1tYXJ5GAggASgJUgxlcnJvclN1bW1hcnkSMAoUd2FpdGluZ19m'
     'b3JfZGVjaXNpb24YCSABKAhSEndhaXRpbmdGb3JEZWNpc2lvbhJRChBmb3JlZ3JvdW5kX3BoYX'
     'NlGAogASgOMiYudmVyZG9yLmNvcmUudjEuU2Vzc2lvbkZvcmVncm91bmRQaGFzZVIPZm9yZWdy'
-    'b3VuZFBoYXNl');
+    'b3VuZFBoYXNlEkMKCWVkaXRfZGlmZhgLIAEoCzImLnZlcmRvci5jb3JlLnYxLlNlc3Npb25FZG'
+    'l0RGlmZlN1bW1hcnlSCGVkaXREaWZm');
 
 @$core.Deprecated('Use sessionRightSideChangedNoticeDescriptor instead')
 const SessionRightSideChangedNotice$json = {

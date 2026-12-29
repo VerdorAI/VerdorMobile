@@ -1039,3 +1039,20 @@ final $typed_data.Uint8List marketplaceLiveMetricsDescriptor = $convert.base64De
     'Fya2V0cxIrChFwZW5kaW5nX2FwcHJvdmFscxgFIAEoDVIQcGVuZGluZ0FwcHJvdmFscxIzChVz'
     'dXBwcmVzc2VkX2R1cGxpY2F0ZXMYBiABKA1SFHN1cHByZXNzZWREdXBsaWNhdGVzEi8KFGxhc3'
     'Rfc2Nhbm5lZF91bml4X21zGAcgASgDUhFsYXN0U2Nhbm5lZFVuaXhNcw==');
+
+@$core.Deprecated('Use sessionEditDiffSummaryDescriptor instead')
+const SessionEditDiffSummary$json = {
+  '1': 'SessionEditDiffSummary',
+  '2': [
+    {'1': 'additions', '3': 1, '4': 1, '5': 13, '10': 'additions'},
+    {'1': 'deletions', '3': 2, '4': 1, '5': 13, '10': 'deletions'},
+    {'1': 'files_changed', '3': 3, '4': 1, '5': 13, '10': 'filesChanged'},
+    {'1': 'updated_unix_ms', '3': 4, '4': 1, '5': 3, '10': 'updatedUnixMs'},
+  ],
+};
+
+/// Descriptor for `SessionEditDiffSummary`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List sessionEditDiffSummaryDescriptor = $convert.base64Decode(
+    'ChZTZXNzaW9uRWRpdERpZmZTdW1tYXJ5EhwKCWFkZGl0aW9ucxgBIAEoDVIJYWRkaXRpb25zEh'
+    'wKCWRlbGV0aW9ucxgCIAEoDVIJZGVsZXRpb25zEiMKDWZpbGVzX2NoYW5nZWQYAyABKA1SDGZp'
+    'bGVzQ2hhbmdlZBImCg91cGRhdGVkX3VuaXhfbXMYBCABKANSDXVwZGF0ZWRVbml4TXM=');

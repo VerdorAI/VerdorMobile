@@ -1090,6 +1090,14 @@ const SessionSummary$json = {
       '6': '.verdor.core.v1.SessionForegroundPhase',
       '10': 'foregroundPhase'
     },
+    {
+      '1': 'edit_diff',
+      '3': 49,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.SessionEditDiffSummary',
+      '10': 'editDiff'
+    },
   ],
 };
 
@@ -1136,7 +1144,8 @@ final $typed_data.Uint8List sessionSummaryDescriptor = $convert.base64Decode(
     'YWJlbBgtIAEoCVIMYWNjb3VudExhYmVsEiEKDHdvcmtzcGFjZV9pZBguIAEoCVILd29ya3NwYW'
     'NlSWQSMAoUd2FpdGluZ19mb3JfZGVjaXNpb24YLyABKAhSEndhaXRpbmdGb3JEZWNpc2lvbhJR'
     'ChBmb3JlZ3JvdW5kX3BoYXNlGDAgASgOMiYudmVyZG9yLmNvcmUudjEuU2Vzc2lvbkZvcmVncm'
-    '91bmRQaGFzZVIPZm9yZWdyb3VuZFBoYXNl');
+    '91bmRQaGFzZVIPZm9yZWdyb3VuZFBoYXNlEkMKCWVkaXRfZGlmZhgxIAEoCzImLnZlcmRvci5j'
+    'b3JlLnYxLlNlc3Npb25FZGl0RGlmZlN1bW1hcnlSCGVkaXREaWZm');
 
 @$core.Deprecated('Use createSessionRequestDescriptor instead')
 const CreateSessionRequest$json = {

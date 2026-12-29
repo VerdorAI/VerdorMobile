@@ -2029,6 +2029,106 @@ class MarketplaceLiveMetrics extends $pb.GeneratedMessage {
   void clearLastScannedUnixMs() => $_clearField(7);
 }
 
+/// SessionEditDiffSummary carries session-scoped uncommitted net line diff totals
+/// against each edited file's first-edit-before baseline inside Git workspaces (design/0098).
+/// Settled sessions zero out additions/deletions/files_changed while retaining updated_unix_ms
+/// so clients can merge across streams monotonically without resurrecting settled diffs.
+class SessionEditDiffSummary extends $pb.GeneratedMessage {
+  factory SessionEditDiffSummary({
+    $core.int? additions,
+    $core.int? deletions,
+    $core.int? filesChanged,
+    $fixnum.Int64? updatedUnixMs,
+  }) {
+    final result = SessionEditDiffSummary._();
+    if (additions != null) result.additions = additions;
+    if (deletions != null) result.deletions = deletions;
+    if (filesChanged != null) result.filesChanged = filesChanged;
+    if (updatedUnixMs != null) result.updatedUnixMs = updatedUnixMs;
+    return result;
+  }
+
+  SessionEditDiffSummary._();
+
+  factory SessionEditDiffSummary.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SessionEditDiffSummary()..mergeFromBuffer(data, registry);
+  factory SessionEditDiffSummary.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SessionEditDiffSummary()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SessionEditDiffSummary',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SessionEditDiffSummary.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'additions', fieldType: $pb.PbFieldType.OU3)
+    ..aI(2, _omitFieldNames ? '' : 'deletions', fieldType: $pb.PbFieldType.OU3)
+    ..aI(3, _omitFieldNames ? '' : 'filesChanged',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aInt64(4, _omitFieldNames ? '' : 'updatedUnixMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SessionEditDiffSummary clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SessionEditDiffSummary copyWith(
+          void Function(SessionEditDiffSummary) updates) =>
+      super.copyWith((message) => updates(message as SessionEditDiffSummary))
+          as SessionEditDiffSummary;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SessionEditDiffSummary() / SessionEditDiffSummary.new instead')
+  static SessionEditDiffSummary create() => SessionEditDiffSummary._();
+  static $pb.GeneratedMessage $_createMessage() => SessionEditDiffSummary._();
+  @$core.override
+  SessionEditDiffSummary createEmptyInstance() => SessionEditDiffSummary._();
+  @$core.pragma('dart2js:noInline')
+  static SessionEditDiffSummary getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SessionEditDiffSummary>(
+          SessionEditDiffSummary.$_createMessage);
+  static SessionEditDiffSummary? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get additions => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set additions($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasAdditions() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearAdditions() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get deletions => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set deletions($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasDeletions() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearDeletions() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get filesChanged => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set filesChanged($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasFilesChanged() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearFilesChanged() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get updatedUnixMs => $_getI64(3);
+  @$pb.TagNumber(4)
+  set updatedUnixMs($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasUpdatedUnixMs() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearUpdatedUnixMs() => $_clearField(4);
+}
+
 const $core.bool _omitFieldNames =
     $core.bool.fromEnvironment('protobuf.omit_field_names');
 const $core.bool _omitMessageNames =

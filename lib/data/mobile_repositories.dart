@@ -1,7 +1,7 @@
 /// 移动端仓储抽象层（仅向 `features/` 暴露强类型领域数据，屏蔽底层 Stub 细节）。
 ///
-/// 依据 `design/0018`、`design/0083`、`spec/0007` 与 `BUG 0195`：
-/// 定义跨端统一的会话摘要 [SessionSummary]（含前景异步等待态静默收束与四态语义书脊推导）
+/// 依据 `design/0018`、`design/0083`、`design/0098`、`spec/0007` 与 `BUG 0195`：
+/// 定义跨端统一的会话摘要 [SessionSummary]（含前景异步等待态静默收束、会话级未提交净差异追踪与四态语义书脊推导）
 /// 与顶层仓储抽象契约。
 library;
 
@@ -41,6 +41,10 @@ class SessionSummary {
     this.parentSessionId = '',
     this.spawnPurpose = '',
     this.activeSegmentId = 0,
+    this.editDiffAdditions = 0,
+    this.editDiffDeletions = 0,
+    this.editDiffFiles = 0,
+    this.editDiffUpdatedUnixMs = 0,
   });
 
   /// 会话唯一标识。
@@ -118,6 +122,20 @@ class SessionSummary {
   /// 当前活跃跨渠道运行段序号（供 `SendSessionCommandRequest.expected_segment_id` CAS 校验）。
   final int activeSegmentId;
 
+  /// 本会话在 Git 工作区中尚未提交的净新增行数（`design/0098`）。
+  final int editDiffAdditions;
+
+  /// 本会话在 Git 工作区中尚未提交的净删除行数（`design/0098`）。
+  final int editDiffDeletions;
+
+  /// 本会话当前仍有未提交差异的活跃文件数（含纯二进制变更，`design/0098`）。
+  final int editDiffFiles;
+
+  /// 最近一次会话编辑差异校验或核销归零的 Unix 毫秒时间戳（`design/0098`）。
+  ///
+  /// 核销归零后仍保留非零时间戳，供通知流与列表快照跨流单调合并以防止旧包回退复活。
+  final int editDiffUpdatedUnixMs;
+
   /// 是否处于归档态。
   bool get isArchived => archivedUnixMs > 0;
 
@@ -165,6 +183,10 @@ class SessionSummary {
     String? parentSessionId,
     String? spawnPurpose,
     int? activeSegmentId,
+    int? editDiffAdditions,
+    int? editDiffDeletions,
+    int? editDiffFiles,
+    int? editDiffUpdatedUnixMs,
   }) {
     return SessionSummary(
       sessionId: sessionId,
@@ -192,7 +214,88 @@ class SessionSummary {
       parentSessionId: parentSessionId ?? this.parentSessionId,
       spawnPurpose: spawnPurpose ?? this.spawnPurpose,
       activeSegmentId: activeSegmentId ?? this.activeSegmentId,
+      editDiffAdditions: editDiffAdditions ?? this.editDiffAdditions,
+      editDiffDeletions: editDiffDeletions ?? this.editDiffDeletions,
+      editDiffFiles: editDiffFiles ?? this.editDiffFiles,
+      editDiffUpdatedUnixMs:
+          editDiffUpdatedUnixMs ?? this.editDiffUpdatedUnixMs,
     );
+  }
+
+  /// 按 `editDiffUpdatedUnixMs` 单调防乱序规则在会话列表中原地更新指定会话的编辑差异汇总（`design/0098`）。
+  ///
+  /// 若目标会话不存在、来包时间戳严格旧于已缓存值（`updatedUnixMs > 0 && updatedUnixMs < cur.editDiffUpdatedUnixMs`），
+  /// 或四元组与当前值完全一致，则直接返回原列表引用 [sessions] 以跳过无效拷贝与状态重建。
+  static List<SessionSummary> patchEditDiffInList(
+    List<SessionSummary> sessions,
+    String sessionId, {
+    required int additions,
+    required int deletions,
+    required int files,
+    required int updatedUnixMs,
+  }) {
+    if (sessionId.isEmpty || sessions.isEmpty) {
+      return sessions;
+    }
+    final idx = sessions.indexWhere((s) => s.sessionId == sessionId);
+    if (idx < 0) {
+      return sessions;
+    }
+    final cur = sessions[idx];
+    if (updatedUnixMs > 0 && updatedUnixMs < cur.editDiffUpdatedUnixMs) {
+      return sessions;
+    }
+    if (cur.editDiffAdditions == additions &&
+        cur.editDiffDeletions == deletions &&
+        cur.editDiffFiles == files &&
+        cur.editDiffUpdatedUnixMs == updatedUnixMs) {
+      return sessions;
+    }
+    final next = List<SessionSummary>.of(sessions, growable: false);
+    next[idx] = cur.copyWith(
+      editDiffAdditions: additions,
+      editDiffDeletions: deletions,
+      editDiffFiles: files,
+      editDiffUpdatedUnixMs: updatedUnixMs,
+    );
+    return next;
+  }
+
+  /// 在列表刷新回包时按 `editDiffUpdatedUnixMs` 单调保留更新的编辑差异状态（`design/0098`）。
+  ///
+  /// 防止在途旧 `ListSessions` 响应覆盖已被 `edit_diff_changed` 实时更新或核销归零的会话差异。
+  static List<SessionSummary> mergeEditDiffMonotonic(
+    List<SessionSummary> current,
+    List<SessionSummary> incoming,
+  ) {
+    if (current.isEmpty || incoming.isEmpty) {
+      return incoming;
+    }
+    final prevById = <String, SessionSummary>{
+      for (final s in current)
+        if (s.editDiffUpdatedUnixMs > 0) s.sessionId: s,
+    };
+    if (prevById.isEmpty) {
+      return incoming;
+    }
+    var changed = false;
+    final merged = incoming
+        .map((item) {
+          final prev = prevById[item.sessionId];
+          if (prev == null ||
+              prev.editDiffUpdatedUnixMs <= item.editDiffUpdatedUnixMs) {
+            return item;
+          }
+          changed = true;
+          return item.copyWith(
+            editDiffAdditions: prev.editDiffAdditions,
+            editDiffDeletions: prev.editDiffDeletions,
+            editDiffFiles: prev.editDiffFiles,
+            editDiffUpdatedUnixMs: prev.editDiffUpdatedUnixMs,
+          );
+        })
+        .toList(growable: false);
+    return changed ? merged : incoming;
   }
 }
 

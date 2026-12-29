@@ -1,7 +1,7 @@
 /// 移动端真实工作区 Riverpod v3 状态机（零模拟数据）。
 ///
 /// 依据 `design/0018`、`design/0033`、`design/0047`、`design/0075`、`design/0091`、
-/// `design/0093`、`design/0094`、`design/0096`、`spec/0007`、`spec/0013` 与 `BUG 0195`：
+/// `design/0093`、`design/0094`、`design/0096`、`design/0098`、`spec/0007`、`spec/0013` 与 `BUG 0195`：
 /// - 启动阶段强制核查安全存储中是否存在有效 `VerdorHub` OAuth2 会话或已配对直连主机；
 /// - 未登录时显式引导进入 `VerdorHub` OAuth2（PKCE S256）或直连配对，绝不填充虚假演示数据；
 /// - 连接成功后全量驱动 `verdor.core.v1` 节点握手、项目列举、会话快照、流式增量订阅、
@@ -3670,6 +3670,21 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                   );
                   break;
                 }
+                if (sc.action == 'edit_diff_changed') {
+                  if (sc.sessionId.isNotEmpty) {
+                    _patchSessionEditDiff(
+                      sc.sessionId,
+                      sc.hasEditDiff() ? sc.editDiff : null,
+                    );
+                  }
+                  break;
+                }
+                if ((sc.action == 'turn_settled' ||
+                        sc.action == 'turn_started') &&
+                    sc.sessionId.isNotEmpty &&
+                    sc.hasEditDiff()) {
+                  _patchSessionEditDiff(sc.sessionId, sc.editDiff);
+                }
                 unawaited(_refreshSessionsSilently());
               case noticev1.NoticeFrame_Payload.noticeGap:
                 unawaited(_refreshSessionsSilently());
@@ -4862,6 +4877,31 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     });
   }
 
+  void _patchSessionEditDiff(
+    String targetSessionId,
+    commonpb.SessionEditDiffSummary? diff,
+  ) {
+    if (targetSessionId.isEmpty || _disposed || !ref.mounted) {
+      return;
+    }
+    final incomingAdditions = diff?.additions ?? 0;
+    final incomingDeletions = diff?.deletions ?? 0;
+    final incomingFiles = diff?.filesChanged ?? 0;
+    final incomingUpdatedMs = diff?.updatedUnixMs.toInt() ?? 0;
+    final updated = SessionSummary.patchEditDiffInList(
+      state.sessions,
+      targetSessionId,
+      additions: incomingAdditions,
+      deletions: incomingDeletions,
+      files: incomingFiles,
+      updatedUnixMs: incomingUpdatedMs,
+    );
+    if (identical(updated, state.sessions)) {
+      return;
+    }
+    _updateState((s) => s.copyWith(sessions: updated));
+  }
+
   void _syncPlanSlotRevisions(List<SessionPlanModel> plans) {
     _planSlotRevisions.clear();
     for (final plan in plans) {
@@ -4914,7 +4954,11 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     }
     try {
       final list = await repo.listSessions(deviceId: state.activeDeviceId);
-      _updateState((s) => s.copyWith(sessions: list));
+      _updateState(
+        (s) => s.copyWith(
+          sessions: SessionSummary.mergeEditDiffMonotonic(s.sessions, list),
+        ),
+      );
     } catch (_) {}
   }
 

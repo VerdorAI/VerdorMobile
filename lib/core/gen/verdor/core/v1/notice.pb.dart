@@ -1424,6 +1424,7 @@ class SessionChangedNotice extends $pb.GeneratedMessage {
     $core.String? errorSummary,
     $core.bool? waitingForDecision,
     $1.SessionForegroundPhase? foregroundPhase,
+    $1.SessionEditDiffSummary? editDiff,
   }) {
     final result = SessionChangedNotice._();
     if (sessionId != null) result.sessionId = sessionId;
@@ -1438,6 +1439,7 @@ class SessionChangedNotice extends $pb.GeneratedMessage {
     if (waitingForDecision != null)
       result.waitingForDecision = waitingForDecision;
     if (foregroundPhase != null) result.foregroundPhase = foregroundPhase;
+    if (editDiff != null) result.editDiff = editDiff;
     return result;
   }
 
@@ -1469,6 +1471,8 @@ class SessionChangedNotice extends $pb.GeneratedMessage {
     ..aE<$1.SessionForegroundPhase>(
         10, _omitFieldNames ? '' : 'foregroundPhase',
         enumValues: $1.SessionForegroundPhase.values)
+    ..aOM<$1.SessionEditDiffSummary>(11, _omitFieldNames ? '' : 'editDiff',
+        subBuilder: $1.SessionEditDiffSummary.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1583,6 +1587,17 @@ class SessionChangedNotice extends $pb.GeneratedMessage {
   $core.bool hasForegroundPhase() => $_has(9);
   @$pb.TagNumber(10)
   void clearForegroundPhase() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $1.SessionEditDiffSummary get editDiff => $_getN(10);
+  @$pb.TagNumber(11)
+  set editDiff($1.SessionEditDiffSummary value) => $_setField(11, value);
+  @$pb.TagNumber(11)
+  $core.bool hasEditDiff() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearEditDiff() => $_clearField(11);
+  @$pb.TagNumber(11)
+  $1.SessionEditDiffSummary ensureEditDiff() => $_ensure(10);
 }
 
 class SessionRightSideChangedNotice extends $pb.GeneratedMessage {

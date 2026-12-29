@@ -1,7 +1,7 @@
 /// 基于 `verdor.core.v1` 生成 Stub 的真实 gRPC 仓储层实现。
 ///
 /// 依据 `design/0018`、`design/0043`、`design/0056`、`design/0075`、`design/0076`、
-/// `design/0093`、`design/0094`、`spec/0007` 与 `BUG 0195`：
+/// `design/0093`、`design/0094`、`design/0098`、`spec/0007` 与 `BUG 0195`：
 /// - 无论底层是直连 TLS 还是 Hub 零知识 E2EE 隧道，均经由同一条 `ClientChannel`
 ///   调用标准 gRPC 接口，业务层零协议分叉；
 /// - 覆盖节点握手与保活探活、会话快照与 `WatchSession` 增量订阅、服务端一等执行计划、
@@ -366,6 +366,12 @@ class GrpcSessionRepository {
       parentSessionId: s.parentSessionId,
       spawnPurpose: s.spawnPurpose,
       activeSegmentId: s.activeSegmentId.toInt(),
+      editDiffAdditions: s.hasEditDiff() ? s.editDiff.additions : 0,
+      editDiffDeletions: s.hasEditDiff() ? s.editDiff.deletions : 0,
+      editDiffFiles: s.hasEditDiff() ? s.editDiff.filesChanged : 0,
+      editDiffUpdatedUnixMs: s.hasEditDiff()
+          ? s.editDiff.updatedUnixMs.toInt()
+          : 0,
     );
   }
 
