@@ -1,10 +1,13 @@
-/// 进机默认中屏欢迎舞台与素笺输入舱（纯 `package:flutter/widgets.dart`）。
+/// 进机默认中屏欢迎舞台、流式建会准备进度与多模态素笺输入舱（纯 `package:flutter/widgets.dart`）。
 ///
-/// 依据 `design/0018`、`design/0057`、`design/0083`、`design/0094` 与 `spec/0007`：
+/// 依据 `design/0018`、`design/0057`、`design/0083`、`design/0086`、`design/0094`、
+/// `design/0096` 与 `spec/0007`：
 /// - 以双配色四态（`design/0083`）微暖环境光晕为底，承载顶栏三件套（侧栏开关、电脑快切胶囊、全屏工作区入口）；
 /// - 中央舞台展示连接状态与延迟、分时段中文问候、项目与技能无头快选胶囊及快捷建议行；
-/// - 底部停靠「素笺输入舱」，支持经 `WarmupHarness` 动态拉取的智能体与模型选型，
-///   发送首条消息时串行完成建会、关联预选技能并提交首轮提问。
+/// - 底部停靠「素笺输入舱」，支持相机/相册/文档多模态附件采集与 `WarmupHarness` 动态智能体选型；
+/// - 点击发送首条消息时优先走 `CreateSessionStream` 流式建会，实时呈现自然中文准备步骤；
+///   若遇智能体未登录（`bootstrapAuthPrompt`），无损保留输入草稿与已选附件并展示浏览器授权引导；
+///   收到 `ready.session` 后应用模式配置并连同草稿附件一并发送首轮消息。
 library;
 
 import 'dart:async';
@@ -20,11 +23,18 @@ import 'package:verdor_mobile/core/gen/verdor/core/v1/project.pb.dart'
     as projv1;
 import 'package:verdor_mobile/core/gen/verdor/core/v1/workspace.pb.dart'
     as wsv1;
+import 'package:verdor_mobile/domain/approval/ask_question_models.dart';
+import 'package:verdor_mobile/domain/session/delivery_queue_models.dart';
 import 'package:verdor_mobile/features/connection/connection_sheets.dart';
+import 'package:verdor_mobile/features/state/session_delivery_state.dart';
 import 'package:verdor_mobile/features/workspace_state.dart';
+import 'package:verdor_mobile/platform/platform_ports.dart';
 import 'package:verdor_mobile/transport/transport_contracts.dart';
 import 'package:verdor_mobile/ui/icons/verdor_icons.dart';
 import 'package:verdor_mobile/ui/overlays/headless_popover.dart';
+import 'package:verdor_mobile/ui/renderers/composer_attachment_strip.dart';
+import 'package:verdor_mobile/ui/renderers/media_lightbox_viewer.dart';
+import 'package:verdor_mobile/ui/renderers/mention_slash_popover_renderer.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
 /// 进机默认中屏欢迎舞台与素笺输入舱。
@@ -69,10 +79,17 @@ class WelcomeStageView extends ConsumerStatefulWidget {
 }
 
 // ==============================
-// 私有欢迎舞台状态、快选浮层与素笺输入舱
+// 私有欢迎舞台状态、流式建会进度、认证引导卡片与多模态输入舱
 // ==============================
 
-enum _WelcomePlusAction { pickProject, pickSkills, refreshNode }
+enum _WelcomePlusAction {
+  camera,
+  photoLibrary,
+  document,
+  pickProject,
+  pickSkills,
+  refreshNode,
+}
 
 class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
   static const List<String> _suggestedPrompts = <String>[
@@ -83,6 +100,7 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
 
   final TextEditingController _promptCtrl = TextEditingController();
   final FocusNode _promptFocusNode = FocusNode();
+  bool _suppressTriggerSync = false;
 
   String? _selectedWorkspaceRoot;
   String? _selectedProjectLabel;
@@ -104,6 +122,12 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
   bool _submitting = false;
 
   @override
+  void initState() {
+    super.initState();
+    _promptCtrl.addListener(_handlePromptValueChanged);
+  }
+
+  @override
   void didUpdateWidget(covariant WelcomeStageView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.deviceId != widget.deviceId) {
@@ -123,20 +147,53 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
 
   @override
   void dispose() {
+    _promptCtrl.removeListener(_handlePromptValueChanged);
     _promptCtrl.dispose();
     _promptFocusNode.dispose();
     super.dispose();
   }
 
-  Future<void> _handleSend() async {
-    final prompt = _promptCtrl.text.trim();
-    if (prompt.isEmpty || _submitting) {
+  void _handlePromptValueChanged() {
+    if (_suppressTriggerSync || !mounted) {
       return;
     }
+    final val = _promptCtrl.value;
+    ref
+        .read(sessionDeliveryProvider.notifier)
+        .onComposerTextChanged(
+          val.text,
+          val.selection.baseOffset,
+          workspaceRootOverride: _selectedWorkspaceRoot,
+        );
+  }
+
+  void _applyProgrammaticText(String nextText, int cursorOffset) {
+    final clamped = cursorOffset.clamp(0, nextText.length);
+    _suppressTriggerSync = true;
+    try {
+      _promptCtrl.value = TextEditingValue(
+        text: nextText,
+        selection: TextSelection.collapsed(offset: clamped),
+      );
+    } finally {
+      _suppressTriggerSync = false;
+    }
+  }
+
+  Future<void> _handleSend() async {
+    final prompt = _promptCtrl.text.trim();
+    final deliveryNotifier = ref.read(sessionDeliveryProvider.notifier);
+    final preservedAttachments = List<ComposerAttachmentDraft>.from(
+      ref.read(sessionDeliveryProvider).attachments,
+    );
+    if ((prompt.isEmpty && preservedAttachments.isEmpty) || _submitting) {
+      return;
+    }
+
     setState(() => _submitting = true);
     try {
-      final notifier = ref.read(mobileWorkspaceProvider.notifier);
-      final sid = await notifier.createNewSession(
+      final wsNotifier = ref.read(mobileWorkspaceProvider.notifier);
+      final sid = await deliveryNotifier.startStreamCreateSession(
         workspaceRoot: _selectedWorkspaceRoot,
         harnessKind: _selectedHarnessKind,
         modelId: _selectedModelId ?? '',
@@ -145,21 +202,45 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
       if (!mounted) {
         return;
       }
-      if (sid != null && sid.isNotEmpty) {
-        if (_selectedModeOptionId != null &&
-            _selectedModeValue != null &&
-            _selectedModeValue!.isNotEmpty) {
-          await notifier.setSessionConfigOption(
-            optionId: _selectedModeOptionId!,
-            value: _selectedModeValue!,
-          );
+
+      if (sid == null || sid.isEmpty) {
+        // 遇到未登录引擎或建会失败：无损保留 _promptCtrl 与已选附件草稿。
+        if (preservedAttachments.isNotEmpty &&
+            ref.read(sessionDeliveryProvider).attachments.isEmpty) {
+          deliveryNotifier.restoreAttachments(preservedAttachments);
         }
-        _promptCtrl.clear();
-        await notifier.sendUserMessage(prompt);
-        if (mounted) {
-          widget.onSessionStarted(sid);
-        }
+        return;
       }
+
+      // 采纳新会话切换 activeSessionId 时若触发切片重置，先还原欢迎页已选附件再一并投递首轮消息。
+      if (preservedAttachments.isNotEmpty &&
+          ref.read(sessionDeliveryProvider).attachments.isEmpty) {
+        deliveryNotifier.restoreAttachments(preservedAttachments);
+      }
+
+      if (_selectedModeOptionId != null &&
+          _selectedModeValue != null &&
+          _selectedModeValue!.isNotEmpty) {
+        await wsNotifier.setSessionConfigOption(
+          optionId: _selectedModeOptionId!,
+          value: _selectedModeValue!,
+        );
+      }
+
+      final submitted = await deliveryNotifier.submitComposerTurn(prompt);
+      if (!mounted) {
+        return;
+      }
+      if (submitted) {
+        _applyProgrammaticText('', 0);
+      } else {
+        wsNotifier.injectRestoredComposerDraft(
+          prompt: prompt,
+          attachments: ref.read(sessionDeliveryProvider).attachments,
+        );
+        _applyProgrammaticText('', 0);
+      }
+      widget.onSessionStarted(sid);
     } finally {
       if (mounted) {
         setState(() => _submitting = false);
@@ -168,11 +249,57 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
   }
 
   void _applySuggestion(String prompt) {
-    _promptCtrl.value = TextEditingValue(
-      text: prompt,
-      selection: TextSelection.collapsed(offset: prompt.length),
-    );
+    _applyProgrammaticText(prompt, prompt.length);
     _promptFocusNode.requestFocus();
+  }
+
+  Future<void> _openDraftAttachmentLightbox(
+    PaperInkTokens t,
+    List<ComposerAttachmentDraft> drafts,
+    int tappedIndex,
+  ) async {
+    if (tappedIndex < 0 || tappedIndex >= drafts.length) {
+      return;
+    }
+    final tapped = drafts[tappedIndex];
+    if (!tapped.isImage) {
+      return;
+    }
+    final imageDrafts = drafts.where((a) => a.isImage).toList(growable: false);
+    final initialIdx = imageDrafts.indexWhere((a) => a.id == tapped.id);
+    final entries = imageDrafts
+        .map(
+          (a) => LightboxMediaEntry(
+            name: a.name,
+            mimeType: a.mimeType,
+            inlineBytes: a.bytes,
+            thumbnailBytes: a.thumbnailBytes,
+            localPath: a.localPath,
+            sizeBytes: a.sizeBytes,
+          ),
+        )
+        .toList(growable: false);
+    final wsNotifier = ref.read(mobileWorkspaceProvider.notifier);
+
+    await showGeneralDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: '关闭图片预览',
+      barrierColor: const Color(0x00000000),
+      transitionDuration: const Duration(milliseconds: 180),
+      pageBuilder: (dialogCtx, _, _) {
+        final liveTokens = VerdorThemeScope.maybeOf(dialogCtx, fallback: t);
+        return SizedBox.expand(
+          child: MediaLightboxViewer(
+            tokens: liveTokens,
+            entries: entries,
+            initialIndex: initialIdx < 0 ? 0 : initialIdx,
+            loadHighResBytes: wsNotifier.loadExternalImageBytes,
+            onClose: () => Navigator.of(dialogCtx).maybePop(),
+          ),
+        );
+      },
+    );
   }
 
   Future<void> _openMachineSwitcher(
@@ -372,11 +499,30 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
     PaperInkTokens t,
     MobileWorkspaceState state,
   ) async {
+    final deliveryNotifier = ref.read(sessionDeliveryProvider.notifier);
     final selected = await showAdaptiveContextMenu<_WelcomePlusAction>(
       context: context,
       tokens: t,
-      headerLabel: '上下文与操作',
+      headerLabel: '添加附件与上下文',
       actions: <HeadlessMenuAction<_WelcomePlusAction>>[
+        const HeadlessMenuAction<_WelcomePlusAction>(
+          value: _WelcomePlusAction.camera,
+          label: '拍照',
+          subtitle: '拍摄照片随首条消息一并发送',
+          icon: VerdorIconKind.camera,
+        ),
+        const HeadlessMenuAction<_WelcomePlusAction>(
+          value: _WelcomePlusAction.photoLibrary,
+          label: '相册选图',
+          subtitle: '从系统相册选择图片（单张上限 10 MB）',
+          icon: VerdorIconKind.image,
+        ),
+        const HeadlessMenuAction<_WelcomePlusAction>(
+          value: _WelcomePlusAction.document,
+          label: '添加文档',
+          subtitle: '选择代码或参考资料（单个上限 4 MB）',
+          icon: VerdorIconKind.paperclip,
+        ),
         HeadlessMenuAction<_WelcomePlusAction>(
           value: _WelcomePlusAction.pickProject,
           label: '项目目录',
@@ -403,6 +549,12 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
       return;
     }
     switch (selected) {
+      case _WelcomePlusAction.camera:
+        await deliveryNotifier.pickAttachments(MobileMediaSource.camera);
+      case _WelcomePlusAction.photoLibrary:
+        await deliveryNotifier.pickAttachments(MobileMediaSource.photoLibrary);
+      case _WelcomePlusAction.document:
+        await deliveryNotifier.pickAttachments(MobileMediaSource.document);
       case _WelcomePlusAction.pickProject:
         await _openProjectPicker(t, state);
       case _WelcomePlusAction.pickSkills:
@@ -611,6 +763,8 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
   Widget build(BuildContext context) {
     final t = widget.tokens;
     final state = ref.watch(mobileWorkspaceProvider);
+    final deliveryState = ref.watch(sessionDeliveryProvider);
+    final deliveryNotifier = ref.read(sessionDeliveryProvider.notifier);
     final deviceName = _resolveDeviceName(state);
     final deviceProfile = _resolveDeviceProfile(state);
     final topPad = MediaQuery.paddingOf(context).top;
@@ -699,10 +853,384 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
             ),
             Padding(
               padding: EdgeInsets.fromLTRB(12, 4, 12, bottomPad),
-              child: _buildPaperInkComposer(t, state),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (deliveryState.bootstrapAuthPrompt != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: _buildBootstrapAuthCard(
+                        t,
+                        deliveryState.bootstrapAuthPrompt!,
+                        deliveryNotifier.dismissBootstrapAuthPrompt,
+                      ),
+                    )
+                  else if (deliveryState.isBootstrappingSession ||
+                      deliveryState.bootstrapSteps.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: _buildBootstrapStepsCard(
+                        t,
+                        deliveryState.bootstrapSteps,
+                        deliveryState.isBootstrappingSession,
+                      ),
+                    ),
+                  if (deliveryState.shouldShowTriggerPopover &&
+                      deliveryState.activeTrigger != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: MentionSlashPopoverRenderer(
+                        tokens: t,
+                        triggerKind: deliveryState.activeTrigger!.kind,
+                        mentions: deliveryState.mentionCandidates,
+                        slashCommands: deliveryState.filteredSlashCandidates,
+                        isLoading: deliveryState.isLoadingCandidates,
+                        onSelectMention: (candidate) {
+                          final applied = deliveryNotifier.selectFileMention(
+                            currentText: _promptCtrl.text,
+                            candidate: candidate,
+                          );
+                          _applyProgrammaticText(
+                            applied.text,
+                            applied.cursorOffset,
+                          );
+                          _promptFocusNode.requestFocus();
+                        },
+                        onSelectSlashCommand: (candidate) {
+                          final applied = deliveryNotifier.selectSlashCandidate(
+                            currentText: _promptCtrl.text,
+                            candidate: candidate,
+                          );
+                          _applyProgrammaticText(
+                            applied.text,
+                            applied.cursorOffset,
+                          );
+                          _promptFocusNode.requestFocus();
+                        },
+                        onDismiss: deliveryNotifier.dismissTriggerPopover,
+                      ),
+                    ),
+                  if (deliveryState.feedbackMessage != null &&
+                      deliveryState.feedbackMessage!.trim().isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: _buildFeedbackStrip(
+                        t,
+                        deliveryState.feedbackMessage!,
+                        deliveryNotifier.clearFeedback,
+                      ),
+                    ),
+                  _buildPaperInkComposer(
+                    t,
+                    state,
+                    deliveryState,
+                    deliveryNotifier,
+                  ),
+                ],
+              ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildBootstrapStepsCard(
+    PaperInkTokens t,
+    List<MobileBootstrapStep> steps,
+    bool isRunning,
+  ) {
+    return Container(
+      key: const ValueKey<String>('welcome_bootstrap_steps_card'),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(13, 10, 13, 10),
+      decoration: BoxDecoration(
+        color: t.card,
+        borderRadius: BorderRadius.circular(MobileRadii.card),
+        border: Border.all(color: t.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Container(
+                width: 7,
+                height: 7,
+                decoration: BoxDecoration(
+                  color: isRunning ? t.primary : t.done,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: 7),
+              Text(
+                isRunning ? '正在为您准备对话环境…' : '对话环境准备状态',
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600,
+                  color: t.foreground,
+                ),
+              ),
+            ],
+          ),
+          if (steps.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 8),
+            for (final step in steps)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2.5),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: _buildBootstrapStepIcon(t, step.state),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            step.displayLabel,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight:
+                                  step.state == MobileBootstrapStepState.running
+                                  ? FontWeight.w600
+                                  : FontWeight.w400,
+                              color:
+                                  step.state == MobileBootstrapStepState.failed
+                                  ? t.destructive
+                                  : (step.state ==
+                                            MobileBootstrapStepState.completed
+                                        ? t.mutedForeground
+                                        : t.foreground),
+                            ),
+                          ),
+                          if (step.errorMessage.trim().isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 2),
+                              child: Text(
+                                step.errorMessage.trim(),
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: t.destructive,
+                                ),
+                              ),
+                            )
+                          else if (step.detail.trim().isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 2),
+                              child: Text(
+                                step.detail.trim(),
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: t.mutedForeground,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBootstrapStepIcon(
+    PaperInkTokens t,
+    MobileBootstrapStepState state,
+  ) {
+    return switch (state) {
+      MobileBootstrapStepState.completed => VerdorIcon(
+        VerdorIconKind.check,
+        size: 13,
+        color: t.done,
+      ),
+      MobileBootstrapStepState.running => Container(
+        width: 8,
+        height: 8,
+        margin: const EdgeInsets.symmetric(horizontal: 2.5),
+        decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle),
+      ),
+      MobileBootstrapStepState.skipped => Container(
+        width: 8,
+        height: 2,
+        margin: const EdgeInsets.symmetric(horizontal: 2.5, vertical: 5),
+        color: t.mutedForeground,
+      ),
+      MobileBootstrapStepState.failed => VerdorIcon(
+        VerdorIconKind.close,
+        size: 13,
+        color: t.destructive,
+      ),
+    };
+  }
+
+  Widget _buildBootstrapAuthCard(
+    PaperInkTokens t,
+    MobileBootstrapAuthPrompt prompt,
+    VoidCallback onDismiss,
+  ) {
+    final parsedUrl = AskQuestionCodec.parseElicitationUrl(prompt.authUrl);
+    final providerLabel = prompt.providerName.trim().isNotEmpty
+        ? prompt.providerName.trim()
+        : (prompt.providerId.trim().isNotEmpty
+              ? prompt.providerId.trim()
+              : '智能体');
+
+    return Container(
+      key: const ValueKey<String>('welcome_bootstrap_auth_card'),
+      width: double.infinity,
+      padding: const EdgeInsets.all(13),
+      decoration: BoxDecoration(
+        color: t.card,
+        borderRadius: BorderRadius.circular(MobileRadii.card),
+        border: Border.all(color: t.amberBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              VerdorIcon(VerdorIconKind.shield, size: 15, color: t.amber),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  '需先登录「$providerLabel」账号',
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                    color: t.foreground,
+                  ),
+                ),
+              ),
+              GestureDetector(
+                key: const ValueKey<String>('welcome_dismiss_auth_prompt'),
+                behavior: HitTestBehavior.opaque,
+                onTap: onDismiss,
+                child: Text(
+                  '关闭提示',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: t.mutedForeground,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            prompt.reason,
+            style: TextStyle(
+              fontSize: 12.5,
+              height: 1.5,
+              color: t.mutedForeground,
+            ),
+          ),
+          if (prompt.accountLabel.trim().isNotEmpty) ...<Widget>[
+            const SizedBox(height: 5),
+            Text(
+              '账号信息：${prompt.accountLabel.trim()}',
+              style: TextStyle(fontSize: 11.5, color: t.mutedForeground),
+            ),
+          ],
+          if (prompt.methodLabels.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 5),
+            Text(
+              '支持方式：${prompt.methodLabels.join('、')}',
+              style: TextStyle(fontSize: 11.5, color: t.mutedForeground),
+            ),
+          ],
+          if (parsedUrl.isValidHttp) ...<Widget>[
+            const SizedBox(height: 6),
+            Text(
+              '授权站点：${parsedUrl.host}（已为您保留下方输入内容与附件）',
+              style: TextStyle(fontSize: 11, color: t.mutedForeground),
+            ),
+            const SizedBox(height: 9),
+            GestureDetector(
+              key: const ValueKey<String>('welcome_open_auth_url_button'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => unawaited(
+                ref
+                    .read(mobileRuntimeServicesProvider)
+                    .systemLink
+                    .openExternalUrl(parsedUrl.normalizedUrl),
+              ),
+              child: Container(
+                width: double.infinity,
+                height: 36,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: t.primary,
+                  borderRadius: BorderRadius.circular(MobileRadii.ctrl),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    VerdorIcon(
+                      VerdorIconKind.externalLink,
+                      size: 14,
+                      color: t.primaryForeground,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      '前往浏览器完成授权',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: t.primaryForeground,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFeedbackStrip(
+    PaperInkTokens t,
+    String message,
+    VoidCallback onDismiss,
+  ) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+      decoration: BoxDecoration(
+        color: t.amberSoft,
+        borderRadius: BorderRadius.circular(MobileRadii.ctrl),
+        border: Border.all(color: t.amberBorder),
+      ),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(fontSize: 12, height: 1.4, color: t.amber),
+            ),
+          ),
+          const SizedBox(width: 6),
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onDismiss,
+            child: Padding(
+              padding: const EdgeInsets.all(2),
+              child: VerdorIcon(VerdorIconKind.close, size: 13, color: t.amber),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -713,7 +1241,7 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
     String deviceName,
     double topPad,
   ) {
-    final hasPending = state.pendingApprovalCount > 0;
+    final hasPending = state.totalPendingDecisionCount > 0;
     final diffCount = state.changedFiles.length;
     final isConnected =
         state.connectionStatus == DeviceConnectionStatus.connected;
@@ -1088,7 +1616,12 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
     );
   }
 
-  Widget _buildPaperInkComposer(PaperInkTokens t, MobileWorkspaceState state) {
+  Widget _buildPaperInkComposer(
+    PaperInkTokens t,
+    MobileWorkspaceState state,
+    SessionDeliveryState deliveryState,
+    SessionDeliveryController deliveryNotifier,
+  ) {
     final effectiveKind = _resolveEffectiveHarnessKind(state);
     final badgeKind = _agentBadgeKind(effectiveKind);
     final permissionLabel = _resolvePermissionLabel(state);
@@ -1105,56 +1638,89 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => _promptFocusNode.requestFocus(),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 38, maxHeight: 112),
-              child: Stack(
-                alignment: Alignment.topLeft,
-                children: <Widget>[
-                  ValueListenableBuilder<TextEditingValue>(
-                    valueListenable: _promptCtrl,
-                    builder: (_, value, _) {
-                      if (value.text.isNotEmpty) {
-                        return const SizedBox.shrink();
-                      }
-                      return Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Text(
-                          '告诉幽篁你想在电脑上完成什么...',
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Expanded(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _promptFocusNode.requestFocus(),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minHeight: 38,
+                      maxHeight: 112,
+                    ),
+                    child: Stack(
+                      alignment: Alignment.topLeft,
+                      children: <Widget>[
+                        ValueListenableBuilder<TextEditingValue>(
+                          valueListenable: _promptCtrl,
+                          builder: (_, value, _) {
+                            if (value.text.isNotEmpty) {
+                              return const SizedBox.shrink();
+                            }
+                            return Padding(
+                              padding: const EdgeInsets.only(top: 2),
+                              child: Text(
+                                '告诉幽篁你想在电脑上完成什么…',
+                                style: TextStyle(
+                                  fontSize: 14.5,
+                                  height: 1.5,
+                                  color: t.mutedForeground.withValues(
+                                    alpha: 0.72,
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                        EditableText(
+                          controller: _promptCtrl,
+                          focusNode: _promptFocusNode,
+                          maxLines: 5,
+                          minLines: 1,
+                          keyboardType: TextInputType.multiline,
                           style: TextStyle(
                             fontSize: 14.5,
                             height: 1.5,
-                            color: t.mutedForeground.withValues(alpha: 0.72),
+                            color: t.foreground,
                           ),
+                          cursorColor: t.primary,
+                          backgroundCursorColor: t.border,
+                          selectionColor: t.emphasisSoft,
                         ),
-                      );
-                    },
-                  ),
-                  EditableText(
-                    controller: _promptCtrl,
-                    focusNode: _promptFocusNode,
-                    maxLines: 5,
-                    minLines: 1,
-                    keyboardType: TextInputType.multiline,
-                    style: TextStyle(
-                      fontSize: 14.5,
-                      height: 1.5,
-                      color: t.foreground,
+                      ],
                     ),
-                    cursorColor: t.primary,
-                    backgroundCursorColor: t.border,
-                    selectionColor: t.emphasisSoft,
                   ),
-                ],
+                ),
               ),
-            ),
+              if (deliveryState.attachments.isNotEmpty) ...<Widget>[
+                const SizedBox(width: 8),
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: deliveryState.attachments.length == 1 ? 88 : 148,
+                  ),
+                  child: ComposerAttachmentStrip(
+                    tokens: t,
+                    attachments: deliveryState.attachments,
+                    onTapAttachment: (idx) => unawaited(
+                      _openDraftAttachmentLightbox(
+                        t,
+                        deliveryState.attachments,
+                        idx,
+                      ),
+                    ),
+                    onRemoveAttachment: deliveryNotifier.removeAttachment,
+                  ),
+                ),
+              ],
+            ],
           ),
           const SizedBox(height: 10),
           Row(
             children: <Widget>[
               GestureDetector(
+                key: const ValueKey<String>('welcome_plus_button'),
                 behavior: HitTestBehavior.opaque,
                 onTap: () => _openPlusMenu(t, state),
                 child: Container(
@@ -1258,8 +1824,11 @@ class _WelcomeStageViewState extends ConsumerState<WelcomeStageView> {
                 valueListenable: _promptCtrl,
                 builder: (_, value, _) {
                   final canSend =
-                      value.text.trim().isNotEmpty &&
+                      (value.text.trim().isNotEmpty ||
+                          deliveryState.attachments.isNotEmpty) &&
                       !_submitting &&
+                      !deliveryState.isBootstrappingSession &&
+                      !deliveryState.isSubmitting &&
                       !state.isSendingPrompt;
                   return GestureDetector(
                     key: const ValueKey<String>('welcome_send_button'),
@@ -1300,10 +1869,10 @@ class _SkillsMultiPickerSheet extends StatefulWidget {
     required this.onChanged,
   });
 
-  final PaperInkTokens tokens; // 当前双配色四态主题令牌。
-  final List<wsv1.SkillInfo> skills; // 当前工作区可用动态技能列表。
-  final Set<String> initialSelected; // 进入弹层时已选中的技能名集合。
-  final ValueChanged<Set<String>> onChanged; // 技能多选变更后的实时回调。
+  final PaperInkTokens tokens;
+  final List<wsv1.SkillInfo> skills;
+  final Set<String> initialSelected;
+  final ValueChanged<Set<String>> onChanged;
 
   @override
   State<_SkillsMultiPickerSheet> createState() =>
@@ -1465,21 +2034,21 @@ class _HarnessModelPickerSheet extends StatefulWidget {
     required this.onSelect,
   });
 
-  final PaperInkTokens tokens; // 当前双配色四态主题令牌。
-  final List<commonpb.HarnessInfo> harnesses; // 远端电脑发现的智能体引擎列表。
-  final commonv1.HarnessKind? initialKind; // 当前预选的智能体引擎类型。
-  final String? initialModelId; // 当前预选的模型标识。
+  final PaperInkTokens tokens;
+  final List<commonpb.HarnessInfo> harnesses;
+  final commonv1.HarnessKind? initialKind;
+  final String? initialModelId;
   final Map<commonv1.HarnessKind, List<commonpb.SessionConfigOption>>
-  cachedOptions; // 已预热缓存的引擎配置项映射表。
+  cachedOptions;
   final Future<List<commonpb.SessionConfigOption>> Function(
     commonv1.HarnessKind kind,
   )
-  onWarmup; // 触发指定引擎预热并拉取可选模型的异步回调。
+  onWarmup;
   final void Function(
     commonv1.HarnessKind kind,
     List<commonpb.SessionConfigOption> options,
   )
-  onCacheOptions; // 将拉取结果回写至外层缓存的回调。
+  onCacheOptions;
   final void Function({
     required commonv1.HarnessKind kind,
     required String harnessName,
@@ -1487,7 +2056,7 @@ class _HarnessModelPickerSheet extends StatefulWidget {
     required String modelLabel,
     commonpb.SessionConfigOption? modeOption,
   })
-  onSelect; // 用户确认选定引擎、模型与模式后的提交回调。
+  onSelect;
 
   @override
   State<_HarnessModelPickerSheet> createState() =>
@@ -1645,7 +2214,7 @@ class _HarnessModelPickerSheetState extends State<_HarnessModelPickerSheet> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
               child: Text(
-                '正在获取模型列表...',
+                '正在获取模型列表…',
                 style: TextStyle(fontSize: 12.5, color: t.mutedForeground),
               ),
             )
@@ -1811,14 +2380,55 @@ String _resolveProjectRoot(projv1.ProjectSummary project) {
   return project.projectionDir;
 }
 
+final RegExp _kVirtualProjectionPathRegex = RegExp(
+  r'(^|/)\.verdor(/|$)|(^|/)daemon/p/[0-9a-fA-F]{8,64}(/|$)|(^|/)p/[0-9a-fA-F]{12,64}(/|$)',
+);
+
+final RegExp _kOpaqueProjectIdRegex = RegExp(
+  r'^(proj|sess|repo|ws|mnt|turn)_[a-zA-Z0-9_-]{4,}$'
+  r'|^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+  r'|^[0-9a-fA-F]{12,64}$',
+);
+
+bool _isVirtualProjectionDir(String rawPath) {
+  final normalized = rawPath.trim().replaceAll(r'\', '/');
+  return normalized.isNotEmpty &&
+      _kVirtualProjectionPathRegex.hasMatch(normalized);
+}
+
 String _resolveProjectName(projv1.ProjectSummary project) {
-  if (project.displayName.isNotEmpty) {
-    return project.displayName;
+  final display = project.displayName.trim();
+  if (display.isNotEmpty && !_kOpaqueProjectIdRegex.hasMatch(display)) {
+    return display;
   }
-  if (project.projectId.isNotEmpty) {
-    return project.projectId;
+  for (final m in project.mounts) {
+    final alias = m.mountAlias.trim();
+    if (alias.isNotEmpty && !_kOpaqueProjectIdRegex.hasMatch(alias)) {
+      return alias;
+    }
+    final origin = m.originRootPath.trim();
+    if (origin.isNotEmpty && !_isVirtualProjectionDir(origin)) {
+      final base = _pathBasename(origin).trim();
+      if (base.isNotEmpty && !_kOpaqueProjectIdRegex.hasMatch(base)) {
+        return base;
+      }
+    }
+    final target = m.activeTargetPath.trim();
+    if (target.isNotEmpty && !_isVirtualProjectionDir(target)) {
+      final base = _pathBasename(target).trim();
+      if (base.isNotEmpty && !_kOpaqueProjectIdRegex.hasMatch(base)) {
+        return base;
+      }
+    }
   }
-  return _pathBasename(_resolveProjectRoot(project));
+  final root = _resolveProjectRoot(project).trim();
+  if (root.isNotEmpty && !_isVirtualProjectionDir(root)) {
+    final base = _pathBasename(root).trim();
+    if (base.isNotEmpty && !_kOpaqueProjectIdRegex.hasMatch(base)) {
+      return base;
+    }
+  }
+  return '未命名项目';
 }
 
 String _pathBasename(String path) {

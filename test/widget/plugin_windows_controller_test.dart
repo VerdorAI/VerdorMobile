@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:verdor_mobile/data/grpc_plugin_repository.dart';
+import 'package:verdor_mobile/domain/approval/plugin_approval_models.dart';
 import 'package:verdor_mobile/domain/sdui/plugin_window_models.dart';
 import 'package:verdor_mobile/features/state/plugin_windows_state.dart';
 import 'package:verdor_mobile/features/subpages/plugin_window_page.dart';
@@ -148,6 +149,28 @@ class _FakePluginRepository implements PluginRepository {
     reportedSnapshots.add(windows);
     return true;
   }
+
+  @override
+  Future<List<PendingPluginApproval>> listPendingPluginApprovals({
+    String projectId = '',
+    String pluginId = '',
+  }) async => const <PendingPluginApproval>[];
+
+  @override
+  Future<PendingPluginApproval> resolvePluginApproval({
+    required String approvalId,
+    required bool approve,
+    String reason = '',
+  }) async => PendingPluginApproval(
+    approvalId: approvalId,
+    pluginId: 'companion',
+    pluginDisplayName: '伴侣扩展',
+    actionKind: 'workspace_edit',
+    targetSummary: '',
+    lifecycle: approve
+        ? PluginApprovalLifecycle.approved
+        : PluginApprovalLifecycle.denied,
+  );
 }
 
 MobileRuntimeServices _makeServices(LiveActivityPort livePort) {

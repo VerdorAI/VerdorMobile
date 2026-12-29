@@ -21,6 +21,7 @@ import 'package:verdor_mobile/core/gen/verdor/core/v1/notice.pb.dart'
     as noticev1;
 import 'package:verdor_mobile/core/gen/verdor/core/v1/plugin.pbgrpc.dart'
     as pluginv1;
+import 'package:verdor_mobile/domain/approval/plugin_approval_models.dart';
 import 'package:verdor_mobile/domain/sdui/plugin_window_models.dart';
 
 /// 插件动作调用回执模型。
@@ -121,6 +122,19 @@ abstract interface class PluginRepository {
     required String pluginId,
     required String workspaceRoot,
     required List<PluginOpenWindowReport> windows,
+  });
+
+  /// 列举当前远端节点上待处理的插件宿主写操作审批请求（`design/0096`）。
+  Future<List<PendingPluginApproval>> listPendingPluginApprovals({
+    String projectId = '',
+    String pluginId = '',
+  });
+
+  /// 批准或拒绝指定的插件宿主写操作审批请求。
+  Future<PendingPluginApproval> resolvePluginApproval({
+    required String approvalId,
+    required bool approve,
+    String reason = '',
   });
 }
 
@@ -394,9 +408,89 @@ class GrpcPluginRepository implements PluginRepository {
     }
   }
 
+  @override
+  Future<List<PendingPluginApproval>> listPendingPluginApprovals({
+    String projectId = '',
+    String pluginId = '',
+  }) async {
+    try {
+      final resp = await _client.listPendingPluginApprovals(
+        pluginv1.ListPendingPluginApprovalsRequest(
+          projectId: projectId,
+          pluginId: pluginId,
+        ),
+      );
+      return resp.approvals
+          .map(mapPluginActionApproval)
+          .toList(growable: false);
+    } on grpc.GrpcError catch (e) {
+      if (e.code == grpc.StatusCode.unimplemented) {
+        return const <PendingPluginApproval>[];
+      }
+      rethrow;
+    }
+  }
+
+  @override
+  Future<PendingPluginApproval> resolvePluginApproval({
+    required String approvalId,
+    required bool approve,
+    String reason = '',
+  }) async {
+    final resp = await _client.resolvePluginApproval(
+      pluginv1.ResolvePluginApprovalRequest(
+        approvalId: approvalId,
+        approve: approve,
+        reason: reason,
+      ),
+    );
+    return mapPluginActionApproval(resp.approval);
+  }
+
   // ==============================
   // 公开 Protobuf 领域模型映射辅助
   // ==============================
+
+  /// 将 Protobuf [pluginv1.PluginActionApprovalInfo] 映射为领域 [PendingPluginApproval]。
+  static PendingPluginApproval mapPluginActionApproval(
+    pluginv1.PluginActionApprovalInfo info,
+  ) {
+    final lifecycle = switch (info.state) {
+      pluginv1.PluginActionApprovalState.PLUGIN_ACTION_APPROVAL_STATE_APPROVED =>
+        PluginApprovalLifecycle.approved,
+      pluginv1.PluginActionApprovalState.PLUGIN_ACTION_APPROVAL_STATE_DENIED =>
+        PluginApprovalLifecycle.denied,
+      pluginv1.PluginActionApprovalState.PLUGIN_ACTION_APPROVAL_STATE_EXPIRED =>
+        PluginApprovalLifecycle.expired,
+      pluginv1.PluginActionApprovalState.PLUGIN_ACTION_APPROVAL_STATE_REVOKED =>
+        PluginApprovalLifecycle.revoked,
+      pluginv1.PluginActionApprovalState.PLUGIN_ACTION_APPROVAL_STATE_PENDING ||
+      pluginv1
+          .PluginActionApprovalState
+          .PLUGIN_ACTION_APPROVAL_STATE_UNSPECIFIED ||
+      _ => PluginApprovalLifecycle.pending,
+    };
+    final displayName = info.pluginDisplayName.trim().isNotEmpty
+        ? info.pluginDisplayName.trim()
+        : info.pluginId.trim();
+    return PendingPluginApproval(
+      approvalId: info.approvalId,
+      pluginId: info.pluginId,
+      pluginDisplayName: displayName.isNotEmpty ? displayName : '扩展插件',
+      actionKind: info.actionKind,
+      targetSummary: info.targetSummary,
+      previewDiff: info.previewDiff,
+      contentSha256: info.contentSha256,
+      reason: info.reason,
+      projectId: info.projectId,
+      sessionId: info.sessionId,
+      mountId: info.mountId,
+      lifecycle: lifecycle,
+      createdAtMs: info.createdUnixMs.toInt(),
+      expiresAtMs: info.expiresUnixMs.toInt(),
+      resolvedAtMs: info.resolvedUnixMs.toInt(),
+    );
+  }
 
   /// 将 Protobuf [pluginv1.PluginInfo] 映射为纯 Dart [PluginDescriptorModel]。
   static PluginDescriptorModel mapPluginDescriptor(pluginv1.PluginInfo info) {

@@ -5,8 +5,11 @@
 library;
 
 import 'package:verdor_mobile/core/utils/fingerprint_format.dart';
+import 'package:verdor_mobile/domain/session/delivery_queue_models.dart';
 import 'package:verdor_mobile/domain/timeline/native_tool_models.dart';
 
+export 'package:verdor_mobile/domain/session/delivery_queue_models.dart'
+    show MobileAttachmentKind, TimelineAttachmentDescriptor;
 export 'package:verdor_mobile/domain/timeline/native_tool_models.dart';
 
 /// 对话时间线节点密封基类。
@@ -21,7 +24,7 @@ sealed class TimelineItem {
   final String id;
 }
 
-/// 用户发出的自然语言消息。
+/// 用户发出的自然语言消息（可选携带多模态附件描述符与引用文件列表）。
 final class UserMessageItem extends TimelineItem {
   /// 构造用户消息节点。
   const UserMessageItem({
@@ -30,6 +33,8 @@ final class UserMessageItem extends TimelineItem {
     required this.text,
     this.turnId = '',
     this.timestampLabel = '',
+    this.mentions = const <String>[],
+    this.attachments = const <TimelineAttachmentDescriptor>[],
   });
 
   /// 消息正文。
@@ -40,6 +45,12 @@ final class UserMessageItem extends TimelineItem {
 
   /// 可选时间短标签（如 `14:36`）。
   final String timestampLabel;
+
+  /// 本条消息引用的工作区文件路径列表。
+  final List<String> mentions;
+
+  /// 本条消息携带的只读附件列表（`design/0086`、`design/0096`）。
+  final List<TimelineAttachmentDescriptor> attachments;
 }
 
 /// 助手流式输出的无气泡 Markdown 正文块。
@@ -75,6 +86,7 @@ final class ProcessTraceGroupItem extends TimelineItem {
     this.checkpointHash,
     this.diffAdditions = 0,
     this.diffDeletions = 0,
+    this.linkedSubagentIds = const <String>[],
   });
 
   /// 折叠态单行摘要（如「过程步骤 · 3 项」）。
@@ -94,6 +106,34 @@ final class ProcessTraceGroupItem extends TimelineItem {
 
   /// 本组改动删除行数。
   final int diffDeletions;
+
+  /// 本组工具关联派生的外部子代理 ID 列表（供点击展开只读子代理轨迹抽屉）。
+  final List<String> linkedSubagentIds;
+}
+
+/// 斜杠指令执行输出回显节点（映射 `SlashCommandOutputEvent`）。
+final class SlashOutputTimelineItem extends TimelineItem {
+  /// 构造斜杠指令输出节点。
+  const SlashOutputTimelineItem({
+    required super.seq,
+    required super.id,
+    required this.command,
+    required this.output,
+    this.isError = false,
+    this.undoCount = 0,
+  });
+
+  /// 触发的斜杠指令名。
+  final String command;
+
+  /// 服务端返回的指令输出文本。
+  final String output;
+
+  /// 指令执行是否报错。
+  final bool isError;
+
+  /// 执行后最新的可回退步数计数。
+  final int undoCount;
 }
 
 /// 高信号原生内置工具强类型微卡节点（`design/0093`）。
@@ -189,6 +229,7 @@ class TimelineReducer {
       ProcessTraceGroupItem() => 1,
       NativeToolCardItem() => 1,
       AssistantMarkdownItem() => 2,
+      SlashOutputTimelineItem() => 2,
     };
   }
 

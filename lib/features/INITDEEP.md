@@ -10,11 +10,14 @@
 
 ```text
 lib/features/
-├── workspace_state.dart          # MobileWorkspaceState、MobileRuntimeServices、MobileWorkspaceNotifier（连接/会话流/审批/重连/多机缓存主状态机）
+├── workspace_state.dart          # MobileWorkspaceState、MobileRuntimeServices（含 MediaPickerPort）、MobileWorkspaceNotifier（连接/单向广播流/双轨审批/分页/两阶段检查点回退重做主状态机）
 ├── state/
-│   ├── preferences_state.dart    # mobilePreferencesProvider（三档明暗/双配色/动效/安全开关/复合已审阅键持久化）
-│   ├── projects_state.dart       # mobileProjectsProvider（已登记项目库与展开按需懒加载规则/技能/Worktree）
-│   └── usage_state.dart          # mobileUsageProvider（7 日订阅配额与用量总览，自动跟随设备切换重置）
+│   ├── preferences_state.dart        # mobilePreferencesProvider（三档明暗/双配色/动效/安全开关/复合已审阅键持久化）
+│   ├── projects_state.dart           # mobileProjectsProvider（已登记项目库与展开按需懒加载规则/技能/Worktree）
+│   ├── usage_state.dart              # mobileUsageProvider（7 日订阅配额与用量总览，自动跟随设备切换重置）
+│   ├── plugin_windows_controller.dart# 插件独立窗口与贴边悬浮胶囊状态控制器（design/0091）
+│   ├── session_delivery_state.dart   # sessionDeliveryProvider（多模态草稿配额校验、@// 浮层、运行态意图、双车道队列 CAS、client_cmd_id 重连幂等对账与 CreateSessionStream）
+│   └── subagent_inspector_state.dart # subagentInspectorProvider（快照+实时对称子代理独立轨迹抽屉与 SubSession AI_MANAGED ⇄ USER_TAKEN_OVER 接管/交还）
 ├── hub/
 │   └── hub_screen.dart           # HubScreen（`/` 启动落地页：非阻塞中继引导卡 / 我的电脑 / 跨机需处理 / 近期对话 / 轻量底条）
 ├── machine/
@@ -22,8 +25,10 @@ lib/features/
 ├── sidebar/
 │   └── machine_sidebar_drawer.dart # MachineSidebarDrawer（左翼 326dp 抽屉：搜索 / 新对话 / 项目筛选 / 四态书脊 / 长按菜单）
 ├── chat/
-│   ├── welcome_stage_view.dart   # WelcomeStageView（中屏欢迎舞台：连接状态 / 问候 / 项目技能快选 / 素笺输入舱）
-│   └── conversation_stage_view.dart # ConversationStageView（中屏沉浸对话：无气泡正文 / 语义左轨 / DockedRimTray / 上下文环）
+│   ├── welcome_stage_view.dart       # WelcomeStageView（中屏欢迎舞台：CreateSessionStream 自然中文进度、未登录保草稿引导与多模态首轮发送）
+│   ├── conversation_stage_view.dart  # ConversationStageView（CustomScrollView(center:) 零像素跳动分页、历史原图按需 Lightbox、子代理抽屉、DockedRimTray 与上下文构成环）
+│   ├── chat_composer_bar.dart        # ChatComposerBar（独立素笺输入舱：+ 拍照/相册/文档菜单、右侧缩略图栈、@// 浮层、运行中意图切换与双车道队列条）
+│   └── subsession_control_banner.dart# SubSessionControlBanner（派生子对话托管状态横幅与显式是否中断回合的接管/交还交互）
 ├── inspector/
 │   └── fullscreen_workspace_pane.dart # FullScreenWorkspacePane（右翼 100% 全屏铺满工作区：变更 / 文件 / 实况 / 终端）
 ├── subpages/

@@ -10,17 +10,25 @@
 
 ```text
 lib/ui/renderers/
-├── markdown_renderer.dart           # MarkdownRenderer（无气泡流式正文、副色文件芯片、独立行内代码色、代码块复制、横向滚动表格）
-├── process_trace_renderer.dart      # ProcessTraceRenderer（2px 语义时间线左轨、折叠步骤、检查点胶囊与增删行数微标）
-├── docked_rim_tray.dart             # DockedRimTray 与 DockedRimMode（输入舱顶沿融合审批/计划托盘，裁决后收敛固定绿回执）
-├── approval_card_renderer.dart      # ApprovalCardRenderer（普通/生物识别权限审批卡与他端已裁决回执）
-├── elicitation_renderer.dart        # ElicitationCardRenderer（结构化多选圆角胶囊提问卡）
-├── rollback_selector_renderer.dart  # RollbackSelectorRenderer（对话+文件 / 仅对话 / 仅文件三模态回退确认器）
-├── sdui_card_renderer.dart          # SduiCardRenderer（零 WebView 安全白名单进度/指标/日志/sprite_sheet 声明式卡与 open_window 动作）
-├── sdui_sprite_sheet_renderer.dart  # SduiSpriteSheetRenderer（纯 widgets.dart CustomPaint 通用 2D 网格图集帧渲染、trackBinding 与 3 轮沉降）
-├── unified_diff_renderer.dart       # UnifiedDiffRenderer（单栏 Unified Diff、文件切换胶囊、固定绿已审阅标记、软换行切换）
-├── terminal_log_renderer.dart       # TerminalLogRenderer（仅依赖 xterm/core.dart VT100 状态机 + 快捷按键条 + 命令输入行）
-└── verdor_chart_renderer.dart       # VerdorTrendChartRenderer（全仓唯一 fl_chart 入口，支持面积图/胶囊柱图与跟手探测）
+├── markdown_renderer.dart                # MarkdownRenderer（无气泡流式正文、副色文件芯片、独立行内代码色、代码块复制、横向滚动表格）
+├── process_trace_renderer.dart           # ProcessTraceRenderer（2px 语义时间线左轨、折叠步骤、检查点胶囊与增删行数微标）
+├── native_tool_card_renderer.dart        # NativeToolCardRenderer（主线高信号原生内置工具强类型微卡，design/0093）
+├── context_composition_renderer.dart     # ContextCompositionDetailsRenderer（上下文窗口六大分类构成与二级明细面板，design/0095）
+├── docked_rim_tray.dart                  # DockedRimTray（顶沿融合托盘：统一编排二元权限、双轨问答/Elicitation、插件审批 1/N 翻页与五态计划清单）
+├── approval_card_renderer.dart           # ApprovalCardRenderer（普通/生物识别权限审批卡与他端已裁决回执）
+├── elicitation_renderer.dart             # ElicitationCardRenderer（多题单选/多选/自定义输入问卷、Pi 交互提示、ACP 表单与防钓鱼外链解锁门禁）
+├── plugin_approval_card_renderer.dart    # PluginApprovalCardRenderer（插件宿主写操作审批卡、可折叠 previewDiff 与过期禁用保护）
+├── composer_attachment_strip.dart        # ComposerAttachmentStrip / TimelineAttachmentStrip（输入舱右侧错叠缩略图栈与消息气泡附件条）
+├── media_lightbox_viewer.dart            # MediaLightboxViewer（无边框双指缩放全屏查看器、缩略图过渡、按需原图回调与 ±1 页滑动解码）
+├── delivery_queue_bar_renderer.dart      # DeliveryQueueBarRenderer（双车道运行中队列管理条，严格隐藏无 ID 引擎内生项撤回动作）
+├── mention_slash_popover_renderer.dart   # MentionSlashPopoverRenderer（无头 @ 工作区文件补全与 / 斜杠指令浮层，不可用命令置灰说明）
+├── rollback_selector_renderer.dart       # RollbackSelectorRenderer（两阶段回合检查点选择、外部漂移 force 门控、单文件 Unified Diff 按需展开与 /redo 入口）
+├── subagent_inspector_renderer.dart      # SubagentInspectorRenderer（只读外部子代理独立轨迹抽屉与停止子代理动作）
+├── sdui_card_renderer.dart               # SduiCardRenderer（零 WebView 安全白名单进度/指标/日志/sprite_sheet 声明式卡与 open_window 动作）
+├── sdui_sprite_sheet_renderer.dart       # SduiSpriteSheetRenderer（纯 widgets.dart CustomPaint 通用 2D 网格图集帧渲染、trackBinding 与 3 轮沉降）
+├── unified_diff_renderer.dart            # UnifiedDiffRenderer（单栏 Unified Diff、文件切换胶囊、固定绿已审阅标记、软换行切换）
+├── terminal_log_renderer.dart            # TerminalLogRenderer（仅依赖 xterm/core.dart VT100 状态机 + 快捷按键条 + 命令输入行）
+└── verdor_chart_renderer.dart            # VerdorTrendChartRenderer（全仓唯一 fl_chart 入口，支持面积图/胶囊柱图与跟手探测）
 ```
 
 ## 导航指南

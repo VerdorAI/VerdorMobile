@@ -7,8 +7,11 @@
 /// 3. [LiveActivityPort]（灵动岛 / Live Updates / 鸿蒙实况窗，不支持时返 `false` 降级）；
 /// 4. [QrScannerPort]（原生扫码，严格配合 `design/0047` 白名单校验）；
 /// 5. [PushPort]（APNs / FCM·厂商通道 / Push Kit）；
-/// 6. [SystemLinkPort]（外部浏览器拉起与 `verdor://` 深度链接分发）。
+/// 6. [SystemLinkPort]（外部浏览器拉起与 `verdor://` 深度链接分发）；
+/// 7. [MediaPickerPort]（三端系统零权限相册、相机拍照与文档选择，`design/0096`）。
 library;
+
+import 'dart:typed_data';
 
 /// 当前运行设备可用的原生宿主能力快照。
 class MobileCapabilities {
@@ -134,6 +137,62 @@ abstract interface class SystemLinkPort {
   Stream<String> get onDeepLink;
 }
 
+/// 移动端多模态附件采集来源（对齐 `design/0096` 与 `spec/0019`）。
+enum MobileMediaSource {
+  /// 调用系统相机拍照（iOS 复用相机用途说明，Android 系统相机 Intent 与鸿蒙安全相机均零额外隐私权限）。
+  camera,
+
+  /// 调用系统零权限照片选择器（支持多选图片）。
+  photoLibrary,
+
+  /// 调用系统零权限文档选择器（文本、PDF、代码补丁等非压缩包文件）。
+  document,
+}
+
+/// 单个原生采集附件的标准化二进制载荷。
+///
+/// 依据 `design/0096`：单张图片原始字节上限为 `10 MiB`（同步携带 `<= 192 KiB` 的
+/// [thumbnailBytes] 缩略图），单个内联文档上限为 `4 MiB`。
+final class PickedMediaPayload {
+  /// 构造单个采集媒体或文档载荷。
+  const PickedMediaPayload({
+    required this.fileName,
+    required this.mimeType,
+    required this.bytes,
+    this.thumbnailBytes,
+    this.width,
+    this.height,
+  });
+
+  /// 原始文件名（含扩展名，如 `screenshot.jpg` 或 `spec.pdf`）。
+  final String fileName;
+
+  /// 标准 MIME 类型（如 `image/jpeg`、`application/pdf`）。
+  final String mimeType;
+
+  /// 原始文件完整字节载荷。
+  final Uint8List bytes;
+
+  /// 可选预生成压缩缩略图字节（长边 `<= 320px` 且体积 `<= 192 KiB`）。
+  final Uint8List? thumbnailBytes;
+
+  /// 可选图片像素宽度。
+  final int? width;
+
+  /// 可选图片像素高度。
+  final int? height;
+}
+
+/// 三端统一系统媒体与文档采集端口（`dev.verdor.mobile/media_picker`）。
+abstract interface class MediaPickerPort {
+  /// 拉起系统原生采集器并返回用户选定的附件列表；用户取消时返回空列表。
+  Future<List<PickedMediaPayload>> pickMedia({
+    required MobileMediaSource source,
+    int maxItems = 6,
+    int maxBytesPerItem = 10 * 1024 * 1024,
+  });
+}
+
 // ==============================
 // 内部默认内存桩实现（供离线开发与单测装配，严禁用于生产持久化）
 // ==============================
@@ -202,4 +261,71 @@ class StubQrScannerPort implements QrScannerPort {
 
   @override
   Future<String?> scanPairingQr() async => result;
+}
+
+/// 仅供单测与 Widget 测试注入的媒体与文档采集端口桩。
+class StubMediaPickerPort implements MediaPickerPort {
+  /// 构造媒体采集测试桩，支持静态 [results] 或动态回调 [onPick]。
+  const StubMediaPickerPort({
+    this.results = const <PickedMediaPayload>[],
+    this.onPick,
+  });
+
+  /// 缺省固定返回的附件载荷列表。
+  final List<PickedMediaPayload> results;
+
+  /// 可选按采集来源动态拦截返回的测试钩子。
+  final Future<List<PickedMediaPayload>> Function(
+    MobileMediaSource source,
+    int maxItems,
+    int maxBytesPerItem,
+  )?
+  onPick;
+
+  @override
+  Future<List<PickedMediaPayload>> pickMedia({
+    required MobileMediaSource source,
+    int maxItems = 6,
+    int maxBytesPerItem = 10 * 1024 * 1024,
+  }) async {
+    final handler = onPick;
+    if (handler != null) {
+      return handler(source, maxItems, maxBytesPerItem);
+    }
+    return results.take(maxItems).toList(growable: false);
+  }
+}
+
+/// 仅供单测与 Widget 测试注入的外部链接与深链端口桩。
+class StubSystemLinkPort implements SystemLinkPort {
+  /// 构造系统外链测试桩。
+  const StubSystemLinkPort({
+    this.openResult = true,
+    this.initialDeepLink,
+    this.onOpen,
+  });
+
+  /// 默认调用 [openExternalUrl] 返回的布尔值。
+  final bool openResult;
+
+  /// 模拟冷启动携带的深度链接。
+  final String? initialDeepLink;
+
+  /// 可选拦截外部浏览器拉起动作的回调。
+  final Future<bool> Function(String url)? onOpen;
+
+  @override
+  Future<bool> openExternalUrl(String url) async {
+    final handler = onOpen;
+    if (handler != null) {
+      return handler(url);
+    }
+    return openResult;
+  }
+
+  @override
+  Future<String?> getInitialDeepLink() async => initialDeepLink;
+
+  @override
+  Stream<String> get onDeepLink => const Stream<String>.empty();
 }

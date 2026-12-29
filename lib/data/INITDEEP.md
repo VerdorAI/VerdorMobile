@@ -10,20 +10,23 @@
 
 ```text
 lib/data/
-├── mobile_repositories.dart       # SessionSummary（含四态 spineKind 计算）与 MobileWorkspaceRepository 抽象接口
-└── grpc_mobile_repositories.dart  # 五大真实 gRPC 仓储：GrpcNode / GrpcSession / GrpcNotice / GrpcUsage / GrpcWorkspace
+├── mobile_repositories.dart       # SessionSummary（含四态 spineKind、controlMode、undo/redo 计数）与 MobileWorkspaceRepository 抽象接口
+├── grpc_mobile_repositories.dart  # 五大核心 gRPC 仓储：GrpcNode / GrpcSession / GrpcNotice / GrpcUsage / GrpcWorkspace 及 HydratedSessionSnapshot
+├── grpc_plugin_repository.dart    # PluginRepository 与 GrpcPluginRepository（插件视图、<=1MiB 分片资产缓存及插件宿主写操作审批）
+└── native_tool_mapper.dart        # NativeToolMapper（原生内置工具微卡映射与高危域生物识别门禁判定）
 ```
 
 ## 导航指南
 
 | 任务 | 位置 | 说明 |
 | --- | --- | --- |
-| 修改会话概要字段或四态书脊判定优先级 | `mobile_repositories.dart` | `SessionSummary.spineKind`：待处理 > 运行中 > 未读新完成 > 空闲 |
+| 修改会话概要字段或四态书脊判定优先级 | `mobile_repositories.dart` | `SessionSummary.spineKind`：待处理 > 运行中 > 未读新完成 > 空闲；含 `controlMode` / `undoCount` / `redoCount` |
 | 节点握手、直连换票、引擎发现与项目库接口 | `grpc_mobile_repositories.dart` (`GrpcNodeRepository`) | `handshake`、`issueDirectCredential`、`listHarnesses`、`warmupHarness`、`getConfigSummary`、`listProjects`、`listRegisteredRepos`、`inspectRegisteredRepo` |
-| 会话列表、快照水合、增量流、指令与回退 | `grpc_mobile_repositories.dart` (`GrpcSessionRepository`) | `listSessions`、`createSession`、`updateSessionMetadata`、`archiveSession`、`listTurnCheckpoints`、`getSessionSnapshot`、`watchSession`、`submitPrompt`、`interruptTurn`、`setConfigOption`、`resolveApproval`、`rollback` |
+| 会话列表、流式建会、快照对称水合、分页、双轨审批、队列与检查点 Diff 回退/重做 | `grpc_mobile_repositories.dart` (`GrpcSessionRepository`) | `listSessions`、`createSessionStream`、`getSessionSnapshot`（水合非阻塞 `ask_question`、双车道队列与 `recentEvents` 子代理轨迹）、`listSessionMessages`、`getSessionCommandResult`、`inspectTurnCheckpoints`、`getTurnCheckpointDiff`、`rollbackSessionDetailed`、`redoSession`、`deliverTurn`、`resolveApprovalDetailed`、`manageDelivery`、`clearQueue`、`sendSlashCommand`、`cancelSubagent`、`takeoverSession`、`releaseSessionControl` |
 | 跨会话全局审批与撤卡轻通知流 | `grpc_mobile_repositories.dart` (`GrpcNoticeRepository`) | `watchNotices(afterNoticeId: ...)` |
 | 订阅配额与近 7 日消耗总览 | `grpc_mobile_repositories.dart` (`GrpcUsageRepository`) | `getUsageOverview`、`refreshQuota`、`mapOverviewResponse`（含旧版 Daemon 温和降级） |
-| Git 状态/Diff、目录文件、技能、Worktree 与 PTY 终端 | `grpc_mobile_repositories.dart` (`GrpcWorkspaceRepository`) | `getGitStatus`、`getFileDiff`、`parseUnifiedDiff`、`listDirectory`、`readWorkspaceFile`（上限 64KB）、`listSkills`、`updateSessionSkills`、`listWorktrees`、`listBackgroundTasks`、`createUserTerminal`、`writePtyInput`、`watchBackgroundOutput` |
+| Git 状态/Diff、目录文件、`@`/`/` 补全、历史原图读取与 PTY 终端 | `grpc_mobile_repositories.dart` (`GrpcWorkspaceRepository`) | `getGitStatus`、`getFileDiff`、`listDirectory`、`readWorkspaceFile`、`completeMention`、`listCommands`、`readExternalFile(allowBinaryImage: true)`、`listSkills`、`updateSessionSkills`、`listWorktrees`、`listBackgroundTasks`、`createUserTerminal`、`writePtyInput`、`watchBackgroundOutput` |
+| 插件声明式视图、静态资产分片缓存与宿主写操作审批 | `grpc_plugin_repository.dart` (`GrpcPluginRepository`) | `listPlugins`、`getPluginView`、`invokePluginAction`、`readPluginAssetChunk`、`reportPluginWindowState`、`listPendingPluginApprovals`、`resolvePluginApproval` |
 
 ## 约定
 

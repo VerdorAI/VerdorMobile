@@ -166,6 +166,36 @@ enum VerdorIconKind {
 
   /// 网络与浏览器地球图标。
   globe,
+
+  /// 拍摄取景相机图标。
+  camera,
+
+  /// 相册与图片缩略图标。
+  image,
+
+  /// 附件回形针图标。
+  paperclip,
+
+  /// 恢复与重做向右弧形箭头图标。
+  redo,
+
+  /// 暂停双竖线图标。
+  pause,
+
+  /// 继续与播放三角图标。
+  play,
+
+  /// `@` 文件与实体引用图标。
+  atSign,
+
+  /// `/` 斜杠快捷指令图标。
+  slashCommand,
+
+  /// 外部浏览器打开跳转图标。
+  externalLink,
+
+  /// 子代理与智能体协作图标。
+  bot,
 }
 
 /// 统一 `1.75px` 圆头线性图标绘制组件（零材质库耦合）。
@@ -652,6 +682,151 @@ class _VerdorIconPainter extends CustomPainter {
           Rect.fromCenter(center: pt(12, 12), width: 8.5 * s, height: 17 * s),
           p,
         );
+
+      case VerdorIconKind.camera:
+        canvas.drawPath(
+          Path()
+            ..moveTo(8.5 * s, 5 * s)
+            ..lineTo(7 * s, 7.2 * s)
+            ..lineTo(4.5 * s, 7.2 * s)
+            ..quadraticBezierTo(2.8 * s, 7.2 * s, 2.8 * s, 9 * s)
+            ..lineTo(2.8 * s, 17.5 * s)
+            ..quadraticBezierTo(2.8 * s, 19.5 * s, 4.8 * s, 19.5 * s)
+            ..lineTo(19.2 * s, 19.5 * s)
+            ..quadraticBezierTo(21.2 * s, 19.5 * s, 21.2 * s, 17.5 * s)
+            ..lineTo(21.2 * s, 9 * s)
+            ..quadraticBezierTo(21.2 * s, 7.2 * s, 19.5 * s, 7.2 * s)
+            ..lineTo(17 * s, 7.2 * s)
+            ..lineTo(15.5 * s, 5 * s)
+            ..close(),
+          p,
+        );
+        canvas.drawCircle(pt(12, 13.2), 3.3 * s, p);
+
+      case VerdorIconKind.image:
+        canvas.drawRRect(rr(3.5, 4, 17, 16, 2.6), p);
+        canvas.drawCircle(pt(8.5, 9), 1.5 * s, p);
+        canvas.drawPath(
+          Path()
+            ..moveTo(4 * s, 17.5 * s)
+            ..lineTo(9.5 * s, 12.2 * s)
+            ..lineTo(13.5 * s, 15.8 * s)
+            ..lineTo(16.5 * s, 13.2 * s)
+            ..lineTo(20 * s, 17.5 * s),
+          p,
+        );
+
+      case VerdorIconKind.paperclip:
+        canvas.drawPath(
+          Path()
+            ..moveTo(17.5 * s, 11.2 * s)
+            ..lineTo(10.8 * s, 17.9 * s)
+            ..arcToPoint(
+              pt(5.2, 12.3),
+              radius: Radius.circular(4 * s),
+              clockwise: true,
+            )
+            ..lineTo(13.3 * s, 4.2 * s)
+            ..arcToPoint(
+              pt(17.1, 8.0),
+              radius: Radius.circular(2.7 * s),
+              clockwise: true,
+            )
+            ..lineTo(9.3 * s, 15.8 * s)
+            ..arcToPoint(
+              pt(7.4, 13.9),
+              radius: Radius.circular(1.35 * s),
+              clockwise: true,
+            )
+            ..lineTo(14.3 * s, 7 * s),
+          p,
+        );
+
+      case VerdorIconKind.redo:
+        canvas.drawArc(
+          Rect.fromCircle(center: pt(12, 12), radius: 7.5 * s),
+          -math.pi * 0.2,
+          -math.pi * 1.55,
+          false,
+          p,
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(20 * s, 4.5 * s)
+            ..lineTo(20 * s, 9 * s)
+            ..lineTo(15.5 * s, 9 * s),
+          p,
+        );
+
+      case VerdorIconKind.pause:
+        canvas.drawRRect(rr(6.5, 5, 3.5, 14, 1.2), p);
+        canvas.drawRRect(rr(14, 5, 3.5, 14, 1.2), p);
+
+      case VerdorIconKind.play:
+        canvas.drawPath(
+          Path()
+            ..moveTo(7 * s, 5 * s)
+            ..lineTo(19 * s, 12 * s)
+            ..lineTo(7 * s, 19 * s)
+            ..close(),
+          p,
+        );
+
+      case VerdorIconKind.atSign:
+        canvas.drawCircle(pt(12, 12), 3.4 * s, p);
+        canvas.drawPath(
+          Path()
+            ..moveTo(15.4 * s, 8.6 * s)
+            ..lineTo(15.4 * s, 13.5 * s)
+            ..arcToPoint(
+              pt(20.2, 12),
+              radius: Radius.circular(2.4 * s),
+              clockwise: false,
+            )
+            ..arcToPoint(
+              pt(15.8, 19.6),
+              radius: Radius.circular(8.5 * s),
+              largeArc: true,
+              clockwise: false,
+            ),
+          p,
+        );
+
+      case VerdorIconKind.slashCommand:
+        canvas.drawRRect(rr(3.5, 3.5, 17, 17, 4), p);
+        canvas.drawLine(pt(14.6, 7.5), pt(9.4, 16.5), p);
+
+      case VerdorIconKind.externalLink:
+        canvas.drawPath(
+          Path()
+            ..moveTo(11 * s, 5 * s)
+            ..lineTo(6 * s, 5 * s)
+            ..quadraticBezierTo(4 * s, 5 * s, 4 * s, 7 * s)
+            ..lineTo(4 * s, 18 * s)
+            ..quadraticBezierTo(4 * s, 20 * s, 6 * s, 20 * s)
+            ..lineTo(17 * s, 20 * s)
+            ..quadraticBezierTo(19 * s, 20 * s, 19 * s, 18 * s)
+            ..lineTo(19 * s, 13 * s),
+          p,
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(14 * s, 4 * s)
+            ..lineTo(20 * s, 4 * s)
+            ..lineTo(20 * s, 10 * s),
+          p,
+        );
+        canvas.drawLine(pt(10.5, 13.5), pt(20, 4), p);
+
+      case VerdorIconKind.bot:
+        canvas.drawLine(pt(12, 3.5), pt(12, 7), p);
+        canvas.drawCircle(pt(12, 3.2), 1 * s, fill);
+        canvas.drawRRect(rr(4.5, 7, 15, 12.5, 3.5), p);
+        canvas.drawLine(pt(2.5, 13), pt(4.5, 13), p);
+        canvas.drawLine(pt(19.5, 13), pt(21.5, 13), p);
+        canvas.drawCircle(pt(9.2, 12.5), 1.2 * s, fill);
+        canvas.drawCircle(pt(14.8, 12.5), 1.2 * s, fill);
+        canvas.drawLine(pt(9.5, 16), pt(14.5, 16), p);
     }
   }
 

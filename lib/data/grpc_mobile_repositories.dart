@@ -10,6 +10,7 @@ library;
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:fixnum/fixnum.dart';
 import 'package:grpc/grpc.dart' as grpc;
@@ -39,6 +40,9 @@ import 'package:verdor_mobile/data/mobile_repositories.dart';
 import 'package:verdor_mobile/data/native_tool_mapper.dart';
 import 'package:verdor_mobile/domain/approval/approval_models.dart';
 import 'package:verdor_mobile/domain/sdui/sdui_models.dart';
+import 'package:verdor_mobile/domain/session/checkpoint_diff_models.dart';
+import 'package:verdor_mobile/domain/session/delivery_queue_models.dart';
+import 'package:verdor_mobile/domain/session/subagent_models.dart';
 import 'package:verdor_mobile/domain/timeline/plan_extractor.dart';
 import 'package:verdor_mobile/domain/timeline/timeline_models.dart';
 import 'package:verdor_mobile/domain/workspace/mobile_domain_models.dart';
@@ -142,6 +146,93 @@ class GrpcNodeRepository {
       projv1.InspectRegisteredRepoRequest(repoId: repoId),
     );
   }
+}
+
+/// 完整水合后的单会话权威快照模型（100% 兼容既有字段访问并扩展 Wave 1 双轨问答、分页、队列与子代理状态）。
+final class HydratedSessionSnapshot {
+  /// 构造水合后的单会话快照。
+  const HydratedSessionSnapshot({
+    required this.latestSeq,
+    required this.workspaceRoot,
+    required this.timeline,
+    required this.approvals,
+    required this.serverPlans,
+    required this.planToolEvents,
+    required this.planSteps,
+    required this.contextWindow,
+    required this.configOptions,
+    this.projectId = '',
+    this.hasMoreMessages = false,
+    this.oldestMessageSeq = 0,
+    this.undoCount = 0,
+    this.redoCount = 0,
+    this.activeSegmentId = 0,
+    this.pendingTurnQuestion,
+    this.deliveryQueue = const DeliveryQueueSnapshot(),
+    this.availableCommands = const <SlashCommandCandidate>[],
+    this.subagentThreads = const <String, SubagentThreadSnapshot>{},
+    this.controlBanner = const SessionControlBannerState(),
+  });
+
+  /// 服务端当前最新事件序号。
+  final int latestSeq;
+
+  /// 工作区根路径。
+  final String workspaceRoot;
+
+  /// 主对话时间线（严格隔离外部子代理内部消息）。
+  final List<TimelineItem> timeline;
+
+  /// 阻塞式待决审批队列。
+  final List<PendingApproval> approvals;
+
+  /// 服务端权威执行计划列表。
+  final List<SessionPlanModel> serverPlans;
+
+  /// 旧版 Daemon 降级提取用的工具事件列表。
+  final List<PlanToolEvent> planToolEvents;
+
+  /// 当前生效的主会话计划步骤。
+  final List<PlanStepModel> planSteps;
+
+  /// 最新上下文窗口指标与分类构成快照。
+  final ContextWindowSnapshot? contextWindow;
+
+  /// 当前会话可调配置项。
+  final List<commonpb.SessionConfigOption> configOptions;
+
+  /// 关联虚拟项目 ID。
+  final String projectId;
+
+  /// 是否仍有更早的历史消息可经 `ListSessionMessages` 向上分页加载。
+  final bool hasMoreMessages;
+
+  /// 当前已返回消息中的最小序号（作为 `ListSessionMessagesRequest.before_seq` 游标）。
+  final int oldestMessageSeq;
+
+  /// 当前可执行的回退步数。
+  final int undoCount;
+
+  /// 当前可恢复回退（`/redo`）的步数。
+  final int redoCount;
+
+  /// 当前活跃跨渠道运行段序号。
+  final int activeSegmentId;
+
+  /// 尾轮未作答的非阻塞 `ask_question` 提问（若存在）。
+  final PendingTurnAskQuestion? pendingTurnQuestion;
+
+  /// 运行中双车道待发消息队列快照。
+  final DeliveryQueueSnapshot deliveryQueue;
+
+  /// 当前会话可用斜杠指令列表。
+  final List<SlashCommandCandidate> availableCommands;
+
+  /// 按 `subagentId` 隔离归集的外部子代理轨迹映射。
+  final Map<String, SubagentThreadSnapshot> subagentThreads;
+
+  /// 派生 `SubSession` 顶部托管接管状态。
+  final SessionControlBannerState controlBanner;
 }
 
 /// 会话快照水合、创建、增量流监听、元数据操作、计划/上下文提取与三模态回退仓储。
@@ -268,7 +359,29 @@ class GrpcSessionRepository {
       archivedUnixMs: s.archivedUnixMs.toInt(),
       agentKind: mapHarnessKindToAgentKind(s.harnessKind),
       modelId: s.modelId,
+      projectId: s.projectId,
+      undoCount: s.undoCount,
+      redoCount: s.redoCount,
+      controlMode: mapControlMode(s.controlMode),
+      parentSessionId: s.parentSessionId,
+      spawnPurpose: s.spawnPurpose,
+      activeSegmentId: s.activeSegmentId.toInt(),
     );
+  }
+
+  /// 将 Protobuf [commonv1.SessionControlMode] 映射为领域枚举 [MobileSessionControlMode]。
+  static MobileSessionControlMode mapControlMode(
+    commonv1.SessionControlMode mode,
+  ) {
+    return switch (mode) {
+      commonv1.SessionControlMode.SESSION_CONTROL_MODE_AI_MANAGED =>
+        MobileSessionControlMode.aiManaged,
+      commonv1.SessionControlMode.SESSION_CONTROL_MODE_USER_TAKEN_OVER =>
+        MobileSessionControlMode.userTakenOver,
+      commonv1.SessionControlMode.SESSION_CONTROL_MODE_USER_STANDARD ||
+      commonv1.SessionControlMode.SESSION_CONTROL_MODE_UNSPECIFIED ||
+      _ => MobileSessionControlMode.userStandard,
+    };
   }
 
   /// 从 [sessionv1.SessionSummary] 中解析面向用户展示的可读项目名（零裸 ID / 投影哈希）。
@@ -323,24 +436,11 @@ class GrpcSessionRepository {
     };
   }
 
-  /// 获取全量会话快照，归并有序时间线、待决审批、权威执行计划与最新上下文窗口指标。
+  /// 获取全量会话快照，归并有序时间线、双轨待决提问/审批、队列、子代理、权威执行计划与上下文指标。
   ///
-  /// 依据 `design/0075`：直接映射服务端同事务返回的 `resp.plans` 作为权威快照，
-  /// 不再重放 `recentEvents` 中的 `planUpdated` 帧，避免已回退轮次的历史事件倒灌。
-  Future<
-    ({
-      int latestSeq,
-      String workspaceRoot,
-      List<TimelineItem> timeline,
-      List<PendingApproval> approvals,
-      List<SessionPlanModel> serverPlans,
-      List<PlanToolEvent> planToolEvents,
-      List<PlanStepModel> planSteps,
-      ContextWindowSnapshot? contextWindow,
-      List<commonpb.SessionConfigOption> configOptions,
-    })
-  >
-  getSessionSnapshot({
+  /// 依据 `design/0075` 与 `design/0096`：直接映射服务端同事务返回的 `resp.plans`、
+  /// `resp.deliveryQueue`、`resp.externalSubagents` 与 `resp.latestContextWindow`。
+  Future<HydratedSessionSnapshot> getSessionSnapshot({
     required String sessionId,
     String deviceId = '',
     required String deviceName,
@@ -363,40 +463,417 @@ class GrpcSessionRepository {
 
   /// 将服务端返回的 [sessionv1.GetSessionSnapshotResponse] 纯函数水合为移动端领域快照。
   ///
-  /// 依据 `design/0075`、`design/0093` 与 `design/0095`：
-  /// - 历史 `StoredMessage` 消费 `toolUse.toolMeta` 与 `toolResult.toolMeta`，按高低信号分流
-  ///   生成 [NativeToolCardItem] 或自然中文 [ProcessTraceGroupItem]；
-  /// - 对当前活跃轮（`ev.turnId == activeTurnId && subagentId.isEmpty`）的 `recentEvents`
-  ///   水合 `toolCallStarted` / `toolCallCompleted` / `nativeToolUpdated` 帧，确保断线重连后
-  ///   活跃轮原生微卡与 `WAITING_HUMAN` 状态不丢失，同时隔离外部子代理与已结算旧轮；
-  /// - 计划状态仍以同事务 `resp.plans` 为权威真源，跳过窗口内历史 `planUpdated` 帧防倒灌；
-  /// - 上下文窗口水位优先采用权威 `resp.latestContextWindow`（兼容休眠、回退超窗口与
-  ///   `ESTIMATED_ONLY` 新会话），旧版 Daemon 未下发时平滑回退扫描 `recentEvents`。
-  static ({
-    int latestSeq,
-    String workspaceRoot,
-    List<TimelineItem> timeline,
-    List<PendingApproval> approvals,
-    List<SessionPlanModel> serverPlans,
-    List<PlanToolEvent> planToolEvents,
-    List<PlanStepModel> planSteps,
-    ContextWindowSnapshot? contextWindow,
-    List<commonpb.SessionConfigOption> configOptions,
-  })
-  hydrateSnapshotResponse(
+  /// 依据 `design/0075`、`design/0093`、`design/0095` 与 `design/0096`：
+  /// - 历史 `StoredMessage` 消费 `toolUse`（含非阻塞 `ask_question` 输入提取）、`toolResult`
+  ///   与 `attachment` 内容块，保持主时间线零子代理污染；
+  /// - 对 `recentEvents` 中携带非空 `subagentId` 的帧及 `subagentUpdated` / `subagentMessage`
+  ///   独立归集至 `subagentThreads`，保证中途进入或断线重连后子代理抽屉轨迹可恢复；
+  /// - 同步水合 `deliveryQueue`、`availableCommands`、`hasMoreMessages` / `oldestMessageSeq`
+  ///   及 `SubSession` 托管控制模式。
+  static HydratedSessionSnapshot hydrateSnapshotResponse(
     sessionv1.GetSessionSnapshotResponse resp, {
     String deviceId = '',
     required String deviceName,
     String projectName = '',
   }) {
+    final mappedHistory = mapStoredMessages(
+      resp.messages,
+      fallbackSessionId: resp.session.sessionId,
+    );
+    final planToolEvents = <PlanToolEvent>[...mappedHistory.planEvents];
+    var candidateQuestion = mappedHistory.tailUnansweredQuestion;
+    var candidateQuestionSeq = mappedHistory.tailQuestionSeq;
+
+    var timeline = TimelineReducer.merge(
+      const <TimelineItem>[],
+      mappedHistory.items,
+    );
+    final activeTurnId = resp.session.activeTurnId.trim();
+
+    var subagents = <String, SubagentThreadSnapshot>{};
+    for (final ext in resp.externalSubagents) {
+      subagents = SubagentThreadReducer.upsertMetadata(
+        subagents,
+        subagentId: ext.subagentId,
+        parentSubagentId: ext.parentSubagentId,
+        parentToolCallId: ext.parentToolCallId,
+        title: ext.title,
+        description: ext.description,
+        state: ext.state,
+        canCancel: ext.canCancel,
+        modelLabel: ext.modelId,
+        updatedUnixMs: ext.updatedUnixMs.toInt(),
+      );
+    }
+
+    ContextWindowSnapshot? contextWindow = resp.hasLatestContextWindow()
+        ? mapContextWindow(resp.latestContextWindow)
+        : null;
+    final hasAuthoritativeContextWindow = contextWindow != null;
+    var configOptions = resp.session.configOptions.isNotEmpty
+        ? List<commonpb.SessionConfigOption>.unmodifiable(
+            resp.session.configOptions,
+          )
+        : const <commonpb.SessionConfigOption>[];
+
+    for (final ev in resp.recentEvents) {
+      final isActiveTurn =
+          activeTurnId.isNotEmpty && ev.turnId.trim() == activeTurnId;
+      final evSeq = ev.seq.toInt();
+      switch (ev.whichEvent()) {
+        case sessionv1.SessionServerFrame_Event.userTurnCommitted:
+        case sessionv1.SessionServerFrame_Event.steerCommitted:
+        case sessionv1.SessionServerFrame_Event.followUpCommitted:
+          if (evSeq > candidateQuestionSeq) {
+            candidateQuestion = null;
+          }
+        case sessionv1.SessionServerFrame_Event.textDelta:
+          final td = ev.textDelta;
+          if (td.subagentId.trim().isNotEmpty) {
+            subagents = SubagentThreadReducer.appendTextDelta(
+              subagents,
+              subagentId: td.subagentId,
+              seq: evSeq,
+              itemId: td.itemId,
+              delta: td.delta,
+            );
+          }
+        case sessionv1.SessionServerFrame_Event.thinkingDelta:
+          final th = ev.thinkingDelta;
+          if (th.subagentId.trim().isNotEmpty) {
+            subagents = SubagentThreadReducer.appendThinkingDelta(
+              subagents,
+              subagentId: th.subagentId,
+              seq: evSeq,
+              delta: th.delta,
+            );
+          }
+        case sessionv1.SessionServerFrame_Event.toolCallStarted:
+          final tc = ev.toolCallStarted;
+          if (tc.subagentId.trim().isNotEmpty) {
+            final subCard = tc.hasToolMeta()
+                ? NativeToolMapper.fromProto(
+                    tc.toolMeta,
+                    toolCallId: tc.toolCallId,
+                    fallbackPhase: NativeToolPhase.running,
+                  )
+                : null;
+            subagents = SubagentThreadReducer.applyToolStep(
+              subagents,
+              subagentId: tc.subagentId,
+              seq: evSeq,
+              turnId: ev.turnId,
+              stepDescription: '执行 ${tc.toolName}',
+              nativeCard: subCard,
+            );
+            break;
+          }
+          planToolEvents.add(
+            PlanToolEvent(toolName: tc.toolName, inputJson: tc.inputJson),
+          );
+          if (AskQuestionCodec.isAskUserQuestionToolName(tc.toolName)) {
+            final parsedQ = AskQuestionCodec.parseAskQuestionInput(
+              tc.toolName,
+              tc.inputJson,
+            );
+            if (parsedQ != null) {
+              candidateQuestion = PendingTurnAskQuestion(
+                sessionId: resp.session.sessionId,
+                turnId: ev.turnId,
+                toolCallId: tc.toolCallId,
+                toolName: tc.toolName,
+                payload: parsedQ,
+                rawInputJson: tc.inputJson,
+              );
+              candidateQuestionSeq = evSeq;
+            }
+          }
+          if (!isActiveTurn) {
+            break;
+          }
+          final groupId = 'trace-$activeTurnId';
+          final card = tc.hasToolMeta()
+              ? NativeToolMapper.fromProto(
+                  tc.toolMeta,
+                  toolCallId: tc.toolCallId,
+                  fallbackPhase: NativeToolPhase.running,
+                )
+              : null;
+          timeline = card != null
+              ? NativeToolMapper.applyNativeToolToTimeline(
+                  timeline,
+                  seq: evSeq,
+                  traceGroupId: groupId,
+                  card: card,
+                )
+              : _upsertProcessStepWithSubagentLink(
+                  timeline,
+                  seq: evSeq,
+                  groupId: groupId,
+                  stepDescription: '执行 ${tc.toolName}',
+                  linkedSubagentId: tc.linkedSubagentId,
+                );
+        case sessionv1.SessionServerFrame_Event.toolCallCompleted:
+          final tc = ev.toolCallCompleted;
+          if (tc.subagentId.trim().isNotEmpty) {
+            final subCard = tc.hasToolMeta()
+                ? NativeToolMapper.fromProto(
+                    tc.toolMeta,
+                    toolCallId: tc.toolCallId,
+                    fallbackPhase: tc.isError
+                        ? NativeToolPhase.failed
+                        : NativeToolPhase.succeeded,
+                  )
+                : null;
+            subagents = SubagentThreadReducer.applyToolStep(
+              subagents,
+              subagentId: tc.subagentId,
+              seq: evSeq,
+              turnId: ev.turnId,
+              stepDescription: '${tc.isError ? '失败' : '完成'} ${tc.toolName}',
+              nativeCard: subCard,
+            );
+            break;
+          }
+          planToolEvents.add(
+            PlanToolEvent(toolName: tc.toolName, output: tc.output),
+          );
+          if (candidateQuestion != null &&
+              candidateQuestion.toolCallId == tc.toolCallId &&
+              AskQuestionCodec.hasRealAskQuestionAnswerOutput(tc.output)) {
+            candidateQuestion = null;
+          }
+          if (!isActiveTurn) {
+            break;
+          }
+          final groupId = 'trace-$activeTurnId';
+          final card = tc.hasToolMeta()
+              ? NativeToolMapper.fromProto(
+                  tc.toolMeta,
+                  toolCallId: tc.toolCallId,
+                  fallbackPhase: tc.isError
+                      ? NativeToolPhase.failed
+                      : NativeToolPhase.succeeded,
+                )
+              : null;
+          timeline = card != null
+              ? NativeToolMapper.applyNativeToolToTimeline(
+                  timeline,
+                  seq: evSeq,
+                  traceGroupId: groupId,
+                  card: card,
+                )
+              : _upsertProcessStepWithSubagentLink(
+                  timeline,
+                  seq: evSeq,
+                  groupId: groupId,
+                  stepDescription: '${tc.isError ? '失败' : '完成'} ${tc.toolName}',
+                  linkedSubagentId: tc.linkedSubagentId,
+                );
+        case sessionv1.SessionServerFrame_Event.nativeToolUpdated:
+          final nt = ev.nativeToolUpdated;
+          if (!nt.hasToolMeta()) {
+            break;
+          }
+          if (nt.subagentId.trim().isNotEmpty) {
+            final subCard = NativeToolMapper.fromProto(
+              nt.toolMeta,
+              toolCallId: nt.toolCallId,
+              executionId: nt.nativeExecutionId,
+              fallbackPhase: NativeToolPhase.running,
+            );
+            if (subCard != null) {
+              subagents = SubagentThreadReducer.applyToolStep(
+                subagents,
+                subagentId: nt.subagentId,
+                seq: evSeq,
+                turnId: ev.turnId,
+                nativeCard: subCard,
+              );
+            }
+            break;
+          }
+          if (!isActiveTurn) {
+            break;
+          }
+          final card = NativeToolMapper.fromProto(
+            nt.toolMeta,
+            toolCallId: nt.toolCallId,
+            executionId: nt.nativeExecutionId,
+            fallbackPhase: NativeToolPhase.running,
+          );
+          if (card != null) {
+            timeline = NativeToolMapper.applyNativeToolToTimeline(
+              timeline,
+              seq: evSeq,
+              traceGroupId: 'trace-$activeTurnId',
+              card: card,
+            );
+          }
+        case sessionv1.SessionServerFrame_Event.subagentUpdated:
+          if (ev.subagentUpdated.hasSubagent()) {
+            final ext = ev.subagentUpdated.subagent;
+            subagents = SubagentThreadReducer.upsertMetadata(
+              subagents,
+              subagentId: ext.subagentId,
+              parentSubagentId: ext.parentSubagentId,
+              parentToolCallId: ext.parentToolCallId,
+              title: ext.title,
+              description: ext.description,
+              state: ext.state,
+              canCancel: ext.canCancel,
+              modelLabel: ext.modelId,
+              updatedUnixMs: ext.updatedUnixMs.toInt(),
+              seq: evSeq,
+            );
+          }
+        case sessionv1.SessionServerFrame_Event.subagentMessage:
+          final sm = ev.subagentMessage;
+          subagents = SubagentThreadReducer.applySubagentMessage(
+            subagents,
+            seq: evSeq,
+            messageId: sm.messageId,
+            senderSubagentId: sm.senderSubagentId,
+            recipientSubagentId: sm.recipientSubagentId,
+            content: sm.content,
+            isChunk: sm.isChunk,
+          );
+        case sessionv1.SessionServerFrame_Event.usageUpdated:
+          if (!hasAuthoritativeContextWindow &&
+              ev.usageUpdated.hasContextWindow()) {
+            contextWindow = mapContextWindow(ev.usageUpdated.contextWindow);
+          }
+        case sessionv1.SessionServerFrame_Event.turnSettled:
+          if (!hasAuthoritativeContextWindow &&
+              ev.turnSettled.hasContextWindow()) {
+            contextWindow = mapContextWindow(ev.turnSettled.contextWindow);
+          }
+        case sessionv1.SessionServerFrame_Event.configOptionsUpdated:
+          configOptions = List<commonpb.SessionConfigOption>.unmodifiable(
+            ev.configOptionsUpdated.configOptions,
+          );
+        case sessionv1.SessionServerFrame_Event.planUpdated:
+          // 依据 `design/0075`：resp.plans 已在同一只读事务内反映权威状态，跳过窗口内历史计划帧防倒灌。
+          break;
+        default:
+          break;
+      }
+    }
+
+    final resolvedProjectName = projectName.isNotEmpty
+        ? projectName
+        : resolveSessionProjectName(resp.session);
+
+    final approvals = resp.pendingApprovals
+        .map(
+          (a) => mapPendingApproval(
+            a,
+            daemonId: deviceId,
+            deviceName: deviceName,
+            projectName: resolvedProjectName,
+          ),
+        )
+        .toList(growable: false);
+
+    // 若该问题已在阻塞式 `pendingApprovals` 中存在，则不重复作为非阻塞 `pendingTurnQuestion` 呈现。
+    if (candidateQuestion != null &&
+        approvals.any(
+          (a) =>
+              a.toolCallId.isNotEmpty &&
+              a.toolCallId == candidateQuestion!.toolCallId,
+        )) {
+      candidateQuestion = null;
+    }
+    final waitingDecision =
+        resp.session.waitingForDecision ||
+        (resp.hasRuntimeState() && resp.runtimeState.waitingForDecision);
+    if (candidateQuestion != null &&
+        !waitingDecision &&
+        resp.session.turnStatus == commonv1.TurnStatus.TURN_STATUS_RUNNING) {
+      // 运行中且未处于 waitingForDecision 时仅保留活跃轮内的非阻塞提问。
+      if (activeTurnId.isNotEmpty &&
+          candidateQuestion.turnId.isNotEmpty &&
+          candidateQuestion.turnId != activeTurnId) {
+        candidateQuestion = null;
+      }
+    }
+
+    final serverPlans = mapSessionPlans(resp.plans);
+    final primaryServerPlan = SessionPlanReducer.selectPrimaryChecklist(
+      serverPlans,
+    );
+    final resolvedPlanSteps = serverPlans.isNotEmpty
+        ? (primaryServerPlan?.entries ?? const <PlanStepModel>[])
+        : extractSessionPlanEntries(planToolEvents);
+
+    final queueSnapshot = resp.hasDeliveryQueue()
+        ? mapQueueUpdated(resp.deliveryQueue)
+        : (resp.hasRuntimeState() && resp.runtimeState.hasQueue()
+              ? mapQueueUpdated(resp.runtimeState.queue)
+              : const DeliveryQueueSnapshot());
+
+    final slashCommands = resp.availableCommands
+        .map(mapSlashCommandInfo)
+        .toList(growable: false);
+
+    final controlBanner = SessionControlBannerState(
+      mode: mapControlMode(resp.session.controlMode),
+      parentSessionId: resp.session.parentSessionId,
+      spawnPurpose: resp.session.spawnPurpose,
+    );
+
+    return HydratedSessionSnapshot(
+      latestSeq: resp.latestSeq.toInt(),
+      workspaceRoot: resp.session.workspaceRoot.isNotEmpty
+          ? resp.session.workspaceRoot
+          : resp.session.effectiveCwd,
+      timeline: timeline,
+      approvals: approvals,
+      serverPlans: serverPlans,
+      planToolEvents: List<PlanToolEvent>.unmodifiable(planToolEvents),
+      planSteps: resolvedPlanSteps,
+      contextWindow: contextWindow,
+      configOptions: configOptions,
+      projectId: resp.session.projectId,
+      hasMoreMessages: resp.hasMoreMessages,
+      oldestMessageSeq: resp.oldestMessageSeq.toInt(),
+      undoCount: resp.session.undoCount,
+      redoCount: resp.session.redoCount,
+      activeSegmentId: resp.session.activeSegmentId.toInt(),
+      pendingTurnQuestion: candidateQuestion,
+      deliveryQueue: queueSnapshot,
+      availableCommands: List<SlashCommandCandidate>.unmodifiable(
+        slashCommands,
+      ),
+      subagentThreads: Map<String, SubagentThreadSnapshot>.unmodifiable(
+        subagents,
+      ),
+      controlBanner: controlBanner,
+    );
+  }
+
+  /// 将落库消息列表映射为有序时间线节点、计划工具事件与尾轮未作答非阻塞 `ask_question`。
+  static ({
+    List<TimelineItem> items,
+    List<PlanToolEvent> planEvents,
+    PendingTurnAskQuestion? tailUnansweredQuestion,
+    int tailQuestionSeq,
+  })
+  mapStoredMessages(
+    Iterable<sessionv1.StoredMessage> messages, {
+    String fallbackSessionId = '',
+  }) {
     final items = <TimelineItem>[];
     final planToolEvents = <PlanToolEvent>[];
+    PendingTurnAskQuestion? candidateQuestion;
+    var candidateQuestionSeq = 0;
 
-    for (final msg in resp.messages) {
+    for (final msg in messages) {
       final seq = msg.seq.toInt();
       final textBuf = StringBuffer();
       final traceSteps = <String>[];
       final nativeCards = <NativeToolCardItem>[];
+      final attachments = <TimelineAttachmentDescriptor>[];
 
       void appendNativeOrTrace(
         NativeToolCardModel? card,
@@ -427,11 +904,32 @@ class GrpcSessionRepository {
         switch (block.whichBlock()) {
           case sessionv1.ContentBlock_Block.text:
             textBuf.write(block.text.text);
+          case sessionv1.ContentBlock_Block.attachment:
+            attachments.add(mapAttachmentBlock(block.attachment));
           case sessionv1.ContentBlock_Block.toolUse:
             final tu = block.toolUse;
             planToolEvents.add(
               PlanToolEvent(toolName: tu.toolName, inputJson: tu.inputJson),
             );
+            if (AskQuestionCodec.isAskUserQuestionToolName(tu.toolName)) {
+              final parsedQ = AskQuestionCodec.parseAskQuestionInput(
+                tu.toolName,
+                tu.inputJson,
+              );
+              if (parsedQ != null) {
+                candidateQuestion = PendingTurnAskQuestion(
+                  sessionId: msg.sessionId.isNotEmpty
+                      ? msg.sessionId
+                      : fallbackSessionId,
+                  turnId: msg.turnId,
+                  toolCallId: tu.toolCallId,
+                  toolName: tu.toolName,
+                  payload: parsedQ,
+                  rawInputJson: tu.inputJson,
+                );
+                candidateQuestionSeq = seq;
+              }
+            }
             final mappedCard = tu.hasToolMeta()
                 ? NativeToolMapper.fromProto(
                     tu.toolMeta,
@@ -445,6 +943,11 @@ class GrpcSessionRepository {
             planToolEvents.add(
               PlanToolEvent(toolName: tr.toolName, output: tr.output),
             );
+            if (candidateQuestion != null &&
+                candidateQuestion.toolCallId == tr.toolCallId &&
+                AskQuestionCodec.hasRealAskQuestionAnswerOutput(tr.output)) {
+              candidateQuestion = null;
+            }
             final mappedCard = tr.hasToolMeta()
                 ? NativeToolMapper.fromProto(
                     tr.toolMeta,
@@ -456,13 +959,15 @@ class GrpcSessionRepository {
                 : null;
             appendNativeOrTrace(mappedCard, '返回 ${tr.toolName}');
           case sessionv1.ContentBlock_Block.thinking:
-          case sessionv1.ContentBlock_Block.attachment:
           case sessionv1.ContentBlock_Block.notSet:
             break;
         }
       }
+
       switch (msg.role) {
         case sessionv1.MessageRole.MESSAGE_ROLE_USER:
+          // 用户已经发出后续回复回合，前序未决非阻塞提问自动消解。
+          candidateQuestion = null;
           items.add(
             UserMessageItem(
               seq: seq,
@@ -470,6 +975,9 @@ class GrpcSessionRepository {
               text: textBuf.toString(),
               turnId: msg.turnId,
               timestampLabel: _formatTimeHm(msg.createdUnixMs.toInt()),
+              attachments: List<TimelineAttachmentDescriptor>.unmodifiable(
+                attachments,
+              ),
             ),
           );
         case sessionv1.MessageRole.MESSAGE_ROLE_ASSISTANT:
@@ -511,161 +1019,162 @@ class GrpcSessionRepository {
       }
     }
 
-    var timeline = TimelineReducer.merge(const <TimelineItem>[], items);
-    final activeTurnId = resp.session.activeTurnId.trim();
+    return (
+      items: items,
+      planEvents: planToolEvents,
+      tailUnansweredQuestion: candidateQuestion,
+      tailQuestionSeq: candidateQuestionSeq,
+    );
+  }
 
-    ContextWindowSnapshot? contextWindow = resp.hasLatestContextWindow()
-        ? mapContextWindow(resp.latestContextWindow)
-        : null;
-    final hasAuthoritativeContextWindow = contextWindow != null;
-    var configOptions = const <commonpb.SessionConfigOption>[];
-    for (final ev in resp.recentEvents) {
-      final isActiveTurn =
-          activeTurnId.isNotEmpty && ev.turnId.trim() == activeTurnId;
-      final evSeq = ev.seq.toInt();
-      switch (ev.whichEvent()) {
-        case sessionv1.SessionServerFrame_Event.toolCallStarted:
-          final tc = ev.toolCallStarted;
-          if (tc.subagentId.trim().isNotEmpty) {
-            break;
-          }
-          planToolEvents.add(
-            PlanToolEvent(toolName: tc.toolName, inputJson: tc.inputJson),
-          );
-          if (!isActiveTurn) {
-            break;
-          }
-          final groupId = 'trace-$activeTurnId';
-          final card = tc.hasToolMeta()
-              ? NativeToolMapper.fromProto(
-                  tc.toolMeta,
-                  toolCallId: tc.toolCallId,
-                  fallbackPhase: NativeToolPhase.running,
-                )
-              : null;
-          timeline = card != null
-              ? NativeToolMapper.applyNativeToolToTimeline(
-                  timeline,
-                  seq: evSeq,
-                  traceGroupId: groupId,
-                  card: card,
-                )
-              : TimelineReducer.upsertProcessStep(
-                  timeline,
-                  seq: evSeq,
-                  groupId: groupId,
-                  stepDescription: '执行 ${tc.toolName}',
-                );
-        case sessionv1.SessionServerFrame_Event.toolCallCompleted:
-          final tc = ev.toolCallCompleted;
-          if (tc.subagentId.trim().isNotEmpty) {
-            break;
-          }
-          planToolEvents.add(
-            PlanToolEvent(toolName: tc.toolName, output: tc.output),
-          );
-          if (!isActiveTurn) {
-            break;
-          }
-          final groupId = 'trace-$activeTurnId';
-          final card = tc.hasToolMeta()
-              ? NativeToolMapper.fromProto(
-                  tc.toolMeta,
-                  toolCallId: tc.toolCallId,
-                  fallbackPhase: tc.isError
-                      ? NativeToolPhase.failed
-                      : NativeToolPhase.succeeded,
-                )
-              : null;
-          timeline = card != null
-              ? NativeToolMapper.applyNativeToolToTimeline(
-                  timeline,
-                  seq: evSeq,
-                  traceGroupId: groupId,
-                  card: card,
-                )
-              : TimelineReducer.upsertProcessStep(
-                  timeline,
-                  seq: evSeq,
-                  groupId: groupId,
-                  stepDescription: '${tc.isError ? '失败' : '完成'} ${tc.toolName}',
-                );
-        case sessionv1.SessionServerFrame_Event.nativeToolUpdated:
-          final nt = ev.nativeToolUpdated;
-          if (!isActiveTurn ||
-              nt.subagentId.trim().isNotEmpty ||
-              !nt.hasToolMeta()) {
-            break;
-          }
-          final card = NativeToolMapper.fromProto(
-            nt.toolMeta,
-            toolCallId: nt.toolCallId,
-            executionId: nt.nativeExecutionId,
-            fallbackPhase: NativeToolPhase.running,
-          );
-          if (card != null) {
-            timeline = NativeToolMapper.applyNativeToolToTimeline(
-              timeline,
-              seq: evSeq,
-              traceGroupId: 'trace-$activeTurnId',
-              card: card,
-            );
-          }
-        case sessionv1.SessionServerFrame_Event.usageUpdated:
-          if (!hasAuthoritativeContextWindow &&
-              ev.usageUpdated.hasContextWindow()) {
-            contextWindow = mapContextWindow(ev.usageUpdated.contextWindow);
-          }
-        case sessionv1.SessionServerFrame_Event.turnSettled:
-          if (!hasAuthoritativeContextWindow &&
-              ev.turnSettled.hasContextWindow()) {
-            contextWindow = mapContextWindow(ev.turnSettled.contextWindow);
-          }
-        case sessionv1.SessionServerFrame_Event.configOptionsUpdated:
-          configOptions = ev.configOptionsUpdated.configOptions;
-        case sessionv1.SessionServerFrame_Event.planUpdated:
-          // 依据 `design/0075`：resp.plans 已在同一只读事务内反映权威状态，跳过窗口内历史计划帧防倒灌。
-          break;
-        default:
-          break;
-      }
-    }
+  /// 将 Protobuf [sessionv1.AttachmentContentBlock] 映射为时间线只读附件描述符。
+  static TimelineAttachmentDescriptor mapAttachmentBlock(
+    sessionv1.AttachmentContentBlock b,
+  ) {
+    final kind = switch (b.kind) {
+      sessionv1.AttachmentKind.ATTACHMENT_KIND_IMAGE =>
+        MobileAttachmentKind.image,
+      sessionv1.AttachmentKind.ATTACHMENT_KIND_FILE_LINK =>
+        MobileAttachmentKind.fileLink,
+      sessionv1.AttachmentKind.ATTACHMENT_KIND_INLINE_FILE ||
+      sessionv1.AttachmentKind.ATTACHMENT_KIND_UNSPECIFIED ||
+      _ => AttachmentQuotaValidator.inferKind(
+        fileName: b.name,
+        mimeType: b.mimeType,
+      ),
+    };
+    return TimelineAttachmentDescriptor(
+      name: b.name,
+      mimeType: b.mimeType,
+      kind: kind,
+      localPath: b.localPath,
+      sizeBytes: b.sizeBytes.toInt(),
+      thumbnailBytes: b.thumbnailData.isEmpty
+          ? null
+          : Uint8List.fromList(b.thumbnailData),
+    );
+  }
 
-    final resolvedProjectName = projectName.isNotEmpty
-        ? projectName
-        : resolveSessionProjectName(resp.session);
+  /// 将撤回队列返回的 [sessionv1.TurnAttachment] 还原为输入舱附件草稿。
+  static ComposerAttachmentDraft mapRestoredTurnAttachment(
+    sessionv1.TurnAttachment a, {
+    required String id,
+  }) {
+    final kind = switch (a.kind) {
+      sessionv1.AttachmentKind.ATTACHMENT_KIND_IMAGE =>
+        MobileAttachmentKind.image,
+      sessionv1.AttachmentKind.ATTACHMENT_KIND_FILE_LINK =>
+        MobileAttachmentKind.fileLink,
+      sessionv1.AttachmentKind.ATTACHMENT_KIND_INLINE_FILE ||
+      sessionv1.AttachmentKind.ATTACHMENT_KIND_UNSPECIFIED ||
+      _ => AttachmentQuotaValidator.inferKind(
+        fileName: a.name,
+        mimeType: a.mimeType,
+      ),
+    };
+    return ComposerAttachmentDraft(
+      id: id,
+      name: a.name,
+      mimeType: a.mimeType,
+      kind: kind,
+      bytes: Uint8List.fromList(a.data),
+      thumbnailBytes: a.thumbnailData.isEmpty
+          ? null
+          : Uint8List.fromList(a.thumbnailData),
+      localPath: a.localPath,
+    );
+  }
 
-    final approvals = resp.pendingApprovals
+  /// 将 Protobuf [sessionv1.QueueUpdatedEvent] 归约为双车道 [DeliveryQueueSnapshot]。
+  static DeliveryQueueSnapshot mapQueueUpdated(
+    sessionv1.QueueUpdatedEvent q, {
+    List<MobileDeliveryIssue> previousIssues = const <MobileDeliveryIssue>[],
+    Map<String, List<ComposerAttachmentDraft>> localAttachmentsByDeliveryId =
+        const <String, List<ComposerAttachmentDraft>>{},
+  }) {
+    final issues = q.issues
         .map(
-          (a) => mapPendingApproval(
-            a,
-            daemonId: deviceId,
-            deviceName: deviceName,
-            projectName: resolvedProjectName,
+          (i) => MobileDeliveryIssue(
+            deliveryId: i.deliveryId,
+            text: i.text,
+            state: i.state,
           ),
         )
         .toList(growable: false);
-    final serverPlans = mapSessionPlans(resp.plans);
-    final primaryServerPlan = SessionPlanReducer.selectPrimaryChecklist(
-      serverPlans,
+    return DeliveryQueueReducer.fromWireFields(
+      steeringPrompts: q.steering,
+      steeringIds: q.steeringIds,
+      followUpPrompts: q.followUp,
+      followUpIds: q.followUpIds,
+      paused: q.paused,
+      queueRevision: q.queueRevision.toInt(),
+      incomingIssues: issues,
+      issuesComplete: q.issuesComplete,
+      previousIssues: previousIssues,
+      localAttachmentsByDeliveryId: localAttachmentsByDeliveryId,
     );
-    final resolvedPlanSteps = serverPlans.isNotEmpty
-        ? (primaryServerPlan?.entries ?? const <PlanStepModel>[])
-        : extractSessionPlanEntries(planToolEvents);
+  }
 
-    return (
-      latestSeq: resp.latestSeq.toInt(),
-      workspaceRoot: resp.session.workspaceRoot.isNotEmpty
-          ? resp.session.workspaceRoot
-          : resp.session.effectiveCwd,
-      timeline: timeline,
-      approvals: approvals,
-      serverPlans: serverPlans,
-      planToolEvents: List<PlanToolEvent>.unmodifiable(planToolEvents),
-      planSteps: resolvedPlanSteps,
-      contextWindow: contextWindow,
-      configOptions: configOptions,
+  /// 将 Protobuf [commonpb.SlashCommandInfo] 映射为领域 [SlashCommandCandidate]。
+  static SlashCommandCandidate mapSlashCommandInfo(
+    commonpb.SlashCommandInfo info,
+  ) {
+    final src = info.source.trim().toLowerCase() == 'plugin'
+        ? ComposerCandidateSource.plugin
+        : ComposerCandidateSource.engine;
+    return SlashCommandCandidate(
+      name: info.name,
+      description: info.description,
+      usage: info.usage,
+      available: info.available,
+      unavailableReason: info.unavailableReason,
+      source: src,
     );
+  }
+
+  static List<TimelineItem> _upsertProcessStepWithSubagentLink(
+    List<TimelineItem> current, {
+    required int seq,
+    required String groupId,
+    required String stepDescription,
+    required String linkedSubagentId,
+  }) {
+    final next = TimelineReducer.upsertProcessStep(
+      current,
+      seq: seq,
+      groupId: groupId,
+      stepDescription: stepDescription,
+    );
+    final subId = linkedSubagentId.trim();
+    if (subId.isEmpty) {
+      return next;
+    }
+    final idx = next.indexWhere(
+      (item) => item is ProcessTraceGroupItem && item.id == groupId,
+    );
+    if (idx < 0) {
+      return next;
+    }
+    final prev = next[idx] as ProcessTraceGroupItem;
+    if (prev.linkedSubagentIds.contains(subId)) {
+      return next;
+    }
+    final copy = List<TimelineItem>.from(next);
+    copy[idx] = ProcessTraceGroupItem(
+      seq: prev.seq,
+      id: prev.id,
+      summary: prev.summary,
+      steps: prev.steps,
+      checkpointLabel: prev.checkpointLabel,
+      checkpointHash: prev.checkpointHash,
+      diffAdditions: prev.diffAdditions,
+      diffDeletions: prev.diffDeletions,
+      linkedSubagentIds: List<String>.unmodifiable(<String>[
+        ...prev.linkedSubagentIds,
+        subId,
+      ]),
+    );
+    return List<TimelineItem>.unmodifiable(copy);
   }
 
   /// 将 Protobuf [sessionv1.PlanEntryStatus] 映射为领域五态枚举 [PlanStepStatus]。
@@ -859,18 +1368,47 @@ class GrpcSessionRepository {
 
   static int _nonNegativeInt(int value) => value < 0 ? 0 : value;
 
-  /// 将 Protobuf [sessionv1.PendingApproval] 映射为移动端审批领域模型。
+  /// 将 Protobuf [sessionv1.PendingApproval] 映射为移动端审批与阻塞式交互提问领域模型。
   ///
-  /// 依据 `design/0093`：当携带 `toolMeta` 时，优先依据 `nativeDomain` / `nativeAction`
-  /// 判定高危生物识别确认（`COMPUTER`、`WORKSPACE_MOUNT`、`AUTOMATION` 与
-  /// `SESSION_META(request_archive)` 强制高危并禁止「始终允许」），并生成自然中文摘要；
-  /// 对旧版无 `toolMeta` 审批或引擎内建工具平滑回退至工具名启发式判定。
+  /// 依据 `design/0093` 与 `design/0096`：
+  /// - 完整保留服务端 `interaction_kind`、`options`、`input_json`、子代理/子会话来源上下文与
+  ///   ACP `CreateElicitation` 元数据，并预解析结构化问卷与表单；
+  /// - 当携带 `toolMeta` 时，严格保持 `COMPUTER`、`WORKSPACE_MOUNT`、`AUTOMATION` 与
+  ///   `SESSION_META(request_archive)` 强制高危生物识别确认及禁「始终允许」红线，绝不因问答分类绕过。
   static PendingApproval mapPendingApproval(
     sessionv1.PendingApproval a, {
     String daemonId = '',
     required String deviceName,
     required String projectName,
   }) {
+    final opts = List<String>.unmodifiable(a.options);
+    final classifiedKind = AskQuestionCodec.classifyApprovalKind(
+      toolName: a.toolName,
+      interactionKind: a.interactionKind,
+      inputJson: a.inputJson,
+      options: opts,
+      elicitationId: a.elicitationId,
+      elicitationUrl: a.elicitationUrl,
+      reason: a.reason,
+    );
+    final questionPayload = classifiedKind == MobileApprovalKind.askUserQuestion
+        ? AskQuestionCodec.parseAskQuestionInput(
+            a.toolName,
+            a.inputJson,
+            fallbackQuestion: a.reason,
+            fallbackOptions: opts,
+          )
+        : null;
+    final elicitationForm = classifiedKind == MobileApprovalKind.elicitationForm
+        ? AskQuestionCodec.parseElicitationForm(
+            elicitationId: a.elicitationId,
+            fallbackTitle: a.reason,
+            rawInputJson: a.inputJson,
+          )
+        : null;
+    final originHarness = mapHarnessKindToAgentKind(a.originHarnessKind);
+    final syncIds = List<String>.unmodifiable(a.syncProjectIds);
+
     if (a.hasToolMeta()) {
       final meta = a.toolMeta;
       final mappedCard = NativeToolMapper.fromProto(
@@ -883,7 +1421,9 @@ class GrpcSessionRepository {
           meta,
         );
         final requiresBio =
-            strictHighRisk || NativeToolMapper.requiresBiometricForMeta(meta);
+            strictHighRisk ||
+            a.expandsParentScope ||
+            NativeToolMapper.requiresBiometricForMeta(meta);
         final copy = NativeToolMapper.formatApprovalCopy(a, meta: meta);
         return PendingApproval(
           approvalId: a.approvalId,
@@ -894,30 +1434,101 @@ class GrpcSessionRepository {
           title: copy.title,
           commandPreview: copy.preview,
           requiresBiometric: requiresBio,
-          disallowAllowAlways: strictHighRisk,
+          disallowAllowAlways: strictHighRisk || a.expandsParentScope,
           nativeDomain: mappedCard.domain,
+          turnId: a.turnId,
+          toolCallId: a.toolCallId,
+          toolName: a.toolName,
+          inputJson: a.inputJson,
+          reason: a.reason,
+          supportsRewrite: a.supportsRewrite,
+          createdUnixMs: a.createdUnixMs.toInt(),
+          originSessionId: a.originSessionId,
+          syncProjectIds: syncIds,
+          expandsParentScope: a.expandsParentScope,
+          interactionKind: a.interactionKind,
+          options: opts,
+          placeholder: a.placeholder,
+          prefill: a.prefill,
+          subagentId: a.subagentId,
+          subagentTitle: a.subagentTitle,
+          elicitationId: a.elicitationId,
+          elicitationUrl: a.elicitationUrl,
+          originHarnessKind: originHarness,
+          originModelId: a.originModelId,
+          originTitle: a.originTitle,
+          decisionContext: a.decisionContext,
+          kind: classifiedKind,
+          questionPayload: questionPayload,
+          elicitationForm: elicitationForm,
         );
       }
     }
 
     final lowerTool = a.toolName.toLowerCase();
     final isHighRisk =
-        lowerTool.contains('bash') ||
-        lowerTool.contains('shell') ||
-        lowerTool.contains('exec') ||
-        lowerTool.contains('terminal') ||
-        lowerTool.contains('write') ||
-        lowerTool.contains('delete') ||
-        lowerTool.contains('push');
+        a.expandsParentScope ||
+        (classifiedKind == MobileApprovalKind.permission &&
+            (lowerTool.contains('bash') ||
+                lowerTool.contains('shell') ||
+                lowerTool.contains('exec') ||
+                lowerTool.contains('terminal') ||
+                lowerTool.contains('write') ||
+                lowerTool.contains('delete') ||
+                lowerTool.contains('push')));
+    final defaultTitle = switch (classifiedKind) {
+      MobileApprovalKind.askUserQuestion =>
+        questionPayload?.questions.first.question ??
+            (a.reason.isNotEmpty ? a.reason : '待回答问题'),
+      MobileApprovalKind.elicitationForm =>
+        elicitationForm?.title ?? (a.reason.isNotEmpty ? a.reason : '请补充所需信息'),
+      MobileApprovalKind.elicitationUrl =>
+        a.reason.isNotEmpty ? a.reason : '请在浏览器完成外部授权',
+      MobileApprovalKind.select ||
+      MobileApprovalKind.input ||
+      MobileApprovalKind.editor ||
+      MobileApprovalKind.confirm =>
+        a.reason.isNotEmpty ? a.reason : '请确认下一步操作',
+      MobileApprovalKind.unsupported =>
+        a.reason.isNotEmpty ? a.reason : '收到当前版本暂不支持的交互请求',
+      MobileApprovalKind.permission =>
+        a.reason.isNotEmpty ? a.reason : '确认执行 ${a.toolName}',
+    };
     return PendingApproval(
       approvalId: a.approvalId,
       sessionId: a.sessionId,
       daemonId: daemonId,
       deviceName: deviceName,
       projectName: projectName.isNotEmpty ? projectName : '当前项目',
-      title: a.reason.isNotEmpty ? a.reason : '确认执行 ${a.toolName}',
+      title: defaultTitle,
       commandPreview: a.inputJson.isNotEmpty ? a.inputJson : a.toolName,
       requiresBiometric: isHighRisk,
+      disallowAllowAlways: a.expandsParentScope,
+      turnId: a.turnId,
+      toolCallId: a.toolCallId,
+      toolName: a.toolName,
+      inputJson: a.inputJson,
+      reason: a.reason,
+      supportsRewrite: a.supportsRewrite,
+      createdUnixMs: a.createdUnixMs.toInt(),
+      originSessionId: a.originSessionId,
+      syncProjectIds: syncIds,
+      expandsParentScope: a.expandsParentScope,
+      interactionKind: a.interactionKind,
+      options: opts,
+      placeholder: a.placeholder,
+      prefill: a.prefill,
+      subagentId: a.subagentId,
+      subagentTitle: a.subagentTitle,
+      elicitationId: a.elicitationId,
+      elicitationUrl: a.elicitationUrl,
+      originHarnessKind: originHarness,
+      originModelId: a.originModelId,
+      originTitle: a.originTitle,
+      decisionContext: a.decisionContext,
+      kind: classifiedKind,
+      questionPayload: questionPayload,
+      elicitationForm: elicitationForm,
     );
   }
 
@@ -1059,6 +1670,494 @@ class GrpcSessionRepository {
         mode: protoMode,
       ),
     );
+  }
+
+  /// 按 `beforeSeq` 向上分页拉取历史消息（注意响应字段为 `has_more` 与 `oldest_seq`）。
+  Future<({List<TimelineItem> items, bool hasMore, int oldestSeq})>
+  listSessionMessages({
+    required String sessionId,
+    required int beforeSeq,
+    int limit = 40,
+  }) async {
+    final resp = await _session.listSessionMessages(
+      sessionv1.ListSessionMessagesRequest(
+        sessionId: sessionId,
+        beforeSeq: Int64(beforeSeq),
+        limit: limit,
+      ),
+    );
+    final mapped = mapStoredMessages(
+      resp.messages,
+      fallbackSessionId: sessionId,
+    );
+    return (
+      items: TimelineReducer.merge(const <TimelineItem>[], mapped.items),
+      hasMore: resp.hasMore,
+      oldestSeq: resp.oldestSeq.toInt(),
+    );
+  }
+
+  /// 以服务端流式进度创建新会话（产出 `step` / `auth_required` / `ready` 三类帧）。
+  Stream<sessionv1.CreateSessionStreamFrame> createSessionStream(
+    sessionv1.CreateSessionRequest request,
+  ) {
+    return _session.createSessionStream(request);
+  }
+
+  /// 根据客户端稳定的 `client_cmd_id` 查询 Unary 指令真实落库与执行状态（弱网重连幂等对账）。
+  Future<sessionv1.GetSessionCommandResultResponse> getSessionCommandResult({
+    required String sessionId,
+    required String clientCmdId,
+  }) {
+    return _session.getSessionCommandResult(
+      sessionv1.GetSessionCommandResultRequest(
+        sessionId: sessionId,
+        clientCmdId: clientCmdId,
+      ),
+    );
+  }
+
+  /// 拉取指定会话完整检查点摘要、受影响文件统计与外部手改漂移标记。
+  Future<SessionCheckpointsSnapshot> inspectTurnCheckpoints({
+    required String sessionId,
+    bool includeFileList = true,
+  }) async {
+    final resp = await _session.listTurnCheckpoints(
+      sessionv1.ListTurnCheckpointsRequest(
+        sessionId: sessionId,
+        includeFileList: includeFileList,
+      ),
+    );
+    final items = resp.checkpoints
+        .map(
+          (cp) => TurnCheckpointItem(
+            turnId: cp.turnId,
+            turnSeq: cp.turnSeq.toInt(),
+            createdUnixMs: cp.createdUnixMs.toInt(),
+            canRollbackConversation: cp.canRollbackConversation,
+            canRollbackFiles: cp.canRollbackFiles,
+            cumulativeFilesChanged: cp.cumulativeFilesChanged,
+            cumulativeAdditions: cp.cumulativeAdditions,
+            cumulativeDeletions: cp.cumulativeDeletions,
+            files: cp.files
+                .map(
+                  (f) => CheckpointFileChangeItem(
+                    mountKey: f.mountKey,
+                    mountAlias: f.mountAlias,
+                    path: f.path,
+                    oldPath: f.oldPath,
+                    status: f.status,
+                    additions: f.additions,
+                    deletions: f.deletions,
+                    isBinary: f.isBinary,
+                  ),
+                )
+                .toList(growable: false),
+            skippedLargeFiles: List<String>.unmodifiable(cp.skippedLargeFiles),
+          ),
+        )
+        .toList(growable: false);
+    return SessionCheckpointsSnapshot(
+      checkpoints: List<TurnCheckpointItem>.unmodifiable(items),
+      hasExternalUncommittedDrift: resp.hasExternalUncommittedDrift,
+      externalDriftFiles: List<String>.unmodifiable(resp.externalDriftFiles),
+    );
+  }
+
+  /// 按具体 `(turnId, mountKey, relativePath)` 拉取检查点内单个文件的 Unified Diff。
+  Future<CheckpointFileDiffPreview> getTurnCheckpointDiff({
+    required String sessionId,
+    required String turnId,
+    required String mountKey,
+    required String relativePath,
+    int contextLines = 3,
+    int maxBytes = 131072,
+  }) async {
+    final resp = await _session.getTurnCheckpointDiff(
+      sessionv1.GetTurnCheckpointDiffRequest(
+        sessionId: sessionId,
+        turnId: turnId,
+        mountKey: mountKey,
+        relativePath: relativePath,
+        contextLines: contextLines,
+        maxBytes: maxBytes,
+      ),
+    );
+    return CheckpointFileDiffPreview(
+      turnId: turnId,
+      mountKey: mountKey,
+      relativePath: relativePath,
+      unifiedDiff: resp.unifiedDiff,
+      truncated: resp.truncated,
+      isBinary: resp.isBinary,
+    );
+  }
+
+  /// 执行指定目标回合或步数的三模态回退（可选在确认漂移风险后置 `force = true`）。
+  Future<sessionv1.RollbackSessionResponse> rollbackSessionDetailed({
+    required String sessionId,
+    String targetTurnId = '',
+    int steps = 1,
+    required RollbackMode mode,
+    bool force = false,
+  }) {
+    final protoMode = switch (mode) {
+      RollbackMode.chatAndFiles =>
+        sessionv1.RollbackMode.ROLLBACK_MODE_CONVERSATION_AND_FILES,
+      RollbackMode.chatOnly =>
+        sessionv1.RollbackMode.ROLLBACK_MODE_CONVERSATION_ONLY,
+      RollbackMode.filesOnly => sessionv1.RollbackMode.ROLLBACK_MODE_FILES_ONLY,
+    };
+    return _session.rollbackSession(
+      sessionv1.RollbackSessionRequest(
+        sessionId: sessionId,
+        targetTurnId: targetTurnId,
+        steps: targetTurnId.isNotEmpty ? 0 : steps,
+        mode: protoMode,
+        force: force,
+      ),
+    );
+  }
+
+  /// 恢复上一次回退的对话与工作区文件（`/redo`）。
+  Future<sessionv1.RedoSessionResponse> redoSession({
+    required String sessionId,
+    int steps = 1,
+  }) {
+    return _session.redoSession(
+      sessionv1.RedoSessionRequest(sessionId: sessionId, steps: steps),
+    );
+  }
+
+  /// 统一投递对话回合（完整承载多模态附件、`@` 引用路径、运行中投递意图与非阻塞问答 `REPLY`）。
+  Future<sessionv1.SendSessionCommandResponse> deliverTurn({
+    required String sessionId,
+    required String clientCmdId,
+    required String prompt,
+    MobileDeliveryIntent intent = MobileDeliveryIntent.auto,
+    List<String> mentions = const <String>[],
+    List<ComposerAttachmentDraft> attachments =
+        const <ComposerAttachmentDraft>[],
+    String modelProvider = '',
+    String modelId = '',
+    bool isDecisionReply = false,
+    String replyToQuestionId = '',
+    String? expectedTurnId,
+    int expectedSegmentId = 0,
+  }) async {
+    final protoAttachments = attachments
+        .map(
+          (a) => sessionv1.TurnAttachment(
+            name: a.name,
+            mimeType: a.mimeType,
+            kind: switch (a.kind) {
+              MobileAttachmentKind.image =>
+                sessionv1.AttachmentKind.ATTACHMENT_KIND_IMAGE,
+              MobileAttachmentKind.fileLink =>
+                sessionv1.AttachmentKind.ATTACHMENT_KIND_FILE_LINK,
+              MobileAttachmentKind.inlineFile =>
+                sessionv1.AttachmentKind.ATTACHMENT_KIND_INLINE_FILE,
+            },
+            data: a.bytes,
+            localPath: a.localPath,
+            sizeBytes: Int64(a.sizeBytes),
+            thumbnailData: a.thumbnailBytes ?? const <int>[],
+          ),
+        )
+        .toList(growable: false);
+
+    final content = sessionv1.SubmitTurnCommand(
+      prompt: prompt,
+      mentions: mentions,
+      modelProvider: modelProvider,
+      modelId: modelId,
+      attachments: protoAttachments,
+      isDecisionReply: isDecisionReply || intent == MobileDeliveryIntent.reply,
+    );
+    final protoIntent = switch (intent) {
+      MobileDeliveryIntent.auto =>
+        sessionv1.DeliveryIntent.DELIVERY_INTENT_AUTO,
+      MobileDeliveryIntent.enqueue =>
+        sessionv1.DeliveryIntent.DELIVERY_INTENT_ENQUEUE,
+      MobileDeliveryIntent.insert =>
+        sessionv1.DeliveryIntent.DELIVERY_INTENT_INSERT,
+      MobileDeliveryIntent.sendNow =>
+        sessionv1.DeliveryIntent.DELIVERY_INTENT_SEND_NOW,
+      MobileDeliveryIntent.reply =>
+        sessionv1.DeliveryIntent.DELIVERY_INTENT_REPLY,
+    };
+    final deliverCmd = sessionv1.DeliverTurnCommand(
+      content: content,
+      intent: protoIntent,
+      replyToQuestionId: replyToQuestionId,
+    );
+    if (expectedTurnId != null && expectedTurnId.isNotEmpty) {
+      deliverCmd.expectedTurnId = expectedTurnId;
+    }
+
+    try {
+      return await _session.sendSessionCommand(
+        sessionv1.SendSessionCommandRequest(
+          sessionId: sessionId,
+          clientCmdId: clientCmdId,
+          expectedSegmentId: Int64(expectedSegmentId),
+          deliverTurn: deliverCmd,
+        ),
+      );
+    } on grpc.GrpcError catch (err) {
+      if (err.code != grpc.StatusCode.unimplemented) {
+        rethrow;
+      }
+      if (intent == MobileDeliveryIntent.insert) {
+        return _session.sendSessionCommand(
+          sessionv1.SendSessionCommandRequest(
+            sessionId: sessionId,
+            clientCmdId: clientCmdId,
+            steer: sessionv1.SteerCommand(
+              text: prompt,
+              mentions: mentions,
+              attachments: protoAttachments,
+            ),
+          ),
+        );
+      }
+      if (intent == MobileDeliveryIntent.enqueue) {
+        return _session.sendSessionCommand(
+          sessionv1.SendSessionCommandRequest(
+            sessionId: sessionId,
+            clientCmdId: clientCmdId,
+            followUp: sessionv1.FollowUpCommand(
+              text: prompt,
+              mentions: mentions,
+              attachments: protoAttachments,
+              isDecisionReply: content.isDecisionReply,
+            ),
+          ),
+        );
+      }
+      return _session.sendSessionCommand(
+        sessionv1.SendSessionCommandRequest(
+          sessionId: sessionId,
+          clientCmdId: clientCmdId,
+          submitTurn: content,
+        ),
+      );
+    }
+  }
+
+  /// 发送带结构化答案编码（`updated_input_json` / `selected_value`）的审批裁决指令。
+  Future<sessionv1.SendSessionCommandResponse> resolveApprovalDetailed({
+    required String sessionId,
+    required String clientCmdId,
+    required String approvalId,
+    required bool allow,
+    bool allowAlways = false,
+    String updatedInputJson = '',
+    String selectedValue = '',
+    String reason = '',
+    int expectedSegmentId = 0,
+  }) {
+    final decision = !allow
+        ? commonv1.ApprovalDecisionKind.APPROVAL_DECISION_KIND_DENY
+        : (allowAlways
+              ? commonv1
+                    .ApprovalDecisionKind
+                    .APPROVAL_DECISION_KIND_ALLOW_ALWAYS
+              : commonv1.ApprovalDecisionKind.APPROVAL_DECISION_KIND_ALLOW);
+    return _session.sendSessionCommand(
+      sessionv1.SendSessionCommandRequest(
+        sessionId: sessionId,
+        clientCmdId: clientCmdId,
+        expectedSegmentId: Int64(expectedSegmentId),
+        resolveApproval: sessionv1.ResolveApprovalCommand(
+          approvalId: approvalId,
+          decision: decision,
+          updatedInputJson: updatedInputJson,
+          reason: reason,
+          selectedValue: selectedValue,
+        ),
+      ),
+    );
+  }
+
+  /// 管理双车道待发消息队列（携带 `expectedQueueRevision` CAS 乐观锁）。
+  Future<sessionv1.SendSessionCommandResponse> manageDelivery({
+    required String sessionId,
+    required String clientCmdId,
+    String acknowledgeDeliveryId = '',
+    String withdrawDeliveryId = '',
+    bool pauseQueue = false,
+    bool resumeQueue = false,
+    String promoteDeliveryId = '',
+    String dispatchNowDeliveryId = '',
+    String insertNowDeliveryId = '',
+    List<String> reorderDeliveryIds = const <String>[],
+    int? expectedQueueRevision,
+    int expectedSegmentId = 0,
+  }) {
+    final cmd = sessionv1.ManageDeliveryCommand(
+      acknowledgeDeliveryId: acknowledgeDeliveryId,
+      withdrawDeliveryId: withdrawDeliveryId,
+      pauseQueue: pauseQueue,
+      resumeQueue: resumeQueue,
+      promoteDeliveryId: promoteDeliveryId,
+      dispatchNowDeliveryId: dispatchNowDeliveryId,
+      insertNowDeliveryId: insertNowDeliveryId,
+      reorderDeliveryIds: reorderDeliveryIds,
+    );
+    if (expectedQueueRevision != null && expectedQueueRevision > 0) {
+      cmd.expectedQueueRevision = Int64(expectedQueueRevision);
+    }
+    return _session.sendSessionCommand(
+      sessionv1.SendSessionCommandRequest(
+        sessionId: sessionId,
+        clientCmdId: clientCmdId,
+        expectedSegmentId: Int64(expectedSegmentId),
+        manageDelivery: cmd,
+      ),
+    );
+  }
+
+  /// 一键清空当前会话全部待发队列（响应可携带 `restored_attachments`）。
+  Future<sessionv1.SendSessionCommandResponse> clearQueue({
+    required String sessionId,
+    required String clientCmdId,
+    int expectedSegmentId = 0,
+  }) {
+    return _session.sendSessionCommand(
+      sessionv1.SendSessionCommandRequest(
+        sessionId: sessionId,
+        clientCmdId: clientCmdId,
+        expectedSegmentId: Int64(expectedSegmentId),
+        clearQueue: sessionv1.ClearQueueCommand(),
+      ),
+    );
+  }
+
+  /// 发送斜杠指令（完整保留 `name`、`args` 与原始 `raw_input`）。
+  Future<sessionv1.SendSessionCommandResponse> sendSlashCommand({
+    required String sessionId,
+    required String clientCmdId,
+    required String name,
+    List<String> args = const <String>[],
+    required String rawInput,
+    int expectedSegmentId = 0,
+  }) {
+    return _session.sendSessionCommand(
+      sessionv1.SendSessionCommandRequest(
+        sessionId: sessionId,
+        clientCmdId: clientCmdId,
+        expectedSegmentId: Int64(expectedSegmentId),
+        slashCommand: sessionv1.SlashCommand(
+          name: name,
+          args: args,
+          rawInput: rawInput,
+        ),
+      ),
+    );
+  }
+
+  /// 请求停止指定的外部运行中子代理。
+  Future<sessionv1.SendSessionCommandResponse> cancelSubagent({
+    required String sessionId,
+    required String clientCmdId,
+    required String subagentId,
+    int expectedSegmentId = 0,
+  }) {
+    return _session.sendSessionCommand(
+      sessionv1.SendSessionCommandRequest(
+        sessionId: sessionId,
+        clientCmdId: clientCmdId,
+        expectedSegmentId: Int64(expectedSegmentId),
+        cancelSubagent: sessionv1.CancelSubagentCommand(subagentId: subagentId),
+      ),
+    );
+  }
+
+  /// 临时人工接管 AI 托管的派生 `SubSession`（显式指定是否中断正在运行的回合）。
+  Future<sessionv1.SendSessionCommandResponse> takeoverSession({
+    required String sessionId,
+    required String clientCmdId,
+    bool interruptActiveTurn = false,
+    String reason = '',
+    int expectedSegmentId = 0,
+  }) {
+    return _session.sendSessionCommand(
+      sessionv1.SendSessionCommandRequest(
+        sessionId: sessionId,
+        clientCmdId: clientCmdId,
+        expectedSegmentId: Int64(expectedSegmentId),
+        takeoverSession: sessionv1.TakeoverSessionCommand(
+          interruptActiveTurn: interruptActiveTurn,
+          reason: reason,
+        ),
+      ),
+    );
+  }
+
+  /// 将人工临时接管的 `SubSession` 控制权交还父会话 AI 继续托管。
+  Future<sessionv1.SendSessionCommandResponse> releaseSessionControl({
+    required String sessionId,
+    required String clientCmdId,
+    bool interruptIfRunning = false,
+    String handbackNote = '',
+    int expectedSegmentId = 0,
+  }) {
+    return _session.sendSessionCommand(
+      sessionv1.SendSessionCommandRequest(
+        sessionId: sessionId,
+        clientCmdId: clientCmdId,
+        expectedSegmentId: Int64(expectedSegmentId),
+        releaseSessionControl: sessionv1.ReleaseSessionControlCommand(
+          interruptIfRunning: interruptIfRunning,
+          handbackNote: handbackNote,
+        ),
+      ),
+    );
+  }
+
+  /// 将 Protobuf [sessionv1.CommandOperationState] 映射为领域枚举。
+  static MobileCommandOpState mapCommandOpState(
+    sessionv1.CommandOperationState state,
+  ) {
+    return switch (state) {
+      sessionv1.CommandOperationState.COMMAND_OPERATION_STATE_PENDING =>
+        MobileCommandOpState.pending,
+      sessionv1.CommandOperationState.COMMAND_OPERATION_STATE_RUNNING =>
+        MobileCommandOpState.running,
+      sessionv1.CommandOperationState.COMMAND_OPERATION_STATE_COMPLETED =>
+        MobileCommandOpState.completed,
+      sessionv1.CommandOperationState.COMMAND_OPERATION_STATE_FAILED =>
+        MobileCommandOpState.failed,
+      sessionv1.CommandOperationState.COMMAND_OPERATION_STATE_REJECTED =>
+        MobileCommandOpState.rejected,
+      sessionv1.CommandOperationState.COMMAND_OPERATION_STATE_UNKNOWN =>
+        MobileCommandOpState.unknown,
+      sessionv1.CommandOperationState.COMMAND_OPERATION_STATE_UNSPECIFIED ||
+      _ => MobileCommandOpState.unspecified,
+    };
+  }
+
+  /// 将 Protobuf [sessionv1.DeliveryDisposition] 映射为领域枚举。
+  static MobileDeliveryDisposition mapDeliveryDisposition(
+    sessionv1.DeliveryDisposition disp,
+  ) {
+    return switch (disp) {
+      sessionv1.DeliveryDisposition.DELIVERY_DISPOSITION_STARTED =>
+        MobileDeliveryDisposition.started,
+      sessionv1.DeliveryDisposition.DELIVERY_DISPOSITION_QUEUED =>
+        MobileDeliveryDisposition.queued,
+      sessionv1.DeliveryDisposition.DELIVERY_DISPOSITION_STEERING =>
+        MobileDeliveryDisposition.steering,
+      sessionv1.DeliveryDisposition.DELIVERY_DISPOSITION_WAITING_BOUNDARY =>
+        MobileDeliveryDisposition.waitingBoundary,
+      sessionv1.DeliveryDisposition.DELIVERY_DISPOSITION_INTERRUPTING =>
+        MobileDeliveryDisposition.interrupting,
+      sessionv1.DeliveryDisposition.DELIVERY_DISPOSITION_WAITING_APPROVAL =>
+        MobileDeliveryDisposition.waitingApproval,
+      sessionv1.DeliveryDisposition.DELIVERY_DISPOSITION_UNSPECIFIED ||
+      _ => MobileDeliveryDisposition.unspecified,
+    };
   }
 
   // ==============================
@@ -1412,6 +2511,78 @@ class GrpcWorkspaceRepository {
         workspaceRoot: workspaceRoot,
         relativePath: relativePath,
         maxBytes: 64 * 1024,
+      ),
+    );
+  }
+
+  /// 输入框 `@` 模糊搜索指定 `workspaceRoot` 下的文件与目录候选（旧版 `UNIMPLEMENTED` 返回空列表）。
+  Future<List<ComposerFileMention>> completeMention({
+    required String workspaceRoot,
+    required String query,
+    int limit = 20,
+  }) async {
+    if (workspaceRoot.trim().isEmpty) {
+      return const <ComposerFileMention>[];
+    }
+    try {
+      final resp = await _ws.completeMention(
+        wsv1.CompleteMentionRequest(
+          workspaceRoot: workspaceRoot,
+          query: query,
+          limit: limit,
+        ),
+      );
+      return resp.candidates
+          .map(
+            (c) => ComposerFileMention(
+              path: c.path,
+              label: c.label.isNotEmpty ? c.label : c.path,
+              kind: c.kind.isNotEmpty ? c.kind : 'file',
+              score: c.score,
+            ),
+          )
+          .toList(growable: false);
+    } on grpc.GrpcError catch (e) {
+      if (e.code == grpc.StatusCode.unimplemented) {
+        return const <ComposerFileMention>[];
+      }
+      rethrow;
+    }
+  }
+
+  /// 拉取指定 `sessionId` 当前引擎支持的斜杠命令清单（保留 `available` 与不可用原因）。
+  Future<List<SlashCommandCandidate>> listCommands({
+    required String sessionId,
+  }) async {
+    if (sessionId.trim().isEmpty) {
+      return const <SlashCommandCandidate>[];
+    }
+    try {
+      final resp = await _ws.listCommands(
+        wsv1.ListCommandsRequest(sessionId: sessionId),
+      );
+      return resp.commands
+          .map(GrpcSessionRepository.mapSlashCommandInfo)
+          .toList(growable: false);
+    } on grpc.GrpcError catch (e) {
+      if (e.code == grpc.StatusCode.unimplemented) {
+        return const <SlashCommandCandidate>[];
+      }
+      rethrow;
+    }
+  }
+
+  /// 按需读取宿主机绝对路径的外部文件或历史消息暂存原图（供 `MediaLightboxViewer` 查看高清图）。
+  Future<wsv1.ReadExternalFileResponse> readExternalFile({
+    required String path,
+    int maxBytes = AttachmentQuotaValidator.maxInlineImageBytes,
+    bool allowBinaryImage = true,
+  }) {
+    return _ws.readExternalFile(
+      wsv1.ReadExternalFileRequest(
+        path: path,
+        maxBytes: maxBytes,
+        allowBinaryImage: allowBinaryImage,
       ),
     );
   }

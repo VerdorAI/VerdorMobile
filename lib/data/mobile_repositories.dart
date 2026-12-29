@@ -7,6 +7,7 @@ library;
 
 import 'package:verdor_mobile/domain/approval/approval_models.dart';
 import 'package:verdor_mobile/domain/sdui/sdui_models.dart';
+import 'package:verdor_mobile/domain/session/subagent_models.dart';
 import 'package:verdor_mobile/domain/timeline/timeline_models.dart';
 import 'package:verdor_mobile/domain/workspace/mobile_domain_models.dart';
 import 'package:verdor_mobile/transport/transport_contracts.dart';
@@ -33,6 +34,13 @@ class SessionSummary {
     this.archivedUnixMs = 0,
     this.agentKind = 'bamboo',
     this.modelId = '',
+    this.projectId = '',
+    this.undoCount = 0,
+    this.redoCount = 0,
+    this.controlMode = MobileSessionControlMode.userStandard,
+    this.parentSessionId = '',
+    this.spawnPurpose = '',
+    this.activeSegmentId = 0,
   });
 
   /// 会话唯一标识。
@@ -89,6 +97,27 @@ class SessionSummary {
   /// 当前会话绑定的模型标识。
   final String modelId;
 
+  /// 关联虚拟项目标识（供插件写操作审批等项目级查询关联）。
+  final String projectId;
+
+  /// 当前可执行的对话/文件回退步数。
+  final int undoCount;
+
+  /// 当前可恢复回退（`/redo`）的步数。
+  final int redoCount;
+
+  /// 当前会话控制权归属模式（`design/0044`）。
+  final MobileSessionControlMode controlMode;
+
+  /// 若为派生 `SubSession`，记录其父会话标识。
+  final String parentSessionId;
+
+  /// 若为派生 `SubSession`，记录其派生任务目的。
+  final String spawnPurpose;
+
+  /// 当前活跃跨渠道运行段序号（供 `SendSessionCommandRequest.expected_segment_id` CAS 校验）。
+  final int activeSegmentId;
+
   /// 是否处于归档态。
   bool get isArchived => archivedUnixMs > 0;
 
@@ -129,6 +158,13 @@ class SessionSummary {
     int? archivedUnixMs,
     String? agentKind,
     String? modelId,
+    String? projectId,
+    int? undoCount,
+    int? redoCount,
+    MobileSessionControlMode? controlMode,
+    String? parentSessionId,
+    String? spawnPurpose,
+    int? activeSegmentId,
   }) {
     return SessionSummary(
       sessionId: sessionId,
@@ -149,6 +185,13 @@ class SessionSummary {
       archivedUnixMs: archivedUnixMs ?? this.archivedUnixMs,
       agentKind: agentKind ?? this.agentKind,
       modelId: modelId ?? this.modelId,
+      projectId: projectId ?? this.projectId,
+      undoCount: undoCount ?? this.undoCount,
+      redoCount: redoCount ?? this.redoCount,
+      controlMode: controlMode ?? this.controlMode,
+      parentSessionId: parentSessionId ?? this.parentSessionId,
+      spawnPurpose: spawnPurpose ?? this.spawnPurpose,
+      activeSegmentId: activeSegmentId ?? this.activeSegmentId,
     );
   }
 }

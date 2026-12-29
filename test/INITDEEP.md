@@ -13,7 +13,14 @@ test/
 ├── unit/                                         # 纯 Dart 毫秒级单测（dart test test/unit/，零 Flutter 引擎依赖）
 │   ├── domain/
 │   │   ├── core_domain_test.dart                 # 时间线去重排序、审批 First-Decision-Wins、恢复策略、指纹工具
-│   │   └── redesign_domain_test.dart             # 计划归约（8 工具名/M06 清空）、魔术链白名单、四态书脊、ReviewedFileKey、多机缓存
+│   │   ├── redesign_domain_test.dart             # 计划归约（8 工具名/M06 清空）、魔术链白名单、四态书脊、ReviewedFileKey、多机缓存
+│   │   ├── context_composition_test.dart         # 上下文窗口六大分类构成与二级明细映射验证（design/0095）
+│   │   ├── native_tool_mapper_test.dart          # 原生内置工具微卡映射与高危生物识别门禁判定（design/0093）
+│   │   ├── notice_liveness_policy_test.dart      # 节点级通知保活软/硬超时与 60s 有界重连预算窗（design/0094）
+│   │   ├── plugin_window_models_test.dart        # 插件独立窗口蓝图、图集规格与 $host 活动态派生（design/0091）
+│   │   ├── session_plan_reducer_test.dart        # 服务端一等 SessionPlanSnapshot 高水位归约验证（design/0075）
+│   │   ├── wave1_elicitation_and_queue_test.dart # Wave 1：6 类 Harness 问答编码、防钓鱼 URL、附件配额与双车道队列/幂等对账（design/0096）
+│   │   └── wave1_subagent_and_checkpoint_test.dart # Wave 1：子代理快照+实时对称隔离、SubSession 控制模式、插件审批与多挂载检查点（design/0096）
 │   └── transport/
 │       ├── noise_yamux_poc_test.dart             # Noise NK 握手与 Yamux v0 双向流控互通验证
 │       ├── e2ee_handshake_race_test.dart         # msg2 后早到密文帧暂存防 Nonce 失步竞态验证
@@ -23,7 +30,9 @@ test/
 │   ├── direct_tls_bearer_auth_test.dart          # 自签 TLS 证书钉扎、篡改阻断与 vpair_->vdir_ Bearer 鉴权换票
 │   ├── grpc_core_repos_test.dart                 # Node/Session/Notice/Workspace 真实 gRPC 仓储端到端验证
 │   ├── grpc_e2ee_tunnel_test.dart                # WSS + Noise NK + Yamux + HTTP/2 gRPC 完整零知识隧道贯通
+│   ├── grpc_plugin_repository_test.dart          # PluginService 分片静态资产 SHA-256 落盘与视图拉取验证
 │   ├── grpc_usage_and_skills_test.dart           # UsageService（含 unimplemented 降级）、技能列表与项目库巡检
+│   ├── grpc_wave1_session_and_approval_test.dart # Wave 1：CreateSessionStream、分页、检查点单文件 Diff、Redo、ReadExternalFile、插件审批及 2.5MiB E2EE 附件往返
 │   └── session_snapshot_and_usage_regression_test.dart # 会话快照项目名清洗、计划/上下文提取与用量回归
 └── widget/                                       # Flutter 组件与端到端交互测试（flutter test test/widget/）
     ├── test_hub_daemon_harness.dart              # 进程内真实 VerdorHub(HTTP+WSS) + VerdorDaemon(Noise+Yamux+gRPC) 测试脚手架与 waitUntilFound
@@ -32,11 +41,22 @@ test/
     ├── tri_pane_fullscreen_workspace_test.dart   # 右翼 100% 全屏铺满工作区、无圆角/边框/遮罩与文件跳转 Diff
     ├── tri_pane_math_and_theme_test.dart         # TriPaneLayoutMath 纯数学边界与主题解析验证
     ├── conversation_rim_and_terminal_test.dart   # DockedRimTray 顶沿融合托盘与 xterm/core 持久终端渲染
+    ├── context_composition_renderer_test.dart    # 上下文构成详情面板四态组件验证
+    ├── docked_rim_tray_plan_test.dart            # 五态权威计划清单折叠摘要与前置依赖展示验证
     ├── dual_palette_switching_and_renderers_test.dart # 琴漆朱批 × 月下竹影双配色四态切换与各渲染器语义染色
+    ├── native_tool_card_renderer_test.dart       # 原生内置工具微卡四态渲染与点击交互验证
+    ├── notice_liveness_watchdog_test.dart        # 通知保活软/硬看门狗与前台恢复单飞探活验证
+    ├── plugin_windows_controller_test.dart       # 插件悬浮胶囊与独立窗口控制器交互验证
     ├── preferences_hydration_and_popover_theme_test.dart # 冷启偏好水合防覆盖竞态与浮层实时换肤
     ├── mobile_state_races_and_biometric_test.dart# 切机/切会话竞态、生物识别门控与审批撤卡
     ├── bug_0184_mobile_reconnect_and_rtt_test.dart # 断链自动换票重连、真实 RTT 刷新与假在线消除
-    └── usage_chart_renderer_test.dart            # VerdorTrendChartRenderer 面积/柱图、边界数值与触摸选择
+    ├── sdui_sprite_sheet_renderer_test.dart      # 声明式 2D 图集动画帧沉降与减动效验证
+    ├── session_waiting_async_quiet_test.dart     # 前景 WAITING_ASYNC 静默收束与用户发消息恢复运行态验证
+    ├── usage_chart_renderer_test.dart            # VerdorTrendChartRenderer 面积/柱图、边界数值与触摸选择
+    ├── wave1_elicitation_and_plugin_approval_test.dart # Wave 1：四态双轨问答、防钓鱼外链解锁门禁与插件 previewDiff 审批
+    ├── wave1_delivery_queue_and_multimodal_test.dart   # Wave 1：媒体采集/拦截、Lightbox 懒加载、@// 浮层、双车道队列与撤回回填
+    ├── wave1_pagination_redo_and_subagent_test.dart    # Wave 1：CustomScrollView(center:) 0.0px 零跳动分页、检查点 Diff 回退重做与子代理/SubSession 接管
+    └── wave1_controller_races_regression_test.dart     # Wave 1：Carbon 审计回归（Notice->Session 审批骨架富化升级、重连 inFlightCommands 幂等保护与 AI_MANAGED 门控/中断交还）
 ```
 
 ## 导航指南

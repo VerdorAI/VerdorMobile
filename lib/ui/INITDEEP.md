@@ -13,7 +13,7 @@ lib/ui/
 ├── theme/
 │   └── paper_ink_tokens.dart       # VerdorThemeTokens（兼容别名 PaperInkTokens）、MobileRadii、VerdorThemeScope
 ├── icons/
-│   └── verdor_icons.dart           # VerdorBrandBadge（5 枚多色 SVG）、VerdorWordmark、VerdorIcon（35 枚 1.75px 线性图标）
+│   └── verdor_icons.dart           # VerdorBrandBadge（5 枚多色 SVG）、VerdorWordmark、VerdorIcon（45 枚 1.75px 线性图标）
 ├── overlays/
 │   ├── headless_popover.dart       # HeadlessPopoverShell、HeadlessMenuAction、showHeadlessPopover、showAdaptiveContextMenu
 │   ├── appearance_pickers.dart     # MobileThemePickerGrid、MobilePalettePickerGrid、MobileAppearanceQuickPanel、showAppearanceQuickPopover

@@ -8,6 +8,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:verdor_mobile/core/errors/verdor_error.dart';
 import 'package:verdor_mobile/platform/platform_ports.dart';
 
 /// 支持显式注销原生 `MethodChannel` 回调与内部广播流的可释放端口契约。
@@ -35,6 +36,9 @@ abstract final class VerdorPlatformChannels {
 
   /// 外部浏览器拉起与深度链接回调通道名。
   static const String system = 'dev.verdor.mobile/system';
+
+  /// 三端零权限媒体与文档采集通道名（`design/0096`）。
+  static const String mediaPicker = 'dev.verdor.mobile/media_picker';
 }
 
 // ==============================
@@ -318,5 +322,114 @@ class MethodChannelSystemLinkPort
     if (!_deepLinkController.isClosed) {
       await _deepLinkController.close();
     }
+  }
+}
+
+/// 基于 [MethodChannel] 的三端原生媒体与文档采集端口（`design/0096`、`spec/0019`）。
+///
+/// 对接 iOS `PHPickerViewController` / `UIImagePickerController` / `UIDocumentPickerViewController`、
+/// Android Photo Picker / `ACTION_IMAGE_CAPTURE` / `ACTION_OPEN_DOCUMENT` 与
+/// HarmonyOS NEXT `PhotoViewPicker` / `cameraPicker` / `DocumentViewPicker`。
+/// 原生层返回结构化错误码时统一转换为遵循 `spec/0007` 的自然中文 [VerdorError]。
+class MethodChannelMediaPickerPort implements MediaPickerPort {
+  /// 构造原生媒体采集通道端口。
+  const MethodChannelMediaPickerPort();
+
+  static const MethodChannel _channel = MethodChannel(
+    VerdorPlatformChannels.mediaPicker,
+  );
+
+  @override
+  Future<List<PickedMediaPayload>> pickMedia({
+    required MobileMediaSource source,
+    int maxItems = 6,
+    int maxBytesPerItem = 10 * 1024 * 1024,
+  }) async {
+    try {
+      final rawList = await _channel.invokeMethod<List<Object?>>(
+        'pickMedia',
+        <String, Object>{
+          'source': source.name,
+          'maxItems': maxItems.clamp(1, 16),
+          'maxBytesPerItem': maxBytesPerItem,
+        },
+      );
+      if (rawList == null || rawList.isEmpty) {
+        return const <PickedMediaPayload>[];
+      }
+      final parsed = <PickedMediaPayload>[];
+      for (final entry in rawList) {
+        if (entry is! Map<Object?, Object?>) {
+          continue;
+        }
+        final bytes = _asUint8List(entry['bytes']);
+        if (bytes == null || bytes.isEmpty) {
+          continue;
+        }
+        if (bytes.length > maxBytesPerItem) {
+          throw const VerdorError(
+            kind: VerdorErrorKind.unknown,
+            userMessage: '所选文件体积超出单次发送上限，请挑选更小的文件。',
+          );
+        }
+        final rawName = (entry['fileName'] as String?)?.trim() ?? '';
+        final rawMime = (entry['mimeType'] as String?)?.trim() ?? '';
+        parsed.add(
+          PickedMediaPayload(
+            fileName: rawName.isNotEmpty ? rawName : 'attachment.bin',
+            mimeType: rawMime.isNotEmpty ? rawMime : 'application/octet-stream',
+            bytes: bytes,
+            thumbnailBytes: _asUint8List(entry['thumbnailBytes']),
+            width: (entry['width'] as num?)?.toInt(),
+            height: (entry['height'] as num?)?.toInt(),
+          ),
+        );
+      }
+      return List<PickedMediaPayload>.unmodifiable(parsed);
+    } on MissingPluginException {
+      return const <PickedMediaPayload>[];
+    } on PlatformException catch (err) {
+      throw VerdorError(
+        kind: VerdorErrorKind.unknown,
+        userMessage: _mapNativePickerError(err),
+        detail: '${err.code}: ${err.message ?? ''}',
+      );
+    }
+  }
+
+  static Uint8List? _asUint8List(Object? value) {
+    if (value is Uint8List) {
+      return value;
+    }
+    if (value is List<int>) {
+      return Uint8List.fromList(value);
+    }
+    return null;
+  }
+
+  static String _mapNativePickerError(PlatformException err) {
+    final cleanMsg = err.message?.trim() ?? '';
+    return switch (err.code) {
+      'camera_unavailable' =>
+        cleanMsg.isNotEmpty ? cleanMsg : '当前设备没有可用相机，请改从相册或文件中选择。',
+      'camera_permission_denied' =>
+        cleanMsg.isNotEmpty ? cleanMsg : '尚未获得相机权限，请在系统设置中开启相机访问后重试。',
+      'file_too_large' =>
+        cleanMsg.isNotEmpty
+            ? cleanMsg
+            : '所选文件超出发送大小上限（图片不超过 10 MB，文档不超过 4 MB）。',
+      'archive_disallowed' =>
+        cleanMsg.isNotEmpty ? cleanMsg : '暂不支持直接发送压缩包或磁盘镜像附件，请选择具体的文档或图片文件。',
+      'picker_busy' =>
+        cleanMsg.isNotEmpty ? cleanMsg : '正在选择附件，请先完成当前操作。',
+      'directory_disallowed' =>
+        cleanMsg.isNotEmpty ? cleanMsg : '暂不支持直接选择文件夹，请选择具体文件。',
+      'empty_file' =>
+        cleanMsg.isNotEmpty ? cleanMsg : '所选文件内容为空，无法添加为附件。',
+      'picker_failed' =>
+        cleanMsg.isNotEmpty ? cleanMsg : '读取所选媒体或文档失败，请重试。',
+      _ =>
+        cleanMsg.isNotEmpty ? cleanMsg : '读取所选媒体或文档失败，请重试。',
+    };
   }
 }

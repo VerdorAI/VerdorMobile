@@ -1,11 +1,15 @@
-/// 进机沉浸对话中屏视图、顶沿融合托盘与素笺输入舱（纯 `package:flutter/widgets.dart`）。
+/// 进机沉浸对话中屏视图、零像素跳动双向上下分页、顶沿融合托盘与独立输入舱接线（纯 `package:flutter/widgets.dart`）。
 ///
-/// 依据 `design/0018`、`design/0043`、`design/0052`、`design/0075`、`design/0083`、`design/0093` 与 `spec/0007`：
-/// - 顶栏提供侧栏开关（含待确认琥珀微点）、会话标题操作菜单与右侧 Diff 增删徽标入口；
-/// - 正文区承载右对齐素纸用户消息（长按或点击回退唤起三模态回退器）、语义时间线左轨、
-///   内置工具纯原生微卡（`NativeToolCardRenderer`）与无气泡流式 Markdown（点击文件引用芯片直跳全屏工作区 Diff）；
-/// - 底部停靠无缝融合式 [DockedRimTray]（待审批卡 / 计划步骤）、同引擎实时配置胶囊、
-///   发送/中断按钮及底沿项目与上下文占用环（无真实总容量时绝不捏造分母）。
+/// 依据 `design/0018`、`design/0038`、`design/0043`、`design/0044`、`design/0052`、
+/// `design/0075`、`design/0083`、`design/0093`、`design/0096` 与 `spec/0007`：
+/// - 顶栏提供侧栏开关（含总待处理琥珀微点）、会话标题操作菜单（支持两阶段检查点回退与恢复上次回退）、
+///   右侧 Diff 增删徽标入口，以及顶栏下方的 [SubSessionControlBanner] 与活跃子代理快览条；
+/// - 正文区采用 `CustomScrollView(center:)` 双方向 Sliver 架构：顶侧反向 Sliver 承载 `olderTimeline`
+///   向上分页历史，实现绝对 `0.0 px` 零跳动续页；中心正向 Sliver 承载右对齐多模态用户消息
+///   （点按图片唤起按需加载高清原图的 [MediaLightboxViewer]）、折叠过程轨与关联子代理胶囊、
+///   内置工具原生微卡（[NativeToolCardRenderer]）及无气泡流式 Markdown；
+/// - 底部停靠融合式 [DockedRimTray]（全量接入双轨交互提问与插件写操作审批）、独立 [ChatComposerBar]
+///   及底沿工作区与上下文构成环（[ContextCompositionDetailsRenderer]）。
 library;
 
 import 'dart:async';
@@ -13,21 +17,27 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:verdor_mobile/core/gen/verdor/core/v1/common.pb.dart'
-    as commonpb;
 import 'package:verdor_mobile/data/mobile_repositories.dart';
 import 'package:verdor_mobile/domain/approval/approval_models.dart';
+import 'package:verdor_mobile/domain/sdui/sdui_models.dart';
+import 'package:verdor_mobile/domain/session/subagent_models.dart';
 import 'package:verdor_mobile/domain/timeline/plan_extractor.dart';
 import 'package:verdor_mobile/domain/timeline/timeline_models.dart';
+import 'package:verdor_mobile/features/chat/chat_composer_bar.dart';
+import 'package:verdor_mobile/features/chat/subsession_control_banner.dart';
+import 'package:verdor_mobile/features/state/subagent_inspector_state.dart';
 import 'package:verdor_mobile/features/workspace_state.dart';
 import 'package:verdor_mobile/ui/icons/verdor_icons.dart';
 import 'package:verdor_mobile/ui/overlays/headless_popover.dart';
+import 'package:verdor_mobile/ui/renderers/composer_attachment_strip.dart';
 import 'package:verdor_mobile/ui/renderers/context_composition_renderer.dart';
 import 'package:verdor_mobile/ui/renderers/docked_rim_tray.dart';
 import 'package:verdor_mobile/ui/renderers/markdown_renderer.dart';
+import 'package:verdor_mobile/ui/renderers/media_lightbox_viewer.dart';
 import 'package:verdor_mobile/ui/renderers/native_tool_card_renderer.dart';
 import 'package:verdor_mobile/ui/renderers/process_trace_renderer.dart';
 import 'package:verdor_mobile/ui/renderers/rollback_selector_renderer.dart';
+import 'package:verdor_mobile/ui/renderers/subagent_inspector_renderer.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
 /// 进机沉浸对话舞台与顶沿融合托盘。
@@ -70,21 +80,25 @@ class ConversationStageView extends ConsumerStatefulWidget {
 }
 
 // ==============================
-// 私有对话舞台状态、消息项与上下文环绘制器
+// 私有对话舞台状态、零跳动分页列表、子代理抽屉与上下文环绘制器
 // ==============================
 
-enum _SessionMenuAction { newChat, togglePin, rollback, openWorkspace }
-
-enum _ChatPlusAction { openWorkspace, rollback }
+enum _SessionMenuAction { newChat, togglePin, rollback, redo, openWorkspace }
 
 class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
-  final TextEditingController _promptCtrl = TextEditingController();
-  final FocusNode _promptFocusNode = FocusNode();
+  static const Key _centerAnchorKey = ValueKey<String>(
+    'chat_timeline_center_anchor',
+  );
+
   final ScrollController _scrollCtrl = ScrollController();
+  bool _isSubagentSheetShowing = false;
+  String _anchoredSessionId = '';
+  bool _anchoringPostFrameScheduled = false;
 
   @override
   void initState() {
     super.initState();
+    _scrollCtrl.addListener(_handleScrollPagination);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && widget.sessionId.isNotEmpty) {
         unawaited(
@@ -99,27 +113,45 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
   @override
   void didUpdateWidget(covariant ConversationStageView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.sessionId != widget.sessionId &&
-        widget.sessionId.isNotEmpty) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          unawaited(
-            ref
-                .read(mobileWorkspaceProvider.notifier)
-                .markSessionRead(widget.sessionId),
-          );
-          _scrollToBottom(jump: true);
-        }
-      });
+    if (oldWidget.sessionId != widget.sessionId) {
+      _anchoredSessionId = '';
+      _anchoringPostFrameScheduled = false;
+      if (widget.sessionId.isNotEmpty) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) {
+            unawaited(
+              ref
+                  .read(mobileWorkspaceProvider.notifier)
+                  .markSessionRead(widget.sessionId),
+            );
+          }
+        });
+      }
     }
   }
 
   @override
   void dispose() {
-    _promptCtrl.dispose();
-    _promptFocusNode.dispose();
+    _scrollCtrl.removeListener(_handleScrollPagination);
     _scrollCtrl.dispose();
     super.dispose();
+  }
+
+  void _handleScrollPagination() {
+    if (!_scrollCtrl.hasClients ||
+        !mounted ||
+        _anchoredSessionId != widget.sessionId) {
+      return;
+    }
+    final pos = _scrollCtrl.position;
+    if (pos.pixels <= pos.minScrollExtent + 120) {
+      final state = ref.read(mobileWorkspaceProvider);
+      if (state.hasMoreHistory && !state.isLoadingOlderMessages) {
+        unawaited(
+          ref.read(mobileWorkspaceProvider.notifier).loadOlderMessages(),
+        );
+      }
+    }
   }
 
   void _scrollToBottom({bool jump = false}) {
@@ -140,20 +172,9 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
     }
   }
 
-  Future<void> _handleSend() async {
-    final text = _promptCtrl.text.trim();
-    if (text.isEmpty) {
-      return;
-    }
-    _promptCtrl.clear();
-    await ref.read(mobileWorkspaceProvider.notifier).sendUserMessage(text);
-    if (mounted) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
-    }
-  }
-
   Future<void> _openSessionTitleMenu(
     PaperInkTokens t,
+    MobileWorkspaceState state,
     SessionSummary? session,
     MobileWorkspaceNotifier notifier,
   ) async {
@@ -177,10 +198,17 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
         ),
         const HeadlessMenuAction<_SessionMenuAction>(
           value: _SessionMenuAction.rollback,
-          label: '三模态回退',
-          subtitle: '按需恢复对话记录或代码文件至上一检查点',
+          label: '回退检查点',
+          subtitle: '按回合与文件差异恢复对话记录或代码改动',
           icon: VerdorIconKind.rollback,
         ),
+        if (state.redoCount > 0)
+          HeadlessMenuAction<_SessionMenuAction>(
+            value: _SessionMenuAction.redo,
+            label: '恢复上次回退',
+            subtitle: '还原刚才回退的对话与代码（可恢复 ${state.redoCount} 步）',
+            icon: VerdorIconKind.redo,
+          ),
         const HeadlessMenuAction<_SessionMenuAction>(
           value: _SessionMenuAction.openWorkspace,
           label: '查看工作区',
@@ -199,42 +227,10 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
         await notifier.toggleSessionPinned(widget.sessionId);
       case _SessionMenuAction.rollback:
         await _openRollbackPopover(t, notifier);
+      case _SessionMenuAction.redo:
+        await notifier.redoLastRollback();
       case _SessionMenuAction.openWorkspace:
         widget.onOpenWorkspace();
-    }
-  }
-
-  Future<void> _openPlusMenu(
-    PaperInkTokens t,
-    MobileWorkspaceNotifier notifier,
-  ) async {
-    final selected = await showAdaptiveContextMenu<_ChatPlusAction>(
-      context: context,
-      tokens: t,
-      headerLabel: '快捷操作',
-      actions: const <HeadlessMenuAction<_ChatPlusAction>>[
-        HeadlessMenuAction<_ChatPlusAction>(
-          value: _ChatPlusAction.openWorkspace,
-          label: '工作区',
-          subtitle: '查看代码改动、浏览文件与交互终端',
-          icon: VerdorIconKind.panelRight,
-        ),
-        HeadlessMenuAction<_ChatPlusAction>(
-          value: _ChatPlusAction.rollback,
-          label: '三模态回退',
-          subtitle: '选择回退对话、恢复文件或两者同步回退',
-          icon: VerdorIconKind.rollback,
-        ),
-      ],
-    );
-    if (!mounted || selected == null) {
-      return;
-    }
-    switch (selected) {
-      case _ChatPlusAction.openWorkspace:
-        widget.onOpenWorkspace();
-      case _ChatPlusAction.rollback:
-        await _openRollbackPopover(t, notifier);
     }
   }
 
@@ -242,46 +238,156 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
     PaperInkTokens t,
     MobileWorkspaceNotifier notifier,
   ) async {
+    unawaited(notifier.inspectActiveCheckpoints());
     await showHeadlessPopover<void>(
       context: context,
       tokens: t,
-      builder: (ctx) => RollbackSelectorRenderer(
-        tokens: t,
-        onConfirm: (mode) {
-          Navigator.of(ctx).pop();
-          unawaited(notifier.rollbackSession(mode));
+      themedBuilder: (ctx, liveTokens) => Consumer(
+        builder: (_, modalRef, _) {
+          final liveWs = modalRef.watch(mobileWorkspaceProvider);
+          return RollbackSelectorRenderer(
+            tokens: liveTokens,
+            checkpointsSnapshot: liveWs.checkpointsSnapshot,
+            isLoadingCheckpoints: liveWs.isLoadingCheckpoints,
+            diffPreviews: liveWs.checkpointDiffPreviews,
+            redoCount: liveWs.redoCount,
+            onLoadFileDiff: (turnId, mountKey, relativePath) =>
+                notifier.loadCheckpointFileDiff(
+                  turnId: turnId,
+                  mountKey: mountKey,
+                  relativePath: relativePath,
+                ),
+            onConfirm: (mode) {
+              Navigator.of(ctx).pop();
+              unawaited(notifier.rollbackSession(mode));
+            },
+            onConfirmCheckpoint:
+                ({
+                  required String targetTurnId,
+                  required RollbackMode mode,
+                  required bool force,
+                }) {
+                  Navigator.of(ctx).pop();
+                  unawaited(
+                    notifier.rollbackToCheckpoint(
+                      targetTurnId: targetTurnId,
+                      mode: mode,
+                      force: force,
+                    ),
+                  );
+                },
+            onRedo: () {
+              Navigator.of(ctx).pop();
+              unawaited(notifier.redoLastRollback());
+            },
+          );
         },
       ),
     );
   }
 
-  Future<void> _openConfigOptionMenu(
+  Future<void> _presentSubagentSheet(
     PaperInkTokens t,
-    commonpb.SessionConfigOption option,
+    String subagentId,
+  ) async {
+    if (_isSubagentSheetShowing || !mounted) {
+      return;
+    }
+    _isSubagentSheetShowing = true;
+    try {
+      await showHeadlessPopover<void>(
+        context: context,
+        tokens: t,
+        themedBuilder: (dialogCtx, liveTokens) => Consumer(
+          builder: (_, modalRef, _) {
+            final subState = modalRef.watch(subagentInspectorProvider);
+            final thread =
+                subState.threadsBySession[widget.sessionId]?[subagentId] ??
+                subState.inspectedThread ??
+                SubagentThreadSnapshot(subagentId: subagentId);
+            return SubagentInspectorRenderer(
+              tokens: liveTokens,
+              thread: thread,
+              isCancelling: subState.isCancellingSubagent,
+              onCancelSubagent: (id) => unawaited(
+                modalRef
+                    .read(subagentInspectorProvider.notifier)
+                    .cancelSubagent(id),
+              ),
+              onClose: () {
+                modalRef
+                    .read(subagentInspectorProvider.notifier)
+                    .closeSubagentInspector();
+                Navigator.of(dialogCtx).maybePop();
+              },
+            );
+          },
+        ),
+      );
+    } finally {
+      _isSubagentSheetShowing = false;
+      if (mounted) {
+        ref.read(subagentInspectorProvider.notifier).closeSubagentInspector();
+      }
+    }
+  }
+
+  Future<void> _openTimelineAttachmentLightbox(
+    PaperInkTokens t,
+    List<TimelineAttachmentDescriptor> attachments,
+    int tappedIndex,
     MobileWorkspaceNotifier notifier,
   ) async {
-    if (option.choices.isEmpty) {
+    if (tappedIndex < 0 || tappedIndex >= attachments.length) {
       return;
     }
-    final picked = await showAdaptiveContextMenu<String>(
+    final tapped = attachments[tappedIndex];
+    if (!tapped.isImage) {
+      return;
+    }
+    final images = attachments.where((a) => a.isImage).toList(growable: false);
+    var initialIdx = 0;
+    var imageCursor = 0;
+    for (var i = 0; i < attachments.length; i++) {
+      if (attachments[i].isImage) {
+        if (i == tappedIndex) {
+          initialIdx = imageCursor;
+          break;
+        }
+        imageCursor++;
+      }
+    }
+    final entries = images
+        .map(
+          (a) => LightboxMediaEntry(
+            name: a.name,
+            mimeType: a.mimeType,
+            thumbnailBytes: a.thumbnailBytes,
+            localPath: a.localPath,
+            sizeBytes: a.sizeBytes,
+          ),
+        )
+        .toList(growable: false);
+
+    await showGeneralDialog<void>(
       context: context,
-      tokens: t,
-      headerLabel: option.name.isNotEmpty ? option.name : option.id,
-      actions: option.choices
-          .map(
-            (c) => HeadlessMenuAction<String>(
-              value: c.value,
-              label: c.label.isNotEmpty ? c.label : c.value,
-              subtitle: c.description.isNotEmpty ? c.description : null,
-              selected: c.value == option.currentValue,
-            ),
-          )
-          .toList(growable: false),
+      barrierDismissible: true,
+      barrierLabel: '关闭图片预览',
+      barrierColor: const Color(0x00000000),
+      transitionDuration: const Duration(milliseconds: 180),
+      pageBuilder: (dialogCtx, _, _) {
+        final liveTokens = VerdorThemeScope.maybeOf(dialogCtx, fallback: t);
+        return SizedBox.expand(
+          child: MediaLightboxViewer(
+            tokens: liveTokens,
+            entries: entries,
+            initialIndex: initialIdx,
+            loadHighResBytes: notifier.loadExternalImageBytes,
+            onClose: () => Navigator.of(dialogCtx).maybePop(),
+          ),
+        );
+      },
     );
-    if (!mounted || picked == null || picked == option.currentValue) {
-      return;
-    }
-    await notifier.setSessionConfigOption(optionId: option.id, value: picked);
   }
 
   Future<void> _openArtifactCardPopover(
@@ -474,22 +580,48 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
     return state.activeSession;
   }
 
-  PendingApproval? _resolveRimApproval(MobileWorkspaceState state) {
+  List<PendingApproval> _resolveSessionApprovals(MobileWorkspaceState state) {
+    final activeSid = widget.sessionId.isNotEmpty
+        ? widget.sessionId
+        : state.activeSessionId;
+    if (activeSid.isEmpty) {
+      return const <PendingApproval>[];
+    }
+    final matchingPending = <PendingApproval>[];
     PendingApproval? sessionDecided;
-    PendingApproval? fallbackPending;
+
     for (final a in state.approvals) {
-      final matchesSession = a.sessionId == widget.sessionId;
-      if (matchesSession && a.state == ApprovalDecisionState.pending) {
-        return a;
+      final isDelegatedChild =
+          state.sessions.any(
+            (s) => s.sessionId == a.sessionId && s.parentSessionId == activeSid,
+          ) ||
+          (a.originSessionId.isNotEmpty &&
+              state.sessions.any(
+                (s) =>
+                    s.sessionId == a.originSessionId &&
+                    s.parentSessionId == activeSid,
+              ));
+      final matchesSession =
+          a.sessionId == activeSid ||
+          (a.originSessionId.isNotEmpty && a.originSessionId == activeSid) ||
+          isDelegatedChild;
+      if (!matchesSession) {
+        continue;
       }
-      if (matchesSession && sessionDecided == null) {
-        sessionDecided = a;
-      }
-      if (a.state == ApprovalDecisionState.pending && fallbackPending == null) {
-        fallbackPending = a;
+      if (a.state == ApprovalDecisionState.pending) {
+        matchingPending.add(a);
+      } else {
+        sessionDecided ??= a;
       }
     }
-    return sessionDecided ?? fallbackPending;
+
+    if (matchingPending.isNotEmpty) {
+      return matchingPending;
+    }
+    if (sessionDecided != null) {
+      return <PendingApproval>[sessionDecided];
+    }
+    return const <PendingApproval>[];
   }
 
   @override
@@ -497,47 +629,101 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
     final t = widget.tokens;
     final state = ref.watch(mobileWorkspaceProvider);
     final notifier = ref.read(mobileWorkspaceProvider.notifier);
+    final subagentState = ref.watch(subagentInspectorProvider);
     final session = _resolveSession(state);
-    final rimApproval = _resolveRimApproval(state);
+    final rimApprovals = _resolveSessionApprovals(state);
+    final primaryRimApproval = rimApprovals.firstOrNull;
+    final activeSubagents = subagentState.activeSessionSubagents;
+    final sessionThreads =
+        subagentState.threadsBySession[widget.sessionId] ??
+        const <String, SubagentThreadSnapshot>{};
 
-    ref.listen<int>(mobileWorkspaceProvider.select((s) => s.timeline.length), (
-      prev,
-      next,
-    ) {
-      if (prev != null && next > prev && _scrollCtrl.hasClients) {
-        final pos = _scrollCtrl.position;
-        if (pos.maxScrollExtent - pos.pixels < 180) {
-          WidgetsBinding.instance.addPostFrameCallback(
-            (_) => _scrollToBottom(),
-          );
+    if (widget.sessionId.isNotEmpty &&
+        state.activeSessionId == widget.sessionId &&
+        state.timeline.isNotEmpty &&
+        _anchoredSessionId != widget.sessionId &&
+        !_anchoringPostFrameScheduled) {
+      _anchoringPostFrameScheduled = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _anchoringPostFrameScheduled = false;
+        if (!mounted ||
+            widget.sessionId.isEmpty ||
+            _anchoredSessionId == widget.sessionId ||
+            !_scrollCtrl.hasClients) {
+          return;
         }
-      }
-    });
+        final latest = ref.read(mobileWorkspaceProvider);
+        if (latest.activeSessionId == widget.sessionId &&
+            latest.timeline.isNotEmpty) {
+          _scrollToBottom(jump: true);
+          _anchoredSessionId = widget.sessionId;
+        }
+      });
+    }
+
+    ref.listen<(int, int, int)>(
+      mobileWorkspaceProvider.select((s) {
+        final last = s.timeline.lastOrNull;
+        final tailMarkdownLen = last is AssistantMarkdownItem
+            ? last.markdown.length
+            : 0;
+        return (s.timeline.length, last?.seq ?? 0, tailMarkdownLen);
+      }),
+      (prev, next) {
+        if (prev == null || _anchoredSessionId != widget.sessionId) {
+          return;
+        }
+        final grew =
+            next.$1 > prev.$1 ||
+            next.$2 > prev.$2 ||
+            (next.$1 == prev.$1 && next.$3 > prev.$3);
+        if (grew && _scrollCtrl.hasClients) {
+          final pos = _scrollCtrl.position;
+          if (pos.maxScrollExtent - pos.pixels <= 120) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) {
+                _scrollToBottom();
+              }
+            });
+          }
+        }
+      },
+    );
+
+    ref.listen<String?>(
+      subagentInspectorProvider.select((s) => s.inspectedSubagentId),
+      (prev, next) {
+        if (next != null && next.isNotEmpty && !_isSubagentSheetShowing) {
+          unawaited(_presentSubagentSheet(t, next));
+        }
+      },
+    );
 
     final topPad = MediaQuery.paddingOf(context).top;
     final safeBottom = MediaQuery.paddingOf(context).bottom;
     final viewInsetsBottom = MediaQuery.viewInsetsOf(context).bottom;
     final bottomPad = math.max(safeBottom, viewInsetsBottom) + 8;
+    final isTimelineCompletelyEmpty =
+        state.timeline.isEmpty &&
+        state.olderTimeline.isEmpty &&
+        !state.activeTurnRunning;
 
     return ColoredBox(
       color: t.background,
       child: Column(
         children: <Widget>[
           _buildTopBar(t, state, session, notifier, topPad),
+          SubSessionControlBanner(tokens: t),
+          if (activeSubagents.isNotEmpty)
+            _buildActiveSubagentsStrip(t, activeSubagents),
           if (state.lastRecoveryBanner != null)
             _buildRecoveryBanner(t, state.lastRecoveryBanner!, notifier),
           if (state.connectionError != null)
             _buildErrorBanner(t, state.connectionError!, notifier),
           Expanded(
-            child: state.timeline.isEmpty
+            child: isTimelineCompletelyEmpty
                 ? _buildEmptyTimeline(t, session)
-                : ListView.builder(
-                    controller: _scrollCtrl,
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
-                    itemCount: state.timeline.length,
-                    itemBuilder: (_, index) =>
-                        _buildTimelineEntry(t, state.timeline[index], notifier),
-                  ),
+                : _buildAnchoredScrollView(t, state, notifier, sessionThreads),
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(10, 0, 10, bottomPad),
@@ -546,7 +732,10 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
               children: <Widget>[
                 DockedRimTray(
                   tokens: t,
-                  pendingApproval: rimApproval,
+                  pendingApproval: primaryRimApproval,
+                  pendingApprovals: rimApprovals,
+                  pendingTurnQuestion: state.pendingTurnQuestion,
+                  pendingPluginApprovals: state.activeSessionPluginApprovals,
                   activePlan: state.activePlan,
                   planSteps: state.planSteps,
                   onDecideApproval:
@@ -559,13 +748,285 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
                           ),
                         );
                       },
+                  onResolveStructuredApproval: (id, resolution) {
+                    unawaited(
+                      notifier.submitStructuredApproval(id, resolution),
+                    );
+                  },
+                  onOpenExternalUrl: notifier.openElicitationExternalUrl,
+                  onReplyTurnQuestion: (question, submission) {
+                    unawaited(
+                      notifier.submitTurnQuestionReply(
+                        question: question,
+                        submission: submission,
+                      ),
+                    );
+                  },
+                  onDecidePluginApproval:
+                      (id, {required bool approve, String reason = ''}) {
+                        unawaited(
+                          notifier.decidePluginApproval(
+                            id,
+                            approve: approve,
+                            reason: reason,
+                          ),
+                        );
+                      },
                 ),
-                _buildComposer(t, state, session, notifier),
+                ChatComposerBar(
+                  tokens: t,
+                  sessionId: widget.sessionId,
+                  onOpenWorkspace: widget.onOpenWorkspace,
+                  onOpenRollback: () =>
+                      unawaited(_openRollbackPopover(t, notifier)),
+                  onSubmittedScrollToBottom: _scrollToBottom,
+                ),
                 _buildBottomMetaStrip(t, state, session),
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildAnchoredScrollView(
+    PaperInkTokens t,
+    MobileWorkspaceState state,
+    MobileWorkspaceNotifier notifier,
+    Map<String, SubagentThreadSnapshot> sessionThreads,
+  ) {
+    final older = state.olderTimeline;
+    final showOlderHeader =
+        state.hasMoreHistory ||
+        state.isLoadingOlderMessages ||
+        older.isNotEmpty;
+    final upwardCount = older.length + (showOlderHeader ? 1 : 0);
+    final mainCount = state.timeline.length + (state.activeTurnRunning ? 1 : 0);
+
+    return NotificationListener<ScrollNotification>(
+      onNotification: (notification) {
+        if (_anchoredSessionId == widget.sessionId &&
+            (notification is ScrollUpdateNotification ||
+                notification is OverscrollNotification)) {
+          final metrics = notification.metrics;
+          if (metrics.pixels <= metrics.minScrollExtent + 120 &&
+              state.hasMoreHistory &&
+              !state.isLoadingOlderMessages) {
+            unawaited(notifier.loadOlderMessages());
+          }
+        }
+        return false;
+      },
+      child: CustomScrollView(
+        key: const ValueKey<String>('chat_timeline_scroll_view'),
+        controller: _scrollCtrl,
+        center: _centerAnchorKey,
+        slivers: <Widget>[
+          if (upwardCount > 0)
+            SliverList(
+              delegate: SliverChildBuilderDelegate((_, index) {
+                if (index == older.length) {
+                  return _buildOlderHistoryHeader(t, state, notifier);
+                }
+                final reversedIdx = older.length - 1 - index;
+                final item = older[reversedIdx];
+                return Padding(
+                  key: item.id.isNotEmpty
+                      ? ValueKey<String>('older_tl_${item.id}')
+                      : null,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: _buildTimelineEntry(t, item, notifier, sessionThreads),
+                );
+              }, childCount: upwardCount),
+            ),
+          SliverList(
+            key: _centerAnchorKey,
+            delegate: SliverChildBuilderDelegate((_, index) {
+              final isFirstMain = index == 0 && upwardCount == 0;
+              if (index >= state.timeline.length) {
+                return Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    16,
+                    isFirstMain ? 16 : 2,
+                    16,
+                    20,
+                  ),
+                  child: _buildRunningPulseIndicator(t),
+                );
+              }
+              final isLastMain =
+                  index == state.timeline.length - 1 &&
+                  !state.activeTurnRunning;
+              final item = state.timeline[index];
+              return Padding(
+                key: item.id.isNotEmpty
+                    ? ValueKey<String>('main_tl_${item.id}')
+                    : null,
+                padding: EdgeInsets.fromLTRB(
+                  16,
+                  isFirstMain ? 16 : 0,
+                  16,
+                  isLastMain ? 20 : 0,
+                ),
+                child: _buildTimelineEntry(t, item, notifier, sessionThreads),
+              );
+            }, childCount: mainCount),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildOlderHistoryHeader(
+    PaperInkTokens t,
+    MobileWorkspaceState state,
+    MobileWorkspaceNotifier notifier,
+  ) {
+    final String label;
+    if (state.isLoadingOlderMessages) {
+      label = '正在加载更早对话记录…';
+    } else if (state.hasMoreHistory) {
+      label = '点击或继续上滑加载更早记录';
+    } else {
+      label = '已到对话起点';
+    }
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+      child: Center(
+        child: GestureDetector(
+          key: const ValueKey<String>('chat_load_older_indicator'),
+          behavior: HitTestBehavior.opaque,
+          onTap: state.hasMoreHistory && !state.isLoadingOlderMessages
+              ? () => unawaited(notifier.loadOlderMessages())
+              : null,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+            decoration: BoxDecoration(
+              color: t.sidebar,
+              borderRadius: BorderRadius.circular(MobileRadii.pill),
+              border: Border.all(color: t.borderSubtle),
+            ),
+            child: Text(
+              label,
+              style: TextStyle(fontSize: 11.5, color: t.mutedForeground),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRunningPulseIndicator(PaperInkTokens t) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Container(
+          width: 7,
+          height: 7,
+          decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 8),
+        Text(
+          '幽篁正在思考与执行…',
+          style: TextStyle(
+            fontSize: 12.5,
+            fontWeight: FontWeight.w500,
+            color: t.mutedForeground,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildActiveSubagentsStrip(
+    PaperInkTokens t,
+    List<SubagentThreadSnapshot> subagents,
+  ) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+      decoration: BoxDecoration(
+        color: t.sidebar,
+        border: Border(bottom: BorderSide(color: t.borderSubtle)),
+      ),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: <Widget>[
+            for (final thread in subagents)
+              Padding(
+                padding: const EdgeInsets.only(right: 7),
+                child: _buildSubagentCapsule(
+                  t,
+                  subagentId: thread.subagentId,
+                  title: thread.displayTitle,
+                  statusLabel: thread.statusLabel,
+                  isRunning: thread.isRunning,
+                  keyPrefix: 'subagent_pill',
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSubagentCapsule(
+    PaperInkTokens t, {
+    required String subagentId,
+    required String title,
+    required String statusLabel,
+    required bool isRunning,
+    required String keyPrefix,
+  }) {
+    return GestureDetector(
+      key: ValueKey<String>('${keyPrefix}_$subagentId'),
+      behavior: HitTestBehavior.opaque,
+      onTap: () => ref
+          .read(subagentInspectorProvider.notifier)
+          .openSubagentInspector(subagentId),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+        decoration: BoxDecoration(
+          color: isRunning ? t.emphasisSoft : t.card,
+          borderRadius: BorderRadius.circular(MobileRadii.pill),
+          border: Border.all(
+            color: isRunning ? t.emphasis.withValues(alpha: 0.35) : t.border,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            VerdorIcon(
+              VerdorIconKind.bot,
+              size: 13,
+              color: isRunning ? t.emphasis : t.mutedForeground,
+            ),
+            const SizedBox(width: 5),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 140),
+              child: Text(
+                title,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
+                  color: isRunning ? t.emphasis : t.foreground,
+                ),
+              ),
+            ),
+            const SizedBox(width: 5),
+            Text(
+              statusLabel,
+              style: TextStyle(
+                fontSize: 10.5,
+                color: isRunning ? t.emphasis : t.mutedForeground,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -577,7 +1038,7 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
     MobileWorkspaceNotifier notifier,
     double topPad,
   ) {
-    final hasPending = state.pendingApprovalCount > 0;
+    final hasPending = state.totalPendingDecisionCount > 0;
     var totalAdd = 0;
     var totalDel = 0;
     for (final f in state.changedFiles) {
@@ -638,7 +1099,7 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
             child: Center(
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => _openSessionTitleMenu(t, session, notifier),
+                onTap: () => _openSessionTitleMenu(t, state, session, notifier),
                 child: Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 11,
@@ -856,20 +1317,38 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
     PaperInkTokens t,
     TimelineItem item,
     MobileWorkspaceNotifier notifier,
+    Map<String, SubagentThreadSnapshot> sessionThreads,
   ) {
     return switch (item) {
       UserMessageItem() => _buildUserMessage(t, item, notifier),
       ProcessTraceGroupItem() => Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: ProcessTraceRenderer(
-          tokens: t,
-          summary: item.summary,
-          steps: item.steps,
-          diffAdditions: item.diffAdditions,
-          diffDeletions: item.diffDeletions,
-          checkpointLabel: item.checkpointLabel,
-          checkpointHash: item.checkpointHash,
-          onTapCheckpoint: widget.onOpenWorkspace,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            ProcessTraceRenderer(
+              tokens: t,
+              summary: item.summary,
+              steps: item.steps,
+              diffAdditions: item.diffAdditions,
+              diffDeletions: item.diffDeletions,
+              checkpointLabel: item.checkpointLabel,
+              checkpointHash: item.checkpointHash,
+              onTapCheckpoint: widget.onOpenWorkspace,
+            ),
+            if (item.linkedSubagentIds.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: <Widget>[
+                    for (final subId in item.linkedSubagentIds)
+                      _buildLinkedSubagentChip(t, subId, sessionThreads[subId]),
+                  ],
+                ),
+              ),
+          ],
         ),
       ),
       NativeToolCardItem() => Padding(
@@ -915,7 +1394,44 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
           ],
         ),
       ),
+      SlashOutputTimelineItem() => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            color: t.surface,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: item.isError ? t.destructive : t.borderSubtle,
+            ),
+          ),
+          child: Text(
+            '/${item.command}\n${item.output}'.trim(),
+            style: TextStyle(
+              fontSize: 12.5,
+              height: 1.45,
+              color: item.isError ? t.destructive : t.mutedForeground,
+            ),
+          ),
+        ),
+      ),
     };
+  }
+
+  Widget _buildLinkedSubagentChip(
+    PaperInkTokens t,
+    String subagentId,
+    SubagentThreadSnapshot? snapshot,
+  ) {
+    return _buildSubagentCapsule(
+      t,
+      subagentId: subagentId,
+      title: snapshot?.displayTitle ?? '子代理协作',
+      statusLabel: snapshot?.statusLabel ?? '查看轨迹',
+      isRunning: snapshot?.isRunning ?? false,
+      keyPrefix: 'trace_subagent',
+    );
   }
 
   Widget _buildUserMessage(
@@ -923,37 +1439,59 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
     UserMessageItem item,
     MobileWorkspaceNotifier notifier,
   ) {
+    final maxBubbleWidth = MediaQuery.sizeOf(context).width * 0.82;
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: <Widget>[
-          GestureDetector(
-            onLongPress: () => _openRollbackPopover(t, notifier),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: MediaQuery.sizeOf(context).width * 0.82,
+          if (item.attachments.isNotEmpty)
+            Padding(
+              padding: EdgeInsets.only(
+                bottom: item.text.trim().isNotEmpty ? 6 : 0,
               ),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 10,
-                ),
-                decoration: BoxDecoration(
-                  color: t.secondary,
-                  borderRadius: BorderRadius.circular(MobileRadii.card),
-                ),
-                child: Text(
-                  item.text,
-                  style: TextStyle(
-                    fontSize: 14.5,
-                    height: 1.55,
-                    color: t.foreground,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: maxBubbleWidth),
+                child: TimelineAttachmentStrip(
+                  tokens: t,
+                  attachments: item.attachments,
+                  onTapAttachment: (idx) => unawaited(
+                    _openTimelineAttachmentLightbox(
+                      t,
+                      item.attachments,
+                      idx,
+                      notifier,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
+          if (item.text.trim().isNotEmpty || item.attachments.isEmpty)
+            GestureDetector(
+              onLongPress: () => _openRollbackPopover(t, notifier),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: maxBubbleWidth),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: t.secondary,
+                    borderRadius: BorderRadius.circular(MobileRadii.card),
+                  ),
+                  child: Text(
+                    item.text,
+                    style: TextStyle(
+                      fontSize: 14.5,
+                      height: 1.55,
+                      color: t.foreground,
+                    ),
+                  ),
+                ),
+              ),
+            ),
           const SizedBox(height: 4),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -996,243 +1534,6 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
             ],
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildComposer(
-    PaperInkTokens t,
-    MobileWorkspaceState state,
-    SessionSummary? session,
-    MobileWorkspaceNotifier notifier,
-  ) {
-    final configurableOptions = state.configOptions
-        .where((opt) => opt.choices.isNotEmpty)
-        .toList(growable: false);
-
-    return Container(
-      padding: const EdgeInsets.fromLTRB(14, 11, 10, 9),
-      decoration: BoxDecoration(
-        color: t.card,
-        borderRadius: BorderRadius.circular(MobileRadii.float),
-        border: Border.all(color: t.border),
-        boxShadow: t.composerShadow,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => _promptFocusNode.requestFocus(),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 34, maxHeight: 112),
-              child: Stack(
-                alignment: Alignment.topLeft,
-                children: <Widget>[
-                  ValueListenableBuilder<TextEditingValue>(
-                    valueListenable: _promptCtrl,
-                    builder: (_, value, _) {
-                      if (value.text.isNotEmpty) {
-                        return const SizedBox.shrink();
-                      }
-                      return Padding(
-                        padding: const EdgeInsets.only(top: 1),
-                        child: Text(
-                          '继续交代任务，或补充说明...',
-                          style: TextStyle(
-                            fontSize: 14.5,
-                            height: 1.5,
-                            color: t.mutedForeground.withValues(alpha: 0.72),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                  EditableText(
-                    controller: _promptCtrl,
-                    focusNode: _promptFocusNode,
-                    maxLines: 5,
-                    minLines: 1,
-                    keyboardType: TextInputType.multiline,
-                    style: TextStyle(
-                      fontSize: 14.5,
-                      height: 1.5,
-                      color: t.foreground,
-                    ),
-                    cursorColor: t.primary,
-                    backgroundCursorColor: t.border,
-                    selectionColor: t.emphasisSoft,
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 9),
-          Row(
-            children: <Widget>[
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => _openPlusMenu(t, notifier),
-                child: Container(
-                  width: 30,
-                  height: 30,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: t.secondary,
-                    borderRadius: BorderRadius.circular(MobileRadii.pill),
-                  ),
-                  child: VerdorIcon(
-                    VerdorIconKind.plus,
-                    size: 15,
-                    color: t.foreground,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 6),
-              Expanded(
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: <Widget>[
-                      for (final opt in configurableOptions)
-                        Padding(
-                          padding: const EdgeInsets.only(right: 6),
-                          child: _buildConfigOptionPill(t, opt, notifier),
-                        ),
-                      if (configurableOptions.isEmpty &&
-                          session != null &&
-                          session.modelId.isNotEmpty)
-                        Container(
-                          height: 28,
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: t.secondary,
-                            borderRadius: BorderRadius.circular(
-                              MobileRadii.pill,
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              VerdorBrandBadge(
-                                kind: session.agentKind,
-                                size: 13,
-                              ),
-                              const SizedBox(width: 5),
-                              Text(
-                                session.modelId,
-                                style: TextStyle(
-                                  fontSize: 11.5,
-                                  color: t.mutedForeground,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              if (state.activeTurnRunning)
-                GestureDetector(
-                  key: const ValueKey<String>('chat_stop_button'),
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => unawaited(notifier.interruptActiveTurn()),
-                  child: Container(
-                    width: 34,
-                    height: 34,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: t.destructiveSoft,
-                      shape: BoxShape.circle,
-                    ),
-                    child: VerdorIcon(
-                      VerdorIconKind.stop,
-                      size: 15,
-                      color: t.destructive,
-                    ),
-                  ),
-                )
-              else
-                ValueListenableBuilder<TextEditingValue>(
-                  valueListenable: _promptCtrl,
-                  builder: (_, value, _) {
-                    final canSend =
-                        value.text.trim().isNotEmpty && !state.isSendingPrompt;
-                    return GestureDetector(
-                      key: const ValueKey<String>('chat_send_button'),
-                      behavior: HitTestBehavior.opaque,
-                      onTap: canSend ? _handleSend : null,
-                      child: Container(
-                        width: 34,
-                        height: 34,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: canSend ? t.primary : t.secondary,
-                          shape: BoxShape.circle,
-                        ),
-                        child: VerdorIcon(
-                          VerdorIconKind.arrowUp,
-                          size: 16,
-                          color: canSend
-                              ? t.primaryForeground
-                              : t.mutedForeground,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildConfigOptionPill(
-    PaperInkTokens t,
-    commonpb.SessionConfigOption option,
-    MobileWorkspaceNotifier notifier,
-  ) {
-    final activeChoice = option.choices
-        .where((c) => c.value == option.currentValue)
-        .firstOrNull;
-    final label = activeChoice != null && activeChoice.label.isNotEmpty
-        ? activeChoice.label
-        : (option.currentValue.isNotEmpty ? option.currentValue : option.name);
-
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () => _openConfigOptionMenu(t, option, notifier),
-      child: Container(
-        height: 30,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: t.secondary,
-          borderRadius: BorderRadius.circular(MobileRadii.pill),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-                color: t.foreground,
-              ),
-            ),
-            const SizedBox(width: 3),
-            VerdorIcon(
-              VerdorIconKind.chevronDown,
-              size: 12,
-              color: t.mutedForeground,
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -1334,9 +1635,9 @@ class _ContextRingPainter extends CustomPainter {
     required this.arcColor,
   });
 
-  final double ratio; // 上下文窗口占用比例（0.0~1.0）。
-  final Color trackColor; // 圆环底槽轨道颜色。
-  final Color arcColor; // 圆环前景进度弧颜色。
+  final double ratio;
+  final Color trackColor;
+  final Color arcColor;
 
   @override
   void paint(Canvas canvas, Size size) {

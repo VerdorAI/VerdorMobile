@@ -20,19 +20,19 @@ VerdorMobile/
 ├── Makefile                    # pub-get / check-boundaries / analyze / test / gen-proto / build-ios / build-apk / build-hap
 ├── pubspec.yaml                # 零 material_ui；仅锁定 cupertino_ui、flutter_riverpod、go_router、grpc、cryptography、flutter_svg、xterm(core)、fl_chart 等
 ├── analysis_options.yaml       # strict-casts / strict-inference / strict-raw-types 与单引号等 linter 规则
-├── proto/                      # verdor.core.v1 (全量 15 份) 与 verdor.hub.v1 (1 份) 契约副本
+├── proto/                      # verdor.core.v1 (全量 16 份) 与 verdor.hub.v1 (1 份) 共 17 份公开契约副本
 ├── assets/icons/               # 5 枚官方多色矢量徽标 SVG + 静态矢量 verdor-wordmark.svg + 2 枚 PNG 图标
-├── ios/ · android/ · ohos/     # 三端原生宿主与桥接（Keychain/SceneDelegate/AVFoundation · Keystore AES-GCM/BiometricPrompt · AssetStore+AES-GCM/LiveViewKit/ScanKit）
+├── ios/ · android/ · ohos/     # 三端原生宿主与桥接（Keychain/SceneDelegate/AVFoundation/PHPicker · Keystore AES-GCM/BiometricPrompt/PhotoPicker+受限CameraProvider · AssetStore+AES-GCM/LiveViewKit/ScanKit/Photo+Camera+DocumentPicker）
 ├── lib/
 │   ├── main.dart               # 应用启动入口（ProviderScope + VerdorMobileApp）
 │   ├── app/                    # VerdorMobileApp 根装配、GoRouter 两段式拓扑、系统栏反色、TOFU 阻断与实况胶囊守卫
 │   ├── core/                   # 断点与环形窗常量、VerdorError 统一错误模型、指纹与 seq 工具、proto 生成代码（gen/）
-│   ├── platform/               # 六大原生能力端口与 MethodChannel 降级封装（见下层索引）
+│   ├── platform/               # 七大原生能力端口与 MethodChannel 降级封装（见下层索引）
 │   ├── transport/              # Direct TLS 钉扎、PureDart E2EE (Noise NK + Yamux)、OAuth2 PKCE、HubRelayClient、TOFU（见下层索引）
-│   ├── data/                   # 强类型领域仓储与五大 Grpc*Repository 实现（见下层索引）
-│   ├── domain/                 # 纯 Dart 领域状态机（零 Flutter 依赖：时间线/计划归约/审批/魔术链/恢复/多机缓存，见下层索引）
+│   ├── data/                   # 强类型领域仓储与六大 Grpc*Repository 实现（见下层索引）
+│   ├── domain/                 # 纯 Dart 领域状态机（零 Flutter 依赖：时间线/计划归约/双轨问答与插件审批/双车道队列/子代理/检查点/恢复，见下层索引）
 │   ├── ui/                     # 双配色四态令牌、图标、无头浮层、三栏手势壳层与纯 widgets 渲染器（见下层索引）
-│   └── features/               # Riverpod 状态切片、落地页、三栏宿主、侧栏、对话舞台、全屏工作区与二级页（见下层索引）
+│   └── features/               # Riverpod 单向状态切片、落地页、三栏宿主、侧栏、零跳动分页对话舞台、独立输入舱、全屏工作区与二级页（见下层索引）
 └── test/                       # unit / integration / widget 三层测试（全部单文件 <= 400 行，见下层索引）
 ```
 
@@ -42,12 +42,12 @@ VerdorMobile/
 | --- | --- | --- |
 | 应用启动与根路由装配 | `lib/main.dart` · `lib/app/app.dart` | `WidgetsApp.router` + `GoRouter`（`/`、`'/machine/:deviceId'`、`'/projects'`、`'/usage'`、`'/settings'`）、`AppLifecycleListener.onResume`、全局 `VerdorThemeScope`、TOFU 阻断弹窗与 `InAppLiveCapsule` 降级层 |
 | 核心常量、错误与生成桩 | `lib/core/config/app_config.dart` · `lib/core/errors/verdor_error.dart` · `lib/core/utils/fingerprint_format.dart` · `lib/core/gen/` | 响应式断点（`600dp`/`840dp`）、环形窗上限（`2048`）、6 类 `VerdorErrorKind`、指纹分组工具与 `protoc` 生成的 Dart gRPC Stub（禁手改） |
-| 原生能力桥接层 | `lib/platform/` · `ios/Runner/VerdorNativePlugin.swift` · `android/.../VerdorNativePlugin.kt` · `ohos/.../VerdorNativePlugin.ets` | 六大抽象端口与 6 条固定 `MethodChannel`（安全存储 / 生物识别 / 实况胶囊 / 扫码 / 推送 / 深链），详见 `lib/platform/INITDEEP.md` |
+| 原生能力桥接层 | `lib/platform/` · `ios/Runner/VerdorNativePlugin.swift` · `android/.../VerdorNativePlugin.kt` · `ohos/.../VerdorNativePlugin.ets` | 七大抽象端口与 7 条固定 `MethodChannel`（安全存储 / 生物识别 / 实况胶囊 / 扫码 / 推送 / 深链 / 零常驻权限媒体与文档采集），详见 `lib/platform/INITDEEP.md` |
 | 传输与零知识安全层 | `lib/transport/` | Direct TLS（`cert_sha256` + Bearer `vpair_->vdir_` 换票）、PureDart E2EE（Noise NK + Yamux v0）、OAuth2 PKCE、Hub Happy Eyeballs 并发回退与 TOFU，详见 `lib/transport/INITDEEP.md` |
-| 数据仓储层 | `lib/data/` | `GrpcNode` / `GrpcSession` / `GrpcNotice` / `GrpcUsage` / `GrpcWorkspace` 五大仓储与 `spec/0007` 项目名清洗，详见 `lib/data/INITDEEP.md` |
-| 纯 Dart 领域层 | `lib/domain/` | 零 Flutter 依赖的时间线归并、计划归约、审批收敛、魔术链白名单、前后台恢复与聚合模型，详见 `lib/domain/INITDEEP.md` |
-| 共享视觉与手势壳层 | `lib/ui/` · `lib/ui/renderers/` | 双配色四态令牌、矢量图标、无头浮层、`TriPaneGestureShell`、`AdaptiveSwitch` 与 10 个纯 `widgets.dart` 渲染器，详见 `lib/ui/INITDEEP.md` |
-| 业务视图与状态切片 | `lib/features/` | `workspace_state.dart`、`state/{preferences,projects,usage}_state.dart` 与 9 个业务视图目录，详见 `lib/features/INITDEEP.md` |
+| 数据仓储层 | `lib/data/` | `GrpcNode` / `GrpcSession` / `GrpcNotice` / `GrpcUsage` / `GrpcWorkspace` / `GrpcPlugin` 六大仓储、原生工具映射与 `spec/0007` 项目名清洗，详见 `lib/data/INITDEEP.md` |
+| 纯 Dart 领域层 | `lib/domain/` | 零 Flutter 依赖的时间线归并、计划与上下文构成归约、双轨交互式提问与 6 类 Harness 编码矩阵、插件写操作审批、多模态附件配额、双车道队列与子代理/检查点模型，详见 `lib/domain/INITDEEP.md` |
+| 共享视觉与手势壳层 | `lib/ui/` · `lib/ui/renderers/` | 双配色四态令牌、45 枚矢量图标、无头浮层、`TriPaneGestureShell`、`AdaptiveSwitch` 与纯 `widgets.dart` 共享渲染器群，详见 `lib/ui/INITDEEP.md` |
+| 业务视图与状态切片 | `lib/features/` | `workspace_state.dart`、`state/{preferences,projects,usage,session_delivery,subagent_inspector}_state.dart` 与业务视图目录，详见 `lib/features/INITDEEP.md` |
 | 自动化测试套件 | `test/{unit,integration,widget}/` | 纯 Dart 单测、进程内真实 E2EE/gRPC 集成测试与交互 Widget 测试，详见 `test/INITDEEP.md` |
 
 ## 模块架构
@@ -59,7 +59,7 @@ VerdorMobile/
 - `data/` 消费统一 `ClientChannel`（`transport/` 屏蔽直连 TLS 与 Hub Noise NK + Yamux 隧道差异，零协议分叉）；
 - `domain/` 严禁导入任何 `package:flutter/*`；`ui/` 禁止反向依赖业务/数据/传输/平台层，`cupertino_ui` 严格隔离于 `app/` 与 `ui/shell/`，`fl_chart` 单点收口于 `lib/ui/renderers/verdor_chart_renderer.dart`，`xterm` 仅允许导入 `package:xterm/core.dart`。
 
-完整层级依赖图、手势拓扑与宽屏适配契约见 [ARCHITECTURE.md](./ARCHITECTURE.md)；权威设计规范见 [design/0018](../VerdorDocument/engineering/design/0018-mobile-project-architecture.md) 与 [design/0083](../VerdorDocument/engineering/design/0083-mobile-dual-palette-theme-system-and-switching-design.md)。
+完整层级依赖图、手势拓扑与宽屏适配契约见 [ARCHITECTURE.md](./ARCHITECTURE.md)；权威设计规范见 [design/0018](../VerdorDocument/engineering/design/0018-mobile-project-architecture.md)、[design/0083](../VerdorDocument/engineering/design/0083-mobile-dual-palette-theme-system-and-switching-design.md) 与 [design/0096](../VerdorDocument/engineering/design/0096-mobile-full-feature-parity-and-phased-architecture-design.md)。
 
 ## 导航指南
 
@@ -75,7 +75,7 @@ VerdorMobile/
 | 修改双配色四态主题、图标、无头浮层、三栏壳层或渲染器 | [lib/ui/INITDEEP.md](./lib/ui/INITDEEP.md) · [lib/ui/renderers/INITDEEP.md](./lib/ui/renderers/INITDEEP.md) | 视觉与交互原语层 |
 | 修改落地页、三栏工作区、侧栏、对话舞台、二级页或状态机 | [lib/features/INITDEEP.md](./lib/features/INITDEEP.md) | Riverpod 状态切片与全部业务页面 |
 | 编写或调试单元测试、集成测试与 Widget 测试 | [test/INITDEEP.md](./test/INITDEEP.md) | `spec/0003` 单文件 `<= 400` 行与进程内 E2EE 脚手架 |
-| 修改 CI 架构红线、Proto 完整性或测试防膨胀门禁 | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) | 自动执行 `make check-boundaries`、15+ 份 proto 与 `lib/core/gen` 桩校验及 `<= 400` 行 / 零 `skip`/`solo` 巡检 |
+| 修改 CI 架构红线、Proto 完整性或测试防膨胀门禁 | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) | 自动执行 `make check-boundaries`、16 份 `verdor.core.v1` + 1 份 `verdor.hub.v1` 共 17 份公开 proto 与 `lib/core/gen` 桩校验及 `<= 400` 行 / 零 `skip`/`solo` 巡检 |
 
 ## 约定
 
@@ -131,9 +131,9 @@ make build-hap          # flutter build hap --release（自动注入 HOS_SDK_HOM
 
 ## 引用
 
-- [lib/platform · 知识索引](./lib/platform/INITDEEP.md) — 六大原生端口、MethodChannel 降级与 iOS/Android/HarmonyOS 桥接
+- [lib/platform · 知识索引](./lib/platform/INITDEEP.md) — 七大原生端口、MethodChannel 降级与 iOS/Android/HarmonyOS 桥接
 - [lib/transport · 知识索引](./lib/transport/INITDEEP.md) — Direct TLS 钉扎、Noise NK + Yamux 零知识隧道、OAuth2 PKCE 与 Hub 控面
-- [lib/data · 知识索引](./lib/data/INITDEEP.md) — 五大 `verdor.core.v1` gRPC 仓储与字段清洗契约
+- [lib/data · 知识索引](./lib/data/INITDEEP.md) — 六大 `verdor.core.v1` gRPC 仓储与字段清洗契约
 - [lib/domain · 知识索引](./lib/domain/INITDEEP.md) — 零 Flutter 依赖的纯 Dart 领域状态机与模型
 - [lib/ui · 知识索引](./lib/ui/INITDEEP.md) — 双配色四态令牌、图标、无头浮层、三栏手势壳层与渲染器总览
 - [lib/features · 知识索引](./lib/features/INITDEEP.md) — Riverpod 状态切片与两段式直觉拓扑全部页面

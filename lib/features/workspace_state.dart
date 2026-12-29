@@ -1,18 +1,21 @@
 /// 移动端真实工作区 Riverpod v3 状态机（零模拟数据）。
 ///
 /// 依据 `design/0018`、`design/0033`、`design/0047`、`design/0075`、`design/0091`、
-/// `design/0093`、`design/0094`、`spec/0007`、`spec/0013` 与 `BUG 0195`：
+/// `design/0093`、`design/0094`、`design/0096`、`spec/0007`、`spec/0013` 与 `BUG 0195`：
 /// - 启动阶段强制核查安全存储中是否存在有效 `VerdorHub` OAuth2 会话或已配对直连主机；
 /// - 未登录时显式引导进入 `VerdorHub` OAuth2（PKCE S256）或直连配对，绝不填充虚假演示数据；
 /// - 连接成功后全量驱动 `verdor.core.v1` 节点握手、项目列举、会话快照、流式增量订阅、
+///   双轨交互式提问与插件宿主审批、向上零跳动历史分页、两阶段检查点单文件 Diff 回退与 `/redo`、
 ///   服务端一等执行计划、主线原生内置工具微卡、前景异步等待态静默收束、节点级通知保活看门狗
 ///   与 60 秒有界自动重连、插件窗口指令转发、跨端互斥审批、Git Diff / 目录浏览与后台 PTY 终端。
 library;
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:grpc/grpc.dart' as grpc;
 import 'package:verdor_mobile/core/errors/verdor_error.dart';
 import 'package:verdor_mobile/core/gen/verdor/core/v1/background.pb.dart'
     as bgv1;
@@ -33,11 +36,14 @@ import 'package:verdor_mobile/data/grpc_plugin_repository.dart';
 import 'package:verdor_mobile/data/mobile_repositories.dart';
 import 'package:verdor_mobile/data/native_tool_mapper.dart';
 import 'package:verdor_mobile/domain/approval/approval_models.dart';
+import 'package:verdor_mobile/domain/approval/plugin_approval_models.dart';
 import 'package:verdor_mobile/domain/recovery/magic_link_parser.dart';
 import 'package:verdor_mobile/domain/recovery/notice_liveness_policy.dart';
 import 'package:verdor_mobile/domain/recovery/session_recovery.dart';
 import 'package:verdor_mobile/domain/sdui/plugin_window_models.dart';
 import 'package:verdor_mobile/domain/sdui/sdui_models.dart';
+import 'package:verdor_mobile/domain/session/checkpoint_diff_models.dart';
+import 'package:verdor_mobile/domain/session/delivery_queue_models.dart';
 import 'package:verdor_mobile/domain/timeline/plan_extractor.dart';
 import 'package:verdor_mobile/domain/timeline/timeline_models.dart';
 import 'package:verdor_mobile/domain/workspace/mobile_domain_models.dart';
@@ -142,6 +148,22 @@ class MobileWorkspaceState {
     this.deviceSummaries = const <String, DeviceSummaryCacheEntry>{},
     this.focusedDiffPath,
     this.nativeLiveActivityActive = false,
+    this.activeProjectId = '',
+    this.activeSegmentId = 0,
+    this.olderTimeline = const <TimelineItem>[],
+    this.hasMoreHistory = false,
+    this.oldestMessageSeq = 0,
+    this.isLoadingOlderMessages = false,
+    this.undoCount = 0,
+    this.redoCount = 0,
+    this.pendingTurnQuestion,
+    this.pluginApprovals = const <PendingPluginApproval>[],
+    this.checkpointsSnapshot,
+    this.checkpointDiffPreviews = const <String, CheckpointFileDiffPreview>{},
+    this.isLoadingCheckpoints = false,
+    this.restoredComposerPrompt,
+    this.restoredComposerAttachments = const <ComposerAttachmentDraft>[],
+    this.restoredDraftRevision = 0,
   });
 
   /// 是否正在读取本地安全存储并还原启动态。
@@ -295,6 +317,80 @@ class MobileWorkspaceState {
   /// 系统级实况窗/灵动岛是否已成功接管（为 `false` 时自动激活应用内顶部胶囊）。
   final bool nativeLiveActivityActive;
 
+  /// 当前会话关联的虚拟项目 ID（供插件写操作审批过滤归属）。
+  final String activeProjectId;
+
+  /// 当前会话活跃跨渠道运行段序号（随 `SendSessionCommandRequest.expected_segment_id` 提交）。
+  final int activeSegmentId;
+
+  /// 通过 `ListSessionMessages` 向上分页拉取的更早历史节点（升序排列，供 `CustomScrollView(center:)` 顶侧反向 Sliver 渲染以保持零像素跳动）。
+  final List<TimelineItem> olderTimeline;
+
+  /// 当前会话是否仍有更早历史记录可供向上续页。
+  final bool hasMoreHistory;
+
+  /// 当前已加载最早一条消息的事件序号（作为下一次 `ListSessionMessages.before_seq` 游标）。
+  final int oldestMessageSeq;
+
+  /// 是否正在请求更早一页历史消息。
+  final bool isLoadingOlderMessages;
+
+  /// 当前会话可执行的回退步数。
+  final int undoCount;
+
+  /// 当前会话可恢复回退（`/redo`）的步数。
+  final int redoCount;
+
+  /// 尾轮未作答的非阻塞回合结束型 `ask_question` 提问（轨道 B）。
+  final PendingTurnAskQuestion? pendingTurnQuestion;
+
+  /// 远端节点上待决或近期已决的插件宿主写操作审批列表。
+  final List<PendingPluginApproval> pluginApprovals;
+
+  /// 当前会话最近一次拉取的回合检查点与外部手改漂移快照。
+  final SessionCheckpointsSnapshot? checkpointsSnapshot;
+
+  /// 按 `'$turnId|$mountKey|$relativePath'` 缓存的检查点单文件 Unified Diff 预览。
+  final Map<String, CheckpointFileDiffPreview> checkpointDiffPreviews;
+
+  /// 是否正在加载检查点摘要或单文件 Diff。
+  final bool isLoadingCheckpoints;
+
+  /// 由撤回排队消息、回退会话或重连失败对账回填至输入框的草稿正文。
+  final String? restoredComposerPrompt;
+
+  /// 由撤回排队消息或对账回填的附件草稿列表。
+  final List<ComposerAttachmentDraft> restoredComposerAttachments;
+
+  /// 单调递增的草稿回填版本号（便于输入舱监听单次触发回填）。
+  final int restoredDraftRevision;
+
+  /// 合并早先分页历史与当前主时间线后的完整升序时间线视图。
+  List<TimelineItem> get fullTimeline => olderTimeline.isEmpty
+      ? timeline
+      : List<TimelineItem>.unmodifiable(<TimelineItem>[
+          ...olderTimeline,
+          ...timeline,
+        ]);
+
+  /// 归属当前活跃会话（或同项目全局）的可拍板插件写操作审批清单。
+  List<PendingPluginApproval> get activeSessionPluginApprovals =>
+      PluginApprovalCoordinator.pendingForSession(
+        pluginApprovals,
+        sessionId: activeSessionId,
+        projectId: activeProjectId,
+      );
+
+  /// 节点级全部待拍板插件写操作审批数量。
+  int get pendingPluginApprovalCount =>
+      pluginApprovals.where((a) => a.isActionableAt()).length;
+
+  /// 当前会话需要用户立即拍板的总待决数（阻塞审批 + 非阻塞问答 + 插件写操作审批）。
+  int get totalPendingDecisionCount =>
+      pendingApprovalCount +
+      activeSessionPluginApprovals.length +
+      (pendingTurnQuestion != null ? 1 : 0);
+
   /// 跨机聚合的近期会话摘要（优先汇总活跃连接与多机缓存）。
   List<CachedSessionDigest> get crossDeviceRecentSessions {
     final byKey = <String, CachedSessionDigest>{};
@@ -432,6 +528,25 @@ class MobileWorkspaceState {
     String? focusedDiffPath,
     bool clearFocusedDiffPath = false,
     bool? nativeLiveActivityActive,
+    String? activeProjectId,
+    int? activeSegmentId,
+    List<TimelineItem>? olderTimeline,
+    bool? hasMoreHistory,
+    int? oldestMessageSeq,
+    bool? isLoadingOlderMessages,
+    int? undoCount,
+    int? redoCount,
+    PendingTurnAskQuestion? pendingTurnQuestion,
+    bool clearPendingTurnQuestion = false,
+    List<PendingPluginApproval>? pluginApprovals,
+    SessionCheckpointsSnapshot? checkpointsSnapshot,
+    bool clearCheckpointsSnapshot = false,
+    Map<String, CheckpointFileDiffPreview>? checkpointDiffPreviews,
+    bool? isLoadingCheckpoints,
+    String? restoredComposerPrompt,
+    bool clearRestoredComposerPrompt = false,
+    List<ComposerAttachmentDraft>? restoredComposerAttachments,
+    int? restoredDraftRevision,
   }) {
     return MobileWorkspaceState(
       isBootstrapping: isBootstrapping ?? this.isBootstrapping,
@@ -508,6 +623,32 @@ class MobileWorkspaceState {
           : (focusedDiffPath ?? this.focusedDiffPath),
       nativeLiveActivityActive:
           nativeLiveActivityActive ?? this.nativeLiveActivityActive,
+      activeProjectId: activeProjectId ?? this.activeProjectId,
+      activeSegmentId: activeSegmentId ?? this.activeSegmentId,
+      olderTimeline: olderTimeline ?? this.olderTimeline,
+      hasMoreHistory: hasMoreHistory ?? this.hasMoreHistory,
+      oldestMessageSeq: oldestMessageSeq ?? this.oldestMessageSeq,
+      isLoadingOlderMessages:
+          isLoadingOlderMessages ?? this.isLoadingOlderMessages,
+      undoCount: undoCount ?? this.undoCount,
+      redoCount: redoCount ?? this.redoCount,
+      pendingTurnQuestion: clearPendingTurnQuestion
+          ? null
+          : (pendingTurnQuestion ?? this.pendingTurnQuestion),
+      pluginApprovals: pluginApprovals ?? this.pluginApprovals,
+      checkpointsSnapshot: clearCheckpointsSnapshot
+          ? null
+          : (checkpointsSnapshot ?? this.checkpointsSnapshot),
+      checkpointDiffPreviews:
+          checkpointDiffPreviews ?? this.checkpointDiffPreviews,
+      isLoadingCheckpoints: isLoadingCheckpoints ?? this.isLoadingCheckpoints,
+      restoredComposerPrompt: clearRestoredComposerPrompt
+          ? null
+          : (restoredComposerPrompt ?? this.restoredComposerPrompt),
+      restoredComposerAttachments:
+          restoredComposerAttachments ?? this.restoredComposerAttachments,
+      restoredDraftRevision:
+          restoredDraftRevision ?? this.restoredDraftRevision,
     );
   }
 }
@@ -526,6 +667,7 @@ class MobileRuntimeServices {
       systemLink: MethodChannelSystemLinkPort(),
       liveActivity: MethodChannelLiveActivityPort(),
       qrScanner: const MethodChannelQrScannerPort(),
+      mediaPicker: const MethodChannelMediaPickerPort(),
       oauthService: oauth,
       trustStore: trust,
       connectionManager: DeviceConnectionManager(
@@ -543,6 +685,7 @@ class MobileRuntimeServices {
     required this.systemLink,
     this.liveActivity = const StubLiveActivityPort(),
     this.qrScanner = const StubQrScannerPort(),
+    this.mediaPicker = const StubMediaPickerPort(),
     required this.oauthService,
     required this.trustStore,
     required this.connectionManager,
@@ -566,6 +709,9 @@ class MobileRuntimeServices {
 
   /// 原生二维码扫描端口。
   final QrScannerPort qrScanner;
+
+  /// 三端零常驻权限媒体与文档采集端口（`design/0096`）。
+  final MediaPickerPort mediaPicker;
 
   /// Hub OAuth2 服务。
   final HubOAuthService oauthService;
@@ -632,11 +778,36 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       StreamController<
         ({String daemonId, PluginWindowCommandModel command})
       >.broadcast();
+  final StreamController<
+    ({String sessionId, HydratedSessionSnapshot snapshot})
+  >
+  _sessionSnapshotHydratedController =
+      StreamController<
+        ({String sessionId, HydratedSessionSnapshot snapshot})
+      >.broadcast();
+  final StreamController<
+    ({String sessionId, sessionv1.SessionServerFrame frame})
+  >
+  _sessionFrameController =
+      StreamController<
+        ({String sessionId, sessionv1.SessionServerFrame frame})
+      >.broadcast();
+  final StreamController<noticev1.NoticeFrame> _noticeFrameController =
+      StreamController<noticev1.NoticeFrame>.broadcast();
+  static const int _maxExternalImageCacheBytes = 32 * 1024 * 1024;
+  final Map<String, HydratedSessionSnapshot> _latestHydratedSnapshots =
+      <String, HydratedSessionSnapshot>{};
+  final Map<String, Uint8List> _externalImageCache = <String, Uint8List>{};
+  int _externalImageCacheBytes = 0;
+  final Set<String> _inFlightApprovalEnrichIds = <String>{};
   final List<PlanToolEvent> _sessionPlanEvents = <PlanToolEvent>[];
   final Map<String, int> _planSlotRevisions = <String, int>{};
 
   /// 向独立子状态切片暴露当前活跃节点仓储。
   GrpcNodeRepository? get activeNodeRepo => _nodeRepo;
+
+  /// 向独立子状态切片暴露当前活跃会话仓储。
+  GrpcSessionRepository? get activeSessionRepo => _sessionRepo;
 
   /// 向独立子状态切片暴露当前活跃用量仓储。
   GrpcUsageRepository? get activeUsageRepo => _usageRepo;
@@ -650,6 +821,22 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
   /// 广播来自 `NoticeService` 的 `PluginWindowCommandNotice` 领域指令流。
   Stream<({String daemonId, PluginWindowCommandModel command})>
   get pluginWindowCommands => _pluginWindowCommandController.stream;
+
+  /// 单向广播已水合的会话快照（供 `SessionDeliveryController` 与 `SubagentInspectorController` 零循环订阅）。
+  Stream<({String sessionId, HydratedSessionSnapshot snapshot})>
+  get sessionSnapshotsHydrated => _sessionSnapshotHydratedController.stream;
+
+  /// 单向广播当前会话接收到的 `SessionServerFrame` 增量帧。
+  Stream<({String sessionId, sessionv1.SessionServerFrame frame})>
+  get sessionFrames => _sessionFrameController.stream;
+
+  /// 单向广播节点级 `NoticeFrame` 通知帧。
+  Stream<noticev1.NoticeFrame> get noticeFrames =>
+      _noticeFrameController.stream;
+
+  /// 读取指定会话最近一次水合的领域快照种子（尚未水合时返回 `null`）。
+  HydratedSessionSnapshot? latestHydratedSnapshotFor(String sessionId) =>
+      _latestHydratedSnapshots[sessionId];
 
   StreamSubscription<String>? _deepLinkSub;
   StreamSubscription<String>? _liveActivityTapSub;
@@ -1276,6 +1463,9 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     _lastDaemonEpoch = '';
     _sessionPlanEvents.clear();
     _planSlotRevisions.clear();
+    _latestHydratedSnapshots.clear();
+    _clearExternalImageCache();
+    _inFlightApprovalEnrichIds.clear();
     _cancelPendingReconnect();
     await _teardownActiveConnection();
     _updateState(
@@ -1288,7 +1478,19 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         daemonCapabilities: const <String>[],
         sessions: const <SessionSummary>[],
         activeSessionId: '',
+        activeProjectId: '',
+        activeSegmentId: 0,
         timeline: const <TimelineItem>[],
+        olderTimeline: const <TimelineItem>[],
+        hasMoreHistory: false,
+        oldestMessageSeq: 0,
+        isLoadingOlderMessages: false,
+        undoCount: 0,
+        redoCount: 0,
+        clearPendingTurnQuestion: true,
+        pluginApprovals: const <PendingPluginApproval>[],
+        clearCheckpointsSnapshot: true,
+        checkpointDiffPreviews: const <String, CheckpointFileDiffPreview>{},
         serverPlans: const <SessionPlanModel>[],
         hasServerPlans: false,
         clearActivePlan: true,
@@ -1376,6 +1578,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
 
       _noticeLivenessPolicy.reset(nowMs: _nowMs());
       _startNoticeStream(gen: myGen, daemonId: daemonId);
+      unawaited(_syncPendingPluginApprovals());
 
       if (sessions.isNotEmpty) {
         await selectSession(sessions.first.sessionId);
@@ -1573,7 +1776,21 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         (s) => s.copyWith(
           activeSessionId: sessionId,
           activeWorkspaceRoot: root,
+          activeProjectId: snapshot.projectId,
+          activeSegmentId: snapshot.activeSegmentId,
           timeline: snapshot.timeline,
+          olderTimeline: const <TimelineItem>[],
+          hasMoreHistory: snapshot.hasMoreMessages,
+          oldestMessageSeq: snapshot.oldestMessageSeq,
+          isLoadingOlderMessages: false,
+          undoCount: snapshot.undoCount,
+          redoCount: snapshot.redoCount,
+          pendingTurnQuestion: snapshot.pendingTurnQuestion,
+          clearPendingTurnQuestion: snapshot.pendingTurnQuestion == null,
+          clearCheckpointsSnapshot: !isSameSession,
+          checkpointDiffPreviews: isSameSession
+              ? s.checkpointDiffPreviews
+              : const <String, CheckpointFileDiffPreview>{},
           approvals: mergedApprovals,
           serverPlans: normalizedServerPlans,
           hasServerPlans: nextHasServerPlans,
@@ -1586,7 +1803,15 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           activeTurnRunning: state.activeSession?.isRunning ?? false,
         ),
       );
+      _latestHydratedSnapshots[sessionId] = snapshot;
+      if (!_sessionSnapshotHydratedController.isClosed) {
+        _sessionSnapshotHydratedController.add((
+          sessionId: sessionId,
+          snapshot: snapshot,
+        ));
+      }
 
+      unawaited(_syncPendingPluginApprovals(projectId: snapshot.projectId));
       unawaited(markSessionRead(sessionId, latestSeq: snapshot.latestSeq));
       unawaited(syncLiveActivity());
       _startSessionWatch(
@@ -1665,6 +1890,41 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       _updateState((s) => s.copyWith(connectionError: '新建对话失败：$e'));
       return null;
     }
+  }
+
+  /// 采纳通过 `SessionService.CreateSessionStream` 流式建会就绪的 [rawSession] 并切换进入。
+  Future<String?> adoptStreamCreatedSession(
+    sessionv1.SessionSummary rawSession, {
+    List<String> enabledSkills = const <String>[],
+  }) async {
+    final created = GrpcSessionRepository.mapSessionSummary(
+      rawSession,
+      deviceId: state.activeDeviceId,
+    );
+    if (created.sessionId.isEmpty) {
+      return null;
+    }
+    if (enabledSkills.isNotEmpty && _workspaceRepo != null) {
+      try {
+        await _workspaceRepo!.updateSessionSkills(
+          sessionId: created.sessionId,
+          enabledSkillNames: enabledSkills,
+        );
+      } catch (_) {}
+    }
+    _updateState(
+      (s) => s.copyWith(
+        sessions: <SessionSummary>[
+          created,
+          ...s.sessions.where((it) => it.sessionId != created.sessionId),
+        ],
+        activeWorkspaceRoot: created.workspaceRoot.isNotEmpty
+            ? created.workspaceRoot
+            : s.activeWorkspaceRoot,
+      ),
+    );
+    await selectSession(created.sessionId);
+    return created.sessionId;
   }
 
   /// 置顶或取消置顶指定会话。
@@ -1753,7 +2013,18 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         (s) => s.copyWith(
           sessions: remaining,
           activeSessionId: isArchivingActive ? '' : s.activeSessionId,
+          activeProjectId: isArchivingActive ? '' : s.activeProjectId,
+          activeSegmentId: isArchivingActive ? 0 : s.activeSegmentId,
           timeline: isArchivingActive ? const <TimelineItem>[] : s.timeline,
+          olderTimeline: isArchivingActive
+              ? const <TimelineItem>[]
+              : s.olderTimeline,
+          hasMoreHistory: isArchivingActive ? false : s.hasMoreHistory,
+          oldestMessageSeq: isArchivingActive ? 0 : s.oldestMessageSeq,
+          undoCount: isArchivingActive ? 0 : s.undoCount,
+          redoCount: isArchivingActive ? 0 : s.redoCount,
+          clearPendingTurnQuestion: isArchivingActive,
+          clearCheckpointsSnapshot: isArchivingActive,
           serverPlans: isArchivingActive
               ? const <SessionPlanModel>[]
               : s.serverPlans,
@@ -2091,7 +2362,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     required bool allow,
     bool allowAlways = false,
   }) async {
-    final repo = _sessionRepo;
+    final repo = activeSessionRepo;
     PendingApproval? target;
     for (final a in state.approvals) {
       if (a.approvalId == approvalId) {
@@ -2133,16 +2404,358 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       return;
     }
     try {
-      await repo.resolveApproval(
+      final ack = await repo.resolveApproval(
         sessionId: target.sessionId,
         clientCmdId: 'appr-${DateTime.now().microsecondsSinceEpoch}',
         approvalId: approvalId,
         allow: allow,
         allowAlways: target.disallowAllowAlways ? false : allowAlways,
       );
+      if (ack.status ==
+          commonv1.CommandAckStatus.COMMAND_ACK_STATUS_REJECTED) {
+        _updateState(
+          (s) => s.copyWith(
+            approvals: previous,
+            connectionError: _formatApprovalRejectedMessage(
+              '提交审批裁决',
+              ack.message,
+            ),
+          ),
+        );
+        unawaited(syncLiveActivity());
+        return;
+      }
+      if (ack.status ==
+          commonv1.CommandAckStatus.COMMAND_ACK_STATUS_ALREADY_RESOLVED) {
+        _updateState(
+          (s) => s.copyWith(
+            approvals: _convergeAlreadyResolvedApproval(
+              s.approvals,
+              approvalId: approvalId,
+            ),
+          ),
+        );
+        unawaited(syncLiveActivity());
+      }
+    } on grpc.GrpcError catch (err) {
+      _updateState(
+        (s) => s.copyWith(
+          approvals: previous,
+          connectionError: formatActionFailureForUser(
+            '提交审批裁决',
+            grpcStatusCode: err.code,
+            rawMessage: err.message,
+          ),
+        ),
+      );
+      unawaited(syncLiveActivity());
     } catch (e) {
       _updateState(
-        (s) => s.copyWith(approvals: previous, connectionError: '提交审批裁决失败：$e'),
+        (s) => s.copyWith(
+          approvals: previous,
+          connectionError: formatActionFailureForUser(
+            '提交审批裁决',
+            rawMessage: e.toString(),
+          ),
+        ),
+      );
+      unawaited(syncLiveActivity());
+    }
+  }
+
+  /// 解析目标会话 [targetSessionId] 当前已知的跨渠道运行段序号（`expected_segment_id`）。
+  ///
+  /// 当目标即为当前活跃会话时取 [MobileWorkspaceState.activeSegmentId]（若为 `0` 则回退检索列表项）；
+  /// 否则在 [MobileWorkspaceState.sessions] 中查找匹配 `sessionId` 的 `activeSegmentId`，未命中返回 `0`。
+  int resolveExpectedSegmentId(String targetSessionId) {
+    final trimmed = targetSessionId.trim();
+    if (trimmed.isEmpty) {
+      return 0;
+    }
+    if (trimmed == state.activeSessionId && state.activeSegmentId > 0) {
+      return state.activeSegmentId;
+    }
+    for (final s in state.sessions) {
+      if (s.sessionId == trimmed) {
+        return s.activeSegmentId;
+      }
+    }
+    return trimmed == state.activeSessionId ? state.activeSegmentId : 0;
+  }
+
+  /// 对阻塞式交互问答、Pi 提示或 ACP Elicitation 执行 6 类编码矩阵提交（保留高危工具生物识别保护）。
+  Future<void> submitStructuredApproval(
+    String approvalId,
+    EncodedApprovalResolution resolution,
+  ) async {
+    final repo = activeSessionRepo;
+    PendingApproval? target;
+    for (final a in state.approvals) {
+      if (a.approvalId == approvalId) {
+        target = a;
+        break;
+      }
+    }
+    if (target == null) {
+      return;
+    }
+
+    if (resolution.allow &&
+        target.requiresBiometric &&
+        ref.read(mobilePreferencesProvider).biometricRequiredForHighRisk) {
+      final canBio = await _services.biometric.canAuthenticate();
+      if (canBio) {
+        final passed = await _services.biometric.authenticate(
+          reason: '确认允许在「${target.deviceName}」执行：${target.title}',
+        );
+        if (!passed) {
+          _updateState((s) => s.copyWith(connectionError: '未通过身份验证，已保持待确认状态。'));
+          return;
+        }
+      }
+    }
+
+    final previous = state.approvals;
+    _updateState(
+      (s) => s.copyWith(
+        approvals: ApprovalCoordinator.applyLocalDecision(
+          state.approvals,
+          approvalId: approvalId,
+          allow: resolution.allow,
+        ),
+      ),
+    );
+    unawaited(syncLiveActivity());
+
+    if (repo == null) {
+      return;
+    }
+    try {
+      final ack = await repo.resolveApprovalDetailed(
+        sessionId: target.sessionId,
+        clientCmdId: 'appr-${DateTime.now().microsecondsSinceEpoch}',
+        approvalId: approvalId,
+        allow: resolution.allow,
+        allowAlways: target.disallowAllowAlways
+            ? false
+            : resolution.allowAlways,
+        updatedInputJson: resolution.updatedInputJson,
+        selectedValue: resolution.selectedValue,
+        reason: resolution.reason,
+        expectedSegmentId: resolveExpectedSegmentId(target.sessionId),
+      );
+      if (ack.status ==
+          commonv1.CommandAckStatus.COMMAND_ACK_STATUS_REJECTED) {
+        _updateState(
+          (s) => s.copyWith(
+            approvals: previous,
+            connectionError: _formatApprovalRejectedMessage(
+              '提交问答或审批',
+              ack.message,
+            ),
+          ),
+        );
+        unawaited(syncLiveActivity());
+        return;
+      }
+      if (ack.status ==
+          commonv1.CommandAckStatus.COMMAND_ACK_STATUS_ALREADY_RESOLVED) {
+        _updateState(
+          (s) => s.copyWith(
+            approvals: _convergeAlreadyResolvedApproval(
+              s.approvals,
+              approvalId: approvalId,
+            ),
+          ),
+        );
+        unawaited(syncLiveActivity());
+      }
+    } on grpc.GrpcError catch (err) {
+      _updateState(
+        (s) => s.copyWith(
+          approvals: previous,
+          connectionError: formatActionFailureForUser(
+            '提交问答或审批',
+            grpcStatusCode: err.code,
+            rawMessage: err.message,
+          ),
+        ),
+      );
+      unawaited(syncLiveActivity());
+    } catch (e) {
+      _updateState(
+        (s) => s.copyWith(
+          approvals: previous,
+          connectionError: formatActionFailureForUser(
+            '提交问答或审批',
+            rawMessage: e.toString(),
+          ),
+        ),
+      );
+      unawaited(syncLiveActivity());
+    }
+  }
+
+  /// 校验并调起系统默认浏览器打开 ACP `elicitation_url` 外部授权页（返回 `true` 后才解锁确认按钮）。
+  Future<bool> openElicitationExternalUrl(String rawUrl) async {
+    final parsed = AskQuestionCodec.parseElicitationUrl(rawUrl);
+    if (!parsed.isValidHttp) {
+      _updateState((s) => s.copyWith(connectionError: '外部授权链接协议不受信任，已拦截打开。'));
+      return false;
+    }
+    try {
+      final launched = await _services.systemLink.openExternalUrl(
+        parsed.normalizedUrl,
+      );
+      if (!launched) {
+        _updateState(
+          (s) => s.copyWith(connectionError: '未能唤起系统浏览器，请检查系统默认浏览器设置。'),
+        );
+      }
+      return launched;
+    } catch (e) {
+      _updateState((s) => s.copyWith(connectionError: '打开外部授权链接失败：$e'));
+      return false;
+    }
+  }
+
+  /// 提交非阻塞回合结束型 `ask_question` 回答（轨道 B：走 `DELIVERY_INTENT_REPLY` + `reply_to_question_id`）。
+  Future<void> submitTurnQuestionReply({
+    required PendingTurnAskQuestion question,
+    required AskQuestionSubmission submission,
+  }) async {
+    final repo = _sessionRepo;
+    final targetSid = question.sessionId.isNotEmpty
+        ? question.sessionId
+        : state.activeSessionId;
+    if (repo == null || targetSid.isEmpty) {
+      _updateState((s) => s.copyWith(connectionError: '尚未连接远端电脑，无法提交回答。'));
+      return;
+    }
+
+    final cmdId = 'qrep-${DateTime.now().microsecondsSinceEpoch}';
+    final prevQuestion = state.pendingTurnQuestion;
+    final prevRunning = state.activeTurnRunning;
+    final optimisticSeq = TimelineReducer.latestSeq(state.timeline) + 1;
+    final optimisticItem = UserMessageItem(
+      seq: optimisticSeq,
+      id: cmdId,
+      text: submission.replyPrompt,
+    );
+
+    _updateState(
+      (s) => s.copyWith(
+        isSendingPrompt: true,
+        activeTurnRunning: true,
+        clearPendingTurnQuestion: true,
+        clearConnectionError: true,
+        timeline: TimelineReducer.merge(s.timeline, <TimelineItem>[
+          optimisticItem,
+        ]),
+      ),
+    );
+
+    try {
+      final ack = await repo.deliverTurn(
+        sessionId: targetSid,
+        clientCmdId: cmdId,
+        prompt: submission.replyPrompt,
+        intent: MobileDeliveryIntent.reply,
+        isDecisionReply: true,
+        replyToQuestionId: question.toolCallId,
+        expectedSegmentId: state.activeSegmentId,
+      );
+      if (ack.status == commonv1.CommandAckStatus.COMMAND_ACK_STATUS_REJECTED) {
+        _updateState(
+          (s) => s.copyWith(
+            isSendingPrompt: false,
+            activeTurnRunning: prevRunning,
+            pendingTurnQuestion: prevQuestion,
+            timeline: s.timeline
+                .where((it) => it.id != cmdId)
+                .toList(growable: false),
+            connectionError: ack.message.isNotEmpty
+                ? ack.message
+                : '远端电脑未能接收问答回复。',
+          ),
+        );
+        return;
+      }
+      _updateState((s) => s.copyWith(isSendingPrompt: false));
+    } catch (e) {
+      _updateState(
+        (s) => s.copyWith(
+          isSendingPrompt: false,
+          activeTurnRunning: prevRunning,
+          pendingTurnQuestion: prevQuestion,
+          timeline: s.timeline
+              .where((it) => it.id != cmdId)
+              .toList(growable: false),
+          connectionError: '提交问答回复失败：$e',
+        ),
+      );
+    }
+  }
+
+  /// 批准或拒绝插件宿主写操作审批请求（`PluginService.ResolvePluginApproval`）。
+  Future<void> decidePluginApproval(
+    String approvalId, {
+    required bool approve,
+    String reason = '',
+  }) async {
+    final pluginRepo = _pluginRepo;
+    PendingPluginApproval? target;
+    for (final item in state.pluginApprovals) {
+      if (item.approvalId == approvalId) {
+        target = item;
+        break;
+      }
+    }
+    if (target == null) {
+      return;
+    }
+
+    final previous = state.pluginApprovals;
+    final optimistic = target.copyWith(
+      lifecycle: approve
+          ? PluginApprovalLifecycle.approved
+          : PluginApprovalLifecycle.denied,
+      reason: reason.isNotEmpty ? reason : target.reason,
+      resolvedAtMs: _nowMs(),
+    );
+    _updateState(
+      (s) => s.copyWith(
+        pluginApprovals: PluginApprovalCoordinator.upsert(
+          s.pluginApprovals,
+          optimistic,
+        ),
+      ),
+    );
+    unawaited(syncLiveActivity());
+
+    if (pluginRepo == null) {
+      return;
+    }
+    try {
+      final settled = await pluginRepo.resolvePluginApproval(
+        approvalId: approvalId,
+        approve: approve,
+        reason: reason,
+      );
+      _updateState(
+        (s) => s.copyWith(
+          pluginApprovals: PluginApprovalCoordinator.upsert(
+            s.pluginApprovals,
+            settled,
+          ),
+        ),
+      );
+    } catch (e) {
+      _updateState(
+        (s) => s.copyWith(
+          pluginApprovals: previous,
+          connectionError: '处理扩展操作确认失败：$e',
+        ),
       );
     }
   }
@@ -2368,6 +2981,147 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
 
   /// 执行真实三模态会话/工作区回退。
   Future<void> rollbackSession(RollbackMode mode, {int steps = 1}) async {
+    await rollbackToCheckpoint(mode: mode, steps: steps);
+  }
+
+  /// 按 `oldestMessageSeq` 游标向上分页拉取更早历史消息（单飞防抖、严格去重且零视口跳动）。
+  Future<void> loadOlderMessages({int limit = 40}) async {
+    final repo = _sessionRepo;
+    final sid = state.activeSessionId;
+    if (repo == null ||
+        sid.isEmpty ||
+        state.isLoadingOlderMessages ||
+        !state.hasMoreHistory ||
+        state.oldestMessageSeq <= 1) {
+      return;
+    }
+    final cursorSeq = state.oldestMessageSeq;
+    _updateState((s) => s.copyWith(isLoadingOlderMessages: true));
+    try {
+      final page = await repo.listSessionMessages(
+        sessionId: sid,
+        beforeSeq: cursorSeq,
+        limit: limit,
+      );
+      if (_disposed || !ref.mounted || state.activeSessionId != sid) {
+        return;
+      }
+      final existingMainIds = state.timeline.map((e) => e.id).toSet();
+      final dedupedOlder = page.items
+          .where((it) => it.seq < cursorSeq && !existingMainIds.contains(it.id))
+          .toList(growable: false);
+      final nextOlder = TimelineReducer.merge(
+        dedupedOlder,
+        state.olderTimeline,
+      );
+      final resolvedOldest = page.oldestSeq > 0
+          ? page.oldestSeq
+          : (nextOlder.isNotEmpty ? nextOlder.first.seq : cursorSeq);
+      final progressed = resolvedOldest > 0 && resolvedOldest < cursorSeq;
+      _updateState(
+        (s) => s.copyWith(
+          isLoadingOlderMessages: false,
+          olderTimeline: nextOlder,
+          hasMoreHistory: page.hasMore && progressed && resolvedOldest > 1,
+          oldestMessageSeq: progressed ? resolvedOldest : cursorSeq,
+        ),
+      );
+    } catch (e) {
+      if (ref.mounted && state.activeSessionId == sid) {
+        _updateState(
+          (s) => s.copyWith(
+            isLoadingOlderMessages: false,
+            connectionError: '加载更早对话记录失败：$e',
+          ),
+        );
+      }
+    }
+  }
+
+  /// 拉取当前会话完整检查点清单、变更文件统计与外部手改漂移标记（`ListTurnCheckpoints`）。
+  Future<SessionCheckpointsSnapshot?> inspectActiveCheckpoints() async {
+    final repo = _sessionRepo;
+    final sid = state.activeSessionId;
+    if (repo == null || sid.isEmpty) {
+      return null;
+    }
+    _updateState((s) => s.copyWith(isLoadingCheckpoints: true));
+    try {
+      final snap = await repo.inspectTurnCheckpoints(
+        sessionId: sid,
+        includeFileList: true,
+      );
+      if (ref.mounted && state.activeSessionId == sid) {
+        _updateState(
+          (s) => s.copyWith(
+            isLoadingCheckpoints: false,
+            checkpointsSnapshot: snap,
+          ),
+        );
+      }
+      return snap;
+    } catch (e) {
+      if (ref.mounted) {
+        _updateState(
+          (s) => s.copyWith(
+            isLoadingCheckpoints: false,
+            connectionError: '读取回退检查点失败：$e',
+          ),
+        );
+      }
+      return null;
+    }
+  }
+
+  /// 按 `(turnId, mountKey, relativePath)` 按需拉取并缓存检查点内单文件 Unified Diff。
+  Future<CheckpointFileDiffPreview?> loadCheckpointFileDiff({
+    required String turnId,
+    required String mountKey,
+    required String relativePath,
+  }) async {
+    final repo = _sessionRepo;
+    final sid = state.activeSessionId;
+    if (repo == null || sid.isEmpty) {
+      return null;
+    }
+    final cacheKey = '$turnId|$mountKey|$relativePath';
+    final cached = state.checkpointDiffPreviews[cacheKey];
+    if (cached != null) {
+      return cached;
+    }
+    try {
+      final preview = await repo.getTurnCheckpointDiff(
+        sessionId: sid,
+        turnId: turnId,
+        mountKey: mountKey,
+        relativePath: relativePath,
+      );
+      if (ref.mounted && state.activeSessionId == sid) {
+        _updateState(
+          (s) => s.copyWith(
+            checkpointDiffPreviews: <String, CheckpointFileDiffPreview>{
+              ...s.checkpointDiffPreviews,
+              cacheKey: preview,
+            },
+          ),
+        );
+      }
+      return preview;
+    } catch (e) {
+      if (ref.mounted) {
+        _updateState((s) => s.copyWith(connectionError: '读取检查点文件差异失败：$e'));
+      }
+      return null;
+    }
+  }
+
+  /// 执行指定检查点 `targetTurnId` 或步数的三模态回退，并将 `restored_prompt` 自动回填至输入框。
+  Future<void> rollbackToCheckpoint({
+    String targetTurnId = '',
+    int steps = 1,
+    required RollbackMode mode,
+    bool force = false,
+  }) async {
     final repo = _sessionRepo;
     final sessionId = state.activeSessionId;
     if (repo == null || sessionId.isEmpty) {
@@ -2375,14 +3129,177 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     }
     _updateState((s) => s.copyWith(isSendingPrompt: true));
     try {
-      await repo.rollback(sessionId: sessionId, mode: mode, steps: steps);
-      _updateState((s) => s.copyWith(isSendingPrompt: false));
+      final resp = await repo.rollbackSessionDetailed(
+        sessionId: sessionId,
+        targetTurnId: targetTurnId,
+        steps: steps,
+        mode: mode,
+        force: force,
+      );
+      if (resp.restoredPrompt.trim().isNotEmpty ||
+          resp.restoredMentions.isNotEmpty) {
+        injectRestoredComposerDraft(
+          prompt: resp.restoredPrompt,
+          mentions: resp.restoredMentions,
+        );
+      }
+      _updateState(
+        (s) => s.copyWith(
+          isSendingPrompt: false,
+          undoCount: resp.hasSession() ? resp.session.undoCount : s.undoCount,
+          redoCount: resp.hasSession() ? resp.session.redoCount : s.redoCount,
+        ),
+      );
       await selectSession(sessionId);
     } catch (e) {
       _updateState(
         (s) => s.copyWith(isSendingPrompt: false, connectionError: '执行回退失败：$e'),
       );
     }
+  }
+
+  /// 恢复上一次被回退的对话与工作区变更（对称 `SessionService.RedoSession` / `/redo`）。
+  Future<void> redoLastRollback({int steps = 1}) async {
+    final repo = _sessionRepo;
+    final sessionId = state.activeSessionId;
+    if (repo == null || sessionId.isEmpty) {
+      return;
+    }
+    _updateState((s) => s.copyWith(isSendingPrompt: true));
+    try {
+      final resp = await repo.redoSession(sessionId: sessionId, steps: steps);
+      _updateState(
+        (s) => s.copyWith(
+          isSendingPrompt: false,
+          undoCount: resp.hasSession() ? resp.session.undoCount : s.undoCount,
+          redoCount: resp.hasSession() ? resp.session.redoCount : s.redoCount,
+          lastRecoveryBanner: '已恢复上一次回退的对话进度',
+        ),
+      );
+      await selectSession(sessionId);
+    } catch (e) {
+      _updateState(
+        (s) =>
+            s.copyWith(isSendingPrompt: false, connectionError: '恢复回退失败：$e'),
+      );
+    }
+  }
+
+  /// 向输入舱注入撤回或回退返还的文本草稿与附件，触发输入控件无损回填。
+  void injectRestoredComposerDraft({
+    String? prompt,
+    List<String> mentions = const <String>[],
+    List<ComposerAttachmentDraft> attachments =
+        const <ComposerAttachmentDraft>[],
+  }) {
+    var effectivePrompt = (prompt ?? '').trim();
+    for (final m in mentions) {
+      final token = '@${m.trim()}';
+      if (m.trim().isNotEmpty && !effectivePrompt.contains(token)) {
+        effectivePrompt = effectivePrompt.isEmpty
+            ? token
+            : '$effectivePrompt $token';
+      }
+    }
+    _updateState(
+      (s) => s.copyWith(
+        restoredComposerPrompt: effectivePrompt.isNotEmpty
+            ? effectivePrompt
+            : null,
+        clearRestoredComposerPrompt: effectivePrompt.isEmpty,
+        restoredComposerAttachments:
+            List<ComposerAttachmentDraft>.unmodifiable(attachments),
+        restoredDraftRevision: s.restoredDraftRevision + 1,
+      ),
+    );
+  }
+
+  /// 输入舱完成草稿回填后清理一次性回填槽位。
+  void consumeRestoredComposerDraft() {
+    _updateState(
+      (s) => s.copyWith(
+        clearRestoredComposerPrompt: true,
+        restoredComposerAttachments: const <ComposerAttachmentDraft>[],
+      ),
+    );
+  }
+
+  /// 按需调用 `WorkspaceService.ReadExternalFile` 读取历史消息附件在远端落盘的高清原图字节（设备隔离 + 32 MiB 有界缓存）。
+  Future<Uint8List?> loadExternalImageBytes(String localPath) async {
+    final trimmed = localPath.trim();
+    if (trimmed.isEmpty) {
+      return null;
+    }
+    final myGen = _connectionGen;
+    final cacheKey = '${state.activeDeviceId}|$trimmed';
+    final cached = _externalImageCache[cacheKey];
+    if (cached != null) {
+      return cached;
+    }
+    final ws = _workspaceRepo;
+    if (ws == null) {
+      return null;
+    }
+    try {
+      final resp = await ws.readExternalFile(
+        path: trimmed,
+        allowBinaryImage: true,
+      );
+      if (_disposed ||
+          !ref.mounted ||
+          myGen != _connectionGen ||
+          resp.binaryData.isEmpty) {
+        return null;
+      }
+      final bytes = Uint8List.fromList(resp.binaryData);
+      if (bytes.lengthInBytes <= _maxExternalImageCacheBytes) {
+        final prev = _externalImageCache.remove(cacheKey);
+        if (prev != null) {
+          _externalImageCacheBytes -= prev.lengthInBytes;
+        }
+        while (_externalImageCache.isNotEmpty &&
+            (_externalImageCache.length >= 24 ||
+                _externalImageCacheBytes + bytes.lengthInBytes >
+                    _maxExternalImageCacheBytes)) {
+          final oldestKey = _externalImageCache.keys.first;
+          final evicted = _externalImageCache.remove(oldestKey);
+          if (evicted != null) {
+            _externalImageCacheBytes -= evicted.lengthInBytes;
+          }
+        }
+        if (_externalImageCacheBytes < 0) {
+          _externalImageCacheBytes = 0;
+        }
+        _externalImageCache[cacheKey] = bytes;
+        _externalImageCacheBytes += bytes.lengthInBytes;
+      }
+      return bytes;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _syncPendingPluginApprovals({String projectId = ''}) async {
+    final pluginRepo = _pluginRepo;
+    if (pluginRepo == null) {
+      return;
+    }
+    try {
+      final list = await pluginRepo.listPendingPluginApprovals(
+        projectId: projectId,
+      );
+      if (_disposed || !ref.mounted) {
+        return;
+      }
+      _updateState(
+        (s) => s.copyWith(
+          pluginApprovals: PluginApprovalCoordinator.reconcilePending(
+            s.pluginApprovals,
+            list,
+          ),
+        ),
+      );
+    } catch (_) {}
   }
 
   /// 应用进入后台或被系统挂起时暂停纯计时器看门狗，防止后台调度冻结引发误杀（`design/0094`）。
@@ -2443,8 +3360,12 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     }
 
     final sessionId = state.activeSessionId;
+    final timelineLatestSeq = TimelineReducer.latestSeq(state.timeline);
+    final localLatestSeq = _lastSessionSeq > timelineLatestSeq
+        ? _lastSessionSeq
+        : timelineLatestSeq;
     final plan = SessionRecoveryCoordinator.plan(
-      localLatestSeq: TimelineReducer.latestSeq(state.timeline),
+      localLatestSeq: localLatestSeq,
       transportAlive: transportAlive,
       streamGapReported: false,
     );
@@ -2707,33 +3628,12 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                   payloadKind == noticev1.NoticeFrame_Payload.heartbeat,
             );
             _armNoticeSoftWatchdog(gen: gen, daemonId: daemonId);
+            if (!_noticeFrameController.isClosed) {
+              _noticeFrameController.add(frame);
+            }
             switch (payloadKind) {
               case noticev1.NoticeFrame_Payload.approvalPending:
-                final p = frame.approvalPending;
-                final exists = state.approvals.any(
-                  (a) => a.approvalId == p.approvalId,
-                );
-                if (!exists) {
-                  final next = PendingApproval(
-                    approvalId: p.approvalId,
-                    sessionId: p.sessionId,
-                    daemonId: state.activeDeviceId,
-                    deviceName: state.activeDevice?.displayName ?? '我的电脑',
-                    projectName: p.subagentTitle.isNotEmpty
-                        ? p.subagentTitle
-                        : p.toolName,
-                    title: p.summary.isNotEmpty
-                        ? p.summary
-                        : '确认执行 ${p.toolName}',
-                    commandPreview: p.toolName,
-                  );
-                  _updateState(
-                    (s) => s.copyWith(
-                      approvals: <PendingApproval>[next, ...state.approvals],
-                    ),
-                  );
-                  unawaited(syncLiveActivity());
-                }
+                _handleApprovalPendingNotice(frame.approvalPending, gen: gen);
               case noticev1.NoticeFrame_Payload.approvalResolved:
                 final r = frame.approvalResolved;
                 _updateState(
@@ -2773,6 +3673,24 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                 unawaited(_refreshSessionsSilently());
               case noticev1.NoticeFrame_Payload.noticeGap:
                 unawaited(_refreshSessionsSilently());
+                unawaited(
+                  _syncPendingPluginApprovals(projectId: state.activeProjectId),
+                );
+              case noticev1.NoticeFrame_Payload.pluginActionApproval:
+                if (frame.pluginActionApproval.hasApproval()) {
+                  final mapped = GrpcPluginRepository.mapPluginActionApproval(
+                    frame.pluginActionApproval.approval,
+                  );
+                  _updateState(
+                    (s) => s.copyWith(
+                      pluginApprovals: PluginApprovalCoordinator.upsert(
+                        s.pluginApprovals,
+                        mapped,
+                      ),
+                    ),
+                  );
+                  unawaited(syncLiveActivity());
+                }
               case noticev1.NoticeFrame_Payload.pluginWindowCommand:
                 if (!_pluginWindowCommandController.isClosed) {
                   _pluginWindowCommandController.add((
@@ -2800,7 +3718,6 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
               case noticev1.NoticeFrame_Payload.harnessCatalogChanged:
               case noticev1.NoticeFrame_Payload.repoLibraryChanged:
               case noticev1.NoticeFrame_Payload.browserControlState:
-              case noticev1.NoticeFrame_Payload.pluginActionApproval:
               case noticev1.NoticeFrame_Payload.computerControlState:
               case noticev1.NoticeFrame_Payload.sessionRightSideChanged:
               case noticev1.NoticeFrame_Payload.automationChanged:
@@ -3096,6 +4013,9 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         _noticeLivenessPolicy.reset(nowMs: _nowMs());
         _startNoticeStream(gen: gen, daemonId: daemonId);
         unawaited(_refreshSessionsSilently());
+        unawaited(
+          _syncPendingPluginApprovals(projectId: state.activeProjectId),
+        );
         if (state.activeSessionId.isNotEmpty) {
           unawaited(selectSession(state.activeSessionId));
         }
@@ -3182,9 +4102,15 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         frame.sessionId != state.activeSessionId) {
       return;
     }
+    final resolvedSid = frame.sessionId.isNotEmpty
+        ? frame.sessionId
+        : (sessionId.isNotEmpty ? sessionId : state.activeSessionId);
     final seq = frame.seq.toInt();
     if (seq > _lastSessionSeq) {
       _lastSessionSeq = seq;
+    }
+    if (!_sessionFrameController.isClosed && resolvedSid.isNotEmpty) {
+      _sessionFrameController.add((sessionId: resolvedSid, frame: frame));
     }
 
     switch (frame.whichEvent()) {
@@ -3197,6 +4123,11 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           seq: seq,
           id: u.clientCmdId.isNotEmpty ? u.clientCmdId : u.messageId,
           text: u.prompt,
+          turnId: frame.turnId,
+          mentions: List<String>.unmodifiable(u.mentions),
+          attachments: u.attachments
+              .map(GrpcSessionRepository.mapAttachmentBlock)
+              .toList(growable: false),
         );
         final updated = existingIdx >= 0
             ? state.timeline
@@ -3206,10 +4137,44 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         _updateState(
           (s) => s.copyWith(
             activeTurnRunning: true,
+            clearPendingTurnQuestion: true,
             timeline: TimelineReducer.merge(updated, <TimelineItem>[item]),
             sessions: _withSessionWaitingAsync(
               s.sessions,
-              frame.sessionId.isNotEmpty ? frame.sessionId : sessionId,
+              resolvedSid,
+              waitingAsync: false,
+              isRunningOverride: true,
+            ),
+          ),
+        );
+
+      case sessionv1.SessionServerFrame_Event.followUpCommitted:
+        final fc = frame.followUpCommitted;
+        if (fc.text.trim().isEmpty) {
+          break;
+        }
+        final itemId = fc.clientCmdId.isNotEmpty
+            ? fc.clientCmdId
+            : 'followup-$seq';
+        final item = UserMessageItem(
+          seq: seq,
+          id: itemId,
+          text: fc.text,
+          turnId: frame.turnId,
+        );
+        final updated = fc.clientCmdId.isNotEmpty
+            ? state.timeline
+                  .where((e) => e.id != fc.clientCmdId)
+                  .toList(growable: false)
+            : state.timeline;
+        _updateState(
+          (s) => s.copyWith(
+            activeTurnRunning: true,
+            clearPendingTurnQuestion: true,
+            timeline: TimelineReducer.merge(updated, <TimelineItem>[item]),
+            sessions: _withSessionWaitingAsync(
+              s.sessions,
+              resolvedSid,
               waitingAsync: false,
               isRunningOverride: true,
             ),
@@ -3218,22 +4183,19 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
 
       case sessionv1.SessionServerFrame_Event.textDelta:
         final td = frame.textDelta;
-        // Q-17：严格过滤外部子代理文本增量，绝不污染主对话正文或误把父会话翻回运行态。
+        // Q-17：严格过滤外部子代理文本增量（由 SubagentInspectorController 独立归集），绝不污染主对话正文。
         if (td.subagentId.trim().isNotEmpty) {
           break;
         }
         final itemId = td.itemId.isNotEmpty
             ? td.itemId
             : 'assistant-${frame.turnId}';
-        final targetSid = frame.sessionId.isNotEmpty
-            ? frame.sessionId
-            : sessionId;
         _updateState(
           (s) => s.copyWith(
             activeTurnRunning: true,
             sessions: _withSessionWaitingAsync(
               s.sessions,
-              targetSid,
+              resolvedSid,
               waitingAsync: false,
               isRunningOverride: true,
             ),
@@ -3252,15 +4214,12 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         if (th.subagentId.trim().isNotEmpty) {
           break;
         }
-        final targetSid = frame.sessionId.isNotEmpty
-            ? frame.sessionId
-            : sessionId;
         _updateState(
           (s) => s.copyWith(
             activeTurnRunning: true,
             sessions: _withSessionWaitingAsync(
               s.sessions,
-              targetSid,
+              resolvedSid,
               waitingAsync: false,
               isRunningOverride: true,
             ),
@@ -3273,15 +4232,16 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         if (msgId.isEmpty && sc.text.trim().isEmpty) {
           break;
         }
-        final targetSid = frame.sessionId.isNotEmpty
-            ? frame.sessionId
-            : sessionId;
         final resolvedId = sc.clientCmdId.isNotEmpty ? sc.clientCmdId : msgId;
         final item = UserMessageItem(
           seq: seq,
           id: resolvedId.isNotEmpty ? resolvedId : 'steer-$seq',
           text: sc.text,
           turnId: frame.turnId,
+          mentions: List<String>.unmodifiable(sc.mentions),
+          attachments: sc.attachments
+              .map(GrpcSessionRepository.mapAttachmentBlock)
+              .toList(growable: false),
         );
         final updated = sc.clientCmdId.isNotEmpty
             ? state.timeline
@@ -3291,10 +4251,11 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         _updateState(
           (s) => s.copyWith(
             activeTurnRunning: true,
+            clearPendingTurnQuestion: true,
             timeline: TimelineReducer.merge(updated, <TimelineItem>[item]),
             sessions: _withSessionWaitingAsync(
               s.sessions,
-              targetSid,
+              resolvedSid,
               waitingAsync: false,
               isRunningOverride: true,
             ),
@@ -3303,7 +4264,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
 
       case sessionv1.SessionServerFrame_Event.toolCallStarted:
         final tc = frame.toolCallStarted;
-        // 依据 `design/0093`：过滤外部子代理工具帧，防止污染主对话时间线与主计划。
+        // 依据 `design/0093` 与 `design/0096`：外部子代理工具帧由 SubagentInspectorController 独立归集。
         if (tc.subagentId.trim().isNotEmpty) {
           break;
         }
@@ -3324,6 +4285,26 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           );
           updateFallbackPlan = true;
         }
+        PendingTurnAskQuestion? detectedTurnQuestion;
+        if (AskQuestionCodec.isAskUserQuestionToolName(tc.toolName)) {
+          final parsedQ = AskQuestionCodec.parseAskQuestionInput(
+            tc.toolName,
+            tc.inputJson,
+          );
+          final hasBlockingSameCall = state.approvals.any(
+            (a) => a.toolCallId.isNotEmpty && a.toolCallId == tc.toolCallId,
+          );
+          if (parsedQ != null && !hasBlockingSameCall) {
+            detectedTurnQuestion = PendingTurnAskQuestion(
+              sessionId: resolvedSid,
+              turnId: frame.turnId,
+              toolCallId: tc.toolCallId,
+              toolName: tc.toolName,
+              payload: parsedQ,
+              rawInputJson: tc.inputJson,
+            );
+          }
+        }
         final mappedCard = tc.hasToolMeta()
             ? NativeToolMapper.fromProto(
                 tc.toolMeta,
@@ -3331,15 +4312,33 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                 fallbackPhase: NativeToolPhase.running,
               )
             : null;
-        final targetSid = frame.sessionId.isNotEmpty
-            ? frame.sessionId
-            : sessionId;
+        var nextTimeline = mappedCard != null
+            ? NativeToolMapper.applyNativeToolToTimeline(
+                state.timeline,
+                seq: seq,
+                traceGroupId: groupId,
+                card: mappedCard,
+              )
+            : TimelineReducer.upsertProcessStep(
+                state.timeline,
+                seq: seq,
+                groupId: groupId,
+                stepDescription: '执行 ${tc.toolName}',
+              );
+        if (tc.linkedSubagentId.trim().isNotEmpty) {
+          nextTimeline = _attachLinkedSubagentToTrace(
+            nextTimeline,
+            groupId: groupId,
+            subagentId: tc.linkedSubagentId.trim(),
+          );
+        }
         _updateState(
           (s) => s.copyWith(
             activeTurnRunning: true,
+            pendingTurnQuestion: detectedTurnQuestion ?? s.pendingTurnQuestion,
             sessions: _withSessionWaitingAsync(
               s.sessions,
-              targetSid,
+              resolvedSid,
               waitingAsync: false,
               isRunningOverride: true,
             ),
@@ -3348,25 +4347,12 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
             planSteps: updateFallbackPlan
                 ? (fallbackPlan?.entries ?? const <PlanStepModel>[])
                 : s.planSteps,
-            timeline: mappedCard != null
-                ? NativeToolMapper.applyNativeToolToTimeline(
-                    s.timeline,
-                    seq: seq,
-                    traceGroupId: groupId,
-                    card: mappedCard,
-                  )
-                : TimelineReducer.upsertProcessStep(
-                    s.timeline,
-                    seq: seq,
-                    groupId: groupId,
-                    stepDescription: '执行 ${tc.toolName}',
-                  ),
+            timeline: nextTimeline,
           ),
         );
 
       case sessionv1.SessionServerFrame_Event.toolCallCompleted:
         final tc = frame.toolCallCompleted;
-        // 依据 `design/0093`：过滤外部子代理工具帧，防止污染主对话时间线与主计划。
         if (tc.subagentId.trim().isNotEmpty) {
           break;
         }
@@ -3387,6 +4373,10 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           );
           updateFallbackPlan = true;
         }
+        final clearQuestion =
+            state.pendingTurnQuestion != null &&
+            state.pendingTurnQuestion!.toolCallId == tc.toolCallId &&
+            AskQuestionCodec.hasRealAskQuestionAnswerOutput(tc.output);
         final mappedCard = tc.hasToolMeta()
             ? NativeToolMapper.fromProto(
                 tc.toolMeta,
@@ -3396,15 +4386,34 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                     : NativeToolPhase.succeeded,
               )
             : null;
-        final targetSid = frame.sessionId.isNotEmpty
-            ? frame.sessionId
-            : sessionId;
+        var nextTimeline = mappedCard != null
+            ? NativeToolMapper.applyNativeToolToTimeline(
+                state.timeline,
+                seq: seq,
+                traceGroupId: groupId,
+                card: mappedCard,
+              )
+            : TimelineReducer.upsertProcessStep(
+                state.timeline,
+                seq: seq,
+                groupId: groupId,
+                stepDescription:
+                    '${tc.isError ? '失败' : '完成'} ${tc.toolName}',
+              );
+        if (tc.linkedSubagentId.trim().isNotEmpty) {
+          nextTimeline = _attachLinkedSubagentToTrace(
+            nextTimeline,
+            groupId: groupId,
+            subagentId: tc.linkedSubagentId.trim(),
+          );
+        }
         _updateState(
           (s) => s.copyWith(
             activeTurnRunning: true,
+            clearPendingTurnQuestion: clearQuestion,
             sessions: _withSessionWaitingAsync(
               s.sessions,
-              targetSid,
+              resolvedSid,
               waitingAsync: false,
               isRunningOverride: true,
             ),
@@ -3413,20 +4422,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
             planSteps: updateFallbackPlan
                 ? (fallbackPlan?.entries ?? const <PlanStepModel>[])
                 : s.planSteps,
-            timeline: mappedCard != null
-                ? NativeToolMapper.applyNativeToolToTimeline(
-                    s.timeline,
-                    seq: seq,
-                    traceGroupId: groupId,
-                    card: mappedCard,
-                  )
-                : TimelineReducer.upsertProcessStep(
-                    s.timeline,
-                    seq: seq,
-                    groupId: groupId,
-                    stepDescription:
-                        '${tc.isError ? '失败' : '完成'} ${tc.toolName}',
-                  ),
+            timeline: nextTimeline,
           ),
         );
 
@@ -3492,13 +4488,22 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           deviceName: state.activeDevice?.displayName ?? '我的电脑',
           projectName: state.activeSession?.projectName ?? '当前项目',
         );
-        final exists = state.approvals.any(
-          (a) => a.approvalId == mapped.approvalId,
+        final clearSameQuestion =
+            state.pendingTurnQuestion != null &&
+            mapped.toolCallId.isNotEmpty &&
+            state.pendingTurnQuestion!.toolCallId == mapped.toolCallId;
+        final nextApprovals = ApprovalCoordinator.upsertIncoming(
+          state.approvals,
+          mapped,
         );
-        if (!exists) {
+        if (!identical(nextApprovals, state.approvals) || clearSameQuestion) {
           _updateState(
             (s) => s.copyWith(
-              approvals: <PendingApproval>[mapped, ...state.approvals],
+              clearPendingTurnQuestion: clearSameQuestion,
+              approvals: ApprovalCoordinator.upsertIncoming(
+                s.approvals,
+                mapped,
+              ),
             ),
           );
           unawaited(syncLiveActivity());
@@ -3530,22 +4535,36 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           );
         }
 
+      case sessionv1.SessionServerFrame_Event.slashCommandOutput:
+        final so = frame.slashCommandOutput;
+        final item = SlashOutputTimelineItem(
+          seq: seq,
+          id: 'slash-out-$seq',
+          command: so.command,
+          output: so.output,
+          isError: so.isError,
+          undoCount: so.undoCount,
+        );
+        _updateState(
+          (s) => s.copyWith(
+            undoCount: so.hasUndoCount() ? so.undoCount : s.undoCount,
+            timeline: TimelineReducer.merge(s.timeline, <TimelineItem>[item]),
+          ),
+        );
+
       case sessionv1.SessionServerFrame_Event.turnSettled:
         final settledCtx = frame.turnSettled.hasContextWindow()
             ? GrpcSessionRepository.mapContextWindow(
                 frame.turnSettled.contextWindow,
               )
             : null;
-        final settledSid = frame.sessionId.isNotEmpty
-            ? frame.sessionId
-            : sessionId;
         _updateState(
           (s) => s.copyWith(
             activeTurnRunning: false,
             contextWindow: settledCtx ?? s.contextWindow,
             sessions: _withSessionWaitingAsync(
               s.sessions,
-              settledSid,
+              resolvedSid,
               waitingAsync: false,
               isRunningOverride: false,
             ),
@@ -3555,15 +4574,13 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         unawaited(_refreshSessionsSilently());
 
       case sessionv1.SessionServerFrame_Event.turnAborted:
-        final abortedSid = frame.sessionId.isNotEmpty
-            ? frame.sessionId
-            : sessionId;
         _updateState(
           (s) => s.copyWith(
             activeTurnRunning: false,
+            clearPendingTurnQuestion: true,
             sessions: _withSessionWaitingAsync(
               s.sessions,
-              abortedSid,
+              resolvedSid,
               waitingAsync: false,
               isRunningOverride: false,
             ),
@@ -3580,20 +4597,32 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         );
 
       case sessionv1.SessionServerFrame_Event.sessionRolledBack:
-        if (frame.sessionRolledBack.mode !=
-            sessionv1.RollbackMode.ROLLBACK_MODE_FILES_ONLY) {
+        final rb = frame.sessionRolledBack;
+        if (rb.mode != sessionv1.RollbackMode.ROLLBACK_MODE_FILES_ONLY) {
           _planSlotRevisions.clear();
           _sessionPlanEvents.clear();
         }
-        unawaited(selectSession(sessionId));
+        _updateState(
+          (s) => s.copyWith(
+            undoCount: rb.undoCount,
+            redoCount: rb.redoCount,
+          ),
+        );
+        unawaited(selectSession(resolvedSid));
 
       case sessionv1.SessionServerFrame_Event.sessionRedone:
-        if (frame.sessionRedone.mode !=
-            sessionv1.RollbackMode.ROLLBACK_MODE_FILES_ONLY) {
+        final rd = frame.sessionRedone;
+        if (rd.mode != sessionv1.RollbackMode.ROLLBACK_MODE_FILES_ONLY) {
           _planSlotRevisions.clear();
           _sessionPlanEvents.clear();
         }
-        unawaited(selectSession(sessionId));
+        _updateState(
+          (s) => s.copyWith(
+            undoCount: rd.undoCount,
+            redoCount: rd.redoCount,
+          ),
+        );
+        unawaited(selectSession(resolvedSid));
 
       case sessionv1.SessionServerFrame_Event.watchAttached:
         final att = frame.watchAttached;
@@ -3637,21 +4666,20 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                 commonv1
                     .SessionForegroundPhase
                     .SESSION_FOREGROUND_PHASE_WAITING_ASYNC;
-        final attSid = frame.sessionId.isNotEmpty ? frame.sessionId : sessionId;
         final attachedContextWindow = att.hasLatestContextWindow()
             ? GrpcSessionRepository.mapContextWindow(att.latestContextWindow)
             : null;
         _updateState(
           (s) => s.copyWith(
             approvals: _mergeSessionApprovals(
-              sessionId: sessionId,
+              sessionId: resolvedSid,
               incoming: incoming,
             ),
             activeTurnRunning: attRunning && !attWaitingAsync,
             contextWindow: attachedContextWindow ?? s.contextWindow,
             sessions: _withSessionWaitingAsync(
               s.sessions,
-              attSid,
+              resolvedSid,
               waitingAsync: attWaitingAsync,
               isRunningOverride: attRunning,
             ),
@@ -3684,11 +4712,18 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         }
         break;
 
+      case sessionv1.SessionServerFrame_Event.continuationCommitted:
+        if (frame.continuationCommitted.hasUpdatedSession()) {
+          final seg = frame.continuationCommitted.updatedSession.activeSegmentId
+              .toInt();
+          if (seg > 0) {
+            _updateState((s) => s.copyWith(activeSegmentId: seg));
+          }
+        }
+
       case sessionv1.SessionServerFrame_Event.heartbeat:
       case sessionv1.SessionServerFrame_Event.streamGap:
-      case sessionv1.SessionServerFrame_Event.followUpCommitted:
       case sessionv1.SessionServerFrame_Event.toolCallDelta:
-      case sessionv1.SessionServerFrame_Event.slashCommandOutput:
       case sessionv1.SessionServerFrame_Event.systemNotice:
       case sessionv1.SessionServerFrame_Event.queueUpdated:
       case sessionv1.SessionServerFrame_Event.subagentUpdated:
@@ -3696,7 +4731,6 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       case sessionv1.SessionServerFrame_Event.availableCommandsUpdated:
       case sessionv1.SessionServerFrame_Event.controlChanged:
       case sessionv1.SessionServerFrame_Event.continuationUpdated:
-      case sessionv1.SessionServerFrame_Event.continuationCommitted:
       case sessionv1.SessionServerFrame_Event.approvalExecutionChanged:
         break;
 
@@ -3710,20 +4744,50 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                 commonv1
                     .SessionForegroundPhase
                     .SESSION_FOREGROUND_PHASE_WAITING_ASYNC;
-        final sid = frame.sessionId.isNotEmpty
-            ? frame.sessionId
-            : (sessionId.isNotEmpty ? sessionId : state.activeSessionId);
         _patchSessionWaitingAsync(
-          sid,
+          resolvedSid,
           waitingAsync: waitingAsync,
           isRunningOverride: rtRunning,
-          updateActiveTurnRunning: sid == state.activeSessionId,
+          updateActiveTurnRunning: resolvedSid == state.activeSessionId,
         );
 
       case sessionv1.SessionServerFrame_Event.backgroundTaskUpdated:
       case sessionv1.SessionServerFrame_Event.notSet:
         break;
     }
+  }
+
+  List<TimelineItem> _attachLinkedSubagentToTrace(
+    List<TimelineItem> items, {
+    required String groupId,
+    required String subagentId,
+  }) {
+    final idx = items.indexWhere(
+      (it) => it is ProcessTraceGroupItem && it.id == groupId,
+    );
+    if (idx < 0) {
+      return items;
+    }
+    final prev = items[idx] as ProcessTraceGroupItem;
+    if (prev.linkedSubagentIds.contains(subagentId)) {
+      return items;
+    }
+    final copy = List<TimelineItem>.from(items);
+    copy[idx] = ProcessTraceGroupItem(
+      seq: prev.seq,
+      id: prev.id,
+      summary: prev.summary,
+      steps: prev.steps,
+      checkpointLabel: prev.checkpointLabel,
+      checkpointHash: prev.checkpointHash,
+      diffAdditions: prev.diffAdditions,
+      diffDeletions: prev.diffDeletions,
+      linkedSubagentIds: List<String>.unmodifiable(<String>[
+        ...prev.linkedSubagentIds,
+        subagentId,
+      ]),
+    );
+    return List<TimelineItem>.unmodifiable(copy);
   }
 
   /// 仅供单元测试在无真实 gRPC 连接下验证会话增量帧状态迁移（BUG 0195）。
@@ -4096,10 +5160,189 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     required String sessionId,
     required List<PendingApproval> incoming,
   }) {
-    final otherSessions = state.approvals
-        .where((a) => a.sessionId != sessionId)
+    return ApprovalCoordinator.mergeSessionSnapshot(
+      state.approvals,
+      sessionId: sessionId,
+      incoming: incoming,
+    );
+  }
+
+  void _clearExternalImageCache() {
+    _externalImageCache.clear();
+    _externalImageCacheBytes = 0;
+  }
+
+  String _formatApprovalRejectedMessage(String actionLabel, String rawMessage) {
+    final trimmed = rawMessage.trim();
+    if (trimmed.isEmpty) {
+      return '远端电脑未能受理「$actionLabel」，请稍后重试。';
+    }
+    if (RegExp(r'[\u4e00-\u9fff]').hasMatch(trimmed) &&
+        !trimmed.toLowerCase().startsWith('grpc error')) {
+      return trimmed;
+    }
+    return formatActionFailureForUser(actionLabel, rawMessage: trimmed);
+  }
+
+  List<PendingApproval> _convergeAlreadyResolvedApproval(
+    List<PendingApproval> list, {
+    required String approvalId,
+  }) {
+    final reopenedForConvergence = list
+        .map(
+          (item) => item.approvalId == approvalId
+              ? item.copyWith(state: ApprovalDecisionState.pending)
+              : item,
+        )
         .toList(growable: false);
-    return <PendingApproval>[...incoming, ...otherSessions];
+    return ApprovalCoordinator.applyRemoteResolution(
+      reopenedForConvergence,
+      approvalId: approvalId,
+      resolvedByDevice: '其他已登录终端',
+    );
+  }
+
+  void _handleApprovalPendingNotice(
+    noticev1.ApprovalPendingNotice p, {
+    required int gen,
+  }) {
+    if (p.approvalId.isEmpty) {
+      return;
+    }
+    final hadNonLightweight = state.approvals.any(
+      (a) => a.approvalId == p.approvalId && !a.isLightweightNotice,
+    );
+    final isInteractiveNotice =
+        AskQuestionCodec.isAskUserQuestionToolName(p.toolName) ||
+        p.interactionKind.trim().isNotEmpty;
+    final resolvedTitle = p.summary.trim().isNotEmpty
+        ? p.summary.trim()
+        : (isInteractiveNotice
+              ? '待您确认下一步选项'
+              : (p.toolName.isNotEmpty ? '确认执行 ${p.toolName}' : '待确认操作'));
+    final next = PendingApproval(
+      approvalId: p.approvalId,
+      sessionId: p.sessionId,
+      daemonId: state.activeDeviceId,
+      deviceName: state.activeDevice?.displayName ?? '我的电脑',
+      projectName: p.subagentTitle.isNotEmpty
+          ? p.subagentTitle
+          : (p.originTitle.isNotEmpty ? p.originTitle : '当前项目'),
+      title: resolvedTitle,
+      commandPreview: isInteractiveNotice ? '' : p.toolName,
+      requiresBiometric: true,
+      disallowAllowAlways: true,
+      toolCallId: p.toolCallId,
+      toolName: p.toolName,
+      originSessionId: p.originSessionId,
+      expandsParentScope: p.expandsParentScope,
+      interactionKind: p.interactionKind,
+      subagentId: p.subagentId,
+      subagentTitle: p.subagentTitle,
+      originHarnessKind: GrpcSessionRepository.mapHarnessKindToAgentKind(
+        p.originHarnessKind,
+      ),
+      originModelId: p.originModelId,
+      originTitle: p.originTitle,
+      decisionContext: p.decisionContext,
+      isLightweightNotice: true,
+    );
+    _updateState(
+      (s) => s.copyWith(
+        approvals: ApprovalCoordinator.upsertIncoming(s.approvals, next),
+      ),
+    );
+    unawaited(syncLiveActivity());
+
+    final activeSid = state.activeSessionId;
+    final isActiveOrDelegatedChild =
+        activeSid.isNotEmpty &&
+        (p.sessionId == activeSid ||
+            p.parentSessionId == activeSid ||
+            (p.originSessionId.isNotEmpty && p.originSessionId == activeSid) ||
+            state.sessions.any(
+              (s) =>
+                  s.sessionId == p.sessionId && s.parentSessionId == activeSid,
+            ));
+    if (isActiveOrDelegatedChild &&
+        !hadNonLightweight &&
+        p.sessionId.isNotEmpty) {
+      unawaited(
+        _enrichLightweightApprovalSilently(
+          targetSessionId: p.sessionId,
+          approvalId: p.approvalId,
+          expectedGen: gen,
+        ),
+      );
+    }
+  }
+
+  Future<void> _enrichLightweightApprovalSilently({
+    required String targetSessionId,
+    required String approvalId,
+    required int expectedGen,
+  }) async {
+    final repo = activeSessionRepo;
+    if (repo == null ||
+        _disposed ||
+        !ref.mounted ||
+        expectedGen != _connectionGen ||
+        !_inFlightApprovalEnrichIds.add(approvalId)) {
+      return;
+    }
+    try {
+      final snapshot = await repo.getSessionSnapshot(
+        sessionId: targetSessionId,
+        deviceId: state.activeDeviceId,
+        deviceName: state.activeDevice?.displayName ?? '我的电脑',
+      );
+      if (_disposed || !ref.mounted || expectedGen != _connectionGen) {
+        return;
+      }
+      var nextApprovals = state.approvals;
+      var changed = false;
+      for (final full in snapshot.approvals) {
+        final updated = ApprovalCoordinator.upsertIncoming(nextApprovals, full);
+        if (!identical(updated, nextApprovals)) {
+          nextApprovals = updated;
+          changed = true;
+        }
+      }
+      if (changed) {
+        _updateState((s) => s.copyWith(approvals: nextApprovals));
+        unawaited(syncLiveActivity());
+      }
+    } catch (_) {
+      // 静默容错：等待后续 WatchSession 完整审批帧或显式快照水合原位升级。
+    } finally {
+      _inFlightApprovalEnrichIds.remove(approvalId);
+    }
+  }
+
+  /// 仅供组件/控制器回归测试在无活跃长流时直接注入节点通知帧验证状态收敛。
+  void applyNoticeFrameForTesting(noticev1.NoticeFrame frame) {
+    if (!_noticeFrameController.isClosed) {
+      _noticeFrameController.add(frame);
+    }
+    switch (frame.whichPayload()) {
+      case noticev1.NoticeFrame_Payload.approvalPending:
+        _handleApprovalPendingNotice(frame.approvalPending, gen: _connectionGen);
+      case noticev1.NoticeFrame_Payload.approvalResolved:
+        final r = frame.approvalResolved;
+        _updateState(
+          (s) => s.copyWith(
+            approvals: ApprovalCoordinator.applyRemoteResolution(
+              state.approvals,
+              approvalId: r.approvalId,
+              resolvedByDevice: r.resolvedByClientId.isNotEmpty
+                  ? r.resolvedByClientId
+                  : '其他已登录终端',
+            ),
+          ),
+        );
+      default:
+        break;
+    }
   }
 
   String _resolveProjectRoot(projv1.ProjectSummary project) {
@@ -4213,6 +5456,18 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     if (!_pluginWindowCommandController.isClosed) {
       unawaited(_pluginWindowCommandController.close());
     }
+    if (!_sessionSnapshotHydratedController.isClosed) {
+      unawaited(_sessionSnapshotHydratedController.close());
+    }
+    if (!_sessionFrameController.isClosed) {
+      unawaited(_sessionFrameController.close());
+    }
+    if (!_noticeFrameController.isClosed) {
+      unawaited(_noticeFrameController.close());
+    }
+    _latestHydratedSnapshots.clear();
+    _clearExternalImageCache();
+    _inFlightApprovalEnrichIds.clear();
     if (_services.systemLink case final DisposablePlatformPort port) {
       unawaited(port.dispose());
     }
