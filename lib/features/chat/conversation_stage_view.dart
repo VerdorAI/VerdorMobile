@@ -13,6 +13,7 @@
 library;
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
@@ -25,6 +26,7 @@ import 'package:verdor_mobile/domain/timeline/plan_extractor.dart';
 import 'package:verdor_mobile/domain/timeline/timeline_models.dart';
 import 'package:verdor_mobile/features/chat/chat_composer_bar.dart';
 import 'package:verdor_mobile/features/chat/subsession_control_banner.dart';
+import 'package:verdor_mobile/features/state/plugin_windows_state.dart';
 import 'package:verdor_mobile/features/state/subagent_inspector_state.dart';
 import 'package:verdor_mobile/features/workspace_state.dart';
 import 'package:verdor_mobile/ui/icons/verdor_icons.dart';
@@ -571,6 +573,414 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
     );
   }
 
+  Future<void> _showPluginActionNotice(
+    PaperInkTokens t, {
+    required String title,
+    required String message,
+  }) async {
+    if (!mounted) {
+      return;
+    }
+    await showHeadlessPopover<void>(
+      context: context,
+      tokens: t,
+      builder: (dialogCtx) => Padding(
+        padding: const EdgeInsets.all(6),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              title,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: t.foreground,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              message,
+              style: TextStyle(
+                fontSize: 12.5,
+                height: 1.55,
+                color: t.mutedForeground,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<bool> _confirmPluginAction(
+    PaperInkTokens t, {
+    required String pluginDisplayName,
+    required PluginToolActionModel action,
+  }) async {
+    final isDestructive = action.tone == 'destructive';
+    final confirmed = await showHeadlessPopover<bool>(
+      context: context,
+      tokens: t,
+      centered: true,
+      builder: (dialogCtx) => Padding(
+        padding: const EdgeInsets.all(6),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              '确认执行「${action.label}」',
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: t.foreground,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '即将向扩展「$pluginDisplayName」发起该操作，请确认是否继续。',
+              style: TextStyle(
+                fontSize: 12.5,
+                height: 1.55,
+                color: t.mutedForeground,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: GestureDetector(
+                    key: const ValueKey<String>(
+                      'plugin_action_confirm_cancel',
+                    ),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => Navigator.of(dialogCtx).pop(false),
+                    child: Container(
+                      height: 38,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: t.secondary,
+                        borderRadius: BorderRadius.circular(MobileRadii.ctrl),
+                        border: Border.all(color: t.border),
+                      ),
+                      child: Text(
+                        '取消',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: t.foreground,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: GestureDetector(
+                    key: const ValueKey<String>(
+                      'plugin_action_confirm_accept',
+                    ),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => Navigator.of(dialogCtx).pop(true),
+                    child: Container(
+                      height: 38,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: isDestructive ? t.destructiveSoft : t.primary,
+                        borderRadius: BorderRadius.circular(MobileRadii.ctrl),
+                        border: Border.all(
+                          color: isDestructive ? t.destructive : t.primary,
+                        ),
+                      ),
+                      child: Text(
+                        '确认执行',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: isDestructive
+                              ? t.destructive
+                              : t.primaryForeground,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+    return confirmed == true;
+  }
+
+  Future<void> _handlePluginToolAction(
+    PaperInkTokens t,
+    PluginNativeToolCard card,
+    PluginToolActionModel action,
+  ) async {
+    if (action.kind == PluginToolActionKindModel.unknown) {
+      return;
+    }
+    final wsState = ref.read(mobileWorkspaceProvider);
+    final daemonId = wsState.activeDeviceId;
+    final workspaceRoot = wsState.activeWorkspaceRoot;
+    final sessionId = widget.sessionId.isNotEmpty
+        ? widget.sessionId
+        : wsState.activeSessionId;
+
+    if (daemonId.isEmpty || card.pluginId.trim().isEmpty) {
+      await _showPluginActionNotice(
+        t,
+        title: '无法执行扩展操作',
+        message: '当前尚未连接到归属远端电脑，请连接后再试。',
+      );
+      return;
+    }
+
+    final normalizedRoot = workspaceRoot.trim();
+    final pluginCtrl = ref.read(pluginWindowsProvider.notifier);
+    final currentPluginState = ref.read(pluginWindowsProvider);
+    if (!currentPluginState.pluginsByDevice.containsKey(daemonId) ||
+        currentPluginState.syncedWorkspaceRootByDevice[daemonId] !=
+            normalizedRoot) {
+      await pluginCtrl.syncPluginsForDevice(
+        daemonId: daemonId,
+        workspaceRoot: normalizedRoot,
+      );
+      if (!mounted) {
+        return;
+      }
+    }
+
+    final syncedPluginState = ref.read(pluginWindowsProvider);
+    if (!syncedPluginState.pluginsByDevice.containsKey(daemonId) ||
+        syncedPluginState.syncedWorkspaceRootByDevice[daemonId] !=
+            normalizedRoot) {
+      await _showPluginActionNotice(
+        t,
+        title: '无法校验扩展状态',
+        message: '未能同步当前工作区的扩展配置，请检查网络连接后重试。',
+      );
+      return;
+    }
+
+    final plugin = pluginCtrl.findPlugin(
+      daemonId: daemonId,
+      pluginId: card.pluginId,
+    );
+    if (plugin == null || !plugin.isActionable) {
+      await _showPluginActionNotice(
+        t,
+        title: '扩展当前不可用',
+        message:
+            '扩展「${card.effectivePluginName}」未启用、尚未信任、待复核权限或处于异常状态，无法执行此操作。',
+      );
+      return;
+    }
+
+    if (action.requiresConfirmation) {
+      final confirmed = await _confirmPluginAction(
+        t,
+        pluginDisplayName: plugin.displayName,
+        action: action,
+      );
+      if (!confirmed || !mounted) {
+        return;
+      }
+    }
+
+    switch (action.kind) {
+      case PluginToolActionKindModel.openView:
+        final targetViewId = action.targetId.trim();
+        final matched = plugin.matchRegisteredView(targetViewId);
+        if (!plugin.hasRightSideAbility || matched == null) {
+          await _showPluginActionNotice(
+            t,
+            title: '暂无法打开该视图',
+            message: '扩展「${plugin.displayName}」未声明匹配此详情页的注册视图。',
+          );
+          return;
+        }
+        final payload = _tryDecodeJsonMap(action.payloadJson);
+        final openSheet =
+            payload['openSheet'] == true || payload['open_sheet'] == true;
+        final optimisticTitle = _readPayloadString(
+          payload,
+          'optimisticTitle',
+          'optimistic_title',
+        );
+        final rawInitial = payload['initialState'] ?? payload['initial_state'];
+        final initialState = rawInitial is Map<dynamic, dynamic>
+            ? rawInitial.map<String, Object?>(
+                (k, v) => MapEntry<String, Object?>(k.toString(), v),
+              )
+            : const <String, Object?>{};
+        final resolvedSlot = (openSheet || matched.slot == 'sheet')
+            ? 'sheet'
+            : (matched.slot.isNotEmpty ? matched.slot : 'compact');
+        final opened = await pluginCtrl.openPluginViewPanel(
+          daemonId: daemonId,
+          pluginId: plugin.pluginId,
+          viewId: targetViewId,
+          workspaceRoot: normalizedRoot,
+          sessionId: sessionId,
+          title: optimisticTitle.isNotEmpty ? optimisticTitle : null,
+          slot: resolvedSlot,
+          initialState: initialState,
+        );
+        if (opened == null && mounted) {
+          await _showPluginActionNotice(
+            t,
+            title: '已达扩展面板数量上限',
+            message: '请先关闭部分已打开的扩展面板后再试。',
+          );
+        }
+
+      case PluginToolActionKindModel.openWindow:
+        final targetKey = action.targetId.trim();
+        final bp = plugin.findWindowBlueprint(targetKey);
+        if (!plugin.hasWindowAbility || bp == null || !bp.isMobileVisible) {
+          await _showPluginActionNotice(
+            t,
+            title: '暂无法打开扩展窗口',
+            message: '扩展「${plugin.displayName}」未在当前设备提供该独立窗口。',
+          );
+          return;
+        }
+        final opened = await pluginCtrl.openRegisteredWindow(
+          daemonId: daemonId,
+          pluginId: plugin.pluginId,
+          windowKey: bp.windowKey,
+          workspaceRoot: normalizedRoot,
+          sessionId: sessionId,
+        );
+        if (opened == null && mounted) {
+          await _showPluginActionNotice(
+            t,
+            title: '已达扩展面板数量上限',
+            message: '请先关闭部分已打开的扩展面板后再试。',
+          );
+        }
+
+      case PluginToolActionKindModel.invokeAction:
+        final actionId = action.targetId.trim();
+        if (!plugin.hasSduiAbility || actionId.isEmpty) {
+          await _showPluginActionNotice(
+            t,
+            title: '暂不支持此扩展动作',
+            message: '扩展「${plugin.displayName}」未提供可执行的声明式动作能力。',
+          );
+          return;
+        }
+        try {
+          final result = await pluginCtrl.invokeTimelinePluginAction(
+            daemonId: daemonId,
+            pluginId: plugin.pluginId,
+            workspaceRoot: normalizedRoot,
+            sessionId: sessionId,
+            actionId: actionId,
+            payloadJson: action.payloadJson,
+          );
+          if (!mounted) {
+            return;
+          }
+          if (result == null || !result.ok) {
+            await _showPluginActionNotice(
+              t,
+              title: '扩展操作未完成',
+              message:
+                  (result != null && result.errorMessage.trim().isNotEmpty)
+                      ? result.errorMessage.trim()
+                      : '执行扩展操作未完成，请稍后重试。',
+            );
+          }
+        } catch (_) {
+          if (mounted) {
+            await _showPluginActionNotice(
+              t,
+              title: '扩展操作执行失败',
+              message: '与远端电脑通信失败，请检查网络连接后重试。',
+            );
+          }
+        }
+
+      case PluginToolActionKindModel.navigateTarget:
+        if (!plugin.hasPermission('ui:navigate')) {
+          await _showPluginActionNotice(
+            t,
+            title: '未获工作区跳转权限',
+            message: '扩展「${plugin.displayName}」未被授予工作区定位权限，已阻止跳转。',
+          );
+          return;
+        }
+        final payload = _tryDecodeJsonMap(action.payloadJson);
+        final module = _readPayloadString(payload, 'module').toLowerCase();
+        final mountId = _readPayloadString(payload, 'mountId', 'mount_id');
+        final validModule = module == 'files' || module == 'git';
+        if (!validModule || mountId.isEmpty) {
+          await _showPluginActionNotice(
+            t,
+            title: '无法定位目标文件',
+            message: '该跳转目标缺少有效工作区范围或模块标识，已阻止打开。',
+          );
+          return;
+        }
+        final rawRelValue =
+            payload['relativePath'] ??
+            payload['relative_path'] ??
+            payload['path'];
+        if (rawRelValue != null && rawRelValue is! String) {
+          await _showPluginActionNotice(
+            t,
+            title: '无法定位目标文件',
+            message: '该跳转目标文件路径不合法，已阻止打开。',
+          );
+          return;
+        }
+        final rawRelPath = rawRelValue is String ? rawRelValue.trim() : '';
+        if (rawRelPath.isEmpty) {
+          widget.onOpenWorkspace();
+          return;
+        }
+        final safePath = _sanitizeWorkspaceNavigatePath(rawRelPath);
+        if (safePath == null) {
+          await _showPluginActionNotice(
+            t,
+            title: '无法定位目标文件',
+            message: '该跳转目标缺少有效工作区范围或路径不合法，已阻止打开。',
+          );
+          return;
+        }
+        widget.onOpenWorkspaceFile(safePath);
+
+      case PluginToolActionKindModel.unknown:
+        break;
+    }
+  }
+
+  bool _isPluginActionInteractive(
+    PluginWindowsState pluginState,
+    String daemonId,
+    String workspaceRoot,
+    NativeToolCardModel card,
+  ) {
+    if (card is! PluginNativeToolCard || card.actions.isEmpty) {
+      return false;
+    }
+    final normalizedRoot = workspaceRoot.trim();
+    if (daemonId.isEmpty ||
+        !pluginState.pluginsByDevice.containsKey(daemonId) ||
+        pluginState.syncedWorkspaceRootByDevice[daemonId] != normalizedRoot) {
+      return true;
+    }
+    final activePlugins = pluginState.pluginsByDevice[daemonId]!;
+    return activePlugins.any(
+      (p) => p.pluginId == card.pluginId && p.isActionable,
+    );
+  }
+
   SessionSummary? _resolveSession(MobileWorkspaceState state) {
     for (final s in state.sessions) {
       if (s.sessionId == widget.sessionId) {
@@ -630,6 +1040,7 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
     final state = ref.watch(mobileWorkspaceProvider);
     final notifier = ref.read(mobileWorkspaceProvider.notifier);
     final subagentState = ref.watch(subagentInspectorProvider);
+    final pluginState = ref.watch(pluginWindowsProvider);
     final session = _resolveSession(state);
     final rimApprovals = _resolveSessionApprovals(state);
     final primaryRimApproval = rimApprovals.firstOrNull;
@@ -723,7 +1134,13 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
           Expanded(
             child: isTimelineCompletelyEmpty
                 ? _buildEmptyTimeline(t, session)
-                : _buildAnchoredScrollView(t, state, notifier, sessionThreads),
+                : _buildAnchoredScrollView(
+                    t,
+                    state,
+                    notifier,
+                    sessionThreads,
+                    pluginState,
+                  ),
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(10, 0, 10, bottomPad),
@@ -795,6 +1212,7 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
     MobileWorkspaceState state,
     MobileWorkspaceNotifier notifier,
     Map<String, SubagentThreadSnapshot> sessionThreads,
+    PluginWindowsState pluginState,
   ) {
     final older = state.olderTimeline;
     final showOlderHeader =
@@ -836,7 +1254,15 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
                       ? ValueKey<String>('older_tl_${item.id}')
                       : null,
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: _buildTimelineEntry(t, item, notifier, sessionThreads),
+                  child: _buildTimelineEntry(
+                    t,
+                    item,
+                    notifier,
+                    sessionThreads,
+                    pluginState,
+                    state.activeDeviceId,
+                    state.activeWorkspaceRoot,
+                  ),
                 );
               }, childCount: upwardCount),
             ),
@@ -869,7 +1295,15 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
                   16,
                   isLastMain ? 20 : 0,
                 ),
-                child: _buildTimelineEntry(t, item, notifier, sessionThreads),
+                child: _buildTimelineEntry(
+                  t,
+                  item,
+                  notifier,
+                  sessionThreads,
+                  pluginState,
+                  state.activeDeviceId,
+                  state.activeWorkspaceRoot,
+                ),
               );
             }, childCount: mainCount),
           ),
@@ -1318,6 +1752,9 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
     TimelineItem item,
     MobileWorkspaceNotifier notifier,
     Map<String, SubagentThreadSnapshot> sessionThreads,
+    PluginWindowsState pluginState,
+    String activeDeviceId,
+    String activeWorkspaceRoot,
   ) {
     return switch (item) {
       UserMessageItem() => _buildUserMessage(t, item, notifier),
@@ -1371,6 +1808,16 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
               unawaited(notifier.selectSession(card.targetSessionId));
             }
           },
+          onTapPluginAction:
+              _isPluginActionInteractive(
+                pluginState,
+                activeDeviceId,
+                activeWorkspaceRoot,
+                item.card,
+              )
+              ? (card, action) =>
+                    unawaited(_handlePluginToolAction(t, card, action))
+              : null,
         ),
       ),
       AssistantMarkdownItem() => Padding(
@@ -1681,4 +2128,63 @@ Color _contextRingColor(PaperInkTokens t, int percent) {
     return t.amber;
   }
   return t.emphasis;
+}
+
+Map<String, dynamic> _tryDecodeJsonMap(String rawJson) {
+  final trimmed = rawJson.trim();
+  if (trimmed.isEmpty) {
+    return const <String, dynamic>{};
+  }
+  try {
+    final decoded = jsonDecode(trimmed);
+    if (decoded is Map<dynamic, dynamic>) {
+      return decoded.map<String, dynamic>(
+        (key, value) => MapEntry<String, dynamic>(key.toString(), value),
+      );
+    }
+  } catch (_) {}
+  return const <String, dynamic>{};
+}
+
+String _readPayloadString(
+  Map<String, dynamic> payload,
+  String key1, [
+  String? key2,
+  String? key3,
+]) {
+  for (final key in <String?>[key1, key2, key3]) {
+    if (key == null) {
+      continue;
+    }
+    final value = payload[key];
+    if (value is String && value.trim().isNotEmpty) {
+      return value.trim();
+    }
+  }
+  return '';
+}
+
+final RegExp _navigateVirtualPathRe = RegExp(
+  r'(^|/)\.verdor/daemon/p/[0-9a-fA-F]{8,64}(/|$)',
+);
+
+String? _sanitizeWorkspaceNavigatePath(String rawPath) {
+  final normalized = rawPath.trim().replaceAll(r'\', '/');
+  if (normalized.isEmpty ||
+      normalized.startsWith('/') ||
+      _navigateVirtualPathRe.hasMatch(normalized)) {
+    return null;
+  }
+  final segments = normalized.split('/');
+  if (segments.isEmpty || segments.first.contains(':')) {
+    return null;
+  }
+  final clean = <String>[];
+  for (final seg in segments) {
+    if (seg.isEmpty || seg == '.' || seg == '..' || seg.contains('\u0000')) {
+      return null;
+    }
+    clean.add(seg);
+  }
+  return clean.isEmpty ? null : clean.join('/');
 }

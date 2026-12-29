@@ -493,17 +493,50 @@ class GrpcPluginRepository implements PluginRepository {
   }
 
   /// 将 Protobuf [pluginv1.PluginInfo] 映射为纯 Dart [PluginDescriptorModel]。
+  ///
+  /// 同步解析 `abilities_provides`、`granted_permissions`、`right_side.registered_views`
+  /// 及 `windows` 蓝图，支撑 `design/0091` 独立窗口与 `design/0097` 时间线动作安全校验。
   static PluginDescriptorModel mapPluginDescriptor(pluginv1.PluginInfo info) {
     final displayName = info.displayName.trim().isNotEmpty
         ? info.displayName.trim()
         : info.pluginId;
+    final hasRightSide = info.hasRightSide();
+    final rightSide = hasRightSide ? info.rightSide : null;
+    final registeredViews = rightSide == null
+        ? const <PluginRegisteredViewModel>[]
+        : rightSide.registeredViews
+              .where((v) => v.viewId.trim().isNotEmpty)
+              .map(mapRegisteredView)
+              .toList(growable: false);
+    final lifecycleState = switch (info.state) {
+      pluginv1.PluginLifecycleState.PLUGIN_LIFECYCLE_STATE_READY =>
+        PluginDescriptorLifecycleState.ready,
+      pluginv1.PluginLifecycleState.PLUGIN_LIFECYCLE_STATE_STOPPED =>
+        PluginDescriptorLifecycleState.stopped,
+      pluginv1.PluginLifecycleState.PLUGIN_LIFECYCLE_STATE_UNTRUSTED =>
+        PluginDescriptorLifecycleState.untrusted,
+      pluginv1.PluginLifecycleState.PLUGIN_LIFECYCLE_STATE_DISABLED =>
+        PluginDescriptorLifecycleState.disabled,
+      pluginv1.PluginLifecycleState.PLUGIN_LIFECYCLE_STATE_ERROR =>
+        PluginDescriptorLifecycleState.error,
+      pluginv1.PluginLifecycleState.PLUGIN_LIFECYCLE_STATE_UNSPECIFIED || _ =>
+        PluginDescriptorLifecycleState.unspecified,
+    };
     return PluginDescriptorModel(
       pluginId: info.pluginId,
       displayName: displayName,
       description: info.description,
       enabled: info.enabled,
       trusted: info.trusted,
+      requiresPermissionReview: info.requiresPermissionReview,
+      lifecycleState: lifecycleState,
       abilitiesProvides: List<String>.unmodifiable(info.abilitiesProvides),
+      grantedPermissions: List<String>.unmodifiable(info.grantedPermissions),
+      rightSideRegistered: rightSide?.register ?? false,
+      rightSideTitle: rightSide?.title.trim() ?? '',
+      registeredViews: List<PluginRegisteredViewModel>.unmodifiable(
+        registeredViews,
+      ),
       windows: info.windows
           .map(
             (bp) => mapWindowBlueprint(
@@ -513,6 +546,22 @@ class GrpcPluginRepository implements PluginRepository {
             ),
           )
           .toList(growable: false),
+    );
+  }
+
+  /// 将 Protobuf [pluginv1.PluginRegisteredView] 映射为纯 Dart [PluginRegisteredViewModel]。
+  static PluginRegisteredViewModel mapRegisteredView(
+    pluginv1.PluginRegisteredView view,
+  ) {
+    final slot = view.slot.trim().toLowerCase();
+    return PluginRegisteredViewModel(
+      viewId: view.viewId.trim(),
+      slot: slot.isNotEmpty ? slot : 'compact',
+      title: view.title.trim(),
+      skeletonKind: view.skeletonKind.trim(),
+      staleAfterMs: view.staleAfterMs,
+      optimisticTitleTemplate: view.optimisticTitleTemplate.trim(),
+      optimisticSubtitleTemplate: view.optimisticSubtitleTemplate.trim(),
     );
   }
 

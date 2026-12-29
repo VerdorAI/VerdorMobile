@@ -1,8 +1,8 @@
-/// 幽篁原生内置工具强类型卡片领域模型与终态单调状态机（纯 Dart，零 Flutter 与零 Protobuf 依赖）。
+/// 幽篁原生内置工具与开放插件强类型卡片领域模型及终态单调状态机（纯 Dart，零 Flutter 与零 Protobuf 依赖）。
 ///
-/// 依据 `design/0093`、`design/0062` 与 `design/0018`：
-/// - 在纯 Dart 领域层以密封类型 [NativeToolCardModel] 表达全部第一方内置工具、插件与外部 MCP
-///   的跨端结构化卡片语义，彻底隔离底层 Protobuf 生成类；
+/// 依据 `design/0093`、`design/0097`、`design/0062` 与 `design/0018`：
+/// - 在纯 Dart 领域层以密封类型 [NativeToolCardModel] 表达全部第一方内置工具、开放插件动作卡
+///   （[PluginNativeToolCard]）与外部 MCP 的跨端结构化卡片语义，彻底隔离底层 Protobuf 生成类；
 /// - 通过 [NativeToolPhase.mergePhase] 施加终态单调守卫，杜绝断线重连或乱序帧将已落定终态
 ///   （`succeeded` / `failed` / `denied` / `cancelled`）回退至运行或等待态；
 /// - 针对桌面控制卡片 [ComputerNativeToolCard] 严格恪守 `design/0062` C5 脱敏不变量，
@@ -980,9 +980,302 @@ final class SubsessionNativeToolCard extends NativeToolCardModel {
   }
 }
 
-/// 通用原生能力与插件/外部 MCP 微卡模型。
+/// 开放插件时间线动作卡支持的受控声明式动作类型（零 Protobuf 依赖，`design/0097`）。
+enum PluginToolActionKindModel {
+  /// 打开本插件在右侧面板注册的声明式视图（支持 `*` 通配蓝图匹配）。
+  openView('open_view'),
+
+  /// 打开本插件注册的 `ui.window@v1` 独立窗口蓝图。
+  openWindow('open_window'),
+
+  /// 触发本插件 `ui.sdui@v1` 受治理动作（写操作仍受宿主独立审批保护）。
+  invokeAction('invoke_action'),
+
+  /// 经 `ui:navigate` 权限校验后跳转至作用域允许的工作区文件或 Git 变更。
+  navigateTarget('navigate_target'),
+
+  /// 未知或兼容扩展动作类型（Fail-Closed 忽略）。
+  unknown('');
+
+  /// 绑定枚举值与跨端协议字符串标识 [wireValue]。
+  const PluginToolActionKindModel(this.wireValue);
+
+  /// 跨端协议约定的小写动作类型标识。
+  final String wireValue;
+
+  /// 将协议字符串解析为 [PluginToolActionKindModel]；未知值安全回落为 [unknown]。
+  static PluginToolActionKindModel fromWireValue(String? raw) {
+    final normalized = (raw ?? '').trim().toLowerCase();
+    for (final value in values) {
+      if (value.wireValue.isNotEmpty && value.wireValue == normalized) {
+        return value;
+      }
+    }
+    return PluginToolActionKindModel.unknown;
+  }
+}
+
+/// 开放插件时间线动作卡上的单枚语义状态徽标值对象（`design/0097`）。
+final class PluginToolBadgeModel {
+  /// 构造紧凑状态徽标。
+  const PluginToolBadgeModel({required this.label, this.tone = 'default'});
+
+  /// 徽标短文案（`<= 32` 字符）。
+  final String label;
+
+  /// 语义角色（`default` / `primary` / `muted` / `amber` / `done` / `destructive`）。
+  final String tone;
+}
+
+/// 开放插件时间线动作卡内的单项键值摘要字段值对象（`design/0097`）。
+final class PluginToolFieldModel {
+  /// 构造键值摘要字段。
+  const PluginToolFieldModel({
+    required this.label,
+    required this.value,
+    this.tone = 'default',
+    this.monospace = false,
+  });
+
+  /// 字段名（`<= 32` 字符）。
+  final String label;
+
+  /// 字段值（已脱敏虚拟路径与 URL，`<= 160` 字符）。
+  final String value;
+
+  /// 语义角色。
+  final String tone;
+
+  /// 是否使用等宽字体展示（如提交哈希、分支名或编号）。
+  final bool monospace;
+}
+
+/// 开放插件时间线动作卡上的单个受控声明式动作按钮值对象（`design/0097`）。
+final class PluginToolActionModel {
+  /// 构造受控声明式动作按钮模型。
+  const PluginToolActionModel({
+    required this.id,
+    required this.label,
+    required this.kind,
+    this.icon = '',
+    this.tone = 'default',
+    this.targetId = '',
+    this.payloadJson = '',
+    this.requiresConfirmation = false,
+  });
+
+  /// 稳定动作标识键（`<= 48` 字符）。
+  final String id;
+
+  /// 按钮展示文案（`<= 32` 字符）。
+  final String label;
+
+  /// 白名单语义图标键（缺省不展示前置图标或按需回落 `puzzle`）。
+  final String icon;
+
+  /// 按钮语义色调（`default` / `primary` / `muted` / `amber` / `destructive`）。
+  final String tone;
+
+  /// 受控动作路由类型。
+  final PluginToolActionKindModel kind;
+
+  /// 目标动态 `viewId`、`windowKey`、`actionId` 或导航语义键。
+  final String targetId;
+
+  /// 紧凑 JSON 附加参数字符串。
+  final String payloadJson;
+
+  /// 为 `true` 时客户端执行前须先弹出轻量二次确认浮层。
+  final bool requiresConfirmation;
+}
+
+/// 开放插件时间线强类型动作卡领域模型（零 Flutter / 零 Protobuf 依赖，`design/0097`）。
 ///
-/// 承接工作区挂载、自动化任务、技能读取、会话元数据、开放插件及外部 MCP 工具。
+/// 承接 `verdor.core.v1.PluginToolDetail` 的基础身份与富卡片扩展元数据（标题、副标题、
+/// 白名单图标、语义色阶、徽标、键值摘要、受控声明式动作按钮与只读紧凑 SDUI 折叠详情），
+/// 并在流式更新或快照刷新时按非空字段合并，确保终态富卡片不被后续事件覆写清零。
+final class PluginNativeToolCard extends NativeToolCardModel {
+  /// 构造开放插件强类型动作卡。
+  const PluginNativeToolCard({
+    required super.toolCallId,
+    required super.executionId,
+    required super.actionKey,
+    required super.phase,
+    super.synthetic,
+    required this.pluginId,
+    this.pluginDisplayName = '',
+    this.toolName = '',
+    this.requiresApproval = false,
+    this.title = '',
+    this.subtitle = '',
+    this.icon = '',
+    this.tone = '',
+    this.badges = const <PluginToolBadgeModel>[],
+    this.fields = const <PluginToolFieldModel>[],
+    this.actions = const <PluginToolActionModel>[],
+    this.compactSduiTitle = '',
+    this.compactSduiJson = '',
+    this.hasLiveProgress = false,
+    this.cardSchemaVersion = 0,
+  }) : super(domain: NativeToolDomainKind.plugin);
+
+  /// 宿主权威签发的开放插件唯一标识。
+  final String pluginId;
+
+  /// 面向用户的插件展示名称。
+  final String pluginDisplayName;
+
+  /// 插件暴露的 AI 工具名称。
+  final String toolName;
+
+  /// 该调用是否关联宿主独立审批确认。
+  final bool requiresApproval;
+
+  /// 面向人类的语义卡片标题（`<= 120` 字符）。
+  final String title;
+
+  /// 可选单行副标题（`<= 180` 字符）。
+  final String subtitle;
+
+  /// 白名单语义图标键（未命中时 UI 层确定性回落 `puzzle`）。
+  final String icon;
+
+  /// 卡片语义角色（`default` / `primary` / `muted` / `amber` / `done` / `destructive`）。
+  final String tone;
+
+  /// 状态徽标列表（至多 4 枚）。
+  final List<PluginToolBadgeModel> badges;
+
+  /// 键值摘要字段列表（至多 6 项）。
+  final List<PluginToolFieldModel> fields;
+
+  /// 受控声明式动作按钮列表（至多 3 项）。
+  final List<PluginToolActionModel> actions;
+
+  /// 折叠详情区标题（缺省由 UI 展示「查看详情」）。
+  final String compactSduiTitle;
+
+  /// 经 Daemon 裁剪编码的只读紧凑 SDUI 节点数组 JSON（`<= 6 KiB`）。
+  final String compactSduiJson;
+
+  /// 是否在运行期推送过独立实时进度事件。
+  final bool hasLiveProgress;
+
+  /// 卡片契约版本号（首版为 `1`；`0` 代表旧版无富卡片元数据）。
+  final int cardSchemaVersion;
+
+  /// 返回是否携带有效富卡片结构化内容（供移动端高低信号分流判定升格）。
+  bool get hasRichContent =>
+      cardSchemaVersion > 0 &&
+      (title.isNotEmpty ||
+          subtitle.isNotEmpty ||
+          badges.isNotEmpty ||
+          fields.isNotEmpty ||
+          actions.isNotEmpty ||
+          compactSduiJson.isNotEmpty);
+
+  /// 返回面向用户的插件展示名称（优先 [pluginDisplayName]，缺省回退 [pluginId] 或「扩展」）。
+  String get effectivePluginName {
+    final display = pluginDisplayName.trim();
+    if (display.isNotEmpty) {
+      return display;
+    }
+    final id = pluginId.trim();
+    if (id.isNotEmpty) {
+      return id;
+    }
+    return '扩展';
+  }
+
+  @override
+  PluginNativeToolCard _withCommon({
+    required String toolCallId,
+    required String executionId,
+    required String actionKey,
+    required NativeToolPhase phase,
+    required bool synthetic,
+  }) {
+    return PluginNativeToolCard(
+      toolCallId: toolCallId,
+      executionId: executionId,
+      actionKey: actionKey,
+      phase: phase,
+      synthetic: synthetic,
+      pluginId: pluginId,
+      pluginDisplayName: pluginDisplayName,
+      toolName: toolName,
+      requiresApproval: requiresApproval,
+      title: title,
+      subtitle: subtitle,
+      icon: icon,
+      tone: tone,
+      badges: badges,
+      fields: fields,
+      actions: actions,
+      compactSduiTitle: compactSduiTitle,
+      compactSduiJson: compactSduiJson,
+      hasLiveProgress: hasLiveProgress,
+      cardSchemaVersion: cardSchemaVersion,
+    );
+  }
+
+  @override
+  PluginNativeToolCard _mergeTyped(
+    NativeToolCardModel incoming, {
+    required String toolCallId,
+    required String executionId,
+    required String actionKey,
+    required NativeToolPhase phase,
+    required bool synthetic,
+  }) {
+    if (incoming is! PluginNativeToolCard) {
+      return _withCommon(
+        toolCallId: toolCallId,
+        executionId: executionId,
+        actionKey: actionKey,
+        phase: phase,
+        synthetic: synthetic,
+      );
+    }
+    return PluginNativeToolCard(
+      toolCallId: toolCallId,
+      executionId: executionId,
+      actionKey: actionKey,
+      phase: phase,
+      synthetic: synthetic,
+      pluginId: _preferNonEmpty(incoming.pluginId, pluginId),
+      pluginDisplayName: _preferNonEmpty(
+        incoming.pluginDisplayName,
+        pluginDisplayName,
+      ),
+      toolName: _preferNonEmpty(incoming.toolName, toolName),
+      requiresApproval: incoming.requiresApproval || requiresApproval,
+      title: _preferNonEmpty(incoming.title, title),
+      subtitle: _preferNonEmpty(incoming.subtitle, subtitle),
+      icon: _preferNonEmpty(incoming.icon, icon),
+      tone: _preferNonEmpty(incoming.tone, tone),
+      badges: incoming.badges.isNotEmpty ? incoming.badges : badges,
+      fields: incoming.fields.isNotEmpty ? incoming.fields : fields,
+      actions: incoming.actions.isNotEmpty ? incoming.actions : actions,
+      compactSduiTitle: _preferNonEmpty(
+        incoming.compactSduiTitle,
+        compactSduiTitle,
+      ),
+      compactSduiJson: _preferNonEmpty(
+        incoming.compactSduiJson,
+        compactSduiJson,
+      ),
+      hasLiveProgress: incoming.hasLiveProgress || hasLiveProgress,
+      cardSchemaVersion: incoming.cardSchemaVersion > cardSchemaVersion
+          ? incoming.cardSchemaVersion
+          : cardSchemaVersion,
+    );
+  }
+}
+
+/// 通用原生能力与外部 MCP 微卡模型。
+///
+/// 承接工作区挂载、自动化任务、技能读取、会话元数据及外部 MCP 工具。
 final class GenericNativeToolCard extends NativeToolCardModel {
   /// 构造通用原生工具微卡。
   const GenericNativeToolCard({

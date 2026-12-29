@@ -1,12 +1,13 @@
 /// Protobuf `ToolInvocationMeta` 至纯 Dart 领域模型的映射、高低信号分流与审批文案归一化。
 ///
-/// 依据 `design/0093`、`design/0062` 与 `spec/0007`：
+/// 依据 `design/0093`、`design/0097`、`design/0062` 与 `spec/0007`：
 /// - 将 `verdor.core.v1.ToolInvocationMeta` 无损映射为零 Protobuf / 零 Flutter 依赖的
-///   [NativeToolCardModel] 密封领域模型；
-/// - 针对移动端小屏实现高低信号分流：交付类与人机接力动作升级为独立 [NativeToolCardItem]，
-///   高频静默只读步与 C5 脱敏桌面步骤转译为自然中文短句归入 [ProcessTraceGroupItem]；
+///   [NativeToolCardModel] 密封领域模型（含开放插件强类型动作卡 [PluginNativeToolCard]）；
+/// - 针对移动端小屏实现高低信号分流：交付类、人机接力动作与携带富卡片/实时进度或阻断态的
+///   开放插件调用升级为独立 [NativeToolCardItem]，旧版轻量免审批成功插件步、高频静默只读步
+///   与 C5 脱敏桌面步骤转译为自然中文短句归入 [ProcessTraceGroupItem]；
 /// - 为权限审批提供基于 `nativeDomain` / `nativeAction` 的高危域判定与自然语言摘要，
-///   严禁暴露 `mcp__*` / `verdor_*` 内部标识或桌面敏感明文。
+///   严禁暴露 `mcp__*` / `verdor_*` / `plugin__*` 内部标识或桌面敏感明文。
 library;
 
 import 'package:verdor_mobile/core/gen/verdor/core/v1/native_tool.pb.dart'
@@ -237,25 +238,77 @@ abstract final class NativeToolMapper {
 
       case ntpb.ToolInvocationMeta_Detail.plugin:
         final d = meta.plugin;
-        final pluginName = d.pluginDisplayName.trim().isNotEmpty
-            ? d.pluginDisplayName.trim()
-            : (d.pluginId.trim().isNotEmpty ? d.pluginId.trim() : '开放插件');
+        final pluginId = d.pluginId.trim().isNotEmpty
+            ? d.pluginId.trim()
+            : meta.serverId.trim();
         final toolLabel = d.toolName.trim().isNotEmpty
             ? d.toolName.trim()
             : _cleanCanonicalName(meta.canonicalName);
-        return GenericNativeToolCard(
+        final badges = d.badges
+            .where((b) => b.label.trim().isNotEmpty)
+            .take(4)
+            .map(
+              (b) => PluginToolBadgeModel(
+                label: b.label.trim(),
+                tone: _normalizePluginTone(b.tone),
+              ),
+            )
+            .toList(growable: false);
+        final fields = d.fields
+            .where(
+              (f) => f.label.trim().isNotEmpty || f.value.trim().isNotEmpty,
+            )
+            .take(6)
+            .map(
+              (f) => PluginToolFieldModel(
+                label: f.label.trim(),
+                value: _sanitizePluginText(f.value),
+                tone: _normalizePluginTone(f.tone),
+                monospace: f.monospace,
+              ),
+            )
+            .toList(growable: false);
+        final actions = d.actions
+            .where((a) {
+              final kind = _mapPluginToolActionKind(a.kind);
+              return a.label.trim().isNotEmpty &&
+                  kind != PluginToolActionKindModel.unknown;
+            })
+            .take(3)
+            .map(
+              (a) => PluginToolActionModel(
+                id: a.id.trim(),
+                label: a.label.trim(),
+                icon: a.icon.trim(),
+                tone: _normalizePluginTone(a.tone),
+                kind: _mapPluginToolActionKind(a.kind),
+                targetId: a.targetId.trim(),
+                payloadJson: a.payloadJson.trim(),
+                requiresConfirmation: a.requiresConfirmation,
+              ),
+            )
+            .toList(growable: false);
+        return PluginNativeToolCard(
           toolCallId: resolvedToolCallId,
           executionId: resolvedExecutionId,
-          domain: NativeToolDomainKind.plugin,
           actionKey: actionKey.isNotEmpty ? actionKey : toolLabel,
           phase: phase,
           synthetic: meta.synthetic,
-          title: '调用插件能力',
-          summary: toolLabel.isNotEmpty
-              ? '$pluginName · $toolLabel'
-              : pluginName,
-          badgeLabel: pluginName,
+          pluginId: pluginId,
+          pluginDisplayName: d.pluginDisplayName.trim(),
+          toolName: toolLabel,
           requiresApproval: d.requiresApproval,
+          title: _sanitizePluginText(d.title),
+          subtitle: _sanitizePluginText(d.subtitle),
+          icon: d.icon.trim(),
+          tone: d.tone.trim().isNotEmpty ? _normalizePluginTone(d.tone) : '',
+          badges: List<PluginToolBadgeModel>.unmodifiable(badges),
+          fields: List<PluginToolFieldModel>.unmodifiable(fields),
+          actions: List<PluginToolActionModel>.unmodifiable(actions),
+          compactSduiTitle: d.compactSduiTitle.trim(),
+          compactSduiJson: d.compactSduiJson.trim(),
+          hasLiveProgress: d.hasLiveProgress,
+          cardSchemaVersion: d.cardSchemaVersion,
         );
 
       case ntpb.ToolInvocationMeta_Detail.notSet:
@@ -396,6 +449,8 @@ abstract final class NativeToolMapper {
             card.action == 'spawn' ||
             card.action == 'create_session',
       ComputerNativeToolCard() => card.phase == NativeToolPhase.waitingApproval,
+      PluginNativeToolCard() =>
+        isBlockedOrError || card.hasRichContent || card.hasLiveProgress,
       GenericNativeToolCard() =>
         card.phase == NativeToolPhase.waitingHuman ||
             card.phase == NativeToolPhase.waitingApproval,
@@ -410,6 +465,7 @@ abstract final class NativeToolMapper {
       CommentNativeToolCard() => _formatCommentTraceStep(card),
       ComputerNativeToolCard() => _formatComputerTraceStep(card),
       SubsessionNativeToolCard() => _formatSubsessionTraceStep(card),
+      PluginNativeToolCard() => _formatPluginTraceStep(card),
       GenericNativeToolCard() =>
         card.summary.isNotEmpty
             ? '${card.title} · ${card.summary}'
@@ -544,12 +600,14 @@ abstract final class NativeToolMapper {
         card.handoverToUser || card.action == 'create_session'
             ? '确认创建新对话'
             : '确认创建协作子会话',
+      PluginNativeToolCard() =>
+        card.title.isNotEmpty ? '确认执行「${card.title}」' : '确认调用扩展能力',
       GenericNativeToolCard() => switch (card.domain) {
         NativeToolDomainKind.workspaceMount => '确认变更关联项目目录',
         NativeToolDomainKind.automation => '确认配置自动化任务',
         NativeToolDomainKind.sessionMeta =>
           card.actionKey == 'request_archive' ? '确认归档当前会话' : '确认更新会话信息',
-        NativeToolDomainKind.plugin => '确认调用插件能力',
+        NativeToolDomainKind.plugin => '确认调用扩展能力',
         NativeToolDomainKind.externalMcp => '确认调用外部 MCP 工具',
         _ => '确认执行${card.title}',
       },
@@ -561,6 +619,7 @@ abstract final class NativeToolMapper {
       ArtifactNativeToolCard() => _formatArtifactApprovalPreview(card),
       CommentNativeToolCard() => _formatCommentTraceStep(card),
       SubsessionNativeToolCard() => _formatSubsessionApprovalPreview(card),
+      PluginNativeToolCard() => _formatPluginApprovalPreview(card),
       GenericNativeToolCard() =>
         card.summary.isNotEmpty
             ? '${card.title} · ${card.summary}'
@@ -707,16 +766,14 @@ NativeToolCardModel _fromDomainWithoutDetail({
       );
     case NativeToolDomainKind.plugin:
       final label = _cleanCanonicalName(meta.canonicalName);
-      return GenericNativeToolCard(
+      return PluginNativeToolCard(
         toolCallId: toolCallId,
         executionId: executionId,
-        domain: domain,
         actionKey: actionKey.isNotEmpty ? actionKey : label,
         phase: phase,
         synthetic: meta.synthetic,
-        title: '调用插件能力',
-        summary: label,
-        badgeLabel: meta.serverId.trim(),
+        pluginId: meta.serverId.trim(),
+        toolName: label,
       );
     case NativeToolDomainKind.externalMcp:
       final label = _cleanCanonicalName(meta.canonicalName);
@@ -1050,6 +1107,69 @@ String _formatSubsessionApprovalPreview(SubsessionNativeToolCard card) {
   return base;
 }
 
+PluginToolActionKindModel _mapPluginToolActionKind(
+  ntpb.PluginToolActionKind kind,
+) {
+  return switch (kind) {
+    ntpb.PluginToolActionKind.PLUGIN_TOOL_ACTION_KIND_OPEN_VIEW =>
+      PluginToolActionKindModel.openView,
+    ntpb.PluginToolActionKind.PLUGIN_TOOL_ACTION_KIND_OPEN_WINDOW =>
+      PluginToolActionKindModel.openWindow,
+    ntpb.PluginToolActionKind.PLUGIN_TOOL_ACTION_KIND_INVOKE_ACTION =>
+      PluginToolActionKindModel.invokeAction,
+    ntpb.PluginToolActionKind.PLUGIN_TOOL_ACTION_KIND_NAVIGATE_TARGET =>
+      PluginToolActionKindModel.navigateTarget,
+    ntpb.PluginToolActionKind.PLUGIN_TOOL_ACTION_KIND_UNSPECIFIED || _ =>
+      PluginToolActionKindModel.unknown,
+  };
+}
+
+String _normalizePluginTone(String raw) {
+  return switch (raw.trim().toLowerCase()) {
+    'primary' => 'primary',
+    'muted' => 'muted',
+    'amber' => 'amber',
+    'done' => 'done',
+    'destructive' => 'destructive',
+    _ => 'default',
+  };
+}
+
+final RegExp _inlineVirtualPathPattern = RegExp(
+  r'(?:[^\s/\\]*[/\\])?\.verdor[/\\]daemon[/\\]p[/\\][0-9a-fA-F]{8,64}',
+);
+
+String _sanitizePluginText(String raw) {
+  final trimmed = raw.trim();
+  if (trimmed.isEmpty) {
+    return '';
+  }
+  return trimmed.replaceAll(_inlineVirtualPathPattern, '<workspace>');
+}
+
+String _formatPluginTraceStep(PluginNativeToolCard card) {
+  if (card.title.isNotEmpty) {
+    return card.subtitle.isNotEmpty
+        ? '${card.title} · ${card.subtitle}'
+        : card.title;
+  }
+  final pluginName = card.effectivePluginName;
+  final toolLabel = card.toolName.isNotEmpty ? card.toolName : card.actionKey;
+  if (toolLabel.isNotEmpty) {
+    return '调用扩展「$pluginName」· $toolLabel';
+  }
+  return '调用扩展「$pluginName」';
+}
+
+String _formatPluginApprovalPreview(PluginNativeToolCard card) {
+  final pluginName = card.effectivePluginName;
+  if (card.title.isNotEmpty) {
+    final base = '扩展「$pluginName」· ${card.title}';
+    return card.subtitle.isNotEmpty ? '$base · ${card.subtitle}' : base;
+  }
+  return _formatPluginTraceStep(card);
+}
+
 String _workspaceMountTitle(String action) {
   return switch (action.toLowerCase()) {
     'list_repos' => '查看已登记项目库',
@@ -1170,6 +1290,13 @@ String _cleanCanonicalName(String raw) {
   ]) {
     if (name.startsWith(prefix)) {
       name = name.substring(prefix.length);
+    }
+  }
+  if (name.startsWith('plugin__')) {
+    final rest = name.substring('plugin__'.length);
+    final sep = rest.indexOf('__');
+    if (sep >= 0 && sep + 2 < rest.length) {
+      return rest.substring(sep + 2);
     }
   }
   return name;

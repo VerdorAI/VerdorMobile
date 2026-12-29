@@ -1323,18 +1323,348 @@ class SessionMetaToolDetail extends $pb.GeneratedMessage {
   void clearSubAction() => $_clearField(5);
 }
 
+/// PluginToolBadge represents one compact semantic status badge on a plugin timeline card or progress frame.
+class PluginToolBadge extends $pb.GeneratedMessage {
+  factory PluginToolBadge({
+    $core.String? label,
+    $core.String? tone,
+  }) {
+    final result = PluginToolBadge._();
+    if (label != null) result.label = label;
+    if (tone != null) result.tone = tone;
+    return result;
+  }
+
+  PluginToolBadge._();
+
+  factory PluginToolBadge.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginToolBadge()..mergeFromBuffer(data, registry);
+  factory PluginToolBadge.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginToolBadge()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginToolBadge',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginToolBadge.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'label')
+    ..aOS(2, _omitFieldNames ? '' : 'tone')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginToolBadge clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginToolBadge copyWith(void Function(PluginToolBadge) updates) =>
+      super.copyWith((message) => updates(message as PluginToolBadge))
+          as PluginToolBadge;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use PluginToolBadge() / PluginToolBadge.new instead')
+  static PluginToolBadge create() => PluginToolBadge._();
+  static $pb.GeneratedMessage $_createMessage() => PluginToolBadge._();
+  @$core.override
+  PluginToolBadge createEmptyInstance() => PluginToolBadge._();
+  @$core.pragma('dart2js:noInline')
+  static PluginToolBadge getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PluginToolBadge>(
+          PluginToolBadge.$_createMessage);
+  static PluginToolBadge? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get label => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set label($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasLabel() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearLabel() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get tone => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set tone($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTone() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTone() => $_clearField(2);
+}
+
+/// PluginToolField represents one compact key-value summary item rendered inside a plugin timeline card.
+class PluginToolField extends $pb.GeneratedMessage {
+  factory PluginToolField({
+    $core.String? label,
+    $core.String? value,
+    $core.String? tone,
+    $core.bool? monospace,
+  }) {
+    final result = PluginToolField._();
+    if (label != null) result.label = label;
+    if (value != null) result.value = value;
+    if (tone != null) result.tone = tone;
+    if (monospace != null) result.monospace = monospace;
+    return result;
+  }
+
+  PluginToolField._();
+
+  factory PluginToolField.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginToolField()..mergeFromBuffer(data, registry);
+  factory PluginToolField.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginToolField()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginToolField',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginToolField.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'label')
+    ..aOS(2, _omitFieldNames ? '' : 'value')
+    ..aOS(3, _omitFieldNames ? '' : 'tone')
+    ..aOB(4, _omitFieldNames ? '' : 'monospace')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginToolField clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginToolField copyWith(void Function(PluginToolField) updates) =>
+      super.copyWith((message) => updates(message as PluginToolField))
+          as PluginToolField;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use PluginToolField() / PluginToolField.new instead')
+  static PluginToolField create() => PluginToolField._();
+  static $pb.GeneratedMessage $_createMessage() => PluginToolField._();
+  @$core.override
+  PluginToolField createEmptyInstance() => PluginToolField._();
+  @$core.pragma('dart2js:noInline')
+  static PluginToolField getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PluginToolField>(
+          PluginToolField.$_createMessage);
+  static PluginToolField? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get label => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set label($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasLabel() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearLabel() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get value => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set value($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasValue() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearValue() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get tone => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set tone($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasTone() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearTone() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get monospace => $_getBF(3);
+  @$pb.TagNumber(4)
+  set monospace($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasMonospace() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearMonospace() => $_clearField(4);
+}
+
+/// PluginToolAction defines one governed interactive button on a plugin timeline card.
+class PluginToolAction extends $pb.GeneratedMessage {
+  factory PluginToolAction({
+    $core.String? id,
+    $core.String? label,
+    $core.String? icon,
+    $core.String? tone,
+    PluginToolActionKind? kind,
+    $core.String? targetId,
+    $core.String? payloadJson,
+    $core.bool? requiresConfirmation,
+  }) {
+    final result = PluginToolAction._();
+    if (id != null) result.id = id;
+    if (label != null) result.label = label;
+    if (icon != null) result.icon = icon;
+    if (tone != null) result.tone = tone;
+    if (kind != null) result.kind = kind;
+    if (targetId != null) result.targetId = targetId;
+    if (payloadJson != null) result.payloadJson = payloadJson;
+    if (requiresConfirmation != null)
+      result.requiresConfirmation = requiresConfirmation;
+    return result;
+  }
+
+  PluginToolAction._();
+
+  factory PluginToolAction.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginToolAction()..mergeFromBuffer(data, registry);
+  factory PluginToolAction.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginToolAction()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginToolAction',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginToolAction.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..aOS(2, _omitFieldNames ? '' : 'label')
+    ..aOS(3, _omitFieldNames ? '' : 'icon')
+    ..aOS(4, _omitFieldNames ? '' : 'tone')
+    ..aE<PluginToolActionKind>(5, _omitFieldNames ? '' : 'kind',
+        enumValues: PluginToolActionKind.values)
+    ..aOS(6, _omitFieldNames ? '' : 'targetId')
+    ..aOS(7, _omitFieldNames ? '' : 'payloadJson')
+    ..aOB(8, _omitFieldNames ? '' : 'requiresConfirmation')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginToolAction clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginToolAction copyWith(void Function(PluginToolAction) updates) =>
+      super.copyWith((message) => updates(message as PluginToolAction))
+          as PluginToolAction;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated('Use PluginToolAction() / PluginToolAction.new instead')
+  static PluginToolAction create() => PluginToolAction._();
+  static $pb.GeneratedMessage $_createMessage() => PluginToolAction._();
+  @$core.override
+  PluginToolAction createEmptyInstance() => PluginToolAction._();
+  @$core.pragma('dart2js:noInline')
+  static PluginToolAction getDefault() =>
+      _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PluginToolAction>(
+          PluginToolAction.$_createMessage);
+  static PluginToolAction? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get label => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set label($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLabel() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLabel() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get icon => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set icon($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasIcon() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearIcon() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get tone => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set tone($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasTone() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearTone() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  PluginToolActionKind get kind => $_getN(4);
+  @$pb.TagNumber(5)
+  set kind(PluginToolActionKind value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasKind() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearKind() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get targetId => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set targetId($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasTargetId() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearTargetId() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get payloadJson => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set payloadJson($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasPayloadJson() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearPayloadJson() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.bool get requiresConfirmation => $_getBF(7);
+  @$pb.TagNumber(8)
+  set requiresConfirmation($core.bool value) => $_setBool(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasRequiresConfirmation() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearRequiresConfirmation() => $_clearField(8);
+}
+
 class PluginToolDetail extends $pb.GeneratedMessage {
   factory PluginToolDetail({
     $core.String? pluginId,
     $core.String? pluginDisplayName,
     $core.String? toolName,
     $core.bool? requiresApproval,
+    $core.String? title,
+    $core.String? subtitle,
+    $core.String? icon,
+    $core.String? tone,
+    $core.Iterable<PluginToolBadge>? badges,
+    $core.Iterable<PluginToolField>? fields,
+    $core.Iterable<PluginToolAction>? actions,
+    $core.String? compactSduiTitle,
+    $core.String? compactSduiJson,
+    $core.bool? hasLiveProgress,
+    $core.int? cardSchemaVersion,
   }) {
     final result = PluginToolDetail._();
     if (pluginId != null) result.pluginId = pluginId;
     if (pluginDisplayName != null) result.pluginDisplayName = pluginDisplayName;
     if (toolName != null) result.toolName = toolName;
     if (requiresApproval != null) result.requiresApproval = requiresApproval;
+    if (title != null) result.title = title;
+    if (subtitle != null) result.subtitle = subtitle;
+    if (icon != null) result.icon = icon;
+    if (tone != null) result.tone = tone;
+    if (badges != null) result.badges.addAll(badges);
+    if (fields != null) result.fields.addAll(fields);
+    if (actions != null) result.actions.addAll(actions);
+    if (compactSduiTitle != null) result.compactSduiTitle = compactSduiTitle;
+    if (compactSduiJson != null) result.compactSduiJson = compactSduiJson;
+    if (hasLiveProgress != null) result.hasLiveProgress = hasLiveProgress;
+    if (cardSchemaVersion != null) result.cardSchemaVersion = cardSchemaVersion;
     return result;
   }
 
@@ -1355,6 +1685,21 @@ class PluginToolDetail extends $pb.GeneratedMessage {
     ..aOS(2, _omitFieldNames ? '' : 'pluginDisplayName')
     ..aOS(3, _omitFieldNames ? '' : 'toolName')
     ..aOB(4, _omitFieldNames ? '' : 'requiresApproval')
+    ..aOS(5, _omitFieldNames ? '' : 'title')
+    ..aOS(6, _omitFieldNames ? '' : 'subtitle')
+    ..aOS(7, _omitFieldNames ? '' : 'icon')
+    ..aOS(8, _omitFieldNames ? '' : 'tone')
+    ..pPM<PluginToolBadge>(9, _omitFieldNames ? '' : 'badges',
+        subBuilder: PluginToolBadge.$_createMessage)
+    ..pPM<PluginToolField>(10, _omitFieldNames ? '' : 'fields',
+        subBuilder: PluginToolField.$_createMessage)
+    ..pPM<PluginToolAction>(11, _omitFieldNames ? '' : 'actions',
+        subBuilder: PluginToolAction.$_createMessage)
+    ..aOS(12, _omitFieldNames ? '' : 'compactSduiTitle')
+    ..aOS(13, _omitFieldNames ? '' : 'compactSduiJson')
+    ..aOB(14, _omitFieldNames ? '' : 'hasLiveProgress')
+    ..aI(15, _omitFieldNames ? '' : 'cardSchemaVersion',
+        fieldType: $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1414,6 +1759,87 @@ class PluginToolDetail extends $pb.GeneratedMessage {
   $core.bool hasRequiresApproval() => $_has(3);
   @$pb.TagNumber(4)
   void clearRequiresApproval() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get title => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set title($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasTitle() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearTitle() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get subtitle => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set subtitle($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasSubtitle() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearSubtitle() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get icon => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set icon($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasIcon() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearIcon() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get tone => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set tone($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasTone() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearTone() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $pb.PbList<PluginToolBadge> get badges => $_getList(8);
+
+  @$pb.TagNumber(10)
+  $pb.PbList<PluginToolField> get fields => $_getList(9);
+
+  @$pb.TagNumber(11)
+  $pb.PbList<PluginToolAction> get actions => $_getList(10);
+
+  @$pb.TagNumber(12)
+  $core.String get compactSduiTitle => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set compactSduiTitle($core.String value) => $_setString(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasCompactSduiTitle() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearCompactSduiTitle() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.String get compactSduiJson => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set compactSduiJson($core.String value) => $_setString(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasCompactSduiJson() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearCompactSduiJson() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.bool get hasLiveProgress => $_getBF(13);
+  @$pb.TagNumber(14)
+  set hasLiveProgress($core.bool value) => $_setBool(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasHasLiveProgress() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearHasLiveProgress() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.int get cardSchemaVersion => $_getIZ(14);
+  @$pb.TagNumber(15)
+  set cardSchemaVersion($core.int value) => $_setUnsignedInt32(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasCardSchemaVersion() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearCardSchemaVersion() => $_clearField(15);
 }
 
 enum ToolInvocationMeta_Detail {

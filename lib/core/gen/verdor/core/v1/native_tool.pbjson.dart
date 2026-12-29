@@ -202,6 +202,26 @@ final $typed_data.Uint8List computerToolActionDescriptor = $convert.base64Decode
     'X0FDVElPTl9PQlNFUlZFEAUSHAoYQ09NUFVURVJfVE9PTF9BQ1RJT05fQUNUEAYSIAocQ09NUF'
     'VURVJfVE9PTF9BQ1RJT05fUkVMRUFTRRAH');
 
+@$core.Deprecated('Use pluginToolActionKindDescriptor instead')
+const PluginToolActionKind$json = {
+  '1': 'PluginToolActionKind',
+  '2': [
+    {'1': 'PLUGIN_TOOL_ACTION_KIND_UNSPECIFIED', '2': 0},
+    {'1': 'PLUGIN_TOOL_ACTION_KIND_OPEN_VIEW', '2': 1},
+    {'1': 'PLUGIN_TOOL_ACTION_KIND_OPEN_WINDOW', '2': 2},
+    {'1': 'PLUGIN_TOOL_ACTION_KIND_INVOKE_ACTION', '2': 3},
+    {'1': 'PLUGIN_TOOL_ACTION_KIND_NAVIGATE_TARGET', '2': 4},
+  ],
+};
+
+/// Descriptor for `PluginToolActionKind`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List pluginToolActionKindDescriptor = $convert.base64Decode(
+    'ChRQbHVnaW5Ub29sQWN0aW9uS2luZBInCiNQTFVHSU5fVE9PTF9BQ1RJT05fS0lORF9VTlNQRU'
+    'NJRklFRBAAEiUKIVBMVUdJTl9UT09MX0FDVElPTl9LSU5EX09QRU5fVklFVxABEicKI1BMVUdJ'
+    'Tl9UT09MX0FDVElPTl9LSU5EX09QRU5fV0lORE9XEAISKQolUExVR0lOX1RPT0xfQUNUSU9OX0'
+    'tJTkRfSU5WT0tFX0FDVElPThADEisKJ1BMVUdJTl9UT09MX0FDVElPTl9LSU5EX05BVklHQVRF'
+    'X1RBUkdFVBAE');
+
 @$core.Deprecated('Use browserToolDetailDescriptor instead')
 const BrowserToolDetail$json = {
   '1': 'BrowserToolDetail',
@@ -482,6 +502,72 @@ final $typed_data.Uint8List sessionMetaToolDetailDescriptor = $convert.base64Dec
     'bWUSJwoPd29ya3RyZWVfYWN0aW9uGAQgASgJUg53b3JrdHJlZUFjdGlvbhIdCgpzdWJfYWN0aW'
     '9uGAUgASgJUglzdWJBY3Rpb24=');
 
+@$core.Deprecated('Use pluginToolBadgeDescriptor instead')
+const PluginToolBadge$json = {
+  '1': 'PluginToolBadge',
+  '2': [
+    {'1': 'label', '3': 1, '4': 1, '5': 9, '10': 'label'},
+    {'1': 'tone', '3': 2, '4': 1, '5': 9, '10': 'tone'},
+  ],
+};
+
+/// Descriptor for `PluginToolBadge`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pluginToolBadgeDescriptor = $convert.base64Decode(
+    'Cg9QbHVnaW5Ub29sQmFkZ2USFAoFbGFiZWwYASABKAlSBWxhYmVsEhIKBHRvbmUYAiABKAlSBH'
+    'RvbmU=');
+
+@$core.Deprecated('Use pluginToolFieldDescriptor instead')
+const PluginToolField$json = {
+  '1': 'PluginToolField',
+  '2': [
+    {'1': 'label', '3': 1, '4': 1, '5': 9, '10': 'label'},
+    {'1': 'value', '3': 2, '4': 1, '5': 9, '10': 'value'},
+    {'1': 'tone', '3': 3, '4': 1, '5': 9, '10': 'tone'},
+    {'1': 'monospace', '3': 4, '4': 1, '5': 8, '10': 'monospace'},
+  ],
+};
+
+/// Descriptor for `PluginToolField`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pluginToolFieldDescriptor = $convert.base64Decode(
+    'Cg9QbHVnaW5Ub29sRmllbGQSFAoFbGFiZWwYASABKAlSBWxhYmVsEhQKBXZhbHVlGAIgASgJUg'
+    'V2YWx1ZRISCgR0b25lGAMgASgJUgR0b25lEhwKCW1vbm9zcGFjZRgEIAEoCFIJbW9ub3NwYWNl');
+
+@$core.Deprecated('Use pluginToolActionDescriptor instead')
+const PluginToolAction$json = {
+  '1': 'PluginToolAction',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+    {'1': 'label', '3': 2, '4': 1, '5': 9, '10': 'label'},
+    {'1': 'icon', '3': 3, '4': 1, '5': 9, '10': 'icon'},
+    {'1': 'tone', '3': 4, '4': 1, '5': 9, '10': 'tone'},
+    {
+      '1': 'kind',
+      '3': 5,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.PluginToolActionKind',
+      '10': 'kind'
+    },
+    {'1': 'target_id', '3': 6, '4': 1, '5': 9, '10': 'targetId'},
+    {'1': 'payload_json', '3': 7, '4': 1, '5': 9, '10': 'payloadJson'},
+    {
+      '1': 'requires_confirmation',
+      '3': 8,
+      '4': 1,
+      '5': 8,
+      '10': 'requiresConfirmation'
+    },
+  ],
+};
+
+/// Descriptor for `PluginToolAction`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pluginToolActionDescriptor = $convert.base64Decode(
+    'ChBQbHVnaW5Ub29sQWN0aW9uEg4KAmlkGAEgASgJUgJpZBIUCgVsYWJlbBgCIAEoCVIFbGFiZW'
+    'wSEgoEaWNvbhgDIAEoCVIEaWNvbhISCgR0b25lGAQgASgJUgR0b25lEjgKBGtpbmQYBSABKA4y'
+    'JC52ZXJkb3IuY29yZS52MS5QbHVnaW5Ub29sQWN0aW9uS2luZFIEa2luZBIbCgl0YXJnZXRfaW'
+    'QYBiABKAlSCHRhcmdldElkEiEKDHBheWxvYWRfanNvbhgHIAEoCVILcGF5bG9hZEpzb24SMwoV'
+    'cmVxdWlyZXNfY29uZmlybWF0aW9uGAggASgIUhRyZXF1aXJlc0NvbmZpcm1hdGlvbg==');
+
 @$core.Deprecated('Use pluginToolDetailDescriptor instead')
 const PluginToolDetail$json = {
   '1': 'PluginToolDetail',
@@ -502,6 +588,62 @@ const PluginToolDetail$json = {
       '5': 8,
       '10': 'requiresApproval'
     },
+    {'1': 'title', '3': 5, '4': 1, '5': 9, '10': 'title'},
+    {'1': 'subtitle', '3': 6, '4': 1, '5': 9, '10': 'subtitle'},
+    {'1': 'icon', '3': 7, '4': 1, '5': 9, '10': 'icon'},
+    {'1': 'tone', '3': 8, '4': 1, '5': 9, '10': 'tone'},
+    {
+      '1': 'badges',
+      '3': 9,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginToolBadge',
+      '10': 'badges'
+    },
+    {
+      '1': 'fields',
+      '3': 10,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginToolField',
+      '10': 'fields'
+    },
+    {
+      '1': 'actions',
+      '3': 11,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginToolAction',
+      '10': 'actions'
+    },
+    {
+      '1': 'compact_sdui_title',
+      '3': 12,
+      '4': 1,
+      '5': 9,
+      '10': 'compactSduiTitle'
+    },
+    {
+      '1': 'compact_sdui_json',
+      '3': 13,
+      '4': 1,
+      '5': 9,
+      '10': 'compactSduiJson'
+    },
+    {
+      '1': 'has_live_progress',
+      '3': 14,
+      '4': 1,
+      '5': 8,
+      '10': 'hasLiveProgress'
+    },
+    {
+      '1': 'card_schema_version',
+      '3': 15,
+      '4': 1,
+      '5': 13,
+      '10': 'cardSchemaVersion'
+    },
   ],
 };
 
@@ -510,7 +652,15 @@ final $typed_data.Uint8List pluginToolDetailDescriptor = $convert.base64Decode(
     'ChBQbHVnaW5Ub29sRGV0YWlsEhsKCXBsdWdpbl9pZBgBIAEoCVIIcGx1Z2luSWQSLgoTcGx1Z2'
     'luX2Rpc3BsYXlfbmFtZRgCIAEoCVIRcGx1Z2luRGlzcGxheU5hbWUSGwoJdG9vbF9uYW1lGAMg'
     'ASgJUgh0b29sTmFtZRIrChFyZXF1aXJlc19hcHByb3ZhbBgEIAEoCFIQcmVxdWlyZXNBcHByb3'
-    'ZhbA==');
+    'ZhbBIUCgV0aXRsZRgFIAEoCVIFdGl0bGUSGgoIc3VidGl0bGUYBiABKAlSCHN1YnRpdGxlEhIK'
+    'BGljb24YByABKAlSBGljb24SEgoEdG9uZRgIIAEoCVIEdG9uZRI3CgZiYWRnZXMYCSADKAsyHy'
+    '52ZXJkb3IuY29yZS52MS5QbHVnaW5Ub29sQmFkZ2VSBmJhZGdlcxI3CgZmaWVsZHMYCiADKAsy'
+    'Hy52ZXJkb3IuY29yZS52MS5QbHVnaW5Ub29sRmllbGRSBmZpZWxkcxI6CgdhY3Rpb25zGAsgAy'
+    'gLMiAudmVyZG9yLmNvcmUudjEuUGx1Z2luVG9vbEFjdGlvblIHYWN0aW9ucxIsChJjb21wYWN0'
+    'X3NkdWlfdGl0bGUYDCABKAlSEGNvbXBhY3RTZHVpVGl0bGUSKgoRY29tcGFjdF9zZHVpX2pzb2'
+    '4YDSABKAlSD2NvbXBhY3RTZHVpSnNvbhIqChFoYXNfbGl2ZV9wcm9ncmVzcxgOIAEoCFIPaGFz'
+    'TGl2ZVByb2dyZXNzEi4KE2NhcmRfc2NoZW1hX3ZlcnNpb24YDyABKA1SEWNhcmRTY2hlbWFWZX'
+    'JzaW9u');
 
 @$core.Deprecated('Use toolInvocationMetaDescriptor instead')
 const ToolInvocationMeta$json = {

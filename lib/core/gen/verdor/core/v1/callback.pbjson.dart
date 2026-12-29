@@ -22,6 +22,7 @@ const CallbackTopic$json = {
     {'1': 'CALLBACK_TOPIC_UNSPECIFIED', '2': 0},
     {'1': 'CALLBACK_TOPIC_TOOL_EDIT_PROGRESS', '2': 1},
     {'1': 'CALLBACK_TOPIC_WORKSPACE_DIFF_CHANGED', '2': 2},
+    {'1': 'CALLBACK_TOPIC_PLUGIN_TOOL_PROGRESS', '2': 3},
   ],
 };
 
@@ -29,7 +30,27 @@ const CallbackTopic$json = {
 final $typed_data.Uint8List callbackTopicDescriptor = $convert.base64Decode(
     'Cg1DYWxsYmFja1RvcGljEh4KGkNBTExCQUNLX1RPUElDX1VOU1BFQ0lGSUVEEAASJQohQ0FMTE'
     'JBQ0tfVE9QSUNfVE9PTF9FRElUX1BST0dSRVNTEAESKQolQ0FMTEJBQ0tfVE9QSUNfV09SS1NQ'
-    'QUNFX0RJRkZfQ0hBTkdFRBAC');
+    'QUNFX0RJRkZfQ0hBTkdFRBACEicKI0NBTExCQUNLX1RPUElDX1BMVUdJTl9UT09MX1BST0dSRV'
+    'NTEAM=');
+
+@$core.Deprecated('Use pluginToolStepStatusDescriptor instead')
+const PluginToolStepStatus$json = {
+  '1': 'PluginToolStepStatus',
+  '2': [
+    {'1': 'PLUGIN_TOOL_STEP_STATUS_UNSPECIFIED', '2': 0},
+    {'1': 'PLUGIN_TOOL_STEP_STATUS_PENDING', '2': 1},
+    {'1': 'PLUGIN_TOOL_STEP_STATUS_RUNNING', '2': 2},
+    {'1': 'PLUGIN_TOOL_STEP_STATUS_DONE', '2': 3},
+    {'1': 'PLUGIN_TOOL_STEP_STATUS_FAILED', '2': 4},
+  ],
+};
+
+/// Descriptor for `PluginToolStepStatus`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List pluginToolStepStatusDescriptor = $convert.base64Decode(
+    'ChRQbHVnaW5Ub29sU3RlcFN0YXR1cxInCiNQTFVHSU5fVE9PTF9TVEVQX1NUQVRVU19VTlNQRU'
+    'NJRklFRBAAEiMKH1BMVUdJTl9UT09MX1NURVBfU1RBVFVTX1BFTkRJTkcQARIjCh9QTFVHSU5f'
+    'VE9PTF9TVEVQX1NUQVRVU19SVU5OSU5HEAISIAocUExVR0lOX1RPT0xfU1RFUF9TVEFUVVNfRE'
+    '9ORRADEiIKHlBMVUdJTl9UT09MX1NURVBfU1RBVFVTX0ZBSUxFRBAE');
 
 @$core.Deprecated('Use subscribeCallbacksRequestDescriptor instead')
 const SubscribeCallbacksRequest$json = {
@@ -46,6 +67,7 @@ const SubscribeCallbacksRequest$json = {
     },
     {'1': 'client_id', '3': 3, '4': 1, '5': 9, '10': 'clientId'},
     {'1': 'workspace_roots', '3': 4, '4': 3, '5': 9, '10': 'workspaceRoots'},
+    {'1': 'plugin_ids', '3': 5, '4': 3, '5': 9, '10': 'pluginIds'},
   ],
 };
 
@@ -54,7 +76,7 @@ final $typed_data.Uint8List subscribeCallbacksRequestDescriptor = $convert.base6
     'ChlTdWJzY3JpYmVDYWxsYmFja3NSZXF1ZXN0Eh0KCnNlc3Npb25faWQYASABKAlSCXNlc3Npb2'
     '5JZBI1CgZ0b3BpY3MYAiADKA4yHS52ZXJkb3IuY29yZS52MS5DYWxsYmFja1RvcGljUgZ0b3Bp'
     'Y3MSGwoJY2xpZW50X2lkGAMgASgJUghjbGllbnRJZBInCg93b3Jrc3BhY2Vfcm9vdHMYBCADKA'
-    'lSDndvcmtzcGFjZVJvb3Rz');
+    'lSDndvcmtzcGFjZVJvb3RzEh0KCnBsdWdpbl9pZHMYBSADKAlSCXBsdWdpbklkcw==');
 
 @$core.Deprecated('Use callbackFrameDescriptor instead')
 const CallbackFrame$json = {
@@ -99,6 +121,15 @@ const CallbackFrame$json = {
       '9': 0,
       '10': 'workspaceDiffChanged'
     },
+    {
+      '1': 'plugin_tool_progress',
+      '3': 13,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginToolProgressCallback',
+      '9': 0,
+      '10': 'pluginToolProgress'
+    },
   ],
   '8': [
     {'1': 'payload'},
@@ -115,7 +146,9 @@ final $typed_data.Uint8List callbackFrameDescriptor = $convert.base64Decode(
     'VkaXRfcHJvZ3Jlc3MYCyABKAsyKC52ZXJkb3IuY29yZS52MS5Ub29sRWRpdFByb2dyZXNzQ2Fs'
     'bGJhY2tIAFIQdG9vbEVkaXRQcm9ncmVzcxJkChZ3b3Jrc3BhY2VfZGlmZl9jaGFuZ2VkGAwgAS'
     'gLMiwudmVyZG9yLmNvcmUudjEuV29ya3NwYWNlRGlmZkNoYW5nZWRDYWxsYmFja0gAUhR3b3Jr'
-    'c3BhY2VEaWZmQ2hhbmdlZEIJCgdwYXlsb2Fk');
+    'c3BhY2VEaWZmQ2hhbmdlZBJeChRwbHVnaW5fdG9vbF9wcm9ncmVzcxgNIAEoCzIqLnZlcmRvci'
+    '5jb3JlLnYxLlBsdWdpblRvb2xQcm9ncmVzc0NhbGxiYWNrSABSEnBsdWdpblRvb2xQcm9ncmVz'
+    'c0IJCgdwYXlsb2Fk');
 
 @$core.Deprecated('Use callbackHeartbeatDescriptor instead')
 const CallbackHeartbeat$json = {
@@ -232,3 +265,104 @@ final $typed_data.Uint8List workspaceDiffChangedCallbackDescriptor = $convert.ba
     'xvdxIWCgZicmFuY2gYByABKAlSBmJyYW5jaBIfCgtoZWFkX2NvbW1pdBgIIAEoCVIKaGVhZENv'
     'bW1pdBIUCgVhaGVhZBgJIAEoBVIFYWhlYWQSFgoGYmVoaW5kGAogASgFUgZiZWhpbmQSJgoPaG'
     'FzX2dpdF9zdW1tYXJ5GAsgASgIUg1oYXNHaXRTdW1tYXJ5');
+
+@$core.Deprecated('Use pluginToolProgressStepDescriptor instead')
+const PluginToolProgressStep$json = {
+  '1': 'PluginToolProgressStep',
+  '2': [
+    {'1': 'id', '3': 1, '4': 1, '5': 9, '10': 'id'},
+    {'1': 'label', '3': 2, '4': 1, '5': 9, '10': 'label'},
+    {
+      '1': 'status',
+      '3': 3,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.PluginToolStepStatus',
+      '10': 'status'
+    },
+    {'1': 'detail', '3': 4, '4': 1, '5': 9, '10': 'detail'},
+  ],
+};
+
+/// Descriptor for `PluginToolProgressStep`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pluginToolProgressStepDescriptor = $convert.base64Decode(
+    'ChZQbHVnaW5Ub29sUHJvZ3Jlc3NTdGVwEg4KAmlkGAEgASgJUgJpZBIUCgVsYWJlbBgCIAEoCV'
+    'IFbGFiZWwSPAoGc3RhdHVzGAMgASgOMiQudmVyZG9yLmNvcmUudjEuUGx1Z2luVG9vbFN0ZXBT'
+    'dGF0dXNSBnN0YXR1cxIWCgZkZXRhaWwYBCABKAlSBmRldGFpbA==');
+
+@$core.Deprecated('Use pluginToolProgressCallbackDescriptor instead')
+const PluginToolProgressCallback$json = {
+  '1': 'PluginToolProgressCallback',
+  '2': [
+    {'1': 'execution_id', '3': 1, '4': 1, '5': 9, '10': 'executionId'},
+    {'1': 'tool_call_id', '3': 2, '4': 1, '5': 9, '10': 'toolCallId'},
+    {'1': 'plugin_id', '3': 3, '4': 1, '5': 9, '10': 'pluginId'},
+    {
+      '1': 'plugin_display_name',
+      '3': 4,
+      '4': 1,
+      '5': 9,
+      '10': 'pluginDisplayName'
+    },
+    {'1': 'tool_name', '3': 5, '4': 1, '5': 9, '10': 'toolName'},
+    {'1': 'seq', '3': 6, '4': 1, '5': 4, '10': 'seq'},
+    {
+      '1': 'phase',
+      '3': 7,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.NativeToolPhase',
+      '10': 'phase'
+    },
+    {'1': 'headline', '3': 8, '4': 1, '5': 9, '10': 'headline'},
+    {'1': 'detail_text', '3': 9, '4': 1, '5': 9, '10': 'detailText'},
+    {'1': 'icon', '3': 10, '4': 1, '5': 9, '10': 'icon'},
+    {'1': 'tone', '3': 11, '4': 1, '5': 9, '10': 'tone'},
+    {
+      '1': 'percent',
+      '3': 12,
+      '4': 1,
+      '5': 5,
+      '9': 0,
+      '10': 'percent',
+      '17': true
+    },
+    {'1': 'current_step', '3': 13, '4': 1, '5': 13, '10': 'currentStep'},
+    {'1': 'total_steps', '3': 14, '4': 1, '5': 13, '10': 'totalSteps'},
+    {
+      '1': 'badges',
+      '3': 15,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginToolBadge',
+      '10': 'badges'
+    },
+    {
+      '1': 'steps',
+      '3': 16,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.PluginToolProgressStep',
+      '10': 'steps'
+    },
+    {'1': 'ttl_ms', '3': 17, '4': 1, '5': 13, '10': 'ttlMs'},
+  ],
+  '8': [
+    {'1': '_percent'},
+  ],
+};
+
+/// Descriptor for `PluginToolProgressCallback`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pluginToolProgressCallbackDescriptor = $convert.base64Decode(
+    'ChpQbHVnaW5Ub29sUHJvZ3Jlc3NDYWxsYmFjaxIhCgxleGVjdXRpb25faWQYASABKAlSC2V4ZW'
+    'N1dGlvbklkEiAKDHRvb2xfY2FsbF9pZBgCIAEoCVIKdG9vbENhbGxJZBIbCglwbHVnaW5faWQY'
+    'AyABKAlSCHBsdWdpbklkEi4KE3BsdWdpbl9kaXNwbGF5X25hbWUYBCABKAlSEXBsdWdpbkRpc3'
+    'BsYXlOYW1lEhsKCXRvb2xfbmFtZRgFIAEoCVIIdG9vbE5hbWUSEAoDc2VxGAYgASgEUgNzZXES'
+    'NQoFcGhhc2UYByABKA4yHy52ZXJkb3IuY29yZS52MS5OYXRpdmVUb29sUGhhc2VSBXBoYXNlEh'
+    'oKCGhlYWRsaW5lGAggASgJUghoZWFkbGluZRIfCgtkZXRhaWxfdGV4dBgJIAEoCVIKZGV0YWls'
+    'VGV4dBISCgRpY29uGAogASgJUgRpY29uEhIKBHRvbmUYCyABKAlSBHRvbmUSHQoHcGVyY2VudB'
+    'gMIAEoBUgAUgdwZXJjZW50iAEBEiEKDGN1cnJlbnRfc3RlcBgNIAEoDVILY3VycmVudFN0ZXAS'
+    'HwoLdG90YWxfc3RlcHMYDiABKA1SCnRvdGFsU3RlcHMSNwoGYmFkZ2VzGA8gAygLMh8udmVyZG'
+    '9yLmNvcmUudjEuUGx1Z2luVG9vbEJhZGdlUgZiYWRnZXMSPAoFc3RlcHMYECADKAsyJi52ZXJk'
+    'b3IuY29yZS52MS5QbHVnaW5Ub29sUHJvZ3Jlc3NTdGVwUgVzdGVwcxIVCgZ0dGxfbXMYESABKA'
+    '1SBXR0bE1zQgoKCF9wZXJjZW50');

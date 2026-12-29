@@ -16,6 +16,7 @@ import 'package:fixnum/fixnum.dart' as $fixnum;
 import 'package:protobuf/protobuf.dart' as $pb;
 
 import 'callback.pbenum.dart';
+import 'native_tool.pb.dart' as $2;
 import 'workspace.pb.dart' as $1;
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
@@ -28,12 +29,14 @@ class SubscribeCallbacksRequest extends $pb.GeneratedMessage {
     $core.Iterable<CallbackTopic>? topics,
     $core.String? clientId,
     $core.Iterable<$core.String>? workspaceRoots,
+    $core.Iterable<$core.String>? pluginIds,
   }) {
     final result = SubscribeCallbacksRequest._();
     if (sessionId != null) result.sessionId = sessionId;
     if (topics != null) result.topics.addAll(topics);
     if (clientId != null) result.clientId = clientId;
     if (workspaceRoots != null) result.workspaceRoots.addAll(workspaceRoots);
+    if (pluginIds != null) result.pluginIds.addAll(pluginIds);
     return result;
   }
 
@@ -57,6 +60,7 @@ class SubscribeCallbacksRequest extends $pb.GeneratedMessage {
         defaultEnumValue: CallbackTopic.CALLBACK_TOPIC_UNSPECIFIED)
     ..aOS(3, _omitFieldNames ? '' : 'clientId')
     ..pPS(4, _omitFieldNames ? '' : 'workspaceRoots')
+    ..pPS(5, _omitFieldNames ? '' : 'pluginIds')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -112,12 +116,17 @@ class SubscribeCallbacksRequest extends $pb.GeneratedMessage {
   /// Optional workspace root allowlist for workspace-scoped callback topics; empty subscribes to all workspaces.
   @$pb.TagNumber(4)
   $pb.PbList<$core.String> get workspaceRoots => $_getList(3);
+
+  /// Optional plugin ID allowlist for CALLBACK_TOPIC_PLUGIN_TOOL_PROGRESS; empty subscribes to all plugins.
+  @$pb.TagNumber(5)
+  $pb.PbList<$core.String> get pluginIds => $_getList(4);
 }
 
 enum CallbackFrame_Payload {
   heartbeat,
   toolEditProgress,
   workspaceDiffChanged,
+  pluginToolProgress,
   notSet
 }
 
@@ -131,6 +140,7 @@ class CallbackFrame extends $pb.GeneratedMessage {
     CallbackHeartbeat? heartbeat,
     ToolEditProgressCallback? toolEditProgress,
     WorkspaceDiffChangedCallback? workspaceDiffChanged,
+    PluginToolProgressCallback? pluginToolProgress,
   }) {
     final result = CallbackFrame._();
     if (callbackId != null) result.callbackId = callbackId;
@@ -142,6 +152,8 @@ class CallbackFrame extends $pb.GeneratedMessage {
     if (toolEditProgress != null) result.toolEditProgress = toolEditProgress;
     if (workspaceDiffChanged != null)
       result.workspaceDiffChanged = workspaceDiffChanged;
+    if (pluginToolProgress != null)
+      result.pluginToolProgress = pluginToolProgress;
     return result;
   }
 
@@ -159,13 +171,14 @@ class CallbackFrame extends $pb.GeneratedMessage {
     10: CallbackFrame_Payload.heartbeat,
     11: CallbackFrame_Payload.toolEditProgress,
     12: CallbackFrame_Payload.workspaceDiffChanged,
+    13: CallbackFrame_Payload.pluginToolProgress,
     0: CallbackFrame_Payload.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'CallbackFrame',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: CallbackFrame.$_createMessage)
-    ..oo(0, [10, 11, 12])
+    ..oo(0, [10, 11, 12, 13])
     ..a<$fixnum.Int64>(
         1, _omitFieldNames ? '' : 'callbackId', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
@@ -182,6 +195,9 @@ class CallbackFrame extends $pb.GeneratedMessage {
     ..aOM<WorkspaceDiffChangedCallback>(
         12, _omitFieldNames ? '' : 'workspaceDiffChanged',
         subBuilder: WorkspaceDiffChangedCallback.$_createMessage)
+    ..aOM<PluginToolProgressCallback>(
+        13, _omitFieldNames ? '' : 'pluginToolProgress',
+        subBuilder: PluginToolProgressCallback.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -209,11 +225,13 @@ class CallbackFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(10)
   @$pb.TagNumber(11)
   @$pb.TagNumber(12)
+  @$pb.TagNumber(13)
   CallbackFrame_Payload whichPayload() =>
       _CallbackFrame_PayloadByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(10)
   @$pb.TagNumber(11)
   @$pb.TagNumber(12)
+  @$pb.TagNumber(13)
   void clearPayload() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -294,6 +312,18 @@ class CallbackFrame extends $pb.GeneratedMessage {
   void clearWorkspaceDiffChanged() => $_clearField(12);
   @$pb.TagNumber(12)
   WorkspaceDiffChangedCallback ensureWorkspaceDiffChanged() => $_ensure(7);
+
+  @$pb.TagNumber(13)
+  PluginToolProgressCallback get pluginToolProgress => $_getN(8);
+  @$pb.TagNumber(13)
+  set pluginToolProgress(PluginToolProgressCallback value) =>
+      $_setField(13, value);
+  @$pb.TagNumber(13)
+  $core.bool hasPluginToolProgress() => $_has(8);
+  @$pb.TagNumber(13)
+  void clearPluginToolProgress() => $_clearField(13);
+  @$pb.TagNumber(13)
+  PluginToolProgressCallback ensurePluginToolProgress() => $_ensure(8);
 }
 
 class CallbackHeartbeat extends $pb.GeneratedMessage {
@@ -842,6 +872,353 @@ class WorkspaceDiffChangedCallback extends $pb.GeneratedMessage {
   $core.bool hasHasGitSummary() => $_has(10);
   @$pb.TagNumber(11)
   void clearHasGitSummary() => $_clearField(11);
+}
+
+/// PluginToolProgressStep describes one bounded transient sub-action line reported by an active plugin tool.
+class PluginToolProgressStep extends $pb.GeneratedMessage {
+  factory PluginToolProgressStep({
+    $core.String? id,
+    $core.String? label,
+    PluginToolStepStatus? status,
+    $core.String? detail,
+  }) {
+    final result = PluginToolProgressStep._();
+    if (id != null) result.id = id;
+    if (label != null) result.label = label;
+    if (status != null) result.status = status;
+    if (detail != null) result.detail = detail;
+    return result;
+  }
+
+  PluginToolProgressStep._();
+
+  factory PluginToolProgressStep.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginToolProgressStep()..mergeFromBuffer(data, registry);
+  factory PluginToolProgressStep.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginToolProgressStep()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginToolProgressStep',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginToolProgressStep.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'id')
+    ..aOS(2, _omitFieldNames ? '' : 'label')
+    ..aE<PluginToolStepStatus>(3, _omitFieldNames ? '' : 'status',
+        enumValues: PluginToolStepStatus.values)
+    ..aOS(4, _omitFieldNames ? '' : 'detail')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginToolProgressStep clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginToolProgressStep copyWith(
+          void Function(PluginToolProgressStep) updates) =>
+      super.copyWith((message) => updates(message as PluginToolProgressStep))
+          as PluginToolProgressStep;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginToolProgressStep() / PluginToolProgressStep.new instead')
+  static PluginToolProgressStep create() => PluginToolProgressStep._();
+  static $pb.GeneratedMessage $_createMessage() => PluginToolProgressStep._();
+  @$core.override
+  PluginToolProgressStep createEmptyInstance() => PluginToolProgressStep._();
+  @$core.pragma('dart2js:noInline')
+  static PluginToolProgressStep getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginToolProgressStep>(
+          PluginToolProgressStep.$_createMessage);
+  static PluginToolProgressStep? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get id => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set id($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get label => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set label($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLabel() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLabel() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  PluginToolStepStatus get status => $_getN(2);
+  @$pb.TagNumber(3)
+  set status(PluginToolStepStatus value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasStatus() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearStatus() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get detail => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set detail($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasDetail() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearDetail() => $_clearField(4);
+}
+
+/// PluginToolProgressCallback carries throttled, in-memory live progress frames for an active
+/// plugin AI tool execution (<= 8 KiB sanitized, never persisted to SQLite, design/0097).
+class PluginToolProgressCallback extends $pb.GeneratedMessage {
+  factory PluginToolProgressCallback({
+    $core.String? executionId,
+    $core.String? toolCallId,
+    $core.String? pluginId,
+    $core.String? pluginDisplayName,
+    $core.String? toolName,
+    $fixnum.Int64? seq,
+    $2.NativeToolPhase? phase,
+    $core.String? headline,
+    $core.String? detailText,
+    $core.String? icon,
+    $core.String? tone,
+    $core.int? percent,
+    $core.int? currentStep,
+    $core.int? totalSteps,
+    $core.Iterable<$2.PluginToolBadge>? badges,
+    $core.Iterable<PluginToolProgressStep>? steps,
+    $core.int? ttlMs,
+  }) {
+    final result = PluginToolProgressCallback._();
+    if (executionId != null) result.executionId = executionId;
+    if (toolCallId != null) result.toolCallId = toolCallId;
+    if (pluginId != null) result.pluginId = pluginId;
+    if (pluginDisplayName != null) result.pluginDisplayName = pluginDisplayName;
+    if (toolName != null) result.toolName = toolName;
+    if (seq != null) result.seq = seq;
+    if (phase != null) result.phase = phase;
+    if (headline != null) result.headline = headline;
+    if (detailText != null) result.detailText = detailText;
+    if (icon != null) result.icon = icon;
+    if (tone != null) result.tone = tone;
+    if (percent != null) result.percent = percent;
+    if (currentStep != null) result.currentStep = currentStep;
+    if (totalSteps != null) result.totalSteps = totalSteps;
+    if (badges != null) result.badges.addAll(badges);
+    if (steps != null) result.steps.addAll(steps);
+    if (ttlMs != null) result.ttlMs = ttlMs;
+    return result;
+  }
+
+  PluginToolProgressCallback._();
+
+  factory PluginToolProgressCallback.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginToolProgressCallback()..mergeFromBuffer(data, registry);
+  factory PluginToolProgressCallback.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginToolProgressCallback()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginToolProgressCallback',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginToolProgressCallback.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'executionId')
+    ..aOS(2, _omitFieldNames ? '' : 'toolCallId')
+    ..aOS(3, _omitFieldNames ? '' : 'pluginId')
+    ..aOS(4, _omitFieldNames ? '' : 'pluginDisplayName')
+    ..aOS(5, _omitFieldNames ? '' : 'toolName')
+    ..a<$fixnum.Int64>(6, _omitFieldNames ? '' : 'seq', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aE<$2.NativeToolPhase>(7, _omitFieldNames ? '' : 'phase',
+        enumValues: $2.NativeToolPhase.values)
+    ..aOS(8, _omitFieldNames ? '' : 'headline')
+    ..aOS(9, _omitFieldNames ? '' : 'detailText')
+    ..aOS(10, _omitFieldNames ? '' : 'icon')
+    ..aOS(11, _omitFieldNames ? '' : 'tone')
+    ..aI(12, _omitFieldNames ? '' : 'percent')
+    ..aI(13, _omitFieldNames ? '' : 'currentStep',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(14, _omitFieldNames ? '' : 'totalSteps',
+        fieldType: $pb.PbFieldType.OU3)
+    ..pPM<$2.PluginToolBadge>(15, _omitFieldNames ? '' : 'badges',
+        subBuilder: $2.PluginToolBadge.$_createMessage)
+    ..pPM<PluginToolProgressStep>(16, _omitFieldNames ? '' : 'steps',
+        subBuilder: PluginToolProgressStep.$_createMessage)
+    ..aI(17, _omitFieldNames ? '' : 'ttlMs', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginToolProgressCallback clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginToolProgressCallback copyWith(
+          void Function(PluginToolProgressCallback) updates) =>
+      super.copyWith(
+              (message) => updates(message as PluginToolProgressCallback))
+          as PluginToolProgressCallback;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginToolProgressCallback() / PluginToolProgressCallback.new instead')
+  static PluginToolProgressCallback create() => PluginToolProgressCallback._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      PluginToolProgressCallback._();
+  @$core.override
+  PluginToolProgressCallback createEmptyInstance() =>
+      PluginToolProgressCallback._();
+  @$core.pragma('dart2js:noInline')
+  static PluginToolProgressCallback getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginToolProgressCallback>(
+          PluginToolProgressCallback.$_createMessage);
+  static PluginToolProgressCallback? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get executionId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set executionId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasExecutionId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearExecutionId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get toolCallId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set toolCallId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasToolCallId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearToolCallId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get pluginId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set pluginId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasPluginId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearPluginId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get pluginDisplayName => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set pluginDisplayName($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasPluginDisplayName() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearPluginDisplayName() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get toolName => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set toolName($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasToolName() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearToolName() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get seq => $_getI64(5);
+  @$pb.TagNumber(6)
+  set seq($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasSeq() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearSeq() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $2.NativeToolPhase get phase => $_getN(6);
+  @$pb.TagNumber(7)
+  set phase($2.NativeToolPhase value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasPhase() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearPhase() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get headline => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set headline($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasHeadline() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearHeadline() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get detailText => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set detailText($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasDetailText() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearDetailText() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get icon => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set icon($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasIcon() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearIcon() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.String get tone => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set tone($core.String value) => $_setString(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasTone() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearTone() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.int get percent => $_getIZ(11);
+  @$pb.TagNumber(12)
+  set percent($core.int value) => $_setSignedInt32(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasPercent() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearPercent() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.int get currentStep => $_getIZ(12);
+  @$pb.TagNumber(13)
+  set currentStep($core.int value) => $_setUnsignedInt32(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasCurrentStep() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearCurrentStep() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.int get totalSteps => $_getIZ(13);
+  @$pb.TagNumber(14)
+  set totalSteps($core.int value) => $_setUnsignedInt32(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasTotalSteps() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearTotalSteps() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $pb.PbList<$2.PluginToolBadge> get badges => $_getList(14);
+
+  @$pb.TagNumber(16)
+  $pb.PbList<PluginToolProgressStep> get steps => $_getList(15);
+
+  @$pb.TagNumber(17)
+  $core.int get ttlMs => $_getIZ(16);
+  @$pb.TagNumber(17)
+  set ttlMs($core.int value) => $_setUnsignedInt32(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasTtlMs() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearTtlMs() => $_clearField(17);
 }
 
 const $core.bool _omitFieldNames =

@@ -369,5 +369,39 @@ class ComputerToolAction extends $pb.ProtobufEnum {
   const ComputerToolAction._(super.value, super.name);
 }
 
+/// PluginToolActionKind enumerates governed declarative actions allowed on a plugin timeline card (design/0097).
+class PluginToolActionKind extends $pb.ProtobufEnum {
+  static const PluginToolActionKind PLUGIN_TOOL_ACTION_KIND_UNSPECIFIED =
+      PluginToolActionKind._(
+          0, _omitEnumNames ? '' : 'PLUGIN_TOOL_ACTION_KIND_UNSPECIFIED');
+  static const PluginToolActionKind PLUGIN_TOOL_ACTION_KIND_OPEN_VIEW =
+      PluginToolActionKind._(
+          1, _omitEnumNames ? '' : 'PLUGIN_TOOL_ACTION_KIND_OPEN_VIEW');
+  static const PluginToolActionKind PLUGIN_TOOL_ACTION_KIND_OPEN_WINDOW =
+      PluginToolActionKind._(
+          2, _omitEnumNames ? '' : 'PLUGIN_TOOL_ACTION_KIND_OPEN_WINDOW');
+  static const PluginToolActionKind PLUGIN_TOOL_ACTION_KIND_INVOKE_ACTION =
+      PluginToolActionKind._(
+          3, _omitEnumNames ? '' : 'PLUGIN_TOOL_ACTION_KIND_INVOKE_ACTION');
+  static const PluginToolActionKind PLUGIN_TOOL_ACTION_KIND_NAVIGATE_TARGET =
+      PluginToolActionKind._(
+          4, _omitEnumNames ? '' : 'PLUGIN_TOOL_ACTION_KIND_NAVIGATE_TARGET');
+
+  static const $core.List<PluginToolActionKind> values = <PluginToolActionKind>[
+    PLUGIN_TOOL_ACTION_KIND_UNSPECIFIED,
+    PLUGIN_TOOL_ACTION_KIND_OPEN_VIEW,
+    PLUGIN_TOOL_ACTION_KIND_OPEN_WINDOW,
+    PLUGIN_TOOL_ACTION_KIND_INVOKE_ACTION,
+    PLUGIN_TOOL_ACTION_KIND_NAVIGATE_TARGET,
+  ];
+
+  static final $core.List<PluginToolActionKind?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 4);
+  static PluginToolActionKind? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const PluginToolActionKind._(super.value, super.name);
+}
+
 const $core.bool _omitEnumNames =
     $core.bool.fromEnvironment('protobuf.omit_enum_names');

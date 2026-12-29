@@ -1,9 +1,11 @@
-/// 移动端插件独立窗口与前景悬浮表面 Riverpod 状态控制器。
+/// 移动端插件独立窗口、右侧注册视图与前景悬浮表面 Riverpod 状态控制器。
 ///
-/// 依据 `design/0091`、`spec/0005` 与 `spec/0019`：
-/// - 管理多设备已启用的 `ui.window@v1` 插件蓝图、当前激活的前景 `overlay` 与打开的 `panel` 栈；
+/// 依据 `design/0091`、`design/0097`、`spec/0005` 与 `spec/0019`：
+/// - 保留多设备全部已启用且受信任插件缓存（供时间线微卡同源、权限与停用态 Fail-Closed 校验），
+///   同时管理 `ui.window@v1` 独立窗口、`ui.right_side@v1` `OPEN_VIEW` 二级 SDUI 面板与前景 `overlay`；
 /// - 消费来自 `NoticeService` 的 `PluginWindowCommandNotice` 指令并严格按 `(daemonId, pluginId, windowKey)` 隔离；
-/// - 按打开/更新/关闭生命周期调用 `PluginRepository.reportPluginWindowState` 向归属 Daemon 定向回执；
+/// - 仅对 `ui.window@v1` 独立窗口按打开/更新/关闭生命周期调用 `PluginRepository.reportPluginWindowState`
+///   向归属 Daemon 定向回执（非 `hasWindowAbility` 插件与 `OPEN_VIEW` 视图面板绝不触发上报）；
 /// - 切换后台时令 `PluginOverlayHost` 立即停帧（`isBackgrounded = true`），并将紧凑脱敏摘要
 ///   [PluginWindowSummaryModel] 组装为 [LiveActivitySummary] 调用 `LiveActivityPort.startOrUpdate(...)`，
 ///   当系统级实况胶囊不可用返回 `false` 时自动激活 `InAppLiveCapsule` 降级回落。
@@ -19,7 +21,7 @@ import 'package:verdor_mobile/domain/sdui/plugin_window_models.dart';
 import 'package:verdor_mobile/features/workspace_state.dart';
 import 'package:verdor_mobile/platform/platform_ports.dart';
 
-/// 单个已打开的插件独立面板（`panel`）运行时状态快照。
+/// 单个已打开的插件独立面板（`panel` 或 `OPEN_VIEW` 二级视图）运行时状态快照。
 class OpenPluginPanelState {
   /// 构造已打开插件面板状态。
   const OpenPluginPanelState({
@@ -30,6 +32,10 @@ class OpenPluginPanelState {
     required this.title,
     required this.viewId,
     this.workspaceRoot = '',
+    this.sessionId = '',
+    this.slot = 'panel',
+    this.reportsWindowState = true,
+    this.initialState = const <String, Object?>{},
     this.document,
     this.loading = false,
     this.errorMessage,
@@ -45,7 +51,7 @@ class OpenPluginPanelState {
   /// 宿主侧不可伪造的插件展示名。
   final String pluginDisplayName;
 
-  /// 窗口实例键。
+  /// 窗口实例键（`OPEN_VIEW` 二级视图使用 `view:<viewId>` 命名空间）。
   final String windowKey;
 
   /// 面板标题。
@@ -56,6 +62,20 @@ class OpenPluginPanelState {
 
   /// 关联工作区根路径。
   final String workspaceRoot;
+
+  /// 关联对话会话 ID（供右侧视图与动作接口感知会话上下文）。
+  final String sessionId;
+
+  /// 请求 `GetPluginView` 时透传的渲染槽位（如 `panel`、`compact`、`sheet`）。
+  final String slot;
+
+  /// 打开与关闭该面板时是否应向 Daemon 上报 `ReportPluginWindowState`（`OPEN_VIEW` 恒为 `false`）。
+  final bool reportsWindowState;
+
+  /// 从时间线动作 `payloadJson.initialState` 预注入的一次性初始视图状态种子。
+  ///
+  /// 在 `_loadPanelView` / `invokePanelAction` 收到服务端文档后合并落定并立即清空。
+  final Map<String, Object?> initialState;
 
   /// 已水合的声明式视图文档。
   final SduiViewDocumentModel? document;
@@ -76,6 +96,10 @@ class OpenPluginPanelState {
   OpenPluginPanelState copyWith({
     String? title,
     String? viewId,
+    String? sessionId,
+    String? slot,
+    bool? reportsWindowState,
+    Map<String, Object?>? initialState,
     SduiViewDocumentModel? document,
     bool? loading,
     String? errorMessage,
@@ -90,6 +114,10 @@ class OpenPluginPanelState {
       title: title ?? this.title,
       viewId: viewId ?? this.viewId,
       workspaceRoot: workspaceRoot,
+      sessionId: sessionId ?? this.sessionId,
+      slot: slot ?? this.slot,
+      reportsWindowState: reportsWindowState ?? this.reportsWindowState,
+      initialState: initialState ?? this.initialState,
       document: document ?? this.document,
       loading: loading ?? this.loading,
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
@@ -103,6 +131,7 @@ class PluginWindowsState {
   /// 构造插件窗口状态快照。
   const PluginWindowsState({
     this.pluginsByDevice = const <String, List<PluginDescriptorModel>>{},
+    this.syncedWorkspaceRootByDevice = const <String, String>{},
     this.activeOverlayIndices = const <String, int>{},
     this.hiddenOverlayKeys = const <String>{},
     this.openPanels = const <OpenPluginPanelState>[],
@@ -119,6 +148,9 @@ class PluginWindowsState {
 
   /// 按 `daemonId` 隔离的已同步插件及其 `ui.window@v1` 蓝图目录。
   final Map<String, List<PluginDescriptorModel>> pluginsByDevice;
+
+  /// 按 `daemonId` 记录最近一次完成 `listPlugins` 同步对应的归一化 `workspaceRoot`（防同设备切工作区串桶）。
+  final Map<String, String> syncedWorkspaceRootByDevice;
 
   /// 按 `daemonId` 记录当前前景激活的 `overlay` 索引。
   final Map<String, int> activeOverlayIndices;
@@ -166,7 +198,7 @@ class PluginWindowsState {
         pluginsByDevice[daemonId] ?? const <PluginDescriptorModel>[];
     final out = <PluginWindowBlueprintModel>[];
     for (final plugin in plugins) {
-      if (!plugin.enabled || !plugin.trusted) {
+      if (!plugin.isActionable) {
         continue;
       }
       for (final bp in plugin.windows) {
@@ -194,6 +226,7 @@ class PluginWindowsState {
   /// 生成局部更新后的状态快照。
   PluginWindowsState copyWith({
     Map<String, List<PluginDescriptorModel>>? pluginsByDevice,
+    Map<String, String>? syncedWorkspaceRootByDevice,
     Map<String, int>? activeOverlayIndices,
     Set<String>? hiddenOverlayKeys,
     List<OpenPluginPanelState>? openPanels,
@@ -211,6 +244,8 @@ class PluginWindowsState {
   }) {
     return PluginWindowsState(
       pluginsByDevice: pluginsByDevice ?? this.pluginsByDevice,
+      syncedWorkspaceRootByDevice:
+          syncedWorkspaceRootByDevice ?? this.syncedWorkspaceRootByDevice,
       activeOverlayIndices: activeOverlayIndices ?? this.activeOverlayIndices,
       hiddenOverlayKeys: hiddenOverlayKeys ?? this.hiddenOverlayKeys,
       openPanels: openPanels ?? this.openPanels,
@@ -252,6 +287,8 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
   /// 客户端上报标识前缀。
   static const String mobileClientId = 'verdor-mobile';
 
+  final Map<String, int> _syncSeqByDevice = <String, int>{};
+
   @override
   PluginWindowsState build() {
     final cmdSub = ref
@@ -274,13 +311,19 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
       ),
       (prev, next) {
         final (daemonId, status, root) = next;
+        final normalizedRoot = root.trim();
+        final prevRoot = prev?.$3.trim();
         if (daemonId.isNotEmpty &&
             status == DeviceConnectionStatus.connected &&
             (prev == null ||
                 prev.$1 != daemonId ||
-                prev.$2 != DeviceConnectionStatus.connected)) {
+                prev.$2 != DeviceConnectionStatus.connected ||
+                prevRoot != normalizedRoot)) {
           unawaited(
-            syncPluginsForDevice(daemonId: daemonId, workspaceRoot: root),
+            syncPluginsForDevice(
+              daemonId: daemonId,
+              workspaceRoot: normalizedRoot,
+            ),
           );
         } else if (prev != null &&
             prev.$1.isNotEmpty &&
@@ -297,7 +340,10 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
   // 公开多设备插件同步、指令消费与生命周期方法
   // ==============================
 
-  /// 拉取指定设备已启用的 `ui.window@v1` 插件蓝图并初始化默认可见悬浮挂件。
+  /// 拉取指定设备全部已启用、受信任且可交互插件并初始化默认可见悬浮挂件。
+  ///
+  /// 依据 `design/0097`：完整保留非 `ui.window@v1` 插件（如 `verdor-github`）的描述、
+  /// 右侧注册视图蓝图与已授权限缓存，并记录归一化 `workspaceRoot` 防止同设备切工作区串桶。
   Future<void> syncPluginsForDevice({
     required String daemonId,
     required String workspaceRoot,
@@ -306,24 +352,30 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
     if (repo == null || daemonId.isEmpty) {
       return;
     }
+    final normalizedRoot = workspaceRoot.trim();
+    final seq = (_syncSeqByDevice[daemonId] ?? 0) + 1;
+    _syncSeqByDevice[daemonId] = seq;
     try {
       final list = await repo.listPlugins(
-        workspaceRoot: workspaceRoot,
+        workspaceRoot: normalizedRoot,
         includeDisabled: false,
       );
-      if (!ref.mounted) {
+      if (!ref.mounted || _syncSeqByDevice[daemonId] != seq) {
         return;
       }
-      final windowPlugins = list
-          .where((p) => p.enabled && p.trusted && p.hasWindowAbility)
+      final activePlugins = list
+          .where((p) => p.isActionable)
           .toList(growable: false);
 
       final nextByDevice = Map<String, List<PluginDescriptorModel>>.from(
         state.pluginsByDevice,
-      )..[daemonId] = windowPlugins;
+      )..[daemonId] = activePlugins;
+      final nextSyncedRoots = Map<String, String>.from(
+        state.syncedWorkspaceRootByDevice,
+      )..[daemonId] = normalizedRoot;
 
       final nextHidden = Set<String>.from(state.hiddenOverlayKeys);
-      for (final plugin in windowPlugins) {
+      for (final plugin in activePlugins) {
         for (final bp in plugin.windows) {
           if (bp.preset == PluginWindowPreset.overlay && !bp.autoOpenOnEnable) {
             nextHidden.add('$daemonId::${bp.pluginId}::${bp.windowKey}');
@@ -335,6 +387,9 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
         pluginsByDevice: Map<String, List<PluginDescriptorModel>>.unmodifiable(
           nextByDevice,
         ),
+        syncedWorkspaceRootByDevice: Map<String, String>.unmodifiable(
+          nextSyncedRoots,
+        ),
         hiddenOverlayKeys: Set<String>.unmodifiable(nextHidden),
       );
 
@@ -342,7 +397,7 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
         await _hydrateOverlayView(
           repo: repo,
           daemonId: daemonId,
-          workspaceRoot: workspaceRoot,
+          workspaceRoot: normalizedRoot,
           blueprint: bp,
           preserveExistingSummary: true,
         );
@@ -350,11 +405,150 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
           reportPluginWindows(
             daemonId: daemonId,
             pluginId: bp.pluginId,
-            workspaceRoot: workspaceRoot,
+            workspaceRoot: normalizedRoot,
           ),
         );
       }
     } catch (_) {}
+  }
+
+  /// 查找指定设备上已启用、受信任且可交互的插件描述模型（未命中返回 `null`）。
+  PluginDescriptorModel? findPlugin({
+    required String daemonId,
+    required String pluginId,
+  }) {
+    final target = pluginId.trim();
+    if (daemonId.isEmpty || target.isEmpty) {
+      return null;
+    }
+    for (final plugin in pluginsForDevice(daemonId)) {
+      if (plugin.pluginId == target && plugin.isActionable) {
+        return plugin;
+      }
+    }
+    return null;
+  }
+
+  /// 打开开放插件在右侧面板注册的声明式视图（`OPEN_VIEW` 专用二级 SDUI 面板，`design/0097`）。
+  ///
+  /// 严格执行 Fail-Closed 同源与能力校验：
+  /// - 目标插件须在当前设备已启用、受信任且提供 `ui.right_side@v1` 能力；
+  /// - [viewId] 须命中 [PluginDescriptorModel.matchRegisteredView]（支持精确、`*` 通配前缀与 `{param}` 模板）；
+  /// - 面板标记为 `reportsWindowState: false`，打开或关闭均不触发 `reportPluginWindows`。
+  Future<OpenPluginPanelState?> openPluginViewPanel({
+    required String daemonId,
+    required String pluginId,
+    required String viewId,
+    String workspaceRoot = '',
+    String sessionId = '',
+    String? title,
+    String? slot,
+    Map<String, Object?> initialState = const <String, Object?>{},
+  }) async {
+    final trimmedViewId = viewId.trim();
+    if (daemonId.isEmpty || pluginId.trim().isEmpty || trimmedViewId.isEmpty) {
+      return null;
+    }
+    final plugin = findPlugin(daemonId: daemonId, pluginId: pluginId);
+    if (plugin == null || !plugin.hasRightSideAbility) {
+      return null;
+    }
+    final matched = plugin.matchRegisteredView(trimmedViewId);
+    if (matched == null) {
+      return null;
+    }
+    final resolvedSlot = (slot != null && slot.trim().isNotEmpty)
+        ? slot.trim()
+        : (matched.slot.isNotEmpty ? matched.slot : 'compact');
+    final resolvedTitle = (title != null && title.trim().isNotEmpty)
+        ? title.trim()
+        : (matched.title.isNotEmpty
+              ? matched.title
+              : (plugin.rightSideTitle.isNotEmpty
+                    ? plugin.rightSideTitle
+                    : plugin.displayName));
+    return openPanel(
+      daemonId: daemonId,
+      pluginId: plugin.pluginId,
+      windowKey: 'view:$trimmedViewId',
+      workspaceRoot: workspaceRoot,
+      sessionId: sessionId,
+      title: resolvedTitle,
+      viewId: trimmedViewId,
+      slot: resolvedSlot,
+      reportsWindowState: false,
+      initialState: Map<String, Object?>.unmodifiable(initialState),
+    );
+  }
+
+  /// 按精确 `windowKey` 打开已声明的 `ui.window@v1` 独立窗口面板（Fail-Closed，绝不回落至首项蓝图）。
+  Future<OpenPluginPanelState?> openRegisteredWindow({
+    required String daemonId,
+    required String pluginId,
+    required String windowKey,
+    String workspaceRoot = '',
+    String sessionId = '',
+    String? title,
+  }) async {
+    final trimmedKey = windowKey.trim();
+    if (daemonId.isEmpty || pluginId.trim().isEmpty || trimmedKey.isEmpty) {
+      return null;
+    }
+    final plugin = findPlugin(daemonId: daemonId, pluginId: pluginId);
+    if (plugin == null || !plugin.hasWindowAbility) {
+      return null;
+    }
+    final bp = plugin.findWindowBlueprint(trimmedKey);
+    if (bp == null || !bp.isMobileVisible) {
+      return null;
+    }
+    return openPanel(
+      daemonId: daemonId,
+      pluginId: plugin.pluginId,
+      windowKey: bp.windowKey,
+      workspaceRoot: workspaceRoot,
+      sessionId: sessionId,
+      title: (title != null && title.trim().isNotEmpty)
+          ? title.trim()
+          : bp.displayTitle,
+      viewId: bp.effectiveMobileViewId,
+      slot: 'panel',
+      reportsWindowState: true,
+    );
+  }
+
+  /// 从时间线动作卡安全调用开放插件 `ui.sdui@v1` 受治理动作（空 `viewId`，不污染主视图缓存）。
+  Future<PluginActionResultModel?> invokeTimelinePluginAction({
+    required String daemonId,
+    required String pluginId,
+    required String workspaceRoot,
+    required String sessionId,
+    required String actionId,
+    String payloadJson = '{}',
+  }) async {
+    final trimmedAction = actionId.trim();
+    if (daemonId.isEmpty ||
+        pluginId.trim().isEmpty ||
+        trimmedAction.isEmpty) {
+      return null;
+    }
+    final plugin = findPlugin(daemonId: daemonId, pluginId: pluginId);
+    if (plugin == null || !plugin.hasSduiAbility) {
+      return null;
+    }
+    final repo = _resolveRepo();
+    if (repo == null) {
+      return null;
+    }
+    return repo.invokePluginAction(
+      pluginId: plugin.pluginId,
+      workspaceRoot: workspaceRoot,
+      sessionId: sessionId,
+      viewId: '',
+      actionId: trimmedAction,
+      payloadJson: payloadJson.trim().isNotEmpty ? payloadJson.trim() : '{}',
+      stateJson: '{}',
+    );
   }
 
   /// 消费 `NoticeFrame_Payload.pluginWindowCommand` 指令并更新面板栈或悬浮挂件状态。
@@ -500,18 +694,24 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
     required String pluginId,
     required String windowKey,
     String workspaceRoot = '',
+    String sessionId = '',
     String? title,
     String? viewId,
+    String slot = 'panel',
+    bool reportsWindowState = true,
+    Map<String, Object?> initialState = const <String, Object?>{},
   }) async {
     final instanceKey = '$daemonId::$pluginId::$windowKey';
     final existingIndex = state.openPanels.indexWhere(
       (p) => p.instanceKey == instanceKey,
     );
-    final bp = _findBlueprint(
-      daemonId: daemonId,
-      pluginId: pluginId,
-      windowKey: windowKey,
-    );
+    final bp = reportsWindowState
+        ? _findBlueprint(
+            daemonId: daemonId,
+            pluginId: pluginId,
+            windowKey: windowKey,
+          )
+        : null;
     final pluginName =
         bp?.pluginDisplayName ??
         _findPluginDisplayName(daemonId: daemonId, pluginId: pluginId);
@@ -521,11 +721,21 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
     final resolvedViewId = (viewId != null && viewId.trim().isNotEmpty)
         ? viewId.trim()
         : (bp?.effectiveMobileViewId ?? 'main');
+    final shouldReport =
+        reportsWindowState &&
+        (findPlugin(daemonId: daemonId, pluginId: pluginId)?.hasWindowAbility ??
+            true);
 
     if (existingIndex >= 0) {
       final existing = state.openPanels[existingIndex].copyWith(
         title: resolvedTitle,
         viewId: resolvedViewId,
+        sessionId: sessionId.isNotEmpty ? sessionId : null,
+        slot: slot,
+        reportsWindowState: shouldReport,
+        initialState: Map<String, Object?>.unmodifiable(initialState),
+        loading: true,
+        clearError: true,
       );
       final reordered = <OpenPluginPanelState>[
         ...state.openPanels.where((p) => p.instanceKey != instanceKey),
@@ -535,11 +745,13 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
         openPanels: List<OpenPluginPanelState>.unmodifiable(reordered),
       );
       await _loadPanelView(existing);
-      await reportPluginWindows(
-        daemonId: daemonId,
-        pluginId: pluginId,
-        workspaceRoot: workspaceRoot,
-      );
+      if (shouldReport) {
+        await reportPluginWindows(
+          daemonId: daemonId,
+          pluginId: pluginId,
+          workspaceRoot: workspaceRoot,
+        );
+      }
       return state.openPanels.last;
     }
 
@@ -559,6 +771,10 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
       title: resolvedTitle,
       viewId: resolvedViewId,
       workspaceRoot: workspaceRoot,
+      sessionId: sessionId,
+      slot: slot,
+      reportsWindowState: shouldReport,
+      initialState: Map<String, Object?>.unmodifiable(initialState),
       loading: true,
     );
     state = state.copyWith(
@@ -567,17 +783,19 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
       ),
     );
     await _loadPanelView(created);
-    await reportPluginWindows(
-      daemonId: daemonId,
-      pluginId: pluginId,
-      workspaceRoot: workspaceRoot,
-    );
+    if (shouldReport) {
+      await reportPluginWindows(
+        daemonId: daemonId,
+        pluginId: pluginId,
+        workspaceRoot: workspaceRoot,
+      );
+    }
     return state.openPanels
         .where((p) => p.instanceKey == instanceKey)
         .firstOrNull;
   }
 
-  /// 关闭指定独立面板并向归属 Daemon 上报最新窗口快照。
+  /// 关闭指定独立面板并在其属于 `ui.window@v1` 窗口时向归属 Daemon 上报最新窗口快照。
   Future<void> closePanel({
     required String daemonId,
     required String pluginId,
@@ -585,20 +803,25 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
     String workspaceRoot = '',
   }) async {
     final instanceKey = '$daemonId::$pluginId::$windowKey';
+    final closing = state.openPanels
+        .where((p) => p.instanceKey == instanceKey)
+        .firstOrNull;
+    if (closing == null) {
+      return;
+    }
     final next = state.openPanels
         .where((p) => p.instanceKey != instanceKey)
         .toList(growable: false);
-    if (next.length == state.openPanels.length) {
-      return;
-    }
     state = state.copyWith(
       openPanels: List<OpenPluginPanelState>.unmodifiable(next),
     );
-    await reportPluginWindows(
-      daemonId: daemonId,
-      pluginId: pluginId,
-      workspaceRoot: workspaceRoot,
-    );
+    if (closing.reportsWindowState) {
+      await reportPluginWindows(
+        daemonId: daemonId,
+        pluginId: pluginId,
+        workspaceRoot: workspaceRoot,
+      );
+    }
   }
 
   /// 更新指定面板内声明式表单输入框的当前草稿值。
@@ -641,6 +864,7 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
         panel;
     final mergedState = <String, Object?>{
       ...?latestPanel.document?.state,
+      ...latestPanel.initialState,
       ...latestPanel.formValues,
     };
     _replacePanel(panel.instanceKey, (p) => p.copyWith(loading: true));
@@ -648,6 +872,7 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
       final result = await repo.invokePluginAction(
         pluginId: panel.pluginId,
         workspaceRoot: panel.workspaceRoot,
+        sessionId: latestPanel.sessionId,
         viewId: panel.viewId,
         actionId: actionId,
         payloadJson: payloadJson,
@@ -657,18 +882,27 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
         return;
       }
       if (result.updatedDocument != null) {
-        _replacePanel(
-          panel.instanceKey,
-          (p) => p.copyWith(
+        final updatedDoc = result.updatedDocument!;
+        _replacePanel(panel.instanceKey, (p) {
+          final mergedDoc = p.initialState.isEmpty
+              ? updatedDoc
+              : updatedDoc.copyWith(
+                  state: Map<String, Object?>.unmodifiable(<String, Object?>{
+                    ...p.initialState,
+                    ...updatedDoc.state,
+                  }),
+                );
+          return p.copyWith(
             loading: false,
-            document: result.updatedDocument,
+            document: mergedDoc,
+            initialState: const <String, Object?>{},
             clearError: true,
-          ),
-        );
-        if (result.updatedDocument!.windowSummary != null) {
+          );
+        });
+        if (updatedDoc.windowSummary != null) {
           final nextSummaries = Map<String, PluginWindowSummaryModel>.from(
             state.summariesByKey,
-          )..[panel.instanceKey] = result.updatedDocument!.windowSummary!;
+          )..[panel.instanceKey] = updatedDoc.windowSummary!;
           state = state.copyWith(
             summariesByKey: Map<String, PluginWindowSummaryModel>.unmodifiable(
               nextSummaries,
@@ -745,7 +979,9 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
     }
   }
 
-  /// 显式按当前插件窗口状态向归属 Daemon 上报 `ReportPluginWindowState`。
+  /// 显式按当前 `ui.window@v1` 插件窗口状态向归属 Daemon 上报 `ReportPluginWindowState`。
+  ///
+  /// 非 `hasWindowAbility` 插件及 `OPEN_VIEW` 二级视图面板将被短路跳过，避免非法窗口状态上报。
   Future<void> reportPluginWindows({
     required String daemonId,
     required String pluginId,
@@ -753,6 +989,10 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
   }) async {
     final repo = _resolveRepo();
     if (repo == null) {
+      return;
+    }
+    final plugin = findPlugin(daemonId: daemonId, pluginId: pluginId);
+    if (plugin != null && !plugin.hasWindowAbility) {
       return;
     }
     final reports = <PluginOpenWindowReport>[];
@@ -773,7 +1013,9 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
       }
     }
     for (final panel in state.openPanels) {
-      if (panel.daemonId == daemonId && panel.pluginId == pluginId) {
+      if (panel.daemonId == daemonId &&
+          panel.pluginId == pluginId &&
+          panel.reportsWindowState) {
         reports.add(
           PluginOpenWindowReport(
             windowKey: panel.windowKey,
@@ -801,8 +1043,12 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
     if (daemonId.isEmpty) {
       return;
     }
+    _syncSeqByDevice[daemonId] = (_syncSeqByDevice[daemonId] ?? 0) + 1;
     final nextByDevice = Map<String, List<PluginDescriptorModel>>.from(
       state.pluginsByDevice,
+    )..remove(daemonId);
+    final nextSyncedRoots = Map<String, String>.from(
+      state.syncedWorkspaceRootByDevice,
     )..remove(daemonId);
     final nextPanels = state.openPanels
         .where((p) => p.daemonId != daemonId)
@@ -816,6 +1062,9 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
     state = state.copyWith(
       pluginsByDevice: Map<String, List<PluginDescriptorModel>>.unmodifiable(
         nextByDevice,
+      ),
+      syncedWorkspaceRootByDevice: Map<String, String>.unmodifiable(
+        nextSyncedRoots,
       ),
       openPanels: List<OpenPluginPanelState>.unmodifiable(nextPanels),
       summariesByKey: Map<String, PluginWindowSummaryModel>.unmodifiable(
@@ -935,16 +1184,32 @@ class PluginWindowsController extends Notifier<PluginWindowsState> {
       final doc = await repo.getPluginView(
         pluginId: panel.pluginId,
         workspaceRoot: panel.workspaceRoot,
+        sessionId: panel.sessionId,
         viewId: panel.viewId,
-        slot: 'panel',
+        slot: panel.slot,
       );
       if (!ref.mounted) {
         return;
       }
-      _replacePanel(
-        panel.instanceKey,
-        (p) => p.copyWith(loading: false, document: doc, clearError: true),
-      );
+      _replacePanel(panel.instanceKey, (p) {
+        final targetDoc = doc ?? p.document;
+        final mergedDoc = (targetDoc != null && p.initialState.isNotEmpty)
+            ? targetDoc.copyWith(
+                state: Map<String, Object?>.unmodifiable(<String, Object?>{
+                  ...targetDoc.state,
+                  ...p.initialState,
+                }),
+              )
+            : targetDoc;
+        return p.copyWith(
+          loading: false,
+          document: mergedDoc,
+          initialState: mergedDoc != null
+              ? const <String, Object?>{}
+              : p.initialState,
+          clearError: true,
+        );
+      });
       final sprite = doc?.findFirstSpriteSheet();
       if (sprite != null && sprite.assetPath.isNotEmpty) {
         unawaited(

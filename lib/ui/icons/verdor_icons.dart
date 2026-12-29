@@ -1,7 +1,8 @@
 /// 移动端统一矢量图标库：官方多色品牌/智能体徽标、`Verdor` 字标与 `1.75px` 线性功能图标。
 ///
-/// 依据 `design/0018` 与 `spec/0007`：全站功能图标禁止使用 Emoji，
-/// 仅依赖 `package:flutter/widgets.dart` 与已锁定的 `flutter_svg`。
+/// 依据 `design/0018`、`design/0097` 与 `spec/0007`：全站功能图标禁止使用 Emoji，
+/// 仅依赖 `package:flutter/widgets.dart` 与已锁定的 `flutter_svg`；同时提供开放插件时间线
+/// 23 项白名单语义图标键至 [VerdorIconKind] 的确定性映射（未命中回落 [VerdorIconKind.puzzle]）。
 library;
 
 import 'dart:math' as math;
@@ -196,6 +197,76 @@ enum VerdorIconKind {
 
   /// 子代理与智能体协作图标。
   bot,
+
+  /// 开放扩展与拼图默认图标（`design/0097` 白名单兜底项）。
+  puzzle,
+
+  /// Git 拉取请求（Pull Request）合并图标。
+  gitPullRequest,
+
+  /// 实心圆点问题/状态指示图标。
+  circleDot,
+
+  /// 圆形勾选成功状态图标。
+  checkCircle,
+
+  /// 三角警示提示图标。
+  alertTriangle,
+
+  /// 圆形叉号失败状态图标。
+  xCircle,
+
+  /// 数据库存储图标。
+  database,
+
+  /// 评论与消息气泡图标。
+  messageSquare,
+
+  /// 时钟与耗时状态图标。
+  clock,
+
+  /// 实时脉冲与流水线活动图标。
+  activity,
+}
+
+/// 开放插件时间线 23 项官方白名单语义图标键至 [VerdorIconKind] 的确定性映射表（`design/0097`）。
+const Map<String, VerdorIconKind> pluginTimelineIconAllowlist =
+    <String, VerdorIconKind>{
+      'puzzle': VerdorIconKind.puzzle,
+      'git-pull-request': VerdorIconKind.gitPullRequest,
+      'git-commit': VerdorIconKind.gitCommit,
+      'git-commit-horizontal': VerdorIconKind.gitCommit,
+      'git-branch': VerdorIconKind.gitBranch,
+      'circle-dot': VerdorIconKind.circleDot,
+      'check-circle': VerdorIconKind.checkCircle,
+      'alert-triangle': VerdorIconKind.alertTriangle,
+      'x-circle': VerdorIconKind.xCircle,
+      'search': VerdorIconKind.search,
+      'file-code': VerdorIconKind.fileCode,
+      'terminal': VerdorIconKind.terminal,
+      'globe': VerdorIconKind.globe,
+      'database': VerdorIconKind.database,
+      'layers': VerdorIconKind.layers,
+      'message-square': VerdorIconKind.messageSquare,
+      'sparkles': VerdorIconKind.sparkles,
+      'shield': VerdorIconKind.shield,
+      'shield-check': VerdorIconKind.shield,
+      'play': VerdorIconKind.play,
+      'clock': VerdorIconKind.clock,
+      'activity': VerdorIconKind.activity,
+      'external-link': VerdorIconKind.externalLink,
+    };
+
+/// 将开放插件白名单语义图标键 [iconKey] 解析为 [VerdorIconKind]（`design/0097`）。
+///
+/// 自动忽略首尾空白与大小写；任何空字符串或不在 23 项白名单内的键名均确定性回落为
+/// [VerdorIconKind.puzzle]。
+VerdorIconKind resolvePluginTimelineIcon(String? iconKey) {
+  final normalized = (iconKey ?? '').trim().toLowerCase();
+  if (normalized.isEmpty) {
+    return VerdorIconKind.puzzle;
+  }
+  return pluginTimelineIconAllowlist[normalized] ?? VerdorIconKind.puzzle;
 }
 
 /// 统一 `1.75px` 圆头线性图标绘制组件（零材质库耦合）。
@@ -827,6 +898,145 @@ class _VerdorIconPainter extends CustomPainter {
         canvas.drawCircle(pt(9.2, 12.5), 1.2 * s, fill);
         canvas.drawCircle(pt(14.8, 12.5), 1.2 * s, fill);
         canvas.drawLine(pt(9.5, 16), pt(14.5, 16), p);
+
+      case VerdorIconKind.puzzle:
+        canvas.drawPath(
+          Path()
+            ..moveTo(5.5 * s, 9 * s)
+            ..lineTo(9.5 * s, 9 * s)
+            ..arcToPoint(
+              pt(14.5, 9),
+              radius: Radius.circular(2.5 * s),
+              clockwise: true,
+            )
+            ..lineTo(17.5 * s, 9 * s)
+            ..quadraticBezierTo(19 * s, 9 * s, 19 * s, 10.5 * s)
+            ..lineTo(19 * s, 12 * s)
+            ..arcToPoint(
+              pt(19, 16.5),
+              radius: Radius.circular(2.25 * s),
+              clockwise: true,
+            )
+            ..lineTo(19 * s, 18.5 * s)
+            ..quadraticBezierTo(19 * s, 20 * s, 17.5 * s, 20 * s)
+            ..lineTo(6.5 * s, 20 * s)
+            ..quadraticBezierTo(5 * s, 20 * s, 5 * s, 18.5 * s)
+            ..lineTo(5 * s, 10.5 * s)
+            ..quadraticBezierTo(5 * s, 9 * s, 5.5 * s, 9 * s)
+            ..close(),
+          p,
+        );
+
+      case VerdorIconKind.gitPullRequest:
+        canvas.drawCircle(pt(6, 6), 2.4 * s, p);
+        canvas.drawCircle(pt(6, 18), 2.4 * s, p);
+        canvas.drawCircle(pt(18, 18), 2.4 * s, p);
+        canvas.drawLine(pt(6, 8.4), pt(6, 15.6), p);
+        canvas.drawPath(
+          Path()
+            ..moveTo(13 * s, 6 * s)
+            ..lineTo(16 * s, 6 * s)
+            ..quadraticBezierTo(18 * s, 6 * s, 18 * s, 8 * s)
+            ..lineTo(18 * s, 15.6 * s),
+          p,
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(15.2 * s, 3.8 * s)
+            ..lineTo(13 * s, 6 * s)
+            ..lineTo(15.2 * s, 8.2 * s),
+          p,
+        );
+
+      case VerdorIconKind.circleDot:
+        canvas.drawCircle(pt(12, 12), 8.5 * s, p);
+        canvas.drawCircle(pt(12, 12), 2.1 * s, fill);
+
+      case VerdorIconKind.checkCircle:
+        canvas.drawCircle(pt(12, 12), 8.5 * s, p);
+        canvas.drawPath(
+          Path()
+            ..moveTo(8.3 * s, 12.2 * s)
+            ..lineTo(10.8 * s, 14.8 * s)
+            ..lineTo(16 * s, 9.4 * s),
+          p,
+        );
+
+      case VerdorIconKind.alertTriangle:
+        canvas.drawPath(
+          Path()
+            ..moveTo(12 * s, 3.8 * s)
+            ..lineTo(20.6 * s, 19.2 * s)
+            ..lineTo(3.4 * s, 19.2 * s)
+            ..close(),
+          p,
+        );
+        canvas.drawLine(pt(12, 9.4), pt(12, 13.8), p);
+        canvas.drawCircle(pt(12, 16.5), 1.0 * s, fill);
+
+      case VerdorIconKind.xCircle:
+        canvas.drawCircle(pt(12, 12), 8.5 * s, p);
+        canvas.drawLine(pt(9.2, 9.2), pt(14.8, 14.8), p);
+        canvas.drawLine(pt(14.8, 9.2), pt(9.2, 14.8), p);
+
+      case VerdorIconKind.database:
+        canvas.drawOval(
+          Rect.fromCenter(center: pt(12, 6), width: 14 * s, height: 5.2 * s),
+          p,
+        );
+        canvas.drawLine(pt(5, 6), pt(5, 18), p);
+        canvas.drawLine(pt(19, 6), pt(19, 18), p);
+        canvas.drawArc(
+          Rect.fromCenter(center: pt(12, 12), width: 14 * s, height: 5.2 * s),
+          0,
+          math.pi,
+          false,
+          p,
+        );
+        canvas.drawArc(
+          Rect.fromCenter(center: pt(12, 18), width: 14 * s, height: 5.2 * s),
+          0,
+          math.pi,
+          false,
+          p,
+        );
+
+      case VerdorIconKind.messageSquare:
+        canvas.drawPath(
+          Path()
+            ..moveTo(4 * s, 6.5 * s)
+            ..quadraticBezierTo(4 * s, 4.5 * s, 6 * s, 4.5 * s)
+            ..lineTo(18 * s, 4.5 * s)
+            ..quadraticBezierTo(20 * s, 4.5 * s, 20 * s, 6.5 * s)
+            ..lineTo(20 * s, 14.5 * s)
+            ..quadraticBezierTo(20 * s, 16.5 * s, 18 * s, 16.5 * s)
+            ..lineTo(9 * s, 16.5 * s)
+            ..lineTo(4 * s, 20 * s)
+            ..close(),
+          p,
+        );
+
+      case VerdorIconKind.clock:
+        canvas.drawCircle(pt(12, 12), 8.5 * s, p);
+        canvas.drawPath(
+          Path()
+            ..moveTo(12 * s, 7.2 * s)
+            ..lineTo(12 * s, 12 * s)
+            ..lineTo(15.6 * s, 14.2 * s),
+          p,
+        );
+
+      case VerdorIconKind.activity:
+        canvas.drawPath(
+          Path()
+            ..moveTo(2.5 * s, 12 * s)
+            ..lineTo(6.2 * s, 12 * s)
+            ..lineTo(9.2 * s, 4.8 * s)
+            ..lineTo(14.8 * s, 19.2 * s)
+            ..lineTo(17.8 * s, 12 * s)
+            ..lineTo(21.5 * s, 12 * s),
+          p,
+        );
     }
   }
 
