@@ -1,13 +1,19 @@
 /// 纯 Dart 对话执行计划领域模型、权威槽位归约器与上下文窗口快照（严禁导入 Flutter）。
 ///
-/// 依据 `design/0018` 与 `design/0075`：
+/// 依据 `design/0018`、`design/0075` 与 `design/0095`：
 /// - 优先消费远端 Daemon 经 `verdor.core.v1` 下发的一等权威执行计划（[SessionPlanModel]），
 ///   按 `(subagentId, planId)` 隔离槽位并基于单调 `revision` 去重；
 /// - 仅在连接未声明 `session_plans.v1` 且未收到服务端计划帧的旧版 Daemon 时，
-///   平滑降级至 [extractSessionPlanEntries] 只读兜底并严格遵守 M06 空数组 `[]` 清空语义。
+///   平滑降级至 [extractSessionPlanEntries] 只读兜底并严格遵守 M06 空数组 `[]` 清空语义；
+/// - 同步承载 [ContextWindowSnapshot] 及其六大分类构成 [ContextCompositionSnapshot]，
+///   向后兼容旧版未携带分类构成字段的服务端。
 library;
 
 import 'dart:convert';
+
+import 'package:verdor_mobile/domain/timeline/context_composition.dart';
+
+export 'package:verdor_mobile/domain/timeline/context_composition.dart';
 
 /// 远端 Daemon 握手能力位：声明支持 `design/0075` 权威执行计划协议。
 const String kCapabilitySessionPlansV1 = 'session_plans.v1';
@@ -307,12 +313,19 @@ class PlanToolEvent {
   final String output;
 }
 
-/// 会话上下文窗口占用快照（供对话底栏进度环展示）。
+/// 会话上下文窗口占用快照（供对话底栏进度环与分类构成浮层展示，对齐 `design/0095`）。
 class ContextWindowSnapshot {
-  /// 构造上下文窗口快照。
+  /// 构造上下文窗口快照（未传入 [composition] 等扩展字段时完全向后兼容旧版调用方）。
   const ContextWindowSnapshot({
     required this.usedTokens,
     required this.contextWindowTokens,
+    this.inputTokens = 0,
+    this.outputTokens = 0,
+    this.thoughtTokens = 0,
+    this.cacheReadTokens = 0,
+    this.cacheWriteTokens = 0,
+    this.compacted = false,
+    this.composition,
   });
 
   /// 当前已消耗上下文 Token 数。
@@ -321,19 +334,90 @@ class ContextWindowSnapshot {
   /// 模型有效上下文总窗口大小（`<= 0` 表示未知，禁止捏造 `200k` 假分母）。
   final int contextWindowTokens;
 
+  /// 最近一次上下文快照中的非缓存输入 Token 数。
+  final int inputTokens;
+
+  /// 最近一次上下文快照中的输出 Token 数。
+  final int outputTokens;
+
+  /// 最近一次上下文快照中的思考 Token 数。
+  final int thoughtTokens;
+
+  /// 最近一次上下文快照中的缓存命中 Token 数。
+  final int cacheReadTokens;
+
+  /// 最近一次上下文快照中的缓存写入 Token 数。
+  final int cacheWriteTokens;
+
+  /// 最近一轮是否已触发过上下文压缩。
+  final bool compacted;
+
+  /// 可选六大分类上下文构成快照（连接旧版 Daemon 时为 `null`）。
+  final ContextCompositionSnapshot? composition;
+
   /// 是否拥有合法可信的窗口总容量。
   bool get hasKnownWindow => contextWindowTokens > 0;
+
+  /// 是否携带可展示的分类构成明细。
+  bool get hasComposition =>
+      composition != null && composition!.hasVisibleBreakdown;
+
+  /// 面向界面展示的有效占用 Token 数。
+  ///
+  /// 优先采用上游实测 [usedTokens]；当处于零轮次静态预估态（`estimatedOnly`）且
+  /// [usedTokens] 为 `0` 时，平滑回落至 [ContextCompositionSnapshot.effectiveTotalTokens]。
+  int get effectiveUsedTokens {
+    if (usedTokens > 0) {
+      return usedTokens;
+    }
+    final comp = composition;
+    if (comp != null && comp.isEstimatedOnly && comp.effectiveTotalTokens > 0) {
+      return comp.effectiveTotalTokens;
+    }
+    return 0;
+  }
+
+  /// 是否存在可供用户查看的上下文水位或分类构成信息。
+  bool get hasVisibleContext =>
+      hasKnownWindow || effectiveUsedTokens > 0 || hasComposition;
 
   /// 返回裁剪至 `[0.0, 1.0]` 的占用比例；未知窗口时返回 `null`。
   double? get ratio {
     if (!hasKnownWindow) {
       return null;
     }
-    return (usedTokens / contextWindowTokens).clamp(0.0, 1.0);
+    return (effectiveUsedTokens / contextWindowTokens).clamp(0.0, 1.0);
   }
 
   /// 返回可读百分比整数（`0`–`100`）；未知窗口时返回 `null`。
   int? get percent => ratio == null ? null : (ratio! * 100).round();
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ContextWindowSnapshot &&
+          usedTokens == other.usedTokens &&
+          contextWindowTokens == other.contextWindowTokens &&
+          inputTokens == other.inputTokens &&
+          outputTokens == other.outputTokens &&
+          thoughtTokens == other.thoughtTokens &&
+          cacheReadTokens == other.cacheReadTokens &&
+          cacheWriteTokens == other.cacheWriteTokens &&
+          compacted == other.compacted &&
+          composition == other.composition;
+
+  @override
+  int get hashCode => Object.hash(
+    usedTokens,
+    contextWindowTokens,
+    inputTokens,
+    outputTokens,
+    thoughtTokens,
+    cacheReadTokens,
+    cacheWriteTokens,
+    compacted,
+    composition,
+  );
 }
 
 /// 从按时间升序排列的工具载荷序列 [events] 中倒序提取最新计划步骤（旧版 Daemon 只读兜底）。

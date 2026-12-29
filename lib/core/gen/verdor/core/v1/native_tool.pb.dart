@@ -1132,11 +1132,13 @@ class SkillToolDetail extends $pb.GeneratedMessage {
     $core.String? action,
     $core.String? skillName,
     $core.int? skillCount,
+    $fixnum.Int64? contentBytes,
   }) {
     final result = SkillToolDetail._();
     if (action != null) result.action = action;
     if (skillName != null) result.skillName = skillName;
     if (skillCount != null) result.skillCount = skillCount;
+    if (contentBytes != null) result.contentBytes = contentBytes;
     return result;
   }
 
@@ -1156,6 +1158,9 @@ class SkillToolDetail extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'action')
     ..aOS(2, _omitFieldNames ? '' : 'skillName')
     ..aI(3, _omitFieldNames ? '' : 'skillCount', fieldType: $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(
+        4, _omitFieldNames ? '' : 'contentBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1206,6 +1211,15 @@ class SkillToolDetail extends $pb.GeneratedMessage {
   $core.bool hasSkillCount() => $_has(2);
   @$pb.TagNumber(3)
   void clearSkillCount() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get contentBytes => $_getI64(3);
+  @$pb.TagNumber(4)
+  set contentBytes($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasContentBytes() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearContentBytes() => $_clearField(4);
 }
 
 class SessionMetaToolDetail extends $pb.GeneratedMessage {

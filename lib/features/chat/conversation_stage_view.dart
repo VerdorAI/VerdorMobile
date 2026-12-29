@@ -22,6 +22,7 @@ import 'package:verdor_mobile/domain/timeline/timeline_models.dart';
 import 'package:verdor_mobile/features/workspace_state.dart';
 import 'package:verdor_mobile/ui/icons/verdor_icons.dart';
 import 'package:verdor_mobile/ui/overlays/headless_popover.dart';
+import 'package:verdor_mobile/ui/renderers/context_composition_renderer.dart';
 import 'package:verdor_mobile/ui/renderers/docked_rim_tray.dart';
 import 'package:verdor_mobile/ui/renderers/markdown_renderer.dart';
 import 'package:verdor_mobile/ui/renderers/native_tool_card_renderer.dart';
@@ -454,51 +455,12 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
     PaperInkTokens t,
     ContextWindowSnapshot ctxWindow,
   ) async {
-    final pct = ctxWindow.percent;
     await showHeadlessPopover<void>(
       context: context,
       tokens: t,
-      builder: (_) => Padding(
-        padding: const EdgeInsets.all(6),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Text(
-                  '对话上下文容量',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: t.foreground,
-                  ),
-                ),
-                if (pct != null)
-                  Text(
-                    '$pct%',
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      fontFamily: 'monospace',
-                      fontWeight: FontWeight.w700,
-                      color: _contextRingColor(t, pct),
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '当前已使用 ${_formatTokenCount(ctxWindow.usedTokens)} Token，'
-              '总容量 ${_formatTokenCount(ctxWindow.contextWindowTokens)} Token。',
-              style: TextStyle(
-                fontSize: 13,
-                height: 1.55,
-                color: t.mutedForeground,
-              ),
-            ),
-          ],
-        ),
+      themedBuilder: (_, liveTokens) => ContextCompositionDetailsRenderer(
+        tokens: liveTokens,
+        snapshot: ctxWindow,
       ),
     );
   }
@@ -1312,6 +1274,7 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
               ctxWindow.ratio != null &&
               ctxWindow.percent != null)
             GestureDetector(
+              key: const ValueKey<String>('chat_context_window_trigger'),
               behavior: HitTestBehavior.opaque,
               onTap: () => _openContextWindowDetails(t, ctxWindow),
               child: Row(
@@ -1341,13 +1304,21 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
                 ],
               ),
             )
-          else if (ctxWindow != null && ctxWindow.usedTokens > 0)
-            Text(
-              '已用 ${_formatTokenCount(ctxWindow.usedTokens)} Token',
-              style: TextStyle(
-                fontSize: 11,
-                fontFamily: 'monospace',
-                color: t.mutedForeground,
+          else if (ctxWindow != null &&
+              (ctxWindow.effectiveUsedTokens > 0 || ctxWindow.hasComposition))
+            GestureDetector(
+              key: const ValueKey<String>('chat_context_window_trigger'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _openContextWindowDetails(t, ctxWindow),
+              child: Text(
+                ctxWindow.usedTokens > 0
+                    ? '已用 ${formatContextTokenCount(ctxWindow.usedTokens)} Token'
+                    : '预估 ${formatContextTokenCount(ctxWindow.effectiveUsedTokens)} Token',
+                style: TextStyle(
+                  fontSize: 11,
+                  fontFamily: 'monospace',
+                  color: t.mutedForeground,
+                ),
               ),
             ),
         ],
@@ -1409,14 +1380,4 @@ Color _contextRingColor(PaperInkTokens t, int percent) {
     return t.amber;
   }
   return t.emphasis;
-}
-
-String _formatTokenCount(int tokens) {
-  if (tokens >= 1000000) {
-    return '${(tokens / 1000000).toStringAsFixed(1)}M';
-  }
-  if (tokens >= 1000) {
-    return '${(tokens / 1000).toStringAsFixed(1)}K';
-  }
-  return '$tokens';
 }

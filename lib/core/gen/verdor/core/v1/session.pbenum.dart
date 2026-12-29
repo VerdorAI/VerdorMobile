@@ -263,6 +263,109 @@ class ApprovalExecutionState extends $pb.ProtobufEnum {
   const ApprovalExecutionState._(super.value, super.name);
 }
 
+/// ContextCategory classifies tokens occupying the current effective context window (design/0095).
+class ContextCategory extends $pb.ProtobufEnum {
+  static const ContextCategory CONTEXT_CATEGORY_UNSPECIFIED = ContextCategory._(
+      0, _omitEnumNames ? '' : 'CONTEXT_CATEGORY_UNSPECIFIED');
+  static const ContextCategory CONTEXT_CATEGORY_SYSTEM_INSTRUCTIONS =
+      ContextCategory._(
+          1, _omitEnumNames ? '' : 'CONTEXT_CATEGORY_SYSTEM_INSTRUCTIONS');
+  static const ContextCategory CONTEXT_CATEGORY_SKILLS =
+      ContextCategory._(2, _omitEnumNames ? '' : 'CONTEXT_CATEGORY_SKILLS');
+  static const ContextCategory CONTEXT_CATEGORY_TOOLS_AND_MCP =
+      ContextCategory._(
+          3, _omitEnumNames ? '' : 'CONTEXT_CATEGORY_TOOLS_AND_MCP');
+  static const ContextCategory CONTEXT_CATEGORY_CONVERSATION =
+      ContextCategory._(
+          4, _omitEnumNames ? '' : 'CONTEXT_CATEGORY_CONVERSATION');
+  static const ContextCategory CONTEXT_CATEGORY_TOOL_ACTIVITY =
+      ContextCategory._(
+          5, _omitEnumNames ? '' : 'CONTEXT_CATEGORY_TOOL_ACTIVITY');
+  static const ContextCategory CONTEXT_CATEGORY_HOST_AND_OTHER =
+      ContextCategory._(
+          6, _omitEnumNames ? '' : 'CONTEXT_CATEGORY_HOST_AND_OTHER');
+
+  static const $core.List<ContextCategory> values = <ContextCategory>[
+    CONTEXT_CATEGORY_UNSPECIFIED,
+    CONTEXT_CATEGORY_SYSTEM_INSTRUCTIONS,
+    CONTEXT_CATEGORY_SKILLS,
+    CONTEXT_CATEGORY_TOOLS_AND_MCP,
+    CONTEXT_CATEGORY_CONVERSATION,
+    CONTEXT_CATEGORY_TOOL_ACTIVITY,
+    CONTEXT_CATEGORY_HOST_AND_OTHER,
+  ];
+
+  static final $core.List<ContextCategory?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 6);
+  static ContextCategory? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const ContextCategory._(super.value, super.name);
+}
+
+/// ContextBreakdownMode describes how composition token counts were derived and calibrated.
+class ContextBreakdownMode extends $pb.ProtobufEnum {
+  static const ContextBreakdownMode CONTEXT_BREAKDOWN_MODE_UNSPECIFIED =
+      ContextBreakdownMode._(
+          0, _omitEnumNames ? '' : 'CONTEXT_BREAKDOWN_MODE_UNSPECIFIED');
+  static const ContextBreakdownMode CONTEXT_BREAKDOWN_MODE_HYBRID_ANCHORED =
+      ContextBreakdownMode._(
+          1, _omitEnumNames ? '' : 'CONTEXT_BREAKDOWN_MODE_HYBRID_ANCHORED');
+  static const ContextBreakdownMode
+      CONTEXT_BREAKDOWN_MODE_TRANSPARENT_CALIBRATED = ContextBreakdownMode._(
+          2,
+          _omitEnumNames
+              ? ''
+              : 'CONTEXT_BREAKDOWN_MODE_TRANSPARENT_CALIBRATED');
+  static const ContextBreakdownMode CONTEXT_BREAKDOWN_MODE_ESTIMATED_ONLY =
+      ContextBreakdownMode._(
+          3, _omitEnumNames ? '' : 'CONTEXT_BREAKDOWN_MODE_ESTIMATED_ONLY');
+  static const ContextBreakdownMode CONTEXT_BREAKDOWN_MODE_SCALED_TO_TOTAL =
+      ContextBreakdownMode._(
+          4, _omitEnumNames ? '' : 'CONTEXT_BREAKDOWN_MODE_SCALED_TO_TOTAL');
+
+  static const $core.List<ContextBreakdownMode> values = <ContextBreakdownMode>[
+    CONTEXT_BREAKDOWN_MODE_UNSPECIFIED,
+    CONTEXT_BREAKDOWN_MODE_HYBRID_ANCHORED,
+    CONTEXT_BREAKDOWN_MODE_TRANSPARENT_CALIBRATED,
+    CONTEXT_BREAKDOWN_MODE_ESTIMATED_ONLY,
+    CONTEXT_BREAKDOWN_MODE_SCALED_TO_TOTAL,
+  ];
+
+  static final $core.List<ContextBreakdownMode?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 4);
+  static ContextBreakdownMode? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const ContextBreakdownMode._(super.value, super.name);
+}
+
+/// ToolSchemaLoadMode distinguishes eager full-schema injection from lazy on-demand MCP loading.
+class ToolSchemaLoadMode extends $pb.ProtobufEnum {
+  static const ToolSchemaLoadMode TOOL_SCHEMA_LOAD_MODE_UNSPECIFIED =
+      ToolSchemaLoadMode._(
+          0, _omitEnumNames ? '' : 'TOOL_SCHEMA_LOAD_MODE_UNSPECIFIED');
+  static const ToolSchemaLoadMode TOOL_SCHEMA_LOAD_MODE_EAGER =
+      ToolSchemaLoadMode._(
+          1, _omitEnumNames ? '' : 'TOOL_SCHEMA_LOAD_MODE_EAGER');
+  static const ToolSchemaLoadMode TOOL_SCHEMA_LOAD_MODE_LAZY =
+      ToolSchemaLoadMode._(
+          2, _omitEnumNames ? '' : 'TOOL_SCHEMA_LOAD_MODE_LAZY');
+
+  static const $core.List<ToolSchemaLoadMode> values = <ToolSchemaLoadMode>[
+    TOOL_SCHEMA_LOAD_MODE_UNSPECIFIED,
+    TOOL_SCHEMA_LOAD_MODE_EAGER,
+    TOOL_SCHEMA_LOAD_MODE_LAZY,
+  ];
+
+  static final $core.List<ToolSchemaLoadMode?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 2);
+  static ToolSchemaLoadMode? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const ToolSchemaLoadMode._(super.value, super.name);
+}
+
 class DeliveryIntent extends $pb.ProtobufEnum {
   static const DeliveryIntent DELIVERY_INTENT_UNSPECIFIED =
       DeliveryIntent._(0, _omitEnumNames ? '' : 'DELIVERY_INTENT_UNSPECIFIED');

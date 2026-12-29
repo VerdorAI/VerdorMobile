@@ -363,13 +363,15 @@ class GrpcSessionRepository {
 
   /// 将服务端返回的 [sessionv1.GetSessionSnapshotResponse] 纯函数水合为移动端领域快照。
   ///
-  /// 依据 `design/0075` 与 `design/0093`：
+  /// 依据 `design/0075`、`design/0093` 与 `design/0095`：
   /// - 历史 `StoredMessage` 消费 `toolUse.toolMeta` 与 `toolResult.toolMeta`，按高低信号分流
   ///   生成 [NativeToolCardItem] 或自然中文 [ProcessTraceGroupItem]；
   /// - 对当前活跃轮（`ev.turnId == activeTurnId && subagentId.isEmpty`）的 `recentEvents`
   ///   水合 `toolCallStarted` / `toolCallCompleted` / `nativeToolUpdated` 帧，确保断线重连后
   ///   活跃轮原生微卡与 `WAITING_HUMAN` 状态不丢失，同时隔离外部子代理与已结算旧轮；
-  /// - 计划状态仍以同事务 `resp.plans` 为权威真源，跳过窗口内历史 `planUpdated` 帧防倒灌。
+  /// - 计划状态仍以同事务 `resp.plans` 为权威真源，跳过窗口内历史 `planUpdated` 帧防倒灌；
+  /// - 上下文窗口水位优先采用权威 `resp.latestContextWindow`（兼容休眠、回退超窗口与
+  ///   `ESTIMATED_ONLY` 新会话），旧版 Daemon 未下发时平滑回退扫描 `recentEvents`。
   static ({
     int latestSeq,
     String workspaceRoot,
@@ -512,7 +514,10 @@ class GrpcSessionRepository {
     var timeline = TimelineReducer.merge(const <TimelineItem>[], items);
     final activeTurnId = resp.session.activeTurnId.trim();
 
-    ContextWindowSnapshot? contextWindow;
+    ContextWindowSnapshot? contextWindow = resp.hasLatestContextWindow()
+        ? mapContextWindow(resp.latestContextWindow)
+        : null;
+    final hasAuthoritativeContextWindow = contextWindow != null;
     var configOptions = const <commonpb.SessionConfigOption>[];
     for (final ev in resp.recentEvents) {
       final isActiveTurn =
@@ -607,11 +612,13 @@ class GrpcSessionRepository {
             );
           }
         case sessionv1.SessionServerFrame_Event.usageUpdated:
-          if (ev.usageUpdated.hasContextWindow()) {
+          if (!hasAuthoritativeContextWindow &&
+              ev.usageUpdated.hasContextWindow()) {
             contextWindow = mapContextWindow(ev.usageUpdated.contextWindow);
           }
         case sessionv1.SessionServerFrame_Event.turnSettled:
-          if (ev.turnSettled.hasContextWindow()) {
+          if (!hasAuthoritativeContextWindow &&
+              ev.turnSettled.hasContextWindow()) {
             contextWindow = mapContextWindow(ev.turnSettled.contextWindow);
           }
         case sessionv1.SessionServerFrame_Event.configOptionsUpdated:
@@ -728,14 +735,129 @@ class GrpcSessionRepository {
   }
 
   /// 将 Protobuf [sessionv1.ContextWindowMetrics] 映射为移动端上下文窗口快照。
+  ///
+  /// 依据 `design/0095`：携带 `composition` 时同步映射六大分类构成与二级明细，
+  /// 连接旧版 Daemon 未携带该字段时保持 `composition = null` 以平滑回退。
   static ContextWindowSnapshot mapContextWindow(
     sessionv1.ContextWindowMetrics m,
   ) {
     return ContextWindowSnapshot(
-      usedTokens: m.usedTokens.toInt(),
-      contextWindowTokens: m.maxTokens.toInt(),
+      usedTokens: _nonNegativeInt(m.usedTokens.toInt()),
+      contextWindowTokens: _nonNegativeInt(m.maxTokens.toInt()),
+      inputTokens: _nonNegativeInt(m.inputTokens.toInt()),
+      outputTokens: _nonNegativeInt(m.outputTokens.toInt()),
+      thoughtTokens: _nonNegativeInt(m.thoughtTokens.toInt()),
+      cacheReadTokens: _nonNegativeInt(m.cacheReadTokens.toInt()),
+      cacheWriteTokens: _nonNegativeInt(m.cacheWriteTokens.toInt()),
+      compacted: m.compacted,
+      composition: m.hasComposition()
+          ? mapContextComposition(m.composition)
+          : null,
     );
   }
+
+  /// 将 Protobuf [sessionv1.ContextCompositionBreakdown] 映射为纯 Dart 构成快照。
+  static ContextCompositionSnapshot mapContextComposition(
+    sessionv1.ContextCompositionBreakdown b,
+  ) {
+    return ContextCompositionSnapshot(
+      mode: mapContextBreakdownMode(b.mode),
+      anchoredTotalTokens: _nonNegativeInt(b.anchoredTotalTokens.toInt()),
+      rawEstimatedTokens: _nonNegativeInt(b.rawEstimatedTokens.toInt()),
+      categories: List<ContextCategoryBreakdown>.unmodifiable(
+        b.categories.map(mapContextCategoryBreakdown),
+      ),
+    );
+  }
+
+  /// 将 Protobuf [sessionv1.ContextCategoryBreakdown] 映射为纯 Dart 一级分类明细。
+  static ContextCategoryBreakdown mapContextCategoryBreakdown(
+    sessionv1.ContextCategoryBreakdown c,
+  ) {
+    return ContextCategoryBreakdown(
+      category: mapContextCategory(c.category),
+      tokens: _nonNegativeInt(c.tokens.toInt()),
+      estimated: c.estimated,
+      toolLoadMode: mapToolSchemaLoadMode(c.toolLoadMode),
+      itemCount: _nonNegativeInt(c.itemCount),
+      activeCount: _nonNegativeInt(c.activeCount),
+      subItems: List<ContextBreakdownSubItem>.unmodifiable(
+        c.subItems.map(mapContextBreakdownSubItem),
+      ),
+    );
+  }
+
+  /// 将 Protobuf [sessionv1.ContextBreakdownSubItem] 映射为纯 Dart 二级明细条目。
+  static ContextBreakdownSubItem mapContextBreakdownSubItem(
+    sessionv1.ContextBreakdownSubItem s,
+  ) {
+    return ContextBreakdownSubItem(
+      key: s.key.trim(),
+      label: s.label.trim(),
+      kind: s.kind.trim(),
+      tokens: _nonNegativeInt(s.tokens.toInt()),
+      itemCount: _nonNegativeInt(s.itemCount),
+      activeCount: _nonNegativeInt(s.activeCount),
+    );
+  }
+
+  /// 将 Protobuf [sessionv1.ContextCategory] 映射为纯 Dart 六大分类枚举。
+  static ContextCategory mapContextCategory(
+    sessionv1.ContextCategory category,
+  ) {
+    return switch (category) {
+      sessionv1.ContextCategory.CONTEXT_CATEGORY_SYSTEM_INSTRUCTIONS =>
+        ContextCategory.systemInstructions,
+      sessionv1.ContextCategory.CONTEXT_CATEGORY_SKILLS =>
+        ContextCategory.skills,
+      sessionv1.ContextCategory.CONTEXT_CATEGORY_TOOLS_AND_MCP =>
+        ContextCategory.toolsAndMcp,
+      sessionv1.ContextCategory.CONTEXT_CATEGORY_CONVERSATION =>
+        ContextCategory.conversation,
+      sessionv1.ContextCategory.CONTEXT_CATEGORY_TOOL_ACTIVITY =>
+        ContextCategory.toolActivity,
+      sessionv1.ContextCategory.CONTEXT_CATEGORY_HOST_AND_OTHER =>
+        ContextCategory.hostAndOther,
+      sessionv1.ContextCategory.CONTEXT_CATEGORY_UNSPECIFIED ||
+      _ => ContextCategory.unspecified,
+    };
+  }
+
+  /// 将 Protobuf [sessionv1.ContextBreakdownMode] 映射为纯 Dart 校准模式枚举。
+  static ContextBreakdownMode mapContextBreakdownMode(
+    sessionv1.ContextBreakdownMode mode,
+  ) {
+    return switch (mode) {
+      sessionv1.ContextBreakdownMode.CONTEXT_BREAKDOWN_MODE_HYBRID_ANCHORED =>
+        ContextBreakdownMode.hybridAnchored,
+      sessionv1
+          .ContextBreakdownMode
+          .CONTEXT_BREAKDOWN_MODE_TRANSPARENT_CALIBRATED =>
+        ContextBreakdownMode.transparentCalibrated,
+      sessionv1.ContextBreakdownMode.CONTEXT_BREAKDOWN_MODE_ESTIMATED_ONLY =>
+        ContextBreakdownMode.estimatedOnly,
+      sessionv1.ContextBreakdownMode.CONTEXT_BREAKDOWN_MODE_SCALED_TO_TOTAL =>
+        ContextBreakdownMode.scaledToTotal,
+      sessionv1.ContextBreakdownMode.CONTEXT_BREAKDOWN_MODE_UNSPECIFIED ||
+      _ => ContextBreakdownMode.unspecified,
+    };
+  }
+
+  /// 将 Protobuf [sessionv1.ToolSchemaLoadMode] 映射为纯 Dart 工具加载模式枚举。
+  static ToolSchemaLoadMode mapToolSchemaLoadMode(
+    sessionv1.ToolSchemaLoadMode mode,
+  ) {
+    return switch (mode) {
+      sessionv1.ToolSchemaLoadMode.TOOL_SCHEMA_LOAD_MODE_EAGER =>
+        ToolSchemaLoadMode.eager,
+      sessionv1.ToolSchemaLoadMode.TOOL_SCHEMA_LOAD_MODE_LAZY =>
+        ToolSchemaLoadMode.lazy,
+      sessionv1.ToolSchemaLoadMode.TOOL_SCHEMA_LOAD_MODE_UNSPECIFIED ||
+      _ => ToolSchemaLoadMode.unspecified,
+    };
+  }
+
+  static int _nonNegativeInt(int value) => value < 0 ? 0 : value;
 
   /// 将 Protobuf [sessionv1.PendingApproval] 映射为移动端审批领域模型。
   ///

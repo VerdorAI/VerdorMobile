@@ -164,6 +164,64 @@ final $typed_data.Uint8List approvalExecutionStateDescriptor = $convert.base64De
     'lPTl9TVEFURV9SVU5OSU5HEAMSJgoiQVBQUk9WQUxfRVhFQ1VUSU9OX1NUQVRFX1NVQ0NFRURF'
     'RBAEEiMKH0FQUFJPVkFMX0VYRUNVVElPTl9TVEFURV9GQUlMRUQQBQ==');
 
+@$core.Deprecated('Use contextCategoryDescriptor instead')
+const ContextCategory$json = {
+  '1': 'ContextCategory',
+  '2': [
+    {'1': 'CONTEXT_CATEGORY_UNSPECIFIED', '2': 0},
+    {'1': 'CONTEXT_CATEGORY_SYSTEM_INSTRUCTIONS', '2': 1},
+    {'1': 'CONTEXT_CATEGORY_SKILLS', '2': 2},
+    {'1': 'CONTEXT_CATEGORY_TOOLS_AND_MCP', '2': 3},
+    {'1': 'CONTEXT_CATEGORY_CONVERSATION', '2': 4},
+    {'1': 'CONTEXT_CATEGORY_TOOL_ACTIVITY', '2': 5},
+    {'1': 'CONTEXT_CATEGORY_HOST_AND_OTHER', '2': 6},
+  ],
+};
+
+/// Descriptor for `ContextCategory`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List contextCategoryDescriptor = $convert.base64Decode(
+    'Cg9Db250ZXh0Q2F0ZWdvcnkSIAocQ09OVEVYVF9DQVRFR09SWV9VTlNQRUNJRklFRBAAEigKJE'
+    'NPTlRFWFRfQ0FURUdPUllfU1lTVEVNX0lOU1RSVUNUSU9OUxABEhsKF0NPTlRFWFRfQ0FURUdP'
+    'UllfU0tJTExTEAISIgoeQ09OVEVYVF9DQVRFR09SWV9UT09MU19BTkRfTUNQEAMSIQodQ09OVE'
+    'VYVF9DQVRFR09SWV9DT05WRVJTQVRJT04QBBIiCh5DT05URVhUX0NBVEVHT1JZX1RPT0xfQUNU'
+    'SVZJVFkQBRIjCh9DT05URVhUX0NBVEVHT1JZX0hPU1RfQU5EX09USEVSEAY=');
+
+@$core.Deprecated('Use contextBreakdownModeDescriptor instead')
+const ContextBreakdownMode$json = {
+  '1': 'ContextBreakdownMode',
+  '2': [
+    {'1': 'CONTEXT_BREAKDOWN_MODE_UNSPECIFIED', '2': 0},
+    {'1': 'CONTEXT_BREAKDOWN_MODE_HYBRID_ANCHORED', '2': 1},
+    {'1': 'CONTEXT_BREAKDOWN_MODE_TRANSPARENT_CALIBRATED', '2': 2},
+    {'1': 'CONTEXT_BREAKDOWN_MODE_ESTIMATED_ONLY', '2': 3},
+    {'1': 'CONTEXT_BREAKDOWN_MODE_SCALED_TO_TOTAL', '2': 4},
+  ],
+};
+
+/// Descriptor for `ContextBreakdownMode`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List contextBreakdownModeDescriptor = $convert.base64Decode(
+    'ChRDb250ZXh0QnJlYWtkb3duTW9kZRImCiJDT05URVhUX0JSRUFLRE9XTl9NT0RFX1VOU1BFQ0'
+    'lGSUVEEAASKgomQ09OVEVYVF9CUkVBS0RPV05fTU9ERV9IWUJSSURfQU5DSE9SRUQQARIxCi1D'
+    'T05URVhUX0JSRUFLRE9XTl9NT0RFX1RSQU5TUEFSRU5UX0NBTElCUkFURUQQAhIpCiVDT05URV'
+    'hUX0JSRUFLRE9XTl9NT0RFX0VTVElNQVRFRF9PTkxZEAMSKgomQ09OVEVYVF9CUkVBS0RPV05f'
+    'TU9ERV9TQ0FMRURfVE9fVE9UQUwQBA==');
+
+@$core.Deprecated('Use toolSchemaLoadModeDescriptor instead')
+const ToolSchemaLoadMode$json = {
+  '1': 'ToolSchemaLoadMode',
+  '2': [
+    {'1': 'TOOL_SCHEMA_LOAD_MODE_UNSPECIFIED', '2': 0},
+    {'1': 'TOOL_SCHEMA_LOAD_MODE_EAGER', '2': 1},
+    {'1': 'TOOL_SCHEMA_LOAD_MODE_LAZY', '2': 2},
+  ],
+};
+
+/// Descriptor for `ToolSchemaLoadMode`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List toolSchemaLoadModeDescriptor = $convert.base64Decode(
+    'ChJUb29sU2NoZW1hTG9hZE1vZGUSJQohVE9PTF9TQ0hFTUFfTE9BRF9NT0RFX1VOU1BFQ0lGSU'
+    'VEEAASHwobVE9PTF9TQ0hFTUFfTE9BRF9NT0RFX0VBR0VSEAESHgoaVE9PTF9TQ0hFTUFfTE9B'
+    'RF9NT0RFX0xBWlkQAg==');
+
 @$core.Deprecated('Use deliveryIntentDescriptor instead')
 const DeliveryIntent$json = {
   '1': 'DeliveryIntent',
@@ -1604,6 +1662,14 @@ const GetSessionSnapshotResponse$json = {
       '6': '.verdor.core.v1.BackgroundTaskSummary',
       '10': 'sessionTasks'
     },
+    {
+      '1': 'latest_context_window',
+      '3': 21,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ContextWindowMetrics',
+      '10': 'latestContextWindow'
+    },
   ],
 };
 
@@ -1634,7 +1700,8 @@ final $typed_data.Uint8List getSessionSnapshotResponseDescriptor = $convert.base
     'LnZlcmRvci5jb3JlLnYxLlNlc3Npb25SZWNhcFN0YXR1c1ILcmVjYXBTdGF0dXMSOQoFcGxhbn'
     'MYEyADKAsyIy52ZXJkb3IuY29yZS52MS5TZXNzaW9uUGxhblNuYXBzaG90UgVwbGFucxJKCg1z'
     'ZXNzaW9uX3Rhc2tzGBQgAygLMiUudmVyZG9yLmNvcmUudjEuQmFja2dyb3VuZFRhc2tTdW1tYX'
-    'J5UgxzZXNzaW9uVGFza3M=');
+    'J5UgxzZXNzaW9uVGFza3MSWAoVbGF0ZXN0X2NvbnRleHRfd2luZG93GBUgASgLMiQudmVyZG9y'
+    'LmNvcmUudjEuQ29udGV4dFdpbmRvd01ldHJpY3NSE2xhdGVzdENvbnRleHRXaW5kb3c=');
 
 @$core.Deprecated('Use sessionRecapDescriptor instead')
 const SessionRecap$json = {
@@ -2701,6 +2768,14 @@ const WatchAttachedEvent$json = {
       '6': '.verdor.core.v1.BackgroundTaskSummary',
       '10': 'sessionTasks'
     },
+    {
+      '1': 'latest_context_window',
+      '3': 21,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ContextWindowMetrics',
+      '10': 'latestContextWindow'
+    },
   ],
 };
 
@@ -2727,7 +2802,9 @@ final $typed_data.Uint8List watchAttachedEventDescriptor = $convert.base64Decode
     'dGF0ZVIMcnVudGltZVN0YXRlEh0KCmFjY291bnRfaWQYESABKAlSCWFjY291bnRJZBIjCg1hY2'
     'NvdW50X2xhYmVsGBIgASgJUgxhY2NvdW50TGFiZWwSOQoFcGxhbnMYEyADKAsyIy52ZXJkb3Iu'
     'Y29yZS52MS5TZXNzaW9uUGxhblNuYXBzaG90UgVwbGFucxJKCg1zZXNzaW9uX3Rhc2tzGBQgAy'
-    'gLMiUudmVyZG9yLmNvcmUudjEuQmFja2dyb3VuZFRhc2tTdW1tYXJ5UgxzZXNzaW9uVGFza3M=');
+    'gLMiUudmVyZG9yLmNvcmUudjEuQmFja2dyb3VuZFRhc2tTdW1tYXJ5UgxzZXNzaW9uVGFza3MS'
+    'WAoVbGF0ZXN0X2NvbnRleHRfd2luZG93GBUgASgLMiQudmVyZG9yLmNvcmUudjEuQ29udGV4dF'
+    'dpbmRvd01ldHJpY3NSE2xhdGVzdENvbnRleHRXaW5kb3c=');
 
 @$core.Deprecated('Use sessionPlanEntryDescriptor instead')
 const SessionPlanEntry$json = {
@@ -3224,6 +3301,116 @@ final $typed_data.Uint8List approvalExecutionChangedEventDescriptor =
         'Ch1BcHByb3ZhbEV4ZWN1dGlvbkNoYW5nZWRFdmVudBI/CglleGVjdXRpb24YASABKAsyIS52ZX'
         'Jkb3IuY29yZS52MS5BcHByb3ZhbEV4ZWN1dGlvblIJZXhlY3V0aW9u');
 
+@$core.Deprecated('Use contextBreakdownSubItemDescriptor instead')
+const ContextBreakdownSubItem$json = {
+  '1': 'ContextBreakdownSubItem',
+  '2': [
+    {'1': 'key', '3': 1, '4': 1, '5': 9, '10': 'key'},
+    {'1': 'label', '3': 2, '4': 1, '5': 9, '10': 'label'},
+    {'1': 'kind', '3': 3, '4': 1, '5': 9, '10': 'kind'},
+    {'1': 'tokens', '3': 4, '4': 1, '5': 4, '10': 'tokens'},
+    {'1': 'item_count', '3': 5, '4': 1, '5': 13, '10': 'itemCount'},
+    {'1': 'active_count', '3': 6, '4': 1, '5': 13, '10': 'activeCount'},
+  ],
+};
+
+/// Descriptor for `ContextBreakdownSubItem`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List contextBreakdownSubItemDescriptor = $convert.base64Decode(
+    'ChdDb250ZXh0QnJlYWtkb3duU3ViSXRlbRIQCgNrZXkYASABKAlSA2tleRIUCgVsYWJlbBgCIA'
+    'EoCVIFbGFiZWwSEgoEa2luZBgDIAEoCVIEa2luZBIWCgZ0b2tlbnMYBCABKARSBnRva2VucxId'
+    'CgppdGVtX2NvdW50GAUgASgNUglpdGVtQ291bnQSIQoMYWN0aXZlX2NvdW50GAYgASgNUgthY3'
+    'RpdmVDb3VudA==');
+
+@$core.Deprecated('Use contextCategoryBreakdownDescriptor instead')
+const ContextCategoryBreakdown$json = {
+  '1': 'ContextCategoryBreakdown',
+  '2': [
+    {
+      '1': 'category',
+      '3': 1,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.ContextCategory',
+      '10': 'category'
+    },
+    {'1': 'tokens', '3': 2, '4': 1, '5': 4, '10': 'tokens'},
+    {'1': 'estimated', '3': 3, '4': 1, '5': 8, '10': 'estimated'},
+    {
+      '1': 'tool_load_mode',
+      '3': 4,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.ToolSchemaLoadMode',
+      '10': 'toolLoadMode'
+    },
+    {'1': 'item_count', '3': 5, '4': 1, '5': 13, '10': 'itemCount'},
+    {'1': 'active_count', '3': 6, '4': 1, '5': 13, '10': 'activeCount'},
+    {
+      '1': 'sub_items',
+      '3': 7,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.ContextBreakdownSubItem',
+      '10': 'subItems'
+    },
+  ],
+};
+
+/// Descriptor for `ContextCategoryBreakdown`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List contextCategoryBreakdownDescriptor = $convert.base64Decode(
+    'ChhDb250ZXh0Q2F0ZWdvcnlCcmVha2Rvd24SOwoIY2F0ZWdvcnkYASABKA4yHy52ZXJkb3IuY2'
+    '9yZS52MS5Db250ZXh0Q2F0ZWdvcnlSCGNhdGVnb3J5EhYKBnRva2VucxgCIAEoBFIGdG9rZW5z'
+    'EhwKCWVzdGltYXRlZBgDIAEoCFIJZXN0aW1hdGVkEkgKDnRvb2xfbG9hZF9tb2RlGAQgASgOMi'
+    'IudmVyZG9yLmNvcmUudjEuVG9vbFNjaGVtYUxvYWRNb2RlUgx0b29sTG9hZE1vZGUSHQoKaXRl'
+    'bV9jb3VudBgFIAEoDVIJaXRlbUNvdW50EiEKDGFjdGl2ZV9jb3VudBgGIAEoDVILYWN0aXZlQ2'
+    '91bnQSRAoJc3ViX2l0ZW1zGAcgAygLMicudmVyZG9yLmNvcmUudjEuQ29udGV4dEJyZWFrZG93'
+    'blN1Ykl0ZW1SCHN1Ykl0ZW1z');
+
+@$core.Deprecated('Use contextCompositionBreakdownDescriptor instead')
+const ContextCompositionBreakdown$json = {
+  '1': 'ContextCompositionBreakdown',
+  '2': [
+    {
+      '1': 'mode',
+      '3': 1,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.ContextBreakdownMode',
+      '10': 'mode'
+    },
+    {
+      '1': 'anchored_total_tokens',
+      '3': 2,
+      '4': 1,
+      '5': 4,
+      '10': 'anchoredTotalTokens'
+    },
+    {
+      '1': 'raw_estimated_tokens',
+      '3': 3,
+      '4': 1,
+      '5': 4,
+      '10': 'rawEstimatedTokens'
+    },
+    {
+      '1': 'categories',
+      '3': 4,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.ContextCategoryBreakdown',
+      '10': 'categories'
+    },
+  ],
+};
+
+/// Descriptor for `ContextCompositionBreakdown`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List contextCompositionBreakdownDescriptor = $convert.base64Decode(
+    'ChtDb250ZXh0Q29tcG9zaXRpb25CcmVha2Rvd24SOAoEbW9kZRgBIAEoDjIkLnZlcmRvci5jb3'
+    'JlLnYxLkNvbnRleHRCcmVha2Rvd25Nb2RlUgRtb2RlEjIKFWFuY2hvcmVkX3RvdGFsX3Rva2Vu'
+    'cxgCIAEoBFITYW5jaG9yZWRUb3RhbFRva2VucxIwChRyYXdfZXN0aW1hdGVkX3Rva2VucxgDIA'
+    'EoBFIScmF3RXN0aW1hdGVkVG9rZW5zEkgKCmNhdGVnb3JpZXMYBCADKAsyKC52ZXJkb3IuY29y'
+    'ZS52MS5Db250ZXh0Q2F0ZWdvcnlCcmVha2Rvd25SCmNhdGVnb3JpZXM=');
+
 @$core.Deprecated('Use contextWindowMetricsDescriptor instead')
 const ContextWindowMetrics$json = {
   '1': 'ContextWindowMetrics',
@@ -3242,6 +3429,14 @@ const ContextWindowMetrics$json = {
       '10': 'cacheWriteTokens'
     },
     {'1': 'compacted', '3': 8, '4': 1, '5': 8, '10': 'compacted'},
+    {
+      '1': 'composition',
+      '3': 9,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ContextCompositionBreakdown',
+      '10': 'composition'
+    },
   ],
 };
 
@@ -3252,7 +3447,9 @@ final $typed_data.Uint8List contextWindowMetricsDescriptor = $convert.base64Deco
     'bnB1dFRva2VucxIjCg1vdXRwdXRfdG9rZW5zGAQgASgEUgxvdXRwdXRUb2tlbnMSJQoOdGhvdW'
     'dodF90b2tlbnMYBSABKARSDXRob3VnaHRUb2tlbnMSKgoRY2FjaGVfcmVhZF90b2tlbnMYBiAB'
     'KARSD2NhY2hlUmVhZFRva2VucxIsChJjYWNoZV93cml0ZV90b2tlbnMYByABKARSEGNhY2hlV3'
-    'JpdGVUb2tlbnMSHAoJY29tcGFjdGVkGAggASgIUgljb21wYWN0ZWQ=');
+    'JpdGVUb2tlbnMSHAoJY29tcGFjdGVkGAggASgIUgljb21wYWN0ZWQSTQoLY29tcG9zaXRpb24Y'
+    'CSABKAsyKy52ZXJkb3IuY29yZS52MS5Db250ZXh0Q29tcG9zaXRpb25CcmVha2Rvd25SC2NvbX'
+    'Bvc2l0aW9u');
 
 @$core.Deprecated('Use usageUpdatedEventDescriptor instead')
 const UsageUpdatedEvent$json = {

@@ -62,6 +62,7 @@ class VerdorThemeTokens {
     required this.emphasisSoft,
     required this.lapis,
     required this.lapisSoft,
+    required this.plum,
     required this.done,
     required this.doneSoft,
     required this.inlineCodeFg,
@@ -146,6 +147,10 @@ class VerdorThemeTokens {
 
   /// 副强调色柔和底色。
   final Color lapisSoft;
+
+  /// 绛紫语义色（浅 `#6A4F7C` / 深 `#C4A3D6`，与桌面端 `--verdor-plum` 1:1 对齐，
+  /// 用于上下文窗口「系统指令」分类等六色语义分流，对齐 `design/0095`）。
+  final Color plum;
 
   /// 全配色恒定固定完成绿（浅 `#14652E` / 深 `#56C46B`；新完成书脊与已审阅状态）。
   final Color done;
@@ -234,6 +239,7 @@ class VerdorThemeTokens {
     emphasisSoft: Color(0x1A23211E),
     lapis: Color(0xFFA43E28),
     lapisSoft: Color(0x1AA43E28),
+    plum: Color(0xFF6A4F7C),
     done: Color(0xFF14652E),
     doneSoft: Color(0x1A14652E),
     inlineCodeFg: Color(0xFF36598B),
@@ -279,6 +285,7 @@ class VerdorThemeTokens {
     emphasisSoft: Color(0x2486A6D6),
     lapis: Color(0xFFE58266),
     lapisSoft: Color(0x24E58266),
+    plum: Color(0xFFC4A3D6),
     done: Color(0xFF56C46B),
     doneSoft: Color(0x2656C46B),
     inlineCodeFg: Color(0xFFA9C1E6),
@@ -324,6 +331,7 @@ class VerdorThemeTokens {
     emphasisSoft: Color(0x1C2D4A6B),
     lapis: Color(0xFF7F5A20),
     lapisSoft: Color(0x1C7F5A20),
+    plum: Color(0xFF6A4F7C),
     done: Color(0xFF14652E),
     doneSoft: Color(0x1A14652E),
     inlineCodeFg: Color(0xFF7A561F),
@@ -369,6 +377,7 @@ class VerdorThemeTokens {
     emphasisSoft: Color(0x24A3B8DA),
     lapis: Color(0xFFD4AF6E),
     lapisSoft: Color(0x24D4AF6E),
+    plum: Color(0xFFC4A3D6),
     done: Color(0xFF56C46B),
     doneSoft: Color(0x2656C46B),
     inlineCodeFg: Color(0xFFE0C28A),

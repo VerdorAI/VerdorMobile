@@ -453,13 +453,15 @@ const SkillToolDetail$json = {
     {'1': 'action', '3': 1, '4': 1, '5': 9, '10': 'action'},
     {'1': 'skill_name', '3': 2, '4': 1, '5': 9, '10': 'skillName'},
     {'1': 'skill_count', '3': 3, '4': 1, '5': 13, '10': 'skillCount'},
+    {'1': 'content_bytes', '3': 4, '4': 1, '5': 4, '10': 'contentBytes'},
   ],
 };
 
 /// Descriptor for `SkillToolDetail`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List skillToolDetailDescriptor = $convert.base64Decode(
     'Cg9Ta2lsbFRvb2xEZXRhaWwSFgoGYWN0aW9uGAEgASgJUgZhY3Rpb24SHQoKc2tpbGxfbmFtZR'
-    'gCIAEoCVIJc2tpbGxOYW1lEh8KC3NraWxsX2NvdW50GAMgASgNUgpza2lsbENvdW50');
+    'gCIAEoCVIJc2tpbGxOYW1lEh8KC3NraWxsX2NvdW50GAMgASgNUgpza2lsbENvdW50EiMKDWNv'
+    'bnRlbnRfYnl0ZXMYBCABKARSDGNvbnRlbnRCeXRlcw==');
 
 @$core.Deprecated('Use sessionMetaToolDetailDescriptor instead')
 const SessionMetaToolDetail$json = {

@@ -1517,6 +1517,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         activeSessionId: sessionId,
         clearPreviewFile: true,
         clearConnectionError: true,
+        clearContextWindow: !isSameSession,
         serverPlans: isSameSession ? s.serverPlans : const <SessionPlanModel>[],
         hasServerPlans: isSameSession ? s.hasServerPlans : false,
         clearActivePlan: !isSameSession,
@@ -3637,6 +3638,9 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
                     .SessionForegroundPhase
                     .SESSION_FOREGROUND_PHASE_WAITING_ASYNC;
         final attSid = frame.sessionId.isNotEmpty ? frame.sessionId : sessionId;
+        final attachedContextWindow = att.hasLatestContextWindow()
+            ? GrpcSessionRepository.mapContextWindow(att.latestContextWindow)
+            : null;
         _updateState(
           (s) => s.copyWith(
             approvals: _mergeSessionApprovals(
@@ -3644,6 +3648,7 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
               incoming: incoming,
             ),
             activeTurnRunning: attRunning && !attWaitingAsync,
+            contextWindow: attachedContextWindow ?? s.contextWindow,
             sessions: _withSessionWaitingAsync(
               s.sessions,
               attSid,
@@ -3658,6 +3663,27 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
           ),
         );
 
+      case sessionv1.SessionServerFrame_Event.compactionUpdated:
+        // 兼容旧版未补发压缩后 UsageUpdated 帧的守护进程：收到完成态时本地清零并标记已压缩。
+        final compactStatus = frame.compactionUpdated.status
+            .trim()
+            .toLowerCase();
+        if (compactStatus == 'completed' || compactStatus == 'done') {
+          _updateState((s) {
+            if (s.contextWindow?.compacted == true) {
+              return s;
+            }
+            return s.copyWith(
+              contextWindow: ContextWindowSnapshot(
+                usedTokens: 0,
+                contextWindowTokens: s.contextWindow?.contextWindowTokens ?? 0,
+                compacted: true,
+              ),
+            );
+          });
+        }
+        break;
+
       case sessionv1.SessionServerFrame_Event.heartbeat:
       case sessionv1.SessionServerFrame_Event.streamGap:
       case sessionv1.SessionServerFrame_Event.followUpCommitted:
@@ -3667,7 +3693,6 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
       case sessionv1.SessionServerFrame_Event.queueUpdated:
       case sessionv1.SessionServerFrame_Event.subagentUpdated:
       case sessionv1.SessionServerFrame_Event.subagentMessage:
-      case sessionv1.SessionServerFrame_Event.compactionUpdated:
       case sessionv1.SessionServerFrame_Event.availableCommandsUpdated:
       case sessionv1.SessionServerFrame_Event.controlChanged:
       case sessionv1.SessionServerFrame_Event.continuationUpdated:

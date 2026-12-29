@@ -3152,6 +3152,7 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
     SessionRecapStatus? recapStatus,
     $core.Iterable<SessionPlanSnapshot>? plans,
     $core.Iterable<$4.BackgroundTaskSummary>? sessionTasks,
+    ContextWindowMetrics? latestContextWindow,
   }) {
     final result = GetSessionSnapshotResponse._();
     if (session != null) result.session = session;
@@ -3180,6 +3181,8 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
     if (recapStatus != null) result.recapStatus = recapStatus;
     if (plans != null) result.plans.addAll(plans);
     if (sessionTasks != null) result.sessionTasks.addAll(sessionTasks);
+    if (latestContextWindow != null)
+      result.latestContextWindow = latestContextWindow;
     return result;
   }
 
@@ -3239,6 +3242,9 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
         subBuilder: SessionPlanSnapshot.$_createMessage)
     ..pPM<$4.BackgroundTaskSummary>(20, _omitFieldNames ? '' : 'sessionTasks',
         subBuilder: $4.BackgroundTaskSummary.$_createMessage)
+    ..aOM<ContextWindowMetrics>(
+        21, _omitFieldNames ? '' : 'latestContextWindow',
+        subBuilder: ContextWindowMetrics.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3409,6 +3415,17 @@ class GetSessionSnapshotResponse extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(20)
   $pb.PbList<$4.BackgroundTaskSummary> get sessionTasks => $_getList(19);
+
+  @$pb.TagNumber(21)
+  ContextWindowMetrics get latestContextWindow => $_getN(20);
+  @$pb.TagNumber(21)
+  set latestContextWindow(ContextWindowMetrics value) => $_setField(21, value);
+  @$pb.TagNumber(21)
+  $core.bool hasLatestContextWindow() => $_has(20);
+  @$pb.TagNumber(21)
+  void clearLatestContextWindow() => $_clearField(21);
+  @$pb.TagNumber(21)
+  ContextWindowMetrics ensureLatestContextWindow() => $_ensure(20);
 }
 
 /// Latest completed recap; never included in the conversation transcript.
@@ -6116,6 +6133,7 @@ class WatchAttachedEvent extends $pb.GeneratedMessage {
     $core.String? accountLabel,
     $core.Iterable<SessionPlanSnapshot>? plans,
     $core.Iterable<$4.BackgroundTaskSummary>? sessionTasks,
+    ContextWindowMetrics? latestContextWindow,
   }) {
     final result = WatchAttachedEvent._();
     if (daemonEpoch != null) result.daemonEpoch = daemonEpoch;
@@ -6142,6 +6160,8 @@ class WatchAttachedEvent extends $pb.GeneratedMessage {
     if (accountLabel != null) result.accountLabel = accountLabel;
     if (plans != null) result.plans.addAll(plans);
     if (sessionTasks != null) result.sessionTasks.addAll(sessionTasks);
+    if (latestContextWindow != null)
+      result.latestContextWindow = latestContextWindow;
     return result;
   }
 
@@ -6197,6 +6217,9 @@ class WatchAttachedEvent extends $pb.GeneratedMessage {
         subBuilder: SessionPlanSnapshot.$_createMessage)
     ..pPM<$4.BackgroundTaskSummary>(20, _omitFieldNames ? '' : 'sessionTasks',
         subBuilder: $4.BackgroundTaskSummary.$_createMessage)
+    ..aOM<ContextWindowMetrics>(
+        21, _omitFieldNames ? '' : 'latestContextWindow',
+        subBuilder: ContextWindowMetrics.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -6372,6 +6395,17 @@ class WatchAttachedEvent extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(20)
   $pb.PbList<$4.BackgroundTaskSummary> get sessionTasks => $_getList(19);
+
+  @$pb.TagNumber(21)
+  ContextWindowMetrics get latestContextWindow => $_getN(20);
+  @$pb.TagNumber(21)
+  set latestContextWindow(ContextWindowMetrics value) => $_setField(21, value);
+  @$pb.TagNumber(21)
+  $core.bool hasLatestContextWindow() => $_has(20);
+  @$pb.TagNumber(21)
+  void clearLatestContextWindow() => $_clearField(21);
+  @$pb.TagNumber(21)
+  ContextWindowMetrics ensureLatestContextWindow() => $_ensure(20);
 }
 
 /// 规范化后的单条执行步骤条目（design/0075）。
@@ -8313,6 +8347,359 @@ class ApprovalExecutionChangedEvent extends $pb.GeneratedMessage {
   ApprovalExecution ensureExecution() => $_ensure(0);
 }
 
+class ContextBreakdownSubItem extends $pb.GeneratedMessage {
+  factory ContextBreakdownSubItem({
+    $core.String? key,
+    $core.String? label,
+    $core.String? kind,
+    $fixnum.Int64? tokens,
+    $core.int? itemCount,
+    $core.int? activeCount,
+  }) {
+    final result = ContextBreakdownSubItem._();
+    if (key != null) result.key = key;
+    if (label != null) result.label = label;
+    if (kind != null) result.kind = kind;
+    if (tokens != null) result.tokens = tokens;
+    if (itemCount != null) result.itemCount = itemCount;
+    if (activeCount != null) result.activeCount = activeCount;
+    return result;
+  }
+
+  ContextBreakdownSubItem._();
+
+  factory ContextBreakdownSubItem.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ContextBreakdownSubItem()..mergeFromBuffer(data, registry);
+  factory ContextBreakdownSubItem.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ContextBreakdownSubItem()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ContextBreakdownSubItem',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ContextBreakdownSubItem.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'key')
+    ..aOS(2, _omitFieldNames ? '' : 'label')
+    ..aOS(3, _omitFieldNames ? '' : 'kind')
+    ..a<$fixnum.Int64>(4, _omitFieldNames ? '' : 'tokens', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aI(5, _omitFieldNames ? '' : 'itemCount', fieldType: $pb.PbFieldType.OU3)
+    ..aI(6, _omitFieldNames ? '' : 'activeCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ContextBreakdownSubItem clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ContextBreakdownSubItem copyWith(
+          void Function(ContextBreakdownSubItem) updates) =>
+      super.copyWith((message) => updates(message as ContextBreakdownSubItem))
+          as ContextBreakdownSubItem;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ContextBreakdownSubItem() / ContextBreakdownSubItem.new instead')
+  static ContextBreakdownSubItem create() => ContextBreakdownSubItem._();
+  static $pb.GeneratedMessage $_createMessage() => ContextBreakdownSubItem._();
+  @$core.override
+  ContextBreakdownSubItem createEmptyInstance() => ContextBreakdownSubItem._();
+  @$core.pragma('dart2js:noInline')
+  static ContextBreakdownSubItem getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ContextBreakdownSubItem>(
+          ContextBreakdownSubItem.$_createMessage);
+  static ContextBreakdownSubItem? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get key => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set key($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasKey() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearKey() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get label => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set label($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLabel() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLabel() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get kind => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set kind($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasKind() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearKind() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get tokens => $_getI64(3);
+  @$pb.TagNumber(4)
+  set tokens($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasTokens() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearTokens() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get itemCount => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set itemCount($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasItemCount() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearItemCount() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get activeCount => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set activeCount($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasActiveCount() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearActiveCount() => $_clearField(6);
+}
+
+class ContextCategoryBreakdown extends $pb.GeneratedMessage {
+  factory ContextCategoryBreakdown({
+    ContextCategory? category,
+    $fixnum.Int64? tokens,
+    $core.bool? estimated,
+    ToolSchemaLoadMode? toolLoadMode,
+    $core.int? itemCount,
+    $core.int? activeCount,
+    $core.Iterable<ContextBreakdownSubItem>? subItems,
+  }) {
+    final result = ContextCategoryBreakdown._();
+    if (category != null) result.category = category;
+    if (tokens != null) result.tokens = tokens;
+    if (estimated != null) result.estimated = estimated;
+    if (toolLoadMode != null) result.toolLoadMode = toolLoadMode;
+    if (itemCount != null) result.itemCount = itemCount;
+    if (activeCount != null) result.activeCount = activeCount;
+    if (subItems != null) result.subItems.addAll(subItems);
+    return result;
+  }
+
+  ContextCategoryBreakdown._();
+
+  factory ContextCategoryBreakdown.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ContextCategoryBreakdown()..mergeFromBuffer(data, registry);
+  factory ContextCategoryBreakdown.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ContextCategoryBreakdown()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ContextCategoryBreakdown',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ContextCategoryBreakdown.$_createMessage)
+    ..aE<ContextCategory>(1, _omitFieldNames ? '' : 'category',
+        enumValues: ContextCategory.values)
+    ..a<$fixnum.Int64>(2, _omitFieldNames ? '' : 'tokens', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOB(3, _omitFieldNames ? '' : 'estimated')
+    ..aE<ToolSchemaLoadMode>(4, _omitFieldNames ? '' : 'toolLoadMode',
+        enumValues: ToolSchemaLoadMode.values)
+    ..aI(5, _omitFieldNames ? '' : 'itemCount', fieldType: $pb.PbFieldType.OU3)
+    ..aI(6, _omitFieldNames ? '' : 'activeCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..pPM<ContextBreakdownSubItem>(7, _omitFieldNames ? '' : 'subItems',
+        subBuilder: ContextBreakdownSubItem.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ContextCategoryBreakdown clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ContextCategoryBreakdown copyWith(
+          void Function(ContextCategoryBreakdown) updates) =>
+      super.copyWith((message) => updates(message as ContextCategoryBreakdown))
+          as ContextCategoryBreakdown;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ContextCategoryBreakdown() / ContextCategoryBreakdown.new instead')
+  static ContextCategoryBreakdown create() => ContextCategoryBreakdown._();
+  static $pb.GeneratedMessage $_createMessage() => ContextCategoryBreakdown._();
+  @$core.override
+  ContextCategoryBreakdown createEmptyInstance() =>
+      ContextCategoryBreakdown._();
+  @$core.pragma('dart2js:noInline')
+  static ContextCategoryBreakdown getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ContextCategoryBreakdown>(
+          ContextCategoryBreakdown.$_createMessage);
+  static ContextCategoryBreakdown? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  ContextCategory get category => $_getN(0);
+  @$pb.TagNumber(1)
+  set category(ContextCategory value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasCategory() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearCategory() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get tokens => $_getI64(1);
+  @$pb.TagNumber(2)
+  set tokens($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTokens() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTokens() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.bool get estimated => $_getBF(2);
+  @$pb.TagNumber(3)
+  set estimated($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasEstimated() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearEstimated() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  ToolSchemaLoadMode get toolLoadMode => $_getN(3);
+  @$pb.TagNumber(4)
+  set toolLoadMode(ToolSchemaLoadMode value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasToolLoadMode() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearToolLoadMode() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get itemCount => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set itemCount($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasItemCount() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearItemCount() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get activeCount => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set activeCount($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasActiveCount() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearActiveCount() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $pb.PbList<ContextBreakdownSubItem> get subItems => $_getList(6);
+}
+
+class ContextCompositionBreakdown extends $pb.GeneratedMessage {
+  factory ContextCompositionBreakdown({
+    ContextBreakdownMode? mode,
+    $fixnum.Int64? anchoredTotalTokens,
+    $fixnum.Int64? rawEstimatedTokens,
+    $core.Iterable<ContextCategoryBreakdown>? categories,
+  }) {
+    final result = ContextCompositionBreakdown._();
+    if (mode != null) result.mode = mode;
+    if (anchoredTotalTokens != null)
+      result.anchoredTotalTokens = anchoredTotalTokens;
+    if (rawEstimatedTokens != null)
+      result.rawEstimatedTokens = rawEstimatedTokens;
+    if (categories != null) result.categories.addAll(categories);
+    return result;
+  }
+
+  ContextCompositionBreakdown._();
+
+  factory ContextCompositionBreakdown.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ContextCompositionBreakdown()..mergeFromBuffer(data, registry);
+  factory ContextCompositionBreakdown.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ContextCompositionBreakdown()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ContextCompositionBreakdown',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ContextCompositionBreakdown.$_createMessage)
+    ..aE<ContextBreakdownMode>(1, _omitFieldNames ? '' : 'mode',
+        enumValues: ContextBreakdownMode.values)
+    ..a<$fixnum.Int64>(
+        2, _omitFieldNames ? '' : 'anchoredTotalTokens', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        3, _omitFieldNames ? '' : 'rawEstimatedTokens', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..pPM<ContextCategoryBreakdown>(4, _omitFieldNames ? '' : 'categories',
+        subBuilder: ContextCategoryBreakdown.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ContextCompositionBreakdown clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ContextCompositionBreakdown copyWith(
+          void Function(ContextCompositionBreakdown) updates) =>
+      super.copyWith(
+              (message) => updates(message as ContextCompositionBreakdown))
+          as ContextCompositionBreakdown;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ContextCompositionBreakdown() / ContextCompositionBreakdown.new instead')
+  static ContextCompositionBreakdown create() =>
+      ContextCompositionBreakdown._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ContextCompositionBreakdown._();
+  @$core.override
+  ContextCompositionBreakdown createEmptyInstance() =>
+      ContextCompositionBreakdown._();
+  @$core.pragma('dart2js:noInline')
+  static ContextCompositionBreakdown getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ContextCompositionBreakdown>(
+          ContextCompositionBreakdown.$_createMessage);
+  static ContextCompositionBreakdown? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  ContextBreakdownMode get mode => $_getN(0);
+  @$pb.TagNumber(1)
+  set mode(ContextBreakdownMode value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMode() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMode() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get anchoredTotalTokens => $_getI64(1);
+  @$pb.TagNumber(2)
+  set anchoredTotalTokens($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAnchoredTotalTokens() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAnchoredTotalTokens() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get rawEstimatedTokens => $_getI64(2);
+  @$pb.TagNumber(3)
+  set rawEstimatedTokens($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasRawEstimatedTokens() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearRawEstimatedTokens() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $pb.PbList<ContextCategoryBreakdown> get categories => $_getList(3);
+}
+
 class ContextWindowMetrics extends $pb.GeneratedMessage {
   factory ContextWindowMetrics({
     $fixnum.Int64? usedTokens,
@@ -8323,6 +8710,7 @@ class ContextWindowMetrics extends $pb.GeneratedMessage {
     $fixnum.Int64? cacheReadTokens,
     $fixnum.Int64? cacheWriteTokens,
     $core.bool? compacted,
+    ContextCompositionBreakdown? composition,
   }) {
     final result = ContextWindowMetrics._();
     if (usedTokens != null) result.usedTokens = usedTokens;
@@ -8333,6 +8721,7 @@ class ContextWindowMetrics extends $pb.GeneratedMessage {
     if (cacheReadTokens != null) result.cacheReadTokens = cacheReadTokens;
     if (cacheWriteTokens != null) result.cacheWriteTokens = cacheWriteTokens;
     if (compacted != null) result.compacted = compacted;
+    if (composition != null) result.composition = composition;
     return result;
   }
 
@@ -8371,6 +8760,8 @@ class ContextWindowMetrics extends $pb.GeneratedMessage {
         7, _omitFieldNames ? '' : 'cacheWriteTokens', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
     ..aOB(8, _omitFieldNames ? '' : 'compacted')
+    ..aOM<ContextCompositionBreakdown>(9, _omitFieldNames ? '' : 'composition',
+        subBuilder: ContextCompositionBreakdown.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -8467,6 +8858,17 @@ class ContextWindowMetrics extends $pb.GeneratedMessage {
   $core.bool hasCompacted() => $_has(7);
   @$pb.TagNumber(8)
   void clearCompacted() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  ContextCompositionBreakdown get composition => $_getN(8);
+  @$pb.TagNumber(9)
+  set composition(ContextCompositionBreakdown value) => $_setField(9, value);
+  @$pb.TagNumber(9)
+  $core.bool hasComposition() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearComposition() => $_clearField(9);
+  @$pb.TagNumber(9)
+  ContextCompositionBreakdown ensureComposition() => $_ensure(8);
 }
 
 class UsageUpdatedEvent extends $pb.GeneratedMessage {
