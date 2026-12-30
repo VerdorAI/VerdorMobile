@@ -372,6 +372,17 @@ void main() {
       expect(browserOpen.requiresBiometric, isFalse);
       expect(browserOpen.disallowAllowAlways, isFalse);
       expect(browserOpen.commandPreview, contains('verdor.dev'));
+
+      final eagerSingleUnderscore = GrpcSessionRepository.mapPendingApproval(
+        sessionv1.PendingApproval(
+          approvalId: 'ap-eager-single',
+          sessionId: 's1',
+          toolName: 'mcp_verdor-core_verdor_read_skill',
+        ),
+        deviceName: 'Mac',
+        projectName: '幽篁',
+      );
+      expect(eagerSingleUnderscore.commandPreview, isNot(contains('mcp_verdor-core')));
     });
   });
 }

@@ -1471,7 +1471,8 @@ class GrpcSessionRepository {
       }
     }
 
-    final lowerTool = a.toolName.toLowerCase();
+    final displayToolName = NativeToolMapper.cleanCanonicalName(a.toolName);
+    final lowerTool = displayToolName.toLowerCase();
     final isHighRisk =
         a.expandsParentScope ||
         (classifiedKind == MobileApprovalKind.permission &&
@@ -1498,7 +1499,7 @@ class GrpcSessionRepository {
       MobileApprovalKind.unsupported =>
         a.reason.isNotEmpty ? a.reason : '收到当前版本暂不支持的交互请求',
       MobileApprovalKind.permission =>
-        a.reason.isNotEmpty ? a.reason : '确认执行 ${a.toolName}',
+        a.reason.isNotEmpty ? a.reason : '确认执行 $displayToolName',
     };
     return PendingApproval(
       approvalId: a.approvalId,
@@ -1507,7 +1508,7 @@ class GrpcSessionRepository {
       deviceName: deviceName,
       projectName: projectName.isNotEmpty ? projectName : '当前项目',
       title: defaultTitle,
-      commandPreview: a.inputJson.isNotEmpty ? a.inputJson : a.toolName,
+      commandPreview: a.inputJson.isNotEmpty ? a.inputJson : displayToolName,
       requiresBiometric: isHighRisk,
       disallowAllowAlways: a.expandsParentScope,
       turnId: a.turnId,

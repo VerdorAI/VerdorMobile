@@ -18,6 +18,9 @@ import 'package:verdor_mobile/domain/timeline/timeline_models.dart';
 
 /// 移动端原生内置工具映射器、信号分流器与审批摘要生成器。
 abstract final class NativeToolMapper {
+  /// 清洗工具名称中的 `verdor-core` 与插件内部前缀，供无 `toolMeta` 降级路径复用（`spec/0007`）。
+  static String cleanCanonicalName(String raw) => _cleanCanonicalName(raw);
+
   /// 将 Protobuf [ntpb.ToolInvocationMeta] 映射为纯 Dart [NativeToolCardModel]。
   ///
   /// 当 [meta] 属于底层执行引擎自有工具（`TOOL_ORIGIN_HARNESS_BUILTIN`）或未携带任何
@@ -1280,8 +1283,13 @@ String _sanitizeRelativePath(String raw) {
   return normalized;
 }
 
+final RegExp _singleUnderscoreVerdorCorePrefixPattern = RegExp(
+  r'^(?:(?:default_api|functions):)?mcp_verdor-core(?:-[a-z0-9-]+)?_(?:[0-9a-f]{6,}_)?',
+  caseSensitive: false,
+);
+
 String _cleanCanonicalName(String raw) {
-  var name = raw.trim();
+  var name = raw.trim().replaceFirst(_singleUnderscoreVerdorCorePrefixPattern, '');
   for (final prefix in const <String>[
     'mcp__verdor-core__',
     'verdor-core/',
