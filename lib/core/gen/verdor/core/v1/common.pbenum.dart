@@ -108,6 +108,33 @@ class SteerCapability extends $pb.ProtobufEnum {
   const SteerCapability._(super.value, super.name);
 }
 
+/// PromptImageCapability declares honest runtime support for inline image prompt blocks (BUG 0206).
+class PromptImageCapability extends $pb.ProtobufEnum {
+  static const PromptImageCapability PROMPT_IMAGE_CAPABILITY_UNSPECIFIED =
+      PromptImageCapability._(
+          0, _omitEnumNames ? '' : 'PROMPT_IMAGE_CAPABILITY_UNSPECIFIED');
+  static const PromptImageCapability PROMPT_IMAGE_CAPABILITY_SUPPORTED =
+      PromptImageCapability._(
+          1, _omitEnumNames ? '' : 'PROMPT_IMAGE_CAPABILITY_SUPPORTED');
+  static const PromptImageCapability PROMPT_IMAGE_CAPABILITY_UNSUPPORTED =
+      PromptImageCapability._(
+          2, _omitEnumNames ? '' : 'PROMPT_IMAGE_CAPABILITY_UNSUPPORTED');
+
+  static const $core.List<PromptImageCapability> values =
+      <PromptImageCapability>[
+    PROMPT_IMAGE_CAPABILITY_UNSPECIFIED,
+    PROMPT_IMAGE_CAPABILITY_SUPPORTED,
+    PROMPT_IMAGE_CAPABILITY_UNSUPPORTED,
+  ];
+
+  static final $core.List<PromptImageCapability?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 2);
+  static PromptImageCapability? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const PromptImageCapability._(super.value, super.name);
+}
+
 /// HarnessGroup categorizes providers for settings and CLI presentation (not used for protocol routing).
 class HarnessGroup extends $pb.ProtobufEnum {
   static const HarnessGroup HARNESS_GROUP_UNSPECIFIED =

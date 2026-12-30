@@ -270,6 +270,14 @@ const WarmupHarnessResponse$json = {
       '10': 'authMethods'
     },
     {'1': 'account_id', '3': 9, '4': 1, '5': 9, '10': 'accountId'},
+    {
+      '1': 'capabilities',
+      '3': 10,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.HarnessCapabilities',
+      '10': 'capabilities'
+    },
   ],
 };
 
@@ -282,7 +290,8 @@ final $typed_data.Uint8List warmupHarnessResponseDescriptor = $convert.base64Dec
     'djEuU2Vzc2lvbkNvbmZpZ09wdGlvblINY29uZmlnT3B0aW9ucxIdCgpmcm9tX2NhY2hlGAYgAS'
     'gIUglmcm9tQ2FjaGUSHwoLcHJvdmlkZXJfaWQYByABKAlSCnByb3ZpZGVySWQSRAoMYXV0aF9t'
     'ZXRob2RzGAggAygLMiEudmVyZG9yLmNvcmUudjEuSGFybmVzc0F1dGhNZXRob2RSC2F1dGhNZX'
-    'Rob2RzEh0KCmFjY291bnRfaWQYCSABKAlSCWFjY291bnRJZA==');
+    'Rob2RzEh0KCmFjY291bnRfaWQYCSABKAlSCWFjY291bnRJZBJHCgxjYXBhYmlsaXRpZXMYCiAB'
+    'KAsyIy52ZXJkb3IuY29yZS52MS5IYXJuZXNzQ2FwYWJpbGl0aWVzUgxjYXBhYmlsaXRpZXM=');
 
 @$core.Deprecated('Use startHarnessAuthRequestDescriptor instead')
 const StartHarnessAuthRequest$json = {

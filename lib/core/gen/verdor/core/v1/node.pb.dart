@@ -595,6 +595,7 @@ class WarmupHarnessResponse extends $pb.GeneratedMessage {
     $core.String? providerId,
     $core.Iterable<$1.HarnessAuthMethod>? authMethods,
     $core.String? accountId,
+    $1.HarnessCapabilities? capabilities,
   }) {
     final result = WarmupHarnessResponse._();
     if (harnessKind != null) result.harnessKind = harnessKind;
@@ -606,6 +607,7 @@ class WarmupHarnessResponse extends $pb.GeneratedMessage {
     if (providerId != null) result.providerId = providerId;
     if (authMethods != null) result.authMethods.addAll(authMethods);
     if (accountId != null) result.accountId = accountId;
+    if (capabilities != null) result.capabilities = capabilities;
     return result;
   }
 
@@ -634,6 +636,8 @@ class WarmupHarnessResponse extends $pb.GeneratedMessage {
     ..pPM<$1.HarnessAuthMethod>(8, _omitFieldNames ? '' : 'authMethods',
         subBuilder: $1.HarnessAuthMethod.$_createMessage)
     ..aOS(9, _omitFieldNames ? '' : 'accountId')
+    ..aOM<$1.HarnessCapabilities>(10, _omitFieldNames ? '' : 'capabilities',
+        subBuilder: $1.HarnessCapabilities.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -728,6 +732,18 @@ class WarmupHarnessResponse extends $pb.GeneratedMessage {
   $core.bool hasAccountId() => $_has(8);
   @$pb.TagNumber(9)
   void clearAccountId() => $_clearField(9);
+
+  /// Runtime capabilities observed during warmup handshake (e.g. prompt_image_capability, BUG 0206).
+  @$pb.TagNumber(10)
+  $1.HarnessCapabilities get capabilities => $_getN(9);
+  @$pb.TagNumber(10)
+  set capabilities($1.HarnessCapabilities value) => $_setField(10, value);
+  @$pb.TagNumber(10)
+  $core.bool hasCapabilities() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearCapabilities() => $_clearField(10);
+  @$pb.TagNumber(10)
+  $1.HarnessCapabilities ensureCapabilities() => $_ensure(9);
 }
 
 class StartHarnessAuthRequest extends $pb.GeneratedMessage {

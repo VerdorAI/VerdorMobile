@@ -42,6 +42,7 @@ class HarnessCapabilities extends $pb.GeneratedMessage {
     $core.bool? supportsCrossProviderContinuation,
     $core.bool? supportsNativeModelSwitch,
     SteerCapability? steerCapability,
+    PromptImageCapability? promptImageCapability,
   }) {
     final result = HarnessCapabilities._();
     if (supportsSteer != null) result.supportsSteer = supportsSteer;
@@ -76,6 +77,8 @@ class HarnessCapabilities extends $pb.GeneratedMessage {
     if (supportsNativeModelSwitch != null)
       result.supportsNativeModelSwitch = supportsNativeModelSwitch;
     if (steerCapability != null) result.steerCapability = steerCapability;
+    if (promptImageCapability != null)
+      result.promptImageCapability = promptImageCapability;
     return result;
   }
 
@@ -111,6 +114,9 @@ class HarnessCapabilities extends $pb.GeneratedMessage {
     ..aOB(19, _omitFieldNames ? '' : 'supportsNativeModelSwitch')
     ..aE<SteerCapability>(20, _omitFieldNames ? '' : 'steerCapability',
         enumValues: SteerCapability.values)
+    ..aE<PromptImageCapability>(
+        22, _omitFieldNames ? '' : 'promptImageCapability',
+        enumValues: PromptImageCapability.values)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -302,6 +308,18 @@ class HarnessCapabilities extends $pb.GeneratedMessage {
   $core.bool hasSteerCapability() => $_has(17);
   @$pb.TagNumber(20)
   void clearSteerCapability() => $_clearField(20);
+
+  /// Field 21 is reserved for ephemeral completion (design/0092).
+  /// Honest tri-state runtime support for inline image prompt input (BUG 0206).
+  @$pb.TagNumber(22)
+  PromptImageCapability get promptImageCapability => $_getN(18);
+  @$pb.TagNumber(22)
+  set promptImageCapability(PromptImageCapability value) =>
+      $_setField(22, value);
+  @$pb.TagNumber(22)
+  $core.bool hasPromptImageCapability() => $_has(18);
+  @$pb.TagNumber(22)
+  void clearPromptImageCapability() => $_clearField(22);
 }
 
 /// HarnessAuthMethod describes an advertised ACP authentication method.

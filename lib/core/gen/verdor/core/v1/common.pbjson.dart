@@ -71,6 +71,22 @@ final $typed_data.Uint8List steerCapabilityDescriptor = $convert.base64Decode(
     'R01FTlRfUkVTVU1FEAISKQolU1RFRVJfQ0FQQUJJTElUWV9DT09QRVJBVElWRV9CT1VOREFSWR'
     'ADEiEKHVNURUVSX0NBUEFCSUxJVFlfTkFUSVZFX1NURUVSEAQ=');
 
+@$core.Deprecated('Use promptImageCapabilityDescriptor instead')
+const PromptImageCapability$json = {
+  '1': 'PromptImageCapability',
+  '2': [
+    {'1': 'PROMPT_IMAGE_CAPABILITY_UNSPECIFIED', '2': 0},
+    {'1': 'PROMPT_IMAGE_CAPABILITY_SUPPORTED', '2': 1},
+    {'1': 'PROMPT_IMAGE_CAPABILITY_UNSUPPORTED', '2': 2},
+  ],
+};
+
+/// Descriptor for `PromptImageCapability`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List promptImageCapabilityDescriptor = $convert.base64Decode(
+    'ChVQcm9tcHRJbWFnZUNhcGFiaWxpdHkSJwojUFJPTVBUX0lNQUdFX0NBUEFCSUxJVFlfVU5TUE'
+    'VDSUZJRUQQABIlCiFQUk9NUFRfSU1BR0VfQ0FQQUJJTElUWV9TVVBQT1JURUQQARInCiNQUk9N'
+    'UFRfSU1BR0VfQ0FQQUJJTElUWV9VTlNVUFBPUlRFRBAC');
+
 @$core.Deprecated('Use harnessGroupDescriptor instead')
 const HarnessGroup$json = {
   '1': 'HarnessGroup',
@@ -513,6 +529,18 @@ const HarnessCapabilities$json = {
       '6': '.verdor.core.v1.SteerCapability',
       '10': 'steerCapability'
     },
+    {
+      '1': 'prompt_image_capability',
+      '3': 22,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.PromptImageCapability',
+      '10': 'promptImageCapability'
+    },
+  ],
+  '9': [
+    {'1': 14, '2': 15},
+    {'1': 15, '2': 16},
   ],
 };
 
@@ -536,7 +564,9 @@ final $typed_data.Uint8List harnessCapabilitiesDescriptor = $convert.base64Decod
     '8KJHN1cHBvcnRzX2Nyb3NzX3Byb3ZpZGVyX2NvbnRpbnVhdGlvbhgSIAEoCFIhc3VwcG9ydHND'
     'cm9zc1Byb3ZpZGVyQ29udGludWF0aW9uEj8KHHN1cHBvcnRzX25hdGl2ZV9tb2RlbF9zd2l0Y2'
     'gYEyABKAhSGXN1cHBvcnRzTmF0aXZlTW9kZWxTd2l0Y2gSSgoQc3RlZXJfY2FwYWJpbGl0eRgU'
-    'IAEoDjIfLnZlcmRvci5jb3JlLnYxLlN0ZWVyQ2FwYWJpbGl0eVIPc3RlZXJDYXBhYmlsaXR5');
+    'IAEoDjIfLnZlcmRvci5jb3JlLnYxLlN0ZWVyQ2FwYWJpbGl0eVIPc3RlZXJDYXBhYmlsaXR5El'
+    '0KF3Byb21wdF9pbWFnZV9jYXBhYmlsaXR5GBYgASgOMiUudmVyZG9yLmNvcmUudjEuUHJvbXB0'
+    'SW1hZ2VDYXBhYmlsaXR5UhVwcm9tcHRJbWFnZUNhcGFiaWxpdHlKBAgOEA9KBAgPEBA=');
 
 @$core.Deprecated('Use harnessAuthMethodDescriptor instead')
 const HarnessAuthMethod$json = {
