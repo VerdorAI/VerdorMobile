@@ -141,6 +141,27 @@ class NodeServiceClient extends $grpc.Client {
     return $createUnaryCall(_$createDirectPairLink, request, options: options);
   }
 
+  /// GetRuntimeMonitorSnapshot 返回当前节点的单次只读运行时观测快照（design/0101）。
+  $grpc.ResponseFuture<$0.GetRuntimeMonitorSnapshotResponse>
+      getRuntimeMonitorSnapshot(
+    $0.GetRuntimeMonitorSnapshotRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getRuntimeMonitorSnapshot, request,
+        options: options);
+  }
+
+  /// WatchRuntimeMonitor 按客户端请求的采样周期持续推送只读运行时快照；客户端断开即刻停止采集（design/0101）。
+  /// buf:lint:ignore RPC_RESPONSE_STANDARD_NAME
+  $grpc.ResponseStream<$0.RuntimeMonitorSnapshot> watchRuntimeMonitor(
+    $0.WatchRuntimeMonitorRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createStreamingCall(
+        _$watchRuntimeMonitor, $async.Stream.fromIterable([request]),
+        options: options);
+  }
+
   // method descriptors
 
   static final _$handshake =
@@ -214,6 +235,17 @@ class NodeServiceClient extends $grpc.Client {
       '/verdor.core.v1.NodeService/CreateDirectPairLink',
       ($0.CreateDirectPairLinkRequest value) => value.writeToBuffer(),
       $0.CreateDirectPairLinkResponse.fromBuffer);
+  static final _$getRuntimeMonitorSnapshot = $grpc.ClientMethod<
+          $0.GetRuntimeMonitorSnapshotRequest,
+          $0.GetRuntimeMonitorSnapshotResponse>(
+      '/verdor.core.v1.NodeService/GetRuntimeMonitorSnapshot',
+      ($0.GetRuntimeMonitorSnapshotRequest value) => value.writeToBuffer(),
+      $0.GetRuntimeMonitorSnapshotResponse.fromBuffer);
+  static final _$watchRuntimeMonitor = $grpc.ClientMethod<
+          $0.WatchRuntimeMonitorRequest, $0.RuntimeMonitorSnapshot>(
+      '/verdor.core.v1.NodeService/WatchRuntimeMonitor',
+      ($0.WatchRuntimeMonitorRequest value) => value.writeToBuffer(),
+      $0.RuntimeMonitorSnapshot.fromBuffer);
 }
 
 @$pb.GrpcServiceName('verdor.core.v1.NodeService')
@@ -346,6 +378,24 @@ abstract class NodeServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.CreateDirectPairLinkRequest.fromBuffer(value),
         ($0.CreateDirectPairLinkResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GetRuntimeMonitorSnapshotRequest,
+            $0.GetRuntimeMonitorSnapshotResponse>(
+        'GetRuntimeMonitorSnapshot',
+        getRuntimeMonitorSnapshot_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.GetRuntimeMonitorSnapshotRequest.fromBuffer(value),
+        ($0.GetRuntimeMonitorSnapshotResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.WatchRuntimeMonitorRequest,
+            $0.RuntimeMonitorSnapshot>(
+        'WatchRuntimeMonitor',
+        watchRuntimeMonitor_Pre,
+        false,
+        true,
+        ($core.List<$core.int> value) =>
+            $0.WatchRuntimeMonitorRequest.fromBuffer(value),
+        ($0.RuntimeMonitorSnapshot value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.HandshakeResponse> handshake_Pre($grpc.ServiceCall $call,
@@ -473,4 +523,22 @@ abstract class NodeServiceBase extends $grpc.Service {
 
   $async.Future<$0.CreateDirectPairLinkResponse> createDirectPairLink(
       $grpc.ServiceCall call, $0.CreateDirectPairLinkRequest request);
+
+  $async.Future<$0.GetRuntimeMonitorSnapshotResponse>
+      getRuntimeMonitorSnapshot_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.GetRuntimeMonitorSnapshotRequest> $request) async {
+    return getRuntimeMonitorSnapshot($call, await $request);
+  }
+
+  $async.Future<$0.GetRuntimeMonitorSnapshotResponse> getRuntimeMonitorSnapshot(
+      $grpc.ServiceCall call, $0.GetRuntimeMonitorSnapshotRequest request);
+
+  $async.Stream<$0.RuntimeMonitorSnapshot> watchRuntimeMonitor_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.WatchRuntimeMonitorRequest> $request) async* {
+    yield* watchRuntimeMonitor($call, await $request);
+  }
+
+  $async.Stream<$0.RuntimeMonitorSnapshot> watchRuntimeMonitor(
+      $grpc.ServiceCall call, $0.WatchRuntimeMonitorRequest request);
 }

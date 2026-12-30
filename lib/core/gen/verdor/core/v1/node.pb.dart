@@ -3277,6 +3277,1574 @@ class CreateDirectPairLinkResponse extends $pb.GeneratedMessage {
   $pb.PbList<DirectEndpointInfo> get directEndpoints => $_getList(3);
 }
 
+class GetRuntimeMonitorSnapshotRequest extends $pb.GeneratedMessage {
+  factory GetRuntimeMonitorSnapshotRequest({
+    $core.bool? includeChildProcesses,
+  }) {
+    final result = GetRuntimeMonitorSnapshotRequest._();
+    if (includeChildProcesses != null)
+      result.includeChildProcesses = includeChildProcesses;
+    return result;
+  }
+
+  GetRuntimeMonitorSnapshotRequest._();
+
+  factory GetRuntimeMonitorSnapshotRequest.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetRuntimeMonitorSnapshotRequest()..mergeFromBuffer(data, registry);
+  factory GetRuntimeMonitorSnapshotRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetRuntimeMonitorSnapshotRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetRuntimeMonitorSnapshotRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetRuntimeMonitorSnapshotRequest.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'includeChildProcesses')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetRuntimeMonitorSnapshotRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetRuntimeMonitorSnapshotRequest copyWith(
+          void Function(GetRuntimeMonitorSnapshotRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as GetRuntimeMonitorSnapshotRequest))
+          as GetRuntimeMonitorSnapshotRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetRuntimeMonitorSnapshotRequest() / GetRuntimeMonitorSnapshotRequest.new instead')
+  static GetRuntimeMonitorSnapshotRequest create() =>
+      GetRuntimeMonitorSnapshotRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetRuntimeMonitorSnapshotRequest._();
+  @$core.override
+  GetRuntimeMonitorSnapshotRequest createEmptyInstance() =>
+      GetRuntimeMonitorSnapshotRequest._();
+  @$core.pragma('dart2js:noInline')
+  static GetRuntimeMonitorSnapshotRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetRuntimeMonitorSnapshotRequest>(
+          GetRuntimeMonitorSnapshotRequest.$_createMessage);
+  static GetRuntimeMonitorSnapshotRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get includeChildProcesses => $_getBF(0);
+  @$pb.TagNumber(1)
+  set includeChildProcesses($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasIncludeChildProcesses() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearIncludeChildProcesses() => $_clearField(1);
+}
+
+class GetRuntimeMonitorSnapshotResponse extends $pb.GeneratedMessage {
+  factory GetRuntimeMonitorSnapshotResponse({
+    RuntimeMonitorSnapshot? snapshot,
+  }) {
+    final result = GetRuntimeMonitorSnapshotResponse._();
+    if (snapshot != null) result.snapshot = snapshot;
+    return result;
+  }
+
+  GetRuntimeMonitorSnapshotResponse._();
+
+  factory GetRuntimeMonitorSnapshotResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetRuntimeMonitorSnapshotResponse()..mergeFromBuffer(data, registry);
+  factory GetRuntimeMonitorSnapshotResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetRuntimeMonitorSnapshotResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetRuntimeMonitorSnapshotResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetRuntimeMonitorSnapshotResponse.$_createMessage)
+    ..aOM<RuntimeMonitorSnapshot>(1, _omitFieldNames ? '' : 'snapshot',
+        subBuilder: RuntimeMonitorSnapshot.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetRuntimeMonitorSnapshotResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetRuntimeMonitorSnapshotResponse copyWith(
+          void Function(GetRuntimeMonitorSnapshotResponse) updates) =>
+      super.copyWith((message) =>
+              updates(message as GetRuntimeMonitorSnapshotResponse))
+          as GetRuntimeMonitorSnapshotResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetRuntimeMonitorSnapshotResponse() / GetRuntimeMonitorSnapshotResponse.new instead')
+  static GetRuntimeMonitorSnapshotResponse create() =>
+      GetRuntimeMonitorSnapshotResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetRuntimeMonitorSnapshotResponse._();
+  @$core.override
+  GetRuntimeMonitorSnapshotResponse createEmptyInstance() =>
+      GetRuntimeMonitorSnapshotResponse._();
+  @$core.pragma('dart2js:noInline')
+  static GetRuntimeMonitorSnapshotResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetRuntimeMonitorSnapshotResponse>(
+          GetRuntimeMonitorSnapshotResponse.$_createMessage);
+  static GetRuntimeMonitorSnapshotResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  RuntimeMonitorSnapshot get snapshot => $_getN(0);
+  @$pb.TagNumber(1)
+  set snapshot(RuntimeMonitorSnapshot value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSnapshot() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSnapshot() => $_clearField(1);
+  @$pb.TagNumber(1)
+  RuntimeMonitorSnapshot ensureSnapshot() => $_ensure(0);
+}
+
+class WatchRuntimeMonitorRequest extends $pb.GeneratedMessage {
+  factory WatchRuntimeMonitorRequest({
+    $core.int? intervalMs,
+    $core.bool? includeChildProcesses,
+  }) {
+    final result = WatchRuntimeMonitorRequest._();
+    if (intervalMs != null) result.intervalMs = intervalMs;
+    if (includeChildProcesses != null)
+      result.includeChildProcesses = includeChildProcesses;
+    return result;
+  }
+
+  WatchRuntimeMonitorRequest._();
+
+  factory WatchRuntimeMonitorRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      WatchRuntimeMonitorRequest()..mergeFromBuffer(data, registry);
+  factory WatchRuntimeMonitorRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      WatchRuntimeMonitorRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'WatchRuntimeMonitorRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: WatchRuntimeMonitorRequest.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'intervalMs', fieldType: $pb.PbFieldType.OU3)
+    ..aOB(2, _omitFieldNames ? '' : 'includeChildProcesses')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WatchRuntimeMonitorRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WatchRuntimeMonitorRequest copyWith(
+          void Function(WatchRuntimeMonitorRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as WatchRuntimeMonitorRequest))
+          as WatchRuntimeMonitorRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use WatchRuntimeMonitorRequest() / WatchRuntimeMonitorRequest.new instead')
+  static WatchRuntimeMonitorRequest create() => WatchRuntimeMonitorRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      WatchRuntimeMonitorRequest._();
+  @$core.override
+  WatchRuntimeMonitorRequest createEmptyInstance() =>
+      WatchRuntimeMonitorRequest._();
+  @$core.pragma('dart2js:noInline')
+  static WatchRuntimeMonitorRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<WatchRuntimeMonitorRequest>(
+          WatchRuntimeMonitorRequest.$_createMessage);
+  static WatchRuntimeMonitorRequest? _defaultInstance;
+
+  /// 客户端期望的采样周期（毫秒）；服务端钳位至 [1000, 10000]，<= 0 默认 2000。
+  @$pb.TagNumber(1)
+  $core.int get intervalMs => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set intervalMs($core.int value) => $_setUnsignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasIntervalMs() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearIntervalMs() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get includeChildProcesses => $_getBF(1);
+  @$pb.TagNumber(2)
+  set includeChildProcesses($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasIncludeChildProcesses() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearIncludeChildProcesses() => $_clearField(2);
+}
+
+class HostResourceSummary extends $pb.GeneratedMessage {
+  factory HostResourceSummary({
+    $core.String? os,
+    $core.String? arch,
+    $core.int? logicalCpuCores,
+    $fixnum.Int64? totalMemoryBytes,
+    $core.double? verdorTotalCpuPercent,
+    $fixnum.Int64? verdorTotalRssBytes,
+    $core.bool? cpuSampleReady,
+  }) {
+    final result = HostResourceSummary._();
+    if (os != null) result.os = os;
+    if (arch != null) result.arch = arch;
+    if (logicalCpuCores != null) result.logicalCpuCores = logicalCpuCores;
+    if (totalMemoryBytes != null) result.totalMemoryBytes = totalMemoryBytes;
+    if (verdorTotalCpuPercent != null)
+      result.verdorTotalCpuPercent = verdorTotalCpuPercent;
+    if (verdorTotalRssBytes != null)
+      result.verdorTotalRssBytes = verdorTotalRssBytes;
+    if (cpuSampleReady != null) result.cpuSampleReady = cpuSampleReady;
+    return result;
+  }
+
+  HostResourceSummary._();
+
+  factory HostResourceSummary.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      HostResourceSummary()..mergeFromBuffer(data, registry);
+  factory HostResourceSummary.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      HostResourceSummary()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'HostResourceSummary',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: HostResourceSummary.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'os')
+    ..aOS(2, _omitFieldNames ? '' : 'arch')
+    ..aI(3, _omitFieldNames ? '' : 'logicalCpuCores',
+        fieldType: $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(
+        4, _omitFieldNames ? '' : 'totalMemoryBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aD(5, _omitFieldNames ? '' : 'verdorTotalCpuPercent')
+    ..a<$fixnum.Int64>(
+        6, _omitFieldNames ? '' : 'verdorTotalRssBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOB(7, _omitFieldNames ? '' : 'cpuSampleReady')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HostResourceSummary clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HostResourceSummary copyWith(void Function(HostResourceSummary) updates) =>
+      super.copyWith((message) => updates(message as HostResourceSummary))
+          as HostResourceSummary;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core
+      .Deprecated('Use HostResourceSummary() / HostResourceSummary.new instead')
+  static HostResourceSummary create() => HostResourceSummary._();
+  static $pb.GeneratedMessage $_createMessage() => HostResourceSummary._();
+  @$core.override
+  HostResourceSummary createEmptyInstance() => HostResourceSummary._();
+  @$core.pragma('dart2js:noInline')
+  static HostResourceSummary getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<HostResourceSummary>(
+          HostResourceSummary.$_createMessage);
+  static HostResourceSummary? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get os => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set os($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOs() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOs() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get arch => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set arch($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasArch() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearArch() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get logicalCpuCores => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set logicalCpuCores($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasLogicalCpuCores() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearLogicalCpuCores() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get totalMemoryBytes => $_getI64(3);
+  @$pb.TagNumber(4)
+  set totalMemoryBytes($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasTotalMemoryBytes() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearTotalMemoryBytes() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.double get verdorTotalCpuPercent => $_getN(4);
+  @$pb.TagNumber(5)
+  set verdorTotalCpuPercent($core.double value) => $_setDouble(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasVerdorTotalCpuPercent() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearVerdorTotalCpuPercent() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get verdorTotalRssBytes => $_getI64(5);
+  @$pb.TagNumber(6)
+  set verdorTotalRssBytes($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasVerdorTotalRssBytes() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearVerdorTotalRssBytes() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.bool get cpuSampleReady => $_getBF(6);
+  @$pb.TagNumber(7)
+  set cpuSampleReady($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasCpuSampleReady() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearCpuSampleReady() => $_clearField(7);
+}
+
+class GoroutineCategoryCount extends $pb.GeneratedMessage {
+  factory GoroutineCategoryCount({
+    GoroutineCategory? category,
+    $core.int? count,
+  }) {
+    final result = GoroutineCategoryCount._();
+    if (category != null) result.category = category;
+    if (count != null) result.count = count;
+    return result;
+  }
+
+  GoroutineCategoryCount._();
+
+  factory GoroutineCategoryCount.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GoroutineCategoryCount()..mergeFromBuffer(data, registry);
+  factory GoroutineCategoryCount.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GoroutineCategoryCount()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GoroutineCategoryCount',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GoroutineCategoryCount.$_createMessage)
+    ..aE<GoroutineCategory>(1, _omitFieldNames ? '' : 'category',
+        enumValues: GoroutineCategory.values)
+    ..aI(2, _omitFieldNames ? '' : 'count', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GoroutineCategoryCount clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GoroutineCategoryCount copyWith(
+          void Function(GoroutineCategoryCount) updates) =>
+      super.copyWith((message) => updates(message as GoroutineCategoryCount))
+          as GoroutineCategoryCount;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GoroutineCategoryCount() / GoroutineCategoryCount.new instead')
+  static GoroutineCategoryCount create() => GoroutineCategoryCount._();
+  static $pb.GeneratedMessage $_createMessage() => GoroutineCategoryCount._();
+  @$core.override
+  GoroutineCategoryCount createEmptyInstance() => GoroutineCategoryCount._();
+  @$core.pragma('dart2js:noInline')
+  static GoroutineCategoryCount getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GoroutineCategoryCount>(
+          GoroutineCategoryCount.$_createMessage);
+  static GoroutineCategoryCount? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  GoroutineCategory get category => $_getN(0);
+  @$pb.TagNumber(1)
+  set category(GoroutineCategory value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasCategory() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearCategory() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get count => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set count($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCount() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCount() => $_clearField(2);
+}
+
+class DaemonRuntimeMetrics extends $pb.GeneratedMessage {
+  factory DaemonRuntimeMetrics({
+    $core.int? pid,
+    $core.String? daemonVersion,
+    $core.String? daemonEpoch,
+    $fixnum.Int64? startedUnixMs,
+    $fixnum.Int64? uptimeSec,
+    $core.int? goroutinesTotal,
+    $core.Iterable<GoroutineCategoryCount>? goroutineBreakdown,
+    $core.int? goMaxProcs,
+    $fixnum.Int64? heapAllocBytes,
+    $fixnum.Int64? heapInuseBytes,
+    $fixnum.Int64? heapSysBytes,
+    $fixnum.Int64? stackInuseBytes,
+    $core.int? numGc,
+    $fixnum.Int64? lastGcPauseNs,
+    $fixnum.Int64? rssBytes,
+    $core.double? cpuPercent,
+    $core.int? openFds,
+    $core.int? activeSessionActors,
+    $core.int? dormantSessionCount,
+    $core.int? activeTurnCount,
+    $core.int? runningBackgroundTasks,
+    $core.int? watchStreamCount,
+  }) {
+    final result = DaemonRuntimeMetrics._();
+    if (pid != null) result.pid = pid;
+    if (daemonVersion != null) result.daemonVersion = daemonVersion;
+    if (daemonEpoch != null) result.daemonEpoch = daemonEpoch;
+    if (startedUnixMs != null) result.startedUnixMs = startedUnixMs;
+    if (uptimeSec != null) result.uptimeSec = uptimeSec;
+    if (goroutinesTotal != null) result.goroutinesTotal = goroutinesTotal;
+    if (goroutineBreakdown != null)
+      result.goroutineBreakdown.addAll(goroutineBreakdown);
+    if (goMaxProcs != null) result.goMaxProcs = goMaxProcs;
+    if (heapAllocBytes != null) result.heapAllocBytes = heapAllocBytes;
+    if (heapInuseBytes != null) result.heapInuseBytes = heapInuseBytes;
+    if (heapSysBytes != null) result.heapSysBytes = heapSysBytes;
+    if (stackInuseBytes != null) result.stackInuseBytes = stackInuseBytes;
+    if (numGc != null) result.numGc = numGc;
+    if (lastGcPauseNs != null) result.lastGcPauseNs = lastGcPauseNs;
+    if (rssBytes != null) result.rssBytes = rssBytes;
+    if (cpuPercent != null) result.cpuPercent = cpuPercent;
+    if (openFds != null) result.openFds = openFds;
+    if (activeSessionActors != null)
+      result.activeSessionActors = activeSessionActors;
+    if (dormantSessionCount != null)
+      result.dormantSessionCount = dormantSessionCount;
+    if (activeTurnCount != null) result.activeTurnCount = activeTurnCount;
+    if (runningBackgroundTasks != null)
+      result.runningBackgroundTasks = runningBackgroundTasks;
+    if (watchStreamCount != null) result.watchStreamCount = watchStreamCount;
+    return result;
+  }
+
+  DaemonRuntimeMetrics._();
+
+  factory DaemonRuntimeMetrics.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DaemonRuntimeMetrics()..mergeFromBuffer(data, registry);
+  factory DaemonRuntimeMetrics.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      DaemonRuntimeMetrics()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'DaemonRuntimeMetrics',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: DaemonRuntimeMetrics.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'pid')
+    ..aOS(2, _omitFieldNames ? '' : 'daemonVersion')
+    ..aOS(3, _omitFieldNames ? '' : 'daemonEpoch')
+    ..aInt64(4, _omitFieldNames ? '' : 'startedUnixMs')
+    ..a<$fixnum.Int64>(
+        5, _omitFieldNames ? '' : 'uptimeSec', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aI(6, _omitFieldNames ? '' : 'goroutinesTotal',
+        fieldType: $pb.PbFieldType.OU3)
+    ..pPM<GoroutineCategoryCount>(
+        7, _omitFieldNames ? '' : 'goroutineBreakdown',
+        subBuilder: GoroutineCategoryCount.$_createMessage)
+    ..aI(8, _omitFieldNames ? '' : 'goMaxProcs', fieldType: $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(
+        9, _omitFieldNames ? '' : 'heapAllocBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        10, _omitFieldNames ? '' : 'heapInuseBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        11, _omitFieldNames ? '' : 'heapSysBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        12, _omitFieldNames ? '' : 'stackInuseBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aI(13, _omitFieldNames ? '' : 'numGc', fieldType: $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(
+        14, _omitFieldNames ? '' : 'lastGcPauseNs', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..a<$fixnum.Int64>(
+        15, _omitFieldNames ? '' : 'rssBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aD(16, _omitFieldNames ? '' : 'cpuPercent')
+    ..aI(17, _omitFieldNames ? '' : 'openFds')
+    ..aI(18, _omitFieldNames ? '' : 'activeSessionActors',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(19, _omitFieldNames ? '' : 'dormantSessionCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(20, _omitFieldNames ? '' : 'activeTurnCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(21, _omitFieldNames ? '' : 'runningBackgroundTasks',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(22, _omitFieldNames ? '' : 'watchStreamCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DaemonRuntimeMetrics clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  DaemonRuntimeMetrics copyWith(void Function(DaemonRuntimeMetrics) updates) =>
+      super.copyWith((message) => updates(message as DaemonRuntimeMetrics))
+          as DaemonRuntimeMetrics;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use DaemonRuntimeMetrics() / DaemonRuntimeMetrics.new instead')
+  static DaemonRuntimeMetrics create() => DaemonRuntimeMetrics._();
+  static $pb.GeneratedMessage $_createMessage() => DaemonRuntimeMetrics._();
+  @$core.override
+  DaemonRuntimeMetrics createEmptyInstance() => DaemonRuntimeMetrics._();
+  @$core.pragma('dart2js:noInline')
+  static DaemonRuntimeMetrics getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<DaemonRuntimeMetrics>(
+          DaemonRuntimeMetrics.$_createMessage);
+  static DaemonRuntimeMetrics? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get pid => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set pid($core.int value) => $_setSignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPid() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPid() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get daemonVersion => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set daemonVersion($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasDaemonVersion() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearDaemonVersion() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get daemonEpoch => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set daemonEpoch($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasDaemonEpoch() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearDaemonEpoch() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get startedUnixMs => $_getI64(3);
+  @$pb.TagNumber(4)
+  set startedUnixMs($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasStartedUnixMs() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearStartedUnixMs() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $fixnum.Int64 get uptimeSec => $_getI64(4);
+  @$pb.TagNumber(5)
+  set uptimeSec($fixnum.Int64 value) => $_setInt64(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasUptimeSec() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearUptimeSec() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get goroutinesTotal => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set goroutinesTotal($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasGoroutinesTotal() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearGoroutinesTotal() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $pb.PbList<GoroutineCategoryCount> get goroutineBreakdown => $_getList(6);
+
+  @$pb.TagNumber(8)
+  $core.int get goMaxProcs => $_getIZ(7);
+  @$pb.TagNumber(8)
+  set goMaxProcs($core.int value) => $_setUnsignedInt32(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasGoMaxProcs() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearGoMaxProcs() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $fixnum.Int64 get heapAllocBytes => $_getI64(8);
+  @$pb.TagNumber(9)
+  set heapAllocBytes($fixnum.Int64 value) => $_setInt64(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasHeapAllocBytes() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearHeapAllocBytes() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $fixnum.Int64 get heapInuseBytes => $_getI64(9);
+  @$pb.TagNumber(10)
+  set heapInuseBytes($fixnum.Int64 value) => $_setInt64(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasHeapInuseBytes() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearHeapInuseBytes() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $fixnum.Int64 get heapSysBytes => $_getI64(10);
+  @$pb.TagNumber(11)
+  set heapSysBytes($fixnum.Int64 value) => $_setInt64(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasHeapSysBytes() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearHeapSysBytes() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $fixnum.Int64 get stackInuseBytes => $_getI64(11);
+  @$pb.TagNumber(12)
+  set stackInuseBytes($fixnum.Int64 value) => $_setInt64(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasStackInuseBytes() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearStackInuseBytes() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.int get numGc => $_getIZ(12);
+  @$pb.TagNumber(13)
+  set numGc($core.int value) => $_setUnsignedInt32(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasNumGc() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearNumGc() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $fixnum.Int64 get lastGcPauseNs => $_getI64(13);
+  @$pb.TagNumber(14)
+  set lastGcPauseNs($fixnum.Int64 value) => $_setInt64(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasLastGcPauseNs() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearLastGcPauseNs() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $fixnum.Int64 get rssBytes => $_getI64(14);
+  @$pb.TagNumber(15)
+  set rssBytes($fixnum.Int64 value) => $_setInt64(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasRssBytes() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearRssBytes() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  $core.double get cpuPercent => $_getN(15);
+  @$pb.TagNumber(16)
+  set cpuPercent($core.double value) => $_setDouble(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasCpuPercent() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearCpuPercent() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $core.int get openFds => $_getIZ(16);
+  @$pb.TagNumber(17)
+  set openFds($core.int value) => $_setSignedInt32(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasOpenFds() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearOpenFds() => $_clearField(17);
+
+  /// 内存活跃 SessionActor 总数（含派生子会话）。
+  @$pb.TagNumber(18)
+  $core.int get activeSessionActors => $_getIZ(17);
+  @$pb.TagNumber(18)
+  set activeSessionActors($core.int value) => $_setUnsignedInt32(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasActiveSessionActors() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearActiveSessionActors() => $_clearField(18);
+
+  /// 未归档顶层休眠对话数（钳位 >= 0 防无符号下溢）。
+  @$pb.TagNumber(19)
+  $core.int get dormantSessionCount => $_getIZ(18);
+  @$pb.TagNumber(19)
+  set dormantSessionCount($core.int value) => $_setUnsignedInt32(18, value);
+  @$pb.TagNumber(19)
+  $core.bool hasDormantSessionCount() => $_has(18);
+  @$pb.TagNumber(19)
+  void clearDormantSessionCount() => $_clearField(19);
+
+  @$pb.TagNumber(20)
+  $core.int get activeTurnCount => $_getIZ(19);
+  @$pb.TagNumber(20)
+  set activeTurnCount($core.int value) => $_setUnsignedInt32(19, value);
+  @$pb.TagNumber(20)
+  $core.bool hasActiveTurnCount() => $_has(19);
+  @$pb.TagNumber(20)
+  void clearActiveTurnCount() => $_clearField(20);
+
+  @$pb.TagNumber(21)
+  $core.int get runningBackgroundTasks => $_getIZ(20);
+  @$pb.TagNumber(21)
+  set runningBackgroundTasks($core.int value) => $_setUnsignedInt32(20, value);
+  @$pb.TagNumber(21)
+  $core.bool hasRunningBackgroundTasks() => $_has(20);
+  @$pb.TagNumber(21)
+  void clearRunningBackgroundTasks() => $_clearField(21);
+
+  @$pb.TagNumber(22)
+  $core.int get watchStreamCount => $_getIZ(21);
+  @$pb.TagNumber(22)
+  set watchStreamCount($core.int value) => $_setUnsignedInt32(21, value);
+  @$pb.TagNumber(22)
+  $core.bool hasWatchStreamCount() => $_has(21);
+  @$pb.TagNumber(22)
+  void clearWatchStreamCount() => $_clearField(22);
+}
+
+class HarnessSessionBinding extends $pb.GeneratedMessage {
+  factory HarnessSessionBinding({
+    $core.String? sessionId,
+    $core.String? title,
+    $core.String? projectLabel,
+    $core.String? modelId,
+    $core.String? turnState,
+    $core.bool? isSubSession,
+    $core.String? parentSessionId,
+    $fixnum.Int64? lastActiveUnixMs,
+    $core.bool? isEphemeralPlatformTask,
+  }) {
+    final result = HarnessSessionBinding._();
+    if (sessionId != null) result.sessionId = sessionId;
+    if (title != null) result.title = title;
+    if (projectLabel != null) result.projectLabel = projectLabel;
+    if (modelId != null) result.modelId = modelId;
+    if (turnState != null) result.turnState = turnState;
+    if (isSubSession != null) result.isSubSession = isSubSession;
+    if (parentSessionId != null) result.parentSessionId = parentSessionId;
+    if (lastActiveUnixMs != null) result.lastActiveUnixMs = lastActiveUnixMs;
+    if (isEphemeralPlatformTask != null)
+      result.isEphemeralPlatformTask = isEphemeralPlatformTask;
+    return result;
+  }
+
+  HarnessSessionBinding._();
+
+  factory HarnessSessionBinding.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      HarnessSessionBinding()..mergeFromBuffer(data, registry);
+  factory HarnessSessionBinding.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      HarnessSessionBinding()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'HarnessSessionBinding',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: HarnessSessionBinding.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(2, _omitFieldNames ? '' : 'title')
+    ..aOS(3, _omitFieldNames ? '' : 'projectLabel')
+    ..aOS(4, _omitFieldNames ? '' : 'modelId')
+    ..aOS(5, _omitFieldNames ? '' : 'turnState')
+    ..aOB(6, _omitFieldNames ? '' : 'isSubSession')
+    ..aOS(7, _omitFieldNames ? '' : 'parentSessionId')
+    ..aInt64(8, _omitFieldNames ? '' : 'lastActiveUnixMs')
+    ..aOB(9, _omitFieldNames ? '' : 'isEphemeralPlatformTask')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HarnessSessionBinding clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HarnessSessionBinding copyWith(
+          void Function(HarnessSessionBinding) updates) =>
+      super.copyWith((message) => updates(message as HarnessSessionBinding))
+          as HarnessSessionBinding;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use HarnessSessionBinding() / HarnessSessionBinding.new instead')
+  static HarnessSessionBinding create() => HarnessSessionBinding._();
+  static $pb.GeneratedMessage $_createMessage() => HarnessSessionBinding._();
+  @$core.override
+  HarnessSessionBinding createEmptyInstance() => HarnessSessionBinding._();
+  @$core.pragma('dart2js:noInline')
+  static HarnessSessionBinding getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<HarnessSessionBinding>(
+          HarnessSessionBinding.$_createMessage);
+  static HarnessSessionBinding? _defaultInstance;
+
+  /// 平台无存储槽临时任务时为空字符串。
+  @$pb.TagNumber(1)
+  $core.String get sessionId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sessionId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSessionId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSessionId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get title => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set title($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTitle() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTitle() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get projectLabel => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set projectLabel($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasProjectLabel() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearProjectLabel() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get modelId => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set modelId($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasModelId() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearModelId() => $_clearField(4);
+
+  /// "running" | "waiting_approval" | "idle" | "error"
+  @$pb.TagNumber(5)
+  $core.String get turnState => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set turnState($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasTurnState() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearTurnState() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get isSubSession => $_getBF(5);
+  @$pb.TagNumber(6)
+  set isSubSession($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasIsSubSession() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearIsSubSession() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get parentSessionId => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set parentSessionId($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasParentSessionId() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearParentSessionId() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $fixnum.Int64 get lastActiveUnixMs => $_getI64(7);
+  @$pb.TagNumber(8)
+  set lastActiveUnixMs($fixnum.Int64 value) => $_setInt64(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasLastActiveUnixMs() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearLastActiveUnixMs() => $_clearField(8);
+
+  /// true 时为 design/0092 平台高阶能力无持久对话任务，前端隐藏主窗跳转按钮。
+  @$pb.TagNumber(9)
+  $core.bool get isEphemeralPlatformTask => $_getBF(8);
+  @$pb.TagNumber(9)
+  set isEphemeralPlatformTask($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasIsEphemeralPlatformTask() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearIsEphemeralPlatformTask() => $_clearField(9);
+}
+
+class HarnessRuntimeInstance extends $pb.GeneratedMessage {
+  factory HarnessRuntimeInstance({
+    $core.String? instanceId,
+    $1.HarnessKind? harnessKind,
+    $core.String? providerId,
+    $core.String? displayName,
+    $core.String? accountLabel,
+    HarnessTopologyKind? topology,
+    HarnessRuntimeLifecycle? lifecycle,
+    $core.int? pid,
+    $core.int? pgid,
+    $core.int? descendantProcessCount,
+    $core.double? cpuPercent,
+    $fixnum.Int64? rssBytes,
+    $core.int? openFds,
+    $core.int? softMaxFds,
+    $core.String? bucketScopeLabel,
+    $fixnum.Int64? startedUnixMs,
+    $fixnum.Int64? idleSinceUnixMs,
+    $core.int? cumulativeSessions,
+    $core.Iterable<HarnessSessionBinding>? sessions,
+    $core.bool? isEphemeralPlatformPool,
+  }) {
+    final result = HarnessRuntimeInstance._();
+    if (instanceId != null) result.instanceId = instanceId;
+    if (harnessKind != null) result.harnessKind = harnessKind;
+    if (providerId != null) result.providerId = providerId;
+    if (displayName != null) result.displayName = displayName;
+    if (accountLabel != null) result.accountLabel = accountLabel;
+    if (topology != null) result.topology = topology;
+    if (lifecycle != null) result.lifecycle = lifecycle;
+    if (pid != null) result.pid = pid;
+    if (pgid != null) result.pgid = pgid;
+    if (descendantProcessCount != null)
+      result.descendantProcessCount = descendantProcessCount;
+    if (cpuPercent != null) result.cpuPercent = cpuPercent;
+    if (rssBytes != null) result.rssBytes = rssBytes;
+    if (openFds != null) result.openFds = openFds;
+    if (softMaxFds != null) result.softMaxFds = softMaxFds;
+    if (bucketScopeLabel != null) result.bucketScopeLabel = bucketScopeLabel;
+    if (startedUnixMs != null) result.startedUnixMs = startedUnixMs;
+    if (idleSinceUnixMs != null) result.idleSinceUnixMs = idleSinceUnixMs;
+    if (cumulativeSessions != null)
+      result.cumulativeSessions = cumulativeSessions;
+    if (sessions != null) result.sessions.addAll(sessions);
+    if (isEphemeralPlatformPool != null)
+      result.isEphemeralPlatformPool = isEphemeralPlatformPool;
+    return result;
+  }
+
+  HarnessRuntimeInstance._();
+
+  factory HarnessRuntimeInstance.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      HarnessRuntimeInstance()..mergeFromBuffer(data, registry);
+  factory HarnessRuntimeInstance.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      HarnessRuntimeInstance()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'HarnessRuntimeInstance',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: HarnessRuntimeInstance.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'instanceId')
+    ..aE<$1.HarnessKind>(2, _omitFieldNames ? '' : 'harnessKind',
+        enumValues: $1.HarnessKind.values)
+    ..aOS(3, _omitFieldNames ? '' : 'providerId')
+    ..aOS(4, _omitFieldNames ? '' : 'displayName')
+    ..aOS(5, _omitFieldNames ? '' : 'accountLabel')
+    ..aE<HarnessTopologyKind>(6, _omitFieldNames ? '' : 'topology',
+        enumValues: HarnessTopologyKind.values)
+    ..aE<HarnessRuntimeLifecycle>(7, _omitFieldNames ? '' : 'lifecycle',
+        enumValues: HarnessRuntimeLifecycle.values)
+    ..aI(8, _omitFieldNames ? '' : 'pid')
+    ..aI(9, _omitFieldNames ? '' : 'pgid')
+    ..aI(10, _omitFieldNames ? '' : 'descendantProcessCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aD(11, _omitFieldNames ? '' : 'cpuPercent')
+    ..a<$fixnum.Int64>(
+        12, _omitFieldNames ? '' : 'rssBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aI(13, _omitFieldNames ? '' : 'openFds')
+    ..aI(14, _omitFieldNames ? '' : 'softMaxFds')
+    ..aOS(15, _omitFieldNames ? '' : 'bucketScopeLabel')
+    ..aInt64(16, _omitFieldNames ? '' : 'startedUnixMs')
+    ..aInt64(17, _omitFieldNames ? '' : 'idleSinceUnixMs')
+    ..aI(18, _omitFieldNames ? '' : 'cumulativeSessions',
+        fieldType: $pb.PbFieldType.OU3)
+    ..pPM<HarnessSessionBinding>(19, _omitFieldNames ? '' : 'sessions',
+        subBuilder: HarnessSessionBinding.$_createMessage)
+    ..aOB(20, _omitFieldNames ? '' : 'isEphemeralPlatformPool')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HarnessRuntimeInstance clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  HarnessRuntimeInstance copyWith(
+          void Function(HarnessRuntimeInstance) updates) =>
+      super.copyWith((message) => updates(message as HarnessRuntimeInstance))
+          as HarnessRuntimeInstance;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use HarnessRuntimeInstance() / HarnessRuntimeInstance.new instead')
+  static HarnessRuntimeInstance create() => HarnessRuntimeInstance._();
+  static $pb.GeneratedMessage $_createMessage() => HarnessRuntimeInstance._();
+  @$core.override
+  HarnessRuntimeInstance createEmptyInstance() => HarnessRuntimeInstance._();
+  @$core.pragma('dart2js:noInline')
+  static HarnessRuntimeInstance getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<HarnessRuntimeInstance>(
+          HarnessRuntimeInstance.$_createMessage);
+  static HarnessRuntimeInstance? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get instanceId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set instanceId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasInstanceId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearInstanceId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $1.HarnessKind get harnessKind => $_getN(1);
+  @$pb.TagNumber(2)
+  set harnessKind($1.HarnessKind value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasHarnessKind() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearHarnessKind() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get providerId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set providerId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasProviderId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearProviderId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get displayName => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set displayName($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasDisplayName() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearDisplayName() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get accountLabel => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set accountLabel($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasAccountLabel() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearAccountLabel() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  HarnessTopologyKind get topology => $_getN(5);
+  @$pb.TagNumber(6)
+  set topology(HarnessTopologyKind value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasTopology() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearTopology() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  HarnessRuntimeLifecycle get lifecycle => $_getN(6);
+  @$pb.TagNumber(7)
+  set lifecycle(HarnessRuntimeLifecycle value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasLifecycle() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearLifecycle() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.int get pid => $_getIZ(7);
+  @$pb.TagNumber(8)
+  set pid($core.int value) => $_setSignedInt32(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasPid() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearPid() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.int get pgid => $_getIZ(8);
+  @$pb.TagNumber(9)
+  set pgid($core.int value) => $_setSignedInt32(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasPgid() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearPgid() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.int get descendantProcessCount => $_getIZ(9);
+  @$pb.TagNumber(10)
+  set descendantProcessCount($core.int value) => $_setUnsignedInt32(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasDescendantProcessCount() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearDescendantProcessCount() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.double get cpuPercent => $_getN(10);
+  @$pb.TagNumber(11)
+  set cpuPercent($core.double value) => $_setDouble(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasCpuPercent() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearCpuPercent() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $fixnum.Int64 get rssBytes => $_getI64(11);
+  @$pb.TagNumber(12)
+  set rssBytes($fixnum.Int64 value) => $_setInt64(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasRssBytes() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearRssBytes() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.int get openFds => $_getIZ(12);
+  @$pb.TagNumber(13)
+  set openFds($core.int value) => $_setSignedInt32(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasOpenFds() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearOpenFds() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.int get softMaxFds => $_getIZ(13);
+  @$pb.TagNumber(14)
+  set softMaxFds($core.int value) => $_setSignedInt32(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasSoftMaxFds() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearSoftMaxFds() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.String get bucketScopeLabel => $_getSZ(14);
+  @$pb.TagNumber(15)
+  set bucketScopeLabel($core.String value) => $_setString(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasBucketScopeLabel() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearBucketScopeLabel() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  $fixnum.Int64 get startedUnixMs => $_getI64(15);
+  @$pb.TagNumber(16)
+  set startedUnixMs($fixnum.Int64 value) => $_setInt64(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasStartedUnixMs() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearStartedUnixMs() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $fixnum.Int64 get idleSinceUnixMs => $_getI64(16);
+  @$pb.TagNumber(17)
+  set idleSinceUnixMs($fixnum.Int64 value) => $_setInt64(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasIdleSinceUnixMs() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearIdleSinceUnixMs() => $_clearField(17);
+
+  @$pb.TagNumber(18)
+  $core.int get cumulativeSessions => $_getIZ(17);
+  @$pb.TagNumber(18)
+  set cumulativeSessions($core.int value) => $_setUnsignedInt32(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasCumulativeSessions() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearCumulativeSessions() => $_clearField(18);
+
+  @$pb.TagNumber(19)
+  $pb.PbList<HarnessSessionBinding> get sessions => $_getList(18);
+
+  /// true 时标识 design/0092 Purpose="ephemeral" 平台辅助专桶。
+  @$pb.TagNumber(20)
+  $core.bool get isEphemeralPlatformPool => $_getBF(19);
+  @$pb.TagNumber(20)
+  set isEphemeralPlatformPool($core.bool value) => $_setBool(19, value);
+  @$pb.TagNumber(20)
+  $core.bool hasIsEphemeralPlatformPool() => $_has(19);
+  @$pb.TagNumber(20)
+  void clearIsEphemeralPlatformPool() => $_clearField(20);
+}
+
+class ManagedProcessMetrics extends $pb.GeneratedMessage {
+  factory ManagedProcessMetrics({
+    $core.int? pid,
+    $core.int? pgid,
+    $core.int? ppid,
+    ManagedProcessCategory? category,
+    $core.String? label,
+    $core.String? providerId,
+    $core.String? relatedInstanceId,
+    $core.Iterable<$core.String>? sessionIds,
+    $core.double? cpuPercent,
+    $fixnum.Int64? rssBytes,
+    $core.int? openFds,
+    $core.int? threadCount,
+    $core.int? descendantProcessCount,
+    $fixnum.Int64? startedUnixMs,
+    $core.String? stateLabel,
+  }) {
+    final result = ManagedProcessMetrics._();
+    if (pid != null) result.pid = pid;
+    if (pgid != null) result.pgid = pgid;
+    if (ppid != null) result.ppid = ppid;
+    if (category != null) result.category = category;
+    if (label != null) result.label = label;
+    if (providerId != null) result.providerId = providerId;
+    if (relatedInstanceId != null) result.relatedInstanceId = relatedInstanceId;
+    if (sessionIds != null) result.sessionIds.addAll(sessionIds);
+    if (cpuPercent != null) result.cpuPercent = cpuPercent;
+    if (rssBytes != null) result.rssBytes = rssBytes;
+    if (openFds != null) result.openFds = openFds;
+    if (threadCount != null) result.threadCount = threadCount;
+    if (descendantProcessCount != null)
+      result.descendantProcessCount = descendantProcessCount;
+    if (startedUnixMs != null) result.startedUnixMs = startedUnixMs;
+    if (stateLabel != null) result.stateLabel = stateLabel;
+    return result;
+  }
+
+  ManagedProcessMetrics._();
+
+  factory ManagedProcessMetrics.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ManagedProcessMetrics()..mergeFromBuffer(data, registry);
+  factory ManagedProcessMetrics.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ManagedProcessMetrics()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ManagedProcessMetrics',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ManagedProcessMetrics.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'pid')
+    ..aI(2, _omitFieldNames ? '' : 'pgid')
+    ..aI(3, _omitFieldNames ? '' : 'ppid')
+    ..aE<ManagedProcessCategory>(4, _omitFieldNames ? '' : 'category',
+        enumValues: ManagedProcessCategory.values)
+    ..aOS(5, _omitFieldNames ? '' : 'label')
+    ..aOS(6, _omitFieldNames ? '' : 'providerId')
+    ..aOS(7, _omitFieldNames ? '' : 'relatedInstanceId')
+    ..pPS(8, _omitFieldNames ? '' : 'sessionIds')
+    ..aD(9, _omitFieldNames ? '' : 'cpuPercent')
+    ..a<$fixnum.Int64>(
+        10, _omitFieldNames ? '' : 'rssBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aI(11, _omitFieldNames ? '' : 'openFds')
+    ..aI(12, _omitFieldNames ? '' : 'threadCount')
+    ..aI(13, _omitFieldNames ? '' : 'descendantProcessCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aInt64(14, _omitFieldNames ? '' : 'startedUnixMs')
+    ..aOS(15, _omitFieldNames ? '' : 'stateLabel')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ManagedProcessMetrics clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ManagedProcessMetrics copyWith(
+          void Function(ManagedProcessMetrics) updates) =>
+      super.copyWith((message) => updates(message as ManagedProcessMetrics))
+          as ManagedProcessMetrics;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ManagedProcessMetrics() / ManagedProcessMetrics.new instead')
+  static ManagedProcessMetrics create() => ManagedProcessMetrics._();
+  static $pb.GeneratedMessage $_createMessage() => ManagedProcessMetrics._();
+  @$core.override
+  ManagedProcessMetrics createEmptyInstance() => ManagedProcessMetrics._();
+  @$core.pragma('dart2js:noInline')
+  static ManagedProcessMetrics getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ManagedProcessMetrics>(
+          ManagedProcessMetrics.$_createMessage);
+  static ManagedProcessMetrics? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get pid => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set pid($core.int value) => $_setSignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPid() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPid() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get pgid => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set pgid($core.int value) => $_setSignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasPgid() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPgid() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get ppid => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set ppid($core.int value) => $_setSignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasPpid() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearPpid() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  ManagedProcessCategory get category => $_getN(3);
+  @$pb.TagNumber(4)
+  set category(ManagedProcessCategory value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasCategory() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearCategory() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get label => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set label($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasLabel() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearLabel() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get providerId => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set providerId($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasProviderId() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearProviderId() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.String get relatedInstanceId => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set relatedInstanceId($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasRelatedInstanceId() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearRelatedInstanceId() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $pb.PbList<$core.String> get sessionIds => $_getList(7);
+
+  @$pb.TagNumber(9)
+  $core.double get cpuPercent => $_getN(8);
+  @$pb.TagNumber(9)
+  set cpuPercent($core.double value) => $_setDouble(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasCpuPercent() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearCpuPercent() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $fixnum.Int64 get rssBytes => $_getI64(9);
+  @$pb.TagNumber(10)
+  set rssBytes($fixnum.Int64 value) => $_setInt64(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasRssBytes() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearRssBytes() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.int get openFds => $_getIZ(10);
+  @$pb.TagNumber(11)
+  set openFds($core.int value) => $_setSignedInt32(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasOpenFds() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearOpenFds() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.int get threadCount => $_getIZ(11);
+  @$pb.TagNumber(12)
+  set threadCount($core.int value) => $_setSignedInt32(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasThreadCount() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearThreadCount() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.int get descendantProcessCount => $_getIZ(12);
+  @$pb.TagNumber(13)
+  set descendantProcessCount($core.int value) => $_setUnsignedInt32(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasDescendantProcessCount() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearDescendantProcessCount() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $fixnum.Int64 get startedUnixMs => $_getI64(13);
+  @$pb.TagNumber(14)
+  set startedUnixMs($fixnum.Int64 value) => $_setInt64(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasStartedUnixMs() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearStartedUnixMs() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.String get stateLabel => $_getSZ(14);
+  @$pb.TagNumber(15)
+  set stateLabel($core.String value) => $_setString(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasStateLabel() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearStateLabel() => $_clearField(15);
+}
+
+class RuntimeMonitorSnapshot extends $pb.GeneratedMessage {
+  factory RuntimeMonitorSnapshot({
+    $fixnum.Int64? sampledUnixMs,
+    $core.int? intervalMs,
+    HostResourceSummary? host,
+    DaemonRuntimeMetrics? daemon,
+    $core.Iterable<HarnessRuntimeInstance>? harnesses,
+    $core.Iterable<ManagedProcessMetrics>? processes,
+    $core.int? pooledSavedProcessCount,
+    $core.bool? truncated,
+  }) {
+    final result = RuntimeMonitorSnapshot._();
+    if (sampledUnixMs != null) result.sampledUnixMs = sampledUnixMs;
+    if (intervalMs != null) result.intervalMs = intervalMs;
+    if (host != null) result.host = host;
+    if (daemon != null) result.daemon = daemon;
+    if (harnesses != null) result.harnesses.addAll(harnesses);
+    if (processes != null) result.processes.addAll(processes);
+    if (pooledSavedProcessCount != null)
+      result.pooledSavedProcessCount = pooledSavedProcessCount;
+    if (truncated != null) result.truncated = truncated;
+    return result;
+  }
+
+  RuntimeMonitorSnapshot._();
+
+  factory RuntimeMonitorSnapshot.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RuntimeMonitorSnapshot()..mergeFromBuffer(data, registry);
+  factory RuntimeMonitorSnapshot.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RuntimeMonitorSnapshot()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RuntimeMonitorSnapshot',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RuntimeMonitorSnapshot.$_createMessage)
+    ..aInt64(1, _omitFieldNames ? '' : 'sampledUnixMs')
+    ..aI(2, _omitFieldNames ? '' : 'intervalMs', fieldType: $pb.PbFieldType.OU3)
+    ..aOM<HostResourceSummary>(3, _omitFieldNames ? '' : 'host',
+        subBuilder: HostResourceSummary.$_createMessage)
+    ..aOM<DaemonRuntimeMetrics>(4, _omitFieldNames ? '' : 'daemon',
+        subBuilder: DaemonRuntimeMetrics.$_createMessage)
+    ..pPM<HarnessRuntimeInstance>(5, _omitFieldNames ? '' : 'harnesses',
+        subBuilder: HarnessRuntimeInstance.$_createMessage)
+    ..pPM<ManagedProcessMetrics>(6, _omitFieldNames ? '' : 'processes',
+        subBuilder: ManagedProcessMetrics.$_createMessage)
+    ..aI(7, _omitFieldNames ? '' : 'pooledSavedProcessCount',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aOB(8, _omitFieldNames ? '' : 'truncated')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RuntimeMonitorSnapshot clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RuntimeMonitorSnapshot copyWith(
+          void Function(RuntimeMonitorSnapshot) updates) =>
+      super.copyWith((message) => updates(message as RuntimeMonitorSnapshot))
+          as RuntimeMonitorSnapshot;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RuntimeMonitorSnapshot() / RuntimeMonitorSnapshot.new instead')
+  static RuntimeMonitorSnapshot create() => RuntimeMonitorSnapshot._();
+  static $pb.GeneratedMessage $_createMessage() => RuntimeMonitorSnapshot._();
+  @$core.override
+  RuntimeMonitorSnapshot createEmptyInstance() => RuntimeMonitorSnapshot._();
+  @$core.pragma('dart2js:noInline')
+  static RuntimeMonitorSnapshot getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RuntimeMonitorSnapshot>(
+          RuntimeMonitorSnapshot.$_createMessage);
+  static RuntimeMonitorSnapshot? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $fixnum.Int64 get sampledUnixMs => $_getI64(0);
+  @$pb.TagNumber(1)
+  set sampledUnixMs($fixnum.Int64 value) => $_setInt64(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSampledUnixMs() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSampledUnixMs() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get intervalMs => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set intervalMs($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasIntervalMs() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearIntervalMs() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  HostResourceSummary get host => $_getN(2);
+  @$pb.TagNumber(3)
+  set host(HostResourceSummary value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasHost() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearHost() => $_clearField(3);
+  @$pb.TagNumber(3)
+  HostResourceSummary ensureHost() => $_ensure(2);
+
+  @$pb.TagNumber(4)
+  DaemonRuntimeMetrics get daemon => $_getN(3);
+  @$pb.TagNumber(4)
+  set daemon(DaemonRuntimeMetrics value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasDaemon() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearDaemon() => $_clearField(4);
+  @$pb.TagNumber(4)
+  DaemonRuntimeMetrics ensureDaemon() => $_ensure(3);
+
+  @$pb.TagNumber(5)
+  $pb.PbList<HarnessRuntimeInstance> get harnesses => $_getList(4);
+
+  @$pb.TagNumber(6)
+  $pb.PbList<ManagedProcessMetrics> get processes => $_getList(5);
+
+  @$pb.TagNumber(7)
+  $core.int get pooledSavedProcessCount => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set pooledSavedProcessCount($core.int value) => $_setUnsignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasPooledSavedProcessCount() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearPooledSavedProcessCount() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.bool get truncated => $_getBF(7);
+  @$pb.TagNumber(8)
+  set truncated($core.bool value) => $_setBool(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasTruncated() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearTruncated() => $_clearField(8);
+}
+
 const $core.bool _omitFieldNames =
     $core.bool.fromEnvironment('protobuf.omit_field_names');
 const $core.bool _omitMessageNames =

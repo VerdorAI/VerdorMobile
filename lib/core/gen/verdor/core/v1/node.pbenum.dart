@@ -100,5 +100,147 @@ class DaemonUpdateStage extends $pb.ProtobufEnum {
   const DaemonUpdateStage._(super.value, super.name);
 }
 
+class GoroutineCategory extends $pb.ProtobufEnum {
+  static const GoroutineCategory GOROUTINE_CATEGORY_UNSPECIFIED =
+      GoroutineCategory._(
+          0, _omitEnumNames ? '' : 'GOROUTINE_CATEGORY_UNSPECIFIED');
+  static const GoroutineCategory GOROUTINE_CATEGORY_SESSION_ACTORS =
+      GoroutineCategory._(
+          1, _omitEnumNames ? '' : 'GOROUTINE_CATEGORY_SESSION_ACTORS');
+  static const GoroutineCategory GOROUTINE_CATEGORY_HARNESS_IO =
+      GoroutineCategory._(
+          2, _omitEnumNames ? '' : 'GOROUTINE_CATEGORY_HARNESS_IO');
+  static const GoroutineCategory GOROUTINE_CATEGORY_BACKGROUND_TASKS =
+      GoroutineCategory._(
+          3, _omitEnumNames ? '' : 'GOROUTINE_CATEGORY_BACKGROUND_TASKS');
+  static const GoroutineCategory GOROUTINE_CATEGORY_PLUGIN_AND_MCP =
+      GoroutineCategory._(
+          4, _omitEnumNames ? '' : 'GOROUTINE_CATEGORY_PLUGIN_AND_MCP');
+  static const GoroutineCategory GOROUTINE_CATEGORY_WATCHERS_SCHEDULERS =
+      GoroutineCategory._(
+          5, _omitEnumNames ? '' : 'GOROUTINE_CATEGORY_WATCHERS_SCHEDULERS');
+  static const GoroutineCategory GOROUTINE_CATEGORY_TRANSPORT_RUNTIME =
+      GoroutineCategory._(
+          6, _omitEnumNames ? '' : 'GOROUTINE_CATEGORY_TRANSPORT_RUNTIME');
+
+  static const $core.List<GoroutineCategory> values = <GoroutineCategory>[
+    GOROUTINE_CATEGORY_UNSPECIFIED,
+    GOROUTINE_CATEGORY_SESSION_ACTORS,
+    GOROUTINE_CATEGORY_HARNESS_IO,
+    GOROUTINE_CATEGORY_BACKGROUND_TASKS,
+    GOROUTINE_CATEGORY_PLUGIN_AND_MCP,
+    GOROUTINE_CATEGORY_WATCHERS_SCHEDULERS,
+    GOROUTINE_CATEGORY_TRANSPORT_RUNTIME,
+  ];
+
+  static final $core.List<GoroutineCategory?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 6);
+  static GoroutineCategory? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const GoroutineCategory._(super.value, super.name);
+}
+
+class HarnessTopologyKind extends $pb.ProtobufEnum {
+  static const HarnessTopologyKind HARNESS_TOPOLOGY_KIND_UNSPECIFIED =
+      HarnessTopologyKind._(
+          0, _omitEnumNames ? '' : 'HARNESS_TOPOLOGY_KIND_UNSPECIFIED');
+  static const HarnessTopologyKind HARNESS_TOPOLOGY_KIND_POOLED =
+      HarnessTopologyKind._(
+          1, _omitEnumNames ? '' : 'HARNESS_TOPOLOGY_KIND_POOLED');
+  static const HarnessTopologyKind HARNESS_TOPOLOGY_KIND_DEDICATED =
+      HarnessTopologyKind._(
+          2, _omitEnumNames ? '' : 'HARNESS_TOPOLOGY_KIND_DEDICATED');
+  static const HarnessTopologyKind HARNESS_TOPOLOGY_KIND_IN_PROCESS =
+      HarnessTopologyKind._(
+          3, _omitEnumNames ? '' : 'HARNESS_TOPOLOGY_KIND_IN_PROCESS');
+
+  static const $core.List<HarnessTopologyKind> values = <HarnessTopologyKind>[
+    HARNESS_TOPOLOGY_KIND_UNSPECIFIED,
+    HARNESS_TOPOLOGY_KIND_POOLED,
+    HARNESS_TOPOLOGY_KIND_DEDICATED,
+    HARNESS_TOPOLOGY_KIND_IN_PROCESS,
+  ];
+
+  static final $core.List<HarnessTopologyKind?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 3);
+  static HarnessTopologyKind? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const HarnessTopologyKind._(super.value, super.name);
+}
+
+class HarnessRuntimeLifecycle extends $pb.ProtobufEnum {
+  static const HarnessRuntimeLifecycle HARNESS_RUNTIME_LIFECYCLE_UNSPECIFIED =
+      HarnessRuntimeLifecycle._(
+          0, _omitEnumNames ? '' : 'HARNESS_RUNTIME_LIFECYCLE_UNSPECIFIED');
+  static const HarnessRuntimeLifecycle HARNESS_RUNTIME_LIFECYCLE_ACTIVE =
+      HarnessRuntimeLifecycle._(
+          1, _omitEnumNames ? '' : 'HARNESS_RUNTIME_LIFECYCLE_ACTIVE');
+  static const HarnessRuntimeLifecycle HARNESS_RUNTIME_LIFECYCLE_IDLE =
+      HarnessRuntimeLifecycle._(
+          2, _omitEnumNames ? '' : 'HARNESS_RUNTIME_LIFECYCLE_IDLE');
+  static const HarnessRuntimeLifecycle HARNESS_RUNTIME_LIFECYCLE_DRAINING =
+      HarnessRuntimeLifecycle._(
+          3, _omitEnumNames ? '' : 'HARNESS_RUNTIME_LIFECYCLE_DRAINING');
+
+  static const $core.List<HarnessRuntimeLifecycle> values =
+      <HarnessRuntimeLifecycle>[
+    HARNESS_RUNTIME_LIFECYCLE_UNSPECIFIED,
+    HARNESS_RUNTIME_LIFECYCLE_ACTIVE,
+    HARNESS_RUNTIME_LIFECYCLE_IDLE,
+    HARNESS_RUNTIME_LIFECYCLE_DRAINING,
+  ];
+
+  static final $core.List<HarnessRuntimeLifecycle?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 3);
+  static HarnessRuntimeLifecycle? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const HarnessRuntimeLifecycle._(super.value, super.name);
+}
+
+class ManagedProcessCategory extends $pb.ProtobufEnum {
+  static const ManagedProcessCategory MANAGED_PROCESS_CATEGORY_UNSPECIFIED =
+      ManagedProcessCategory._(
+          0, _omitEnumNames ? '' : 'MANAGED_PROCESS_CATEGORY_UNSPECIFIED');
+  static const ManagedProcessCategory MANAGED_PROCESS_CATEGORY_DAEMON =
+      ManagedProcessCategory._(
+          1, _omitEnumNames ? '' : 'MANAGED_PROCESS_CATEGORY_DAEMON');
+  static const ManagedProcessCategory MANAGED_PROCESS_CATEGORY_HARNESS =
+      ManagedProcessCategory._(
+          2, _omitEnumNames ? '' : 'MANAGED_PROCESS_CATEGORY_HARNESS');
+  static const ManagedProcessCategory MANAGED_PROCESS_CATEGORY_BACKGROUND_PTY =
+      ManagedProcessCategory._(
+          3, _omitEnumNames ? '' : 'MANAGED_PROCESS_CATEGORY_BACKGROUND_PTY');
+  static const ManagedProcessCategory MANAGED_PROCESS_CATEGORY_PLUGIN =
+      ManagedProcessCategory._(
+          4, _omitEnumNames ? '' : 'MANAGED_PROCESS_CATEGORY_PLUGIN');
+  static const ManagedProcessCategory MANAGED_PROCESS_CATEGORY_EXTERNAL_MCP =
+      ManagedProcessCategory._(
+          5, _omitEnumNames ? '' : 'MANAGED_PROCESS_CATEGORY_EXTERNAL_MCP');
+  static const ManagedProcessCategory MANAGED_PROCESS_CATEGORY_OTHER =
+      ManagedProcessCategory._(
+          6, _omitEnumNames ? '' : 'MANAGED_PROCESS_CATEGORY_OTHER');
+
+  static const $core.List<ManagedProcessCategory> values =
+      <ManagedProcessCategory>[
+    MANAGED_PROCESS_CATEGORY_UNSPECIFIED,
+    MANAGED_PROCESS_CATEGORY_DAEMON,
+    MANAGED_PROCESS_CATEGORY_HARNESS,
+    MANAGED_PROCESS_CATEGORY_BACKGROUND_PTY,
+    MANAGED_PROCESS_CATEGORY_PLUGIN,
+    MANAGED_PROCESS_CATEGORY_EXTERNAL_MCP,
+    MANAGED_PROCESS_CATEGORY_OTHER,
+  ];
+
+  static final $core.List<ManagedProcessCategory?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 6);
+  static ManagedProcessCategory? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const ManagedProcessCategory._(super.value, super.name);
+}
+
 const $core.bool _omitEnumNames =
     $core.bool.fromEnvironment('protobuf.omit_enum_names');
