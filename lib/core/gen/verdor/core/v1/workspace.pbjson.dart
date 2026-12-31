@@ -658,6 +658,67 @@ final $typed_data.Uint8List getFileDiffResponseDescriptor = $convert.base64Decod
     'dGlvbnMSHQoKaHVua19jb3VudBgEIAEoDVIJaHVua0NvdW50EhsKCWlzX2JpbmFyeRgFIAEoCF'
     'IIaXNCaW5hcnkSHAoJdHJ1bmNhdGVkGAYgASgIUgl0cnVuY2F0ZWQ=');
 
+@$core.Deprecated('Use getFileDiffContentsRequestDescriptor instead')
+const GetFileDiffContentsRequest$json = {
+  '1': 'GetFileDiffContentsRequest',
+  '2': [
+    {'1': 'workspace_root', '3': 1, '4': 1, '5': 9, '10': 'workspaceRoot'},
+    {'1': 'relative_path', '3': 2, '4': 1, '5': 9, '10': 'relativePath'},
+    {'1': 'staged', '3': 3, '4': 1, '5': 8, '10': 'staged'},
+    {'1': 'commit_hash', '3': 4, '4': 1, '5': 9, '10': 'commitHash'},
+    {'1': 'max_side_bytes', '3': 5, '4': 1, '5': 13, '10': 'maxSideBytes'},
+    {'1': 'parent_index', '3': 6, '4': 1, '5': 13, '10': 'parentIndex'},
+    {'1': 'old_relative_path', '3': 7, '4': 1, '5': 9, '10': 'oldRelativePath'},
+  ],
+};
+
+/// Descriptor for `GetFileDiffContentsRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getFileDiffContentsRequestDescriptor = $convert.base64Decode(
+    'ChpHZXRGaWxlRGlmZkNvbnRlbnRzUmVxdWVzdBIlCg53b3Jrc3BhY2Vfcm9vdBgBIAEoCVINd2'
+    '9ya3NwYWNlUm9vdBIjCg1yZWxhdGl2ZV9wYXRoGAIgASgJUgxyZWxhdGl2ZVBhdGgSFgoGc3Rh'
+    'Z2VkGAMgASgIUgZzdGFnZWQSHwoLY29tbWl0X2hhc2gYBCABKAlSCmNvbW1pdEhhc2gSJAoObW'
+    'F4X3NpZGVfYnl0ZXMYBSABKA1SDG1heFNpZGVCeXRlcxIhCgxwYXJlbnRfaW5kZXgYBiABKA1S'
+    'C3BhcmVudEluZGV4EioKEW9sZF9yZWxhdGl2ZV9wYXRoGAcgASgJUg9vbGRSZWxhdGl2ZVBhdG'
+    'g=');
+
+@$core.Deprecated('Use getFileDiffContentsResponseDescriptor instead')
+const GetFileDiffContentsResponse$json = {
+  '1': 'GetFileDiffContentsResponse',
+  '2': [
+    {'1': 'old_content', '3': 1, '4': 1, '5': 9, '10': 'oldContent'},
+    {'1': 'new_content', '3': 2, '4': 1, '5': 9, '10': 'newContent'},
+    {'1': 'base_content', '3': 3, '4': 1, '5': 9, '10': 'baseContent'},
+    {'1': 'ours_content', '3': 4, '4': 1, '5': 9, '10': 'oursContent'},
+    {'1': 'theirs_content', '3': 5, '4': 1, '5': 9, '10': 'theirsContent'},
+    {'1': 'old_missing', '3': 6, '4': 1, '5': 8, '10': 'oldMissing'},
+    {'1': 'new_missing', '3': 7, '4': 1, '5': 8, '10': 'newMissing'},
+    {'1': 'is_binary', '3': 8, '4': 1, '5': 8, '10': 'isBinary'},
+    {'1': 'is_conflict', '3': 9, '4': 1, '5': 8, '10': 'isConflict'},
+    {'1': 'truncated', '3': 10, '4': 1, '5': 8, '10': 'truncated'},
+    {'1': 'new_sha256', '3': 11, '4': 1, '5': 9, '10': 'newSha256'},
+    {'1': 'old_label', '3': 12, '4': 1, '5': 9, '10': 'oldLabel'},
+    {'1': 'new_label', '3': 13, '4': 1, '5': 9, '10': 'newLabel'},
+    {'1': 'base_missing', '3': 14, '4': 1, '5': 8, '10': 'baseMissing'},
+    {'1': 'ours_missing', '3': 15, '4': 1, '5': 8, '10': 'oursMissing'},
+    {'1': 'theirs_missing', '3': 16, '4': 1, '5': 8, '10': 'theirsMissing'},
+    {'1': 'conflict_status', '3': 17, '4': 1, '5': 9, '10': 'conflictStatus'},
+  ],
+};
+
+/// Descriptor for `GetFileDiffContentsResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getFileDiffContentsResponseDescriptor = $convert.base64Decode(
+    'ChtHZXRGaWxlRGlmZkNvbnRlbnRzUmVzcG9uc2USHwoLb2xkX2NvbnRlbnQYASABKAlSCm9sZE'
+    'NvbnRlbnQSHwoLbmV3X2NvbnRlbnQYAiABKAlSCm5ld0NvbnRlbnQSIQoMYmFzZV9jb250ZW50'
+    'GAMgASgJUgtiYXNlQ29udGVudBIhCgxvdXJzX2NvbnRlbnQYBCABKAlSC291cnNDb250ZW50Ei'
+    'UKDnRoZWlyc19jb250ZW50GAUgASgJUg10aGVpcnNDb250ZW50Eh8KC29sZF9taXNzaW5nGAYg'
+    'ASgIUgpvbGRNaXNzaW5nEh8KC25ld19taXNzaW5nGAcgASgIUgpuZXdNaXNzaW5nEhsKCWlzX2'
+    'JpbmFyeRgIIAEoCFIIaXNCaW5hcnkSHwoLaXNfY29uZmxpY3QYCSABKAhSCmlzQ29uZmxpY3QS'
+    'HAoJdHJ1bmNhdGVkGAogASgIUgl0cnVuY2F0ZWQSHQoKbmV3X3NoYTI1NhgLIAEoCVIJbmV3U2'
+    'hhMjU2EhsKCW9sZF9sYWJlbBgMIAEoCVIIb2xkTGFiZWwSGwoJbmV3X2xhYmVsGA0gASgJUghu'
+    'ZXdMYWJlbBIhCgxiYXNlX21pc3NpbmcYDiABKAhSC2Jhc2VNaXNzaW5nEiEKDG91cnNfbWlzc2'
+    'luZxgPIAEoCFILb3Vyc01pc3NpbmcSJQoOdGhlaXJzX21pc3NpbmcYECABKAhSDXRoZWlyc01p'
+    'c3NpbmcSJwoPY29uZmxpY3Rfc3RhdHVzGBEgASgJUg5jb25mbGljdFN0YXR1cw==');
+
 @$core.Deprecated('Use stageWorkspaceFilesRequestDescriptor instead')
 const StageWorkspaceFilesRequest$json = {
   '1': 'StageWorkspaceFilesRequest',

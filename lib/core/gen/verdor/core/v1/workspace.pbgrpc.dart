@@ -117,6 +117,13 @@ class WorkspaceServiceClient extends $grpc.Client {
     return $createUnaryCall(_$getFileDiff, request, options: options);
   }
 
+  $grpc.ResponseFuture<$0.GetFileDiffContentsResponse> getFileDiffContents(
+    $0.GetFileDiffContentsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getFileDiffContents, request, options: options);
+  }
+
   $grpc.ResponseFuture<$0.StageWorkspaceFilesResponse> stageWorkspaceFiles(
     $0.StageWorkspaceFilesRequest request, {
     $grpc.CallOptions? options,
@@ -265,6 +272,11 @@ class WorkspaceServiceClient extends $grpc.Client {
           '/verdor.core.v1.WorkspaceService/GetFileDiff',
           ($0.GetFileDiffRequest value) => value.writeToBuffer(),
           $0.GetFileDiffResponse.fromBuffer);
+  static final _$getFileDiffContents = $grpc.ClientMethod<
+          $0.GetFileDiffContentsRequest, $0.GetFileDiffContentsResponse>(
+      '/verdor.core.v1.WorkspaceService/GetFileDiffContents',
+      ($0.GetFileDiffContentsRequest value) => value.writeToBuffer(),
+      $0.GetFileDiffContentsResponse.fromBuffer);
   static final _$stageWorkspaceFiles = $grpc.ClientMethod<
           $0.StageWorkspaceFilesRequest, $0.StageWorkspaceFilesResponse>(
       '/verdor.core.v1.WorkspaceService/StageWorkspaceFiles',
@@ -438,6 +450,15 @@ abstract class WorkspaceServiceBase extends $grpc.Service {
             ($core.List<$core.int> value) =>
                 $0.GetFileDiffRequest.fromBuffer(value),
             ($0.GetFileDiffResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GetFileDiffContentsRequest,
+            $0.GetFileDiffContentsResponse>(
+        'GetFileDiffContents',
+        getFileDiffContents_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.GetFileDiffContentsRequest.fromBuffer(value),
+        ($0.GetFileDiffContentsResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.StageWorkspaceFilesRequest,
             $0.StageWorkspaceFilesResponse>(
         'StageWorkspaceFiles',
@@ -652,6 +673,15 @@ abstract class WorkspaceServiceBase extends $grpc.Service {
 
   $async.Future<$0.GetFileDiffResponse> getFileDiff(
       $grpc.ServiceCall call, $0.GetFileDiffRequest request);
+
+  $async.Future<$0.GetFileDiffContentsResponse> getFileDiffContents_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.GetFileDiffContentsRequest> $request) async {
+    return getFileDiffContents($call, await $request);
+  }
+
+  $async.Future<$0.GetFileDiffContentsResponse> getFileDiffContents(
+      $grpc.ServiceCall call, $0.GetFileDiffContentsRequest request);
 
   $async.Future<$0.StageWorkspaceFilesResponse> stageWorkspaceFiles_Pre(
       $grpc.ServiceCall $call,

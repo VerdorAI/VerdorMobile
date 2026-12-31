@@ -2765,6 +2765,404 @@ class GetFileDiffResponse extends $pb.GeneratedMessage {
   void clearTruncated() => $_clearField(6);
 }
 
+class GetFileDiffContentsRequest extends $pb.GeneratedMessage {
+  factory GetFileDiffContentsRequest({
+    $core.String? workspaceRoot,
+    $core.String? relativePath,
+    $core.bool? staged,
+    $core.String? commitHash,
+    $core.int? maxSideBytes,
+    $core.int? parentIndex,
+    $core.String? oldRelativePath,
+  }) {
+    final result = GetFileDiffContentsRequest._();
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (relativePath != null) result.relativePath = relativePath;
+    if (staged != null) result.staged = staged;
+    if (commitHash != null) result.commitHash = commitHash;
+    if (maxSideBytes != null) result.maxSideBytes = maxSideBytes;
+    if (parentIndex != null) result.parentIndex = parentIndex;
+    if (oldRelativePath != null) result.oldRelativePath = oldRelativePath;
+    return result;
+  }
+
+  GetFileDiffContentsRequest._();
+
+  factory GetFileDiffContentsRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetFileDiffContentsRequest()..mergeFromBuffer(data, registry);
+  factory GetFileDiffContentsRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetFileDiffContentsRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetFileDiffContentsRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetFileDiffContentsRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'workspaceRoot')
+    ..aOS(2, _omitFieldNames ? '' : 'relativePath')
+    ..aOB(3, _omitFieldNames ? '' : 'staged')
+    ..aOS(4, _omitFieldNames ? '' : 'commitHash')
+    ..aI(5, _omitFieldNames ? '' : 'maxSideBytes',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(6, _omitFieldNames ? '' : 'parentIndex',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aOS(7, _omitFieldNames ? '' : 'oldRelativePath')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetFileDiffContentsRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetFileDiffContentsRequest copyWith(
+          void Function(GetFileDiffContentsRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as GetFileDiffContentsRequest))
+          as GetFileDiffContentsRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetFileDiffContentsRequest() / GetFileDiffContentsRequest.new instead')
+  static GetFileDiffContentsRequest create() => GetFileDiffContentsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetFileDiffContentsRequest._();
+  @$core.override
+  GetFileDiffContentsRequest createEmptyInstance() =>
+      GetFileDiffContentsRequest._();
+  @$core.pragma('dart2js:noInline')
+  static GetFileDiffContentsRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetFileDiffContentsRequest>(
+          GetFileDiffContentsRequest.$_createMessage);
+  static GetFileDiffContentsRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get workspaceRoot => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set workspaceRoot($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasWorkspaceRoot() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearWorkspaceRoot() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get relativePath => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set relativePath($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRelativePath() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRelativePath() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.bool get staged => $_getBF(2);
+  @$pb.TagNumber(3)
+  set staged($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasStaged() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearStaged() => $_clearField(3);
+
+  /// Non-empty reads the full file comparison between the commit and its parent.
+  @$pb.TagNumber(4)
+  $core.String get commitHash => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set commitHash($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasCommitHash() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearCommitHash() => $_clearField(4);
+
+  /// Server-clamped per-side byte ceiling (<= 1.5 MiB for 2-pane, <= 768 KiB for 3-way conflict).
+  @$pb.TagNumber(5)
+  $core.int get maxSideBytes => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set maxSideBytes($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasMaxSideBytes() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearMaxSideBytes() => $_clearField(5);
+
+  /// 0-based parent index for merge commits (matches GetGitCommitFileDiffRequest).
+  @$pb.TagNumber(6)
+  $core.int get parentIndex => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set parentIndex($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasParentIndex() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearParentIndex() => $_clearField(6);
+
+  /// Optional old path for renames/copies (R/C); auto-resolved from GitStatus in workspace mode when empty.
+  @$pb.TagNumber(7)
+  $core.String get oldRelativePath => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set oldRelativePath($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasOldRelativePath() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearOldRelativePath() => $_clearField(7);
+}
+
+class GetFileDiffContentsResponse extends $pb.GeneratedMessage {
+  factory GetFileDiffContentsResponse({
+    $core.String? oldContent,
+    $core.String? newContent,
+    $core.String? baseContent,
+    $core.String? oursContent,
+    $core.String? theirsContent,
+    $core.bool? oldMissing,
+    $core.bool? newMissing,
+    $core.bool? isBinary,
+    $core.bool? isConflict,
+    $core.bool? truncated,
+    $core.String? newSha256,
+    $core.String? oldLabel,
+    $core.String? newLabel,
+    $core.bool? baseMissing,
+    $core.bool? oursMissing,
+    $core.bool? theirsMissing,
+    $core.String? conflictStatus,
+  }) {
+    final result = GetFileDiffContentsResponse._();
+    if (oldContent != null) result.oldContent = oldContent;
+    if (newContent != null) result.newContent = newContent;
+    if (baseContent != null) result.baseContent = baseContent;
+    if (oursContent != null) result.oursContent = oursContent;
+    if (theirsContent != null) result.theirsContent = theirsContent;
+    if (oldMissing != null) result.oldMissing = oldMissing;
+    if (newMissing != null) result.newMissing = newMissing;
+    if (isBinary != null) result.isBinary = isBinary;
+    if (isConflict != null) result.isConflict = isConflict;
+    if (truncated != null) result.truncated = truncated;
+    if (newSha256 != null) result.newSha256 = newSha256;
+    if (oldLabel != null) result.oldLabel = oldLabel;
+    if (newLabel != null) result.newLabel = newLabel;
+    if (baseMissing != null) result.baseMissing = baseMissing;
+    if (oursMissing != null) result.oursMissing = oursMissing;
+    if (theirsMissing != null) result.theirsMissing = theirsMissing;
+    if (conflictStatus != null) result.conflictStatus = conflictStatus;
+    return result;
+  }
+
+  GetFileDiffContentsResponse._();
+
+  factory GetFileDiffContentsResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetFileDiffContentsResponse()..mergeFromBuffer(data, registry);
+  factory GetFileDiffContentsResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetFileDiffContentsResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetFileDiffContentsResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetFileDiffContentsResponse.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'oldContent')
+    ..aOS(2, _omitFieldNames ? '' : 'newContent')
+    ..aOS(3, _omitFieldNames ? '' : 'baseContent')
+    ..aOS(4, _omitFieldNames ? '' : 'oursContent')
+    ..aOS(5, _omitFieldNames ? '' : 'theirsContent')
+    ..aOB(6, _omitFieldNames ? '' : 'oldMissing')
+    ..aOB(7, _omitFieldNames ? '' : 'newMissing')
+    ..aOB(8, _omitFieldNames ? '' : 'isBinary')
+    ..aOB(9, _omitFieldNames ? '' : 'isConflict')
+    ..aOB(10, _omitFieldNames ? '' : 'truncated')
+    ..aOS(11, _omitFieldNames ? '' : 'newSha256')
+    ..aOS(12, _omitFieldNames ? '' : 'oldLabel')
+    ..aOS(13, _omitFieldNames ? '' : 'newLabel')
+    ..aOB(14, _omitFieldNames ? '' : 'baseMissing')
+    ..aOB(15, _omitFieldNames ? '' : 'oursMissing')
+    ..aOB(16, _omitFieldNames ? '' : 'theirsMissing')
+    ..aOS(17, _omitFieldNames ? '' : 'conflictStatus')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetFileDiffContentsResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetFileDiffContentsResponse copyWith(
+          void Function(GetFileDiffContentsResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as GetFileDiffContentsResponse))
+          as GetFileDiffContentsResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetFileDiffContentsResponse() / GetFileDiffContentsResponse.new instead')
+  static GetFileDiffContentsResponse create() =>
+      GetFileDiffContentsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetFileDiffContentsResponse._();
+  @$core.override
+  GetFileDiffContentsResponse createEmptyInstance() =>
+      GetFileDiffContentsResponse._();
+  @$core.pragma('dart2js:noInline')
+  static GetFileDiffContentsResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetFileDiffContentsResponse>(
+          GetFileDiffContentsResponse.$_createMessage);
+  static GetFileDiffContentsResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get oldContent => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set oldContent($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOldContent() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOldContent() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get newContent => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set newContent($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasNewContent() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearNewContent() => $_clearField(2);
+
+  /// Populated only when is_conflict = true (:1: base / :2: ours / :3: theirs); old_content is left empty.
+  @$pb.TagNumber(3)
+  $core.String get baseContent => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set baseContent($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasBaseContent() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearBaseContent() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get oursContent => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set oursContent($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasOursContent() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearOursContent() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get theirsContent => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set theirsContent($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasTheirsContent() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearTheirsContent() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.bool get oldMissing => $_getBF(5);
+  @$pb.TagNumber(6)
+  set oldMissing($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasOldMissing() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearOldMissing() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.bool get newMissing => $_getBF(6);
+  @$pb.TagNumber(7)
+  set newMissing($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasNewMissing() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearNewMissing() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.bool get isBinary => $_getBF(7);
+  @$pb.TagNumber(8)
+  set isBinary($core.bool value) => $_setBool(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasIsBinary() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearIsBinary() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.bool get isConflict => $_getBF(8);
+  @$pb.TagNumber(9)
+  set isConflict($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasIsConflict() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearIsConflict() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.bool get truncated => $_getBF(9);
+  @$pb.TagNumber(10)
+  set truncated($core.bool value) => $_setBool(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasTruncated() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearTruncated() => $_clearField(10);
+
+  /// Worktree file SHA-256 for optimistic locking via WriteWorkspaceFileRequest.expected_sha256;
+  /// empty when staged = true, commit_hash != "", or new_missing = true.
+  @$pb.TagNumber(11)
+  $core.String get newSha256 => $_getSZ(10);
+  @$pb.TagNumber(11)
+  set newSha256($core.String value) => $_setString(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasNewSha256() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearNewSha256() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.String get oldLabel => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set oldLabel($core.String value) => $_setString(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasOldLabel() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearOldLabel() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.String get newLabel => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set newLabel($core.String value) => $_setString(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasNewLabel() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearNewLabel() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.bool get baseMissing => $_getBF(13);
+  @$pb.TagNumber(14)
+  set baseMissing($core.bool value) => $_setBool(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasBaseMissing() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearBaseMissing() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.bool get oursMissing => $_getBF(14);
+  @$pb.TagNumber(15)
+  set oursMissing($core.bool value) => $_setBool(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasOursMissing() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearOursMissing() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  $core.bool get theirsMissing => $_getBF(15);
+  @$pb.TagNumber(16)
+  set theirsMissing($core.bool value) => $_setBool(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasTheirsMissing() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearTheirsMissing() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $core.String get conflictStatus => $_getSZ(16);
+  @$pb.TagNumber(17)
+  set conflictStatus($core.String value) => $_setString(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasConflictStatus() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearConflictStatus() => $_clearField(17);
+}
+
 class StageWorkspaceFilesRequest extends $pb.GeneratedMessage {
   factory StageWorkspaceFilesRequest({
     $core.String? workspaceRoot,
