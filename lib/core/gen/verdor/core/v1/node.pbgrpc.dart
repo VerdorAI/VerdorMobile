@@ -162,6 +162,17 @@ class NodeServiceClient extends $grpc.Client {
         options: options);
   }
 
+  /// SampleLocalClientProcesses 仅允许本机 UDS/Named Pipe 调用，严格限定在内核核验的调用方进程树内，
+  /// 返回与宿主机任务管理器/活动监视器一致的原生内存与整机归一化 CPU% 只读采样（design/0101）。
+  $grpc.ResponseFuture<$0.SampleLocalClientProcessesResponse>
+      sampleLocalClientProcesses(
+    $0.SampleLocalClientProcessesRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$sampleLocalClientProcesses, request,
+        options: options);
+  }
+
   // method descriptors
 
   static final _$handshake =
@@ -246,6 +257,12 @@ class NodeServiceClient extends $grpc.Client {
       '/verdor.core.v1.NodeService/WatchRuntimeMonitor',
       ($0.WatchRuntimeMonitorRequest value) => value.writeToBuffer(),
       $0.RuntimeMonitorSnapshot.fromBuffer);
+  static final _$sampleLocalClientProcesses = $grpc.ClientMethod<
+          $0.SampleLocalClientProcessesRequest,
+          $0.SampleLocalClientProcessesResponse>(
+      '/verdor.core.v1.NodeService/SampleLocalClientProcesses',
+      ($0.SampleLocalClientProcessesRequest value) => value.writeToBuffer(),
+      $0.SampleLocalClientProcessesResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('verdor.core.v1.NodeService')
@@ -396,6 +413,16 @@ abstract class NodeServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.WatchRuntimeMonitorRequest.fromBuffer(value),
         ($0.RuntimeMonitorSnapshot value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SampleLocalClientProcessesRequest,
+            $0.SampleLocalClientProcessesResponse>(
+        'SampleLocalClientProcesses',
+        sampleLocalClientProcesses_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.SampleLocalClientProcessesRequest.fromBuffer(value),
+        ($0.SampleLocalClientProcessesResponse value) =>
+            value.writeToBuffer()));
   }
 
   $async.Future<$0.HandshakeResponse> handshake_Pre($grpc.ServiceCall $call,
@@ -541,4 +568,14 @@ abstract class NodeServiceBase extends $grpc.Service {
 
   $async.Stream<$0.RuntimeMonitorSnapshot> watchRuntimeMonitor(
       $grpc.ServiceCall call, $0.WatchRuntimeMonitorRequest request);
+
+  $async.Future<$0.SampleLocalClientProcessesResponse>
+      sampleLocalClientProcesses_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.SampleLocalClientProcessesRequest> $request) async {
+    return sampleLocalClientProcesses($call, await $request);
+  }
+
+  $async.Future<$0.SampleLocalClientProcessesResponse>
+      sampleLocalClientProcesses(
+          $grpc.ServiceCall call, $0.SampleLocalClientProcessesRequest request);
 }

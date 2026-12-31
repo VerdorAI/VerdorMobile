@@ -212,6 +212,7 @@ const HandshakeResponse$json = {
       '5': 13,
       '10': 'runningTaskCount'
     },
+    {'1': 'home_dir', '3': 17, '4': 1, '5': 9, '10': 'homeDir'},
   ],
 };
 
@@ -228,7 +229,8 @@ final $typed_data.Uint8List handshakeResponseDescriptor = $convert.base64Decode(
     'ZRgMIAEoCFIJdXBkYXRhYmxlEjIKFXVwZGF0ZV9ibG9ja2VkX3JlYXNvbhgNIAEoCVITdXBkYX'
     'RlQmxvY2tlZFJlYXNvbhIyChVyZW1vdGVfdXBkYXRlX2FsbG93ZWQYDiABKAhSE3JlbW90ZVVw'
     'ZGF0ZUFsbG93ZWQSKgoRYWN0aXZlX3R1cm5fY291bnQYDyABKA1SD2FjdGl2ZVR1cm5Db3VudB'
-    'IsChJydW5uaW5nX3Rhc2tfY291bnQYECABKA1SEHJ1bm5pbmdUYXNrQ291bnQ=');
+    'IsChJydW5uaW5nX3Rhc2tfY291bnQYECABKA1SEHJ1bm5pbmdUYXNrQ291bnQSGQoIaG9tZV9k'
+    'aXIYESABKAlSB2hvbWVEaXI=');
 
 @$core.Deprecated('Use listHarnessesRequestDescriptor instead')
 const ListHarnessesRequest$json = {
@@ -1073,6 +1075,21 @@ const HostResourceSummary$json = {
       '10': 'verdorTotalRssBytes'
     },
     {'1': 'cpu_sample_ready', '3': 7, '4': 1, '5': 8, '10': 'cpuSampleReady'},
+    {
+      '1': 'memory_limit_bytes',
+      '3': 8,
+      '4': 1,
+      '5': 4,
+      '10': 'memoryLimitBytes'
+    },
+    {
+      '1': 'memory_metric_kind',
+      '3': 9,
+      '4': 1,
+      '5': 9,
+      '10': 'memoryMetricKind'
+    },
+    {'1': 'sample_partial', '3': 10, '4': 1, '5': 8, '10': 'samplePartial'},
   ],
 };
 
@@ -1083,7 +1100,9 @@ final $typed_data.Uint8List hostResourceSummaryDescriptor = $convert.base64Decod
     'bWVtb3J5X2J5dGVzGAQgASgEUhB0b3RhbE1lbW9yeUJ5dGVzEjcKGHZlcmRvcl90b3RhbF9jcH'
     'VfcGVyY2VudBgFIAEoAVIVdmVyZG9yVG90YWxDcHVQZXJjZW50EjMKFnZlcmRvcl90b3RhbF9y'
     'c3NfYnl0ZXMYBiABKARSE3ZlcmRvclRvdGFsUnNzQnl0ZXMSKAoQY3B1X3NhbXBsZV9yZWFkeR'
-    'gHIAEoCFIOY3B1U2FtcGxlUmVhZHk=');
+    'gHIAEoCFIOY3B1U2FtcGxlUmVhZHkSLAoSbWVtb3J5X2xpbWl0X2J5dGVzGAggASgEUhBtZW1v'
+    'cnlMaW1pdEJ5dGVzEiwKEm1lbW9yeV9tZXRyaWNfa2luZBgJIAEoCVIQbWVtb3J5TWV0cmljS2'
+    'luZBIlCg5zYW1wbGVfcGFydGlhbBgKIAEoCFINc2FtcGxlUGFydGlhbA==');
 
 @$core.Deprecated('Use goroutineCategoryCountDescriptor instead')
 const GoroutineCategoryCount$json = {
@@ -1318,6 +1337,14 @@ const HarnessRuntimeInstance$json = {
       '5': 8,
       '10': 'isEphemeralPlatformPool'
     },
+    {'1': 'cpu_sample_ready', '3': 21, '4': 1, '5': 8, '10': 'cpuSampleReady'},
+    {
+      '1': 'metrics_unavailable',
+      '3': 22,
+      '4': 1,
+      '5': 8,
+      '10': 'metricsUnavailable'
+    },
   ],
 };
 
@@ -1339,7 +1366,8 @@ final $typed_data.Uint8List harnessRuntimeInstanceDescriptor = $convert.base64De
     'F0aXZlX3Nlc3Npb25zGBIgASgNUhJjdW11bGF0aXZlU2Vzc2lvbnMSQQoIc2Vzc2lvbnMYEyAD'
     'KAsyJS52ZXJkb3IuY29yZS52MS5IYXJuZXNzU2Vzc2lvbkJpbmRpbmdSCHNlc3Npb25zEjsKGm'
     'lzX2VwaGVtZXJhbF9wbGF0Zm9ybV9wb29sGBQgASgIUhdpc0VwaGVtZXJhbFBsYXRmb3JtUG9v'
-    'bA==');
+    'bBIoChBjcHVfc2FtcGxlX3JlYWR5GBUgASgIUg5jcHVTYW1wbGVSZWFkeRIvChNtZXRyaWNzX3'
+    'VuYXZhaWxhYmxlGBYgASgIUhJtZXRyaWNzVW5hdmFpbGFibGU=');
 
 @$core.Deprecated('Use managedProcessMetricsDescriptor instead')
 const ManagedProcessMetrics$json = {
@@ -1379,6 +1407,21 @@ const ManagedProcessMetrics$json = {
     },
     {'1': 'started_unix_ms', '3': 14, '4': 1, '5': 3, '10': 'startedUnixMs'},
     {'1': 'state_label', '3': 15, '4': 1, '5': 9, '10': 'stateLabel'},
+    {'1': 'cpu_sample_ready', '3': 16, '4': 1, '5': 8, '10': 'cpuSampleReady'},
+    {
+      '1': 'start_time_marker',
+      '3': 17,
+      '4': 1,
+      '5': 9,
+      '10': 'startTimeMarker'
+    },
+    {
+      '1': 'metrics_unavailable',
+      '3': 18,
+      '4': 1,
+      '5': 8,
+      '10': 'metricsUnavailable'
+    },
   ],
 };
 
@@ -1393,7 +1436,10 @@ final $typed_data.Uint8List managedProcessMetricsDescriptor = $convert.base64Dec
     'IAEoBFIIcnNzQnl0ZXMSGQoIb3Blbl9mZHMYCyABKAVSB29wZW5GZHMSIQoMdGhyZWFkX2NvdW'
     '50GAwgASgFUgt0aHJlYWRDb3VudBI4ChhkZXNjZW5kYW50X3Byb2Nlc3NfY291bnQYDSABKA1S'
     'FmRlc2NlbmRhbnRQcm9jZXNzQ291bnQSJgoPc3RhcnRlZF91bml4X21zGA4gASgDUg1zdGFydG'
-    'VkVW5peE1zEh8KC3N0YXRlX2xhYmVsGA8gASgJUgpzdGF0ZUxhYmVs');
+    'VkVW5peE1zEh8KC3N0YXRlX2xhYmVsGA8gASgJUgpzdGF0ZUxhYmVsEigKEGNwdV9zYW1wbGVf'
+    'cmVhZHkYECABKAhSDmNwdVNhbXBsZVJlYWR5EioKEXN0YXJ0X3RpbWVfbWFya2VyGBEgASgJUg'
+    '9zdGFydFRpbWVNYXJrZXISLwoTbWV0cmljc191bmF2YWlsYWJsZRgSIAEoCFISbWV0cmljc1Vu'
+    'YXZhaWxhYmxl');
 
 @$core.Deprecated('Use runtimeMonitorSnapshotDescriptor instead')
 const RuntimeMonitorSnapshot$json = {
@@ -1441,6 +1487,27 @@ const RuntimeMonitorSnapshot$json = {
       '10': 'pooledSavedProcessCount'
     },
     {'1': 'truncated', '3': 8, '4': 1, '5': 8, '10': 'truncated'},
+    {
+      '1': 'harnesses_truncated',
+      '3': 9,
+      '4': 1,
+      '5': 8,
+      '10': 'harnessesTruncated'
+    },
+    {
+      '1': 'processes_truncated',
+      '3': 10,
+      '4': 1,
+      '5': 8,
+      '10': 'processesTruncated'
+    },
+    {
+      '1': 'total_external_harness_count',
+      '3': 11,
+      '4': 1,
+      '5': 13,
+      '10': 'totalExternalHarnessCount'
+    },
   ],
 };
 
@@ -1454,4 +1521,90 @@ final $typed_data.Uint8List runtimeMonitorSnapshotDescriptor = $convert.base64De
     'hhcm5lc3NlcxJDCglwcm9jZXNzZXMYBiADKAsyJS52ZXJkb3IuY29yZS52MS5NYW5hZ2VkUHJv'
     'Y2Vzc01ldHJpY3NSCXByb2Nlc3NlcxI7Chpwb29sZWRfc2F2ZWRfcHJvY2Vzc19jb3VudBgHIA'
     'EoDVIXcG9vbGVkU2F2ZWRQcm9jZXNzQ291bnQSHAoJdHJ1bmNhdGVkGAggASgIUgl0cnVuY2F0'
-    'ZWQ=');
+    'ZWQSLwoTaGFybmVzc2VzX3RydW5jYXRlZBgJIAEoCFISaGFybmVzc2VzVHJ1bmNhdGVkEi8KE3'
+    'Byb2Nlc3Nlc190cnVuY2F0ZWQYCiABKAhSEnByb2Nlc3Nlc1RydW5jYXRlZBI/Chx0b3RhbF9l'
+    'eHRlcm5hbF9oYXJuZXNzX2NvdW50GAsgASgNUhl0b3RhbEV4dGVybmFsSGFybmVzc0NvdW50');
+
+@$core.Deprecated('Use sampleLocalClientProcessesRequestDescriptor instead')
+const SampleLocalClientProcessesRequest$json = {
+  '1': 'SampleLocalClientProcessesRequest',
+  '2': [
+    {'1': 'pids', '3': 1, '4': 3, '5': 5, '10': 'pids'},
+  ],
+};
+
+/// Descriptor for `SampleLocalClientProcessesRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List sampleLocalClientProcessesRequestDescriptor =
+    $convert.base64Decode(
+        'CiFTYW1wbGVMb2NhbENsaWVudFByb2Nlc3Nlc1JlcXVlc3QSEgoEcGlkcxgBIAMoBVIEcGlkcw'
+        '==');
+
+@$core.Deprecated('Use localClientProcessSampleDescriptor instead')
+const LocalClientProcessSample$json = {
+  '1': 'LocalClientProcessSample',
+  '2': [
+    {'1': 'pid', '3': 1, '4': 1, '5': 5, '10': 'pid'},
+    {'1': 'cpu_percent', '3': 2, '4': 1, '5': 1, '10': 'cpuPercent'},
+    {'1': 'memory_bytes', '3': 3, '4': 1, '5': 4, '10': 'memoryBytes'},
+    {'1': 'cpu_sample_ready', '3': 4, '4': 1, '5': 8, '10': 'cpuSampleReady'},
+    {'1': 'start_time_marker', '3': 5, '4': 1, '5': 9, '10': 'startTimeMarker'},
+    {'1': 'started_unix_ms', '3': 6, '4': 1, '5': 3, '10': 'startedUnixMs'},
+    {
+      '1': 'memory_metric_kind',
+      '3': 7,
+      '4': 1,
+      '5': 9,
+      '10': 'memoryMetricKind'
+    },
+    {'1': 'memory_available', '3': 8, '4': 1, '5': 8, '10': 'memoryAvailable'},
+  ],
+};
+
+/// Descriptor for `LocalClientProcessSample`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List localClientProcessSampleDescriptor = $convert.base64Decode(
+    'ChhMb2NhbENsaWVudFByb2Nlc3NTYW1wbGUSEAoDcGlkGAEgASgFUgNwaWQSHwoLY3B1X3Blcm'
+    'NlbnQYAiABKAFSCmNwdVBlcmNlbnQSIQoMbWVtb3J5X2J5dGVzGAMgASgEUgttZW1vcnlCeXRl'
+    'cxIoChBjcHVfc2FtcGxlX3JlYWR5GAQgASgIUg5jcHVTYW1wbGVSZWFkeRIqChFzdGFydF90aW'
+    '1lX21hcmtlchgFIAEoCVIPc3RhcnRUaW1lTWFya2VyEiYKD3N0YXJ0ZWRfdW5peF9tcxgGIAEo'
+    'A1INc3RhcnRlZFVuaXhNcxIsChJtZW1vcnlfbWV0cmljX2tpbmQYByABKAlSEG1lbW9yeU1ldH'
+    'JpY0tpbmQSKQoQbWVtb3J5X2F2YWlsYWJsZRgIIAEoCFIPbWVtb3J5QXZhaWxhYmxl');
+
+@$core.Deprecated('Use sampleLocalClientProcessesResponseDescriptor instead')
+const SampleLocalClientProcessesResponse$json = {
+  '1': 'SampleLocalClientProcessesResponse',
+  '2': [
+    {'1': 'sampled_unix_ms', '3': 1, '4': 1, '5': 3, '10': 'sampledUnixMs'},
+    {'1': 'os', '3': 2, '4': 1, '5': 9, '10': 'os'},
+    {
+      '1': 'logical_cpu_cores',
+      '3': 3,
+      '4': 1,
+      '5': 13,
+      '10': 'logicalCpuCores'
+    },
+    {
+      '1': 'memory_metric_kind',
+      '3': 4,
+      '4': 1,
+      '5': 9,
+      '10': 'memoryMetricKind'
+    },
+    {
+      '1': 'samples',
+      '3': 5,
+      '4': 3,
+      '5': 11,
+      '6': '.verdor.core.v1.LocalClientProcessSample',
+      '10': 'samples'
+    },
+  ],
+};
+
+/// Descriptor for `SampleLocalClientProcessesResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List sampleLocalClientProcessesResponseDescriptor =
+    $convert.base64Decode(
+        'CiJTYW1wbGVMb2NhbENsaWVudFByb2Nlc3Nlc1Jlc3BvbnNlEiYKD3NhbXBsZWRfdW5peF9tcx'
+        'gBIAEoA1INc2FtcGxlZFVuaXhNcxIOCgJvcxgCIAEoCVICb3MSKgoRbG9naWNhbF9jcHVfY29y'
+        'ZXMYAyABKA1SD2xvZ2ljYWxDcHVDb3JlcxIsChJtZW1vcnlfbWV0cmljX2tpbmQYBCABKAlSEG'
+        '1lbW9yeU1ldHJpY0tpbmQSQgoHc2FtcGxlcxgFIAMoCzIoLnZlcmRvci5jb3JlLnYxLkxvY2Fs'
+        'Q2xpZW50UHJvY2Vzc1NhbXBsZVIHc2FtcGxlcw==');

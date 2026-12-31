@@ -851,6 +851,13 @@ const PluginUiEffectNotice$json = {
       '10': 'refreshBoardStatus'
     },
     {'1': 'session_id', '3': 13, '4': 1, '5': 9, '10': 'sessionId'},
+    {
+      '1': 'refresh_activation',
+      '3': 14,
+      '4': 1,
+      '5': 8,
+      '10': 'refreshActivation'
+    },
   ],
 };
 
@@ -865,7 +872,8 @@ final $typed_data.Uint8List pluginUiEffectNoticeDescriptor = $convert.base64Deco
     'KAlSCnRvYXN0TGV2ZWwSTwoPbmF2aWdhdGVfdGFyZ2V0GAsgASgLMiYudmVyZG9yLmNvcmUudj'
     'EuUGx1Z2luVWlOYXZpZ2F0ZVRhcmdldFIObmF2aWdhdGVUYXJnZXQSMAoUcmVmcmVzaF9ib2Fy'
     'ZF9zdGF0dXMYDCABKAhSEnJlZnJlc2hCb2FyZFN0YXR1cxIdCgpzZXNzaW9uX2lkGA0gASgJUg'
-    'lzZXNzaW9uSWQ=');
+    'lzZXNzaW9uSWQSLQoScmVmcmVzaF9hY3RpdmF0aW9uGA4gASgIUhFyZWZyZXNoQWN0aXZhdGlv'
+    'bg==');
 
 @$core.Deprecated('Use pluginViewPatchedNoticeDescriptor instead')
 const PluginViewPatchedNotice$json = {

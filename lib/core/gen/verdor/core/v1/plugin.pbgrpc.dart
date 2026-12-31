@@ -387,6 +387,17 @@ class PluginServiceClient extends $grpc.Client {
         options: options);
   }
 
+  /// EvaluatePluginActivations evaluates daemon-backed static activation rules (files/settings/secrets)
+  /// and optional dynamicCheck hooks for enabled plugins in batch (design/0102).
+  $grpc.ResponseFuture<$0.EvaluatePluginActivationsResponse>
+      evaluatePluginActivations(
+    $0.EvaluatePluginActivationsRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$evaluatePluginActivations, request,
+        options: options);
+  }
+
   // method descriptors
 
   static final _$previewLink =
@@ -593,6 +604,12 @@ class PluginServiceClient extends $grpc.Client {
       '/verdor.core.v1.PluginService/ReportPluginWindowState',
       ($0.ReportPluginWindowStateRequest value) => value.writeToBuffer(),
       $0.ReportPluginWindowStateResponse.fromBuffer);
+  static final _$evaluatePluginActivations = $grpc.ClientMethod<
+          $0.EvaluatePluginActivationsRequest,
+          $0.EvaluatePluginActivationsResponse>(
+      '/verdor.core.v1.PluginService/EvaluatePluginActivations',
+      ($0.EvaluatePluginActivationsRequest value) => value.writeToBuffer(),
+      $0.EvaluatePluginActivationsResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('verdor.core.v1.PluginService')
@@ -955,6 +972,15 @@ abstract class PluginServiceBase extends $grpc.Service {
         ($core.List<$core.int> value) =>
             $0.ReportPluginWindowStateRequest.fromBuffer(value),
         ($0.ReportPluginWindowStateResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.EvaluatePluginActivationsRequest,
+            $0.EvaluatePluginActivationsResponse>(
+        'EvaluatePluginActivations',
+        evaluatePluginActivations_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.EvaluatePluginActivationsRequest.fromBuffer(value),
+        ($0.EvaluatePluginActivationsResponse value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.PreviewLinkResponse> previewLink_Pre($grpc.ServiceCall $call,
@@ -1313,4 +1339,13 @@ abstract class PluginServiceBase extends $grpc.Service {
 
   $async.Future<$0.ReportPluginWindowStateResponse> reportPluginWindowState(
       $grpc.ServiceCall call, $0.ReportPluginWindowStateRequest request);
+
+  $async.Future<$0.EvaluatePluginActivationsResponse>
+      evaluatePluginActivations_Pre($grpc.ServiceCall $call,
+          $async.Future<$0.EvaluatePluginActivationsRequest> $request) async {
+    return evaluatePluginActivations($call, await $request);
+  }
+
+  $async.Future<$0.EvaluatePluginActivationsResponse> evaluatePluginActivations(
+      $grpc.ServiceCall call, $0.EvaluatePluginActivationsRequest request);
 }

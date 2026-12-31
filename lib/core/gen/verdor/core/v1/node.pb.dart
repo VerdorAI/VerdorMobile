@@ -134,6 +134,7 @@ class HandshakeResponse extends $pb.GeneratedMessage {
     $core.bool? remoteUpdateAllowed,
     $core.int? activeTurnCount,
     $core.int? runningTaskCount,
+    $core.String? homeDir,
   }) {
     final result = HandshakeResponse._();
     if (protocolVersion != null) result.protocolVersion = protocolVersion;
@@ -154,6 +155,7 @@ class HandshakeResponse extends $pb.GeneratedMessage {
       result.remoteUpdateAllowed = remoteUpdateAllowed;
     if (activeTurnCount != null) result.activeTurnCount = activeTurnCount;
     if (runningTaskCount != null) result.runningTaskCount = runningTaskCount;
+    if (homeDir != null) result.homeDir = homeDir;
     return result;
   }
 
@@ -190,6 +192,7 @@ class HandshakeResponse extends $pb.GeneratedMessage {
         fieldType: $pb.PbFieldType.OU3)
     ..aI(16, _omitFieldNames ? '' : 'runningTaskCount',
         fieldType: $pb.PbFieldType.OU3)
+    ..aOS(17, _omitFieldNames ? '' : 'homeDir')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -351,6 +354,16 @@ class HandshakeResponse extends $pb.GeneratedMessage {
   $core.bool hasRunningTaskCount() => $_has(15);
   @$pb.TagNumber(16)
   void clearRunningTaskCount() => $_clearField(16);
+
+  /// Canonical host user home directory for projectless home terminal filtering and home browsing (design/0102).
+  @$pb.TagNumber(17)
+  $core.String get homeDir => $_getSZ(16);
+  @$pb.TagNumber(17)
+  set homeDir($core.String value) => $_setString(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasHomeDir() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearHomeDir() => $_clearField(17);
 }
 
 class ListHarnessesRequest extends $pb.GeneratedMessage {
@@ -3494,6 +3507,9 @@ class HostResourceSummary extends $pb.GeneratedMessage {
     $core.double? verdorTotalCpuPercent,
     $fixnum.Int64? verdorTotalRssBytes,
     $core.bool? cpuSampleReady,
+    $fixnum.Int64? memoryLimitBytes,
+    $core.String? memoryMetricKind,
+    $core.bool? samplePartial,
   }) {
     final result = HostResourceSummary._();
     if (os != null) result.os = os;
@@ -3505,6 +3521,9 @@ class HostResourceSummary extends $pb.GeneratedMessage {
     if (verdorTotalRssBytes != null)
       result.verdorTotalRssBytes = verdorTotalRssBytes;
     if (cpuSampleReady != null) result.cpuSampleReady = cpuSampleReady;
+    if (memoryLimitBytes != null) result.memoryLimitBytes = memoryLimitBytes;
+    if (memoryMetricKind != null) result.memoryMetricKind = memoryMetricKind;
+    if (samplePartial != null) result.samplePartial = samplePartial;
     return result;
   }
 
@@ -3533,6 +3552,11 @@ class HostResourceSummary extends $pb.GeneratedMessage {
         6, _omitFieldNames ? '' : 'verdorTotalRssBytes', $pb.PbFieldType.OU6,
         defaultOrMaker: $fixnum.Int64.ZERO)
     ..aOB(7, _omitFieldNames ? '' : 'cpuSampleReady')
+    ..a<$fixnum.Int64>(
+        8, _omitFieldNames ? '' : 'memoryLimitBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOS(9, _omitFieldNames ? '' : 'memoryMetricKind')
+    ..aOB(10, _omitFieldNames ? '' : 'samplePartial')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3620,6 +3644,36 @@ class HostResourceSummary extends $pb.GeneratedMessage {
   $core.bool hasCpuSampleReady() => $_has(6);
   @$pb.TagNumber(7)
   void clearCpuSampleReady() => $_clearField(7);
+
+  /// 容器/cgroup 内存上限字节数（非容器或无硬限制时为 0）。
+  @$pb.TagNumber(8)
+  $fixnum.Int64 get memoryLimitBytes => $_getI64(7);
+  @$pb.TagNumber(8)
+  set memoryLimitBytes($fixnum.Int64 value) => $_setInt64(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasMemoryLimitBytes() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearMemoryLimitBytes() => $_clearField(8);
+
+  /// 宿主机主要内存统计口径："private_working_set" | "phys_footprint" | "rss"。
+  @$pb.TagNumber(9)
+  $core.String get memoryMetricKind => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set memoryMetricKind($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasMemoryMetricKind() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearMemoryMetricKind() => $_clearField(9);
+
+  /// 本帧是否存在部分进程树截断、降级或权限受限导致的不完整采集。
+  @$pb.TagNumber(10)
+  $core.bool get samplePartial => $_getBF(9);
+  @$pb.TagNumber(10)
+  set samplePartial($core.bool value) => $_setBool(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasSamplePartial() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearSamplePartial() => $_clearField(10);
 }
 
 class GoroutineCategoryCount extends $pb.GeneratedMessage {
@@ -4207,6 +4261,8 @@ class HarnessRuntimeInstance extends $pb.GeneratedMessage {
     $core.int? cumulativeSessions,
     $core.Iterable<HarnessSessionBinding>? sessions,
     $core.bool? isEphemeralPlatformPool,
+    $core.bool? cpuSampleReady,
+    $core.bool? metricsUnavailable,
   }) {
     final result = HarnessRuntimeInstance._();
     if (instanceId != null) result.instanceId = instanceId;
@@ -4232,6 +4288,9 @@ class HarnessRuntimeInstance extends $pb.GeneratedMessage {
     if (sessions != null) result.sessions.addAll(sessions);
     if (isEphemeralPlatformPool != null)
       result.isEphemeralPlatformPool = isEphemeralPlatformPool;
+    if (cpuSampleReady != null) result.cpuSampleReady = cpuSampleReady;
+    if (metricsUnavailable != null)
+      result.metricsUnavailable = metricsUnavailable;
     return result;
   }
 
@@ -4276,6 +4335,8 @@ class HarnessRuntimeInstance extends $pb.GeneratedMessage {
     ..pPM<HarnessSessionBinding>(19, _omitFieldNames ? '' : 'sessions',
         subBuilder: HarnessSessionBinding.$_createMessage)
     ..aOB(20, _omitFieldNames ? '' : 'isEphemeralPlatformPool')
+    ..aOB(21, _omitFieldNames ? '' : 'cpuSampleReady')
+    ..aOB(22, _omitFieldNames ? '' : 'metricsUnavailable')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -4476,6 +4537,26 @@ class HarnessRuntimeInstance extends $pb.GeneratedMessage {
   $core.bool hasIsEphemeralPlatformPool() => $_has(19);
   @$pb.TagNumber(20)
   void clearIsEphemeralPlatformPool() => $_clearField(20);
+
+  /// 该智能体实例（及其子树）是否已形成有效 CPU 差分基线；未就绪时前端显示占位符而非假 0.0%。
+  @$pb.TagNumber(21)
+  $core.bool get cpuSampleReady => $_getBF(20);
+  @$pb.TagNumber(21)
+  set cpuSampleReady($core.bool value) => $_setBool(20, value);
+  @$pb.TagNumber(21)
+  $core.bool hasCpuSampleReady() => $_has(20);
+  @$pb.TagNumber(21)
+  void clearCpuSampleReady() => $_clearField(21);
+
+  /// 存活但未能读取到 OS 资源指标时为 true。
+  @$pb.TagNumber(22)
+  $core.bool get metricsUnavailable => $_getBF(21);
+  @$pb.TagNumber(22)
+  set metricsUnavailable($core.bool value) => $_setBool(21, value);
+  @$pb.TagNumber(22)
+  $core.bool hasMetricsUnavailable() => $_has(21);
+  @$pb.TagNumber(22)
+  void clearMetricsUnavailable() => $_clearField(22);
 }
 
 class ManagedProcessMetrics extends $pb.GeneratedMessage {
@@ -4495,6 +4576,9 @@ class ManagedProcessMetrics extends $pb.GeneratedMessage {
     $core.int? descendantProcessCount,
     $fixnum.Int64? startedUnixMs,
     $core.String? stateLabel,
+    $core.bool? cpuSampleReady,
+    $core.String? startTimeMarker,
+    $core.bool? metricsUnavailable,
   }) {
     final result = ManagedProcessMetrics._();
     if (pid != null) result.pid = pid;
@@ -4513,6 +4597,10 @@ class ManagedProcessMetrics extends $pb.GeneratedMessage {
       result.descendantProcessCount = descendantProcessCount;
     if (startedUnixMs != null) result.startedUnixMs = startedUnixMs;
     if (stateLabel != null) result.stateLabel = stateLabel;
+    if (cpuSampleReady != null) result.cpuSampleReady = cpuSampleReady;
+    if (startTimeMarker != null) result.startTimeMarker = startTimeMarker;
+    if (metricsUnavailable != null)
+      result.metricsUnavailable = metricsUnavailable;
     return result;
   }
 
@@ -4548,6 +4636,9 @@ class ManagedProcessMetrics extends $pb.GeneratedMessage {
         fieldType: $pb.PbFieldType.OU3)
     ..aInt64(14, _omitFieldNames ? '' : 'startedUnixMs')
     ..aOS(15, _omitFieldNames ? '' : 'stateLabel')
+    ..aOB(16, _omitFieldNames ? '' : 'cpuSampleReady')
+    ..aOS(17, _omitFieldNames ? '' : 'startTimeMarker')
+    ..aOB(18, _omitFieldNames ? '' : 'metricsUnavailable')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -4702,6 +4793,36 @@ class ManagedProcessMetrics extends $pb.GeneratedMessage {
   $core.bool hasStateLabel() => $_has(14);
   @$pb.TagNumber(15)
   void clearStateLabel() => $_clearField(15);
+
+  /// 该进程（及其子树）是否已形成有效 CPU 差分基线。
+  @$pb.TagNumber(16)
+  $core.bool get cpuSampleReady => $_getBF(15);
+  @$pb.TagNumber(16)
+  set cpuSampleReady($core.bool value) => $_setBool(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasCpuSampleReady() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearCpuSampleReady() => $_clearField(16);
+
+  /// 防 PID 复用的平台唯一启动代际标记（用于前端按进程代际隔离历史曲线）。
+  @$pb.TagNumber(17)
+  $core.String get startTimeMarker => $_getSZ(16);
+  @$pb.TagNumber(17)
+  set startTimeMarker($core.String value) => $_setString(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasStartTimeMarker() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearStartTimeMarker() => $_clearField(17);
+
+  /// 内存等资源采集失败时为 true，前端展示占位符而非假 0 B。
+  @$pb.TagNumber(18)
+  $core.bool get metricsUnavailable => $_getBF(17);
+  @$pb.TagNumber(18)
+  set metricsUnavailable($core.bool value) => $_setBool(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasMetricsUnavailable() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearMetricsUnavailable() => $_clearField(18);
 }
 
 class RuntimeMonitorSnapshot extends $pb.GeneratedMessage {
@@ -4714,6 +4835,9 @@ class RuntimeMonitorSnapshot extends $pb.GeneratedMessage {
     $core.Iterable<ManagedProcessMetrics>? processes,
     $core.int? pooledSavedProcessCount,
     $core.bool? truncated,
+    $core.bool? harnessesTruncated,
+    $core.bool? processesTruncated,
+    $core.int? totalExternalHarnessCount,
   }) {
     final result = RuntimeMonitorSnapshot._();
     if (sampledUnixMs != null) result.sampledUnixMs = sampledUnixMs;
@@ -4725,6 +4849,12 @@ class RuntimeMonitorSnapshot extends $pb.GeneratedMessage {
     if (pooledSavedProcessCount != null)
       result.pooledSavedProcessCount = pooledSavedProcessCount;
     if (truncated != null) result.truncated = truncated;
+    if (harnessesTruncated != null)
+      result.harnessesTruncated = harnessesTruncated;
+    if (processesTruncated != null)
+      result.processesTruncated = processesTruncated;
+    if (totalExternalHarnessCount != null)
+      result.totalExternalHarnessCount = totalExternalHarnessCount;
     return result;
   }
 
@@ -4754,6 +4884,10 @@ class RuntimeMonitorSnapshot extends $pb.GeneratedMessage {
     ..aI(7, _omitFieldNames ? '' : 'pooledSavedProcessCount',
         fieldType: $pb.PbFieldType.OU3)
     ..aOB(8, _omitFieldNames ? '' : 'truncated')
+    ..aOB(9, _omitFieldNames ? '' : 'harnessesTruncated')
+    ..aOB(10, _omitFieldNames ? '' : 'processesTruncated')
+    ..aI(11, _omitFieldNames ? '' : 'totalExternalHarnessCount',
+        fieldType: $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -4843,6 +4977,351 @@ class RuntimeMonitorSnapshot extends $pb.GeneratedMessage {
   $core.bool hasTruncated() => $_has(7);
   @$pb.TagNumber(8)
   void clearTruncated() => $_clearField(8);
+
+  /// 独立标识智能体实例列表是否发生有界裁剪。
+  @$pb.TagNumber(9)
+  $core.bool get harnessesTruncated => $_getBF(8);
+  @$pb.TagNumber(9)
+  set harnessesTruncated($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasHarnessesTruncated() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearHarnessesTruncated() => $_clearField(9);
+
+  /// 独立标识受管进程列表是否发生有界裁剪。
+  @$pb.TagNumber(10)
+  $core.bool get processesTruncated => $_getBF(9);
+  @$pb.TagNumber(10)
+  set processesTruncated($core.bool value) => $_setBool(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasProcessesTruncated() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearProcessesTruncated() => $_clearField(10);
+
+  /// 裁剪前的真实存活外部智能体进程总数。
+  @$pb.TagNumber(11)
+  $core.int get totalExternalHarnessCount => $_getIZ(10);
+  @$pb.TagNumber(11)
+  set totalExternalHarnessCount($core.int value) =>
+      $_setUnsignedInt32(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasTotalExternalHarnessCount() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearTotalExternalHarnessCount() => $_clearField(11);
+}
+
+class SampleLocalClientProcessesRequest extends $pb.GeneratedMessage {
+  factory SampleLocalClientProcessesRequest({
+    $core.Iterable<$core.int>? pids,
+  }) {
+    final result = SampleLocalClientProcessesRequest._();
+    if (pids != null) result.pids.addAll(pids);
+    return result;
+  }
+
+  SampleLocalClientProcessesRequest._();
+
+  factory SampleLocalClientProcessesRequest.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SampleLocalClientProcessesRequest()..mergeFromBuffer(data, registry);
+  factory SampleLocalClientProcessesRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SampleLocalClientProcessesRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SampleLocalClientProcessesRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SampleLocalClientProcessesRequest.$_createMessage)
+    ..p<$core.int>(1, _omitFieldNames ? '' : 'pids', $pb.PbFieldType.K3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SampleLocalClientProcessesRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SampleLocalClientProcessesRequest copyWith(
+          void Function(SampleLocalClientProcessesRequest) updates) =>
+      super.copyWith((message) =>
+              updates(message as SampleLocalClientProcessesRequest))
+          as SampleLocalClientProcessesRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SampleLocalClientProcessesRequest() / SampleLocalClientProcessesRequest.new instead')
+  static SampleLocalClientProcessesRequest create() =>
+      SampleLocalClientProcessesRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SampleLocalClientProcessesRequest._();
+  @$core.override
+  SampleLocalClientProcessesRequest createEmptyInstance() =>
+      SampleLocalClientProcessesRequest._();
+  @$core.pragma('dart2js:noInline')
+  static SampleLocalClientProcessesRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SampleLocalClientProcessesRequest>(
+          SampleLocalClientProcessesRequest.$_createMessage);
+  static SampleLocalClientProcessesRequest? _defaultInstance;
+
+  /// 待采样的本机客户端进程 PID 列表（单次最多 64 个，服务端严格限定在调用方进程树内）。
+  @$pb.TagNumber(1)
+  $pb.PbList<$core.int> get pids => $_getList(0);
+}
+
+class LocalClientProcessSample extends $pb.GeneratedMessage {
+  factory LocalClientProcessSample({
+    $core.int? pid,
+    $core.double? cpuPercent,
+    $fixnum.Int64? memoryBytes,
+    $core.bool? cpuSampleReady,
+    $core.String? startTimeMarker,
+    $fixnum.Int64? startedUnixMs,
+    $core.String? memoryMetricKind,
+    $core.bool? memoryAvailable,
+  }) {
+    final result = LocalClientProcessSample._();
+    if (pid != null) result.pid = pid;
+    if (cpuPercent != null) result.cpuPercent = cpuPercent;
+    if (memoryBytes != null) result.memoryBytes = memoryBytes;
+    if (cpuSampleReady != null) result.cpuSampleReady = cpuSampleReady;
+    if (startTimeMarker != null) result.startTimeMarker = startTimeMarker;
+    if (startedUnixMs != null) result.startedUnixMs = startedUnixMs;
+    if (memoryMetricKind != null) result.memoryMetricKind = memoryMetricKind;
+    if (memoryAvailable != null) result.memoryAvailable = memoryAvailable;
+    return result;
+  }
+
+  LocalClientProcessSample._();
+
+  factory LocalClientProcessSample.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      LocalClientProcessSample()..mergeFromBuffer(data, registry);
+  factory LocalClientProcessSample.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      LocalClientProcessSample()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'LocalClientProcessSample',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: LocalClientProcessSample.$_createMessage)
+    ..aI(1, _omitFieldNames ? '' : 'pid')
+    ..aD(2, _omitFieldNames ? '' : 'cpuPercent')
+    ..a<$fixnum.Int64>(
+        3, _omitFieldNames ? '' : 'memoryBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOB(4, _omitFieldNames ? '' : 'cpuSampleReady')
+    ..aOS(5, _omitFieldNames ? '' : 'startTimeMarker')
+    ..aInt64(6, _omitFieldNames ? '' : 'startedUnixMs')
+    ..aOS(7, _omitFieldNames ? '' : 'memoryMetricKind')
+    ..aOB(8, _omitFieldNames ? '' : 'memoryAvailable')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LocalClientProcessSample clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LocalClientProcessSample copyWith(
+          void Function(LocalClientProcessSample) updates) =>
+      super.copyWith((message) => updates(message as LocalClientProcessSample))
+          as LocalClientProcessSample;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use LocalClientProcessSample() / LocalClientProcessSample.new instead')
+  static LocalClientProcessSample create() => LocalClientProcessSample._();
+  static $pb.GeneratedMessage $_createMessage() => LocalClientProcessSample._();
+  @$core.override
+  LocalClientProcessSample createEmptyInstance() =>
+      LocalClientProcessSample._();
+  @$core.pragma('dart2js:noInline')
+  static LocalClientProcessSample getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<LocalClientProcessSample>(
+          LocalClientProcessSample.$_createMessage);
+  static LocalClientProcessSample? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.int get pid => $_getIZ(0);
+  @$pb.TagNumber(1)
+  set pid($core.int value) => $_setSignedInt32(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPid() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPid() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.double get cpuPercent => $_getN(1);
+  @$pb.TagNumber(2)
+  set cpuPercent($core.double value) => $_setDouble(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCpuPercent() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCpuPercent() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get memoryBytes => $_getI64(2);
+  @$pb.TagNumber(3)
+  set memoryBytes($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasMemoryBytes() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearMemoryBytes() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get cpuSampleReady => $_getBF(3);
+  @$pb.TagNumber(4)
+  set cpuSampleReady($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasCpuSampleReady() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearCpuSampleReady() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get startTimeMarker => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set startTimeMarker($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasStartTimeMarker() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearStartTimeMarker() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get startedUnixMs => $_getI64(5);
+  @$pb.TagNumber(6)
+  set startedUnixMs($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasStartedUnixMs() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearStartedUnixMs() => $_clearField(6);
+
+  /// 本进程实际命中的内存统计口径："private_working_set" | "phys_footprint" | "rss"。
+  @$pb.TagNumber(7)
+  $core.String get memoryMetricKind => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set memoryMetricKind($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasMemoryMetricKind() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearMemoryMetricKind() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.bool get memoryAvailable => $_getBF(7);
+  @$pb.TagNumber(8)
+  set memoryAvailable($core.bool value) => $_setBool(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasMemoryAvailable() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearMemoryAvailable() => $_clearField(8);
+}
+
+class SampleLocalClientProcessesResponse extends $pb.GeneratedMessage {
+  factory SampleLocalClientProcessesResponse({
+    $fixnum.Int64? sampledUnixMs,
+    $core.String? os,
+    $core.int? logicalCpuCores,
+    $core.String? memoryMetricKind,
+    $core.Iterable<LocalClientProcessSample>? samples,
+  }) {
+    final result = SampleLocalClientProcessesResponse._();
+    if (sampledUnixMs != null) result.sampledUnixMs = sampledUnixMs;
+    if (os != null) result.os = os;
+    if (logicalCpuCores != null) result.logicalCpuCores = logicalCpuCores;
+    if (memoryMetricKind != null) result.memoryMetricKind = memoryMetricKind;
+    if (samples != null) result.samples.addAll(samples);
+    return result;
+  }
+
+  SampleLocalClientProcessesResponse._();
+
+  factory SampleLocalClientProcessesResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SampleLocalClientProcessesResponse()..mergeFromBuffer(data, registry);
+  factory SampleLocalClientProcessesResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      SampleLocalClientProcessesResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'SampleLocalClientProcessesResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: SampleLocalClientProcessesResponse.$_createMessage)
+    ..aInt64(1, _omitFieldNames ? '' : 'sampledUnixMs')
+    ..aOS(2, _omitFieldNames ? '' : 'os')
+    ..aI(3, _omitFieldNames ? '' : 'logicalCpuCores',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aOS(4, _omitFieldNames ? '' : 'memoryMetricKind')
+    ..pPM<LocalClientProcessSample>(5, _omitFieldNames ? '' : 'samples',
+        subBuilder: LocalClientProcessSample.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SampleLocalClientProcessesResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SampleLocalClientProcessesResponse copyWith(
+          void Function(SampleLocalClientProcessesResponse) updates) =>
+      super.copyWith((message) =>
+              updates(message as SampleLocalClientProcessesResponse))
+          as SampleLocalClientProcessesResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use SampleLocalClientProcessesResponse() / SampleLocalClientProcessesResponse.new instead')
+  static SampleLocalClientProcessesResponse create() =>
+      SampleLocalClientProcessesResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      SampleLocalClientProcessesResponse._();
+  @$core.override
+  SampleLocalClientProcessesResponse createEmptyInstance() =>
+      SampleLocalClientProcessesResponse._();
+  @$core.pragma('dart2js:noInline')
+  static SampleLocalClientProcessesResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<SampleLocalClientProcessesResponse>(
+          SampleLocalClientProcessesResponse.$_createMessage);
+  static SampleLocalClientProcessesResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $fixnum.Int64 get sampledUnixMs => $_getI64(0);
+  @$pb.TagNumber(1)
+  set sampledUnixMs($fixnum.Int64 value) => $_setInt64(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSampledUnixMs() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSampledUnixMs() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get os => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set os($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasOs() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearOs() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get logicalCpuCores => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set logicalCpuCores($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasLogicalCpuCores() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearLogicalCpuCores() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get memoryMetricKind => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set memoryMetricKind($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasMemoryMetricKind() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearMemoryMetricKind() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $pb.PbList<LocalClientProcessSample> get samples => $_getList(4);
 }
 
 const $core.bool _omitFieldNames =

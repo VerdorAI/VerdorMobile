@@ -1048,6 +1048,293 @@ class PluginRegisteredView extends $pb.GeneratedMessage {
   void clearOptimisticSubtitleTemplate() => $_clearField(7);
 }
 
+class PluginActivationClause extends $pb.GeneratedMessage {
+  factory PluginActivationClause({
+    $core.bool? requiresWorkspace,
+    $core.bool? requiresGitRepo,
+    $core.Iterable<$core.String>? gitHostKinds,
+    $core.Iterable<$core.String>? anyWorkspaceFiles,
+    $core.Iterable<$core.String>? allWorkspaceFiles,
+    $core.Iterable<$core.String>? requiredSettings,
+    $core.Iterable<$core.String>? requiredSecrets,
+  }) {
+    final result = PluginActivationClause._();
+    if (requiresWorkspace != null) result.requiresWorkspace = requiresWorkspace;
+    if (requiresGitRepo != null) result.requiresGitRepo = requiresGitRepo;
+    if (gitHostKinds != null) result.gitHostKinds.addAll(gitHostKinds);
+    if (anyWorkspaceFiles != null)
+      result.anyWorkspaceFiles.addAll(anyWorkspaceFiles);
+    if (allWorkspaceFiles != null)
+      result.allWorkspaceFiles.addAll(allWorkspaceFiles);
+    if (requiredSettings != null)
+      result.requiredSettings.addAll(requiredSettings);
+    if (requiredSecrets != null) result.requiredSecrets.addAll(requiredSecrets);
+    return result;
+  }
+
+  PluginActivationClause._();
+
+  factory PluginActivationClause.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginActivationClause()..mergeFromBuffer(data, registry);
+  factory PluginActivationClause.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginActivationClause()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginActivationClause',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginActivationClause.$_createMessage)
+    ..aOB(1, _omitFieldNames ? '' : 'requiresWorkspace')
+    ..aOB(2, _omitFieldNames ? '' : 'requiresGitRepo')
+    ..pPS(3, _omitFieldNames ? '' : 'gitHostKinds')
+    ..pPS(4, _omitFieldNames ? '' : 'anyWorkspaceFiles')
+    ..pPS(5, _omitFieldNames ? '' : 'allWorkspaceFiles')
+    ..pPS(6, _omitFieldNames ? '' : 'requiredSettings')
+    ..pPS(7, _omitFieldNames ? '' : 'requiredSecrets')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginActivationClause clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginActivationClause copyWith(
+          void Function(PluginActivationClause) updates) =>
+      super.copyWith((message) => updates(message as PluginActivationClause))
+          as PluginActivationClause;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginActivationClause() / PluginActivationClause.new instead')
+  static PluginActivationClause create() => PluginActivationClause._();
+  static $pb.GeneratedMessage $_createMessage() => PluginActivationClause._();
+  @$core.override
+  PluginActivationClause createEmptyInstance() => PluginActivationClause._();
+  @$core.pragma('dart2js:noInline')
+  static PluginActivationClause getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginActivationClause>(
+          PluginActivationClause.$_createMessage);
+  static PluginActivationClause? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.bool get requiresWorkspace => $_getBF(0);
+  @$pb.TagNumber(1)
+  set requiresWorkspace($core.bool value) => $_setBool(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRequiresWorkspace() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRequiresWorkspace() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get requiresGitRepo => $_getBF(1);
+  @$pb.TagNumber(2)
+  set requiresGitRepo($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasRequiresGitRepo() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearRequiresGitRepo() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $pb.PbList<$core.String> get gitHostKinds => $_getList(2);
+
+  @$pb.TagNumber(4)
+  $pb.PbList<$core.String> get anyWorkspaceFiles => $_getList(3);
+
+  @$pb.TagNumber(5)
+  $pb.PbList<$core.String> get allWorkspaceFiles => $_getList(4);
+
+  @$pb.TagNumber(6)
+  $pb.PbList<$core.String> get requiredSettings => $_getList(5);
+
+  @$pb.TagNumber(7)
+  $pb.PbList<$core.String> get requiredSecrets => $_getList(6);
+}
+
+class PluginSurfaceActivationInfo extends $pb.GeneratedMessage {
+  factory PluginSurfaceActivationInfo({
+    $core.Iterable<$core.String>? contexts,
+    $core.bool? allowArchivedSession,
+    $core.bool? requiresWorkspace,
+    $core.bool? requiresGitRepo,
+    $core.Iterable<$core.String>? gitHostKinds,
+    $core.Iterable<$core.String>? anyWorkspaceFiles,
+    $core.Iterable<$core.String>? allWorkspaceFiles,
+    $core.Iterable<$core.String>? requiredSettings,
+    $core.Iterable<$core.String>? requiredSecrets,
+    $core.Iterable<PluginActivationClause>? anyOf,
+    $core.bool? dynamicCheck,
+    $core.String? inactiveHint,
+    $core.String? inactiveAction,
+    $core.bool? requiresDaemonEvaluation,
+  }) {
+    final result = PluginSurfaceActivationInfo._();
+    if (contexts != null) result.contexts.addAll(contexts);
+    if (allowArchivedSession != null)
+      result.allowArchivedSession = allowArchivedSession;
+    if (requiresWorkspace != null) result.requiresWorkspace = requiresWorkspace;
+    if (requiresGitRepo != null) result.requiresGitRepo = requiresGitRepo;
+    if (gitHostKinds != null) result.gitHostKinds.addAll(gitHostKinds);
+    if (anyWorkspaceFiles != null)
+      result.anyWorkspaceFiles.addAll(anyWorkspaceFiles);
+    if (allWorkspaceFiles != null)
+      result.allWorkspaceFiles.addAll(allWorkspaceFiles);
+    if (requiredSettings != null)
+      result.requiredSettings.addAll(requiredSettings);
+    if (requiredSecrets != null) result.requiredSecrets.addAll(requiredSecrets);
+    if (anyOf != null) result.anyOf.addAll(anyOf);
+    if (dynamicCheck != null) result.dynamicCheck = dynamicCheck;
+    if (inactiveHint != null) result.inactiveHint = inactiveHint;
+    if (inactiveAction != null) result.inactiveAction = inactiveAction;
+    if (requiresDaemonEvaluation != null)
+      result.requiresDaemonEvaluation = requiresDaemonEvaluation;
+    return result;
+  }
+
+  PluginSurfaceActivationInfo._();
+
+  factory PluginSurfaceActivationInfo.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginSurfaceActivationInfo()..mergeFromBuffer(data, registry);
+  factory PluginSurfaceActivationInfo.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginSurfaceActivationInfo()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginSurfaceActivationInfo',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginSurfaceActivationInfo.$_createMessage)
+    ..pPS(1, _omitFieldNames ? '' : 'contexts')
+    ..aOB(2, _omitFieldNames ? '' : 'allowArchivedSession')
+    ..aOB(3, _omitFieldNames ? '' : 'requiresWorkspace')
+    ..aOB(4, _omitFieldNames ? '' : 'requiresGitRepo')
+    ..pPS(5, _omitFieldNames ? '' : 'gitHostKinds')
+    ..pPS(6, _omitFieldNames ? '' : 'anyWorkspaceFiles')
+    ..pPS(7, _omitFieldNames ? '' : 'allWorkspaceFiles')
+    ..pPS(8, _omitFieldNames ? '' : 'requiredSettings')
+    ..pPS(9, _omitFieldNames ? '' : 'requiredSecrets')
+    ..pPM<PluginActivationClause>(10, _omitFieldNames ? '' : 'anyOf',
+        subBuilder: PluginActivationClause.$_createMessage)
+    ..aOB(11, _omitFieldNames ? '' : 'dynamicCheck')
+    ..aOS(12, _omitFieldNames ? '' : 'inactiveHint')
+    ..aOS(13, _omitFieldNames ? '' : 'inactiveAction')
+    ..aOB(14, _omitFieldNames ? '' : 'requiresDaemonEvaluation')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginSurfaceActivationInfo clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginSurfaceActivationInfo copyWith(
+          void Function(PluginSurfaceActivationInfo) updates) =>
+      super.copyWith(
+              (message) => updates(message as PluginSurfaceActivationInfo))
+          as PluginSurfaceActivationInfo;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginSurfaceActivationInfo() / PluginSurfaceActivationInfo.new instead')
+  static PluginSurfaceActivationInfo create() =>
+      PluginSurfaceActivationInfo._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      PluginSurfaceActivationInfo._();
+  @$core.override
+  PluginSurfaceActivationInfo createEmptyInstance() =>
+      PluginSurfaceActivationInfo._();
+  @$core.pragma('dart2js:noInline')
+  static PluginSurfaceActivationInfo getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginSurfaceActivationInfo>(
+          PluginSurfaceActivationInfo.$_createMessage);
+  static PluginSurfaceActivationInfo? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<$core.String> get contexts => $_getList(0);
+
+  @$pb.TagNumber(2)
+  $core.bool get allowArchivedSession => $_getBF(1);
+  @$pb.TagNumber(2)
+  set allowArchivedSession($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasAllowArchivedSession() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearAllowArchivedSession() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.bool get requiresWorkspace => $_getBF(2);
+  @$pb.TagNumber(3)
+  set requiresWorkspace($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasRequiresWorkspace() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearRequiresWorkspace() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.bool get requiresGitRepo => $_getBF(3);
+  @$pb.TagNumber(4)
+  set requiresGitRepo($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasRequiresGitRepo() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearRequiresGitRepo() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $pb.PbList<$core.String> get gitHostKinds => $_getList(4);
+
+  @$pb.TagNumber(6)
+  $pb.PbList<$core.String> get anyWorkspaceFiles => $_getList(5);
+
+  @$pb.TagNumber(7)
+  $pb.PbList<$core.String> get allWorkspaceFiles => $_getList(6);
+
+  @$pb.TagNumber(8)
+  $pb.PbList<$core.String> get requiredSettings => $_getList(7);
+
+  @$pb.TagNumber(9)
+  $pb.PbList<$core.String> get requiredSecrets => $_getList(8);
+
+  @$pb.TagNumber(10)
+  $pb.PbList<PluginActivationClause> get anyOf => $_getList(9);
+
+  @$pb.TagNumber(11)
+  $core.bool get dynamicCheck => $_getBF(10);
+  @$pb.TagNumber(11)
+  set dynamicCheck($core.bool value) => $_setBool(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasDynamicCheck() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearDynamicCheck() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.String get inactiveHint => $_getSZ(11);
+  @$pb.TagNumber(12)
+  set inactiveHint($core.String value) => $_setString(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasInactiveHint() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearInactiveHint() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $core.String get inactiveAction => $_getSZ(12);
+  @$pb.TagNumber(13)
+  set inactiveAction($core.String value) => $_setString(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasInactiveAction() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearInactiveAction() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.bool get requiresDaemonEvaluation => $_getBF(13);
+  @$pb.TagNumber(14)
+  set requiresDaemonEvaluation($core.bool value) => $_setBool(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasRequiresDaemonEvaluation() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearRequiresDaemonEvaluation() => $_clearField(14);
+}
+
 class PluginRightSideInfo extends $pb.GeneratedMessage {
   factory PluginRightSideInfo({
     $core.bool? register,
@@ -1063,6 +1350,7 @@ class PluginRightSideInfo extends $pb.GeneratedMessage {
     $core.String? chromeMode,
     $core.bool? keepAlive,
     $core.Iterable<PluginRegisteredView>? registeredViews,
+    PluginSurfaceActivationInfo? activation,
   }) {
     final result = PluginRightSideInfo._();
     if (register != null) result.register = register;
@@ -1078,6 +1366,7 @@ class PluginRightSideInfo extends $pb.GeneratedMessage {
     if (chromeMode != null) result.chromeMode = chromeMode;
     if (keepAlive != null) result.keepAlive = keepAlive;
     if (registeredViews != null) result.registeredViews.addAll(registeredViews);
+    if (activation != null) result.activation = activation;
     return result;
   }
 
@@ -1108,6 +1397,8 @@ class PluginRightSideInfo extends $pb.GeneratedMessage {
     ..aOB(12, _omitFieldNames ? '' : 'keepAlive')
     ..pPM<PluginRegisteredView>(13, _omitFieldNames ? '' : 'registeredViews',
         subBuilder: PluginRegisteredView.$_createMessage)
+    ..aOM<PluginSurfaceActivationInfo>(14, _omitFieldNames ? '' : 'activation',
+        subBuilder: PluginSurfaceActivationInfo.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1243,6 +1534,17 @@ class PluginRightSideInfo extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(13)
   $pb.PbList<PluginRegisteredView> get registeredViews => $_getList(12);
+
+  @$pb.TagNumber(14)
+  PluginSurfaceActivationInfo get activation => $_getN(13);
+  @$pb.TagNumber(14)
+  set activation(PluginSurfaceActivationInfo value) => $_setField(14, value);
+  @$pb.TagNumber(14)
+  $core.bool hasActivation() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearActivation() => $_clearField(14);
+  @$pb.TagNumber(14)
+  PluginSurfaceActivationInfo ensureActivation() => $_ensure(13);
 }
 
 class PluginToolInfo extends $pb.GeneratedMessage {
@@ -3349,6 +3651,7 @@ class GetPluginViewRequest extends $pb.GeneratedMessage {
     $core.String? slot,
     $core.String? cursor,
     $core.int? pageSize,
+    $core.Iterable<$core.String>? repoIds,
   }) {
     final result = GetPluginViewRequest._();
     if (pluginId != null) result.pluginId = pluginId;
@@ -3360,6 +3663,7 @@ class GetPluginViewRequest extends $pb.GeneratedMessage {
     if (slot != null) result.slot = slot;
     if (cursor != null) result.cursor = cursor;
     if (pageSize != null) result.pageSize = pageSize;
+    if (repoIds != null) result.repoIds.addAll(repoIds);
     return result;
   }
 
@@ -3387,6 +3691,7 @@ class GetPluginViewRequest extends $pb.GeneratedMessage {
     ..aOS(7, _omitFieldNames ? '' : 'slot')
     ..aOS(8, _omitFieldNames ? '' : 'cursor')
     ..aI(9, _omitFieldNames ? '' : 'pageSize', fieldType: $pb.PbFieldType.OU3)
+    ..pPS(10, _omitFieldNames ? '' : 'repoIds')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3492,6 +3797,9 @@ class GetPluginViewRequest extends $pb.GeneratedMessage {
   $core.bool hasPageSize() => $_has(8);
   @$pb.TagNumber(9)
   void clearPageSize() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $pb.PbList<$core.String> get repoIds => $_getList(9);
 }
 
 class GetPluginViewResponse extends $pb.GeneratedMessage {
@@ -3598,6 +3906,7 @@ class InvokePluginActionRequest extends $pb.GeneratedMessage {
     $core.String? stateJson,
     $core.String? cursor,
     $core.int? pageSize,
+    $core.Iterable<$core.String>? repoIds,
   }) {
     final result = InvokePluginActionRequest._();
     if (pluginId != null) result.pluginId = pluginId;
@@ -3609,6 +3918,7 @@ class InvokePluginActionRequest extends $pb.GeneratedMessage {
     if (stateJson != null) result.stateJson = stateJson;
     if (cursor != null) result.cursor = cursor;
     if (pageSize != null) result.pageSize = pageSize;
+    if (repoIds != null) result.repoIds.addAll(repoIds);
     return result;
   }
 
@@ -3634,6 +3944,7 @@ class InvokePluginActionRequest extends $pb.GeneratedMessage {
     ..aOS(7, _omitFieldNames ? '' : 'stateJson')
     ..aOS(8, _omitFieldNames ? '' : 'cursor')
     ..aI(9, _omitFieldNames ? '' : 'pageSize', fieldType: $pb.PbFieldType.OU3)
+    ..pPS(10, _omitFieldNames ? '' : 'repoIds')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3742,6 +4053,9 @@ class InvokePluginActionRequest extends $pb.GeneratedMessage {
   $core.bool hasPageSize() => $_has(8);
   @$pb.TagNumber(9)
   void clearPageSize() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $pb.PbList<$core.String> get repoIds => $_getList(9);
 }
 
 class PluginUiNavigateTarget extends $pb.GeneratedMessage {
@@ -4053,6 +4367,7 @@ class QueryPluginDataRequest extends $pb.GeneratedMessage {
     $core.String? paramsJson,
     $core.String? knownEtag,
     $core.String? locale,
+    $core.Iterable<$core.String>? repoIds,
   }) {
     final result = QueryPluginDataRequest._();
     if (pluginId != null) result.pluginId = pluginId;
@@ -4062,6 +4377,7 @@ class QueryPluginDataRequest extends $pb.GeneratedMessage {
     if (paramsJson != null) result.paramsJson = paramsJson;
     if (knownEtag != null) result.knownEtag = knownEtag;
     if (locale != null) result.locale = locale;
+    if (repoIds != null) result.repoIds.addAll(repoIds);
     return result;
   }
 
@@ -4085,6 +4401,7 @@ class QueryPluginDataRequest extends $pb.GeneratedMessage {
     ..aOS(5, _omitFieldNames ? '' : 'paramsJson')
     ..aOS(6, _omitFieldNames ? '' : 'knownEtag')
     ..aOS(7, _omitFieldNames ? '' : 'locale')
+    ..pPS(8, _omitFieldNames ? '' : 'repoIds')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -4173,6 +4490,9 @@ class QueryPluginDataRequest extends $pb.GeneratedMessage {
   $core.bool hasLocale() => $_has(6);
   @$pb.TagNumber(7)
   void clearLocale() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $pb.PbList<$core.String> get repoIds => $_getList(7);
 }
 
 class QueryPluginDataResponse extends $pb.GeneratedMessage {
@@ -14321,6 +14641,394 @@ class ReportPluginWindowStateResponse extends $pb.GeneratedMessage {
   $core.bool hasOk() => $_has(0);
   @$pb.TagNumber(1)
   void clearOk() => $_clearField(1);
+}
+
+class PluginActivationContext extends $pb.GeneratedMessage {
+  factory PluginActivationContext({
+    $core.String? surface,
+    $core.String? contextKind,
+    $core.String? sessionId,
+    $core.String? workspaceRoot,
+    $core.Iterable<$core.String>? repoIds,
+    $core.bool? isArchivedSession,
+  }) {
+    final result = PluginActivationContext._();
+    if (surface != null) result.surface = surface;
+    if (contextKind != null) result.contextKind = contextKind;
+    if (sessionId != null) result.sessionId = sessionId;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    if (repoIds != null) result.repoIds.addAll(repoIds);
+    if (isArchivedSession != null) result.isArchivedSession = isArchivedSession;
+    return result;
+  }
+
+  PluginActivationContext._();
+
+  factory PluginActivationContext.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginActivationContext()..mergeFromBuffer(data, registry);
+  factory PluginActivationContext.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginActivationContext()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginActivationContext',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginActivationContext.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'surface')
+    ..aOS(2, _omitFieldNames ? '' : 'contextKind')
+    ..aOS(3, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(4, _omitFieldNames ? '' : 'workspaceRoot')
+    ..pPS(5, _omitFieldNames ? '' : 'repoIds')
+    ..aOB(6, _omitFieldNames ? '' : 'isArchivedSession')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginActivationContext clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginActivationContext copyWith(
+          void Function(PluginActivationContext) updates) =>
+      super.copyWith((message) => updates(message as PluginActivationContext))
+          as PluginActivationContext;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginActivationContext() / PluginActivationContext.new instead')
+  static PluginActivationContext create() => PluginActivationContext._();
+  static $pb.GeneratedMessage $_createMessage() => PluginActivationContext._();
+  @$core.override
+  PluginActivationContext createEmptyInstance() => PluginActivationContext._();
+  @$core.pragma('dart2js:noInline')
+  static PluginActivationContext getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginActivationContext>(
+          PluginActivationContext.$_createMessage);
+  static PluginActivationContext? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get surface => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set surface($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSurface() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSurface() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get contextKind => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set contextKind($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasContextKind() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearContextKind() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get sessionId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set sessionId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSessionId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSessionId() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get workspaceRoot => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set workspaceRoot($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasWorkspaceRoot() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearWorkspaceRoot() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $pb.PbList<$core.String> get repoIds => $_getList(4);
+
+  @$pb.TagNumber(6)
+  $core.bool get isArchivedSession => $_getBF(5);
+  @$pb.TagNumber(6)
+  set isArchivedSession($core.bool value) => $_setBool(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasIsArchivedSession() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearIsArchivedSession() => $_clearField(6);
+}
+
+class EvaluatePluginActivationsRequest extends $pb.GeneratedMessage {
+  factory EvaluatePluginActivationsRequest({
+    PluginActivationContext? context,
+    $core.Iterable<$core.String>? pluginIds,
+    $core.String? locale,
+  }) {
+    final result = EvaluatePluginActivationsRequest._();
+    if (context != null) result.context = context;
+    if (pluginIds != null) result.pluginIds.addAll(pluginIds);
+    if (locale != null) result.locale = locale;
+    return result;
+  }
+
+  EvaluatePluginActivationsRequest._();
+
+  factory EvaluatePluginActivationsRequest.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      EvaluatePluginActivationsRequest()..mergeFromBuffer(data, registry);
+  factory EvaluatePluginActivationsRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      EvaluatePluginActivationsRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'EvaluatePluginActivationsRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: EvaluatePluginActivationsRequest.$_createMessage)
+    ..aOM<PluginActivationContext>(1, _omitFieldNames ? '' : 'context',
+        subBuilder: PluginActivationContext.$_createMessage)
+    ..pPS(2, _omitFieldNames ? '' : 'pluginIds')
+    ..aOS(3, _omitFieldNames ? '' : 'locale')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  EvaluatePluginActivationsRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  EvaluatePluginActivationsRequest copyWith(
+          void Function(EvaluatePluginActivationsRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as EvaluatePluginActivationsRequest))
+          as EvaluatePluginActivationsRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use EvaluatePluginActivationsRequest() / EvaluatePluginActivationsRequest.new instead')
+  static EvaluatePluginActivationsRequest create() =>
+      EvaluatePluginActivationsRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      EvaluatePluginActivationsRequest._();
+  @$core.override
+  EvaluatePluginActivationsRequest createEmptyInstance() =>
+      EvaluatePluginActivationsRequest._();
+  @$core.pragma('dart2js:noInline')
+  static EvaluatePluginActivationsRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<EvaluatePluginActivationsRequest>(
+          EvaluatePluginActivationsRequest.$_createMessage);
+  static EvaluatePluginActivationsRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  PluginActivationContext get context => $_getN(0);
+  @$pb.TagNumber(1)
+  set context(PluginActivationContext value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasContext() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearContext() => $_clearField(1);
+  @$pb.TagNumber(1)
+  PluginActivationContext ensureContext() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<$core.String> get pluginIds => $_getList(1);
+
+  @$pb.TagNumber(3)
+  $core.String get locale => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set locale($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasLocale() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearLocale() => $_clearField(3);
+}
+
+class PluginActivationResult extends $pb.GeneratedMessage {
+  factory PluginActivationResult({
+    $core.String? pluginId,
+    $core.bool? active,
+    $core.String? reasonCode,
+    $core.String? reasonMessage,
+    $core.String? inactiveAction,
+    $core.int? ttlMs,
+    $core.bool? degraded,
+  }) {
+    final result = PluginActivationResult._();
+    if (pluginId != null) result.pluginId = pluginId;
+    if (active != null) result.active = active;
+    if (reasonCode != null) result.reasonCode = reasonCode;
+    if (reasonMessage != null) result.reasonMessage = reasonMessage;
+    if (inactiveAction != null) result.inactiveAction = inactiveAction;
+    if (ttlMs != null) result.ttlMs = ttlMs;
+    if (degraded != null) result.degraded = degraded;
+    return result;
+  }
+
+  PluginActivationResult._();
+
+  factory PluginActivationResult.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginActivationResult()..mergeFromBuffer(data, registry);
+  factory PluginActivationResult.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      PluginActivationResult()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'PluginActivationResult',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: PluginActivationResult.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'pluginId')
+    ..aOB(2, _omitFieldNames ? '' : 'active')
+    ..aOS(3, _omitFieldNames ? '' : 'reasonCode')
+    ..aOS(4, _omitFieldNames ? '' : 'reasonMessage')
+    ..aOS(5, _omitFieldNames ? '' : 'inactiveAction')
+    ..aI(6, _omitFieldNames ? '' : 'ttlMs', fieldType: $pb.PbFieldType.OU3)
+    ..aOB(7, _omitFieldNames ? '' : 'degraded')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginActivationResult clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PluginActivationResult copyWith(
+          void Function(PluginActivationResult) updates) =>
+      super.copyWith((message) => updates(message as PluginActivationResult))
+          as PluginActivationResult;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use PluginActivationResult() / PluginActivationResult.new instead')
+  static PluginActivationResult create() => PluginActivationResult._();
+  static $pb.GeneratedMessage $_createMessage() => PluginActivationResult._();
+  @$core.override
+  PluginActivationResult createEmptyInstance() => PluginActivationResult._();
+  @$core.pragma('dart2js:noInline')
+  static PluginActivationResult getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<PluginActivationResult>(
+          PluginActivationResult.$_createMessage);
+  static PluginActivationResult? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get pluginId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pluginId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPluginId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPluginId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.bool get active => $_getBF(1);
+  @$pb.TagNumber(2)
+  set active($core.bool value) => $_setBool(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasActive() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearActive() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get reasonCode => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set reasonCode($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasReasonCode() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearReasonCode() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get reasonMessage => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set reasonMessage($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasReasonMessage() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearReasonMessage() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get inactiveAction => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set inactiveAction($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasInactiveAction() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearInactiveAction() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get ttlMs => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set ttlMs($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasTtlMs() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearTtlMs() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.bool get degraded => $_getBF(6);
+  @$pb.TagNumber(7)
+  set degraded($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasDegraded() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearDegraded() => $_clearField(7);
+}
+
+class EvaluatePluginActivationsResponse extends $pb.GeneratedMessage {
+  factory EvaluatePluginActivationsResponse({
+    $core.Iterable<PluginActivationResult>? results,
+  }) {
+    final result = EvaluatePluginActivationsResponse._();
+    if (results != null) result.results.addAll(results);
+    return result;
+  }
+
+  EvaluatePluginActivationsResponse._();
+
+  factory EvaluatePluginActivationsResponse.fromBuffer(
+          $core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      EvaluatePluginActivationsResponse()..mergeFromBuffer(data, registry);
+  factory EvaluatePluginActivationsResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      EvaluatePluginActivationsResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'EvaluatePluginActivationsResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: EvaluatePluginActivationsResponse.$_createMessage)
+    ..pPM<PluginActivationResult>(1, _omitFieldNames ? '' : 'results',
+        subBuilder: PluginActivationResult.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  EvaluatePluginActivationsResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  EvaluatePluginActivationsResponse copyWith(
+          void Function(EvaluatePluginActivationsResponse) updates) =>
+      super.copyWith((message) =>
+              updates(message as EvaluatePluginActivationsResponse))
+          as EvaluatePluginActivationsResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use EvaluatePluginActivationsResponse() / EvaluatePluginActivationsResponse.new instead')
+  static EvaluatePluginActivationsResponse create() =>
+      EvaluatePluginActivationsResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      EvaluatePluginActivationsResponse._();
+  @$core.override
+  EvaluatePluginActivationsResponse createEmptyInstance() =>
+      EvaluatePluginActivationsResponse._();
+  @$core.pragma('dart2js:noInline')
+  static EvaluatePluginActivationsResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<EvaluatePluginActivationsResponse>(
+          EvaluatePluginActivationsResponse.$_createMessage);
+  static EvaluatePluginActivationsResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<PluginActivationResult> get results => $_getList(0);
 }
 
 const $core.bool _omitFieldNames =

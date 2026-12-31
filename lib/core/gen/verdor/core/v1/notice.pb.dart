@@ -2511,6 +2511,7 @@ class PluginUiEffectNotice extends $pb.GeneratedMessage {
     $2.PluginUiNavigateTarget? navigateTarget,
     $core.bool? refreshBoardStatus,
     $core.String? sessionId,
+    $core.bool? refreshActivation,
   }) {
     final result = PluginUiEffectNotice._();
     if (pluginId != null) result.pluginId = pluginId;
@@ -2527,6 +2528,7 @@ class PluginUiEffectNotice extends $pb.GeneratedMessage {
     if (refreshBoardStatus != null)
       result.refreshBoardStatus = refreshBoardStatus;
     if (sessionId != null) result.sessionId = sessionId;
+    if (refreshActivation != null) result.refreshActivation = refreshActivation;
     return result;
   }
 
@@ -2558,6 +2560,7 @@ class PluginUiEffectNotice extends $pb.GeneratedMessage {
         subBuilder: $2.PluginUiNavigateTarget.$_createMessage)
     ..aOB(12, _omitFieldNames ? '' : 'refreshBoardStatus')
     ..aOS(13, _omitFieldNames ? '' : 'sessionId')
+    ..aOB(14, _omitFieldNames ? '' : 'refreshActivation')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2701,6 +2704,15 @@ class PluginUiEffectNotice extends $pb.GeneratedMessage {
   $core.bool hasSessionId() => $_has(12);
   @$pb.TagNumber(13)
   void clearSessionId() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.bool get refreshActivation => $_getBF(13);
+  @$pb.TagNumber(14)
+  set refreshActivation($core.bool value) => $_setBool(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasRefreshActivation() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearRefreshActivation() => $_clearField(14);
 }
 
 class PluginViewPatchedNotice extends $pb.GeneratedMessage {
