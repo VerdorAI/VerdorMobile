@@ -992,6 +992,7 @@ class PluginToolProgressCallback extends $pb.GeneratedMessage {
     $core.Iterable<$2.PluginToolBadge>? badges,
     $core.Iterable<PluginToolProgressStep>? steps,
     $core.int? ttlMs,
+    $core.bool? spinning,
   }) {
     final result = PluginToolProgressCallback._();
     if (executionId != null) result.executionId = executionId;
@@ -1011,6 +1012,7 @@ class PluginToolProgressCallback extends $pb.GeneratedMessage {
     if (badges != null) result.badges.addAll(badges);
     if (steps != null) result.steps.addAll(steps);
     if (ttlMs != null) result.ttlMs = ttlMs;
+    if (spinning != null) result.spinning = spinning;
     return result;
   }
 
@@ -1050,6 +1052,7 @@ class PluginToolProgressCallback extends $pb.GeneratedMessage {
     ..pPM<PluginToolProgressStep>(16, _omitFieldNames ? '' : 'steps',
         subBuilder: PluginToolProgressStep.$_createMessage)
     ..aI(17, _omitFieldNames ? '' : 'ttlMs', fieldType: $pb.PbFieldType.OU3)
+    ..aOB(18, _omitFieldNames ? '' : 'spinning')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1219,6 +1222,17 @@ class PluginToolProgressCallback extends $pb.GeneratedMessage {
   $core.bool hasTtlMs() => $_has(16);
   @$pb.TagNumber(17)
   void clearTtlMs() => $_clearField(17);
+
+  /// Optional explicit control over the left Timeline rail spinner during live progress.
+  /// Omitted defaults to spinning (true) for running/waiting phases; false pauses the rail spinner.
+  @$pb.TagNumber(18)
+  $core.bool get spinning => $_getBF(17);
+  @$pb.TagNumber(18)
+  set spinning($core.bool value) => $_setBool(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasSpinning() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearSpinning() => $_clearField(18);
 }
 
 const $core.bool _omitFieldNames =

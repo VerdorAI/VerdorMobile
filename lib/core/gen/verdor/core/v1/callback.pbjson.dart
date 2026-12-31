@@ -346,9 +346,19 @@ const PluginToolProgressCallback$json = {
       '10': 'steps'
     },
     {'1': 'ttl_ms', '3': 17, '4': 1, '5': 13, '10': 'ttlMs'},
+    {
+      '1': 'spinning',
+      '3': 18,
+      '4': 1,
+      '5': 8,
+      '9': 1,
+      '10': 'spinning',
+      '17': true
+    },
   ],
   '8': [
     {'1': '_percent'},
+    {'1': '_spinning'},
   ],
 };
 
@@ -365,4 +375,5 @@ final $typed_data.Uint8List pluginToolProgressCallbackDescriptor = $convert.base
     'HwoLdG90YWxfc3RlcHMYDiABKA1SCnRvdGFsU3RlcHMSNwoGYmFkZ2VzGA8gAygLMh8udmVyZG'
     '9yLmNvcmUudjEuUGx1Z2luVG9vbEJhZGdlUgZiYWRnZXMSPAoFc3RlcHMYECADKAsyJi52ZXJk'
     'b3IuY29yZS52MS5QbHVnaW5Ub29sUHJvZ3Jlc3NTdGVwUgVzdGVwcxIVCgZ0dGxfbXMYESABKA'
-    '1SBXR0bE1zQgoKCF9wZXJjZW50');
+    '1SBXR0bE1zEh8KCHNwaW5uaW5nGBIgASgISAFSCHNwaW5uaW5niAEBQgoKCF9wZXJjZW50QgsK'
+    'CV9zcGlubmluZw==');
