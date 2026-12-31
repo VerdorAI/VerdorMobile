@@ -8,6 +8,7 @@ library;
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:verdor_mobile/domain/timeline/quick_shell_models.dart';
 import 'package:verdor_mobile/ui/icons/verdor_icons.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
@@ -19,6 +20,9 @@ class MarkdownRenderer extends StatelessWidget {
     required this.tokens,
     required this.markdown,
     this.onTapFileChip,
+    this.isStreaming = false,
+    this.canRunShellCodeBlock = false,
+    this.onRunShellCodeBlock,
   });
 
   /// 当前主题令牌。
@@ -29,6 +33,16 @@ class MarkdownRenderer extends StatelessWidget {
 
   /// 点击行内 `@file` 或代码路径芯片时的回调（用于平推进入全屏工作区定位 Diff）。
   final ValueChanged<String>? onTapFileChip;
+
+  /// 当前 Markdown 文本是否仍在流式增量输出中（流式期间禁止开放代码块运行按钮）。
+  final bool isStreaming;
+
+  /// 当前连接的远端节点与会话状态是否允许一键运行标准 Shell 代码块（`design/0104`）。
+  final bool canRunShellCodeBlock;
+
+  /// 点击已闭合标准 Shell 代码块「运行」按钮时的纯展示委托回调（参数依次为命令正文、语言标签、块序号）。
+  final void Function(String command, String language, int blockIndex)?
+  onRunShellCodeBlock;
 
   @override
   Widget build(BuildContext context) {
@@ -100,10 +114,31 @@ class MarkdownRenderer extends StatelessWidget {
               .toList(growable: false),
         ),
       ),
-      _CodeBlock(:final language, :final code) => Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: _CopyableCodeBlock(tokens: t, language: language, code: code),
-      ),
+      _CodeBlock(
+        :final language,
+        :final code,
+        :final isFenceClosed,
+        :final blockIndex,
+      ) =>
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _CopyableCodeBlock(
+            tokens: t,
+            language: language,
+            code: code,
+            blockIndex: blockIndex,
+            canRun:
+                !isStreaming &&
+                isFenceClosed &&
+                canRunShellCodeBlock &&
+                onRunShellCodeBlock != null &&
+                isQuickShellRunnableLanguage(language) &&
+                code.trim().isNotEmpty,
+            onRun: onRunShellCodeBlock == null
+                ? null
+                : () => onRunShellCodeBlock!(code, language, blockIndex),
+          ),
+        ),
       _TableBlock(:final headers, :final rows) => Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: SingleChildScrollView(
@@ -290,6 +325,7 @@ class MarkdownRenderer extends StatelessWidget {
     final lines = raw.split('\n');
     final blocks = <_MdBlock>[];
     var i = 0;
+    var fenceIndex = 0;
 
     while (i < lines.length) {
       final line = lines[i];
@@ -310,13 +346,16 @@ class MarkdownRenderer extends StatelessWidget {
           codeBuf.write(lines[i]);
           i++;
         }
-        if (i < lines.length) {
+        final isFenceClosed = i < lines.length;
+        if (isFenceClosed) {
           i++;
         }
         blocks.add(
           _CodeBlock(
             language: lang.isEmpty ? 'code' : lang,
             code: codeBuf.toString(),
+            isFenceClosed: isFenceClosed,
+            blockIndex: fenceIndex++,
           ),
         );
         continue;
@@ -417,9 +456,16 @@ final class _BulletBlock extends _MdBlock {
 }
 
 final class _CodeBlock extends _MdBlock {
-  const _CodeBlock({required this.language, required this.code});
+  const _CodeBlock({
+    required this.language,
+    required this.code,
+    required this.isFenceClosed,
+    required this.blockIndex,
+  });
   final String language; // 围栏代码块声明语言标识。
   final String code; // 代码块原始正文。
+  final bool isFenceClosed; // 是否已扫描到对应的闭合围栏（未闭合时禁止运行）。
+  final int blockIndex; // 文档内围栏代码块确定性序号。
 }
 
 final class _TableBlock extends _MdBlock {
@@ -433,11 +479,17 @@ class _CopyableCodeBlock extends StatefulWidget {
     required this.tokens,
     required this.language,
     required this.code,
+    required this.blockIndex,
+    this.canRun = false,
+    this.onRun,
   });
 
   final PaperInkTokens tokens; // 当前双配色四态主题令牌。
   final String language; // 顶栏展示的代码语言名。
   final String code; // 待展示与一键复制的代码正文。
+  final int blockIndex; // 代码块序号（用于稳定测试键）。
+  final bool canRun; // 是否允许展示「运行」动作按钮。
+  final VoidCallback? onRun; // 点击「运行」按钮时的委托回调。
 
   @override
   State<_CopyableCodeBlock> createState() => _CopyableCodeBlockState();
@@ -486,26 +538,74 @@ class _CopyableCodeBlockState extends State<_CopyableCodeBlock> {
                     color: t.mutedForeground,
                   ),
                 ),
-                GestureDetector(
-                  onTap: _copy,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: _copied ? t.doneSoft : t.secondary,
-                      borderRadius: BorderRadius.circular(MobileRadii.micro),
-                    ),
-                    child: Text(
-                      _copied ? '已复制' : '复制',
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w500,
-                        color: _copied ? t.done : t.mutedForeground,
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    if (widget.canRun && widget.onRun != null) ...<Widget>[
+                      GestureDetector(
+                        key: ValueKey<String>(
+                          'markdown_code_run_button_${widget.blockIndex}',
+                        ),
+                        behavior: HitTestBehavior.opaque,
+                        onTap: widget.onRun,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: t.emphasisSoft,
+                            borderRadius: BorderRadius.circular(
+                              MobileRadii.micro,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              VerdorIcon(
+                                VerdorIconKind.play,
+                                size: 10.5,
+                                color: t.emphasis,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                '运行',
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: t.emphasis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                    ],
+                    GestureDetector(
+                      onTap: _copy,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: _copied ? t.doneSoft : t.secondary,
+                          borderRadius: BorderRadius.circular(
+                            MobileRadii.micro,
+                          ),
+                        ),
+                        child: Text(
+                          _copied ? '已复制' : '复制',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w500,
+                            color: _copied ? t.done : t.mutedForeground,
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
               ],
             ),

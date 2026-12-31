@@ -616,12 +616,323 @@ class AttachmentContentBlock extends $pb.GeneratedMessage {
   void clearThumbnailData() => $_clearField(6);
 }
 
+class QuickShellContentBlock extends $pb.GeneratedMessage {
+  factory QuickShellContentBlock({
+    $core.String? taskId,
+    $core.String? command,
+    $core.String? workingDir,
+    $core.String? shellHint,
+    $4.QuickShellSource? source,
+    $2.TaskStatus? status,
+    $core.int? exitCode,
+    $core.bool? hasExitCode_8,
+    $fixnum.Int64? durationMs,
+    $core.String? outputPreview,
+    $core.bool? outputTruncated,
+    $core.int? totalLines,
+    $fixnum.Int64? totalBytes,
+    $core.bool? rawLogRolled,
+    $core.bool? binaryOmitted,
+    $core.bool? transcriptAvailable,
+    $core.String? detectedLocalUrl,
+    $core.bool? detachedToBackground,
+    QuickShellContinuationState? continuationState,
+    $core.String? continuationTurnId,
+    $core.String? userNote,
+  }) {
+    final result = QuickShellContentBlock._();
+    if (taskId != null) result.taskId = taskId;
+    if (command != null) result.command = command;
+    if (workingDir != null) result.workingDir = workingDir;
+    if (shellHint != null) result.shellHint = shellHint;
+    if (source != null) result.source = source;
+    if (status != null) result.status = status;
+    if (exitCode != null) result.exitCode = exitCode;
+    if (hasExitCode_8 != null) result.hasExitCode_8 = hasExitCode_8;
+    if (durationMs != null) result.durationMs = durationMs;
+    if (outputPreview != null) result.outputPreview = outputPreview;
+    if (outputTruncated != null) result.outputTruncated = outputTruncated;
+    if (totalLines != null) result.totalLines = totalLines;
+    if (totalBytes != null) result.totalBytes = totalBytes;
+    if (rawLogRolled != null) result.rawLogRolled = rawLogRolled;
+    if (binaryOmitted != null) result.binaryOmitted = binaryOmitted;
+    if (transcriptAvailable != null)
+      result.transcriptAvailable = transcriptAvailable;
+    if (detectedLocalUrl != null) result.detectedLocalUrl = detectedLocalUrl;
+    if (detachedToBackground != null)
+      result.detachedToBackground = detachedToBackground;
+    if (continuationState != null) result.continuationState = continuationState;
+    if (continuationTurnId != null)
+      result.continuationTurnId = continuationTurnId;
+    if (userNote != null) result.userNote = userNote;
+    return result;
+  }
+
+  QuickShellContentBlock._();
+
+  factory QuickShellContentBlock.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      QuickShellContentBlock()..mergeFromBuffer(data, registry);
+  factory QuickShellContentBlock.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      QuickShellContentBlock()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'QuickShellContentBlock',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: QuickShellContentBlock.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'taskId')
+    ..aOS(2, _omitFieldNames ? '' : 'command')
+    ..aOS(3, _omitFieldNames ? '' : 'workingDir')
+    ..aOS(4, _omitFieldNames ? '' : 'shellHint')
+    ..aE<$4.QuickShellSource>(5, _omitFieldNames ? '' : 'source',
+        enumValues: $4.QuickShellSource.values)
+    ..aE<$2.TaskStatus>(6, _omitFieldNames ? '' : 'status',
+        enumValues: $2.TaskStatus.values)
+    ..aI(7, _omitFieldNames ? '' : 'exitCode')
+    ..aOB(8, _omitFieldNames ? '' : 'hasExitCode')
+    ..aInt64(9, _omitFieldNames ? '' : 'durationMs')
+    ..aOS(10, _omitFieldNames ? '' : 'outputPreview')
+    ..aOB(11, _omitFieldNames ? '' : 'outputTruncated')
+    ..aI(12, _omitFieldNames ? '' : 'totalLines',
+        fieldType: $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(
+        13, _omitFieldNames ? '' : 'totalBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOB(14, _omitFieldNames ? '' : 'rawLogRolled')
+    ..aOB(15, _omitFieldNames ? '' : 'binaryOmitted')
+    ..aOB(16, _omitFieldNames ? '' : 'transcriptAvailable')
+    ..aOS(17, _omitFieldNames ? '' : 'detectedLocalUrl')
+    ..aOB(18, _omitFieldNames ? '' : 'detachedToBackground')
+    ..aE<QuickShellContinuationState>(
+        19, _omitFieldNames ? '' : 'continuationState',
+        enumValues: QuickShellContinuationState.values)
+    ..aOS(20, _omitFieldNames ? '' : 'continuationTurnId')
+    ..aOS(21, _omitFieldNames ? '' : 'userNote')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  QuickShellContentBlock clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  QuickShellContentBlock copyWith(
+          void Function(QuickShellContentBlock) updates) =>
+      super.copyWith((message) => updates(message as QuickShellContentBlock))
+          as QuickShellContentBlock;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use QuickShellContentBlock() / QuickShellContentBlock.new instead')
+  static QuickShellContentBlock create() => QuickShellContentBlock._();
+  static $pb.GeneratedMessage $_createMessage() => QuickShellContentBlock._();
+  @$core.override
+  QuickShellContentBlock createEmptyInstance() => QuickShellContentBlock._();
+  @$core.pragma('dart2js:noInline')
+  static QuickShellContentBlock getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<QuickShellContentBlock>(
+          QuickShellContentBlock.$_createMessage);
+  static QuickShellContentBlock? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get taskId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set taskId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTaskId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTaskId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get command => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set command($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCommand() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCommand() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get workingDir => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set workingDir($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasWorkingDir() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearWorkingDir() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get shellHint => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set shellHint($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasShellHint() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearShellHint() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $4.QuickShellSource get source => $_getN(4);
+  @$pb.TagNumber(5)
+  set source($4.QuickShellSource value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSource() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSource() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $2.TaskStatus get status => $_getN(5);
+  @$pb.TagNumber(6)
+  set status($2.TaskStatus value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasStatus() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearStatus() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.int get exitCode => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set exitCode($core.int value) => $_setSignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasExitCode() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearExitCode() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.bool get hasExitCode_8 => $_getBF(7);
+  @$pb.TagNumber(8)
+  set hasExitCode_8($core.bool value) => $_setBool(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasHasExitCode_8() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearHasExitCode_8() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $fixnum.Int64 get durationMs => $_getI64(8);
+  @$pb.TagNumber(9)
+  set durationMs($fixnum.Int64 value) => $_setInt64(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasDurationMs() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearDurationMs() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get outputPreview => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set outputPreview($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasOutputPreview() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearOutputPreview() => $_clearField(10);
+
+  @$pb.TagNumber(11)
+  $core.bool get outputTruncated => $_getBF(10);
+  @$pb.TagNumber(11)
+  set outputTruncated($core.bool value) => $_setBool(10, value);
+  @$pb.TagNumber(11)
+  $core.bool hasOutputTruncated() => $_has(10);
+  @$pb.TagNumber(11)
+  void clearOutputTruncated() => $_clearField(11);
+
+  @$pb.TagNumber(12)
+  $core.int get totalLines => $_getIZ(11);
+  @$pb.TagNumber(12)
+  set totalLines($core.int value) => $_setUnsignedInt32(11, value);
+  @$pb.TagNumber(12)
+  $core.bool hasTotalLines() => $_has(11);
+  @$pb.TagNumber(12)
+  void clearTotalLines() => $_clearField(12);
+
+  @$pb.TagNumber(13)
+  $fixnum.Int64 get totalBytes => $_getI64(12);
+  @$pb.TagNumber(13)
+  set totalBytes($fixnum.Int64 value) => $_setInt64(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasTotalBytes() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearTotalBytes() => $_clearField(13);
+
+  @$pb.TagNumber(14)
+  $core.bool get rawLogRolled => $_getBF(13);
+  @$pb.TagNumber(14)
+  set rawLogRolled($core.bool value) => $_setBool(13, value);
+  @$pb.TagNumber(14)
+  $core.bool hasRawLogRolled() => $_has(13);
+  @$pb.TagNumber(14)
+  void clearRawLogRolled() => $_clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.bool get binaryOmitted => $_getBF(14);
+  @$pb.TagNumber(15)
+  set binaryOmitted($core.bool value) => $_setBool(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasBinaryOmitted() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearBinaryOmitted() => $_clearField(15);
+
+  @$pb.TagNumber(16)
+  $core.bool get transcriptAvailable => $_getBF(15);
+  @$pb.TagNumber(16)
+  set transcriptAvailable($core.bool value) => $_setBool(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasTranscriptAvailable() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearTranscriptAvailable() => $_clearField(16);
+
+  @$pb.TagNumber(17)
+  $core.String get detectedLocalUrl => $_getSZ(16);
+  @$pb.TagNumber(17)
+  set detectedLocalUrl($core.String value) => $_setString(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasDetectedLocalUrl() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearDetectedLocalUrl() => $_clearField(17);
+
+  @$pb.TagNumber(18)
+  $core.bool get detachedToBackground => $_getBF(17);
+  @$pb.TagNumber(18)
+  set detachedToBackground($core.bool value) => $_setBool(17, value);
+  @$pb.TagNumber(18)
+  $core.bool hasDetachedToBackground() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearDetachedToBackground() => $_clearField(18);
+
+  @$pb.TagNumber(19)
+  QuickShellContinuationState get continuationState => $_getN(18);
+  @$pb.TagNumber(19)
+  set continuationState(QuickShellContinuationState value) =>
+      $_setField(19, value);
+  @$pb.TagNumber(19)
+  $core.bool hasContinuationState() => $_has(18);
+  @$pb.TagNumber(19)
+  void clearContinuationState() => $_clearField(19);
+
+  @$pb.TagNumber(20)
+  $core.String get continuationTurnId => $_getSZ(19);
+  @$pb.TagNumber(20)
+  set continuationTurnId($core.String value) => $_setString(19, value);
+  @$pb.TagNumber(20)
+  $core.bool hasContinuationTurnId() => $_has(19);
+  @$pb.TagNumber(20)
+  void clearContinuationTurnId() => $_clearField(20);
+
+  @$pb.TagNumber(21)
+  $core.String get userNote => $_getSZ(20);
+  @$pb.TagNumber(21)
+  set userNote($core.String value) => $_setString(20, value);
+  @$pb.TagNumber(21)
+  $core.bool hasUserNote() => $_has(20);
+  @$pb.TagNumber(21)
+  void clearUserNote() => $_clearField(21);
+}
+
 enum ContentBlock_Block {
   text,
   thinking,
   toolUse,
   toolResult,
   attachment,
+  quickShell,
   notSet
 }
 
@@ -632,6 +943,7 @@ class ContentBlock extends $pb.GeneratedMessage {
     ToolUseContentBlock? toolUse,
     ToolResultContentBlock? toolResult,
     AttachmentContentBlock? attachment,
+    QuickShellContentBlock? quickShell,
   }) {
     final result = ContentBlock._();
     if (text != null) result.text = text;
@@ -639,6 +951,7 @@ class ContentBlock extends $pb.GeneratedMessage {
     if (toolUse != null) result.toolUse = toolUse;
     if (toolResult != null) result.toolResult = toolResult;
     if (attachment != null) result.attachment = attachment;
+    if (quickShell != null) result.quickShell = quickShell;
     return result;
   }
 
@@ -658,13 +971,14 @@ class ContentBlock extends $pb.GeneratedMessage {
     12: ContentBlock_Block.toolUse,
     13: ContentBlock_Block.toolResult,
     14: ContentBlock_Block.attachment,
+    15: ContentBlock_Block.quickShell,
     0: ContentBlock_Block.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ContentBlock',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: ContentBlock.$_createMessage)
-    ..oo(0, [10, 11, 12, 13, 14])
+    ..oo(0, [10, 11, 12, 13, 14, 15])
     ..aOM<TextContentBlock>(10, _omitFieldNames ? '' : 'text',
         subBuilder: TextContentBlock.$_createMessage)
     ..aOM<ThinkingContentBlock>(11, _omitFieldNames ? '' : 'thinking',
@@ -675,6 +989,8 @@ class ContentBlock extends $pb.GeneratedMessage {
         subBuilder: ToolResultContentBlock.$_createMessage)
     ..aOM<AttachmentContentBlock>(14, _omitFieldNames ? '' : 'attachment',
         subBuilder: AttachmentContentBlock.$_createMessage)
+    ..aOM<QuickShellContentBlock>(15, _omitFieldNames ? '' : 'quickShell',
+        subBuilder: QuickShellContentBlock.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -704,12 +1020,14 @@ class ContentBlock extends $pb.GeneratedMessage {
   @$pb.TagNumber(12)
   @$pb.TagNumber(13)
   @$pb.TagNumber(14)
+  @$pb.TagNumber(15)
   ContentBlock_Block whichBlock() => _ContentBlock_BlockByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(10)
   @$pb.TagNumber(11)
   @$pb.TagNumber(12)
   @$pb.TagNumber(13)
   @$pb.TagNumber(14)
+  @$pb.TagNumber(15)
   void clearBlock() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(10)
@@ -766,6 +1084,17 @@ class ContentBlock extends $pb.GeneratedMessage {
   void clearAttachment() => $_clearField(14);
   @$pb.TagNumber(14)
   AttachmentContentBlock ensureAttachment() => $_ensure(4);
+
+  @$pb.TagNumber(15)
+  QuickShellContentBlock get quickShell => $_getN(5);
+  @$pb.TagNumber(15)
+  set quickShell(QuickShellContentBlock value) => $_setField(15, value);
+  @$pb.TagNumber(15)
+  $core.bool hasQuickShell() => $_has(5);
+  @$pb.TagNumber(15)
+  void clearQuickShell() => $_clearField(15);
+  @$pb.TagNumber(15)
+  QuickShellContentBlock ensureQuickShell() => $_ensure(5);
 }
 
 /// The exact provider and model requested for this turn, not the session default.
@@ -4894,6 +5223,7 @@ enum SessionServerFrame_Event {
   planUpdated,
   backgroundTaskUpdated,
   nativeToolUpdated,
+  quickShellUpdated,
   notSet
 }
 
@@ -4937,6 +5267,7 @@ class SessionServerFrame extends $pb.GeneratedMessage {
     PlanUpdatedEvent? planUpdated,
     $4.BackgroundTaskSummary? backgroundTaskUpdated,
     $1.NativeToolUpdatedEvent? nativeToolUpdated,
+    QuickShellUpdatedEvent? quickShellUpdated,
   }) {
     final result = SessionServerFrame._();
     if (sessionId != null) result.sessionId = sessionId;
@@ -4985,6 +5316,7 @@ class SessionServerFrame extends $pb.GeneratedMessage {
     if (backgroundTaskUpdated != null)
       result.backgroundTaskUpdated = backgroundTaskUpdated;
     if (nativeToolUpdated != null) result.nativeToolUpdated = nativeToolUpdated;
+    if (quickShellUpdated != null) result.quickShellUpdated = quickShellUpdated;
     return result;
   }
 
@@ -5033,6 +5365,7 @@ class SessionServerFrame extends $pb.GeneratedMessage {
     41: SessionServerFrame_Event.planUpdated,
     42: SessionServerFrame_Event.backgroundTaskUpdated,
     43: SessionServerFrame_Event.nativeToolUpdated,
+    44: SessionServerFrame_Event.quickShellUpdated,
     0: SessionServerFrame_Event.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
@@ -5073,7 +5406,8 @@ class SessionServerFrame extends $pb.GeneratedMessage {
       40,
       41,
       42,
-      43
+      43,
+      44
     ])
     ..aOS(1, _omitFieldNames ? '' : 'sessionId')
     ..a<$fixnum.Int64>(2, _omitFieldNames ? '' : 'seq', $pb.PbFieldType.OU6,
@@ -5164,6 +5498,9 @@ class SessionServerFrame extends $pb.GeneratedMessage {
     ..aOM<$1.NativeToolUpdatedEvent>(
         43, _omitFieldNames ? '' : 'nativeToolUpdated',
         subBuilder: $1.NativeToolUpdatedEvent.$_createMessage)
+    ..aOM<QuickShellUpdatedEvent>(
+        44, _omitFieldNames ? '' : 'quickShellUpdated',
+        subBuilder: QuickShellUpdatedEvent.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5222,6 +5559,7 @@ class SessionServerFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(41)
   @$pb.TagNumber(42)
   @$pb.TagNumber(43)
+  @$pb.TagNumber(44)
   SessionServerFrame_Event whichEvent() =>
       _SessionServerFrame_EventByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(10)
@@ -5258,6 +5596,7 @@ class SessionServerFrame extends $pb.GeneratedMessage {
   @$pb.TagNumber(41)
   @$pb.TagNumber(42)
   @$pb.TagNumber(43)
+  @$pb.TagNumber(44)
   void clearEvent() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -5680,6 +6019,91 @@ class SessionServerFrame extends $pb.GeneratedMessage {
   void clearNativeToolUpdated() => $_clearField(43);
   @$pb.TagNumber(43)
   $1.NativeToolUpdatedEvent ensureNativeToolUpdated() => $_ensure(37);
+
+  @$pb.TagNumber(44)
+  QuickShellUpdatedEvent get quickShellUpdated => $_getN(38);
+  @$pb.TagNumber(44)
+  set quickShellUpdated(QuickShellUpdatedEvent value) => $_setField(44, value);
+  @$pb.TagNumber(44)
+  $core.bool hasQuickShellUpdated() => $_has(38);
+  @$pb.TagNumber(44)
+  void clearQuickShellUpdated() => $_clearField(44);
+  @$pb.TagNumber(44)
+  QuickShellUpdatedEvent ensureQuickShellUpdated() => $_ensure(38);
+}
+
+class QuickShellUpdatedEvent extends $pb.GeneratedMessage {
+  factory QuickShellUpdatedEvent({
+    $core.String? messageId,
+    QuickShellContentBlock? block,
+  }) {
+    final result = QuickShellUpdatedEvent._();
+    if (messageId != null) result.messageId = messageId;
+    if (block != null) result.block = block;
+    return result;
+  }
+
+  QuickShellUpdatedEvent._();
+
+  factory QuickShellUpdatedEvent.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      QuickShellUpdatedEvent()..mergeFromBuffer(data, registry);
+  factory QuickShellUpdatedEvent.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      QuickShellUpdatedEvent()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'QuickShellUpdatedEvent',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: QuickShellUpdatedEvent.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'messageId')
+    ..aOM<QuickShellContentBlock>(2, _omitFieldNames ? '' : 'block',
+        subBuilder: QuickShellContentBlock.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  QuickShellUpdatedEvent clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  QuickShellUpdatedEvent copyWith(
+          void Function(QuickShellUpdatedEvent) updates) =>
+      super.copyWith((message) => updates(message as QuickShellUpdatedEvent))
+          as QuickShellUpdatedEvent;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use QuickShellUpdatedEvent() / QuickShellUpdatedEvent.new instead')
+  static QuickShellUpdatedEvent create() => QuickShellUpdatedEvent._();
+  static $pb.GeneratedMessage $_createMessage() => QuickShellUpdatedEvent._();
+  @$core.override
+  QuickShellUpdatedEvent createEmptyInstance() => QuickShellUpdatedEvent._();
+  @$core.pragma('dart2js:noInline')
+  static QuickShellUpdatedEvent getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<QuickShellUpdatedEvent>(
+          QuickShellUpdatedEvent.$_createMessage);
+  static QuickShellUpdatedEvent? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get messageId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set messageId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMessageId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMessageId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  QuickShellContentBlock get block => $_getN(1);
+  @$pb.TagNumber(2)
+  set block(QuickShellContentBlock value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasBlock() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearBlock() => $_clearField(2);
+  @$pb.TagNumber(2)
+  QuickShellContentBlock ensureBlock() => $_ensure(1);
 }
 
 /// Authoritative session runtime state projection with monotonic revision (BUG 0112).
@@ -10136,6 +10560,8 @@ enum SendSessionCommandRequest_Command {
   releaseSessionControl,
   deliverTurn,
   cancelPendingArchive,
+  runQuickShell,
+  continueQuickShell,
   notSet
 }
 
@@ -10158,6 +10584,8 @@ class SendSessionCommandRequest extends $pb.GeneratedMessage {
     ReleaseSessionControlCommand? releaseSessionControl,
     DeliverTurnCommand? deliverTurn,
     CancelPendingArchiveCommand? cancelPendingArchive,
+    RunQuickShellCommand? runQuickShell,
+    ContinueQuickShellCommand? continueQuickShell,
   }) {
     final result = SendSessionCommandRequest._();
     if (sessionId != null) result.sessionId = sessionId;
@@ -10179,6 +10607,9 @@ class SendSessionCommandRequest extends $pb.GeneratedMessage {
     if (deliverTurn != null) result.deliverTurn = deliverTurn;
     if (cancelPendingArchive != null)
       result.cancelPendingArchive = cancelPendingArchive;
+    if (runQuickShell != null) result.runQuickShell = runQuickShell;
+    if (continueQuickShell != null)
+      result.continueQuickShell = continueQuickShell;
     return result;
   }
 
@@ -10207,13 +10638,15 @@ class SendSessionCommandRequest extends $pb.GeneratedMessage {
     21: SendSessionCommandRequest_Command.releaseSessionControl,
     22: SendSessionCommandRequest_Command.deliverTurn,
     23: SendSessionCommandRequest_Command.cancelPendingArchive,
+    24: SendSessionCommandRequest_Command.runQuickShell,
+    25: SendSessionCommandRequest_Command.continueQuickShell,
     0: SendSessionCommandRequest_Command.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'SendSessionCommandRequest',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: SendSessionCommandRequest.$_createMessage)
-    ..oo(0, [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23])
+    ..oo(0, [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25])
     ..aOS(1, _omitFieldNames ? '' : 'sessionId')
     ..aOS(2, _omitFieldNames ? '' : 'clientCmdId')
     ..a<$fixnum.Int64>(
@@ -10250,6 +10683,11 @@ class SendSessionCommandRequest extends $pb.GeneratedMessage {
     ..aOM<CancelPendingArchiveCommand>(
         23, _omitFieldNames ? '' : 'cancelPendingArchive',
         subBuilder: CancelPendingArchiveCommand.$_createMessage)
+    ..aOM<RunQuickShellCommand>(24, _omitFieldNames ? '' : 'runQuickShell',
+        subBuilder: RunQuickShellCommand.$_createMessage)
+    ..aOM<ContinueQuickShellCommand>(
+        25, _omitFieldNames ? '' : 'continueQuickShell',
+        subBuilder: ContinueQuickShellCommand.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -10292,6 +10730,8 @@ class SendSessionCommandRequest extends $pb.GeneratedMessage {
   @$pb.TagNumber(21)
   @$pb.TagNumber(22)
   @$pb.TagNumber(23)
+  @$pb.TagNumber(24)
+  @$pb.TagNumber(25)
   SendSessionCommandRequest_Command whichCommand() =>
       _SendSessionCommandRequest_CommandByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(10)
@@ -10308,6 +10748,8 @@ class SendSessionCommandRequest extends $pb.GeneratedMessage {
   @$pb.TagNumber(21)
   @$pb.TagNumber(22)
   @$pb.TagNumber(23)
+  @$pb.TagNumber(24)
+  @$pb.TagNumber(25)
   void clearCommand() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -10493,6 +10935,305 @@ class SendSessionCommandRequest extends $pb.GeneratedMessage {
   void clearCancelPendingArchive() => $_clearField(23);
   @$pb.TagNumber(23)
   CancelPendingArchiveCommand ensureCancelPendingArchive() => $_ensure(16);
+
+  @$pb.TagNumber(24)
+  RunQuickShellCommand get runQuickShell => $_getN(17);
+  @$pb.TagNumber(24)
+  set runQuickShell(RunQuickShellCommand value) => $_setField(24, value);
+  @$pb.TagNumber(24)
+  $core.bool hasRunQuickShell() => $_has(17);
+  @$pb.TagNumber(24)
+  void clearRunQuickShell() => $_clearField(24);
+  @$pb.TagNumber(24)
+  RunQuickShellCommand ensureRunQuickShell() => $_ensure(17);
+
+  @$pb.TagNumber(25)
+  ContinueQuickShellCommand get continueQuickShell => $_getN(18);
+  @$pb.TagNumber(25)
+  set continueQuickShell(ContinueQuickShellCommand value) =>
+      $_setField(25, value);
+  @$pb.TagNumber(25)
+  $core.bool hasContinueQuickShell() => $_has(18);
+  @$pb.TagNumber(25)
+  void clearContinueQuickShell() => $_clearField(25);
+  @$pb.TagNumber(25)
+  ContinueQuickShellCommand ensureContinueQuickShell() => $_ensure(18);
+}
+
+class RunQuickShellCommand extends $pb.GeneratedMessage {
+  factory RunQuickShellCommand({
+    $core.String? command,
+    $core.String? workingDir,
+    $core.String? shellHint,
+    $4.QuickShellSource? source,
+    $core.bool? autoContinueAi,
+    $core.int? cols,
+    $core.int? rows,
+    $core.String? modelProvider,
+    $core.String? modelId,
+    $core.String? workspaceRoot,
+  }) {
+    final result = RunQuickShellCommand._();
+    if (command != null) result.command = command;
+    if (workingDir != null) result.workingDir = workingDir;
+    if (shellHint != null) result.shellHint = shellHint;
+    if (source != null) result.source = source;
+    if (autoContinueAi != null) result.autoContinueAi = autoContinueAi;
+    if (cols != null) result.cols = cols;
+    if (rows != null) result.rows = rows;
+    if (modelProvider != null) result.modelProvider = modelProvider;
+    if (modelId != null) result.modelId = modelId;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    return result;
+  }
+
+  RunQuickShellCommand._();
+
+  factory RunQuickShellCommand.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RunQuickShellCommand()..mergeFromBuffer(data, registry);
+  factory RunQuickShellCommand.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RunQuickShellCommand()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RunQuickShellCommand',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RunQuickShellCommand.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'command')
+    ..aOS(2, _omitFieldNames ? '' : 'workingDir')
+    ..aOS(3, _omitFieldNames ? '' : 'shellHint')
+    ..aE<$4.QuickShellSource>(4, _omitFieldNames ? '' : 'source',
+        enumValues: $4.QuickShellSource.values)
+    ..aOB(5, _omitFieldNames ? '' : 'autoContinueAi')
+    ..aI(6, _omitFieldNames ? '' : 'cols', fieldType: $pb.PbFieldType.OU3)
+    ..aI(7, _omitFieldNames ? '' : 'rows', fieldType: $pb.PbFieldType.OU3)
+    ..aOS(8, _omitFieldNames ? '' : 'modelProvider')
+    ..aOS(9, _omitFieldNames ? '' : 'modelId')
+    ..aOS(10, _omitFieldNames ? '' : 'workspaceRoot')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RunQuickShellCommand clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RunQuickShellCommand copyWith(void Function(RunQuickShellCommand) updates) =>
+      super.copyWith((message) => updates(message as RunQuickShellCommand))
+          as RunQuickShellCommand;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RunQuickShellCommand() / RunQuickShellCommand.new instead')
+  static RunQuickShellCommand create() => RunQuickShellCommand._();
+  static $pb.GeneratedMessage $_createMessage() => RunQuickShellCommand._();
+  @$core.override
+  RunQuickShellCommand createEmptyInstance() => RunQuickShellCommand._();
+  @$core.pragma('dart2js:noInline')
+  static RunQuickShellCommand getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RunQuickShellCommand>(
+          RunQuickShellCommand.$_createMessage);
+  static RunQuickShellCommand? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get command => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set command($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasCommand() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearCommand() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get workingDir => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set workingDir($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWorkingDir() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWorkingDir() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get shellHint => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set shellHint($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasShellHint() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearShellHint() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $4.QuickShellSource get source => $_getN(3);
+  @$pb.TagNumber(4)
+  set source($4.QuickShellSource value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasSource() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearSource() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.bool get autoContinueAi => $_getBF(4);
+  @$pb.TagNumber(5)
+  set autoContinueAi($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasAutoContinueAi() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearAutoContinueAi() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get cols => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set cols($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasCols() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearCols() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.int get rows => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set rows($core.int value) => $_setUnsignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasRows() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearRows() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.String get modelProvider => $_getSZ(7);
+  @$pb.TagNumber(8)
+  set modelProvider($core.String value) => $_setString(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasModelProvider() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearModelProvider() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get modelId => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set modelId($core.String value) => $_setString(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasModelId() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearModelId() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get workspaceRoot => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set workspaceRoot($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasWorkspaceRoot() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearWorkspaceRoot() => $_clearField(10);
+}
+
+class ContinueQuickShellCommand extends $pb.GeneratedMessage {
+  factory ContinueQuickShellCommand({
+    $core.String? taskId,
+    $core.String? userNote,
+    $core.bool? detachIfRunning,
+    $core.String? modelProvider,
+    $core.String? modelId,
+  }) {
+    final result = ContinueQuickShellCommand._();
+    if (taskId != null) result.taskId = taskId;
+    if (userNote != null) result.userNote = userNote;
+    if (detachIfRunning != null) result.detachIfRunning = detachIfRunning;
+    if (modelProvider != null) result.modelProvider = modelProvider;
+    if (modelId != null) result.modelId = modelId;
+    return result;
+  }
+
+  ContinueQuickShellCommand._();
+
+  factory ContinueQuickShellCommand.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ContinueQuickShellCommand()..mergeFromBuffer(data, registry);
+  factory ContinueQuickShellCommand.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      ContinueQuickShellCommand()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'ContinueQuickShellCommand',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: ContinueQuickShellCommand.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'taskId')
+    ..aOS(2, _omitFieldNames ? '' : 'userNote')
+    ..aOB(3, _omitFieldNames ? '' : 'detachIfRunning')
+    ..aOS(4, _omitFieldNames ? '' : 'modelProvider')
+    ..aOS(5, _omitFieldNames ? '' : 'modelId')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ContinueQuickShellCommand clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ContinueQuickShellCommand copyWith(
+          void Function(ContinueQuickShellCommand) updates) =>
+      super.copyWith((message) => updates(message as ContinueQuickShellCommand))
+          as ContinueQuickShellCommand;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use ContinueQuickShellCommand() / ContinueQuickShellCommand.new instead')
+  static ContinueQuickShellCommand create() => ContinueQuickShellCommand._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      ContinueQuickShellCommand._();
+  @$core.override
+  ContinueQuickShellCommand createEmptyInstance() =>
+      ContinueQuickShellCommand._();
+  @$core.pragma('dart2js:noInline')
+  static ContinueQuickShellCommand getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<ContinueQuickShellCommand>(
+          ContinueQuickShellCommand.$_createMessage);
+  static ContinueQuickShellCommand? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get taskId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set taskId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTaskId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTaskId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get userNote => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set userNote($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasUserNote() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearUserNote() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.bool get detachIfRunning => $_getBF(2);
+  @$pb.TagNumber(3)
+  set detachIfRunning($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasDetachIfRunning() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearDetachIfRunning() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get modelProvider => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set modelProvider($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasModelProvider() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearModelProvider() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get modelId => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set modelId($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasModelId() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearModelId() => $_clearField(5);
 }
 
 class CancelPendingArchiveCommand extends $pb.GeneratedMessage {

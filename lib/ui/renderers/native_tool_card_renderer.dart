@@ -599,6 +599,7 @@ class NativeToolCardRenderer extends StatelessWidget {
       NativeToolDomainKind.automation => VerdorIconKind.sparkles,
       NativeToolDomainKind.skill => VerdorIconKind.sparkles,
       NativeToolDomainKind.sessionMeta => VerdorIconKind.settings,
+      NativeToolDomainKind.quickShell => VerdorIconKind.terminal,
       NativeToolDomainKind.plugin => VerdorIconKind.layers,
       NativeToolDomainKind.externalMcp => VerdorIconKind.server,
       _ => VerdorIconKind.sparkles,

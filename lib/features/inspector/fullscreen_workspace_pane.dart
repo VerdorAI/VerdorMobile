@@ -177,6 +177,12 @@ class _FullScreenWorkspacePaneState
           _activeTab != 0) {
         setState(() => _activeTab = 0);
       }
+      if (prev != null &&
+          next.terminalTabFocusRevision != prev.terminalTabFocusRevision &&
+          mounted &&
+          _activeTab != 3) {
+        setState(() => _activeTab = 3);
+      }
     });
 
     final projectOrFolder = _resolveProjectOrFolder(state);
@@ -907,7 +913,11 @@ class _FullScreenWorkspacePaneState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      hasTerminal ? '远端交互终端已连接' : '尚未开启远端交互终端',
+                      hasTerminal
+                          ? (state.activeTerminalIsQuickShell
+                                ? '快捷命令交互终端已连接'
+                                : '远端交互终端已连接')
+                          : '尚未开启远端交互终端',
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -980,6 +990,7 @@ class _FullScreenWorkspacePaneState
           initialLines: state.terminalLines,
           chunks: state.terminalChunks,
           readOnly: false,
+          singleCommandInteractiveMode: state.activeTerminalIsQuickShell,
           height: 340,
           onSendRawInput: notifier.sendRawTerminalInput,
           onSubmitCommand: notifier.sendTerminalCommand,

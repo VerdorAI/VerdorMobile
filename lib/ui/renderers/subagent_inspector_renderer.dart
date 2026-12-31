@@ -15,6 +15,7 @@ import 'package:verdor_mobile/ui/renderers/composer_attachment_strip.dart';
 import 'package:verdor_mobile/ui/renderers/markdown_renderer.dart';
 import 'package:verdor_mobile/ui/renderers/native_tool_card_renderer.dart';
 import 'package:verdor_mobile/ui/renderers/process_trace_renderer.dart';
+import 'package:verdor_mobile/ui/renderers/quick_shell_card_renderer.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
 
 /// 外部子代理只读轨迹抽屉组件。
@@ -350,6 +351,10 @@ class SubagentInspectorRenderer extends StatelessWidget {
       final NativeToolCardItem cardItem => NativeToolCardRenderer(
         tokens: t,
         item: cardItem,
+      ),
+      final QuickShellTimelineItem qsItem => QuickShellCardRenderer(
+        tokens: t,
+        item: qsItem,
       ),
       UserMessageItem(:final text, :final attachments) => Container(
         width: double.infinity,

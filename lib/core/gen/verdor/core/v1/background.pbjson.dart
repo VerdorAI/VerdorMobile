@@ -25,6 +25,7 @@ const TaskCategory$json = {
     {'1': 'TASK_CATEGORY_ACP_HOSTED_TERMINAL', '2': 3},
     {'1': 'TASK_CATEGORY_EXTERNAL_ASYNC_COMMAND', '2': 4},
     {'1': 'TASK_CATEGORY_SCHEDULE_OR_TIMER', '2': 5},
+    {'1': 'TASK_CATEGORY_USER_QUICK_SHELL', '2': 6},
   ],
 };
 
@@ -33,7 +34,27 @@ final $typed_data.Uint8List taskCategoryDescriptor = $convert.base64Decode(
     'CgxUYXNrQ2F0ZWdvcnkSHQoZVEFTS19DQVRFR09SWV9VTlNQRUNJRklFRBAAEhoKFlRBU0tfQ0'
     'FURUdPUllfVVNFUl9QVFkQARIbChdUQVNLX0NBVEVHT1JZX0FHRU5UX1BUWRACEiUKIVRBU0tf'
     'Q0FURUdPUllfQUNQX0hPU1RFRF9URVJNSU5BTBADEigKJFRBU0tfQ0FURUdPUllfRVhURVJOQU'
-    'xfQVNZTkNfQ09NTUFORBAEEiMKH1RBU0tfQ0FURUdPUllfU0NIRURVTEVfT1JfVElNRVIQBQ==');
+    'xfQVNZTkNfQ09NTUFORBAEEiMKH1RBU0tfQ0FURUdPUllfU0NIRURVTEVfT1JfVElNRVIQBRIi'
+    'Ch5UQVNLX0NBVEVHT1JZX1VTRVJfUVVJQ0tfU0hFTEwQBg==');
+
+@$core.Deprecated('Use quickShellSourceDescriptor instead')
+const QuickShellSource$json = {
+  '1': 'QuickShellSource',
+  '2': [
+    {'1': 'QUICK_SHELL_SOURCE_UNSPECIFIED', '2': 0},
+    {'1': 'QUICK_SHELL_SOURCE_CODE_BLOCK', '2': 1},
+    {'1': 'QUICK_SHELL_SOURCE_BANG_COMPOSER', '2': 2},
+    {'1': 'QUICK_SHELL_SOURCE_CLI', '2': 3},
+    {'1': 'QUICK_SHELL_SOURCE_MOBILE', '2': 4},
+  ],
+};
+
+/// Descriptor for `QuickShellSource`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List quickShellSourceDescriptor = $convert.base64Decode(
+    'ChBRdWlja1NoZWxsU291cmNlEiIKHlFVSUNLX1NIRUxMX1NPVVJDRV9VTlNQRUNJRklFRBAAEi'
+    'EKHVFVSUNLX1NIRUxMX1NPVVJDRV9DT0RFX0JMT0NLEAESJAogUVVJQ0tfU0hFTExfU09VUkNF'
+    'X0JBTkdfQ09NUE9TRVIQAhIaChZRVUlDS19TSEVMTF9TT1VSQ0VfQ0xJEAMSHQoZUVVJQ0tfU0'
+    'hFTExfU09VUkNFX01PQklMRRAE');
 
 @$core.Deprecated('Use taskLogFormatDescriptor instead')
 const TaskLogFormat$json = {
@@ -214,6 +235,50 @@ const BackgroundTaskSummary$json = {
     {'1': 'log_size_bytes', '3': 26, '4': 1, '5': 4, '10': 'logSizeBytes'},
     {'1': 'finished_unix_ms', '3': 27, '4': 1, '5': 3, '10': 'finishedUnixMs'},
     {'1': 'status_reason', '3': 28, '4': 1, '5': 9, '10': 'statusReason'},
+    {'1': 'working_dir', '3': 29, '4': 1, '5': 9, '10': 'workingDir'},
+    {
+      '1': 'quick_shell_source',
+      '3': 30,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.QuickShellSource',
+      '10': 'quickShellSource'
+    },
+    {
+      '1': 'transcript_available',
+      '3': 31,
+      '4': 1,
+      '5': 8,
+      '10': 'transcriptAvailable'
+    },
+    {
+      '1': 'transcript_size_bytes',
+      '3': 32,
+      '4': 1,
+      '5': 4,
+      '10': 'transcriptSizeBytes'
+    },
+    {
+      '1': 'transcript_total_lines',
+      '3': 33,
+      '4': 1,
+      '5': 13,
+      '10': 'transcriptTotalLines'
+    },
+    {
+      '1': 'source_message_id',
+      '3': 34,
+      '4': 1,
+      '5': 9,
+      '10': 'sourceMessageId'
+    },
+    {
+      '1': 'source_block_index',
+      '3': 35,
+      '4': 1,
+      '5': 13,
+      '10': 'sourceBlockIndex'
+    },
   ],
 };
 
@@ -239,7 +304,13 @@ final $typed_data.Uint8List backgroundTaskSummaryDescriptor = $convert.base64Dec
     'V0YRIiCg1oYXNfZXhpdF9jb2RlGBggASgIUgtoYXNFeGl0Q29kZRIjCg1sb2dfdHJ1bmNhdGVk'
     'GBkgASgIUgxsb2dUcnVuY2F0ZWQSJAoObG9nX3NpemVfYnl0ZXMYGiABKARSDGxvZ1NpemVCeX'
     'RlcxIoChBmaW5pc2hlZF91bml4X21zGBsgASgDUg5maW5pc2hlZFVuaXhNcxIjCg1zdGF0dXNf'
-    'cmVhc29uGBwgASgJUgxzdGF0dXNSZWFzb24=');
+    'cmVhc29uGBwgASgJUgxzdGF0dXNSZWFzb24SHwoLd29ya2luZ19kaXIYHSABKAlSCndvcmtpbm'
+    'dEaXISTgoScXVpY2tfc2hlbGxfc291cmNlGB4gASgOMiAudmVyZG9yLmNvcmUudjEuUXVpY2tT'
+    'aGVsbFNvdXJjZVIQcXVpY2tTaGVsbFNvdXJjZRIxChR0cmFuc2NyaXB0X2F2YWlsYWJsZRgfIA'
+    'EoCFITdHJhbnNjcmlwdEF2YWlsYWJsZRIyChV0cmFuc2NyaXB0X3NpemVfYnl0ZXMYICABKARS'
+    'E3RyYW5zY3JpcHRTaXplQnl0ZXMSNAoWdHJhbnNjcmlwdF90b3RhbF9saW5lcxghIAEoDVIUdH'
+    'JhbnNjcmlwdFRvdGFsTGluZXMSKgoRc291cmNlX21lc3NhZ2VfaWQYIiABKAlSD3NvdXJjZU1l'
+    'c3NhZ2VJZBIsChJzb3VyY2VfYmxvY2tfaW5kZXgYIyABKA1SEHNvdXJjZUJsb2NrSW5kZXg=');
 
 @$core.Deprecated('Use createUserTerminalRequestDescriptor instead')
 const CreateUserTerminalRequest$json = {
@@ -741,3 +812,118 @@ final $typed_data.Uint8List deleteBackgroundTaskHistoryResponseDescriptor =
     $convert.base64Decode(
         'CiNEZWxldGVCYWNrZ3JvdW5kVGFza0hpc3RvcnlSZXNwb25zZRIYCgdkZWxldGVkGAEgASgIUg'
         'dkZWxldGVkEhcKB3Rhc2tfaWQYAiABKAlSBnRhc2tJZA==');
+
+@$core.Deprecated('Use runQuickShellRequestDescriptor instead')
+const RunQuickShellRequest$json = {
+  '1': 'RunQuickShellRequest',
+  '2': [
+    {'1': 'session_id', '3': 1, '4': 1, '5': 9, '10': 'sessionId'},
+    {'1': 'working_dir', '3': 2, '4': 1, '5': 9, '10': 'workingDir'},
+    {'1': 'command', '3': 3, '4': 1, '5': 9, '10': 'command'},
+    {'1': 'shell_hint', '3': 4, '4': 1, '5': 9, '10': 'shellHint'},
+    {
+      '1': 'source',
+      '3': 5,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.QuickShellSource',
+      '10': 'source'
+    },
+    {'1': 'source_message_id', '3': 6, '4': 1, '5': 9, '10': 'sourceMessageId'},
+    {
+      '1': 'source_block_index',
+      '3': 7,
+      '4': 1,
+      '5': 13,
+      '10': 'sourceBlockIndex'
+    },
+    {'1': 'cols', '3': 8, '4': 1, '5': 13, '10': 'cols'},
+    {'1': 'rows', '3': 9, '4': 1, '5': 13, '10': 'rows'},
+    {'1': 'workspace_root', '3': 10, '4': 1, '5': 9, '10': 'workspaceRoot'},
+  ],
+};
+
+/// Descriptor for `RunQuickShellRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List runQuickShellRequestDescriptor = $convert.base64Decode(
+    'ChRSdW5RdWlja1NoZWxsUmVxdWVzdBIdCgpzZXNzaW9uX2lkGAEgASgJUglzZXNzaW9uSWQSHw'
+    'oLd29ya2luZ19kaXIYAiABKAlSCndvcmtpbmdEaXISGAoHY29tbWFuZBgDIAEoCVIHY29tbWFu'
+    'ZBIdCgpzaGVsbF9oaW50GAQgASgJUglzaGVsbEhpbnQSOAoGc291cmNlGAUgASgOMiAudmVyZG'
+    '9yLmNvcmUudjEuUXVpY2tTaGVsbFNvdXJjZVIGc291cmNlEioKEXNvdXJjZV9tZXNzYWdlX2lk'
+    'GAYgASgJUg9zb3VyY2VNZXNzYWdlSWQSLAoSc291cmNlX2Jsb2NrX2luZGV4GAcgASgNUhBzb3'
+    'VyY2VCbG9ja0luZGV4EhIKBGNvbHMYCCABKA1SBGNvbHMSEgoEcm93cxgJIAEoDVIEcm93cxIl'
+    'Cg53b3Jrc3BhY2Vfcm9vdBgKIAEoCVINd29ya3NwYWNlUm9vdA==');
+
+@$core.Deprecated('Use runQuickShellResponseDescriptor instead')
+const RunQuickShellResponse$json = {
+  '1': 'RunQuickShellResponse',
+  '2': [
+    {
+      '1': 'task',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.BackgroundTaskSummary',
+      '10': 'task'
+    },
+  ],
+};
+
+/// Descriptor for `RunQuickShellResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List runQuickShellResponseDescriptor = $convert.base64Decode(
+    'ChVSdW5RdWlja1NoZWxsUmVzcG9uc2USOQoEdGFzaxgBIAEoCzIlLnZlcmRvci5jb3JlLnYxLk'
+    'JhY2tncm91bmRUYXNrU3VtbWFyeVIEdGFzaw==');
+
+@$core.Deprecated('Use getQuickShellTranscriptRequestDescriptor instead')
+const GetQuickShellTranscriptRequest$json = {
+  '1': 'GetQuickShellTranscriptRequest',
+  '2': [
+    {'1': 'task_id', '3': 1, '4': 1, '5': 9, '10': 'taskId'},
+    {'1': 'start_line', '3': 2, '4': 1, '5': 13, '10': 'startLine'},
+    {'1': 'end_line', '3': 3, '4': 1, '5': 13, '10': 'endLine'},
+    {'1': 'tail_lines', '3': 4, '4': 1, '5': 13, '10': 'tailLines'},
+    {'1': 'grep', '3': 5, '4': 1, '5': 9, '10': 'grep'},
+    {'1': 'context_lines', '3': 6, '4': 1, '5': 13, '10': 'contextLines'},
+    {'1': 'max_bytes', '3': 7, '4': 1, '5': 13, '10': 'maxBytes'},
+  ],
+};
+
+/// Descriptor for `GetQuickShellTranscriptRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getQuickShellTranscriptRequestDescriptor = $convert.base64Decode(
+    'Ch5HZXRRdWlja1NoZWxsVHJhbnNjcmlwdFJlcXVlc3QSFwoHdGFza19pZBgBIAEoCVIGdGFza0'
+    'lkEh0KCnN0YXJ0X2xpbmUYAiABKA1SCXN0YXJ0TGluZRIZCghlbmRfbGluZRgDIAEoDVIHZW5k'
+    'TGluZRIdCgp0YWlsX2xpbmVzGAQgASgNUgl0YWlsTGluZXMSEgoEZ3JlcBgFIAEoCVIEZ3JlcB'
+    'IjCg1jb250ZXh0X2xpbmVzGAYgASgNUgxjb250ZXh0TGluZXMSGwoJbWF4X2J5dGVzGAcgASgN'
+    'UghtYXhCeXRlcw==');
+
+@$core.Deprecated('Use getQuickShellTranscriptResponseDescriptor instead')
+const GetQuickShellTranscriptResponse$json = {
+  '1': 'GetQuickShellTranscriptResponse',
+  '2': [
+    {'1': 'task_id', '3': 1, '4': 1, '5': 9, '10': 'taskId'},
+    {'1': 'content', '3': 2, '4': 1, '5': 9, '10': 'content'},
+    {'1': 'start_line', '3': 3, '4': 1, '5': 13, '10': 'startLine'},
+    {'1': 'end_line', '3': 4, '4': 1, '5': 13, '10': 'endLine'},
+    {'1': 'total_lines', '3': 5, '4': 1, '5': 13, '10': 'totalLines'},
+    {'1': 'total_bytes', '3': 6, '4': 1, '5': 4, '10': 'totalBytes'},
+    {'1': 'truncated', '3': 7, '4': 1, '5': 8, '10': 'truncated'},
+    {'1': 'raw_log_rolled', '3': 8, '4': 1, '5': 8, '10': 'rawLogRolled'},
+    {'1': 'binary_omitted', '3': 9, '4': 1, '5': 8, '10': 'binaryOmitted'},
+    {
+      '1': 'transcript_display_path',
+      '3': 10,
+      '4': 1,
+      '5': 9,
+      '10': 'transcriptDisplayPath'
+    },
+  ],
+};
+
+/// Descriptor for `GetQuickShellTranscriptResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getQuickShellTranscriptResponseDescriptor = $convert.base64Decode(
+    'Ch9HZXRRdWlja1NoZWxsVHJhbnNjcmlwdFJlc3BvbnNlEhcKB3Rhc2tfaWQYASABKAlSBnRhc2'
+    'tJZBIYCgdjb250ZW50GAIgASgJUgdjb250ZW50Eh0KCnN0YXJ0X2xpbmUYAyABKA1SCXN0YXJ0'
+    'TGluZRIZCghlbmRfbGluZRgEIAEoDVIHZW5kTGluZRIfCgt0b3RhbF9saW5lcxgFIAEoDVIKdG'
+    '90YWxMaW5lcxIfCgt0b3RhbF9ieXRlcxgGIAEoBFIKdG90YWxCeXRlcxIcCgl0cnVuY2F0ZWQY'
+    'ByABKAhSCXRydW5jYXRlZBIkCg5yYXdfbG9nX3JvbGxlZBgIIAEoCFIMcmF3TG9nUm9sbGVkEi'
+    'UKDmJpbmFyeV9vbWl0dGVkGAkgASgIUg1iaW5hcnlPbWl0dGVkEjYKF3RyYW5zY3JpcHRfZGlz'
+    'cGxheV9wYXRoGAogASgJUhV0cmFuc2NyaXB0RGlzcGxheVBhdGg=');

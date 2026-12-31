@@ -80,6 +80,9 @@ class NativeToolDomain extends $pb.ProtobufEnum {
   static const NativeToolDomain NATIVE_TOOL_DOMAIN_SESSION_META =
       NativeToolDomain._(
           9, _omitEnumNames ? '' : 'NATIVE_TOOL_DOMAIN_SESSION_META');
+  static const NativeToolDomain NATIVE_TOOL_DOMAIN_QUICK_SHELL =
+      NativeToolDomain._(
+          10, _omitEnumNames ? '' : 'NATIVE_TOOL_DOMAIN_QUICK_SHELL');
 
   static const $core.List<NativeToolDomain> values = <NativeToolDomain>[
     NATIVE_TOOL_DOMAIN_UNSPECIFIED,
@@ -92,10 +95,11 @@ class NativeToolDomain extends $pb.ProtobufEnum {
     NATIVE_TOOL_DOMAIN_AUTOMATION,
     NATIVE_TOOL_DOMAIN_SKILL,
     NATIVE_TOOL_DOMAIN_SESSION_META,
+    NATIVE_TOOL_DOMAIN_QUICK_SHELL,
   ];
 
   static final $core.List<NativeToolDomain?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 9);
+      $pb.ProtobufEnum.$_initByValueList(values, 10);
   static NativeToolDomain? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 

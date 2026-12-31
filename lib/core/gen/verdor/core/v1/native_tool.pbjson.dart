@@ -48,6 +48,7 @@ const NativeToolDomain$json = {
     {'1': 'NATIVE_TOOL_DOMAIN_AUTOMATION', '2': 7},
     {'1': 'NATIVE_TOOL_DOMAIN_SKILL', '2': 8},
     {'1': 'NATIVE_TOOL_DOMAIN_SESSION_META', '2': 9},
+    {'1': 'NATIVE_TOOL_DOMAIN_QUICK_SHELL', '2': 10},
   ],
 };
 
@@ -59,7 +60,8 @@ final $typed_data.Uint8List nativeToolDomainDescriptor = $convert.base64Decode(
     '9ET01BSU5fQ09NUFVURVIQBBIhCh1OQVRJVkVfVE9PTF9ET01BSU5fU1VCU0VTU0lPThAFEiYK'
     'Ik5BVElWRV9UT09MX0RPTUFJTl9XT1JLU1BBQ0VfTU9VTlQQBhIhCh1OQVRJVkVfVE9PTF9ET0'
     '1BSU5fQVVUT01BVElPThAHEhwKGE5BVElWRV9UT09MX0RPTUFJTl9TS0lMTBAIEiMKH05BVElW'
-    'RV9UT09MX0RPTUFJTl9TRVNTSU9OX01FVEEQCQ==');
+    'RV9UT09MX0RPTUFJTl9TRVNTSU9OX01FVEEQCRIiCh5OQVRJVkVfVE9PTF9ET01BSU5fUVVJQ0'
+    'tfU0hFTEwQCg==');
 
 @$core.Deprecated('Use nativeToolPhaseDescriptor instead')
 const NativeToolPhase$json = {
@@ -662,6 +664,30 @@ final $typed_data.Uint8List pluginToolDetailDescriptor = $convert.base64Decode(
     'TGl2ZVByb2dyZXNzEi4KE2NhcmRfc2NoZW1hX3ZlcnNpb24YDyABKA1SEWNhcmRTY2hlbWFWZX'
     'JzaW9u');
 
+@$core.Deprecated('Use quickShellReadToolDetailDescriptor instead')
+const QuickShellReadToolDetail$json = {
+  '1': 'QuickShellReadToolDetail',
+  '2': [
+    {'1': 'task_id', '3': 1, '4': 1, '5': 9, '10': 'taskId'},
+    {'1': 'command_summary', '3': 2, '4': 1, '5': 9, '10': 'commandSummary'},
+    {'1': 'start_line', '3': 3, '4': 1, '5': 13, '10': 'startLine'},
+    {'1': 'end_line', '3': 4, '4': 1, '5': 13, '10': 'endLine'},
+    {'1': 'total_lines', '3': 5, '4': 1, '5': 13, '10': 'totalLines'},
+    {'1': 'grep_query', '3': 6, '4': 1, '5': 9, '10': 'grepQuery'},
+    {'1': 'returned_bytes', '3': 7, '4': 1, '5': 13, '10': 'returnedBytes'},
+    {'1': 'truncated', '3': 8, '4': 1, '5': 8, '10': 'truncated'},
+  ],
+};
+
+/// Descriptor for `QuickShellReadToolDetail`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List quickShellReadToolDetailDescriptor = $convert.base64Decode(
+    'ChhRdWlja1NoZWxsUmVhZFRvb2xEZXRhaWwSFwoHdGFza19pZBgBIAEoCVIGdGFza0lkEicKD2'
+    'NvbW1hbmRfc3VtbWFyeRgCIAEoCVIOY29tbWFuZFN1bW1hcnkSHQoKc3RhcnRfbGluZRgDIAEo'
+    'DVIJc3RhcnRMaW5lEhkKCGVuZF9saW5lGAQgASgNUgdlbmRMaW5lEh8KC3RvdGFsX2xpbmVzGA'
+    'UgASgNUgp0b3RhbExpbmVzEh0KCmdyZXBfcXVlcnkYBiABKAlSCWdyZXBRdWVyeRIlCg5yZXR1'
+    'cm5lZF9ieXRlcxgHIAEoDVINcmV0dXJuZWRCeXRlcxIcCgl0cnVuY2F0ZWQYCCABKAhSCXRydW'
+    '5jYXRlZA==');
+
 @$core.Deprecated('Use toolInvocationMetaDescriptor instead')
 const ToolInvocationMeta$json = {
   '1': 'ToolInvocationMeta',
@@ -791,6 +817,15 @@ const ToolInvocationMeta$json = {
       '9': 0,
       '10': 'plugin'
     },
+    {
+      '1': 'quick_shell_read',
+      '3': 30,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.QuickShellReadToolDetail',
+      '9': 0,
+      '10': 'quickShellRead'
+    },
   ],
   '8': [
     {'1': 'detail'},
@@ -818,7 +853,8 @@ final $typed_data.Uint8List toolInvocationMetaDescriptor = $convert.base64Decode
     'cmRvci5jb3JlLnYxLlNraWxsVG9vbERldGFpbEgAUgVza2lsbBJKCgxzZXNzaW9uX21ldGEYHC'
     'ABKAsyJS52ZXJkb3IuY29yZS52MS5TZXNzaW9uTWV0YVRvb2xEZXRhaWxIAFILc2Vzc2lvbk1l'
     'dGESOgoGcGx1Z2luGB0gASgLMiAudmVyZG9yLmNvcmUudjEuUGx1Z2luVG9vbERldGFpbEgAUg'
-    'ZwbHVnaW5CCAoGZGV0YWls');
+    'ZwbHVnaW4SVAoQcXVpY2tfc2hlbGxfcmVhZBgeIAEoCzIoLnZlcmRvci5jb3JlLnYxLlF1aWNr'
+    'U2hlbGxSZWFkVG9vbERldGFpbEgAUg5xdWlja1NoZWxsUmVhZEIICgZkZXRhaWw=');
 
 @$core.Deprecated('Use nativeToolUpdatedEventDescriptor instead')
 const NativeToolUpdatedEvent$json = {

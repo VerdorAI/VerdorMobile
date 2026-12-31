@@ -91,6 +91,9 @@ enum NativeToolDomainKind {
   /// 会话元数据、标签、改名与归档域。
   sessionMeta,
 
+  /// 快捷终端输出只读溯源域（`verdor_read_shell_output`）。
+  quickShell,
+
   /// 幽篁开放插件能力域。
   plugin,
 

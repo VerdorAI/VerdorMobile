@@ -429,6 +429,13 @@ class BackgroundTaskSummary extends $pb.GeneratedMessage {
     $fixnum.Int64? logSizeBytes,
     $fixnum.Int64? finishedUnixMs,
     $core.String? statusReason,
+    $core.String? workingDir,
+    QuickShellSource? quickShellSource,
+    $core.bool? transcriptAvailable,
+    $fixnum.Int64? transcriptSizeBytes,
+    $core.int? transcriptTotalLines,
+    $core.String? sourceMessageId,
+    $core.int? sourceBlockIndex,
   }) {
     final result = BackgroundTaskSummary._();
     if (taskId != null) result.taskId = taskId;
@@ -460,6 +467,16 @@ class BackgroundTaskSummary extends $pb.GeneratedMessage {
     if (logSizeBytes != null) result.logSizeBytes = logSizeBytes;
     if (finishedUnixMs != null) result.finishedUnixMs = finishedUnixMs;
     if (statusReason != null) result.statusReason = statusReason;
+    if (workingDir != null) result.workingDir = workingDir;
+    if (quickShellSource != null) result.quickShellSource = quickShellSource;
+    if (transcriptAvailable != null)
+      result.transcriptAvailable = transcriptAvailable;
+    if (transcriptSizeBytes != null)
+      result.transcriptSizeBytes = transcriptSizeBytes;
+    if (transcriptTotalLines != null)
+      result.transcriptTotalLines = transcriptTotalLines;
+    if (sourceMessageId != null) result.sourceMessageId = sourceMessageId;
+    if (sourceBlockIndex != null) result.sourceBlockIndex = sourceBlockIndex;
     return result;
   }
 
@@ -512,6 +529,18 @@ class BackgroundTaskSummary extends $pb.GeneratedMessage {
         defaultOrMaker: $fixnum.Int64.ZERO)
     ..aInt64(27, _omitFieldNames ? '' : 'finishedUnixMs')
     ..aOS(28, _omitFieldNames ? '' : 'statusReason')
+    ..aOS(29, _omitFieldNames ? '' : 'workingDir')
+    ..aE<QuickShellSource>(30, _omitFieldNames ? '' : 'quickShellSource',
+        enumValues: QuickShellSource.values)
+    ..aOB(31, _omitFieldNames ? '' : 'transcriptAvailable')
+    ..a<$fixnum.Int64>(
+        32, _omitFieldNames ? '' : 'transcriptSizeBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aI(33, _omitFieldNames ? '' : 'transcriptTotalLines',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aOS(34, _omitFieldNames ? '' : 'sourceMessageId')
+    ..aI(35, _omitFieldNames ? '' : 'sourceBlockIndex',
+        fieldType: $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -793,6 +822,69 @@ class BackgroundTaskSummary extends $pb.GeneratedMessage {
   $core.bool hasStatusReason() => $_has(27);
   @$pb.TagNumber(28)
   void clearStatusReason() => $_clearField(28);
+
+  @$pb.TagNumber(29)
+  $core.String get workingDir => $_getSZ(28);
+  @$pb.TagNumber(29)
+  set workingDir($core.String value) => $_setString(28, value);
+  @$pb.TagNumber(29)
+  $core.bool hasWorkingDir() => $_has(28);
+  @$pb.TagNumber(29)
+  void clearWorkingDir() => $_clearField(29);
+
+  @$pb.TagNumber(30)
+  QuickShellSource get quickShellSource => $_getN(29);
+  @$pb.TagNumber(30)
+  set quickShellSource(QuickShellSource value) => $_setField(30, value);
+  @$pb.TagNumber(30)
+  $core.bool hasQuickShellSource() => $_has(29);
+  @$pb.TagNumber(30)
+  void clearQuickShellSource() => $_clearField(30);
+
+  @$pb.TagNumber(31)
+  $core.bool get transcriptAvailable => $_getBF(30);
+  @$pb.TagNumber(31)
+  set transcriptAvailable($core.bool value) => $_setBool(30, value);
+  @$pb.TagNumber(31)
+  $core.bool hasTranscriptAvailable() => $_has(30);
+  @$pb.TagNumber(31)
+  void clearTranscriptAvailable() => $_clearField(31);
+
+  @$pb.TagNumber(32)
+  $fixnum.Int64 get transcriptSizeBytes => $_getI64(31);
+  @$pb.TagNumber(32)
+  set transcriptSizeBytes($fixnum.Int64 value) => $_setInt64(31, value);
+  @$pb.TagNumber(32)
+  $core.bool hasTranscriptSizeBytes() => $_has(31);
+  @$pb.TagNumber(32)
+  void clearTranscriptSizeBytes() => $_clearField(32);
+
+  @$pb.TagNumber(33)
+  $core.int get transcriptTotalLines => $_getIZ(32);
+  @$pb.TagNumber(33)
+  set transcriptTotalLines($core.int value) => $_setUnsignedInt32(32, value);
+  @$pb.TagNumber(33)
+  $core.bool hasTranscriptTotalLines() => $_has(32);
+  @$pb.TagNumber(33)
+  void clearTranscriptTotalLines() => $_clearField(33);
+
+  @$pb.TagNumber(34)
+  $core.String get sourceMessageId => $_getSZ(33);
+  @$pb.TagNumber(34)
+  set sourceMessageId($core.String value) => $_setString(33, value);
+  @$pb.TagNumber(34)
+  $core.bool hasSourceMessageId() => $_has(33);
+  @$pb.TagNumber(34)
+  void clearSourceMessageId() => $_clearField(34);
+
+  @$pb.TagNumber(35)
+  $core.int get sourceBlockIndex => $_getIZ(34);
+  @$pb.TagNumber(35)
+  set sourceBlockIndex($core.int value) => $_setUnsignedInt32(34, value);
+  @$pb.TagNumber(35)
+  $core.bool hasSourceBlockIndex() => $_has(34);
+  @$pb.TagNumber(35)
+  void clearSourceBlockIndex() => $_clearField(35);
 }
 
 class CreateUserTerminalRequest extends $pb.GeneratedMessage {
@@ -2698,6 +2790,546 @@ class DeleteBackgroundTaskHistoryResponse extends $pb.GeneratedMessage {
   $core.bool hasTaskId() => $_has(1);
   @$pb.TagNumber(2)
   void clearTaskId() => $_clearField(2);
+}
+
+class RunQuickShellRequest extends $pb.GeneratedMessage {
+  factory RunQuickShellRequest({
+    $core.String? sessionId,
+    $core.String? workingDir,
+    $core.String? command,
+    $core.String? shellHint,
+    QuickShellSource? source,
+    $core.String? sourceMessageId,
+    $core.int? sourceBlockIndex,
+    $core.int? cols,
+    $core.int? rows,
+    $core.String? workspaceRoot,
+  }) {
+    final result = RunQuickShellRequest._();
+    if (sessionId != null) result.sessionId = sessionId;
+    if (workingDir != null) result.workingDir = workingDir;
+    if (command != null) result.command = command;
+    if (shellHint != null) result.shellHint = shellHint;
+    if (source != null) result.source = source;
+    if (sourceMessageId != null) result.sourceMessageId = sourceMessageId;
+    if (sourceBlockIndex != null) result.sourceBlockIndex = sourceBlockIndex;
+    if (cols != null) result.cols = cols;
+    if (rows != null) result.rows = rows;
+    if (workspaceRoot != null) result.workspaceRoot = workspaceRoot;
+    return result;
+  }
+
+  RunQuickShellRequest._();
+
+  factory RunQuickShellRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RunQuickShellRequest()..mergeFromBuffer(data, registry);
+  factory RunQuickShellRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RunQuickShellRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RunQuickShellRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RunQuickShellRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'sessionId')
+    ..aOS(2, _omitFieldNames ? '' : 'workingDir')
+    ..aOS(3, _omitFieldNames ? '' : 'command')
+    ..aOS(4, _omitFieldNames ? '' : 'shellHint')
+    ..aE<QuickShellSource>(5, _omitFieldNames ? '' : 'source',
+        enumValues: QuickShellSource.values)
+    ..aOS(6, _omitFieldNames ? '' : 'sourceMessageId')
+    ..aI(7, _omitFieldNames ? '' : 'sourceBlockIndex',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(8, _omitFieldNames ? '' : 'cols', fieldType: $pb.PbFieldType.OU3)
+    ..aI(9, _omitFieldNames ? '' : 'rows', fieldType: $pb.PbFieldType.OU3)
+    ..aOS(10, _omitFieldNames ? '' : 'workspaceRoot')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RunQuickShellRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RunQuickShellRequest copyWith(void Function(RunQuickShellRequest) updates) =>
+      super.copyWith((message) => updates(message as RunQuickShellRequest))
+          as RunQuickShellRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RunQuickShellRequest() / RunQuickShellRequest.new instead')
+  static RunQuickShellRequest create() => RunQuickShellRequest._();
+  static $pb.GeneratedMessage $_createMessage() => RunQuickShellRequest._();
+  @$core.override
+  RunQuickShellRequest createEmptyInstance() => RunQuickShellRequest._();
+  @$core.pragma('dart2js:noInline')
+  static RunQuickShellRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RunQuickShellRequest>(
+          RunQuickShellRequest.$_createMessage);
+  static RunQuickShellRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get sessionId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sessionId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSessionId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSessionId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get workingDir => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set workingDir($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasWorkingDir() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearWorkingDir() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get command => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set command($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasCommand() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearCommand() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get shellHint => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set shellHint($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasShellHint() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearShellHint() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  QuickShellSource get source => $_getN(4);
+  @$pb.TagNumber(5)
+  set source(QuickShellSource value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSource() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSource() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get sourceMessageId => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set sourceMessageId($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasSourceMessageId() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearSourceMessageId() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.int get sourceBlockIndex => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set sourceBlockIndex($core.int value) => $_setUnsignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasSourceBlockIndex() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearSourceBlockIndex() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.int get cols => $_getIZ(7);
+  @$pb.TagNumber(8)
+  set cols($core.int value) => $_setUnsignedInt32(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasCols() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearCols() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.int get rows => $_getIZ(8);
+  @$pb.TagNumber(9)
+  set rows($core.int value) => $_setUnsignedInt32(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasRows() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearRows() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get workspaceRoot => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set workspaceRoot($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasWorkspaceRoot() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearWorkspaceRoot() => $_clearField(10);
+}
+
+class RunQuickShellResponse extends $pb.GeneratedMessage {
+  factory RunQuickShellResponse({
+    BackgroundTaskSummary? task,
+  }) {
+    final result = RunQuickShellResponse._();
+    if (task != null) result.task = task;
+    return result;
+  }
+
+  RunQuickShellResponse._();
+
+  factory RunQuickShellResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RunQuickShellResponse()..mergeFromBuffer(data, registry);
+  factory RunQuickShellResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      RunQuickShellResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RunQuickShellResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: RunQuickShellResponse.$_createMessage)
+    ..aOM<BackgroundTaskSummary>(1, _omitFieldNames ? '' : 'task',
+        subBuilder: BackgroundTaskSummary.$_createMessage)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RunQuickShellResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RunQuickShellResponse copyWith(
+          void Function(RunQuickShellResponse) updates) =>
+      super.copyWith((message) => updates(message as RunQuickShellResponse))
+          as RunQuickShellResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use RunQuickShellResponse() / RunQuickShellResponse.new instead')
+  static RunQuickShellResponse create() => RunQuickShellResponse._();
+  static $pb.GeneratedMessage $_createMessage() => RunQuickShellResponse._();
+  @$core.override
+  RunQuickShellResponse createEmptyInstance() => RunQuickShellResponse._();
+  @$core.pragma('dart2js:noInline')
+  static RunQuickShellResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RunQuickShellResponse>(
+          RunQuickShellResponse.$_createMessage);
+  static RunQuickShellResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  BackgroundTaskSummary get task => $_getN(0);
+  @$pb.TagNumber(1)
+  set task(BackgroundTaskSummary value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTask() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTask() => $_clearField(1);
+  @$pb.TagNumber(1)
+  BackgroundTaskSummary ensureTask() => $_ensure(0);
+}
+
+class GetQuickShellTranscriptRequest extends $pb.GeneratedMessage {
+  factory GetQuickShellTranscriptRequest({
+    $core.String? taskId,
+    $core.int? startLine,
+    $core.int? endLine,
+    $core.int? tailLines,
+    $core.String? grep,
+    $core.int? contextLines,
+    $core.int? maxBytes,
+  }) {
+    final result = GetQuickShellTranscriptRequest._();
+    if (taskId != null) result.taskId = taskId;
+    if (startLine != null) result.startLine = startLine;
+    if (endLine != null) result.endLine = endLine;
+    if (tailLines != null) result.tailLines = tailLines;
+    if (grep != null) result.grep = grep;
+    if (contextLines != null) result.contextLines = contextLines;
+    if (maxBytes != null) result.maxBytes = maxBytes;
+    return result;
+  }
+
+  GetQuickShellTranscriptRequest._();
+
+  factory GetQuickShellTranscriptRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetQuickShellTranscriptRequest()..mergeFromBuffer(data, registry);
+  factory GetQuickShellTranscriptRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetQuickShellTranscriptRequest()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetQuickShellTranscriptRequest',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetQuickShellTranscriptRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'taskId')
+    ..aI(2, _omitFieldNames ? '' : 'startLine', fieldType: $pb.PbFieldType.OU3)
+    ..aI(3, _omitFieldNames ? '' : 'endLine', fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'tailLines', fieldType: $pb.PbFieldType.OU3)
+    ..aOS(5, _omitFieldNames ? '' : 'grep')
+    ..aI(6, _omitFieldNames ? '' : 'contextLines',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aI(7, _omitFieldNames ? '' : 'maxBytes', fieldType: $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetQuickShellTranscriptRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetQuickShellTranscriptRequest copyWith(
+          void Function(GetQuickShellTranscriptRequest) updates) =>
+      super.copyWith(
+              (message) => updates(message as GetQuickShellTranscriptRequest))
+          as GetQuickShellTranscriptRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetQuickShellTranscriptRequest() / GetQuickShellTranscriptRequest.new instead')
+  static GetQuickShellTranscriptRequest create() =>
+      GetQuickShellTranscriptRequest._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetQuickShellTranscriptRequest._();
+  @$core.override
+  GetQuickShellTranscriptRequest createEmptyInstance() =>
+      GetQuickShellTranscriptRequest._();
+  @$core.pragma('dart2js:noInline')
+  static GetQuickShellTranscriptRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetQuickShellTranscriptRequest>(
+          GetQuickShellTranscriptRequest.$_createMessage);
+  static GetQuickShellTranscriptRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get taskId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set taskId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTaskId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTaskId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.int get startLine => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set startLine($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasStartLine() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearStartLine() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get endLine => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set endLine($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasEndLine() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearEndLine() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get tailLines => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set tailLines($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasTailLines() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearTailLines() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get grep => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set grep($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasGrep() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearGrep() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.int get contextLines => $_getIZ(5);
+  @$pb.TagNumber(6)
+  set contextLines($core.int value) => $_setUnsignedInt32(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasContextLines() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearContextLines() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.int get maxBytes => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set maxBytes($core.int value) => $_setUnsignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasMaxBytes() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearMaxBytes() => $_clearField(7);
+}
+
+class GetQuickShellTranscriptResponse extends $pb.GeneratedMessage {
+  factory GetQuickShellTranscriptResponse({
+    $core.String? taskId,
+    $core.String? content,
+    $core.int? startLine,
+    $core.int? endLine,
+    $core.int? totalLines,
+    $fixnum.Int64? totalBytes,
+    $core.bool? truncated,
+    $core.bool? rawLogRolled,
+    $core.bool? binaryOmitted,
+    $core.String? transcriptDisplayPath,
+  }) {
+    final result = GetQuickShellTranscriptResponse._();
+    if (taskId != null) result.taskId = taskId;
+    if (content != null) result.content = content;
+    if (startLine != null) result.startLine = startLine;
+    if (endLine != null) result.endLine = endLine;
+    if (totalLines != null) result.totalLines = totalLines;
+    if (totalBytes != null) result.totalBytes = totalBytes;
+    if (truncated != null) result.truncated = truncated;
+    if (rawLogRolled != null) result.rawLogRolled = rawLogRolled;
+    if (binaryOmitted != null) result.binaryOmitted = binaryOmitted;
+    if (transcriptDisplayPath != null)
+      result.transcriptDisplayPath = transcriptDisplayPath;
+    return result;
+  }
+
+  GetQuickShellTranscriptResponse._();
+
+  factory GetQuickShellTranscriptResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetQuickShellTranscriptResponse()..mergeFromBuffer(data, registry);
+  factory GetQuickShellTranscriptResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetQuickShellTranscriptResponse()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetQuickShellTranscriptResponse',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: GetQuickShellTranscriptResponse.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'taskId')
+    ..aOS(2, _omitFieldNames ? '' : 'content')
+    ..aI(3, _omitFieldNames ? '' : 'startLine', fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'endLine', fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'totalLines', fieldType: $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(
+        6, _omitFieldNames ? '' : 'totalBytes', $pb.PbFieldType.OU6,
+        defaultOrMaker: $fixnum.Int64.ZERO)
+    ..aOB(7, _omitFieldNames ? '' : 'truncated')
+    ..aOB(8, _omitFieldNames ? '' : 'rawLogRolled')
+    ..aOB(9, _omitFieldNames ? '' : 'binaryOmitted')
+    ..aOS(10, _omitFieldNames ? '' : 'transcriptDisplayPath')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetQuickShellTranscriptResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetQuickShellTranscriptResponse copyWith(
+          void Function(GetQuickShellTranscriptResponse) updates) =>
+      super.copyWith(
+              (message) => updates(message as GetQuickShellTranscriptResponse))
+          as GetQuickShellTranscriptResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetQuickShellTranscriptResponse() / GetQuickShellTranscriptResponse.new instead')
+  static GetQuickShellTranscriptResponse create() =>
+      GetQuickShellTranscriptResponse._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetQuickShellTranscriptResponse._();
+  @$core.override
+  GetQuickShellTranscriptResponse createEmptyInstance() =>
+      GetQuickShellTranscriptResponse._();
+  @$core.pragma('dart2js:noInline')
+  static GetQuickShellTranscriptResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetQuickShellTranscriptResponse>(
+          GetQuickShellTranscriptResponse.$_createMessage);
+  static GetQuickShellTranscriptResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get taskId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set taskId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTaskId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTaskId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get content => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set content($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasContent() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearContent() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get startLine => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set startLine($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasStartLine() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearStartLine() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get endLine => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set endLine($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasEndLine() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearEndLine() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get totalLines => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set totalLines($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasTotalLines() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearTotalLines() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get totalBytes => $_getI64(5);
+  @$pb.TagNumber(6)
+  set totalBytes($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasTotalBytes() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearTotalBytes() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.bool get truncated => $_getBF(6);
+  @$pb.TagNumber(7)
+  set truncated($core.bool value) => $_setBool(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasTruncated() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearTruncated() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.bool get rawLogRolled => $_getBF(7);
+  @$pb.TagNumber(8)
+  set rawLogRolled($core.bool value) => $_setBool(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasRawLogRolled() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearRawLogRolled() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.bool get binaryOmitted => $_getBF(8);
+  @$pb.TagNumber(9)
+  set binaryOmitted($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasBinaryOmitted() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearBinaryOmitted() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.String get transcriptDisplayPath => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set transcriptDisplayPath($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasTranscriptDisplayPath() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearTranscriptDisplayPath() => $_clearField(10);
 }
 
 const $core.bool _omitFieldNames =

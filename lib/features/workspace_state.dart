@@ -130,6 +130,8 @@ class MobileWorkspaceState {
     this.terminalLines = const <String>[],
     this.terminalChunks = const <String>[],
     this.activeTerminalTaskId,
+    this.activeTerminalIsQuickShell = false,
+    this.terminalTabFocusRevision = 0,
     this.inspectorLoading = false,
     this.isSendingPrompt = false,
     this.biometricRequiredForHighRisk = true,
@@ -256,6 +258,12 @@ class MobileWorkspaceState {
   /// 当前挂载输出流的后台任务或交互 PTY ID。
   final String? activeTerminalTaskId;
 
+  /// 当前挂载终端是否为快捷终端单命令交互模式（隐藏预设芯片并允许空回车应答）。
+  final bool activeTerminalIsQuickShell;
+
+  /// 单调递增的「切至右翼终端分栏」请求修订号。
+  final int terminalTabFocusRevision;
+
   /// 工作区抽屉是否正在刷新远端数据。
   final bool inspectorLoading;
 
@@ -295,6 +303,10 @@ class MobileWorkspaceState {
 
   /// 当前会话是否启用服务端权威执行计划（开启后即使清空为空态也不回退扫描旧工具消息）。
   bool get supportsServerPlans => daemonSupportsServerPlans || hasServerPlans;
+
+  /// 远端 Daemon 是否通过握手声明支持快捷终端执行（`quick_shell.v1`，`design/0104`）。
+  bool get supportsQuickShell =>
+      supportsQuickShellCapability(daemonCapabilities);
 
   /// 当前会话最新上下文窗口占用快照（无真实分母时为 `null`）。
   final ContextWindowSnapshot? contextWindow;
@@ -506,6 +518,8 @@ class MobileWorkspaceState {
     List<String>? terminalChunks,
     String? activeTerminalTaskId,
     bool clearTerminalTaskId = false,
+    bool? activeTerminalIsQuickShell,
+    int? terminalTabFocusRevision,
     bool? inspectorLoading,
     bool? isSendingPrompt,
     bool? biometricRequiredForHighRisk,
@@ -597,6 +611,11 @@ class MobileWorkspaceState {
       activeTerminalTaskId: clearTerminalTaskId
           ? null
           : (activeTerminalTaskId ?? this.activeTerminalTaskId),
+      activeTerminalIsQuickShell: clearTerminalTaskId
+          ? false
+          : (activeTerminalIsQuickShell ?? this.activeTerminalIsQuickShell),
+      terminalTabFocusRevision:
+          terminalTabFocusRevision ?? this.terminalTabFocusRevision,
       inspectorLoading: inspectorLoading ?? this.inspectorLoading,
       isSendingPrompt: isSendingPrompt ?? this.isSendingPrompt,
       biometricRequiredForHighRisk:
@@ -2855,7 +2874,12 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
 
       if (bgTasks.isNotEmpty &&
           state.activeTerminalTaskId != bgTasks.first.taskId) {
-        _attachTerminalTask(bgTasks.first.taskId);
+        _attachTerminalTask(
+          bgTasks.first.taskId,
+          singleCommandInteractive:
+              bgTasks.first.category ==
+              bgv1.TaskCategory.TASK_CATEGORY_USER_QUICK_SHELL,
+        );
       }
     } catch (e) {
       _updateState(
@@ -2977,6 +3001,217 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     } catch (e) {
       _updateState((s) => s.copyWith(connectionError: '发送终端按键失败：$e'));
     }
+  }
+
+  /// 从对话内的 Shell 代码块在远端电脑直接运行单条命令，并切换至右翼单命令交互终端视图（`design/0104`）。
+  Future<String?> runQuickShellFromCodeBlock({
+    required String command,
+    String shellHint = '',
+    String workingDir = '',
+    String sourceMessageId = '',
+    int sourceBlockIndex = 0,
+    bool attachTerminal = true,
+  }) async {
+    final trimmed = command.trim();
+    if (trimmed.isEmpty) {
+      return null;
+    }
+    if (!state.supportsQuickShell) {
+      _updateState(
+        (s) => s.copyWith(connectionError: '当前连接的电脑端暂不支持快捷运行命令，请升级电脑端后重试。'),
+      );
+      return null;
+    }
+    final ws = _workspaceRepo;
+    if (ws == null) {
+      _updateState((s) => s.copyWith(connectionError: '请先连接在线电脑后再运行命令。'));
+      return null;
+    }
+    final root = state.activeWorkspaceRoot.trim();
+    final effectiveCwd = workingDir.trim().isNotEmpty
+        ? workingDir.trim()
+        : root;
+    try {
+      final task = await ws.runQuickShell(
+        sessionId: state.activeSessionId,
+        workspaceRoot: root,
+        workingDir: effectiveCwd,
+        command: trimmed,
+        shellHint: shellHint.trim(),
+        source: bgv1.QuickShellSource.QUICK_SHELL_SOURCE_CODE_BLOCK,
+        sourceMessageId: sourceMessageId.trim(),
+        sourceBlockIndex: sourceBlockIndex,
+      );
+      if (attachTerminal && task.taskId.isNotEmpty) {
+        openQuickShellInTerminal(task.taskId, command: trimmed);
+      }
+      return task.taskId;
+    } catch (e) {
+      _updateState((s) => s.copyWith(connectionError: '运行代码块命令失败：$e'));
+      return null;
+    }
+  }
+
+  /// 从输入舱「终端直跑」模式（`!` / `！`）向当前会话派发单命令 PTY 执行（`design/0104`）。
+  Future<bool> runQuickShellFromComposer({
+    required String command,
+    required bool autoContinueAi,
+    String workingDir = '',
+    String shellHint = '',
+  }) async {
+    final trimmed = command.trim();
+    if (trimmed.isEmpty) {
+      return false;
+    }
+    if (!state.supportsQuickShell) {
+      _updateState(
+        (s) => s.copyWith(connectionError: '当前连接的电脑端暂不支持终端直跑，请升级电脑端后重试。'),
+      );
+      return false;
+    }
+    final repo = _sessionRepo;
+    var targetSid = state.activeSessionId;
+    if (repo == null) {
+      _updateState((s) => s.copyWith(connectionError: '尚未连接远端电脑，无法运行命令。'));
+      return false;
+    }
+    if (targetSid.isEmpty || targetSid == 'new') {
+      final created = await createNewSession();
+      if (created == null || created.isEmpty) {
+        return false;
+      }
+      targetSid = created;
+    }
+    final root = state.activeWorkspaceRoot.trim();
+    final effectiveCwd = workingDir.trim().isNotEmpty
+        ? workingDir.trim()
+        : root;
+    try {
+      final ack = await repo.runQuickShell(
+        sessionId: targetSid,
+        clientCmdId: 'qsh-${DateTime.now().microsecondsSinceEpoch}',
+        command: trimmed,
+        workingDir: effectiveCwd,
+        workspaceRoot: root,
+        shellHint: shellHint.trim(),
+        source: bgv1.QuickShellSource.QUICK_SHELL_SOURCE_MOBILE,
+        autoContinueAi: autoContinueAi,
+        expectedSegmentId: resolveExpectedSegmentId(targetSid),
+      );
+      if (ack.status == commonv1.CommandAckStatus.COMMAND_ACK_STATUS_REJECTED) {
+        _updateState(
+          (s) => s.copyWith(
+            connectionError: ack.message.trim().isNotEmpty
+                ? ack.message.trim()
+                : '当前状态下暂无法运行该命令。',
+          ),
+        );
+        return false;
+      }
+      return true;
+    } catch (e) {
+      _updateState((s) => s.copyWith(connectionError: '启动终端直跑失败：$e'));
+      return false;
+    }
+  }
+
+  /// 将已结束或运行中的快捷终端任务结果接续交由助手分析（`design/0104`）。
+  Future<bool> continueQuickShell({
+    required String taskId,
+    String userNote = '',
+    bool detachIfRunning = false,
+  }) async {
+    final trimmedTaskId = taskId.trim();
+    final repo = _sessionRepo;
+    final sid = state.activeSessionId;
+    if (repo == null || sid.isEmpty || trimmedTaskId.isEmpty) {
+      return false;
+    }
+    try {
+      final ack = await repo.continueQuickShell(
+        sessionId: sid,
+        clientCmdId: 'qsh-cont-${DateTime.now().microsecondsSinceEpoch}',
+        taskId: trimmedTaskId,
+        userNote: userNote.trim(),
+        detachIfRunning: detachIfRunning,
+        expectedSegmentId: resolveExpectedSegmentId(sid),
+      );
+      if (ack.status == commonv1.CommandAckStatus.COMMAND_ACK_STATUS_REJECTED) {
+        _updateState(
+          (s) => s.copyWith(
+            connectionError: ack.message.trim().isNotEmpty
+                ? ack.message.trim()
+                : '当前无法将该命令结果交给助手继续回答。',
+          ),
+        );
+        return false;
+      }
+      return true;
+    } catch (e) {
+      _updateState((s) => s.copyWith(connectionError: '让助手继续回答失败：$e'));
+      return false;
+    }
+  }
+
+  /// 停止正在运行的快捷终端任务。
+  Future<bool> stopQuickShellTask(String taskId, {bool force = false}) async {
+    final trimmedTaskId = taskId.trim();
+    final ws = _workspaceRepo;
+    if (ws == null || trimmedTaskId.isEmpty) {
+      return false;
+    }
+    try {
+      return await ws.stopQuickShellTask(taskId: trimmedTaskId, force: force);
+    } catch (e) {
+      _updateState((s) => s.copyWith(connectionError: '停止命令失败：$e'));
+      return false;
+    }
+  }
+
+  /// 按需读取快捷终端清洗后的纯文本日志片段（供移动端溯源或调试使用）。
+  Future<QuickShellTranscriptSnapshot?> getQuickShellTranscript({
+    required String taskId,
+    int startLine = 0,
+    int endLine = 0,
+    int tailLines = 0,
+    String grep = '',
+    int contextLines = 0,
+    int maxBytes = 0,
+  }) async {
+    final ws = _workspaceRepo;
+    final trimmedTaskId = taskId.trim();
+    if (ws == null || trimmedTaskId.isEmpty) {
+      return null;
+    }
+    try {
+      return await ws.getQuickShellTranscript(
+        taskId: trimmedTaskId,
+        startLine: startLine,
+        endLine: endLine,
+        tailLines: tailLines,
+        grep: grep,
+        contextLines: contextLines,
+        maxBytes: maxBytes,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// 将指定快捷终端任务挂载至右翼单命令交互终端，并请求聚焦至「终端」分栏。
+  void openQuickShellInTerminal(String taskId, {String command = ''}) {
+    final trimmedTaskId = taskId.trim();
+    if (trimmedTaskId.isEmpty) {
+      return;
+    }
+    _attachTerminalTask(
+      trimmedTaskId,
+      singleCommandInteractive: true,
+      focusTerminalTab: true,
+      bannerLines: command.trim().isNotEmpty
+          ? <String>['\$ ${command.trim()}']
+          : const <String>[],
+    );
   }
 
   /// 执行真实三模态会话/工作区回退。
@@ -4767,6 +5002,27 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
         );
 
       case sessionv1.SessionServerFrame_Event.backgroundTaskUpdated:
+        break;
+
+      case sessionv1.SessionServerFrame_Event.quickShellUpdated:
+        final qs = frame.quickShellUpdated;
+        if (!qs.hasBlock()) {
+          break;
+        }
+        final item = GrpcSessionRepository.mapQuickShellBlock(
+          qs.block,
+          seq: seq,
+          messageId: qs.messageId,
+          timestampLabel: _formatQuickShellTimeHm(frame.timestampUnixMs.toInt()),
+        );
+        // 严禁在此改动 `activeTurnRunning`：仅当后续真实 AI 回合启动时由回合帧推进运行态。
+        _updateState(
+          (s) => s.copyWith(
+            timeline: TimelineReducer.upsertQuickShell(s.timeline, item),
+          ),
+        );
+        break;
+
       case sessionv1.SessionServerFrame_Event.notSet:
         break;
     }
@@ -4911,7 +5167,22 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     }
   }
 
-  void _attachTerminalTask(String taskId) {
+  static String _formatQuickShellTimeHm(int unixMs) {
+    if (unixMs <= 0) {
+      return '';
+    }
+    final dt = DateTime.fromMillisecondsSinceEpoch(unixMs);
+    final hh = dt.hour.toString().padLeft(2, '0');
+    final mm = dt.minute.toString().padLeft(2, '0');
+    return '$hh:$mm';
+  }
+
+  void _attachTerminalTask(
+    String taskId, {
+    bool singleCommandInteractive = false,
+    bool focusTerminalTab = false,
+    List<String> bannerLines = const <String>[],
+  }) {
     final ws = _workspaceRepo;
     if (ws == null) {
       return;
@@ -4920,7 +5191,12 @@ class MobileWorkspaceNotifier extends Notifier<MobileWorkspaceState> {
     _updateState(
       (s) => s.copyWith(
         activeTerminalTaskId: taskId,
+        activeTerminalIsQuickShell: singleCommandInteractive,
+        terminalTabFocusRevision: focusTerminalTab
+            ? s.terminalTabFocusRevision + 1
+            : s.terminalTabFocusRevision,
         terminalChunks: const <String>[],
+        terminalLines: bannerLines.isNotEmpty ? bannerLines : s.terminalLines,
       ),
     );
     _terminalSub = ws.watchBackgroundOutput(taskId).listen((chunk) {

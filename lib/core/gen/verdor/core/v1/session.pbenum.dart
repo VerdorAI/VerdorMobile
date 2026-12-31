@@ -67,6 +67,46 @@ class AttachmentKind extends $pb.ProtobufEnum {
   const AttachmentKind._(super.value, super.name);
 }
 
+class QuickShellContinuationState extends $pb.ProtobufEnum {
+  static const QuickShellContinuationState
+      QUICK_SHELL_CONTINUATION_STATE_UNSPECIFIED =
+      QuickShellContinuationState._(0,
+          _omitEnumNames ? '' : 'QUICK_SHELL_CONTINUATION_STATE_UNSPECIFIED');
+  static const QuickShellContinuationState QUICK_SHELL_CONTINUATION_STATE_NONE =
+      QuickShellContinuationState._(
+          1, _omitEnumNames ? '' : 'QUICK_SHELL_CONTINUATION_STATE_NONE');
+  static const QuickShellContinuationState
+      QUICK_SHELL_CONTINUATION_STATE_PENDING_EXIT =
+      QuickShellContinuationState._(2,
+          _omitEnumNames ? '' : 'QUICK_SHELL_CONTINUATION_STATE_PENDING_EXIT');
+  static const QuickShellContinuationState
+      QUICK_SHELL_CONTINUATION_STATE_QUEUED = QuickShellContinuationState._(
+          3, _omitEnumNames ? '' : 'QUICK_SHELL_CONTINUATION_STATE_QUEUED');
+  static const QuickShellContinuationState
+      QUICK_SHELL_CONTINUATION_STATE_CONTINUED = QuickShellContinuationState._(
+          4, _omitEnumNames ? '' : 'QUICK_SHELL_CONTINUATION_STATE_CONTINUED');
+  static const QuickShellContinuationState
+      QUICK_SHELL_CONTINUATION_STATE_CANCELLED = QuickShellContinuationState._(
+          5, _omitEnumNames ? '' : 'QUICK_SHELL_CONTINUATION_STATE_CANCELLED');
+
+  static const $core.List<QuickShellContinuationState> values =
+      <QuickShellContinuationState>[
+    QUICK_SHELL_CONTINUATION_STATE_UNSPECIFIED,
+    QUICK_SHELL_CONTINUATION_STATE_NONE,
+    QUICK_SHELL_CONTINUATION_STATE_PENDING_EXIT,
+    QUICK_SHELL_CONTINUATION_STATE_QUEUED,
+    QUICK_SHELL_CONTINUATION_STATE_CONTINUED,
+    QUICK_SHELL_CONTINUATION_STATE_CANCELLED,
+  ];
+
+  static final $core.List<QuickShellContinuationState?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 5);
+  static QuickShellContinuationState? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const QuickShellContinuationState._(super.value, super.name);
+}
+
 class BootstrapStepStatus extends $pb.ProtobufEnum {
   static const BootstrapStepStatus BOOTSTRAP_STEP_STATUS_UNSPECIFIED =
       BootstrapStepStatus._(

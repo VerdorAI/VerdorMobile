@@ -61,6 +61,10 @@ class ActiveDaemonConnection {
   bool get supportsServerPlans =>
       GrpcNodeRepository.supportsServerPlans(daemonCapabilities);
 
+  /// 当前远端 Daemon 是否在握手中声明支持快捷终端执行（`design/0104`）。
+  bool get supportsQuickShell =>
+      GrpcNodeRepository.supportsQuickShell(daemonCapabilities);
+
   /// 当前底层通道是否仍存活（中继路径精准检查底层隧道状态）。
   bool get isTransportAlive => tunnel == null || tunnel!.isConnected;
 

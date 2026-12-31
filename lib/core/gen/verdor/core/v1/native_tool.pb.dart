@@ -1842,6 +1842,151 @@ class PluginToolDetail extends $pb.GeneratedMessage {
   void clearCardSchemaVersion() => $_clearField(15);
 }
 
+class QuickShellReadToolDetail extends $pb.GeneratedMessage {
+  factory QuickShellReadToolDetail({
+    $core.String? taskId,
+    $core.String? commandSummary,
+    $core.int? startLine,
+    $core.int? endLine,
+    $core.int? totalLines,
+    $core.String? grepQuery,
+    $core.int? returnedBytes,
+    $core.bool? truncated,
+  }) {
+    final result = QuickShellReadToolDetail._();
+    if (taskId != null) result.taskId = taskId;
+    if (commandSummary != null) result.commandSummary = commandSummary;
+    if (startLine != null) result.startLine = startLine;
+    if (endLine != null) result.endLine = endLine;
+    if (totalLines != null) result.totalLines = totalLines;
+    if (grepQuery != null) result.grepQuery = grepQuery;
+    if (returnedBytes != null) result.returnedBytes = returnedBytes;
+    if (truncated != null) result.truncated = truncated;
+    return result;
+  }
+
+  QuickShellReadToolDetail._();
+
+  factory QuickShellReadToolDetail.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      QuickShellReadToolDetail()..mergeFromBuffer(data, registry);
+  factory QuickShellReadToolDetail.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      QuickShellReadToolDetail()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'QuickShellReadToolDetail',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
+      createEmptyInstance: QuickShellReadToolDetail.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'taskId')
+    ..aOS(2, _omitFieldNames ? '' : 'commandSummary')
+    ..aI(3, _omitFieldNames ? '' : 'startLine', fieldType: $pb.PbFieldType.OU3)
+    ..aI(4, _omitFieldNames ? '' : 'endLine', fieldType: $pb.PbFieldType.OU3)
+    ..aI(5, _omitFieldNames ? '' : 'totalLines', fieldType: $pb.PbFieldType.OU3)
+    ..aOS(6, _omitFieldNames ? '' : 'grepQuery')
+    ..aI(7, _omitFieldNames ? '' : 'returnedBytes',
+        fieldType: $pb.PbFieldType.OU3)
+    ..aOB(8, _omitFieldNames ? '' : 'truncated')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  QuickShellReadToolDetail clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  QuickShellReadToolDetail copyWith(
+          void Function(QuickShellReadToolDetail) updates) =>
+      super.copyWith((message) => updates(message as QuickShellReadToolDetail))
+          as QuickShellReadToolDetail;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use QuickShellReadToolDetail() / QuickShellReadToolDetail.new instead')
+  static QuickShellReadToolDetail create() => QuickShellReadToolDetail._();
+  static $pb.GeneratedMessage $_createMessage() => QuickShellReadToolDetail._();
+  @$core.override
+  QuickShellReadToolDetail createEmptyInstance() =>
+      QuickShellReadToolDetail._();
+  @$core.pragma('dart2js:noInline')
+  static QuickShellReadToolDetail getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<QuickShellReadToolDetail>(
+          QuickShellReadToolDetail.$_createMessage);
+  static QuickShellReadToolDetail? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get taskId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set taskId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasTaskId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearTaskId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get commandSummary => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set commandSummary($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCommandSummary() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCommandSummary() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get startLine => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set startLine($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasStartLine() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearStartLine() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.int get endLine => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set endLine($core.int value) => $_setUnsignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasEndLine() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearEndLine() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.int get totalLines => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set totalLines($core.int value) => $_setUnsignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasTotalLines() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearTotalLines() => $_clearField(5);
+
+  @$pb.TagNumber(6)
+  $core.String get grepQuery => $_getSZ(5);
+  @$pb.TagNumber(6)
+  set grepQuery($core.String value) => $_setString(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasGrepQuery() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearGrepQuery() => $_clearField(6);
+
+  @$pb.TagNumber(7)
+  $core.int get returnedBytes => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set returnedBytes($core.int value) => $_setUnsignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasReturnedBytes() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearReturnedBytes() => $_clearField(7);
+
+  @$pb.TagNumber(8)
+  $core.bool get truncated => $_getBF(7);
+  @$pb.TagNumber(8)
+  set truncated($core.bool value) => $_setBool(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasTruncated() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearTruncated() => $_clearField(8);
+}
+
 enum ToolInvocationMeta_Detail {
   browser,
   artifact,
@@ -1853,6 +1998,7 @@ enum ToolInvocationMeta_Detail {
   skill,
   sessionMeta,
   plugin,
+  quickShellRead,
   notSet
 }
 
@@ -1878,6 +2024,7 @@ class ToolInvocationMeta extends $pb.GeneratedMessage {
     SkillToolDetail? skill,
     SessionMetaToolDetail? sessionMeta,
     PluginToolDetail? plugin,
+    QuickShellReadToolDetail? quickShellRead,
   }) {
     final result = ToolInvocationMeta._();
     if (origin != null) result.origin = origin;
@@ -1898,6 +2045,7 @@ class ToolInvocationMeta extends $pb.GeneratedMessage {
     if (skill != null) result.skill = skill;
     if (sessionMeta != null) result.sessionMeta = sessionMeta;
     if (plugin != null) result.plugin = plugin;
+    if (quickShellRead != null) result.quickShellRead = quickShellRead;
     return result;
   }
 
@@ -1922,13 +2070,14 @@ class ToolInvocationMeta extends $pb.GeneratedMessage {
     27: ToolInvocationMeta_Detail.skill,
     28: ToolInvocationMeta_Detail.sessionMeta,
     29: ToolInvocationMeta_Detail.plugin,
+    30: ToolInvocationMeta_Detail.quickShellRead,
     0: ToolInvocationMeta_Detail.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'ToolInvocationMeta',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'verdor.core.v1'),
       createEmptyInstance: ToolInvocationMeta.$_createMessage)
-    ..oo(0, [20, 21, 22, 23, 24, 25, 26, 27, 28, 29])
+    ..oo(0, [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30])
     ..aE<ToolOrigin>(1, _omitFieldNames ? '' : 'origin',
         enumValues: ToolOrigin.values)
     ..aOS(2, _omitFieldNames ? '' : 'canonicalName')
@@ -1960,6 +2109,8 @@ class ToolInvocationMeta extends $pb.GeneratedMessage {
         subBuilder: SessionMetaToolDetail.$_createMessage)
     ..aOM<PluginToolDetail>(29, _omitFieldNames ? '' : 'plugin',
         subBuilder: PluginToolDetail.$_createMessage)
+    ..aOM<QuickShellReadToolDetail>(30, _omitFieldNames ? '' : 'quickShellRead',
+        subBuilder: QuickShellReadToolDetail.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -1994,6 +2145,7 @@ class ToolInvocationMeta extends $pb.GeneratedMessage {
   @$pb.TagNumber(27)
   @$pb.TagNumber(28)
   @$pb.TagNumber(29)
+  @$pb.TagNumber(30)
   ToolInvocationMeta_Detail whichDetail() =>
       _ToolInvocationMeta_DetailByTag[$_whichOneof(0)]!;
   @$pb.TagNumber(20)
@@ -2006,6 +2158,7 @@ class ToolInvocationMeta extends $pb.GeneratedMessage {
   @$pb.TagNumber(27)
   @$pb.TagNumber(28)
   @$pb.TagNumber(29)
+  @$pb.TagNumber(30)
   void clearDetail() => $_clearField($_whichOneof(0));
 
   @$pb.TagNumber(1)
@@ -2189,6 +2342,17 @@ class ToolInvocationMeta extends $pb.GeneratedMessage {
   void clearPlugin() => $_clearField(29);
   @$pb.TagNumber(29)
   PluginToolDetail ensurePlugin() => $_ensure(17);
+
+  @$pb.TagNumber(30)
+  QuickShellReadToolDetail get quickShellRead => $_getN(18);
+  @$pb.TagNumber(30)
+  set quickShellRead(QuickShellReadToolDetail value) => $_setField(30, value);
+  @$pb.TagNumber(30)
+  $core.bool hasQuickShellRead() => $_has(18);
+  @$pb.TagNumber(30)
+  void clearQuickShellRead() => $_clearField(30);
+  @$pb.TagNumber(30)
+  QuickShellReadToolDetail ensureQuickShellRead() => $_ensure(18);
 }
 
 /// NativeToolUpdatedEvent streams discrete mid-execution phase transitions and authoritative

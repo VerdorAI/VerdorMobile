@@ -25,6 +25,7 @@ import 'package:verdor_mobile/domain/session/subagent_models.dart';
 import 'package:verdor_mobile/domain/timeline/plan_extractor.dart';
 import 'package:verdor_mobile/domain/timeline/timeline_models.dart';
 import 'package:verdor_mobile/features/chat/chat_composer_bar.dart';
+import 'package:verdor_mobile/features/chat/quick_shell_confirm_sheet.dart';
 import 'package:verdor_mobile/features/chat/subsession_control_banner.dart';
 import 'package:verdor_mobile/features/state/plugin_windows_state.dart';
 import 'package:verdor_mobile/features/state/subagent_inspector_state.dart';
@@ -38,6 +39,7 @@ import 'package:verdor_mobile/ui/renderers/markdown_renderer.dart';
 import 'package:verdor_mobile/ui/renderers/media_lightbox_viewer.dart';
 import 'package:verdor_mobile/ui/renderers/native_tool_card_renderer.dart';
 import 'package:verdor_mobile/ui/renderers/process_trace_renderer.dart';
+import 'package:verdor_mobile/ui/renderers/quick_shell_card_renderer.dart';
 import 'package:verdor_mobile/ui/renderers/rollback_selector_renderer.dart';
 import 'package:verdor_mobile/ui/renderers/subagent_inspector_renderer.dart';
 import 'package:verdor_mobile/ui/theme/paper_ink_tokens.dart';
@@ -981,6 +983,49 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
     );
   }
 
+  Future<void> _handleRunShellCodeBlock(
+    PaperInkTokens t, {
+    required String command,
+    required String language,
+    required String sourceMessageId,
+    required int blockIndex,
+  }) async {
+    final normalizedLang = language.trim().toLowerCase();
+    final effectiveCommand =
+        normalizedLang == 'console' || normalizedLang == 'terminal'
+        ? stripConsolePromptLines(command)
+        : command.trim();
+    if (effectiveCommand.isEmpty) {
+      return;
+    }
+    final assessment = assessQuickShellCommandRisk(
+      effectiveCommand,
+      language: normalizedLang,
+    );
+    if (assessment.requiresConfirmation) {
+      final confirmed = await showQuickShellConfirmSheet(
+        context: context,
+        tokens: t,
+        command: effectiveCommand,
+        assessment: assessment,
+      );
+      if (!confirmed || !mounted) {
+        return;
+      }
+    }
+    final taskId = await ref
+        .read(mobileWorkspaceProvider.notifier)
+        .runQuickShellFromCodeBlock(
+          command: effectiveCommand,
+          shellHint: normalizedLang,
+          sourceMessageId: sourceMessageId,
+          sourceBlockIndex: blockIndex,
+        );
+    if (mounted && taskId != null && taskId.isNotEmpty) {
+      widget.onOpenWorkspace();
+    }
+  }
+
   SessionSummary? _resolveSession(MobileWorkspaceState state) {
     for (final s in state.sessions) {
       if (s.sessionId == widget.sessionId) {
@@ -1257,11 +1302,11 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
                   child: _buildTimelineEntry(
                     t,
                     item,
+                    state,
                     notifier,
                     sessionThreads,
                     pluginState,
-                    state.activeDeviceId,
-                    state.activeWorkspaceRoot,
+                    isStreamingItem: false,
                   ),
                 );
               }, childCount: upwardCount),
@@ -1284,6 +1329,8 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
               final isLastMain =
                   index == state.timeline.length - 1 &&
                   !state.activeTurnRunning;
+              final isStreamingTail =
+                  index == state.timeline.length - 1 && state.activeTurnRunning;
               final item = state.timeline[index];
               return Padding(
                 key: item.id.isNotEmpty
@@ -1298,11 +1345,11 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
                 child: _buildTimelineEntry(
                   t,
                   item,
+                  state,
                   notifier,
                   sessionThreads,
                   pluginState,
-                  state.activeDeviceId,
-                  state.activeWorkspaceRoot,
+                  isStreamingItem: isStreamingTail,
                 ),
               );
             }, childCount: mainCount),
@@ -1750,14 +1797,45 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
   Widget _buildTimelineEntry(
     PaperInkTokens t,
     TimelineItem item,
+    MobileWorkspaceState state,
     MobileWorkspaceNotifier notifier,
     Map<String, SubagentThreadSnapshot> sessionThreads,
-    PluginWindowsState pluginState,
-    String activeDeviceId,
-    String activeWorkspaceRoot,
-  ) {
+    PluginWindowsState pluginState, {
+    required bool isStreamingItem,
+  }) {
+    final activeDeviceId = state.activeDeviceId;
+    final activeWorkspaceRoot = state.activeWorkspaceRoot;
+    final session = _resolveSession(state);
+    final isAiManaged =
+        session?.controlMode == MobileSessionControlMode.aiManaged ||
+        state.activeSession?.controlMode == MobileSessionControlMode.aiManaged;
+    final canRunCodeBlock = state.supportsQuickShell && !isAiManaged;
+
     return switch (item) {
       UserMessageItem() => _buildUserMessage(t, item, notifier),
+      QuickShellTimelineItem() => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: QuickShellCardRenderer(
+          tokens: t,
+          item: item,
+          onContinueWithAssistant: () =>
+              unawaited(notifier.continueQuickShell(taskId: item.taskId)),
+          onDetachAndContinue: () => unawaited(
+            notifier.continueQuickShell(
+              taskId: item.taskId,
+              detachIfRunning: true,
+            ),
+          ),
+          onOpenInTerminal: () {
+            notifier.openQuickShellInTerminal(
+              item.taskId,
+              command: item.command,
+            );
+            widget.onOpenWorkspace();
+          },
+          onStopTask: () => unawaited(notifier.stopQuickShellTask(item.taskId)),
+        ),
+      ),
       ProcessTraceGroupItem() => Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: Column(
@@ -1830,6 +1908,17 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
                 tokens: t,
                 markdown: item.markdown,
                 onTapFileChip: widget.onOpenWorkspaceFile,
+                isStreaming: isStreamingItem,
+                canRunShellCodeBlock: canRunCodeBlock,
+                onRunShellCodeBlock: (cmd, lang, blockIndex) => unawaited(
+                  _handleRunShellCodeBlock(
+                    t,
+                    command: cmd,
+                    language: lang,
+                    sourceMessageId: item.id,
+                    blockIndex: blockIndex,
+                  ),
+                ),
               ),
             if (item.codeSnippet != null && item.codeSnippet!.isNotEmpty)
               MarkdownRenderer(
@@ -1837,6 +1926,17 @@ class _ConversationStageViewState extends ConsumerState<ConversationStageView> {
                 markdown:
                     '```${item.codeTitle ?? ''}\n${item.codeSnippet!}\n```',
                 onTapFileChip: widget.onOpenWorkspaceFile,
+                isStreaming: isStreamingItem,
+                canRunShellCodeBlock: canRunCodeBlock,
+                onRunShellCodeBlock: (cmd, lang, blockIndex) => unawaited(
+                  _handleRunShellCodeBlock(
+                    t,
+                    command: cmd,
+                    language: lang,
+                    sourceMessageId: item.id,
+                    blockIndex: blockIndex,
+                  ),
+                ),
               ),
           ],
         ),

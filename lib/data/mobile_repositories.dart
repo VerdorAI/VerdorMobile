@@ -5,6 +5,10 @@
 /// 与顶层仓储抽象契约。
 library;
 
+import 'package:verdor_mobile/core/gen/verdor/core/v1/background.pb.dart'
+    as bgv1;
+import 'package:verdor_mobile/core/gen/verdor/core/v1/session.pb.dart'
+    as sessionv1;
 import 'package:verdor_mobile/domain/approval/approval_models.dart';
 import 'package:verdor_mobile/domain/sdui/sdui_models.dart';
 import 'package:verdor_mobile/domain/session/subagent_models.dart';
@@ -315,4 +319,69 @@ abstract interface class MobileWorkspaceRepository {
 
   /// 获取当前工作区的变更 Diff 列表。
   List<DiffFileModel> listChangedFiles();
+}
+
+/// 会话级快捷终端指令抽象仓储接口（`design/0104`）。
+abstract interface class QuickShellSessionRepository {
+  /// 在指定会话中通过 `SendSessionCommand(RunQuickShellCommand)` 启动单命令 PTY。
+  Future<sessionv1.SendSessionCommandResponse> runQuickShell({
+    required String sessionId,
+    required String clientCmdId,
+    required String command,
+    String workingDir = '',
+    String workspaceRoot = '',
+    String shellHint = '',
+    bgv1.QuickShellSource source =
+        bgv1.QuickShellSource.QUICK_SHELL_SOURCE_MOBILE,
+    bool autoContinueAi = true,
+    int cols = 100,
+    int rows = 24,
+    String modelProvider = '',
+    String modelId = '',
+    int expectedSegmentId = 0,
+  });
+
+  /// 将已结束或运行中的快捷终端任务通过 `ContinueQuickShellCommand` 接续交由助手分析。
+  Future<sessionv1.SendSessionCommandResponse> continueQuickShell({
+    required String sessionId,
+    required String clientCmdId,
+    required String taskId,
+    String userNote = '',
+    bool detachIfRunning = false,
+    String modelProvider = '',
+    String modelId = '',
+    int expectedSegmentId = 0,
+  });
+}
+
+/// 后台快捷终端任务与清洗日志溯源抽象仓储接口（`design/0104`）。
+abstract interface class QuickShellBackgroundRepository {
+  /// 通过 `BackgroundService.RunQuickShell` 直接运行单命令 PTY（代码块一键运行与工作区留痕）。
+  Future<bgv1.BackgroundTaskSummary> runQuickShell({
+    String sessionId = '',
+    required String workspaceRoot,
+    String workingDir = '',
+    required String command,
+    String shellHint = '',
+    bgv1.QuickShellSource source =
+        bgv1.QuickShellSource.QUICK_SHELL_SOURCE_MOBILE,
+    String sourceMessageId = '',
+    int sourceBlockIndex = 0,
+    int cols = 100,
+    int rows = 24,
+  });
+
+  /// 按行区间、尾部行数或关键字检索快捷终端清洗后的纯文本日志。
+  Future<QuickShellTranscriptSnapshot> getQuickShellTranscript({
+    required String taskId,
+    int startLine = 0,
+    int endLine = 0,
+    int tailLines = 0,
+    String grep = '',
+    int contextLines = 0,
+    int maxBytes = 0,
+  });
+
+  /// 停止指定快捷终端后台任务。
+  Future<bool> stopQuickShellTask({required String taskId, bool force = false});
 }

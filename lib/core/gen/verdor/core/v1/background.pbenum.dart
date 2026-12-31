@@ -28,6 +28,8 @@ class TaskCategory extends $pb.ProtobufEnum {
           4, _omitEnumNames ? '' : 'TASK_CATEGORY_EXTERNAL_ASYNC_COMMAND');
   static const TaskCategory TASK_CATEGORY_SCHEDULE_OR_TIMER = TaskCategory._(
       5, _omitEnumNames ? '' : 'TASK_CATEGORY_SCHEDULE_OR_TIMER');
+  static const TaskCategory TASK_CATEGORY_USER_QUICK_SHELL =
+      TaskCategory._(6, _omitEnumNames ? '' : 'TASK_CATEGORY_USER_QUICK_SHELL');
 
   static const $core.List<TaskCategory> values = <TaskCategory>[
     TASK_CATEGORY_UNSPECIFIED,
@@ -36,14 +38,46 @@ class TaskCategory extends $pb.ProtobufEnum {
     TASK_CATEGORY_ACP_HOSTED_TERMINAL,
     TASK_CATEGORY_EXTERNAL_ASYNC_COMMAND,
     TASK_CATEGORY_SCHEDULE_OR_TIMER,
+    TASK_CATEGORY_USER_QUICK_SHELL,
   ];
 
   static final $core.List<TaskCategory?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 5);
+      $pb.ProtobufEnum.$_initByValueList(values, 6);
   static TaskCategory? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
   const TaskCategory._(super.value, super.name);
+}
+
+class QuickShellSource extends $pb.ProtobufEnum {
+  static const QuickShellSource QUICK_SHELL_SOURCE_UNSPECIFIED =
+      QuickShellSource._(
+          0, _omitEnumNames ? '' : 'QUICK_SHELL_SOURCE_UNSPECIFIED');
+  static const QuickShellSource QUICK_SHELL_SOURCE_CODE_BLOCK =
+      QuickShellSource._(
+          1, _omitEnumNames ? '' : 'QUICK_SHELL_SOURCE_CODE_BLOCK');
+  static const QuickShellSource QUICK_SHELL_SOURCE_BANG_COMPOSER =
+      QuickShellSource._(
+          2, _omitEnumNames ? '' : 'QUICK_SHELL_SOURCE_BANG_COMPOSER');
+  static const QuickShellSource QUICK_SHELL_SOURCE_CLI =
+      QuickShellSource._(3, _omitEnumNames ? '' : 'QUICK_SHELL_SOURCE_CLI');
+  static const QuickShellSource QUICK_SHELL_SOURCE_MOBILE =
+      QuickShellSource._(4, _omitEnumNames ? '' : 'QUICK_SHELL_SOURCE_MOBILE');
+
+  static const $core.List<QuickShellSource> values = <QuickShellSource>[
+    QUICK_SHELL_SOURCE_UNSPECIFIED,
+    QUICK_SHELL_SOURCE_CODE_BLOCK,
+    QUICK_SHELL_SOURCE_BANG_COMPOSER,
+    QUICK_SHELL_SOURCE_CLI,
+    QUICK_SHELL_SOURCE_MOBILE,
+  ];
+
+  static final $core.List<QuickShellSource?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 4);
+  static QuickShellSource? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const QuickShellSource._(super.value, super.name);
 }
 
 class TaskLogFormat extends $pb.ProtobufEnum {

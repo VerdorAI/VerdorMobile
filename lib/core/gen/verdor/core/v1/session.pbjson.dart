@@ -50,6 +50,28 @@ final $typed_data.Uint8List attachmentKindDescriptor = $convert.base64Decode(
     'RBQ0hNRU5UX0tJTkRfSU1BR0UQARIdChlBVFRBQ0hNRU5UX0tJTkRfRklMRV9MSU5LEAISHwob'
     'QVRUQUNITUVOVF9LSU5EX0lOTElORV9GSUxFEAM=');
 
+@$core.Deprecated('Use quickShellContinuationStateDescriptor instead')
+const QuickShellContinuationState$json = {
+  '1': 'QuickShellContinuationState',
+  '2': [
+    {'1': 'QUICK_SHELL_CONTINUATION_STATE_UNSPECIFIED', '2': 0},
+    {'1': 'QUICK_SHELL_CONTINUATION_STATE_NONE', '2': 1},
+    {'1': 'QUICK_SHELL_CONTINUATION_STATE_PENDING_EXIT', '2': 2},
+    {'1': 'QUICK_SHELL_CONTINUATION_STATE_QUEUED', '2': 3},
+    {'1': 'QUICK_SHELL_CONTINUATION_STATE_CONTINUED', '2': 4},
+    {'1': 'QUICK_SHELL_CONTINUATION_STATE_CANCELLED', '2': 5},
+  ],
+};
+
+/// Descriptor for `QuickShellContinuationState`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List quickShellContinuationStateDescriptor = $convert.base64Decode(
+    'ChtRdWlja1NoZWxsQ29udGludWF0aW9uU3RhdGUSLgoqUVVJQ0tfU0hFTExfQ09OVElOVUFUSU'
+    '9OX1NUQVRFX1VOU1BFQ0lGSUVEEAASJwojUVVJQ0tfU0hFTExfQ09OVElOVUFUSU9OX1NUQVRF'
+    'X05PTkUQARIvCitRVUlDS19TSEVMTF9DT05USU5VQVRJT05fU1RBVEVfUEVORElOR19FWElUEA'
+    'ISKQolUVVJQ0tfU0hFTExfQ09OVElOVUFUSU9OX1NUQVRFX1FVRVVFRBADEiwKKFFVSUNLX1NI'
+    'RUxMX0NPTlRJTlVBVElPTl9TVEFURV9DT05USU5VRUQQBBIsCihRVUlDS19TSEVMTF9DT05USU'
+    '5VQVRJT05fU1RBVEVfQ0FOQ0VMTEVEEAU=');
+
 @$core.Deprecated('Use bootstrapStepStatusDescriptor instead')
 const BootstrapStepStatus$json = {
   '1': 'BootstrapStepStatus',
@@ -665,6 +687,99 @@ final $typed_data.Uint8List attachmentContentBlockDescriptor = $convert.base64De
     'l0ZXMYBSABKARSCXNpemVCeXRlcxIlCg50aHVtYm5haWxfZGF0YRgGIAEoDFINdGh1bWJuYWls'
     'RGF0YQ==');
 
+@$core.Deprecated('Use quickShellContentBlockDescriptor instead')
+const QuickShellContentBlock$json = {
+  '1': 'QuickShellContentBlock',
+  '2': [
+    {'1': 'task_id', '3': 1, '4': 1, '5': 9, '10': 'taskId'},
+    {'1': 'command', '3': 2, '4': 1, '5': 9, '10': 'command'},
+    {'1': 'working_dir', '3': 3, '4': 1, '5': 9, '10': 'workingDir'},
+    {'1': 'shell_hint', '3': 4, '4': 1, '5': 9, '10': 'shellHint'},
+    {
+      '1': 'source',
+      '3': 5,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.QuickShellSource',
+      '10': 'source'
+    },
+    {
+      '1': 'status',
+      '3': 6,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.TaskStatus',
+      '10': 'status'
+    },
+    {'1': 'exit_code', '3': 7, '4': 1, '5': 5, '10': 'exitCode'},
+    {'1': 'has_exit_code', '3': 8, '4': 1, '5': 8, '10': 'hasExitCode'},
+    {'1': 'duration_ms', '3': 9, '4': 1, '5': 3, '10': 'durationMs'},
+    {'1': 'output_preview', '3': 10, '4': 1, '5': 9, '10': 'outputPreview'},
+    {'1': 'output_truncated', '3': 11, '4': 1, '5': 8, '10': 'outputTruncated'},
+    {'1': 'total_lines', '3': 12, '4': 1, '5': 13, '10': 'totalLines'},
+    {'1': 'total_bytes', '3': 13, '4': 1, '5': 4, '10': 'totalBytes'},
+    {'1': 'raw_log_rolled', '3': 14, '4': 1, '5': 8, '10': 'rawLogRolled'},
+    {'1': 'binary_omitted', '3': 15, '4': 1, '5': 8, '10': 'binaryOmitted'},
+    {
+      '1': 'transcript_available',
+      '3': 16,
+      '4': 1,
+      '5': 8,
+      '10': 'transcriptAvailable'
+    },
+    {
+      '1': 'detected_local_url',
+      '3': 17,
+      '4': 1,
+      '5': 9,
+      '10': 'detectedLocalUrl'
+    },
+    {
+      '1': 'detached_to_background',
+      '3': 18,
+      '4': 1,
+      '5': 8,
+      '10': 'detachedToBackground'
+    },
+    {
+      '1': 'continuation_state',
+      '3': 19,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.QuickShellContinuationState',
+      '10': 'continuationState'
+    },
+    {
+      '1': 'continuation_turn_id',
+      '3': 20,
+      '4': 1,
+      '5': 9,
+      '10': 'continuationTurnId'
+    },
+    {'1': 'user_note', '3': 21, '4': 1, '5': 9, '10': 'userNote'},
+  ],
+};
+
+/// Descriptor for `QuickShellContentBlock`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List quickShellContentBlockDescriptor = $convert.base64Decode(
+    'ChZRdWlja1NoZWxsQ29udGVudEJsb2NrEhcKB3Rhc2tfaWQYASABKAlSBnRhc2tJZBIYCgdjb2'
+    '1tYW5kGAIgASgJUgdjb21tYW5kEh8KC3dvcmtpbmdfZGlyGAMgASgJUgp3b3JraW5nRGlyEh0K'
+    'CnNoZWxsX2hpbnQYBCABKAlSCXNoZWxsSGludBI4CgZzb3VyY2UYBSABKA4yIC52ZXJkb3IuY2'
+    '9yZS52MS5RdWlja1NoZWxsU291cmNlUgZzb3VyY2USMgoGc3RhdHVzGAYgASgOMhoudmVyZG9y'
+    'LmNvcmUudjEuVGFza1N0YXR1c1IGc3RhdHVzEhsKCWV4aXRfY29kZRgHIAEoBVIIZXhpdENvZG'
+    'USIgoNaGFzX2V4aXRfY29kZRgIIAEoCFILaGFzRXhpdENvZGUSHwoLZHVyYXRpb25fbXMYCSAB'
+    'KANSCmR1cmF0aW9uTXMSJQoOb3V0cHV0X3ByZXZpZXcYCiABKAlSDW91dHB1dFByZXZpZXcSKQ'
+    'oQb3V0cHV0X3RydW5jYXRlZBgLIAEoCFIPb3V0cHV0VHJ1bmNhdGVkEh8KC3RvdGFsX2xpbmVz'
+    'GAwgASgNUgp0b3RhbExpbmVzEh8KC3RvdGFsX2J5dGVzGA0gASgEUgp0b3RhbEJ5dGVzEiQKDn'
+    'Jhd19sb2dfcm9sbGVkGA4gASgIUgxyYXdMb2dSb2xsZWQSJQoOYmluYXJ5X29taXR0ZWQYDyAB'
+    'KAhSDWJpbmFyeU9taXR0ZWQSMQoUdHJhbnNjcmlwdF9hdmFpbGFibGUYECABKAhSE3RyYW5zY3'
+    'JpcHRBdmFpbGFibGUSLAoSZGV0ZWN0ZWRfbG9jYWxfdXJsGBEgASgJUhBkZXRlY3RlZExvY2Fs'
+    'VXJsEjQKFmRldGFjaGVkX3RvX2JhY2tncm91bmQYEiABKAhSFGRldGFjaGVkVG9CYWNrZ3JvdW'
+    '5kEloKEmNvbnRpbnVhdGlvbl9zdGF0ZRgTIAEoDjIrLnZlcmRvci5jb3JlLnYxLlF1aWNrU2hl'
+    'bGxDb250aW51YXRpb25TdGF0ZVIRY29udGludWF0aW9uU3RhdGUSMAoUY29udGludWF0aW9uX3'
+    'R1cm5faWQYFCABKAlSEmNvbnRpbnVhdGlvblR1cm5JZBIbCgl1c2VyX25vdGUYFSABKAlSCHVz'
+    'ZXJOb3Rl');
+
 @$core.Deprecated('Use contentBlockDescriptor instead')
 const ContentBlock$json = {
   '1': 'ContentBlock',
@@ -714,6 +829,15 @@ const ContentBlock$json = {
       '9': 0,
       '10': 'attachment'
     },
+    {
+      '1': 'quick_shell',
+      '3': 15,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.QuickShellContentBlock',
+      '9': 0,
+      '10': 'quickShell'
+    },
   ],
   '8': [
     {'1': 'block'},
@@ -728,7 +852,8 @@ final $typed_data.Uint8List contentBlockDescriptor = $convert.base64Decode(
     'NvcmUudjEuVG9vbFVzZUNvbnRlbnRCbG9ja0gAUgd0b29sVXNlEkkKC3Rvb2xfcmVzdWx0GA0g'
     'ASgLMiYudmVyZG9yLmNvcmUudjEuVG9vbFJlc3VsdENvbnRlbnRCbG9ja0gAUgp0b29sUmVzdW'
     'x0EkgKCmF0dGFjaG1lbnQYDiABKAsyJi52ZXJkb3IuY29yZS52MS5BdHRhY2htZW50Q29udGVu'
-    'dEJsb2NrSABSCmF0dGFjaG1lbnRCBwoFYmxvY2s=');
+    'dEJsb2NrSABSCmF0dGFjaG1lbnQSSQoLcXVpY2tfc2hlbGwYDyABKAsyJi52ZXJkb3IuY29yZS'
+    '52MS5RdWlja1NoZWxsQ29udGVudEJsb2NrSABSCnF1aWNrU2hlbGxCBwoFYmxvY2s=');
 
 @$core.Deprecated('Use requestedModelDescriptor instead')
 const RequestedModel$json = {
@@ -2387,6 +2512,15 @@ const SessionServerFrame$json = {
       '9': 0,
       '10': 'nativeToolUpdated'
     },
+    {
+      '1': 'quick_shell_updated',
+      '3': 44,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.QuickShellUpdatedEvent',
+      '9': 0,
+      '10': 'quickShellUpdated'
+    },
   ],
   '8': [
     {'1': 'event'},
@@ -2449,7 +2583,31 @@ final $typed_data.Uint8List sessionServerFrameDescriptor = $convert.base64Decode
     'JfChdiYWNrZ3JvdW5kX3Rhc2tfdXBkYXRlZBgqIAEoCzIlLnZlcmRvci5jb3JlLnYxLkJhY2tn'
     'cm91bmRUYXNrU3VtbWFyeUgAUhViYWNrZ3JvdW5kVGFza1VwZGF0ZWQSWAoTbmF0aXZlX3Rvb2'
     'xfdXBkYXRlZBgrIAEoCzImLnZlcmRvci5jb3JlLnYxLk5hdGl2ZVRvb2xVcGRhdGVkRXZlbnRI'
-    'AFIRbmF0aXZlVG9vbFVwZGF0ZWRCBwoFZXZlbnQ=');
+    'AFIRbmF0aXZlVG9vbFVwZGF0ZWQSWAoTcXVpY2tfc2hlbGxfdXBkYXRlZBgsIAEoCzImLnZlcm'
+    'Rvci5jb3JlLnYxLlF1aWNrU2hlbGxVcGRhdGVkRXZlbnRIAFIRcXVpY2tTaGVsbFVwZGF0ZWRC'
+    'BwoFZXZlbnQ=');
+
+@$core.Deprecated('Use quickShellUpdatedEventDescriptor instead')
+const QuickShellUpdatedEvent$json = {
+  '1': 'QuickShellUpdatedEvent',
+  '2': [
+    {'1': 'message_id', '3': 1, '4': 1, '5': 9, '10': 'messageId'},
+    {
+      '1': 'block',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.QuickShellContentBlock',
+      '10': 'block'
+    },
+  ],
+};
+
+/// Descriptor for `QuickShellUpdatedEvent`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List quickShellUpdatedEventDescriptor = $convert.base64Decode(
+    'ChZRdWlja1NoZWxsVXBkYXRlZEV2ZW50Eh0KCm1lc3NhZ2VfaWQYASABKAlSCW1lc3NhZ2VJZB'
+    'I8CgVibG9jaxgCIAEoCzImLnZlcmRvci5jb3JlLnYxLlF1aWNrU2hlbGxDb250ZW50QmxvY2tS'
+    'BWJsb2Nr');
 
 @$core.Deprecated('Use sessionRuntimeStateDescriptor instead')
 const SessionRuntimeState$json = {
@@ -3983,6 +4141,24 @@ const SendSessionCommandRequest$json = {
       '9': 0,
       '10': 'cancelPendingArchive'
     },
+    {
+      '1': 'run_quick_shell',
+      '3': 24,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.RunQuickShellCommand',
+      '9': 0,
+      '10': 'runQuickShell'
+    },
+    {
+      '1': 'continue_quick_shell',
+      '3': 25,
+      '4': 1,
+      '5': 11,
+      '6': '.verdor.core.v1.ContinueQuickShellCommand',
+      '9': 0,
+      '10': 'continueQuickShell'
+    },
   ],
   '8': [
     {'1': 'command'},
@@ -4013,7 +4189,63 @@ final $typed_data.Uint8List sendSessionCommandRequestDescriptor = $convert.base6
     'NzaW9uQ29udHJvbBJHCgxkZWxpdmVyX3R1cm4YFiABKAsyIi52ZXJkb3IuY29yZS52MS5EZWxp'
     'dmVyVHVybkNvbW1hbmRIAFILZGVsaXZlclR1cm4SYwoWY2FuY2VsX3BlbmRpbmdfYXJjaGl2ZR'
     'gXIAEoCzIrLnZlcmRvci5jb3JlLnYxLkNhbmNlbFBlbmRpbmdBcmNoaXZlQ29tbWFuZEgAUhRj'
-    'YW5jZWxQZW5kaW5nQXJjaGl2ZUIJCgdjb21tYW5k');
+    'YW5jZWxQZW5kaW5nQXJjaGl2ZRJOCg9ydW5fcXVpY2tfc2hlbGwYGCABKAsyJC52ZXJkb3IuY2'
+    '9yZS52MS5SdW5RdWlja1NoZWxsQ29tbWFuZEgAUg1ydW5RdWlja1NoZWxsEl0KFGNvbnRpbnVl'
+    'X3F1aWNrX3NoZWxsGBkgASgLMikudmVyZG9yLmNvcmUudjEuQ29udGludWVRdWlja1NoZWxsQ2'
+    '9tbWFuZEgAUhJjb250aW51ZVF1aWNrU2hlbGxCCQoHY29tbWFuZA==');
+
+@$core.Deprecated('Use runQuickShellCommandDescriptor instead')
+const RunQuickShellCommand$json = {
+  '1': 'RunQuickShellCommand',
+  '2': [
+    {'1': 'command', '3': 1, '4': 1, '5': 9, '10': 'command'},
+    {'1': 'working_dir', '3': 2, '4': 1, '5': 9, '10': 'workingDir'},
+    {'1': 'shell_hint', '3': 3, '4': 1, '5': 9, '10': 'shellHint'},
+    {
+      '1': 'source',
+      '3': 4,
+      '4': 1,
+      '5': 14,
+      '6': '.verdor.core.v1.QuickShellSource',
+      '10': 'source'
+    },
+    {'1': 'auto_continue_ai', '3': 5, '4': 1, '5': 8, '10': 'autoContinueAi'},
+    {'1': 'cols', '3': 6, '4': 1, '5': 13, '10': 'cols'},
+    {'1': 'rows', '3': 7, '4': 1, '5': 13, '10': 'rows'},
+    {'1': 'model_provider', '3': 8, '4': 1, '5': 9, '10': 'modelProvider'},
+    {'1': 'model_id', '3': 9, '4': 1, '5': 9, '10': 'modelId'},
+    {'1': 'workspace_root', '3': 10, '4': 1, '5': 9, '10': 'workspaceRoot'},
+  ],
+};
+
+/// Descriptor for `RunQuickShellCommand`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List runQuickShellCommandDescriptor = $convert.base64Decode(
+    'ChRSdW5RdWlja1NoZWxsQ29tbWFuZBIYCgdjb21tYW5kGAEgASgJUgdjb21tYW5kEh8KC3dvcm'
+    'tpbmdfZGlyGAIgASgJUgp3b3JraW5nRGlyEh0KCnNoZWxsX2hpbnQYAyABKAlSCXNoZWxsSGlu'
+    'dBI4CgZzb3VyY2UYBCABKA4yIC52ZXJkb3IuY29yZS52MS5RdWlja1NoZWxsU291cmNlUgZzb3'
+    'VyY2USKAoQYXV0b19jb250aW51ZV9haRgFIAEoCFIOYXV0b0NvbnRpbnVlQWkSEgoEY29scxgG'
+    'IAEoDVIEY29scxISCgRyb3dzGAcgASgNUgRyb3dzEiUKDm1vZGVsX3Byb3ZpZGVyGAggASgJUg'
+    '1tb2RlbFByb3ZpZGVyEhkKCG1vZGVsX2lkGAkgASgJUgdtb2RlbElkEiUKDndvcmtzcGFjZV9y'
+    'b290GAogASgJUg13b3Jrc3BhY2VSb290');
+
+@$core.Deprecated('Use continueQuickShellCommandDescriptor instead')
+const ContinueQuickShellCommand$json = {
+  '1': 'ContinueQuickShellCommand',
+  '2': [
+    {'1': 'task_id', '3': 1, '4': 1, '5': 9, '10': 'taskId'},
+    {'1': 'user_note', '3': 2, '4': 1, '5': 9, '10': 'userNote'},
+    {'1': 'detach_if_running', '3': 3, '4': 1, '5': 8, '10': 'detachIfRunning'},
+    {'1': 'model_provider', '3': 4, '4': 1, '5': 9, '10': 'modelProvider'},
+    {'1': 'model_id', '3': 5, '4': 1, '5': 9, '10': 'modelId'},
+  ],
+};
+
+/// Descriptor for `ContinueQuickShellCommand`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List continueQuickShellCommandDescriptor = $convert.base64Decode(
+    'ChlDb250aW51ZVF1aWNrU2hlbGxDb21tYW5kEhcKB3Rhc2tfaWQYASABKAlSBnRhc2tJZBIbCg'
+    'l1c2VyX25vdGUYAiABKAlSCHVzZXJOb3RlEioKEWRldGFjaF9pZl9ydW5uaW5nGAMgASgIUg9k'
+    'ZXRhY2hJZlJ1bm5pbmcSJQoObW9kZWxfcHJvdmlkZXIYBCABKAlSDW1vZGVsUHJvdmlkZXISGQ'
+    'oIbW9kZWxfaWQYBSABKAlSB21vZGVsSWQ=');
 
 @$core.Deprecated('Use cancelPendingArchiveCommandDescriptor instead')
 const CancelPendingArchiveCommand$json = {

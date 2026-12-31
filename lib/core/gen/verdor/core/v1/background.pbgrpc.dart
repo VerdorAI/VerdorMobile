@@ -83,6 +83,22 @@ class BackgroundServiceClient extends $grpc.Client {
         options: options);
   }
 
+  $grpc.ResponseFuture<$0.RunQuickShellResponse> runQuickShell(
+    $0.RunQuickShellRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$runQuickShell, request, options: options);
+  }
+
+  $grpc.ResponseFuture<$0.GetQuickShellTranscriptResponse>
+      getQuickShellTranscript(
+    $0.GetQuickShellTranscriptRequest request, {
+    $grpc.CallOptions? options,
+  }) {
+    return $createUnaryCall(_$getQuickShellTranscript, request,
+        options: options);
+  }
+
   // method descriptors
 
   static final _$createUserTerminal = $grpc.ClientMethod<
@@ -117,6 +133,17 @@ class BackgroundServiceClient extends $grpc.Client {
       '/verdor.core.v1.BackgroundService/DeleteBackgroundTaskHistory',
       ($0.DeleteBackgroundTaskHistoryRequest value) => value.writeToBuffer(),
       $0.DeleteBackgroundTaskHistoryResponse.fromBuffer);
+  static final _$runQuickShell =
+      $grpc.ClientMethod<$0.RunQuickShellRequest, $0.RunQuickShellResponse>(
+          '/verdor.core.v1.BackgroundService/RunQuickShell',
+          ($0.RunQuickShellRequest value) => value.writeToBuffer(),
+          $0.RunQuickShellResponse.fromBuffer);
+  static final _$getQuickShellTranscript = $grpc.ClientMethod<
+          $0.GetQuickShellTranscriptRequest,
+          $0.GetQuickShellTranscriptResponse>(
+      '/verdor.core.v1.BackgroundService/GetQuickShellTranscript',
+      ($0.GetQuickShellTranscriptRequest value) => value.writeToBuffer(),
+      $0.GetQuickShellTranscriptResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('verdor.core.v1.BackgroundService')
@@ -179,6 +206,24 @@ abstract class BackgroundServiceBase extends $grpc.Service {
             $0.DeleteBackgroundTaskHistoryRequest.fromBuffer(value),
         ($0.DeleteBackgroundTaskHistoryResponse value) =>
             value.writeToBuffer()));
+    $addMethod(
+        $grpc.ServiceMethod<$0.RunQuickShellRequest, $0.RunQuickShellResponse>(
+            'RunQuickShell',
+            runQuickShell_Pre,
+            false,
+            false,
+            ($core.List<$core.int> value) =>
+                $0.RunQuickShellRequest.fromBuffer(value),
+            ($0.RunQuickShellResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.GetQuickShellTranscriptRequest,
+            $0.GetQuickShellTranscriptResponse>(
+        'GetQuickShellTranscript',
+        getQuickShellTranscript_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) =>
+            $0.GetQuickShellTranscriptRequest.fromBuffer(value),
+        ($0.GetQuickShellTranscriptResponse value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.CreateUserTerminalResponse> createUserTerminal_Pre(
@@ -235,4 +280,22 @@ abstract class BackgroundServiceBase extends $grpc.Service {
   $async.Future<$0.DeleteBackgroundTaskHistoryResponse>
       deleteBackgroundTaskHistory($grpc.ServiceCall call,
           $0.DeleteBackgroundTaskHistoryRequest request);
+
+  $async.Future<$0.RunQuickShellResponse> runQuickShell_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.RunQuickShellRequest> $request) async {
+    return runQuickShell($call, await $request);
+  }
+
+  $async.Future<$0.RunQuickShellResponse> runQuickShell(
+      $grpc.ServiceCall call, $0.RunQuickShellRequest request);
+
+  $async.Future<$0.GetQuickShellTranscriptResponse> getQuickShellTranscript_Pre(
+      $grpc.ServiceCall $call,
+      $async.Future<$0.GetQuickShellTranscriptRequest> $request) async {
+    return getQuickShellTranscript($call, await $request);
+  }
+
+  $async.Future<$0.GetQuickShellTranscriptResponse> getQuickShellTranscript(
+      $grpc.ServiceCall call, $0.GetQuickShellTranscriptRequest request);
 }

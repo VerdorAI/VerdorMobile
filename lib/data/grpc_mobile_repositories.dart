@@ -52,9 +52,17 @@ class GrpcNodeRepository {
   /// 远端 Daemon 声明支持权威执行计划协议的能力标识（`design/0075`）。
   static const String capabilitySessionPlansV1 = kCapabilitySessionPlansV1;
 
+  /// 远端 Daemon 声明支持快捷终端执行协议的能力标识（`design/0104`）。
+  static const String capabilityQuickShellV1 = kCapabilityQuickShellV1;
+
   /// 判断握手返回的能力集 [capabilities] 是否声明支持服务端权威执行计划。
   static bool supportsServerPlans(Iterable<String> capabilities) {
     return capabilities.contains(capabilitySessionPlansV1);
+  }
+
+  /// 判断握手返回的能力集 [capabilities] 是否声明支持快捷终端执行。
+  static bool supportsQuickShell(Iterable<String> capabilities) {
+    return supportsQuickShellCapability(capabilities);
   }
 
   /// 使用统一 gRPC 通道构造节点仓储。
@@ -236,7 +244,7 @@ final class HydratedSessionSnapshot {
 }
 
 /// 会话快照水合、创建、增量流监听、元数据操作、计划/上下文提取与三模态回退仓储。
-class GrpcSessionRepository {
+class GrpcSessionRepository implements QuickShellSessionRepository {
   /// 使用统一 gRPC 通道构造会话仓储。
   GrpcSessionRepository(grpc_api.ClientChannel channel)
     : _session = sessionv1.SessionServiceClient(channel);
@@ -761,6 +769,19 @@ class GrpcSessionRepository {
         case sessionv1.SessionServerFrame_Event.planUpdated:
           // 依据 `design/0075`：resp.plans 已在同一只读事务内反映权威状态，跳过窗口内历史计划帧防倒灌。
           break;
+        case sessionv1.SessionServerFrame_Event.quickShellUpdated:
+          final qs = ev.quickShellUpdated;
+          if (qs.hasBlock()) {
+            timeline = TimelineReducer.upsertQuickShell(
+              timeline,
+              mapQuickShellBlock(
+                qs.block,
+                seq: evSeq,
+                messageId: qs.messageId,
+                timestampLabel: _formatTimeHm(ev.timestampUnixMs.toInt()),
+              ),
+            );
+          }
         default:
           break;
       }
@@ -880,6 +901,7 @@ class GrpcSessionRepository {
       final traceSteps = <String>[];
       final nativeCards = <NativeToolCardItem>[];
       final attachments = <TimelineAttachmentDescriptor>[];
+      final quickShellItems = <QuickShellTimelineItem>[];
 
       void appendNativeOrTrace(
         NativeToolCardModel? card,
@@ -964,6 +986,15 @@ class GrpcSessionRepository {
                   )
                 : null;
             appendNativeOrTrace(mappedCard, '返回 ${tr.toolName}');
+          case sessionv1.ContentBlock_Block.quickShell:
+            quickShellItems.add(
+              mapQuickShellBlock(
+                block.quickShell,
+                seq: seq,
+                messageId: msg.messageId,
+                timestampLabel: _formatTimeHm(msg.createdUnixMs.toInt()),
+              ),
+            );
           case sessionv1.ContentBlock_Block.thinking:
           case sessionv1.ContentBlock_Block.notSet:
             break;
@@ -972,21 +1003,45 @@ class GrpcSessionRepository {
 
       switch (msg.role) {
         case sessionv1.MessageRole.MESSAGE_ROLE_USER:
-          // 用户已经发出后续回复回合，前序未决非阻塞提问自动消解。
-          candidateQuestion = null;
-          items.add(
-            UserMessageItem(
-              seq: seq,
-              id: msg.messageId,
-              text: textBuf.toString(),
-              turnId: msg.turnId,
-              timestampLabel: _formatTimeHm(msg.createdUnixMs.toInt()),
-              attachments: List<TimelineAttachmentDescriptor>.unmodifiable(
-                attachments,
+          if (quickShellItems.isNotEmpty) {
+            // 仅运行态快捷终端（turn_id 为空）不消解未决提问；绑定真实回合后正常消解。
+            if (msg.turnId.trim().isNotEmpty) {
+              candidateQuestion = null;
+            }
+            items.addAll(quickShellItems);
+            if (textBuf.toString().trim().isNotEmpty ||
+                attachments.isNotEmpty) {
+              items.add(
+                UserMessageItem(
+                  seq: seq,
+                  id: '${msg.messageId}-text',
+                  text: textBuf.toString(),
+                  turnId: msg.turnId,
+                  timestampLabel: _formatTimeHm(msg.createdUnixMs.toInt()),
+                  attachments: List<TimelineAttachmentDescriptor>.unmodifiable(
+                    attachments,
+                  ),
+                ),
+              );
+            }
+          } else {
+            // 用户已经发出后续回复回合，前序未决非阻塞提问自动消解。
+            candidateQuestion = null;
+            items.add(
+              UserMessageItem(
+                seq: seq,
+                id: msg.messageId,
+                text: textBuf.toString(),
+                turnId: msg.turnId,
+                timestampLabel: _formatTimeHm(msg.createdUnixMs.toInt()),
+                attachments: List<TimelineAttachmentDescriptor>.unmodifiable(
+                  attachments,
+                ),
               ),
-            ),
-          );
+            );
+          }
         case sessionv1.MessageRole.MESSAGE_ROLE_ASSISTANT:
+          items.addAll(quickShellItems);
           items.addAll(nativeCards);
           if (traceSteps.isNotEmpty) {
             items.add(
@@ -1031,6 +1086,91 @@ class GrpcSessionRepository {
       tailUnansweredQuestion: candidateQuestion,
       tailQuestionSeq: candidateQuestionSeq,
     );
+  }
+
+  /// 将 Protobuf [sessionv1.QuickShellContentBlock] 映射为纯 Dart [QuickShellTimelineItem]（`design/0104`）。
+  static QuickShellTimelineItem mapQuickShellBlock(
+    sessionv1.QuickShellContentBlock b, {
+    required int seq,
+    String messageId = '',
+    String timestampLabel = '',
+  }) {
+    final trimmedMsgId = messageId.trim();
+    final trimmedTaskId = b.taskId.trim();
+    final resolvedId = trimmedMsgId.isNotEmpty
+        ? trimmedMsgId
+        : (trimmedTaskId.isNotEmpty ? 'qs-$trimmedTaskId' : 'qs-$seq');
+    return QuickShellTimelineItem(
+      seq: seq,
+      id: resolvedId,
+      taskId: trimmedTaskId,
+      command: b.command,
+      workingDir: b.workingDir,
+      shellHint: b.shellHint,
+      status: mapQuickShellStatus(b.status),
+      exitCode: b.exitCode,
+      hasExitCode: b.hasExitCode_8 || b.hasExitCode(),
+      durationMs: b.durationMs.toInt(),
+      outputPreview: b.outputPreview,
+      outputTruncated: b.outputTruncated,
+      totalLines: b.totalLines,
+      totalBytes: b.totalBytes.toInt(),
+      rawLogRolled: b.rawLogRolled,
+      binaryOmitted: b.binaryOmitted,
+      transcriptAvailable: b.transcriptAvailable,
+      detectedLocalUrl: b.detectedLocalUrl,
+      detachedToBackground: b.detachedToBackground,
+      continuationState: mapQuickShellContinuationState(b.continuationState),
+      continuationTurnId: b.continuationTurnId,
+      userNote: b.userNote,
+      timestampLabel: timestampLabel,
+    );
+  }
+
+  /// 将 Protobuf [commonv1.TaskStatus] 映射为纯 Dart [QuickShellStatus]。
+  static QuickShellStatus mapQuickShellStatus(commonv1.TaskStatus status) {
+    return switch (status) {
+      commonv1.TaskStatus.TASK_STATUS_RUNNING => QuickShellStatus.running,
+      commonv1.TaskStatus.TASK_STATUS_EXITED => QuickShellStatus.exited,
+      commonv1.TaskStatus.TASK_STATUS_KILLED => QuickShellStatus.killed,
+      commonv1.TaskStatus.TASK_STATUS_FAILED => QuickShellStatus.failed,
+      commonv1.TaskStatus.TASK_STATUS_CANCELLED => QuickShellStatus.cancelled,
+      commonv1.TaskStatus.TASK_STATUS_SCHEDULED ||
+      commonv1.TaskStatus.TASK_STATUS_UNKNOWN ||
+      commonv1.TaskStatus.TASK_STATUS_UNSPECIFIED ||
+      _ => QuickShellStatus.unknown,
+    };
+  }
+
+  /// 将 Protobuf [sessionv1.QuickShellContinuationState] 映射为纯 Dart [QuickShellContinuationPhase]。
+  static QuickShellContinuationPhase mapQuickShellContinuationState(
+    sessionv1.QuickShellContinuationState state,
+  ) {
+    return switch (state) {
+      sessionv1
+          .QuickShellContinuationState
+          .QUICK_SHELL_CONTINUATION_STATE_PENDING_EXIT =>
+        QuickShellContinuationPhase.pendingExit,
+      sessionv1
+          .QuickShellContinuationState
+          .QUICK_SHELL_CONTINUATION_STATE_QUEUED =>
+        QuickShellContinuationPhase.queued,
+      sessionv1
+          .QuickShellContinuationState
+          .QUICK_SHELL_CONTINUATION_STATE_CONTINUED =>
+        QuickShellContinuationPhase.continued,
+      sessionv1
+          .QuickShellContinuationState
+          .QUICK_SHELL_CONTINUATION_STATE_CANCELLED =>
+        QuickShellContinuationPhase.cancelled,
+      sessionv1
+          .QuickShellContinuationState
+          .QUICK_SHELL_CONTINUATION_STATE_NONE ||
+      sessionv1
+          .QuickShellContinuationState
+          .QUICK_SHELL_CONTINUATION_STATE_UNSPECIFIED ||
+      _ => QuickShellContinuationPhase.none,
+    };
   }
 
   /// 将 Protobuf [sessionv1.AttachmentContentBlock] 映射为时间线只读附件描述符。
@@ -2123,6 +2263,71 @@ class GrpcSessionRepository {
     );
   }
 
+  @override
+  Future<sessionv1.SendSessionCommandResponse> runQuickShell({
+    required String sessionId,
+    required String clientCmdId,
+    required String command,
+    String workingDir = '',
+    String workspaceRoot = '',
+    String shellHint = '',
+    bgv1.QuickShellSource source =
+        bgv1.QuickShellSource.QUICK_SHELL_SOURCE_MOBILE,
+    bool autoContinueAi = true,
+    int cols = 100,
+    int rows = 24,
+    String modelProvider = '',
+    String modelId = '',
+    int expectedSegmentId = 0,
+  }) {
+    return _session.sendSessionCommand(
+      sessionv1.SendSessionCommandRequest(
+        sessionId: sessionId,
+        clientCmdId: clientCmdId,
+        expectedSegmentId: Int64(expectedSegmentId),
+        runQuickShell: sessionv1.RunQuickShellCommand(
+          command: command,
+          workingDir: workingDir,
+          shellHint: shellHint,
+          source: source,
+          autoContinueAi: autoContinueAi,
+          cols: cols,
+          rows: rows,
+          modelProvider: modelProvider,
+          modelId: modelId,
+          workspaceRoot: workspaceRoot,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Future<sessionv1.SendSessionCommandResponse> continueQuickShell({
+    required String sessionId,
+    required String clientCmdId,
+    required String taskId,
+    String userNote = '',
+    bool detachIfRunning = false,
+    String modelProvider = '',
+    String modelId = '',
+    int expectedSegmentId = 0,
+  }) {
+    return _session.sendSessionCommand(
+      sessionv1.SendSessionCommandRequest(
+        sessionId: sessionId,
+        clientCmdId: clientCmdId,
+        expectedSegmentId: Int64(expectedSegmentId),
+        continueQuickShell: sessionv1.ContinueQuickShellCommand(
+          taskId: taskId,
+          userNote: userNote,
+          detachIfRunning: detachIfRunning,
+          modelProvider: modelProvider,
+          modelId: modelId,
+        ),
+      ),
+    );
+  }
+
   /// 将 Protobuf [sessionv1.CommandOperationState] 映射为领域枚举。
   static MobileCommandOpState mapCommandOpState(
     sessionv1.CommandOperationState state,
@@ -2424,7 +2629,7 @@ class GrpcUsageRepository {
 }
 
 /// 工作区 Git 变更、Diff、目录浏览、技能管理、Worktree 与后台 PTY 终端流仓储。
-class GrpcWorkspaceRepository {
+class GrpcWorkspaceRepository implements QuickShellBackgroundRepository {
   /// 使用统一 gRPC 通道构造工作区仓储。
   GrpcWorkspaceRepository(grpc_api.ClientChannel channel)
     : _ws = wsv1.WorkspaceServiceClient(channel),
@@ -2647,6 +2852,86 @@ class GrpcWorkspaceRepository {
         yield utf8.decode(frame.ptyOutput.data, allowMalformed: true);
       }
     }
+  }
+
+  @override
+  Future<bgv1.BackgroundTaskSummary> runQuickShell({
+    String sessionId = '',
+    required String workspaceRoot,
+    String workingDir = '',
+    required String command,
+    String shellHint = '',
+    bgv1.QuickShellSource source =
+        bgv1.QuickShellSource.QUICK_SHELL_SOURCE_MOBILE,
+    String sourceMessageId = '',
+    int sourceBlockIndex = 0,
+    int cols = 100,
+    int rows = 24,
+  }) async {
+    final resp = await _bg.runQuickShell(
+      bgv1.RunQuickShellRequest(
+        sessionId: sessionId,
+        workingDir: workingDir,
+        command: command,
+        shellHint: shellHint,
+        source: source,
+        sourceMessageId: sourceMessageId,
+        sourceBlockIndex: sourceBlockIndex,
+        cols: cols,
+        rows: rows,
+        workspaceRoot: workspaceRoot,
+      ),
+    );
+    return resp.task;
+  }
+
+  @override
+  Future<QuickShellTranscriptSnapshot> getQuickShellTranscript({
+    required String taskId,
+    int startLine = 0,
+    int endLine = 0,
+    int tailLines = 0,
+    String grep = '',
+    int contextLines = 0,
+    int maxBytes = 0,
+  }) async {
+    final resp = await _bg.getQuickShellTranscript(
+      bgv1.GetQuickShellTranscriptRequest(
+        taskId: taskId,
+        startLine: startLine,
+        endLine: endLine,
+        tailLines: tailLines,
+        grep: grep,
+        contextLines: contextLines,
+        maxBytes: maxBytes,
+      ),
+    );
+    return QuickShellTranscriptSnapshot(
+      taskId: resp.taskId,
+      content: resp.content,
+      startLine: resp.startLine,
+      endLine: resp.endLine,
+      totalLines: resp.totalLines,
+      totalBytes: resp.totalBytes.toInt(),
+      truncated: resp.truncated,
+      rawLogRolled: resp.rawLogRolled,
+      binaryOmitted: resp.binaryOmitted,
+      transcriptDisplayPath: resp.transcriptDisplayPath,
+    );
+  }
+
+  @override
+  Future<bool> stopQuickShellTask({
+    required String taskId,
+    bool force = false,
+  }) async {
+    final resp = await _bg.controlBackground(
+      bgv1.ControlBackgroundRequest(
+        taskId: taskId,
+        killTask: bgv1.KillTaskAction(force: force),
+      ),
+    );
+    return resp.ok;
   }
 
   /// 将标准 Unified Diff 文本解析为移动端单栏 [DiffFileModel]。

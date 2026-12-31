@@ -314,6 +314,28 @@ abstract final class NativeToolMapper {
           cardSchemaVersion: d.cardSchemaVersion,
         );
 
+      case ntpb.ToolInvocationMeta_Detail.quickShellRead:
+        final d = meta.quickShellRead;
+        final cmd = d.commandSummary.trim();
+        final query = d.grepQuery.trim();
+        final summaryParts = <String>[
+          if (cmd.isNotEmpty) '「$cmd」',
+          if (query.isNotEmpty)
+            '筛选「$query」'
+          else if (d.startLine > 0 && d.endLine >= d.startLine)
+            '第 ${d.startLine}–${d.endLine} 行',
+        ];
+        return GenericNativeToolCard(
+          toolCallId: resolvedToolCallId,
+          executionId: resolvedExecutionId,
+          domain: NativeToolDomainKind.quickShell,
+          actionKey: actionKey.isNotEmpty ? actionKey : 'read_output',
+          phase: phase,
+          synthetic: meta.synthetic,
+          title: '查阅命令输出',
+          summary: summaryParts.join(' · '),
+        );
+
       case ntpb.ToolInvocationMeta_Detail.notSet:
         return _fromDomainWithoutDetail(
           meta: meta,
@@ -370,6 +392,8 @@ abstract final class NativeToolMapper {
         return NativeToolDomainKind.skill;
       case ntpb.NativeToolDomain.NATIVE_TOOL_DOMAIN_SESSION_META:
         return NativeToolDomainKind.sessionMeta;
+      case ntpb.NativeToolDomain.NATIVE_TOOL_DOMAIN_QUICK_SHELL:
+        return NativeToolDomainKind.quickShell;
       case ntpb.NativeToolDomain.NATIVE_TOOL_DOMAIN_UNSPECIFIED:
         break;
     }
@@ -397,6 +421,8 @@ abstract final class NativeToolMapper {
       ntpb.ToolInvocationMeta_Detail.sessionMeta =>
         NativeToolDomainKind.sessionMeta,
       ntpb.ToolInvocationMeta_Detail.plugin => NativeToolDomainKind.plugin,
+      ntpb.ToolInvocationMeta_Detail.quickShellRead =>
+        NativeToolDomainKind.quickShell,
       ntpb.ToolInvocationMeta_Detail.notSet => NativeToolDomainKind.externalMcp,
     };
   }
@@ -766,6 +792,16 @@ NativeToolCardModel _fromDomainWithoutDetail({
         phase: phase,
         synthetic: meta.synthetic,
         title: _sessionMetaTitle(actionKey, ''),
+      );
+    case NativeToolDomainKind.quickShell:
+      return GenericNativeToolCard(
+        toolCallId: toolCallId,
+        executionId: executionId,
+        domain: domain,
+        actionKey: actionKey.isNotEmpty ? actionKey : 'read_output',
+        phase: phase,
+        synthetic: meta.synthetic,
+        title: '查阅命令输出',
       );
     case NativeToolDomainKind.plugin:
       final label = _cleanCanonicalName(meta.canonicalName);

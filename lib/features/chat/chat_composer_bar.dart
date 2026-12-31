@@ -11,6 +11,7 @@ library;
 
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:verdor_mobile/core/gen/verdor/core/v1/common.pb.dart'
@@ -18,6 +19,8 @@ import 'package:verdor_mobile/core/gen/verdor/core/v1/common.pb.dart'
 import 'package:verdor_mobile/data/mobile_repositories.dart';
 import 'package:verdor_mobile/domain/session/delivery_queue_models.dart';
 import 'package:verdor_mobile/domain/session/subagent_models.dart';
+import 'package:verdor_mobile/domain/timeline/quick_shell_models.dart';
+import 'package:verdor_mobile/features/chat/quick_shell_confirm_sheet.dart';
 import 'package:verdor_mobile/features/state/session_delivery_state.dart';
 import 'package:verdor_mobile/features/state/subagent_inspector_state.dart';
 import 'package:verdor_mobile/features/workspace_state.dart';
@@ -69,6 +72,7 @@ class ChatComposerBar extends ConsumerStatefulWidget {
 // ==============================
 
 enum _ComposerPlusAction {
+  quickShell,
   camera,
   photoLibrary,
   document,
@@ -80,7 +84,13 @@ enum _ComposerPlusAction {
 class _ChatComposerBarState extends ConsumerState<ChatComposerBar> {
   final TextEditingController _promptCtrl = TextEditingController();
   final FocusNode _promptFocusNode = FocusNode();
+  final TextEditingController _quickShellCtrl = TextEditingController();
+  final FocusNode _quickShellFocusNode = FocusNode();
   bool _suppressTriggerSync = false;
+  String _lastRawText = '';
+  bool _quickShellMode = false;
+  bool _quickShellAutoContinue = true;
+  bool _isSubmittingQuickShell = false;
 
   @override
   void initState() {
@@ -94,11 +104,58 @@ class _ChatComposerBarState extends ConsumerState<ChatComposerBar> {
   }
 
   @override
+  void didUpdateWidget(covariant ChatComposerBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.sessionId != widget.sessionId && _quickShellMode) {
+      setState(() => _quickShellMode = false);
+      _quickShellCtrl.clear();
+    }
+  }
+
+  @override
   void dispose() {
     _promptCtrl.removeListener(_handlePromptValueChanged);
     _promptCtrl.dispose();
     _promptFocusNode.dispose();
+    _quickShellCtrl.dispose();
+    _quickShellFocusNode.dispose();
     super.dispose();
+  }
+
+  bool _isCurrentSessionAiManaged(MobileWorkspaceState wsState) {
+    final session = _resolveSession(wsState);
+    final effectiveSid = widget.sessionId.isNotEmpty
+        ? widget.sessionId
+        : wsState.activeSessionId;
+    final inspectorState = ref.read(subagentInspectorProvider);
+    if (inspectorState.controlBySession.containsKey(effectiveSid)) {
+      return inspectorState.activeControlBanner.isAiManaged;
+    }
+    return inspectorState.activeControlBanner.isAiManaged ||
+        wsState.activeSession?.controlMode ==
+            MobileSessionControlMode.aiManaged ||
+        session?.controlMode == MobileSessionControlMode.aiManaged;
+  }
+
+  void _enterQuickShellMode() {
+    _applyProgrammaticText('', 0);
+    ref.read(sessionDeliveryProvider.notifier).dismissTriggerPopover();
+    setState(() => _quickShellMode = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _quickShellMode) {
+        _quickShellFocusNode.requestFocus();
+      }
+    });
+  }
+
+  void _exitQuickShellMode() {
+    _quickShellCtrl.clear();
+    setState(() => _quickShellMode = false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_quickShellMode) {
+        _promptFocusNode.requestFocus();
+      }
+    });
   }
 
   void _handlePromptValueChanged() {
@@ -106,6 +163,24 @@ class _ChatComposerBarState extends ConsumerState<ChatComposerBar> {
       return;
     }
     final val = _promptCtrl.value;
+    final wsState = ref.read(mobileWorkspaceProvider);
+    final deliveryState = ref.read(sessionDeliveryProvider);
+    final canEnterQuickShell =
+        wsState.supportsQuickShell &&
+        deliveryState.attachments.isEmpty &&
+        !_isCurrentSessionAiManaged(wsState);
+
+    // P0-09：严格以 `!val.isComposingRangeValid && _lastRawText.isEmpty` 判定，
+    // 绝不使用 `val.composing.isCollapsed`（TextRange.empty 会反写死锁），并拒绝多字符粘贴误触。
+    if (!val.isComposingRangeValid) {
+      final isSingleBang = val.text == '!' || val.text == '！';
+      if (canEnterQuickShell && _lastRawText.isEmpty && isSingleBang) {
+        _enterQuickShellMode();
+        return;
+      }
+      _lastRawText = val.text;
+    }
+
     ref
         .read(sessionDeliveryProvider.notifier)
         .onComposerTextChanged(val.text, val.selection.baseOffset);
@@ -119,6 +194,7 @@ class _ChatComposerBarState extends ConsumerState<ChatComposerBar> {
         text: nextText,
         selection: TextSelection.collapsed(offset: clamped),
       );
+      _lastRawText = nextText;
     } finally {
       _suppressTriggerSync = false;
     }
@@ -169,6 +245,51 @@ class _ChatComposerBarState extends ConsumerState<ChatComposerBar> {
     }
   }
 
+  Future<void> _handleQuickShellSubmit() async {
+    final cmd = _quickShellCtrl.text.trim();
+    if (cmd.isEmpty || _isSubmittingQuickShell) {
+      return;
+    }
+    final assessment = assessQuickShellCommandRisk(cmd);
+    if (assessment.requiresConfirmation) {
+      final confirmed = await showQuickShellConfirmSheet(
+        context: context,
+        tokens: widget.tokens,
+        command: cmd,
+        assessment: assessment,
+      );
+      if (!confirmed || !mounted) {
+        return;
+      }
+    }
+    setState(() => _isSubmittingQuickShell = true);
+    try {
+      final ok = await ref
+          .read(mobileWorkspaceProvider.notifier)
+          .runQuickShellFromComposer(
+            command: cmd,
+            autoContinueAi: _quickShellAutoContinue,
+          );
+      if (!mounted) {
+        return;
+      }
+      if (ok) {
+        _quickShellCtrl.clear();
+        setState(() {
+          _isSubmittingQuickShell = false;
+          _quickShellMode = false;
+        });
+        widget.onSubmittedScrollToBottom?.call();
+        return;
+      }
+      setState(() => _isSubmittingQuickShell = false);
+    } catch (_) {
+      if (mounted) {
+        setState(() => _isSubmittingQuickShell = false);
+      }
+    }
+  }
+
   Future<void> _openPlusMenu(
     PaperInkTokens t,
     MobileWorkspaceState wsState,
@@ -181,6 +302,13 @@ class _ChatComposerBarState extends ConsumerState<ChatComposerBar> {
       tokens: t,
       headerLabel: '添加内容与快捷操作',
       actions: <HeadlessMenuAction<_ComposerPlusAction>>[
+        if (!isAiManaged && wsState.supportsQuickShell)
+          const HeadlessMenuAction<_ComposerPlusAction>(
+            value: _ComposerPlusAction.quickShell,
+            label: '终端直跑',
+            subtitle: '在远端电脑直接运行单条命令（空框输入 ! 也可进入）',
+            icon: VerdorIconKind.terminal,
+          ),
         if (!isAiManaged) ...<HeadlessMenuAction<_ComposerPlusAction>>[
           const HeadlessMenuAction<_ComposerPlusAction>(
             value: _ComposerPlusAction.camera,
@@ -228,6 +356,8 @@ class _ChatComposerBarState extends ConsumerState<ChatComposerBar> {
       return;
     }
     switch (selected) {
+      case _ComposerPlusAction.quickShell:
+        _enterQuickShellMode();
       case _ComposerPlusAction.camera:
         await deliveryNotifier.pickAttachments(MobileMediaSource.camera);
       case _ComposerPlusAction.photoLibrary:
@@ -376,7 +506,11 @@ class _ChatComposerBarState extends ConsumerState<ChatComposerBar> {
         deliveryState.deliveryQueue.paused;
 
     if (isAiManaged) {
-      return Column(
+      if (_quickShellMode && wsState.supportsQuickShell) {
+      return _buildQuickShellComposerBar(t, deliveryState, deliveryNotifier);
+    }
+
+    return Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           if (deliveryState.feedbackMessage != null &&
@@ -395,6 +529,10 @@ class _ChatComposerBarState extends ConsumerState<ChatComposerBar> {
           ),
         ],
       );
+    }
+
+    if (_quickShellMode && wsState.supportsQuickShell) {
+      return _buildQuickShellComposerBar(t, deliveryState, deliveryNotifier);
     }
 
     return Column(
@@ -688,6 +826,299 @@ class _ChatComposerBarState extends ConsumerState<ChatComposerBar> {
                             color: canSend
                                 ? t.primaryForeground
                                 : t.mutedForeground,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildQuickShellComposerBar(
+    PaperInkTokens t,
+    SessionDeliveryState deliveryState,
+    SessionDeliveryController deliveryNotifier,
+  ) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        if (deliveryState.feedbackMessage != null &&
+            deliveryState.feedbackMessage!.trim().isNotEmpty)
+          _buildFeedbackBanner(
+            t,
+            deliveryState.feedbackMessage!,
+            deliveryNotifier.clearFeedback,
+          ),
+        Container(
+          key: const ValueKey<String>('chat_quick_shell_composer'),
+          padding: const EdgeInsets.fromLTRB(14, 10, 10, 9),
+          decoration: BoxDecoration(
+            color: t.card,
+            borderRadius: BorderRadius.circular(MobileRadii.float),
+            border: Border.all(color: t.emphasis.withValues(alpha: 0.45)),
+            boxShadow: t.composerShadow,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Container(
+                    key: const ValueKey<String>('chat_quick_shell_badge'),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: t.emphasisSoft,
+                      borderRadius: BorderRadius.circular(MobileRadii.pill),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        VerdorIcon(
+                          VerdorIconKind.terminal,
+                          size: 12,
+                          color: t.emphasis,
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          '终端直跑',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
+                            color: t.emphasis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Spacer(),
+                  GestureDetector(
+                    key: const ValueKey<String>('chat_quick_shell_exit_button'),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: _exitQuickShellMode,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: t.secondary,
+                        borderRadius: BorderRadius.circular(MobileRadii.pill),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          VerdorIcon(
+                            VerdorIconKind.close,
+                            size: 11.5,
+                            color: t.mutedForeground,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            '返回对话',
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w500,
+                              color: t.mutedForeground,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.only(top: 3, right: 7),
+                    child: Text(
+                      '\$',
+                      style: TextStyle(
+                        fontFamily: 'monospace',
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: t.emphasis,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => _quickShellFocusNode.requestFocus(),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          minHeight: 30,
+                          maxHeight: 96,
+                        ),
+                        child: Stack(
+                          alignment: Alignment.topLeft,
+                          children: <Widget>[
+                            ValueListenableBuilder<TextEditingValue>(
+                              valueListenable: _quickShellCtrl,
+                              builder: (_, value, _) {
+                                if (value.text.isNotEmpty) {
+                                  return const SizedBox.shrink();
+                                }
+                                return Padding(
+                                  padding: const EdgeInsets.only(top: 1),
+                                  child: Text(
+                                    '直接运行远端命令…',
+                                    style: TextStyle(
+                                      fontFamily: 'monospace',
+                                      fontSize: 13.5,
+                                      height: 1.5,
+                                      color: t.mutedForeground.withValues(
+                                        alpha: 0.72,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                            EditableText(
+                              key: const ValueKey<String>(
+                                'chat_quick_shell_input',
+                              ),
+                              controller: _quickShellCtrl,
+                              focusNode: _quickShellFocusNode,
+                              maxLines: 4,
+                              minLines: 1,
+                              textInputAction: TextInputAction.send,
+                              style: TextStyle(
+                                fontFamily: 'monospace',
+                                fontSize: 13.5,
+                                height: 1.5,
+                                color: t.foreground,
+                              ),
+                              cursorColor: t.emphasis,
+                              backgroundCursorColor: t.border,
+                              selectionColor: t.emphasisSoft,
+                              onSubmitted: (_) =>
+                                  unawaited(_handleQuickShellSubmit()),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 9),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: GestureDetector(
+                      key: const ValueKey<String>(
+                        'chat_quick_shell_continue_toggle',
+                      ),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => setState(
+                        () => _quickShellAutoContinue =
+                            !_quickShellAutoContinue,
+                      ),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: _quickShellAutoContinue
+                              ? t.emphasisSoft
+                              : t.secondary,
+                          borderRadius: BorderRadius.circular(MobileRadii.pill),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            VerdorIcon(
+                              _quickShellAutoContinue
+                                  ? VerdorIconKind.sparkles
+                                  : VerdorIconKind.terminal,
+                              size: 12.5,
+                              color: _quickShellAutoContinue
+                                  ? t.emphasis
+                                  : t.mutedForeground,
+                            ),
+                            const SizedBox(width: 5),
+                            Flexible(
+                              child: Text(
+                                _quickShellAutoContinue
+                                    ? '运行后让助手继续回答'
+                                    : '仅本地运行',
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                  color: _quickShellAutoContinue
+                                      ? t.emphasis
+                                      : t.mutedForeground,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  ValueListenableBuilder<TextEditingValue>(
+                    valueListenable: _quickShellCtrl,
+                    builder: (_, value, _) {
+                      final canRun =
+                          value.text.trim().isNotEmpty &&
+                          !_isSubmittingQuickShell;
+                      return GestureDetector(
+                        key: const ValueKey<String>(
+                          'chat_quick_shell_run_button',
+                        ),
+                        behavior: HitTestBehavior.opaque,
+                        onTap: canRun
+                            ? () => unawaited(_handleQuickShellSubmit())
+                            : null,
+                        child: Container(
+                          height: 34,
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: canRun ? t.primary : t.secondary,
+                            borderRadius: BorderRadius.circular(
+                              MobileRadii.pill,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              VerdorIcon(
+                                VerdorIconKind.play,
+                                size: 13,
+                                color: canRun
+                                    ? t.primaryForeground
+                                    : t.mutedForeground,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                _isSubmittingQuickShell ? '启动中' : '运行',
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: canRun
+                                      ? t.primaryForeground
+                                      : t.mutedForeground,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       );

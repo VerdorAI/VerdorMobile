@@ -24,6 +24,7 @@ class TerminalLogRenderer extends StatefulWidget {
     this.tokens = VerdorThemeTokens.qinqiDark,
     this.chunks = const <String>[],
     this.readOnly = true,
+    this.singleCommandInteractiveMode = false,
     this.height = 300,
     this.onSendRawInput,
     this.onSubmitCommand,
@@ -40,6 +41,11 @@ class TerminalLogRenderer extends StatefulWidget {
 
   /// 是否只读模式（`false` 时展示快捷按键条与命令输入行）。
   final bool readOnly;
+
+  /// 是否处于单命令交互模式（`design/0104`）：
+  /// 开启时隐藏 `git status` / `go test` 等持久 Shell 预设命令芯片，并放行空回车提交
+  /// 直接向远端 PTY 发送 `'\r'` 以应答 `[Y/n]` 等交互提示。
+  final bool singleCommandInteractiveMode;
 
   /// 终端视口展示高度。
   final double height;
@@ -117,6 +123,9 @@ class _TerminalLogRendererState extends State<TerminalLogRenderer> {
   void _submitInput() {
     final cmd = _inputCtrl.text.trim();
     if (cmd.isEmpty) {
+      if (widget.singleCommandInteractiveMode) {
+        widget.onSendRawInput?.call('\r');
+      }
       return;
     }
     _history.insert(0, cmd);
@@ -220,16 +229,18 @@ class _TerminalLogRendererState extends State<TerminalLogRenderer> {
                         widget.onSendRawInput?.call('\x1b[B');
                       }
                     }),
-                    _termChip(
-                      dark,
-                      'git status',
-                      () => widget.onSubmitCommand?.call('git status -sb'),
-                    ),
-                    _termChip(
-                      dark,
-                      'go test',
-                      () => widget.onSubmitCommand?.call('go test ./...'),
-                    ),
+                    if (!widget.singleCommandInteractiveMode) ...<Widget>[
+                      _termChip(
+                        dark,
+                        'git status',
+                        () => widget.onSubmitCommand?.call('git status -sb'),
+                      ),
+                      _termChip(
+                        dark,
+                        'go test',
+                        () => widget.onSubmitCommand?.call('go test ./...'),
+                      ),
+                    ],
                     _termChip(dark, '清屏', _clearLocalScreen),
                   ],
                 ),
@@ -270,6 +281,7 @@ class _TerminalLogRendererState extends State<TerminalLogRenderer> {
                   ),
                   const SizedBox(width: 8),
                   GestureDetector(
+                    key: const ValueKey<String>('terminal_submit_button'),
                     onTap: _submitInput,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
@@ -281,7 +293,7 @@ class _TerminalLogRendererState extends State<TerminalLogRenderer> {
                         borderRadius: BorderRadius.circular(MobileRadii.micro),
                       ),
                       child: Text(
-                        '运行',
+                        widget.singleCommandInteractiveMode ? '发送' : '运行',
                         style: TextStyle(
                           fontSize: 11.5,
                           fontWeight: FontWeight.w600,

@@ -7,10 +7,12 @@ library;
 import 'package:verdor_mobile/core/utils/fingerprint_format.dart';
 import 'package:verdor_mobile/domain/session/delivery_queue_models.dart';
 import 'package:verdor_mobile/domain/timeline/native_tool_models.dart';
+import 'package:verdor_mobile/domain/timeline/quick_shell_models.dart';
 
 export 'package:verdor_mobile/domain/session/delivery_queue_models.dart'
     show MobileAttachmentKind, TimelineAttachmentDescriptor;
 export 'package:verdor_mobile/domain/timeline/native_tool_models.dart';
+export 'package:verdor_mobile/domain/timeline/quick_shell_models.dart';
 
 /// 对话时间线节点密封基类。
 sealed class TimelineItem {
@@ -160,6 +162,175 @@ final class NativeToolCardItem extends TimelineItem {
   final NativeToolCardModel card;
 }
 
+/// 对话内快捷终端直跑独立屏障节点（`design/0104`）。
+///
+/// 映射 `verdor.core.v1.QuickShellContentBlock` 与 `QuickShellUpdatedEvent`：
+/// - 承载单命令 PTY 的实时状态、退出码、清洗输出摘录、截断元信息与助手接续状态；
+/// - 在 [TimelineReducer] 中与 [UserMessageItem] 同级（`subOrder = 0`），按 `id` 或 `taskId`
+///   原位更新并保持初始落位 `seq` 不跳动，绝不打断流式助手正文输出。
+final class QuickShellTimelineItem extends TimelineItem {
+  /// 构造快捷终端时间线节点。
+  const QuickShellTimelineItem({
+    required super.seq,
+    required super.id,
+    required this.taskId,
+    required this.command,
+    this.workingDir = '',
+    this.shellHint = '',
+    this.status = QuickShellStatus.running,
+    this.exitCode = 0,
+    this.hasExitCode = false,
+    this.durationMs = 0,
+    this.outputPreview = '',
+    this.outputTruncated = false,
+    this.totalLines = 0,
+    this.totalBytes = 0,
+    this.rawLogRolled = false,
+    this.binaryOmitted = false,
+    this.transcriptAvailable = false,
+    this.detectedLocalUrl = '',
+    this.detachedToBackground = false,
+    this.continuationState = QuickShellContinuationPhase.none,
+    this.continuationTurnId = '',
+    this.userNote = '',
+    this.timestampLabel = '',
+  });
+
+  /// 关联后台单命令 PTY 任务唯一 ID。
+  final String taskId;
+
+  /// 经脱敏存储的展示命令文本。
+  final String command;
+
+  /// 执行工作目录路径。
+  final String workingDir;
+
+  /// 可选围栏语言或 Shell 提示（如 `bash` / `zsh`）。
+  final String shellHint;
+
+  /// 当前任务执行状态。
+  final QuickShellStatus status;
+
+  /// 命令退出码（仅在 [hasExitCode] 为 `true` 时有效）。
+  final int exitCode;
+
+  /// 服务端是否已落定明确退出码。
+  final bool hasExitCode;
+
+  /// 执行耗时（毫秒）。
+  final int durationMs;
+
+  /// 清洗并头尾截断后的输出预览文本。
+  final String outputPreview;
+
+  /// 输出是否超过摘录预算被头尾截断。
+  final bool outputTruncated;
+
+  /// 清洗后完整输出总行数。
+  final int totalLines;
+
+  /// 清洗后完整输出总字节数。
+  final int totalBytes;
+
+  /// 原始 ANSI 日志是否发生过滚存。
+  final bool rawLogRolled;
+
+  /// 是否检测到二进制内容而省略预览。
+  final bool binaryOmitted;
+
+  /// 远端是否保留可按需查阅的清洗纯文本日志。
+  final bool transcriptAvailable;
+
+  /// 侦测到的本地监听地址（如 `http://127.0.0.1:3000`）。
+  final String detectedLocalUrl;
+
+  /// 是否已由用户一键转入后台继续运行。
+  final bool detachedToBackground;
+
+  /// 助手接续生命周期阶段。
+  final QuickShellContinuationPhase continuationState;
+
+  /// 若已触发助手接续，记录绑定的真实回合 ID。
+  final String continuationTurnId;
+
+  /// 可选附带给助手的追问说明。
+  final String userNote;
+
+  /// 可选时间短标签（如 `14:36`）。
+  final String timestampLabel;
+
+  /// 当前命令是否仍在运行中。
+  bool get isRunning => status.isRunning;
+
+  /// 当前命令是否已进入终态。
+  bool get isTerminal => status.isTerminal;
+
+  /// 当前命令是否成功退出（退出码为 0）。
+  bool get isSucceeded =>
+      status == QuickShellStatus.exited && (!hasExitCode || exitCode == 0);
+
+  /// 将新到达的同任务更新 [incoming] 原位合并，保持原始落位 `seq` 与已有非空元信息不丢失。
+  QuickShellTimelineItem mergeWith(QuickShellTimelineItem incoming) {
+    final resolvedSeq = seq > 0 ? seq : incoming.seq;
+    final resolvedId = _preferQuickShellId(id, incoming.id);
+    final resolvedTaskId = incoming.taskId.isNotEmpty
+        ? incoming.taskId
+        : taskId;
+    return QuickShellTimelineItem(
+      seq: resolvedSeq,
+      id: resolvedId,
+      taskId: resolvedTaskId,
+      command: incoming.command.isNotEmpty ? incoming.command : command,
+      workingDir: incoming.workingDir.isNotEmpty
+          ? incoming.workingDir
+          : workingDir,
+      shellHint: incoming.shellHint.isNotEmpty ? incoming.shellHint : shellHint,
+      status: incoming.status,
+      exitCode: incoming.hasExitCode ? incoming.exitCode : exitCode,
+      hasExitCode: incoming.hasExitCode || hasExitCode,
+      durationMs: incoming.durationMs > 0 ? incoming.durationMs : durationMs,
+      outputPreview: incoming.outputPreview.isNotEmpty || incoming.isTerminal
+          ? incoming.outputPreview
+          : outputPreview,
+      outputTruncated: incoming.outputTruncated || outputTruncated,
+      totalLines: incoming.totalLines > 0 ? incoming.totalLines : totalLines,
+      totalBytes: incoming.totalBytes > 0 ? incoming.totalBytes : totalBytes,
+      rawLogRolled: incoming.rawLogRolled || rawLogRolled,
+      binaryOmitted: incoming.binaryOmitted || binaryOmitted,
+      transcriptAvailable: incoming.transcriptAvailable || transcriptAvailable,
+      detectedLocalUrl: incoming.detectedLocalUrl.isNotEmpty
+          ? incoming.detectedLocalUrl
+          : detectedLocalUrl,
+      detachedToBackground:
+          incoming.detachedToBackground || detachedToBackground,
+      continuationState: incoming.continuationState,
+      continuationTurnId: incoming.continuationTurnId.isNotEmpty
+          ? incoming.continuationTurnId
+          : continuationTurnId,
+      userNote: incoming.userNote.isNotEmpty ? incoming.userNote : userNote,
+      timestampLabel: incoming.timestampLabel.isNotEmpty
+          ? incoming.timestampLabel
+          : timestampLabel,
+    );
+  }
+
+  static String _preferQuickShellId(String currentId, String incomingId) {
+    final cur = currentId.trim();
+    final inc = incomingId.trim();
+    if (cur.isEmpty) {
+      return inc;
+    }
+    if (inc.isEmpty) {
+      return cur;
+    }
+    // 当本地先用临时 `qs-<taskId>` 占位、后续收到服务端真实 `messageId` 时平滑升级 ID。
+    if (cur.startsWith('qs-') && !inc.startsWith('qs-')) {
+      return inc;
+    }
+    return cur;
+  }
+}
+
 /// 按唯一 `id` 幂等去重并按 `(seq, subOrder)` 稳定排序的时间线归并器。
 class TimelineReducer {
   /// 将新增事件 [incoming] 合并至现有列表 [current]，按唯一 `item.id` 去重（保留同 `id` 最新项），
@@ -172,12 +343,19 @@ class TimelineReducer {
     Iterable<TimelineItem> incoming,
   ) {
     final byKey = <String, _IndexedTimelineItem>{};
+    final quickShellKeyByTaskId = <String, String>{};
     var orderCounter = 0;
 
     void put(TimelineItem item) {
-      final key = item.id.isNotEmpty
+      var key = item.id.isNotEmpty
           ? item.id
           : '${item.runtimeType}@${item.seq}#$orderCounter';
+      if (item is QuickShellTimelineItem && item.taskId.isNotEmpty) {
+        final existingTaskKey = quickShellKeyByTaskId[item.taskId];
+        if (existingTaskKey != null && byKey.containsKey(existingTaskKey)) {
+          key = existingTaskKey;
+        }
+      }
       final prev = byKey[key];
       if (prev != null &&
           prev.item is NativeToolCardItem &&
@@ -194,10 +372,24 @@ class TimelineReducer {
         );
         return;
       }
+      if (prev != null &&
+          prev.item is QuickShellTimelineItem &&
+          item is QuickShellTimelineItem) {
+        final prevQs = prev.item as QuickShellTimelineItem;
+        final mergedQs = prevQs.mergeWith(item);
+        byKey[key] = _IndexedTimelineItem(item: mergedQs, order: prev.order);
+        if (mergedQs.taskId.isNotEmpty) {
+          quickShellKeyByTaskId[mergedQs.taskId] = key;
+        }
+        return;
+      }
       byKey[key] = _IndexedTimelineItem(
         item: item,
         order: prev?.order ?? orderCounter++,
       );
+      if (item is QuickShellTimelineItem && item.taskId.isNotEmpty) {
+        quickShellKeyByTaskId[item.taskId] = key;
+      }
     }
 
     for (final item in current) {
@@ -226,6 +418,7 @@ class TimelineReducer {
   static int _subOrder(TimelineItem item) {
     return switch (item) {
       UserMessageItem() => 0,
+      QuickShellTimelineItem() => 0,
       ProcessTraceGroupItem() => 1,
       NativeToolCardItem() => 1,
       AssistantMarkdownItem() => 2,
@@ -361,6 +554,37 @@ class TimelineReducer {
     return merge(current, <TimelineItem>[
       NativeToolCardItem.withId(seq: seq, id: targetId, card: card),
     ]);
+  }
+
+  /// 按 `id` 或 `taskId` 原位更新或插入 [QuickShellTimelineItem]（`design/0104`）。
+  ///
+  /// - 命中已有条目时严格原位替换并保留原始落位 `seq`，绝不扰动正在流式追加的
+  ///   [AssistantMarkdownItem] 或导致卡片跳序；
+  /// - 未命中时按 `(seq, subOrder)` 稳定归并插入。
+  static List<TimelineItem> upsertQuickShell(
+    List<TimelineItem> current,
+    QuickShellTimelineItem item,
+  ) {
+    final trimmedId = item.id.trim();
+    final trimmedTaskId = item.taskId.trim();
+    var existingIdx = trimmedId.isNotEmpty
+        ? current.indexWhere(
+            (e) => e is QuickShellTimelineItem && e.id == trimmedId,
+          )
+        : -1;
+    if (existingIdx < 0 && trimmedTaskId.isNotEmpty) {
+      existingIdx = current.indexWhere(
+        (e) => e is QuickShellTimelineItem && e.taskId == trimmedTaskId,
+      );
+    }
+    if (existingIdx >= 0) {
+      final prev = current[existingIdx] as QuickShellTimelineItem;
+      final merged = prev.mergeWith(item);
+      final list = List<TimelineItem>.from(current);
+      list[existingIdx] = merged;
+      return List<TimelineItem>.unmodifiable(list);
+    }
+    return merge(current, <TimelineItem>[item]);
   }
 }
 
